@@ -1,0 +1,166 @@
+# Shared child table for every webcon_templates_* archetype that lists things:
+# menu courses, treatments, steps, people, quotes, questions, logos, pricing
+# tiers, tabs. tt_content points at it with ONE unprefixed collection column,
+# `webcon_items` (shareAcrossTables + shareAcrossFields); each archetype narrows
+# and relabels the fields it needs with `overrideType`.
+# Field meaning per archetype: Build/Data/archetypes.json.
+name: webcon-templates/item
+table: webcon_templates_item
+prefixFields: false
+labelField: title
+fallbackLabelFields:
+  - kicker
+  - value
+restriction:
+  disabled: true
+  startTime: false
+  endTime: false
+  userGroup: false
+fields:
+  -
+    identifier: item_text
+    type: Palette
+    fields:
+      -
+        identifier: kicker
+        type: Textarea
+        rows: 1
+      -
+        identifier: title
+        type: Textarea
+        rows: 1
+        required: true
+      -
+        type: Linebreak
+      -
+        identifier: accent
+        type: Textarea
+        rows: 1
+      -
+        identifier: category
+        type: Textarea
+        rows: 1
+  -
+    identifier: text
+    type: Textarea
+    rows: 4
+  -
+    identifier: content
+    type: Textarea
+    enableRichtext: true
+    rows: 6
+  -
+    identifier: item_figures
+    type: Palette
+    fields:
+      -
+        identifier: value
+        type: Textarea
+        rows: 1
+      -
+        identifier: unit
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: price
+        type: Textarea
+        rows: 1
+      -
+        identifier: period
+        type: Textarea
+        rows: 1
+      -
+        identifier: badge
+        type: Textarea
+        rows: 1
+  -
+    identifier: item_link
+    type: Palette
+    fields:
+      -
+        identifier: link_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: link
+        type: Link
+  -
+    identifier: image
+    type: File
+    maxitems: 1
+    allowed: common-image-types
+  -
+    identifier: images
+    type: File
+    maxitems: 12
+    allowed: common-image-types
+  -
+    identifier: item_display
+    type: Palette
+    fields:
+      -
+        identifier: placement
+        type: Select
+        renderType: selectSingle
+        default: auto
+        items:
+          -
+            label: Automatic
+            value: auto
+          -
+            label: Start
+            value: start
+          -
+            label: Centre
+            value: center
+          -
+            label: End
+            value: end
+          -
+            label: Wide
+            value: wide
+      -
+        identifier: tone
+        type: Select
+        renderType: selectSingle
+        default: default
+        items:
+          -
+            label: Default
+            value: default
+          -
+            label: Accent
+            value: accent
+          -
+            label: Muted
+            value: muted
+          -
+            label: Inverse
+            value: inverse
+      -
+        identifier: featured
+        type: Checkbox
+        renderType: checkboxToggle
+  -
+    identifier: facts
+    type: Collection
+    foreign_table: webcon_templates_fact
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 24
+  -
+    identifier: links
+    type: Collection
+    foreign_table: webcon_templates_fact
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 24
+  -
+    identifier: features
+    type: Collection
+    foreign_table: webcon_templates_fact
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 40

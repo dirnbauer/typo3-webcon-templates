@@ -1,0 +1,35 @@
+{
+  "build": null,
+  "commit": "ffd4f9fa5129134e98fa5dad6042fd8555f616a0",
+  "commitDate": "2026-10-11T16:11:13+03:00",
+  "copyright": "Copyright (c) 2026 Formgong",
+  "extras": [
+    {
+      "name": "fernlow-astro",
+      "sha256": "0fa509c0c6475250425679297dc3d3ea196ee1ec30913d35fa61a90e756247b1",
+      "url": "https://downloads.formgong.com/formgong-templates/fernlow-1.0.0/fernlow-astro.zip"
+    }
+  ],
+  "family": "formgong-html",
+  "harvestedAt": "2026-10-24",
+  "harvester": "1.0.0",
+  "licence": "MIT",
+  "licenceFile": "LICENSE",
+  "ref": "v1.0.0",
+  "repo": "https://github.com/formgong/fernlow-template",
+  "routes": [
+    "/"
+  ],
+  "slug": "fernlow",
+  "snapshot": {
+    "bytes": 1886522,
+    "files": 39
+  },
+  "theme": "Fernlow",
+  "tools": {
+    "image": null,
+    "imageDigest": null,
+    "node": null,
+    "npm": null
+  }
+}

@@ -1,0 +1,1324 @@
+{
+  "aliases": {
+    "assets/avatar-daniel.webp": "assets/assets/avatar-daniel@2x.webp",
+    "assets/avatar-james.webp": "assets/assets/avatar-james@2x.webp",
+    "assets/avatar-sophie.webp": "assets/assets/avatar-sophie@2x.webp",
+    "assets/hero-1100.webp": "assets/assets/hero.webp",
+    "assets/hero-1600.webp": "assets/assets/hero.webp",
+    "assets/hero-800.webp": "assets/assets/hero.webp",
+    "assets/mock-0.webp": "assets/assets/mock-0@2x.webp",
+    "assets/mock-1.webp": "assets/assets/mock-1@2x.webp",
+    "assets/mock-2.webp": "assets/assets/mock-2@2x.webp",
+    "assets/mock-3.webp": "assets/assets/mock-3@2x.webp"
+  },
+  "external": [],
+  "files": {
+    "assets/_astro/dm-sans-latin-ext-opsz-italic.DNX9AbKj.woff2": {
+      "bytes": 40840,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "b72f7226650dcbc66e1e6ccdc9e53dc8c66107357eeac2d2a4ca18942c42f360"
+    },
+    "assets/_astro/dm-sans-latin-ext-opsz-normal.oos9povj.woff2": {
+      "bytes": 31292,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "5d18d31d23ada61ebee1d589b11d5da30db9e158f589d5e35221ba2b1a45de54"
+    },
+    "assets/_astro/dm-sans-latin-opsz-italic.C8i6y2Ft.woff2": {
+      "bytes": 76248,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "d5c53a50536536971ea27318a590dbf723a190dd2f608e7a92929a021cc0ebaa"
+    },
+    "assets/_astro/dm-sans-latin-opsz-normal.Bf69Tn_J.woff2": {
+      "bytes": 62724,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+    },
+    "assets/_astro/geist-cyrillic-ext-wght-normal.DjL33-gN.woff2": {
+      "bytes": 7420,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "2317fa4bb293c9c0b110e18315d529235c47a0ddd3338cea3d8c7955e927899e"
+    },
+    "assets/_astro/geist-cyrillic-wght-normal.BEAKL7Jp.woff2": {
+      "bytes": 15084,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "6894439694946a589d157ece003086960a6a4013d74a813dab7602efdb3d8c09"
+    },
+    "assets/_astro/geist-latin-ext-wght-normal.DC-KSUi6.woff2": {
+      "bytes": 16512,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "824f485b5d26e2f2da3c2b236132ece1bc8e4e43373452950bb0e40548b4313f"
+    },
+    "assets/_astro/geist-latin-wght-normal.BgDaEnEv.woff2": {
+      "bytes": 29400,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1"
+    },
+    "assets/_astro/geist-vietnamese-wght-normal.6IgcOCM7.woff2": {
+      "bytes": 8004,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "8fa40e5d248247735eb97a0bd593b8852440430600d6ba01364c31fe0abc1fe1"
+    },
+    "assets/assets/404-mosaic.webp": {
+      "bytes": 403212,
+      "kind": "image",
+      "referencedBy": [
+        "/404"
+      ],
+      "sha256": "9c3522e5cbb10625cf1c4ad4371f98dda02b3853fd29b9001c61697192dfd358"
+    },
+    "assets/assets/arrows.svg": {
+      "bytes": 2199,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "898b496253183645c64d7c30bf0829ddf1e7021911b46401bcef8739f6a126c1"
+    },
+    "assets/assets/author-avatar-3.webp": {
+      "bytes": 58374,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/"
+      ],
+      "sha256": "bb4555a049ee07b294488d63072ad8ed1c3c7217f14d07072a91d1d178ee79b0"
+    },
+    "assets/assets/author-emily.webp": {
+      "bytes": 8572,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/"
+      ],
+      "sha256": "950cbf287c769c9e0a3ee31bf1db7f045034d6a315439bd44d6c073c5046a7d5"
+    },
+    "assets/assets/author-ethan.webp": {
+      "bytes": 6354,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/"
+      ],
+      "sha256": "73bad12c2da94d562096c6d96e2e871f863a49fb4fe2b09c7a1c778650fa6bf7"
+    },
+    "assets/assets/author-marcus.webp": {
+      "bytes": 6354,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/"
+      ],
+      "sha256": "73bad12c2da94d562096c6d96e2e871f863a49fb4fe2b09c7a1c778650fa6bf7"
+    },
+    "assets/assets/author-maya.webp": {
+      "bytes": 7958,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/"
+      ],
+      "sha256": "d829448dc9863992d163cd1f6a96d9798c3576a80eb92a6e8b9dcf83fbecf005"
+    },
+    "assets/assets/avatar-daniel.webp": {
+      "bytes": 6690,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/pricing/"
+      ],
+      "sha256": "d9e5e25ab4fd1841832973f7cb9b4a85fbc261111253ceb807efb094d6b34aad"
+    },
+    "assets/assets/avatar-daniel@2x.webp": {
+      "bytes": 15706,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/pricing/"
+      ],
+      "sha256": "1bc2619974492423df058943f49cec841cbb6f5d5ddc0a67fa64f1e89a287402"
+    },
+    "assets/assets/avatar-emily.webp": {
+      "bytes": 35956,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/pricing/"
+      ],
+      "sha256": "762a69bab0a11bd307a528335260eed5d4bb5377368989deb2f9fe81f9ff0862"
+    },
+    "assets/assets/avatar-james.webp": {
+      "bytes": 7548,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/pricing/",
+        "/workflow-1/"
+      ],
+      "sha256": "0bf8d9f05d30e1b0970a9b46de046a56b3fe9859f738d2acb08c2e5ecf9b55cc"
+    },
+    "assets/assets/avatar-james@2x.webp": {
+      "bytes": 17542,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/pricing/"
+      ],
+      "sha256": "eefebc2e027be0a59a7ebe7aee7cea78ddceb770902adf980ea1f64031c55996"
+    },
+    "assets/assets/avatar-paul.webp": {
+      "bytes": 37936,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/pricing/",
+        "/workflow-3/"
+      ],
+      "sha256": "0505d80fb2549772734b8cbc3fe319c72ddb6aa99ab9ae57c1f4a4ea1981da87"
+    },
+    "assets/assets/avatar-sophie.webp": {
+      "bytes": 6836,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/pricing/",
+        "/workflow-2/"
+      ],
+      "sha256": "9fa124b5ab3b657d1886911f7dce6312c78f75d360b851e056977a4289187964"
+    },
+    "assets/assets/avatar-sophie@2x.webp": {
+      "bytes": 16318,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/pricing/"
+      ],
+      "sha256": "eee3b7d14cd2f23a3bcfd4e053e88dccb3095c821e8290b35e7a71f4bcd69065"
+    },
+    "assets/assets/benefit-1.webp": {
+      "bytes": 96878,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "8931bb9933940e0dc417e10d0de852bca28cc057daab9483e5860ddc414b79df"
+    },
+    "assets/assets/benefit-3.webp": {
+      "bytes": 97514,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "429586987c2e05c293d5cef9c908c4e12bc02f444532c7b043317a687b68abac"
+    },
+    "assets/assets/benefit-4.webp": {
+      "bytes": 102414,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "33e14a7599bb8e79243559e94ac4a0308802805df1c9dc700c4fd5d12c383081"
+    },
+    "assets/assets/canyon.webp": {
+      "bytes": 341116,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "cb4e18f9c36060ad3b58a9a42fdb7f9306e359c091aff18b54537b02e35a010f"
+    },
+    "assets/assets/contact-clouds.webp": {
+      "bytes": 233248,
+      "kind": "image",
+      "referencedBy": [
+        "/contact/"
+      ],
+      "sha256": "a64167b6465687ca3f2534bfc0f4a3e51b008d8bb8e6b3ed00fd3eba8c9c5b24"
+    },
+    "assets/assets/cta-sunset.webp": {
+      "bytes": 256208,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/blog/",
+        "/contact/",
+        "/pricing/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "4907ad681e03f389f48fd86f096b7a03cb293f385e29b1760e67334bc6745f33"
+    },
+    "assets/assets/faq-mosaic.webp": {
+      "bytes": 742,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/contact/",
+        "/pricing/"
+      ],
+      "sha256": "ef4401100f3cf5ed935e9ad166057d7841403731e6c03eb1f01453c8525f5755"
+    },
+    "assets/assets/favicon.png": {
+      "bytes": 734,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "651baf841447d64791197be51c109265ac66e9333cb4dc7dba2c360f1b56e963"
+    },
+    "assets/assets/footer-mosaic.webp": {
+      "bytes": 896,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "67523232a799fe985aa8bf8bfa7fb4035801ef41bc4f9be4367162f9579c668c"
+    },
+    "assets/assets/hero.webp": {
+      "bytes": 248012,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "4de5f1e0b5cc10acb9943e121fed8bee989fd2c31451031172c895230bd4f0ca"
+    },
+    "assets/assets/icons/gcal.svg": {
+      "bytes": 11495,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "b407db4037a83cf351cb04266944f1aeac18d7bb8e24b78c55e7709969a6ca12"
+    },
+    "assets/assets/icons/linear.svg": {
+      "bytes": 2870,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "8723b596469d7276807ee24de9dcdb2590d352a4ba96632596db33f208972fb9"
+    },
+    "assets/assets/icons/loom.svg": {
+      "bytes": 1302,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "b8659dae10387ab7b3a4cbc00b8fbc5f9989cb60bc34761a491003cf3fedc121"
+    },
+    "assets/assets/icons/notion.svg": {
+      "bytes": 3912,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "0279e09aa5d2a525715d7c044a1565bf855c5fade8c66e3313db30bc5302ef81"
+    },
+    "assets/assets/icons/onenote.svg": {
+      "bytes": 3015,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "7a62a10f58fe5fb77fd9032839f44ea9bf13ff86996c3e7e47f09dba81724a55"
+    },
+    "assets/assets/icons/slack.svg": {
+      "bytes": 3174,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "41b1204456bedbe8e69a75ce4fb5e7b0736f8e2c50dc7e791d7647150b5527e0"
+    },
+    "assets/assets/icons/trello.svg": {
+      "bytes": 1082,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "d1eb2df98b0669e6e837e765244065720c3aca27c66b583b720be70f4c7e1ea6"
+    },
+    "assets/assets/icons/zapier.svg": {
+      "bytes": 1009,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "8f5f2ac571a695eb64753a6849f6009c09aa27938d27067a51612929b76d3528"
+    },
+    "assets/assets/logo-bloopglow-mark-d.svg": {
+      "bytes": 2181,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "0c74c076dcd6509b15b8582e239b0095d8d2818e131b783891ae4ab0f53765cf"
+    },
+    "assets/assets/logo-bloopglow-mark-h.svg": {
+      "bytes": 2181,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "5ce5ed2ea5648edb748a1c1969943829007f4f9d684fa3e61722dd6a9dddd849"
+    },
+    "assets/assets/logo-bloopglow-type-d.svg": {
+      "bytes": 15163,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "0cf2f2fe74b13ca1d2fa825493072209ca38237e5dc302843e2f2748f42124d6"
+    },
+    "assets/assets/logo-bloopglow-type-h.svg": {
+      "bytes": 15163,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "a1cc31302b4e7416f86be642bce33088e86787b9395fd86e2568543d6a9b6d8f"
+    },
+    "assets/assets/logo-cloudplex-mark-d.svg": {
+      "bytes": 1337,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "525986828187e58e4bb484e846be523975bda939daa4f75ab93f028195e3f617"
+    },
+    "assets/assets/logo-cloudplex-mark-h.svg": {
+      "bytes": 1337,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "9ae0a11a105ec080767d3b850abdf20451feee9cc714eac3ed653718ee96fd3e"
+    },
+    "assets/assets/logo-cloudplex-type-d.svg": {
+      "bytes": 7746,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "5273a5a0d8ca6edd01166a01f05ccf1ed4b140fbe953ec75c7ba147c5e59cd52"
+    },
+    "assets/assets/logo-cloudplex-type-h.svg": {
+      "bytes": 7746,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "4d609de6e407d5ea3995cffcfa4e5f6111da0a6be336d77a33eb89460465da1c"
+    },
+    "assets/assets/logo-junotwig-d.svg": {
+      "bytes": 5647,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "93b567f38331a5de1fd12de4512996977cc98d997b7a64713255f7986feb50a0"
+    },
+    "assets/assets/logo-junotwig-h.svg": {
+      "bytes": 5878,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "591871f8ce9a69f8f1a32d7feb02be58e1a816c4fbfc7b7185136b88fedbb201"
+    },
+    "assets/assets/logo-tytotone-mark-d.svg": {
+      "bytes": 2007,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "4c213132a9d0401ca3e03803ff345fcf3fe793f4093bda1f22c51cf609ffa5f5"
+    },
+    "assets/assets/logo-tytotone-mark-h.svg": {
+      "bytes": 2007,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "00e37f15d6936a5f367851f121d1173f70447fd737408fa5da655fedff35803f"
+    },
+    "assets/assets/logo-tytotone-type-d.svg": {
+      "bytes": 4858,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "fa3a40d0394cf46f03b295cc0a7570b6007148755ca4a278c66e54e9c77a33a9"
+    },
+    "assets/assets/logo-tytotone-type-h.svg": {
+      "bytes": 4858,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "e1c180da67204286b674db9eb4f6e8832b40fbc6eb600e7a126205801c44fdac"
+    },
+    "assets/assets/logo-zingzap-mark-d.svg": {
+      "bytes": 1530,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "f5ae0739466200873f8b97565efecc0a5e752b32fecbc95d0595e353282a6970"
+    },
+    "assets/assets/logo-zingzap-mark-h.svg": {
+      "bytes": 1762,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "cc76983d359ccb8d23c04cc7080ea47786054a58c97d8d2754455ec6425f6229"
+    },
+    "assets/assets/logo-zingzap-type-d.svg": {
+      "bytes": 5854,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "75a353dcc4cce41a9de77d5aed176dbcd871411dda73b910fc60c11e0e0f586b"
+    },
+    "assets/assets/logo-zingzap-type-h.svg": {
+      "bytes": 5854,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/"
+      ],
+      "sha256": "8323d9def9eda6c4d2c8949cd0894ad9ac98b489ab9bacfc52fee3f1769281be"
+    },
+    "assets/assets/mock-0.webp": {
+      "bytes": 35096,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "3783565da4815089a967b263d7bd4261b2e29e079d63de8d26c75478aa177c82"
+    },
+    "assets/assets/mock-0@2x.webp": {
+      "bytes": 35096,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "3783565da4815089a967b263d7bd4261b2e29e079d63de8d26c75478aa177c82"
+    },
+    "assets/assets/mock-1.webp": {
+      "bytes": 40564,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "7c71c07108ca69fdffc45e1b775dd8f49681a113ae0abf00604cce4e65203551"
+    },
+    "assets/assets/mock-1@2x.webp": {
+      "bytes": 40564,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "7c71c07108ca69fdffc45e1b775dd8f49681a113ae0abf00604cce4e65203551"
+    },
+    "assets/assets/mock-2.webp": {
+      "bytes": 38158,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "8f4723583df0f313add7226643f5ec87bbf106ee23e725efa973c228fb12db20"
+    },
+    "assets/assets/mock-2@2x.webp": {
+      "bytes": 38158,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "8f4723583df0f313add7226643f5ec87bbf106ee23e725efa973c228fb12db20"
+    },
+    "assets/assets/mock-3.webp": {
+      "bytes": 34832,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "d63f8052bec03195bf859d989ee965f118933cac860c7f0b00f1693499cdd684"
+    },
+    "assets/assets/mock-3@2x.webp": {
+      "bytes": 34832,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "d63f8052bec03195bf859d989ee965f118933cac860c7f0b00f1693499cdd684"
+    },
+    "assets/assets/mosaic-a.webp": {
+      "bytes": 360,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "821eab8aed5eae68ef9887e8dea273e1a334b6d83cd1c80589c522b4af7d9d38"
+    },
+    "assets/assets/mosaic-b.webp": {
+      "bytes": 608,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "080723f6612d8d4b11541664b695e4fd9385296bf8082ee8e4da14c52110ddd0"
+    },
+    "assets/assets/mosaic-c.webp": {
+      "bytes": 516,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "a6b20f3cf36c0cbf8ff3d1066c01292ba056cc38dfadfe19c6d588d21ef4876a"
+    },
+    "assets/assets/mosaic-d.webp": {
+      "bytes": 504,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "715cdedf5302a77e9725f44447fcaba615cf8f98e00263e9a9e67d7523888ece"
+    },
+    "assets/assets/parley-logo.webp": {
+      "bytes": 988,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "93f92a0b3ef46ab242502196d3151247f6bbf36be43fec9742613f1fd86dfbd4"
+    },
+    "assets/assets/parleys-plan.webp": {
+      "bytes": 99166,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "45390112329d00c533f90de668fb7de2793826de09168dab033ee1ac0afb91bf"
+    },
+    "assets/assets/post-agent-memory.webp": {
+      "bytes": 9348,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/"
+      ],
+      "sha256": "951e6faa1a13f7c3babb7e110021e66313d4d0ea658167cdca6cb439007aa340"
+    },
+    "assets/assets/post-agent-wrong.webp": {
+      "bytes": 509430,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/"
+      ],
+      "sha256": "cb5fe8a759d02aae5228e40728a82085a886ef3d02ad71f382931360e9ce9a99"
+    },
+    "assets/assets/post-agentic-shift.webp": {
+      "bytes": 350388,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/"
+      ],
+      "sha256": "a7d7759e8b97d7a859a91992739e5c3556a8ad54d25803b28227e68f22f3bff4"
+    },
+    "assets/assets/post-customer-requests.webp": {
+      "bytes": 350216,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/managing-customer-requests-with-parley-agents/"
+      ],
+      "sha256": "3b91d8cc2987201523604ff19cbad9cabf2f004975616a972a0b0afefb36263e"
+    },
+    "assets/assets/post-escalation.webp": {
+      "bytes": 552860,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/"
+      ],
+      "sha256": "20da6972cba85f4b7efe6abae60ae34e63c32e2365d9e35bd3448374f66103f6"
+    },
+    "assets/assets/post-minimal-agent.webp": {
+      "bytes": 374074,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/"
+      ],
+      "sha256": "86fda879a56a2dc4225ea6e8d529648bb1f6c97644b7f00afd62bfd3debb15b1"
+    },
+    "assets/assets/post-onboarding.webp": {
+      "bytes": 417274,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/managing-customer-requests-with-parley-agents/"
+      ],
+      "sha256": "77c357f62212ee04c52b012f0eae84d051a167f98f36b48e293afbe32caa8567"
+    },
+    "assets/assets/post-parley-2.webp": {
+      "bytes": 531900,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/"
+      ],
+      "sha256": "3b5be5b7655c5ceab15b7b03c603ae33ae784ef2fc3e2d386350ac2725043ed1"
+    },
+    "assets/assets/post-routing-layer.webp": {
+      "bytes": 90024,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/"
+      ],
+      "sha256": "7021da2618cd37e15ee1adecea22932255e24e90de6de395b76a8d4fc3dcce83"
+    },
+    "assets/assets/post-smaller-models.webp": {
+      "bytes": 464146,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/"
+      ],
+      "sha256": "c387eeab6b991fea6936f59bcc2689ee843ad8fcf8066401eef9b5243a9141a4"
+    },
+    "assets/assets/pro-cloud.webp": {
+      "bytes": 164320,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "a8457b111a30d9a63d4524794632a381f3da1de97c5e77a00c222a7f460a56b4"
+    },
+    "assets/assets/tcard-cloud.webp": {
+      "bytes": 10416,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/thank-you/",
+        "/waitlist/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "8c42c32b7c31c3056601571fc2a3921441dbc682a2b319d452360295a2364a65"
+    },
+    "assets/assets/waitlist-app.webp": {
+      "bytes": 364868,
+      "kind": "image",
+      "referencedBy": [
+        "/thank-you/",
+        "/waitlist/"
+      ],
+      "sha256": "dae8ec6a854e3753f17129932587cff6465d20287d0a6b5c476d543419b9cc75"
+    },
+    "assets/assets/waitlist-avatar-1.webp": {
+      "bytes": 115908,
+      "kind": "image",
+      "referencedBy": [
+        "/waitlist/"
+      ],
+      "sha256": "d36f97956f80aa489dd90f2cc3f31635b69bd076ecab81d0dd7ef933a7acf9b8"
+    },
+    "assets/assets/waitlist-avatar-2.webp": {
+      "bytes": 129170,
+      "kind": "image",
+      "referencedBy": [
+        "/waitlist/"
+      ],
+      "sha256": "6b4c498b0372e636b399f9e124e90371bfdb293fc43ef7135b00bec53d5f107c"
+    },
+    "assets/assets/waitlist-avatar-3.webp": {
+      "bytes": 127724,
+      "kind": "image",
+      "referencedBy": [
+        "/waitlist/"
+      ],
+      "sha256": "9c0cec500c4e25ee93b63091a3100039ef28275114a8505661b46f4e0fa36d43"
+    },
+    "assets/assets/watermark.webp": {
+      "bytes": 52658,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+        "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+        "/blog/how-smaller-models-yield-better-results/",
+        "/blog/how-we-built-real-time-agent-memory/",
+        "/blog/managing-customer-requests-with-parley-agents/",
+        "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+        "/blog/parley-2.0-meet-the-new-agent-builder/",
+        "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+        "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+        "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+        "/contact/",
+        "/pricing/",
+        "/terms-conditions/",
+        "/workflow-1/",
+        "/workflow-2/",
+        "/workflow-3/",
+        "/workflows/"
+      ],
+      "sha256": "9cd6fac5715b42f44f86571f36f93a404f275e52e042ea9b7f56b281304347ab"
+    },
+    "assets/assets/wf-describe.webp": {
+      "bytes": 338436,
+      "kind": "image",
+      "referencedBy": [
+        "/workflows/"
+      ],
+      "sha256": "a178888a94e94ac178727d62952b03d0ef868125bad49b6f7da47fc064cb50b4"
+    },
+    "assets/assets/wf-hero.webp": {
+      "bytes": 178630,
+      "kind": "image",
+      "referencedBy": [
+        "/workflows/"
+      ],
+      "sha256": "32dbde58c05b466b457f5b808dc5ec4cab92514dfb6648b670a6cc0236b1abe4"
+    },
+    "assets/assets/wf-mosaic.webp": {
+      "bytes": 1156,
+      "kind": "image",
+      "referencedBy": [
+        "/workflows/"
+      ],
+      "sha256": "05f603077b3631c19e90f13416a43a17cecee7b271c0ba390051a6cbcb07eec4"
+    },
+    "assets/assets/wf1-customers.webp": {
+      "bytes": 300830,
+      "kind": "image",
+      "referencedBy": [
+        "/workflow-1/"
+      ],
+      "sha256": "33b41667357213ef9cee0ad81fc167dfe563a835aa811c0d3ea1e6890dd3752b"
+    },
+    "assets/assets/wf1-hero.webp": {
+      "bytes": 59712,
+      "kind": "image",
+      "referencedBy": [
+        "/workflow-1/"
+      ],
+      "sha256": "61306a029704c46c7986d553e3e25205c25d0860567e7454dfa224702a7740a1"
+    },
+    "assets/assets/wf2-hero.webp": {
+      "bytes": 65864,
+      "kind": "image",
+      "referencedBy": [
+        "/workflow-2/"
+      ],
+      "sha256": "3ebe5ae504a6e908ce140638fb0ea62e7b78baa158d008927a4eabc61a269032"
+    },
+    "assets/assets/wf2-prompt.webp": {
+      "bytes": 288568,
+      "kind": "image",
+      "referencedBy": [
+        "/workflow-2/"
+      ],
+      "sha256": "129859cd2f337cf183e6ec60426c00c539520e4355832238673f0a6890da493f"
+    },
+    "assets/assets/wf3-draft.webp": {
+      "bytes": 321544,
+      "kind": "image",
+      "referencedBy": [
+        "/workflow-3/"
+      ],
+      "sha256": "6093edd41e3d39a88703948a35d7d3a2e15c0576945b743f862f9cc52b45e21d"
+    },
+    "assets/assets/wf3-hero.webp": {
+      "bytes": 61326,
+      "kind": "image",
+      "referencedBy": [
+        "/workflow-3/"
+      ],
+      "sha256": "a342da7aaaf8554704f6fea837776e0114e7bb7df0b3557c2db7a818fb0099c4"
+    }
+  },
+  "skipped": [
+    {
+      "path": "assets/og-image.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/404"
+    },
+    {
+      "path": "assets/post-agent-memory.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/how-we-built-real-time-agent-memory/"
+    },
+    {
+      "path": "assets/post-agent-wrong.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/"
+    },
+    {
+      "path": "assets/post-agentic-shift.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/"
+    },
+    {
+      "path": "assets/post-customer-requests.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/managing-customer-requests-with-parley-agents/"
+    },
+    {
+      "path": "assets/post-escalation.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/"
+    },
+    {
+      "path": "assets/post-minimal-agent.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/"
+    },
+    {
+      "path": "assets/post-onboarding.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/"
+    },
+    {
+      "path": "assets/post-parley-2.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/parley-2.0-meet-the-new-agent-builder/"
+    },
+    {
+      "path": "assets/post-routing-layer.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/"
+    },
+    {
+      "path": "assets/post-smaller-models.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/how-smaller-models-yield-better-results/"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Odera's send row (upstream .send.full): the filled slanted button; back/next for multi-step forms.</f:comment>
+<div class="send full">
+    <f:if condition="{form.previousEnabledPage}">
+        <f:form.button property="__currentPage" value="{form.previousEnabledPage.index}" formnovalidate="formnovalidate" class="sl">{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'previousButtonLabel')}</f:form.button>
+    </f:if>
+    <f:if condition="{form.nextEnabledPage}">
+        <f:then>
+            <f:form.button property="__currentPage" value="{form.nextEnabledPage.index}" class="sl fill">{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'nextButtonLabel')}</f:form.button>
+        </f:then>
+        <f:else>
+            <f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="sl fill"><span>{formvh:translateElementProperty(element: form, renderingOptionProperty: 'submitButtonLabel')}</span></f:form.button>
+        </f:else>
+    </f:if>
+</div>
+</html>

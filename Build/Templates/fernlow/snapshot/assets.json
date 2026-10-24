@@ -1,0 +1,315 @@
+{
+  "aliases": {},
+  "external": [
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "preconnect"
+      ],
+      "url": "https://fonts.googleapis.com/"
+    },
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "css"
+      ],
+      "url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Lexend:wght@300..700&display=swap"
+    },
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "preconnect"
+      ],
+      "url": "https://fonts.gstatic.com/"
+    }
+  ],
+  "files": {
+    "assets/img/anxiety.webp": {
+      "bytes": 182488,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "03ae10e43afc1d79c9502846bdd044eaa7559f89b678f220d9ce3f4c60bc62e1"
+    },
+    "assets/img/couples.webp": {
+      "bytes": 115822,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "a05f96e50e1d7f7eaa0d7fbcd8495e18f9001c57147ac1fd050d5550bb59d079"
+    },
+    "assets/img/door.webp": {
+      "bytes": 225804,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "a4101f96fe62bc62f0f8efa1441e583cb7e7ea439320434209ae36c6c27c4889"
+    },
+    "assets/img/hero.webp": {
+      "bytes": 170506,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "f2ed25aab8c2ea90764124a3a2378d806d0b1b8abb65a66252ef762a36503838"
+    },
+    "assets/img/individual.webp": {
+      "bytes": 126886,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "7a7eb384c66fbc0f2f1414c76c4c89699e710e1bae033cfad4e2de05f99b5469"
+    },
+    "assets/img/nook.webp": {
+      "bytes": 161572,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "b410ba75c2c59feb0e5b0d30ea7cd383c2d349146cd9899f1f74112d9d2b770e"
+    },
+    "assets/img/online.webp": {
+      "bytes": 99858,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "3ba08aa4bf93b3953d2bb58cc7239492c83998bf66087247d7b0ac2139ac4a0e"
+    },
+    "assets/img/tea.webp": {
+      "bytes": 103178,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "e324967aa5d9ff88b6bdb98e9e507e03d637fa0e2cc599a61671828449616f2d"
+    },
+    "assets/img/team-ivo.webp": {
+      "bytes": 94712,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "3531abd2b34e518e5ebf7899bfef3e06864dd570ae26ee916b6b4b77bd48ab5f"
+    },
+    "assets/img/team-nadia.webp": {
+      "bytes": 68438,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "9509381669f20cc3b325a9587e0bb389959ec83111b5a336b680803b35eaf469"
+    },
+    "assets/img/team-ruth.webp": {
+      "bytes": 102676,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "dfa45ffadb70ffac24519a6973a84634db11a1a473f9cbc30aa8c8cbd4728c04"
+    },
+    "assets/img/team-tomas.webp": {
+      "bytes": 72888,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "a0e60cc89ad16a3b48ae5044dab1fed0ad5b54f3df939c68cf5ead509b6fd6d4"
+    },
+    "extras/fernlow-astro/LICENSE": {
+      "bytes": 1065,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "aa02160885be78cab8e6b68faa1578c24006070f728b7c81dbe619226585eca4"
+    },
+    "extras/fernlow-astro/README.md": {
+      "bytes": 1376,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "ad108a0993de52800cd2fe34970da4245412fccd93dc7b8b7c8bcf3291186dbe"
+    },
+    "extras/fernlow-astro/package.json": {
+      "bytes": 261,
+      "kind": "json",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "f6bb838084f7fcb37710fa90b4f62d4d9ea9e37c5c5b5e3a789cc30f52cc2765"
+    },
+    "extras/fernlow-astro/public/fonts/OFL-BricolageGrotesque.txt": {
+      "bytes": 4403,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba"
+    },
+    "extras/fernlow-astro/public/fonts/OFL-Lexend.txt": {
+      "bytes": 4436,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd"
+    },
+    "extras/fernlow-astro/public/fonts/bricolage-grotesque-normal-400-800-100-latin-ext.woff2": {
+      "bytes": 30636,
+      "kind": "font",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "1d04719f1325400ea4267e630dba29b02af87eb094d7d71d2e4d80a05479d07a"
+    },
+    "extras/fernlow-astro/public/fonts/bricolage-grotesque-normal-400-800-100-latin.woff2": {
+      "bytes": 76868,
+      "kind": "font",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "85f55a58a31e61a2e19e8bb25fed503181bf2a6b4cab76c589992cfaac377447"
+    },
+    "extras/fernlow-astro/public/fonts/lexend-normal-300-700-latin-ext.woff2": {
+      "bytes": 34548,
+      "kind": "font",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "368c86e96b024720e4a7910af4bc4447d8b5f011bbb894c357dc02c3ca282d89"
+    },
+    "extras/fernlow-astro/public/fonts/lexend-normal-300-700-latin.woff2": {
+      "bytes": 39692,
+      "kind": "font",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "1ec8f6ee2750554b4bc59ff0b507d316a82a7ba37e0e5bebc41d3bd9b9faad46"
+    },
+    "extras/fernlow-astro/public/site.css": {
+      "bytes": 37467,
+      "kind": "css",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "261019e2ff80bbb04ecb0898e5de98e12926b109dd040c80b0065fccbc1ed208"
+    },
+    "extras/fernlow-astro/src/components/SectionBook.astro": {
+      "bytes": 5388,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "aee057996fee515ce1b8d0c0749e5e8aaa8c616fc764b5250ec8b52898495992"
+    },
+    "extras/fernlow-astro/src/components/SectionCurtain.astro": {
+      "bytes": 3898,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "8ec24b4a36f81f0c5b907a13a7e6035d2a647bf58d21c944f3fdf408833868a0"
+    },
+    "extras/fernlow-astro/src/components/SectionFaq.astro": {
+      "bytes": 878,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "1568af2a2344a5f3f2ebfc4c0b8f24824c11629ded0449fbcf9e5a32c2be6674"
+    },
+    "extras/fernlow-astro/src/components/SectionFees.astro": {
+      "bytes": 1385,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "a8983bf3229123ca616334c3e44603b7cdbe51d2704cc82c691e76826617461f"
+    },
+    "extras/fernlow-astro/src/components/SectionFooter.astro": {
+      "bytes": 1925,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "2ea43111a028fea3d789818574de33c5f2d2703c7c1aae956ee93fda2275542b"
+    },
+    "extras/fernlow-astro/src/components/SectionHeader.astro": {
+      "bytes": 4313,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "036163ffe19008ff70f8488634415838b425392b5cd8a9a9416541a862152d3b"
+    },
+    "extras/fernlow-astro/src/components/SectionHelp.astro": {
+      "bytes": 3198,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "0fe27dfd2d17460fcc10902a17ffb85028c077bc75359afac0b406e704fed504"
+    },
+    "extras/fernlow-astro/src/components/SectionHow.astro": {
+      "bytes": 3464,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "185135b5bfdffffd5f1dd4c10d9ba429b5bd81515134a0f700fd9247f54ff107"
+    },
+    "extras/fernlow-astro/src/components/SectionReviews.astro": {
+      "bytes": 1410,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "816084b4c454cafb106378e85ab998dfd86f3e12cc2fe19b15f58a7b6a3dfdac"
+    },
+    "extras/fernlow-astro/src/components/SectionTeam.astro": {
+      "bytes": 1692,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "e520d38d4f5d5763791d8225c864337251c118c244c9933b0418dd2164f185a4"
+    },
+    "extras/fernlow-astro/src/content.json": {
+      "bytes": 14322,
+      "kind": "json",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "fd196b4e89907c3ab692e29cd7770305d764932bc915f53b6b29afd0a7324d6c"
+    },
+    "extras/fernlow-astro/src/layouts/Base.astro": {
+      "bytes": 502,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "00aed99cb2f496877759d996ae5d59afd7abf88f7624c7492d9fe5f6c32baba8"
+    },
+    "extras/fernlow-astro/src/pages/index.astro": {
+      "bytes": 864,
+      "kind": "other",
+      "referencedBy": [
+        "extra:fernlow-astro"
+      ],
+      "sha256": "db7b7eb5d1fdf596d0ee2c671e32edbfaeaf15177d10d62f5080cc6fe2001117"
+    }
+  },
+  "skipped": []
+}

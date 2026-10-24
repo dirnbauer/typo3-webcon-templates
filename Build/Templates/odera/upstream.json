@@ -1,0 +1,42 @@
+{
+  "slug": "odera",
+  "theme": "Odera",
+  "family": "formgong-html",
+  "repo": "https://github.com/formgong/odera-template",
+  "ref": "v1.1.0",
+  "commit": "4c14c0d995250348f0c07b6b7e73e676dc2e529c",
+  "licence": "MIT",
+  "demoUrl": "https://odera.formgong.com",
+  "siteOrigins": [
+    "https://odera.formgong.com"
+  ],
+  "build": null,
+  "outputDir": ".",
+  "routes": {
+    "include": [
+      "index.html"
+    ],
+    "exclude": []
+  },
+  "content": [],
+  "extras": [
+    {
+      "name": "odera-astro",
+      "url": "https://downloads.formgong.com/formgong-templates/odera-1.0.0/odera-astro.zip",
+      "sha256": "d4d2706855699fdc75c9ac29b858505850c683c3b6d50839d038ecaf615b6de4",
+      "take": [
+        "public/fonts/**",
+        "public/site.css",
+        "src/**",
+        "package.json",
+        "README.md",
+        "LICENSE"
+      ],
+      "skip": [],
+      "why": "Official Astro variant of the same template (v1.0.0): self-hosted woff2 fonts with OFL texts, content.json and the section components that mark the section boundaries. The HTML repo stays the markup authority."
+    }
+  ],
+  "notes": "Plain HTML one-pager (index.html, inline CSS + JS, img/*.webp). v1.1.0 changed only the approach section; the Astro zip is v1.0.0, so its content.json predates that change. Google Fonts link in the HTML; fonts come from the zip.",
+  "licenceFiles": [],
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

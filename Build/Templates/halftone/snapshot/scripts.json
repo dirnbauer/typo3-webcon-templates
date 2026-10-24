@@ -1,0 +1,586 @@
+{
+  "bundles": [],
+  "note": "JavaScript is never copied into the snapshot (contract §6/§10). Names are kept for reference only.",
+  "routes": {
+    "/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/404": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/colophon/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/land/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/land/bois-raquet-in-december/": [
+      {
+        "bytes": 1124,
+        "kind": "inline",
+        "sha256": "7b6c72e06f555f22525f4b36ba7f4a3951bc8e93bdad370a7e88dced3f5f3294",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/land/stratford-1935/": [
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "7f261dcf836a4000b361ea58013e43c354710c7bfc1565d05c06645d0537f047",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/land/the-ridge-at-khongoryn-els/": [
+      {
+        "bytes": 1154,
+        "kind": "inline",
+        "sha256": "26fa3b1a486a1d53eb29521531930721acfbc332bfbfb979c3791bd6217c199f",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/land/the-roots-of-a-coast/": [
+      {
+        "bytes": 1122,
+        "kind": "inline",
+        "sha256": "5b413c6f8f229ec45fea75baf2c92c17aa7059b5c3cc5d62500790006d2c335e",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/ports/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/ports/2/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/ports/a-ship-that-unloads-itself/": [
+      {
+        "bytes": 1175,
+        "kind": "inline",
+        "sha256": "7f88981dc0a8feec8e341be2e1d452c43adb4a89758326fa522c4994669ab80f",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/ports/lightning-over-the-mole/": [
+      {
+        "bytes": 1173,
+        "kind": "inline",
+        "sha256": "04305c3278b06c1b2274644e88db163fb4b84601700153d1d83fbe6126f79aa5",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/ports/the-cranes-at-kieldrecht/": [
+      {
+        "bytes": 1216,
+        "kind": "inline",
+        "sha256": "466eeb5fdb514071d190a7c6e8fae812ba5a7918b6f850595789f37c8b46c056",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/ports/the-lion-and-the-lighthouse/": [
+      {
+        "bytes": 1156,
+        "kind": "inline",
+        "sha256": "5df198879390e2b0d53df5321a5fe5a74612504fd323a454bb98891662fb5b91",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/ports/the-platform-built-at-home/": [
+      {
+        "bytes": 1237,
+        "kind": "inline",
+        "sha256": "7f9a6c13e56856957e7b86d367b33b582e53d3c71680deda5afabf9ff8714d6d",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/power/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/power/2/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/power/seven-hundred-and-fifty-kilovolts/": [
+      {
+        "bytes": 1213,
+        "kind": "inline",
+        "sha256": "5c816ae73cb23640748d3d95f2af4e8af8eb1a5ac43ce2c7ceaab14ef76609c4",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/power/the-line-past-doel/": [
+      {
+        "bytes": 1146,
+        "kind": "inline",
+        "sha256": "2c19c125c45e40cac51fada81d336fc98fd1fd427435738a1d597266534aefe8",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/power/the-turbine-hall-at-kachlet/": [
+      {
+        "bytes": 1219,
+        "kind": "inline",
+        "sha256": "e67915fbbb9a94c15a04bc868ec859db17743d7998a42307b0cda42255e257bb",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/power/the-water-that-cools-it/": [
+      {
+        "bytes": 1142,
+        "kind": "inline",
+        "sha256": "98690cc7079caa928468ea6ce6c4db4892d7c93931c42f173277abc806633c85",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/power/the-windmill-and-the-tower/": [
+      {
+        "bytes": 1132,
+        "kind": "inline",
+        "sha256": "64292f65cbe40c10b1e568c1060106405570d824983ef07fa75c76422a598b35",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/transit/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/transit/2/": [
+      {
+        "bytes": 320,
+        "kind": "inline",
+        "sha256": "7339ca50e6719266a6844cc9c2b853c18e0db0c845cb4c256b33c28d6cf49152",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/transit/flinders-street-1927/": [
+      {
+        "bytes": 1181,
+        "kind": "inline",
+        "sha256": "9b74e8bc4efae21679bc2d2ad07281393ef5c88bcf5efcbd42c4bac1aee6de42",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/transit/kreiensen-1963/": [
+      {
+        "bytes": 1157,
+        "kind": "inline",
+        "sha256": "fad1232553c057ee0fde7aaee747198580a9c7eaa2247fe00861d46d8defdb41",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/transit/one-island-two-directions/": [
+      {
+        "bytes": 1190,
+        "kind": "inline",
+        "sha256": "44fa12ca49ee68272f8c58b9d6364fdef1ae535840900a1e57c8be94b5a1e67f",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/transit/the-catamaran-at-panormitis/": [
+      {
+        "bytes": 1174,
+        "kind": "inline",
+        "sha256": "008368c7901340facacac076a0af5ab2ad733899522247b6118929d1fa0762c7",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ],
+    "/transit/the-spiral-at-brusio/": [
+      {
+        "bytes": 1191,
+        "kind": "inline",
+        "sha256": "209c746c51e13b72a6efe5d2cee4636f2b442ee9ff457658d7125daec7fc6c2a",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "37d8271dd8b29cddf8f4f1171551f318cc38e815b5d161014164ff1e03f677bc",
+        "type": ""
+      },
+      {
+        "bytes": 537,
+        "kind": "inline",
+        "sha256": "17ddc0a2d151c5f52d02d3a8bb24cd58da460b3bbe6e8507bee831abbb502993",
+        "type": "module"
+      }
+    ]
+  }
+}

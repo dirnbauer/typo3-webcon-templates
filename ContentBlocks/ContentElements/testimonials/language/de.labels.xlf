@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Testimonials</source>
+        <target>Stimmen</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders quotes from clients or readers with name, role, optional portrait and rating, as a band, a slider, a marquee or a single pull quote. Use it for: reviews, kind words, press quotes.</source>
+        <target>Rendert Zitate von Kund:innen oder Lesenden mit Name, Rolle, optionalem Porträt und Bewertung, als Band, Slider, Laufband oder einzelnes Zitat. Einsetzen für: Bewertungen, freundliche Worte, Pressezitate.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.testimonials_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Quotes</source>
+        <target>Zitate</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment state="final">
+        <source>Quote</source>
+        <target>Zitat</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Name</source>
+        <target>Name</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.accent.label">
+      <segment state="final">
+        <source>Role or context</source>
+        <target>Rolle oder Kontext</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.value.label">
+      <segment state="final">
+        <source>Rating (1 to 5)</source>
+        <target>Bewertung (1 bis 5)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment state="final">
+        <source>Portrait</source>
+        <target>Porträt</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

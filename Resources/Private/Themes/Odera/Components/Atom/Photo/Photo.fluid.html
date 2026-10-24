@@ -1,0 +1,19 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Image box (upstream .ph: a coloured box that holds the space; the image covers it). class is
+    the box's class list ("ph", "ph bw" for the black-and-white portraits, "tx-media ph" …);
+    the default slot renders inside the box after the image (frames, labels). The image itself is
+    Atom/Picture (srcset + sizes: pass the width the box gets in the layout); decorative writes
+    alt=""; priority loads the first screen's photo eagerly with fetchpriority=high.
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="class" type="string" optional="{true}" default="ph" />
+<f:argument name="maxWidth" type="int" optional="{true}" default="1600" />
+<f:argument name="sizes" type="string" optional="{true}" default="100vw" />
+<f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<div class="{class}">
+    <odera:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" />
+    <f:slot />
+</div>
+</html>

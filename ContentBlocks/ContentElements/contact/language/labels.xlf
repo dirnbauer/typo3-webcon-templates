@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Contact</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site&apos;s forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.contact_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Headline</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment>
+        <source>Lead</source>
+      </segment>
+    </unit>
+    <unit id="bodytext.label">
+      <segment>
+        <source>Text</source>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment>
+        <source>Image</source>
+      </segment>
+    </unit>
+    <unit id="address.label">
+      <segment>
+        <source>Address</source>
+      </segment>
+    </unit>
+    <unit id="palettes.contact_actions.label">
+      <segment>
+        <source>Buttons</source>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment>
+        <source>Button label</source>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment>
+        <source>Button link</source>
+      </segment>
+    </unit>
+    <unit id="webcon_facts.label">
+      <segment>
+        <source>Contact details</source>
+      </segment>
+    </unit>
+    <unit id="records.label">
+      <segment>
+        <source>Form</source>
+      </segment>
+    </unit>
+    <unit id="records.description">
+      <segment>
+        <source>A Form element from this site&apos;s data folder. Only Form elements are rendered; leave it empty for a section without a form.</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

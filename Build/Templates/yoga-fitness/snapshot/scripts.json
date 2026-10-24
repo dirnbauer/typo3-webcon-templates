@@ -1,0 +1,290 @@
+{
+  "bundles": [],
+  "note": "JavaScript is never copied into the snapshot (contract §6/§10). Names are kept for reference only.",
+  "routes": {
+    "/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 255,
+        "kind": "inline",
+        "sha256": "aa19c596520731f0be6bcd0bc3b6bb3ebb8ed659e5ab3f723072ff0af5a7c0ed",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 846,
+        "kind": "inline",
+        "sha256": "221e8ecc85bbaa9eb3d53072aaaca19f58a543d8b58166ec12b1ec80a1dbdc9c",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      },
+      {
+        "bytes": 1005,
+        "kind": "inline",
+        "sha256": "ad18b76b1e77f6774d1ad2a647d829266e33b3314a742d1da676a890d905eb8e",
+        "type": "module"
+      },
+      {
+        "bytes": 785,
+        "kind": "inline",
+        "sha256": "a17cdb975217a11b74db69fc5c0caf2847b40e0b587e7e9c2e5d02bdd4fd99b2",
+        "type": "module"
+      },
+      {
+        "bytes": 890,
+        "kind": "inline",
+        "sha256": "38b7ee8416f49b027fb38281d784537637ee53d779302b00e0e8bf2165a72834",
+        "type": "module"
+      },
+      {
+        "bytes": 997,
+        "kind": "inline",
+        "sha256": "b4d5441588652b4a7c42e3cb5b82d15c95f2b48e59b6945394a8c1da748ac6a0",
+        "type": "module"
+      },
+      {
+        "bytes": 552,
+        "kind": "inline",
+        "sha256": "065b82a00df947e99020f707153e53e5959b5fff15c8e930c73224d8b4a379e4",
+        "type": "module"
+      }
+    ],
+    "/404": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      }
+    ],
+    "/blog/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 275,
+        "kind": "inline",
+        "sha256": "1738dc02385a5dde22445a7e3106e5c594fa43a6671267f7e260aa9d97e9717a",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      },
+      {
+        "bytes": 552,
+        "kind": "inline",
+        "sha256": "065b82a00df947e99020f707153e53e5959b5fff15c8e930c73224d8b4a379e4",
+        "type": "module"
+      }
+    ],
+    "/blog/beginner-yoga-what-to-expect/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 688,
+        "kind": "inline",
+        "sha256": "9a94d3ef633e8598b7c256764adec7af5f2a75a2bb1d335dbb9ff756c410c956",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 452,
+        "kind": "inline",
+        "sha256": "d28b67d3a2c9993b77c76835b390f018ca574fc6ed3283a3d011aa50a9aaf0e0",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      }
+    ],
+    "/blog/breathwork-for-your-daily-routine/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 695,
+        "kind": "inline",
+        "sha256": "0f1c38ccafc889317d302596cd433d18a5ffc5427767276276917bedfb069aa2",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 451,
+        "kind": "inline",
+        "sha256": "98a4cfbcf16af2a138dbe36aa78a9b73fd6d9efd70ed2dc0ecf1ba5faae69f73",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      }
+    ],
+    "/blog/building-a-consistent-yoga-practice/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 700,
+        "kind": "inline",
+        "sha256": "45334c381a715fe3834fdeae71082358ad51b08e6a987ea4a9bb3cc27d6e1f26",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 463,
+        "kind": "inline",
+        "sha256": "28ad739c077ea955cccce5feab25bcaf6a7884a2445e6fb020c079dfb7b4f177",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      }
+    ],
+    "/blog/creating-a-calmer-morning-routine/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 683,
+        "kind": "inline",
+        "sha256": "bbcaccfe23556dff5f48205291090922a34bb9d1ae4487fa899ad5ee853e44c1",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 439,
+        "kind": "inline",
+        "sha256": "161068ad320090cc9858164fb06ff4e304a4f65266cd7c63507a9ed332d51169",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      }
+    ],
+    "/blog/mobility-strength-and-mindful-movement/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 686,
+        "kind": "inline",
+        "sha256": "575dfed04e96167d10fa59c09664614546fde18d8549256caa5ac22bc8973d80",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 450,
+        "kind": "inline",
+        "sha256": "74a2eea642f758a50d410f522a8c5e6172c102b1f2771e80f08c40d93015888c",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      }
+    ],
+    "/blog/rest-days-and-recovery/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 679,
+        "kind": "inline",
+        "sha256": "2e497997a119c1296f0388e88a9b7a740cc54dd52ccd56b03bfa0ce3f0b2fe23",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 442,
+        "kind": "inline",
+        "sha256": "16203f9fd8d70c6398bd26a8ec179ae200321855482ea22ca86091a5efd37f38",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      }
+    ],
+    "/contact/": [
+      {
+        "bytes": 45,
+        "kind": "inline",
+        "sha256": "ff1ed6ed1ef993c468ab459a551417f5b94fe0eb9f139c5b01dce4946c6c829c",
+        "type": ""
+      },
+      {
+        "bytes": 846,
+        "kind": "inline",
+        "sha256": "221e8ecc85bbaa9eb3d53072aaaca19f58a543d8b58166ec12b1ec80a1dbdc9c",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 281,
+        "kind": "inline",
+        "sha256": "54d9ad019a83fa365dff0f09c9b2ec09b9296a3b1555cd4fa7186412a592b93c",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 684,
+        "kind": "inline",
+        "sha256": "e3037ea3974131180d3815ff156e88612e61000165118d8be4a4ee818ab42211",
+        "type": "module"
+      },
+      {
+        "bytes": 909,
+        "kind": "inline",
+        "sha256": "8debde1fb203ed0c8653d71414202cf26a40a4b148972736a336b5d6e2475b66",
+        "type": "module"
+      }
+    ]
+  }
+}

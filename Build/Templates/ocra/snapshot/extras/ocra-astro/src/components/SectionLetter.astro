@@ -1,0 +1,19 @@
+---
+import c from "../content.json";
+---
+<section class="letter" aria-labelledby="letter-title">
+    <h2 id="letter-title" set:html={c.letter.h2_1_html}></h2>
+    <form id="f-letter" class="fgk fgk-inline" action="https://formgong.com/submit" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="access_key" value={c.form.access_key}>
+      <input type="hidden" name="request" value="Newsletter">
+      <div class="fgk-hp" aria-hidden="true"><label>{c.letter.text_2}<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fgk-pill">
+        <label class="fgk-sr" for="letter-email">{c.letter.label_3}</label>
+        <input id="letter-email" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+        <button type="submit">{c.letter.button_4}</button>
+      </div>
+      <label class="fgk-box"><input type="checkbox" name="consent" value="yes" required><span>{c.letter.span_5}</span></label>
+      <p class="fgk-status" data-status role="status" aria-live="polite"></p>
+      <div class="fgk-sent" tabindex="-1"><p>{c.letter.p_6}</p></div>
+    </form>
+  </section>

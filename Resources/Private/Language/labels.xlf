@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="contentElementGroup.webcon_templates">
+      <segment>
+        <source>Template sections</source>
+      </segment>
+    </unit>
+    <unit id="variant.default">
+      <segment>
+        <source>Standard</source>
+      </segment>
+    </unit>
+    <unit id="page.skipToContent">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="page.mainNavigation">
+      <segment>
+        <source>Main navigation</source>
+      </segment>
+    </unit>
+    <unit id="page.footerNavigation">
+      <segment>
+        <source>Footer navigation</source>
+      </segment>
+    </unit>
+    <unit id="page.legalNavigation">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="page.breadcrumb">
+      <segment>
+        <source>You are here</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Default</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Muted</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-inverse">
+      <segment>
+        <source>Inverse</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-accent">
+      <segment>
+        <source>Accent</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.10">
+      <segment>
+        <source>Split: text beside the image</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.11">
+      <segment>
+        <source>Full bleed: text over the image</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.12">
+      <segment>
+        <source>Wordmark: giant name over the image</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.13">
+      <segment>
+        <source>Product: gallery, price and specs</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title band</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.15">
+      <segment>
+        <source>Painted: artwork with app mockup</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.16">
+      <segment>
+        <source>Inset: rounded photo card</source>
+      </segment>
+    </unit>
+    <unit id="variant.marquee.10">
+      <segment>
+        <source>Ticker</source>
+      </segment>
+    </unit>
+    <unit id="variant.marquee.11">
+      <segment>
+        <source>Pills</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.10">
+      <segment>
+        <source>Intro</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.11">
+      <segment>
+        <source>Triptych: three captioned images</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.12">
+      <segment>
+        <source>Bento: images, notes and figures</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.13">
+      <segment>
+        <source>Heading only</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.14">
+      <segment>
+        <source>Duo: two columns</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.15">
+      <segment>
+        <source>Pillars around a centre image</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.10">
+      <segment>
+        <source>Editorial</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.11">
+      <segment>
+        <source>Portrait with timeline</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.12">
+      <segment>
+        <source>Practice: bio with facts</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.13">
+      <segment>
+        <source>Feature with specification</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.14">
+      <segment>
+        <source>About</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.15">
+      <segment>
+        <source>Before and after</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.10">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.11">
+      <segment>
+        <source>Treatments with facts</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.12">
+      <segment>
+        <source>Services with photos</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.13">
+      <segment>
+        <source>Timeline</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.14">
+      <segment>
+        <source>Numbered</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.10">
+      <segment>
+        <source>Process</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.11">
+      <segment>
+        <source>Steps</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.12">
+      <segment>
+        <source>Numbered</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.13">
+      <segment>
+        <source>Features</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.14">
+      <segment>
+        <source>Products with prices</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.15">
+      <segment>
+        <source>Tiles</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.16">
+      <segment>
+        <source>Classes with level and duration</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.17">
+      <segment>
+        <source>Events with date badges</source>
+      </segment>
+    </unit>
+    <unit id="variant.banner.10">
+      <segment>
+        <source>Statement below the image</source>
+      </segment>
+    </unit>
+    <unit id="variant.banner.11">
+      <segment>
+        <source>Headline over the image</source>
+      </segment>
+    </unit>
+    <unit id="variant.banner.12">
+      <segment>
+        <source>Wide image with caption</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.10">
+      <segment>
+        <source>Portraits</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.11">
+      <segment>
+        <source>Arched portraits</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.12">
+      <segment>
+        <source>Masthead</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.13">
+      <segment>
+        <source>Grid</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.14">
+      <segment>
+        <source>Profiles with bio</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.10">
+      <segment>
+        <source>Band</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.11">
+      <segment>
+        <source>Slider</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.12">
+      <segment>
+        <source>Marquee</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.13">
+      <segment>
+        <source>Pull quote</source>
+      </segment>
+    </unit>
+    <unit id="variant.faq.10">
+      <segment>
+        <source>List</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.10">
+      <segment>
+        <source>Notes</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.11">
+      <segment>
+        <source>Plan cards</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.12">
+      <segment>
+        <source>Plans with period switch</source>
+      </segment>
+    </unit>
+    <unit id="variant.facts.10">
+      <segment>
+        <source>Band</source>
+      </segment>
+    </unit>
+    <unit id="variant.facts.11">
+      <segment>
+        <source>Specification table</source>
+      </segment>
+    </unit>
+    <unit id="variant.facts.12">
+      <segment>
+        <source>Sidebar rail</source>
+      </segment>
+    </unit>
+    <unit id="variant.facts.13">
+      <segment>
+        <source>Large figures</source>
+      </segment>
+    </unit>
+    <unit id="variant.logos.10">
+      <segment>
+        <source>Strip</source>
+      </segment>
+    </unit>
+    <unit id="variant.logos.11">
+      <segment>
+        <source>Integrations grid</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.10">
+      <segment>
+        <source>Reservation</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.11">
+      <segment>
+        <source>Booking</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.12">
+      <segment>
+        <source>Enquiry</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.13">
+      <segment>
+        <source>Form row</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.14">
+      <segment>
+        <source>Visit: hours and address</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.15">
+      <segment>
+        <source>Contact methods</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.16">
+      <segment>
+        <source>Info rows with hours and map link</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.10">
+      <segment>
+        <source>Band</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.11">
+      <segment>
+        <source>Over an image</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.12">
+      <segment>
+        <source>Newsletter</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.13">
+      <segment>
+        <source>Subscribe box</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.10">
+      <segment>
+        <source>Cover with cover lines</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.11">
+      <segment>
+        <source>Rundown</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.12">
+      <segment>
+        <source>Grid</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.13">
+      <segment>
+        <source>Lead story</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.14">
+      <segment>
+        <source>Section tiles</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.15">
+      <segment>
+        <source>Featured and list</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Related</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.17">
+      <segment>
+        <source>Catalogue listings</source>
+      </segment>
+    </unit>
+    <unit id="variant.gallery.10">
+      <segment>
+        <source>Grid</source>
+      </segment>
+    </unit>
+    <unit id="variant.gallery.11">
+      <segment>
+        <source>Photo essay</source>
+      </segment>
+    </unit>
+    <unit id="variant.gallery.12">
+      <segment>
+        <source>Masonry</source>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.10">
+      <segment>
+        <source>Tabs</source>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.11">
+      <segment>
+        <source>Image hotspots</source>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.12">
+      <segment>
+        <source>Schedule by day</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,22 @@
+---
+import c from "../content.json";
+---
+<section class="voices sheet" id="reviews" aria-labelledby="voices-h">
+    <div class="voices-head">
+      <div>
+        <h2 class="h2" id="voices-h">{c.reviews.h2_1}</h2>
+        <span class="tag">{c.reviews.span_2}</span>
+      </div>
+      <div class="arrows">
+        <button type="button" data-prev aria-label="Previous review"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow" /></svg></button>
+        <span class="count" aria-hidden="true" set:html={c.reviews.span_3_html}></span>
+        <button type="button" data-next aria-label="Next review"><svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
+      </div>
+    </div>
+    <div class="quotes" tabindex="0" role="region" aria-label="Reviews, scroll sideways">
+      <figure class="q"><blockquote>{c.reviews.blockquote_4}</blockquote><figcaption set:html={c.reviews.figcaption_5_html}></figcaption></figure>
+      <figure class="q"><blockquote>{c.reviews.blockquote_6}</blockquote><figcaption set:html={c.reviews.figcaption_7_html}></figcaption></figure>
+      <figure class="q"><blockquote>{c.reviews.blockquote_8}</blockquote><figcaption set:html={c.reviews.figcaption_9_html}></figcaption></figure>
+      <figure class="q"><blockquote>{c.reviews.blockquote_10}</blockquote><figcaption set:html={c.reviews.figcaption_11_html}></figcaption></figure>
+    </div>
+  </section>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Posts</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders teasers for chosen pages or for the subpages of one page, from each page&apos;s title, subtitle, abstract, media, author and categories. Use it for: a magazine cover, the latest articles, related reading, a product catalogue.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.posts_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Headline</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment>
+        <source>Lead</source>
+      </segment>
+    </unit>
+    <unit id="pages.label">
+      <segment>
+        <source>Pages</source>
+      </segment>
+    </unit>
+    <unit id="pages.description">
+      <segment>
+        <source>Pick the pages to show, or one parent page whose subpages are listed.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.posts_actions.label">
+      <segment>
+        <source>Buttons</source>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment>
+        <source>Button label</source>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment>
+        <source>Button link</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

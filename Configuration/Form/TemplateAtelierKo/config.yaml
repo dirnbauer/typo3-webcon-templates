@@ -1,0 +1,11 @@
+# EXT:form set for the AtelierKo template (owned by the AtelierKo theme).
+# Registers Resources/Private/Forms/AtelierKo/ for its *.form.yaml definitions.
+# Add theme-specific form configuration below if a definition needs it;
+# keep markup in the theme set's form.templates.* site settings instead.
+name: webconsulting/webcon-templates-forms-atelier-ko
+label: 'Webcon Templates: AtelierKo forms'
+priority: 210
+
+persistenceManager:
+  allowedExtensionPaths:
+    7040: 'EXT:webcon_templates/Resources/Private/Forms/AtelierKo/'

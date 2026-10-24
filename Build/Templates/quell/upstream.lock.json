@@ -1,0 +1,35 @@
+{
+  "build": null,
+  "commit": "2395865aead15bd9daa5eeaa944e974afa5dc95d",
+  "commitDate": "2026-10-10T00:22:51+03:00",
+  "copyright": "Copyright (c) 2026 Formgong",
+  "extras": [
+    {
+      "name": "quell-astro",
+      "sha256": "dcbeb4fa474218286245d6d5c476deb47c09084490da021565cbcb26ffe85080",
+      "url": "https://downloads.formgong.com/formgong-templates/quell-1.0.0/quell-astro.zip"
+    }
+  ],
+  "family": "formgong-html",
+  "harvestedAt": "2026-10-24",
+  "harvester": "1.0.0",
+  "licence": "MIT",
+  "licenceFile": "LICENSE",
+  "ref": "v1.0.0",
+  "repo": "https://github.com/formgong/quell-template",
+  "routes": [
+    "/"
+  ],
+  "slug": "quell",
+  "snapshot": {
+    "bytes": 1683070,
+    "files": 39
+  },
+  "theme": "Quell",
+  "tools": {
+    "image": null,
+    "imageDigest": null,
+    "node": null,
+    "npm": null
+  }
+}

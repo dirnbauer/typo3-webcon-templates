@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "contact" archetype, variant 11 booking (upstream section.ct#book): dot
+    eyebrow, the giant "Book a visit", the lead and the studio facts (address, hours, phone,
+    e-mail) beside the request form. The form is the Form element the section points to (records);
+    it is rendered through lib.webconTemplatesForm (Molecule/BookingForm) with Odera's form markup,
+    and only then does the section take upstream's anchor #book (the header's in-page target).
+    Without a Form element it is a closing band: text and facts in one column and the CTA button
+    (cta_label / cta_link), e.g. "Book a visit" on pages without the form.
+</f:comment>
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<odera:layout.section class="ct" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: form, then: 'book', else: '')}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <f:if condition="{data.eyebrow}"><odera:atom.dot>{data -> f:render.text(field: 'eyebrow')}</odera:atom.dot></f:if>
+    <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" mode="lines" class="ct-h lines" reveal="{true}" />
+    <div class="ct-grid{f:if(condition: form, else: ' ct-grid--info')}">
+        <div class="ct-info">
+            <f:if condition="{data.lead}"><p class="lead" data-tpl-reveal>{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.bodytext}"><div class="ct-copy">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="{data.webcon_facts}"><odera:molecule.facts facts="{data.webcon_facts}" /></f:if>
+            <f:if condition="!{form} && {data.cta_link.url} && {data.cta_label}"><p class="ct-act"><odera:atom.slant href="{f:uri.typolink(parameter: data.cta_link)}" fill="{true}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</odera:atom.slant></p></f:if>
+        </div>
+        <f:if condition="{form}"><odera:molecule.bookingForm form="{form}" /></f:if>
+    </div>
+</odera:layout.section>
+</html>

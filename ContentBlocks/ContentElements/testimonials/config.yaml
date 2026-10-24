@@ -1,0 +1,79 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/testimonials
+typeName: webcon_templates_testimonials
+title: 'Testimonials'
+description: 'Renders quotes from clients or readers with name, role, optional portrait and rating, as a band, a slider, a marquee or a single pull quote. Use it for: reviews, kind words, press quotes.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: testimonials_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: image
+    type: File
+    maxitems: 1
+    allowed: common-image-types
+  -
+    identifier: webcon_items
+    type: Collection
+    foreign_table: webcon_templates_item
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 24
+    overrideType:
+      -
+        identifier: text
+        type: Textarea
+        useExistingField: true
+        rows: 4
+      -
+        identifier: title
+        type: Textarea
+        useExistingField: true
+        rows: 1
+        required: true
+      -
+        identifier: accent
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: value
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: image
+        type: File
+        useExistingField: true
+        maxitems: 1
+        allowed: common-image-types
+      -
+        identifier: link
+        type: Link
+        useExistingField: true
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

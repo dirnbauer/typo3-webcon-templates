@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Marquee</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders one line of short items that moves slowly across the page, and wraps into a static row when visitors prefer reduced motion. Use it for: an ingredient ticker, a run of short facts, keywords between two sections.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.marquee_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Title (read by screen readers)</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment>
+        <source>Ticker items</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment>
+        <source>Title</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.accent.label">
+      <segment>
+        <source>Accent</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment>
+        <source>Image</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment>
+        <source>Link</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

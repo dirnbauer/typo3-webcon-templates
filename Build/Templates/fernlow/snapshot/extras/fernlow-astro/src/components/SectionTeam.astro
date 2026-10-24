@@ -1,0 +1,36 @@
+---
+import c from "../content.json";
+---
+<section class="team sheet" id="team" aria-labelledby="team-h">
+    <div class="shape" data-speed="-.1" style="right:6%;top:60px;width:clamp(60px,7vw,100px);aspect-ratio:80/120;fill:var(--berry);transform-origin:center"><svg aria-hidden="true" style="--dur:7s"><use href="#i-leaf" /></svg></div>
+    <div class="g4">
+      <h2 class="label" id="team-h">{c.team.h2_1}</h2>
+      <p class="statement rv">{c.team.p_2}</p>
+    </div>
+    <ul class="people">
+      <li class="person rv">
+        <figure class="ph"><img src={"/" + c.team.img_3_image} width="800" height="1200" loading="lazy" alt={c.team.img_3_alt}></figure>
+        <h3>{c.team.h3_4}</h3>
+        <p class="role">{c.team.p_5}</p>
+        <p>{c.team.p_6}</p>
+      </li>
+      <li class="person rv" style="--d:.08s">
+        <figure class="ph"><img src={"/" + c.team.img_7_image} width="800" height="1200" loading="lazy" alt={c.team.img_7_alt}></figure>
+        <h3>{c.team.h3_8}</h3>
+        <p class="role">{c.team.p_9}</p>
+        <p>{c.team.p_10}</p>
+      </li>
+      <li class="person rv" style="--d:.16s">
+        <figure class="ph"><img src={"/" + c.team.img_11_image} width="800" height="1200" loading="lazy" alt={c.team.img_11_alt}></figure>
+        <h3>{c.team.h3_12}</h3>
+        <p class="role">{c.team.p_13}</p>
+        <p>{c.team.p_14}</p>
+      </li>
+      <li class="person rv" style="--d:.24s">
+        <figure class="ph"><img src={"/" + c.team.img_15_image} width="800" height="1200" loading="lazy" alt={c.team.img_15_alt}></figure>
+        <h3>{c.team.h3_16}</h3>
+        <p class="role">{c.team.p_17}</p>
+        <p>{c.team.p_18}</p>
+      </li>
+    </ul>
+  </section>

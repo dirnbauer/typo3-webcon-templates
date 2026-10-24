@@ -1,0 +1,626 @@
+{
+  "bundles": [],
+  "note": "JavaScript is never copied into the snapshot (contract §6/§10). Names are kept for reference only.",
+  "routes": {
+    "/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 270,
+        "kind": "inline",
+        "sha256": "db1f7f3a0a97abcbd3f26deabdae6194048c98d167ab1009a749575043bb583a",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/404": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/about/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/catalog/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 2165,
+        "kind": "inline",
+        "sha256": "0c82077d5e9b03f0d13bf048f3c982b4ce55c1111385fa20f3ea20614f34144f",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/products/arvid-chair/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "32a925c0b3e7e86cd771e29beb2b03b9beff9f0264e0c04de48c143d7fa66d1c",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 305,
+        "kind": "inline",
+        "sha256": "b920d94351e5e33b9950cd61bcaafd5a50f10b550e5252bb03042afc582c0a1d",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 1916,
+        "kind": "inline",
+        "sha256": "2ae80ef3f7b055ec0166d1618d41ebe248a1c21dd1e2f5bfe720ddaeeffe6468",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/products/halla-shelf/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 689,
+        "kind": "inline",
+        "sha256": "37c37937533d10415e29a32864bbf8cf263002cb8ed8b7b18b06c874fac24091",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 305,
+        "kind": "inline",
+        "sha256": "b6ec692585656b12df2ad43420557e0d34d81b89b6e0ce428c6700b017d65ea6",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 1916,
+        "kind": "inline",
+        "sha256": "2ae80ef3f7b055ec0166d1618d41ebe248a1c21dd1e2f5bfe720ddaeeffe6468",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/products/low-plinth-table/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 697,
+        "kind": "inline",
+        "sha256": "538038b088d303ba4700b04cccdcc8b4f3a1ca24c737751a83773865c0f77f9d",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 315,
+        "kind": "inline",
+        "sha256": "bb5a02bd6f0925e30d741d1ce978b9a50f0aa8053cfd2031397a695729110df9",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 1916,
+        "kind": "inline",
+        "sha256": "2ae80ef3f7b055ec0166d1618d41ebe248a1c21dd1e2f5bfe720ddaeeffe6468",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/products/monolith-bench/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 702,
+        "kind": "inline",
+        "sha256": "dcf172a24b34d1c0bf8e61d297745ead527ab354a4f0f305f0374068724ac002",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 311,
+        "kind": "inline",
+        "sha256": "cc8edc21a64e25c252184ac00ef73e1e9d7c6edfd9f4c0ea4dac8446767a72be",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 1916,
+        "kind": "inline",
+        "sha256": "2ae80ef3f7b055ec0166d1618d41ebe248a1c21dd1e2f5bfe720ddaeeffe6468",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/products/oken-stool/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 751,
+        "kind": "inline",
+        "sha256": "21b5948324cd657b6d97a824fa468e58ac7d1f129f314cbfb134195f0682a915",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 303,
+        "kind": "inline",
+        "sha256": "7c12b407d63e037e5772fccb9f2fc5f1f45d6e3f3df33d70b0a3e941821adfb5",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 1916,
+        "kind": "inline",
+        "sha256": "2ae80ef3f7b055ec0166d1618d41ebe248a1c21dd1e2f5bfe720ddaeeffe6468",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ],
+    "/products/tora-desk/": [
+      {
+        "bytes": 406,
+        "kind": "inline",
+        "sha256": "a34048f8334ea600f2746188a57c8c9827c174c40105d20f3e40d44fead161c9",
+        "type": ""
+      },
+      {
+        "bytes": 2210,
+        "kind": "inline",
+        "sha256": "4f87ac4c4a3d9ad0f3a1bcf99516d05c84f38b67cfbfa0e44e5878af06665bbc",
+        "type": ""
+      },
+      {
+        "bytes": 1103,
+        "kind": "inline",
+        "sha256": "baf413bf3c1c9718d09d48b0b781ba3364dc0dac48dc270745ae8600913226e9",
+        "type": "application/json"
+      },
+      {
+        "bytes": 3843,
+        "kind": "inline",
+        "sha256": "1c3d831b9e3d5043b25cfee3969bfbb8ac229cab0e98273c56473f0d70e3de16",
+        "type": ""
+      },
+      {
+        "bytes": 2256,
+        "kind": "inline",
+        "sha256": "9eda194233f14314ebc5764ecdb5cfe101f66f278f43a400504918478a91dc91",
+        "type": ""
+      },
+      {
+        "bytes": 765,
+        "kind": "inline",
+        "sha256": "8dc8aa8fd862ed21355108a78e2fab2a659915a2d22f3f8eb5f77c09d03eca5e",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 301,
+        "kind": "inline",
+        "sha256": "11bc4b730a9093fbe8a93ef20cfd10d74f0fa539915f72e76b0716ac51aa6b2a",
+        "type": "application/ld+json"
+      },
+      {
+        "bytes": 1916,
+        "kind": "inline",
+        "sha256": "2ae80ef3f7b055ec0166d1618d41ebe248a1c21dd1e2f5bfe720ddaeeffe6468",
+        "type": ""
+      },
+      {
+        "bytes": 775,
+        "kind": "inline",
+        "sha256": "605bcabb3bb079994b368bc8e48375fcaad9e3f5b7375a88770a50c6aa5f2267",
+        "type": ""
+      },
+      {
+        "bytes": 3199,
+        "kind": "inline",
+        "sha256": "d085fb7deb7172f10335cd0caf3654b73c660643d932ca5c450bbfb429d22397",
+        "type": ""
+      },
+      {
+        "bytes": 943,
+        "kind": "inline",
+        "sha256": "7955e5cfe8ee9aea961be154d5f900011d079420baf9a0c736d20105f92d8f1a",
+        "type": ""
+      }
+    ]
+  }
+}

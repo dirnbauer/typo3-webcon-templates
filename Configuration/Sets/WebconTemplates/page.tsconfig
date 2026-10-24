@@ -1,0 +1,352 @@
+# ---------------------------------------------------------------------------
+# webcon_templates base set — page TSconfig shared by every template site.
+#
+# CTypes: the global leak guard (Configuration/page.tsconfig) hides all 18
+# archetypes; each theme set re-adds its own and narrows the core types:
+#   TCEFORM.tt_content.CType.removeItems := removeFromList(webcon_templates_hero)
+#   TCEFORM.tt_content.CType.keepItems = webcon_templates_hero, …, text, textmedia, image, header, form_formframework, shortcut
+#
+# Variants: theme sets add exactly the layout ints they skin, labelled in the
+# template's own words (neutral fallbacks: labels.xlf variant.<x>.<int>):
+#   TCEFORM.tt_content.layout.types.webcon_templates_itemlist {
+#     addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ombra.xlf:variant.itemlist.10
+#     altLabels.0 = …
+#   }
+# Tones (frame_class): the four below; theme sets rename with altLabels or
+# drop one with removeItems.
+# ---------------------------------------------------------------------------
+
+# Generated from Build/Data/archetypes.json by the archetype generator.
+# Variants (layout) are added by each theme set for exactly the variants it
+# skins; neutral labels: LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.<archetype>.<int>.
+# keepItems only filters core's own items (it runs before addItems), so
+# core's Layout 1-3 are dropped here and a theme set's addItems stay visible.
+TCEFORM.tt_content {
+  layout.types.webcon_templates_hero {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_hero {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_hero.disabled = 0
+  layout.types.webcon_templates_marquee {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_marquee {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_marquee.disabled = 0
+  layout.types.webcon_templates_statement {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_statement {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_statement.disabled = 0
+  layout.types.webcon_templates_split {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_split {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_split.disabled = 0
+  imageorient.types.webcon_templates_split.keepItems = 25,26
+  layout.types.webcon_templates_itemlist {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_itemlist {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_itemlist.disabled = 0
+  layout.types.webcon_templates_cards {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_cards {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_cards.disabled = 0
+  layout.types.webcon_templates_banner {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_banner {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_banner.disabled = 0
+  layout.types.webcon_templates_team {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_team {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_team.disabled = 0
+  layout.types.webcon_templates_testimonials {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_testimonials {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_testimonials.disabled = 0
+  layout.types.webcon_templates_faq {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_faq {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_faq.disabled = 0
+  layout.types.webcon_templates_pricing {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_pricing {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_pricing.disabled = 0
+  layout.types.webcon_templates_facts {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_facts {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_facts.disabled = 0
+  layout.types.webcon_templates_logos {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_logos {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_logos.disabled = 0
+  layout.types.webcon_templates_contact {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_contact {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_contact.disabled = 0
+  layout.types.webcon_templates_cta {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_cta {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_cta.disabled = 0
+  layout.types.webcon_templates_posts {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_posts {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_posts.disabled = 0
+  layout.types.webcon_templates_gallery {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_gallery {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_gallery.disabled = 0
+  layout.types.webcon_templates_tabs {
+    disabled = 0
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.webcon_templates_tabs {
+    disabled = 0
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  sectionIndex.types.webcon_templates_tabs.disabled = 0
+}
+
+# Core content elements on template sites (text, textmedia, image, header, shortcut, form):
+# the theme and neutral core skins read frame_class as the tone (data-tpl-tone / the theme's
+# section colours) and ignore core's Layout 1-3 and frames (Ruler before, Indent, No frame …).
+# Offer exactly what they render: layout "Standard" only, the four tones. Theme sets rename the
+# tones with frame_class.types.<ctype>.altLabels like they do for the archetypes.
+TCEFORM.tt_content {
+  layout.types.text {
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.text {
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  layout.types.textmedia {
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.textmedia {
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  layout.types.image {
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.image {
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  layout.types.header {
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.header {
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  layout.types.shortcut {
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.shortcut {
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+  layout.types.form_formframework {
+    keepItems = 0
+    altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+  }
+  frame_class.types.form_formframework {
+    keepItems = default
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.default
+    addItems.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-muted
+    addItems.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-inverse
+    addItems.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:tone.tone-accent
+  }
+}

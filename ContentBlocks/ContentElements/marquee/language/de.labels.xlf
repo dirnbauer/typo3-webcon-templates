@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Marquee</source>
+        <target>Laufband</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders one line of short items that moves slowly across the page, and wraps into a static row when visitors prefer reduced motion. Use it for: an ingredient ticker, a run of short facts, keywords between two sections.</source>
+        <target>Rendert eine Zeile kurzer Einträge, die langsam über die Seite läuft und bei reduzierter Bewegung als ruhige Reihe umbricht. Einsetzen für: ein Zutaten-Laufband, eine Reihe kurzer Fakten, Stichworte zwischen zwei Abschnitten.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.marquee_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Title (read by screen readers)</source>
+        <target>Titel (für Screenreader)</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Ticker items</source>
+        <target>Laufband-Einträge</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.accent.label">
+      <segment state="final">
+        <source>Accent</source>
+        <target>Akzent</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

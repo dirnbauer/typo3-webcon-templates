@@ -13,7 +13,6 @@
         "php": "^8.4",
         "friendsoftypo3/content-blocks": "^2.4",
         "friendsoftypo3/visual-editor": "^1.8",
-        "praetorius/vite-asset-collector": "^1.18",
         "typo3/cms-core": "^14.3",
         "typo3/cms-fluid": "^14.3",
         "typo3/cms-form": "^14.3",
@@ -35,6 +34,20 @@
         "psr-4": {
             "Webconsulting\\WebconTemplates\\Tests\\": "Tests/"
         }
+    },
+    "scripts": {
+        "check": [
+            "@phpstan",
+            "@test:unit",
+            "@check:consistency",
+            "@check:notices",
+            "@check:banned"
+        ],
+        "check:banned": "@php Build/Scripts/check-banned.php",
+        "check:consistency": "@php Build/Scripts/check-consistency.php",
+        "check:notices": "@php Build/Scripts/build-notices.php --check",
+        "phpstan": "phpstan analyse --memory-limit=2G",
+        "test:unit": "phpunit -c Build/phpunit/UnitTests.xml"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,

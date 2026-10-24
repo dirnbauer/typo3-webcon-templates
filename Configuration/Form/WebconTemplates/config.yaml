@@ -1,0 +1,20 @@
+# EXT:form set of webcon_templates (auto-discovered since TYPO3 14.2, #109412).
+#
+# Only shared, global configuration lives here. Each theme registers its own
+# form folder in Configuration/Form/Template<Theme>/config.yaml, so theme work
+# never touches this file. EXT:form allows a definition only when its folder is
+# listed itself in persistenceManager.allowedExtensionPaths (sub folders are not
+# included), hence one entry per folder; the keys are the theme's root page uid
+# so they never collide with each other or with other extensions.
+#
+# Theme markup is NOT configured here: a theme site set points the site setting
+# form.templates.* at its own Fluid paths (see Resources/Private/Forms/_shared/README.md).
+#
+# Resources/Private/Forms/_shared/ is documentation (pattern, example definition,
+# reference partial) and deliberately NOT registered: allowedExtensionPaths is
+# install-wide, so a registered folder is offered in the form element of every site
+# (camino included). Theme definitions are hidden on non-template sites by the global
+# guard in Configuration/page.tsconfig (Architecture.md §3, form guard decision).
+name: webconsulting/webcon-templates-forms
+label: 'Webcon Templates: shared form configuration'
+priority: 200

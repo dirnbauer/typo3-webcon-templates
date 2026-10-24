@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dirnbauer/typo3-webcon-templates/Resources/Private/Data/Sites/_schema.json",
+  "title": "webcon_templates site definition",
+  "description": "One demo website per template, read by `typo3 webcon-templates:site:seed`. Keys are stable identities: renaming a key means delete + create. Validated by Webconsulting\\WebconTemplates\\Seeding\\JsonSchemaValidator, which implements only the keywords used here. Architecture.md section 7.",
+  "type": "object",
+  "required": ["slug", "theme", "rootUid", "pages"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "slug": {
+      "description": "Template slug from Architecture.md section 2 (or _scratch for the seeder's own test site).",
+      "type": "string",
+      "pattern": "^_?[a-z][a-z0-9-]*$",
+      "maxLength": 48
+    },
+    "theme": { "description": "UpperCamel theme name.", "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "set": { "description": "Site set of the theme.", "type": "string", "pattern": "^webconsulting/webcon-templates(-[a-z0-9-]+)?$" },
+    "rootUid": { "description": "Reserved root page uid (section 2).", "type": "integer", "minimum": 1 },
+    "locale": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+    "websiteTitle": { "type": "string", "minLength": 1 },
+    "pages": {
+      "description": "Exactly one entry has slug \"/\": the site root. Every other top-level entry is placed below the root, after the root's own children (convenient for the 404 page and the data folder).",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/page" }
+    }
+  },
+  "$defs": {
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "maxLength": 64
+    },
+    "scalar": {
+      "type": ["string", "integer", "number", "boolean"]
+    },
+    "fields": {
+      "description": "Column => value. Columns must exist in the table's TCA. Strings may hold link placeholders: {{page:<key>}}, {{uid:<n>}}, {{site:<identifier>}} (all become t3://page?uid=…) and {{record:<pageKey>/<recordKey>}} (the bare uid of a seeded record).",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$", "maxLength": 64 },
+      "additionalProperties": { "$ref": "#/$defs/scalar" }
+    },
+    "file": {
+      "type": "object",
+      "required": ["src"],
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "description": "Fixture path inside an extension. It is copied into fileadmin/webcon-templates/<slug>/ (an identical file, by sha1, is reused).",
+          "type": "string",
+          "pattern": "^EXT:[a-z0-9_]+/.+\\.[A-Za-z0-9]+$"
+        },
+        "alt": { "description": "Omit to inherit the file's metadata; \"\" marks a decorative image.", "type": "string" },
+        "title": { "type": "string" },
+        "description": { "description": "Rendered as a visible caption by most templates.", "type": "string" },
+        "link": { "type": "string" }
+      }
+    },
+    "fileList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/file" }
+    },
+    "files": {
+      "description": "File field => references, in order. An empty list removes the references of that field.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$" },
+      "additionalProperties": { "$ref": "#/$defs/fileList" }
+    },
+    "collections": {
+      "description": "Collection (inline) field => child records, in order. The child table comes from the field's TCA (foreign_table).",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$" },
+      "additionalProperties": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/collectionItem" }
+      }
+    },
+    "collectionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": { "$ref": "#/$defs/key", "description": "Optional stable identity; defaults to the position in the list." },
+        "hidden": { "type": "boolean" },
+        "fields": { "$ref": "#/$defs/fields" },
+        "files": { "$ref": "#/$defs/files" },
+        "collections": { "$ref": "#/$defs/collections" }
+      }
+    },
+    "flexform": {
+      "description": "Sheet => field => value for pi_flexform, e.g. { \"sDEF\": { \"settings.persistenceIdentifier\": \"EXT:…/contact.form.yaml\" } }.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/$defs/scalar" }
+      }
+    },
+    "content": {
+      "description": "A record on the page; tt_content unless `table` says otherwise.",
+      "type": "object",
+      "required": ["key"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "table": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "ctype": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "colPos": { "type": "integer", "minimum": 0 },
+        "layout": { "type": "integer", "minimum": 0 },
+        "frame_class": { "type": "string" },
+        "header_layout": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "imageorient": { "type": "integer", "minimum": 0 },
+        "hidden": { "type": "boolean" },
+        "fields": { "$ref": "#/$defs/fields" },
+        "files": { "$ref": "#/$defs/files" },
+        "collections": { "$ref": "#/$defs/collections" },
+        "flexform": { "$ref": "#/$defs/flexform" }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["key", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "uid": { "description": "Only the site's reserved uids (rootUid+1 … rootUid+9).", "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "pattern": "^/" },
+        "doktype": { "type": "integer", "minimum": 1 },
+        "hidden": { "type": "boolean" },
+        "backendLayout": { "description": "Backend layout id without the pagets__ prefix, e.g. WebconOderaHome.", "type": "string" },
+        "backendLayoutNextLevel": { "type": "string" },
+        "navTitle": { "type": "string" },
+        "navHide": { "type": "boolean" },
+        "description": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "abstract": { "type": "string" },
+        "author": { "type": "string" },
+        "media": { "$ref": "#/$defs/fileList" },
+        "fields": { "$ref": "#/$defs/fields" },
+        "files": { "$ref": "#/$defs/files" },
+        "content": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/content" }
+        },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/page" }
+        }
+      }
+    }
+  }
+}

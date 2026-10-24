@@ -1,0 +1,35 @@
+---
+import c from "../content.json";
+---
+<section class="faq" id="faq" aria-labelledby="faq-h">
+    <div>
+      <p class="dot">{c.faq.p_1}</p>
+      <h2 class="h2 lines" id="faq-h" data-rv><span class="ln"><span>{c.faq.span_2}</span></span><span class="ln"><span set:html={c.faq.span_3_html}></span></span></h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary set:html={c.faq.summary_4_html}></summary>
+        <p>{c.faq.p_5}</p>
+      </details>
+      <details>
+        <summary set:html={c.faq.summary_6_html}></summary>
+        <p>{c.faq.p_7}</p>
+      </details>
+      <details>
+        <summary set:html={c.faq.summary_8_html}></summary>
+        <p>{c.faq.p_9}</p>
+      </details>
+      <details>
+        <summary set:html={c.faq.summary_10_html}></summary>
+        <p>{c.faq.p_11}</p>
+      </details>
+      <details>
+        <summary set:html={c.faq.summary_12_html}></summary>
+        <p>{c.faq.p_13}</p>
+      </details>
+      <details>
+        <summary set:html={c.faq.summary_14_html}></summary>
+        <p>{c.faq.p_15}</p>
+      </details>
+    </div>
+  </section>

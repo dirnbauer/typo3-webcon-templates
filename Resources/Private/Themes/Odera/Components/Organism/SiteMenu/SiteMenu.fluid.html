@@ -1,0 +1,33 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The full-screen menu (upstream nav#menu) as a modal dialog for the shared JS module "menu":
+    Escape, the close button, a link or growing past 1200 px close it; focus returns to the menu
+    button. The dialog sits in the top layer above the page, so it repeats the header bar with
+    the crossed menu button (upstream morphs the header's own button). Without JS, browsers with
+    invoker commands open it through commandfor/command; the footer lists every page as well.
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="ctaLink" type="string" optional="{true}" default="" />
+<f:argument name="ctaCurrent" type="bool" optional="{true}" default="{false}" />
+<f:variable name="nl">
+</f:variable>
+<f:variable name="tel" value="{brand.phone -> f:replace(search: ' ', replace: '')}" />
+<f:variable name="street" value="{brand.address -> f:split(separator: nl) -> f:first()}" />
+<dialog class="menu" id="menu" aria-label="{f:translate(key: 'menu.navigation', domain: 'webcon_templates.themes.odera')}" data-tpl-menu-wide="(min-width: 1200px)">
+    <div class="hdr menu-bar">
+        <odera:atom.logo href="{homeLink}" name="{brand.name}" label="{f:translate(key: 'header.home', domain: 'webcon_templates.themes.odera')}" />
+        <div class="hdr-r">
+            <div class="slant">
+                <f:if condition="{brand.phone}"><odera:atom.slant href="tel:{tel}" class="call">{f:translate(key: 'header.call', domain: 'webcon_templates.themes.odera')}</odera:atom.slant></f:if>
+                <f:if condition="{ctaLink}"><f:if condition="{ctaCurrent}"><f:then><odera:atom.slant href="{ctaLink}" class="here" attributes="{aria-current: 'page'}"><f:render section="Book" /></odera:atom.slant></f:then><f:else><odera:atom.slant href="{ctaLink}" fill="{true}"><f:render section="Book" /></odera:atom.slant></f:else></f:if></f:if>
+            </div>
+            <button class="m-btn" type="button" data-tpl-menu-close commandfor="menu" command="close" aria-label="{f:translate(key: 'menu.close', domain: 'webcon_templates.themes.odera')}"><span class="m-t">{f:translate(key: 'menu.close', domain: 'webcon_templates.themes.odera')}</span><i aria-hidden="true"></i></button>
+        </div>
+    </div>
+    <f:for each="{menu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for>
+    <f:if condition="{street} || {brand.phone}"><p class="lbl muted">{street -> f:format.trim()}<f:if condition="{street} && {brand.phone}"> · </f:if>{brand.phone}</p></f:if>
+</dialog>
+<f:section name="Book">{f:translate(key: 'header.book', domain: 'webcon_templates.themes.odera')}<span class="xs-hide">&nbsp;{f:translate(key: 'header.bookMore', domain: 'webcon_templates.themes.odera')}</span></f:section>
+</html>

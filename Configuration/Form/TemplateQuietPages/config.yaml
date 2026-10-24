@@ -1,0 +1,11 @@
+# EXT:form set for the QuietPages template (owned by the QuietPages theme).
+# Registers Resources/Private/Forms/QuietPages/ for its *.form.yaml definitions.
+# Add theme-specific form configuration below if a definition needs it;
+# keep markup in the theme set's form.templates.* site settings instead.
+name: webconsulting/webcon-templates-forms-quiet-pages
+label: 'Webcon Templates: QuietPages forms'
+priority: 210
+
+persistenceManager:
+  allowedExtensionPaths:
+    7080: 'EXT:webcon_templates/Resources/Private/Forms/QuietPages/'

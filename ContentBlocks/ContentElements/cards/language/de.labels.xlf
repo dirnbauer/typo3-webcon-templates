@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Cards</source>
+        <target>Karten</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders a grid of cards, each with title, text, optional image, price, badge and link. Use it for: process steps, features, products with prices, class or event overviews.</source>
+        <target>Rendert ein Raster aus Karten, jede mit Titel, Text und optional Bild, Preis, Badge und Link. Einsetzen für: Ablaufschritte, Merkmale, Produkte mit Preisen, Kurs- oder Terminübersichten.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.cards_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="palettes.cards_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+    <unit id="secondary_label.label">
+      <segment state="final">
+        <source>Second button label</source>
+        <target>Text zweiter Button</target>
+      </segment>
+    </unit>
+    <unit id="secondary_link.label">
+      <segment state="final">
+        <source>Second button link</source>
+        <target>Link zweiter Button</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Cards</source>
+        <target>Karten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment state="final">
+        <source>Kicker</source>
+        <target>Kicker</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.accent.label">
+      <segment state="final">
+        <source>Accent</source>
+        <target>Akzent</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.category.label">
+      <segment state="final">
+        <source>Category</source>
+        <target>Kategorie</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.value.label">
+      <segment state="final">
+        <source>Value</source>
+        <target>Wert</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.price.label">
+      <segment state="final">
+        <source>Price</source>
+        <target>Preis</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.period.label">
+      <segment state="final">
+        <source>Period</source>
+        <target>Zeitraum</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.badge.label">
+      <segment state="final">
+        <source>Badge</source>
+        <target>Badge</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link_label.label">
+      <segment state="final">
+        <source>Link label</source>
+        <target>Link-Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.tone.label">
+      <segment state="final">
+        <source>Tone</source>
+        <target>Ton</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.featured.label">
+      <segment state="final">
+        <source>Featured</source>
+        <target>Hervorgehoben</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.facts.label">
+      <segment state="final">
+        <source>Facts</source>
+        <target>Fakten</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

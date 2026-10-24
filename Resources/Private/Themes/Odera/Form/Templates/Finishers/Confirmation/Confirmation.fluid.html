@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera's thank-you state (upstream .form.is-sent .thanks), set by the booking definition's
+    Confirmation finisher option templateRootPaths.20. The message is the finisher's text with
+    the visitor's name filled in; nothing was sent or stored.
+</f:comment>
+<div class="form is-sent" id="{form.identifier}">
+    <div class="thanks" tabindex="-1">
+        <strong>{f:translate(key: 'form.thanks', domain: 'webcon_templates.themes.odera')}</strong>
+        <p>{message -> f:sanitize.html() -> f:transform.html()}</p>
+        <a class="again" href="{f:uri.page()}#{form.identifier}">{f:translate(key: 'form.again', domain: 'webcon_templates.themes.odera')}</a>
+    </div>
+    <span class="tab lbl" aria-hidden="true">{f:translate(key: 'form.tab', domain: 'webcon_templates.themes.odera')}</span>
+</div>
+</html>

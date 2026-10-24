@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Statement</source>
+        <target>Statement</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders a short editorial statement: eyebrow, large headline, lead and optional rich text, with a few images, small notes and figures around it. Use it for: an approach or philosophy section, a studio introduction, one bold sentence between sections.</source>
+        <target>Rendert ein kurzes redaktionelles Statement: Dachzeile, große Überschrift, Vorspann und optionaler Fließtext, mit einigen Bildern, kurzen Notizen und Kennzahlen. Einsetzen für: einen Abschnitt zu Haltung oder Arbeitsweise, die Vorstellung eines Studios, einen einzelnen starken Satz zwischen Abschnitten.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.statement_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="subheader.label">
+      <segment state="final">
+        <source>Subheadline</source>
+        <target>Unterzeile</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="bodytext.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="images.label">
+      <segment state="final">
+        <source>Images</source>
+        <target>Bilder</target>
+      </segment>
+    </unit>
+    <unit id="note.label">
+      <segment state="final">
+        <source>Note</source>
+        <target>Hinweis</target>
+      </segment>
+    </unit>
+    <unit id="palettes.statement_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Notes</source>
+        <target>Notizen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment state="final">
+        <source>Kicker</source>
+        <target>Kicker</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link_label.label">
+      <segment state="final">
+        <source>Link label</source>
+        <target>Link-Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_facts.label">
+      <segment state="final">
+        <source>Figures</source>
+        <target>Kennzahlen</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

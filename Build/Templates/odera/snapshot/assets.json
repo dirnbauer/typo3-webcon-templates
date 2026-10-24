@@ -1,0 +1,371 @@
+{
+  "aliases": {},
+  "external": [
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "preconnect"
+      ],
+      "url": "https://fonts.googleapis.com/"
+    },
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "css"
+      ],
+      "url": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+    },
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "preconnect"
+      ],
+      "url": "https://fonts.gstatic.com/"
+    }
+  ],
+  "files": {
+    "assets/img/consult.webp": {
+      "bytes": 88146,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "9034e97fdff2718a4adfdb332a1f947aaa022e93c013df980d11fe8aee92da0f"
+    },
+    "assets/img/detail.webp": {
+      "bytes": 208188,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "746621277129f32456d913529e79d254083954f15a8a1e08cc1b1f360d62d643"
+    },
+    "assets/img/hero.webp": {
+      "bytes": 93516,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "37eda29933fcbf02e3d5e524f27fc19c97b423f035e9abdb4fb075a5988afb64"
+    },
+    "assets/img/studio.webp": {
+      "bytes": 143460,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "79a418622e14a1c284bdfdbaf1086173f4b02323a5c1b8a4440d425a462401eb"
+    },
+    "assets/img/svc-aligners.webp": {
+      "bytes": 111814,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "aedf12532ece1a265ee92b9ad11f0706095bc89225478bd8105596e9a6ab32e0"
+    },
+    "assets/img/svc-hygiene.webp": {
+      "bytes": 93090,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "577ccc3bccdb64635eeb92018a29f2ba4d4efe378190e05d59e59c9e3fcd53ea"
+    },
+    "assets/img/svc-implants.webp": {
+      "bytes": 91278,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "4b3e963f26cc7da703e962c69071c613486ac77758fa37f8200fa01ca65fd788"
+    },
+    "assets/img/svc-veneers.webp": {
+      "bytes": 172140,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "97512de99928fc0c7d4866e9af0ff02db32125fbb61e71691163f898a1fcbad9"
+    },
+    "assets/img/svc-whitening.webp": {
+      "bytes": 77482,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "740b5e04616c5f099d34cbd12b6adcfefce6b4316ba9591451362a380c02c13e"
+    },
+    "assets/img/team-1.webp": {
+      "bytes": 25052,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "ae9acd6432245909e59dafdec51713732320d3849e9f8afd510c7832a636b94c"
+    },
+    "assets/img/team-2.webp": {
+      "bytes": 35700,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "ff6b491e39c767605e9493879859a9192eb02fe032f9cb737658fe3255bc7760"
+    },
+    "assets/img/team-3.webp": {
+      "bytes": 23740,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "3614b98186d88855c89af4eb591a4919ed135966a49677bf48e48f4be69bb0d8"
+    },
+    "extras/odera-astro/LICENSE": {
+      "bytes": 1065,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "aa02160885be78cab8e6b68faa1578c24006070f728b7c81dbe619226585eca4"
+    },
+    "extras/odera-astro/README.md": {
+      "bytes": 1300,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "bb567960b5b4bcd919db8a2904c766d5eb737c1a9ec844d03384d7760bef65a7"
+    },
+    "extras/odera-astro/package.json": {
+      "bytes": 259,
+      "kind": "json",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "ab7f7d30ab93d5a666d3a873a7fd58d710820d6d8ee218adbba91a06475e6260"
+    },
+    "extras/odera-astro/public/fonts/OFL-BodoniModa.txt": {
+      "bytes": 4400,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046"
+    },
+    "extras/odera-astro/public/fonts/OFL-HankenGrotesk.txt": {
+      "bytes": 4402,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "e02ccb89a86839b22feff7872ff5cc355cc0f58318d29eee20e2cf83a612f16d"
+    },
+    "extras/odera-astro/public/fonts/bodoni-moda-italic-400-600-latin-ext.woff2": {
+      "bytes": 28008,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "028e7c63074f7f64d914b48cdf490c8b6c275a960509f885e55dd9d4b5fa8550"
+    },
+    "extras/odera-astro/public/fonts/bodoni-moda-italic-400-600-latin.woff2": {
+      "bytes": 53640,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "3fac62d55a70c44bce64ff97db280b6b1c346575ea4c26c99b40eaf2367511b5"
+    },
+    "extras/odera-astro/public/fonts/bodoni-moda-normal-400-600-latin-ext.woff2": {
+      "bytes": 24952,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "e00904cd96a4b289e3e56f9f12c59d2f49b33f56baf384336534e61024c088d0"
+    },
+    "extras/odera-astro/public/fonts/bodoni-moda-normal-400-600-latin.woff2": {
+      "bytes": 46248,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "fe710b15e2acd1f30159cec96b10c3455a32d27104c29d4027c5465d81fc11fe"
+    },
+    "extras/odera-astro/public/fonts/hanken-grotesk-normal-400-latin-ext.woff2": {
+      "bytes": 19572,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2"
+    },
+    "extras/odera-astro/public/fonts/hanken-grotesk-normal-400-latin.woff2": {
+      "bytes": 34664,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59"
+    },
+    "extras/odera-astro/public/fonts/hanken-grotesk-normal-500-latin-ext.woff2": {
+      "bytes": 19572,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2"
+    },
+    "extras/odera-astro/public/fonts/hanken-grotesk-normal-500-latin.woff2": {
+      "bytes": 34664,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59"
+    },
+    "extras/odera-astro/public/fonts/hanken-grotesk-normal-600-latin-ext.woff2": {
+      "bytes": 19572,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2"
+    },
+    "extras/odera-astro/public/fonts/hanken-grotesk-normal-600-latin.woff2": {
+      "bytes": 34664,
+      "kind": "font",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59"
+    },
+    "extras/odera-astro/public/site.css": {
+      "bytes": 37642,
+      "kind": "css",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "a027153b45f4912b882e5fe91a6a5f1bebc273544c26ce73e89765cc2dae773c"
+    },
+    "extras/odera-astro/src/components/SectionApproach.astro": {
+      "bytes": 1149,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "470750662072c39a0b650b552b743ccc672416222d139b25dfafdc1c3b47e2b8"
+    },
+    "extras/odera-astro/src/components/SectionBan.astro": {
+      "bytes": 767,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "69d208b23c6b50d7abf886b5661a88a030f74db2c13a81d04e2beaa7cb7045cb"
+    },
+    "extras/odera-astro/src/components/SectionBook.astro": {
+      "bytes": 3823,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "23c670d06112d79ffebb230c2c00deb138de034a8171bcd35f68e9cd989fba0e"
+    },
+    "extras/odera-astro/src/components/SectionFaq.astro": {
+      "bytes": 1100,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "18e7c7a49b1d91452f875ab3dd3917ea5c68009e16c735612924c26f46d358e1"
+    },
+    "extras/odera-astro/src/components/SectionFooter.astro": {
+      "bytes": 816,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "fe0266a1cad1c811b60a659662591e01492d596e7d62953e96af3ef4058a79e2"
+    },
+    "extras/odera-astro/src/components/SectionHeader.astro": {
+      "bytes": 1453,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "f9f44149fd9980f3f11b7285be887906da491ef0be360816d84254d07ddcc2f6"
+    },
+    "extras/odera-astro/src/components/SectionReviews.astro": {
+      "bytes": 2114,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "87e413d69de2f21c4493f2dce36a3ca894c47d8b948105e0a67b9e8063922694"
+    },
+    "extras/odera-astro/src/components/SectionTeam.astro": {
+      "bytes": 1380,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "fd681627ec214f0efc6ba10d62c21d177b63660044098ff92112ec1c0ee7448c"
+    },
+    "extras/odera-astro/src/components/SectionTop.astro": {
+      "bytes": 1129,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "f42eddd56e39784c21c0f72e05b8aaf6060ed325cde49b43209c5116e148addb"
+    },
+    "extras/odera-astro/src/components/SectionTreatments.astro": {
+      "bytes": 9342,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "82fa303d4d293093f3e9f011788fdaf7d87741f6b2be77590a87dcd9dc070934"
+    },
+    "extras/odera-astro/src/components/SectionVisit.astro": {
+      "bytes": 2448,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "6ac20a6629ea3e16086214ecaeab7bc22a679e401bba5b6f7405ff04b028ec1b"
+    },
+    "extras/odera-astro/src/content.json": {
+      "bytes": 13998,
+      "kind": "json",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "4f674c64aa47e7fbcd81d80b4b6ad1417630ef624a4f6e210027a9b980cd8581"
+    },
+    "extras/odera-astro/src/layouts/Base.astro": {
+      "bytes": 709,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "cc609419fe5aab2d55a40b2a4cc41087a7c82656071a6c10fa6b83849083e5b0"
+    },
+    "extras/odera-astro/src/pages/index.astro": {
+      "bytes": 960,
+      "kind": "other",
+      "referencedBy": [
+        "extra:odera-astro"
+      ],
+      "sha256": "7939a69bf849302e3f90feaa527d6fbd19d9617942b9c1ed9cc8af0a2be3771b"
+    }
+  },
+  "skipped": []
+}

@@ -1,0 +1,541 @@
+{
+  "_meta": {
+    "description": "The 18 shared content element archetypes of webcon_templates (contract §5). Variants are core tt_content.layout ints, stable across all templates: never renumber, only append. Tones are core frame_class values. Every scalar identifier exists in Build/Data/field-library.json with the type used here; the only new tt_content columns are the two collection pointers webcon_items and webcon_facts.",
+    "generatedFiles": "ContentBlocks/ContentElements/<archetype>/ (config.yaml, labels, templates, icon) and the variant/tone TSconfig in Configuration/Sets/WebconTemplates/page.tsconfig are derived from this file.",
+    "templates": ["odera", "ombra", "quell", "fernlow", "atelier-ko", "parley", "ocra", "halftone", "quiet-pages", "yoga-fitness"]
+  },
+  "collections": {
+    "webcon_items": { "table": "tt_content", "foreignTable": "webcon_templates_item", "dbType": "int(10) unsigned", "shareAcrossTables": true, "shareAcrossFields": true },
+    "webcon_facts": { "table": "tt_content", "foreignTable": "webcon_templates_fact", "dbType": "int(10) unsigned", "shareAcrossTables": true, "shareAcrossFields": true }
+  },
+  "childTables": {
+    "webcon_templates_item": {
+      "contentBlock": "webcon-templates/item",
+      "fields": {
+        "kicker": { "type": "Textarea", "rows": 1, "label": { "en": "Kicker", "de": "Kicker" } },
+        "title": { "type": "Textarea", "rows": 1, "required": true, "label": { "en": "Title", "de": "Titel" } },
+        "accent": { "type": "Textarea", "rows": 1, "label": { "en": "Accent", "de": "Akzent" } },
+        "category": { "type": "Textarea", "rows": 1, "label": { "en": "Category", "de": "Kategorie" } },
+        "text": { "type": "Textarea", "rows": 4, "label": { "en": "Text", "de": "Text" } },
+        "content": { "type": "Textarea", "richtext": true, "label": { "en": "Content", "de": "Inhalt" } },
+        "value": { "type": "Textarea", "rows": 1, "label": { "en": "Value", "de": "Wert" } },
+        "unit": { "type": "Textarea", "rows": 1, "label": { "en": "Unit", "de": "Einheit" } },
+        "price": { "type": "Textarea", "rows": 1, "label": { "en": "Price", "de": "Preis" } },
+        "period": { "type": "Textarea", "rows": 1, "label": { "en": "Period", "de": "Zeitraum" } },
+        "badge": { "type": "Textarea", "rows": 1, "label": { "en": "Badge", "de": "Badge" } },
+        "link_label": { "type": "Textarea", "rows": 1, "label": { "en": "Link label", "de": "Link-Text" } },
+        "link": { "type": "Link", "label": { "en": "Link", "de": "Link" } },
+        "image": { "type": "File", "maxitems": 1, "label": { "en": "Image", "de": "Bild" } },
+        "images": { "type": "File", "maxitems": 12, "label": { "en": "Images", "de": "Bilder" } },
+        "placement": { "type": "Select", "items": ["auto", "start", "center", "end", "wide"], "label": { "en": "Placement", "de": "Platzierung" } },
+        "tone": { "type": "Select", "items": ["default", "accent", "muted", "inverse"], "label": { "en": "Tone", "de": "Ton" } },
+        "featured": { "type": "Checkbox", "label": { "en": "Featured", "de": "Hervorgehoben" } },
+        "facts": { "type": "Collection", "foreignTable": "webcon_templates_fact", "label": { "en": "Facts", "de": "Fakten" } },
+        "links": { "type": "Collection", "foreignTable": "webcon_templates_fact", "label": { "en": "Links", "de": "Links" } },
+        "features": { "type": "Collection", "foreignTable": "webcon_templates_fact", "label": { "en": "Features", "de": "Leistungen" } }
+      }
+    },
+    "webcon_templates_fact": {
+      "contentBlock": "webcon-templates/fact",
+      "fields": {
+        "label": { "type": "Textarea", "rows": 1, "required": true, "label": { "en": "Label", "de": "Bezeichnung" } },
+        "value": { "type": "Textarea", "rows": 1, "label": { "en": "Value", "de": "Wert" } },
+        "detail": { "type": "Textarea", "rows": 2, "label": { "en": "Detail", "de": "Detail" } },
+        "link": { "type": "Link", "label": { "en": "Link", "de": "Link" } }
+      }
+    }
+  },
+  "fieldDefaults": {
+    "eyebrow": { "type": "Textarea", "rows": 1, "label": { "en": "Eyebrow", "de": "Dachzeile" } },
+    "header": { "core": true, "label": { "en": "Headline", "de": "Überschrift" }, "description": { "en": "Wrap words in *asterisks* to accent them; a | starts a new line.", "de": "Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile." } },
+    "header_layout": { "core": true },
+    "subheader": { "core": true, "label": { "en": "Subheadline", "de": "Unterzeile" } },
+    "lead": { "type": "Textarea", "rows": 3, "label": { "en": "Lead", "de": "Vorspann" } },
+    "bodytext": { "core": true, "richtext": true, "label": { "en": "Text", "de": "Text" } },
+    "note": { "type": "Textarea", "rows": 2, "label": { "en": "Note", "de": "Hinweis" } },
+    "caption": { "type": "Textarea", "rows": 1, "label": { "en": "Caption", "de": "Bildunterschrift" } },
+    "badge_text": { "type": "Textarea", "rows": 1, "label": { "en": "Badge", "de": "Badge" } },
+    "address": { "type": "Textarea", "rows": 3, "label": { "en": "Address", "de": "Adresse" } },
+    "image": { "type": "File", "maxitems": 1, "label": { "en": "Image", "de": "Bild" } },
+    "images": { "type": "File", "maxitems": 6, "label": { "en": "Images", "de": "Bilder" } },
+    "imageorient": { "core": true, "label": { "en": "Image side", "de": "Bildseite" } },
+    "cta_label": { "type": "Textarea", "rows": 1, "label": { "en": "Button label", "de": "Button-Text" } },
+    "cta_link": { "type": "Link", "label": { "en": "Button link", "de": "Button-Link" } },
+    "secondary_label": { "type": "Textarea", "rows": 1, "label": { "en": "Second button label", "de": "Text zweiter Button" } },
+    "secondary_link": { "type": "Link", "label": { "en": "Second button link", "de": "Link zweiter Button" } },
+    "quote_text": { "type": "Textarea", "rows": 4, "label": { "en": "Quote", "de": "Zitat" } },
+    "author": { "type": "Textarea", "rows": 1, "label": { "en": "Quote author", "de": "Zitat von" } },
+    "role": { "type": "Textarea", "rows": 1, "label": { "en": "Author role", "de": "Rolle" } },
+    "left_title": { "type": "Textarea", "rows": 1, "label": { "en": "Left title", "de": "Titel links" } },
+    "right_title": { "type": "Textarea", "rows": 1, "label": { "en": "Right title", "de": "Titel rechts" } },
+    "period_label": { "type": "Textarea", "rows": 1, "label": { "en": "Period switch", "de": "Zeitraum-Umschalter" }, "description": { "en": "Two labels separated by |, e.g. Monthly|Annual. Leave empty for no switch.", "de": "Zwei Bezeichnungen, getrennt durch |, z. B. Monatlich|Jährlich. Leer lassen für keinen Umschalter." } },
+    "records": { "core": true, "maxitems": 1, "label": { "en": "Form", "de": "Formular" }, "description": { "en": "A Form element from this site's data folder. Only Form elements are rendered; leave it empty for a section without a form.", "de": "Ein Formular-Element aus dem Datenordner dieser Website. Nur Formular-Elemente werden angezeigt; leer lassen für einen Abschnitt ohne Formular." } },
+    "pages": { "core": true, "label": { "en": "Pages", "de": "Seiten" }, "description": { "en": "Pick the pages to show, or one parent page whose subpages are listed.", "de": "Die anzuzeigenden Seiten wählen oder eine übergeordnete Seite, deren Unterseiten gelistet werden." } },
+    "webcon_items": { "collection": true, "label": { "en": "Items", "de": "Einträge" } },
+    "webcon_facts": { "collection": true, "label": { "en": "Facts", "de": "Fakten" } }
+  },
+  "tones": {
+    "default": { "en": "Default", "de": "Standard" },
+    "tone-muted": { "en": "Muted", "de": "Gedämpft" },
+    "tone-inverse": { "en": "Inverse", "de": "Invertiert" },
+    "tone-accent": { "en": "Accent", "de": "Akzent" }
+  },
+  "archetypes": {
+    "hero": {
+      "title": { "en": "Hero", "de": "Hero" },
+      "description": {
+        "en": "Renders the opening section of a page: a headline with optional eyebrow, lead and up to two buttons, set against one image or a small image set, with optional chips, facts and a badge. Use it for: the first screen of a home page, a page title band, the head of a product or project page.",
+        "de": "Rendert den Einstieg einer Seite: Überschrift mit optionaler Dachzeile, Vorspann und bis zu zwei Buttons, vor einem Bild oder einer kleinen Bildserie, optional mit Chips, Fakten und Badge. Einsetzen für: den ersten Bildschirm der Startseite, einen Seitentitel, den Kopf einer Produkt- oder Projektseite."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout", "subheader"] },
+        "lead",
+        "image",
+        "images",
+        { "palette": "details", "fields": ["badge_text", "caption", "note", "address"] },
+        { "palette": "actions", "fields": ["cta_label", "cta_link", "secondary_label", "secondary_link"] },
+        "webcon_items",
+        "webcon_facts"
+      ],
+      "items": { "label": { "en": "Chips and steps", "de": "Chips und Schritte" }, "maxitems": 8, "fields": ["kicker", "title", "text", "image", "link_label", "link"] },
+      "facts": { "label": { "en": "Facts", "de": "Fakten" }, "maxitems": 12 },
+      "variants": [
+        { "value": 10, "key": "split", "label": { "en": "Split: text beside the image", "de": "Geteilt: Text neben dem Bild" }, "templates": ["odera", "atelier-ko"] },
+        { "value": 11, "key": "fullbleed", "label": { "en": "Full bleed: text over the image", "de": "Vollflächig: Text über dem Bild" }, "templates": ["ombra", "quiet-pages"] },
+        { "value": 12, "key": "wordmark", "label": { "en": "Wordmark: giant name over the image", "de": "Wortmarke: großer Name über dem Bild" }, "templates": ["quell", "fernlow", "ocra"] },
+        { "value": 13, "key": "product", "label": { "en": "Product: gallery, price and specs", "de": "Produkt: Galerie, Preis und Daten" }, "templates": ["atelier-ko"] },
+        { "value": 14, "key": "page", "label": { "en": "Page title band", "de": "Seitentitel" }, "templates": ["quell", "parley", "yoga-fitness", "atelier-ko", "ombra", "odera", "fernlow", "ocra", "quiet-pages"] },
+        { "value": 15, "key": "painted", "label": { "en": "Painted: artwork with app mockup", "de": "Gemalt: Bild mit App-Ansicht" }, "templates": ["parley"] },
+        { "value": 16, "key": "inset", "label": { "en": "Inset: rounded photo card", "de": "Eingerückt: abgerundete Bildkarte" }, "templates": ["yoga-fitness"] }
+      ]
+    },
+    "marquee": {
+      "title": { "en": "Marquee", "de": "Laufband" },
+      "description": {
+        "en": "Renders one line of short items that moves slowly across the page, and wraps into a static row when visitors prefer reduced motion. Use it for: an ingredient ticker, a run of short facts, keywords between two sections.",
+        "de": "Rendert eine Zeile kurzer Einträge, die langsam über die Seite läuft und bei reduzierter Bewegung als ruhige Reihe umbricht. Einsetzen für: ein Zutaten-Laufband, eine Reihe kurzer Fakten, Stichworte zwischen zwei Abschnitten."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "webcon_items"
+      ],
+      "fieldOverrides": { "header": { "label": { "en": "Title (read by screen readers)", "de": "Titel (für Screenreader)" } } },
+      "items": { "label": { "en": "Ticker items", "de": "Laufband-Einträge" }, "maxitems": 30, "fields": ["title", "accent", "image", "link"] },
+      "variants": [
+        { "value": 10, "key": "ticker", "label": { "en": "Ticker", "de": "Laufband" }, "templates": ["ombra"] },
+        { "value": 11, "key": "pills", "label": { "en": "Pills", "de": "Pillen" }, "templates": ["ocra"] }
+      ]
+    },
+    "statement": {
+      "title": { "en": "Statement", "de": "Statement" },
+      "description": {
+        "en": "Renders a short editorial statement: eyebrow, large headline, lead and optional rich text, with a few images, small notes and figures around it. Use it for: an approach or philosophy section, a studio introduction, one bold sentence between sections.",
+        "de": "Rendert ein kurzes redaktionelles Statement: Dachzeile, große Überschrift, Vorspann und optionaler Fließtext, mit einigen Bildern, kurzen Notizen und Kennzahlen. Einsetzen für: einen Abschnitt zu Haltung oder Arbeitsweise, die Vorstellung eines Studios, einen einzelnen starken Satz zwischen Abschnitten."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout", "subheader"] },
+        "lead",
+        "bodytext",
+        "image",
+        "images",
+        "note",
+        { "palette": "actions", "fields": ["cta_label", "cta_link"] },
+        "webcon_items",
+        "webcon_facts"
+      ],
+      "items": { "label": { "en": "Notes", "de": "Notizen" }, "maxitems": 8, "fields": ["kicker", "title", "text", "image", "link_label", "link"] },
+      "facts": { "label": { "en": "Figures", "de": "Kennzahlen" }, "maxitems": 8 },
+      "variants": [
+        { "value": 10, "key": "intro", "label": { "en": "Intro", "de": "Einleitung" }, "templates": ["odera"] },
+        { "value": 11, "key": "triptych", "label": { "en": "Triptych: three captioned images", "de": "Triptychon: drei Bilder mit Text" }, "templates": ["quell"] },
+        { "value": 12, "key": "bento", "label": { "en": "Bento: images, notes and figures", "de": "Bento: Bilder, Notizen und Zahlen" }, "templates": ["fernlow", "ocra"] },
+        { "value": 13, "key": "heading", "label": { "en": "Heading only", "de": "Nur Überschrift" }, "templates": ["quell"] },
+        { "value": 14, "key": "duo", "label": { "en": "Duo: two columns", "de": "Duo: zwei Spalten" }, "templates": ["quell"] },
+        { "value": 15, "key": "pillars", "label": { "en": "Pillars around a centre image", "de": "Säulen um ein Bild" }, "templates": ["yoga-fitness"] }
+      ]
+    },
+    "split": {
+      "title": { "en": "Split", "de": "Text und Bild" },
+      "description": {
+        "en": "Renders text beside an image: headline, rich text, an optional quote with its author, and a column of points or facts, with the image on the left or right. Use it for: a concept or about section, a chef or founder portrait, a feature with its specification, a before and after comparison.",
+        "de": "Rendert Text neben einem Bild: Überschrift, Fließtext, ein optionales Zitat mit Urheber:in und eine Spalte mit Punkten oder Fakten, das Bild links oder rechts. Einsetzen für: einen Konzept- oder Über-uns-Abschnitt, das Porträt einer Köchin oder eines Gründers, ein Produktmerkmal mit Daten, einen Vorher-nachher-Vergleich."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout", "subheader"] },
+        "bodytext",
+        "image",
+        "images",
+        { "palette": "media", "fields": ["imageorient", "caption"] },
+        { "palette": "quote", "fields": ["quote_text", "author", "role"] },
+        { "palette": "compare", "fields": ["left_title", "right_title"] },
+        { "palette": "actions", "fields": ["cta_label", "cta_link"] },
+        "webcon_items",
+        "webcon_facts"
+      ],
+      "items": { "label": { "en": "Points", "de": "Punkte" }, "maxitems": 12, "fields": ["kicker", "title", "text", "image"] },
+      "facts": { "label": { "en": "Facts", "de": "Fakten" }, "maxitems": 12 },
+      "imageorient": [25, 26],
+      "variants": [
+        { "value": 10, "key": "editorial", "label": { "en": "Editorial", "de": "Redaktionell" }, "templates": ["ombra", "quell", "atelier-ko"] },
+        { "value": 11, "key": "chef", "label": { "en": "Portrait with timeline", "de": "Porträt mit Zeitleiste" }, "templates": ["ombra"] },
+        { "value": 12, "key": "practice", "label": { "en": "Practice: bio with facts", "de": "Praxis: Biografie mit Fakten" }, "templates": ["quell"] },
+        { "value": 13, "key": "feature-spec", "label": { "en": "Feature with specification", "de": "Merkmal mit Daten" }, "templates": ["atelier-ko"] },
+        { "value": 14, "key": "about", "label": { "en": "About", "de": "Über uns" }, "templates": ["quiet-pages"] },
+        { "value": 15, "key": "before-after", "label": { "en": "Before and after", "de": "Vorher und nachher" }, "templates": ["parley"] }
+      ]
+    },
+    "itemlist": {
+      "title": { "en": "Item list", "de": "Liste" },
+      "description": {
+        "en": "Renders a vertical list of entries, each with title, optional accent, text, price or value, image and nested facts or links, next to an optional sticky image. Use it for: a tasting menu, treatments or services, a project timeline, numbered principles.",
+        "de": "Rendert eine senkrechte Liste von Einträgen mit Titel, optionalem Akzent, Text, Preis oder Wert, Bild und eingebetteten Fakten oder Links, neben einem optionalen mitlaufenden Bild. Einsetzen für: ein Degustationsmenü, Behandlungen oder Leistungen, eine Projekt-Zeitleiste, nummerierte Grundsätze."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "image",
+        { "palette": "details", "fields": ["caption", "note"] },
+        { "palette": "actions", "fields": ["cta_label", "cta_link"] },
+        "webcon_items"
+      ],
+      "items": { "label": { "en": "Entries", "de": "Einträge" }, "maxitems": 40, "fields": ["kicker", "title", "accent", "category", "text", "content", "value", "unit", "price", "period", "badge", "link_label", "link", "image", "images", "placement", "tone", "featured", "facts", "links"] },
+      "variants": [
+        { "value": 10, "key": "menu", "label": { "en": "Menu", "de": "Menü" }, "templates": ["ombra"] },
+        { "value": 11, "key": "treatments", "label": { "en": "Treatments with facts", "de": "Behandlungen mit Fakten" }, "templates": ["odera"] },
+        { "value": 12, "key": "services", "label": { "en": "Services with photos", "de": "Leistungen mit Fotos" }, "templates": ["fernlow"] },
+        { "value": 13, "key": "timeline", "label": { "en": "Timeline", "de": "Zeitleiste" }, "templates": ["quell"] },
+        { "value": 14, "key": "numbered", "label": { "en": "Numbered", "de": "Nummeriert" }, "templates": ["atelier-ko", "parley", "quiet-pages"] }
+      ]
+    },
+    "cards": {
+      "title": { "en": "Cards", "de": "Karten" },
+      "description": {
+        "en": "Renders a grid of cards, each with title, text, optional image, price, badge and link. Use it for: process steps, features, products with prices, class or event overviews.",
+        "de": "Rendert ein Raster aus Karten, jede mit Titel, Text und optional Bild, Preis, Badge und Link. Einsetzen für: Ablaufschritte, Merkmale, Produkte mit Preisen, Kurs- oder Terminübersichten."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        { "palette": "actions", "fields": ["cta_label", "cta_link", "secondary_label", "secondary_link"] },
+        "webcon_items"
+      ],
+      "items": { "label": { "en": "Cards", "de": "Karten" }, "maxitems": 24, "fields": ["kicker", "title", "accent", "category", "text", "value", "price", "period", "badge", "link_label", "link", "image", "tone", "featured", "facts"] },
+      "variants": [
+        { "value": 10, "key": "process", "label": { "en": "Process", "de": "Ablauf" }, "templates": ["odera"] },
+        { "value": 11, "key": "steps", "label": { "en": "Steps", "de": "Schritte" }, "templates": ["fernlow", "yoga-fitness"] },
+        { "value": 12, "key": "numbered", "label": { "en": "Numbered", "de": "Nummeriert" }, "templates": ["atelier-ko"] },
+        { "value": 13, "key": "feature", "label": { "en": "Features", "de": "Merkmale" }, "templates": ["atelier-ko", "parley"] },
+        { "value": 14, "key": "product", "label": { "en": "Products with prices", "de": "Produkte mit Preisen" }, "templates": ["ocra"] },
+        { "value": 15, "key": "tiles", "label": { "en": "Tiles", "de": "Kacheln" }, "templates": ["parley"] },
+        { "value": 16, "key": "classes", "label": { "en": "Classes with level and duration", "de": "Kurse mit Niveau und Dauer" }, "templates": ["yoga-fitness"] },
+        { "value": 17, "key": "events", "label": { "en": "Events with date badges", "de": "Termine mit Datum" }, "templates": ["yoga-fitness"] }
+      ]
+    },
+    "banner": {
+      "title": { "en": "Banner", "de": "Banner" },
+      "description": {
+        "en": "Renders one large image with a headline, short text and caption, optionally with a few notes underneath. Use it for: a full-width interior or workshop photo, a statement band between sections, a wide image with its credit.",
+        "de": "Rendert ein großes Bild mit Überschrift, kurzem Text und Bildunterschrift, optional mit einigen Notizen darunter. Einsetzen für: ein bildschirmbreites Raum- oder Werkstattfoto, ein Statement-Band zwischen Abschnitten, ein breites Bild mit Bildnachweis."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "image",
+        "caption",
+        { "palette": "actions", "fields": ["cta_label", "cta_link"] },
+        "webcon_items"
+      ],
+      "items": { "label": { "en": "Notes", "de": "Notizen" }, "maxitems": 6, "fields": ["kicker", "title", "text"] },
+      "variants": [
+        { "value": 10, "key": "statement", "label": { "en": "Statement below the image", "de": "Statement unter dem Bild" }, "templates": ["odera", "atelier-ko"] },
+        { "value": 11, "key": "interior", "label": { "en": "Headline over the image", "de": "Überschrift über dem Bild" }, "templates": ["ombra"] },
+        { "value": 12, "key": "wide-caption", "label": { "en": "Wide image with caption", "de": "Breites Bild mit Unterschrift" }, "templates": ["quell"] }
+      ]
+    },
+    "team": {
+      "title": { "en": "Team", "de": "Team" },
+      "description": {
+        "en": "Renders the people behind the site: portrait, name, role and a short bio for each person, with optional profile links. Use it for: a team or coaches section, a magazine masthead, contributors.",
+        "de": "Rendert die Menschen hinter der Website: Porträt, Name, Rolle und kurze Biografie je Person, optional mit Profil-Links. Einsetzen für: ein Team oder Trainer:innen, ein Magazin-Impressum, Beitragende."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        { "palette": "actions", "fields": ["cta_label", "cta_link"] },
+        "webcon_items"
+      ],
+      "items": {
+        "label": { "en": "People", "de": "Personen" },
+        "maxitems": 40,
+        "fields": ["title", "accent", "kicker", "text", "image", "link_label", "link", "links"],
+        "labels": {
+          "title": { "en": "Name", "de": "Name" },
+          "accent": { "en": "Role", "de": "Rolle" },
+          "kicker": { "en": "Credentials", "de": "Qualifikation" },
+          "text": { "en": "Bio", "de": "Biografie" },
+          "image": { "en": "Portrait", "de": "Porträt" },
+          "links": { "en": "Profiles", "de": "Profile" }
+        }
+      },
+      "variants": [
+        { "value": 10, "key": "portraits", "label": { "en": "Portraits", "de": "Porträts" }, "templates": ["odera"] },
+        { "value": 11, "key": "arches", "label": { "en": "Arched portraits", "de": "Porträts im Bogen" }, "templates": ["fernlow"] },
+        { "value": 12, "key": "masthead", "label": { "en": "Masthead", "de": "Impressum-Liste" }, "templates": ["halftone"] },
+        { "value": 13, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["quiet-pages"] },
+        { "value": 14, "key": "profiles", "label": { "en": "Profiles with bio", "de": "Profile mit Biografie" }, "templates": ["yoga-fitness"] }
+      ]
+    },
+    "testimonials": {
+      "title": { "en": "Testimonials", "de": "Stimmen" },
+      "description": {
+        "en": "Renders quotes from clients or readers with name, role, optional portrait and rating, as a band, a slider, a marquee or a single pull quote. Use it for: reviews, kind words, press quotes.",
+        "de": "Rendert Zitate von Kund:innen oder Lesenden mit Name, Rolle, optionalem Porträt und Bewertung, als Band, Slider, Laufband oder einzelnes Zitat. Einsetzen für: Bewertungen, freundliche Worte, Pressezitate."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "image",
+        "webcon_items"
+      ],
+      "items": {
+        "label": { "en": "Quotes", "de": "Zitate" },
+        "maxitems": 24,
+        "fields": ["text", "title", "accent", "value", "image", "link"],
+        "labels": {
+          "text": { "en": "Quote", "de": "Zitat" },
+          "title": { "en": "Name", "de": "Name" },
+          "accent": { "en": "Role or context", "de": "Rolle oder Kontext" },
+          "value": { "en": "Rating (1 to 5)", "de": "Bewertung (1 bis 5)" },
+          "image": { "en": "Portrait", "de": "Porträt" }
+        }
+      },
+      "variants": [
+        { "value": 10, "key": "band", "label": { "en": "Band", "de": "Band" }, "templates": ["odera"] },
+        { "value": 11, "key": "slider", "label": { "en": "Slider", "de": "Slider" }, "templates": ["fernlow", "yoga-fitness"] },
+        { "value": 12, "key": "marquee", "label": { "en": "Marquee", "de": "Laufband" }, "templates": ["parley"] },
+        { "value": 13, "key": "pullquote", "label": { "en": "Pull quote", "de": "Einzelnes Zitat" }, "templates": ["quell", "atelier-ko"] }
+      ]
+    },
+    "faq": {
+      "title": { "en": "FAQ", "de": "FAQ" },
+      "description": {
+        "en": "Renders questions that open to show their answers, built on native details elements so every answer stays readable without JavaScript. Use it for: frequently asked questions, booking conditions, practical information.",
+        "de": "Rendert Fragen, die sich zur Antwort aufklappen, auf Basis nativer details-Elemente, sodass jede Antwort auch ohne JavaScript lesbar bleibt. Einsetzen für: häufige Fragen, Buchungsbedingungen, praktische Hinweise."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        { "palette": "actions", "fields": ["cta_label", "cta_link"] },
+        "webcon_items"
+      ],
+      "items": {
+        "label": { "en": "Questions", "de": "Fragen" },
+        "maxitems": 40,
+        "fields": ["title", "content", "category"],
+        "labels": {
+          "title": { "en": "Question", "de": "Frage" },
+          "content": { "en": "Answer", "de": "Antwort" },
+          "category": { "en": "Group", "de": "Gruppe" }
+        }
+      },
+      "variants": [
+        { "value": 10, "key": "list", "label": { "en": "List", "de": "Liste" }, "templates": ["odera", "fernlow", "parley", "yoga-fitness"] }
+      ]
+    },
+    "pricing": {
+      "title": { "en": "Pricing", "de": "Preise" },
+      "description": {
+        "en": "Renders prices as notes or plan cards, each with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans.",
+        "de": "Rendert Preise als Notizen oder Tarifkarten mit Name, Preis, Zeitraum, Badge und Leistungsliste, optional mit einem Monat-Jahr-Umschalter, der ohne JavaScript funktioniert. Einsetzen für: Honorare, Mitgliedschaften, Abo-Tarife."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        { "palette": "details", "fields": ["period_label", "note"] },
+        "webcon_items"
+      ],
+      "items": {
+        "label": { "en": "Plans", "de": "Tarife" },
+        "maxitems": 6,
+        "fields": ["kicker", "title", "text", "value", "unit", "price", "period", "badge", "featured", "link_label", "link", "features"],
+        "labels": {
+          "title": { "en": "Plan", "de": "Tarif" },
+          "text": { "en": "Description", "de": "Beschreibung" },
+          "value": { "en": "Price", "de": "Preis" },
+          "unit": { "en": "Currency or unit", "de": "Währung oder Einheit" },
+          "price": { "en": "Price for the second period", "de": "Preis im zweiten Zeitraum" },
+          "period": { "en": "Per", "de": "Pro" }
+        }
+      },
+      "variants": [
+        { "value": 10, "key": "notes", "label": { "en": "Notes", "de": "Notizen" }, "templates": ["fernlow"] },
+        { "value": 11, "key": "plans", "label": { "en": "Plan cards", "de": "Tarifkarten" }, "templates": ["parley"] },
+        { "value": 12, "key": "toggle", "label": { "en": "Plans with period switch", "de": "Tarife mit Umschalter" }, "templates": ["parley", "yoga-fitness"] }
+      ]
+    },
+    "facts": {
+      "title": { "en": "Facts", "de": "Fakten" },
+      "description": {
+        "en": "Renders label and value pairs as a band, a specification table, a sidebar rail or large figures. Use it for: project specifications, key figures, opening hours, a by-the-numbers box.",
+        "de": "Rendert Paare aus Bezeichnung und Wert als Band, Datentabelle, Seitenleiste oder große Zahlen. Einsetzen für: Projektdaten, Kennzahlen, Öffnungszeiten, einen Kasten mit Zahlen."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "image",
+        "note",
+        "webcon_facts"
+      ],
+      "facts": { "label": { "en": "Facts", "de": "Fakten" }, "maxitems": 40 },
+      "variants": [
+        { "value": 10, "key": "band", "label": { "en": "Band", "de": "Band" }, "templates": ["atelier-ko"] },
+        { "value": 11, "key": "spec-table", "label": { "en": "Specification table", "de": "Datentabelle" }, "templates": ["quell", "atelier-ko"] },
+        { "value": 12, "key": "rail", "label": { "en": "Sidebar rail", "de": "Seitenleiste" }, "templates": ["halftone"] },
+        { "value": 13, "key": "stats", "label": { "en": "Large figures", "de": "Große Zahlen" }, "templates": ["atelier-ko"] }
+      ]
+    },
+    "logos": {
+      "title": { "en": "Logos", "de": "Logos" },
+      "description": {
+        "en": "Renders a row of logos or wordmarks with optional links. Use it for: a client or partner strip, integrations, press mentions.",
+        "de": "Rendert eine Reihe von Logos oder Wortmarken mit optionalen Links. Einsetzen für: eine Leiste mit Kund:innen oder Partnern, Integrationen, Presseerwähnungen."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "webcon_items"
+      ],
+      "items": {
+        "label": { "en": "Logos", "de": "Logos" },
+        "maxitems": 40,
+        "fields": ["title", "image", "link", "category"],
+        "labels": {
+          "title": { "en": "Name", "de": "Name" },
+          "image": { "en": "Logo", "de": "Logo" }
+        }
+      },
+      "variants": [
+        { "value": 10, "key": "strip", "label": { "en": "Strip", "de": "Leiste" }, "templates": ["parley"] },
+        { "value": 11, "key": "integrations", "label": { "en": "Integrations grid", "de": "Integrationen" }, "templates": ["parley"] }
+      ]
+    },
+    "contact": {
+      "title": { "en": "Contact", "de": "Kontakt" },
+      "description": {
+        "en": "Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site's forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information.",
+        "de": "Rendert einen Kontakt- oder Buchungsbereich: Überschrift, Text, Adresse, Fakten wie Öffnungszeiten oder Telefonnummern, ein Bild und ein Formular-Element aus dem Formularordner der Website. Einsetzen für: Reservierungen, Terminbuchungen, Projektanfragen, Informationen zum Besuch."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "bodytext",
+        "image",
+        "address",
+        { "palette": "actions", "fields": ["cta_label", "cta_link"] },
+        "webcon_facts",
+        "records"
+      ],
+      "facts": { "label": { "en": "Contact details", "de": "Kontaktdaten" }, "maxitems": 24 },
+      "variants": [
+        { "value": 10, "key": "reserve", "label": { "en": "Reservation", "de": "Reservierung" }, "templates": ["ombra"] },
+        { "value": 11, "key": "booking", "label": { "en": "Booking", "de": "Buchung" }, "templates": ["odera", "fernlow"] },
+        { "value": 12, "key": "enquiry", "label": { "en": "Enquiry", "de": "Anfrage" }, "templates": ["quell", "atelier-ko", "quiet-pages"] },
+        { "value": 13, "key": "row", "label": { "en": "Form row", "de": "Formularzeile" }, "templates": ["ocra"] },
+        { "value": 14, "key": "visit", "label": { "en": "Visit: hours and address", "de": "Besuch: Zeiten und Adresse" }, "templates": ["ocra"] },
+        { "value": 15, "key": "methods", "label": { "en": "Contact methods", "de": "Kontaktwege" }, "templates": ["parley"] },
+        { "value": 16, "key": "info", "label": { "en": "Info rows with hours and map link", "de": "Infozeilen mit Zeiten und Karte" }, "templates": ["yoga-fitness"] }
+      ]
+    },
+    "cta": {
+      "title": { "en": "Call to action", "de": "Handlungsaufruf" },
+      "description": {
+        "en": "Renders a call to action: headline, short text and one or two buttons, optionally over an image, with scrolling words or with an embedded newsletter form. Use it for: the closing band of a page, a newsletter sign-up, a waitlist invitation.",
+        "de": "Rendert einen Handlungsaufruf: Überschrift, kurzer Text und ein oder zwei Buttons, optional über einem Bild, mit laufenden Wörtern oder einem eingebetteten Newsletter-Formular. Einsetzen für: das Schlussband einer Seite, eine Newsletter-Anmeldung, eine Einladung auf die Warteliste."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "image",
+        { "palette": "actions", "fields": ["cta_label", "cta_link", "secondary_label", "secondary_link"] },
+        "records",
+        "webcon_items"
+      ],
+      "fieldOverrides": { "records": { "label": { "en": "Newsletter form", "de": "Newsletter-Formular" } } },
+      "items": { "label": { "en": "Scrolling words", "de": "Laufende Wörter" }, "maxitems": 12, "fields": ["title", "accent"] },
+      "variants": [
+        { "value": 10, "key": "band", "label": { "en": "Band", "de": "Band" }, "templates": ["parley", "atelier-ko"] },
+        { "value": 11, "key": "image-band", "label": { "en": "Over an image", "de": "Über einem Bild" }, "templates": ["parley", "yoga-fitness"] },
+        { "value": 12, "key": "newsletter", "label": { "en": "Newsletter", "de": "Newsletter" }, "templates": ["atelier-ko", "ocra", "yoga-fitness"] },
+        { "value": 13, "key": "subscribe", "label": { "en": "Subscribe box", "de": "Abo-Kasten" }, "templates": ["quiet-pages"] }
+      ]
+    },
+    "posts": {
+      "title": { "en": "Posts", "de": "Beiträge" },
+      "description": {
+        "en": "Renders teasers for chosen pages or for the subpages of one page, from each page's title, subtitle, abstract, media, author and categories. Use it for: a magazine cover, the latest articles, related reading, a product catalogue.",
+        "de": "Rendert Teaser für gewählte Seiten oder für die Unterseiten einer Seite, aus Titel, Untertitel, Zusammenfassung, Medien, Autor:in und Kategorien jeder Seite. Einsetzen für: ein Magazin-Cover, die neuesten Artikel, weiterführende Lektüre, einen Produktkatalog."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "pages",
+        { "palette": "actions", "fields": ["cta_label", "cta_link"] }
+      ],
+      "variants": [
+        { "value": 10, "key": "cover", "label": { "en": "Cover with cover lines", "de": "Cover mit Anrisszeilen" }, "templates": ["halftone"] },
+        { "value": 11, "key": "rundown", "label": { "en": "Rundown", "de": "Übersicht" }, "templates": ["halftone"] },
+        { "value": 12, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["parley", "quiet-pages", "yoga-fitness"] },
+        { "value": 13, "key": "lead", "label": { "en": "Lead story", "de": "Aufmacher" }, "templates": ["quiet-pages"] },
+        { "value": 14, "key": "tiles", "label": { "en": "Section tiles", "de": "Rubrik-Kacheln" }, "templates": ["quiet-pages"] },
+        { "value": 15, "key": "featured", "label": { "en": "Featured and list", "de": "Hervorgehoben und Liste" }, "templates": ["parley"] },
+        { "value": 16, "key": "related", "label": { "en": "Related", "de": "Verwandte Beiträge" }, "templates": ["atelier-ko", "parley", "halftone", "quiet-pages", "yoga-fitness"] },
+        { "value": 17, "key": "listings", "label": { "en": "Catalogue listings", "de": "Katalog" }, "templates": ["atelier-ko"] }
+      ]
+    },
+    "gallery": {
+      "title": { "en": "Gallery", "de": "Galerie" },
+      "description": {
+        "en": "Renders a set of images with captions and credits as a grid, a masonry wall or a photo essay sequence. Use it for: project photos, a studio gallery, a photo essay.",
+        "de": "Rendert eine Bildserie mit Bildunterschriften und Nachweisen als Raster, Mauerwerk-Wand oder Fotoessay-Folge. Einsetzen für: Projektfotos, eine Studio-Galerie, einen Fotoessay."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "images",
+        "caption"
+      ],
+      "fieldOverrides": { "images": { "maxitems": 24 } },
+      "variants": [
+        { "value": 10, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["quell"] },
+        { "value": 11, "key": "essay", "label": { "en": "Photo essay", "de": "Fotoessay" }, "templates": ["halftone"] },
+        { "value": 12, "key": "masonry", "label": { "en": "Masonry", "de": "Mauerwerk" }, "templates": ["yoga-fitness"] }
+      ]
+    },
+    "tabs": {
+      "title": { "en": "Tabs", "de": "Reiter" },
+      "description": {
+        "en": "Renders panels the visitor switches between, each with title, text, image and optional rows; without JavaScript every panel is shown in order. Use it for: product feature tabs, a weekly class schedule, practice areas with image hotspots.",
+        "de": "Rendert Bereiche, zwischen denen Besucher:innen umschalten, jeder mit Titel, Text, Bild und optionalen Zeilen; ohne JavaScript erscheinen alle Bereiche untereinander. Einsetzen für: Produktmerkmale in Reitern, einen Wochen-Kursplan, Schwerpunkte mit Bild-Hotspots."
+      },
+      "fields": [
+        { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
+        "webcon_items"
+      ],
+      "items": {
+        "label": { "en": "Tabs", "de": "Reiter" },
+        "maxitems": 12,
+        "fields": ["title", "kicker", "category", "text", "content", "image", "link_label", "link", "facts"],
+        "labels": {
+          "title": { "en": "Tab title", "de": "Reitertitel" },
+          "category": { "en": "Group", "de": "Gruppe" },
+          "facts": { "en": "Rows", "de": "Zeilen" }
+        }
+      },
+      "variants": [
+        { "value": 10, "key": "tabs", "label": { "en": "Tabs", "de": "Reiter" }, "templates": ["parley"] },
+        { "value": 11, "key": "hotspots", "label": { "en": "Image hotspots", "de": "Bild-Hotspots" }, "templates": ["yoga-fitness"] },
+        { "value": 12, "key": "schedule", "label": { "en": "Schedule by day", "de": "Plan nach Tagen" }, "templates": ["yoga-fitness"] }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "quell",
+  "theme": "Quell",
+  "family": "formgong-html",
+  "repo": "https://github.com/formgong/quell-template",
+  "ref": "v1.0.0",
+  "commit": "2395865aead15bd9daa5eeaa944e974afa5dc95d",
+  "licence": "MIT",
+  "demoUrl": "https://quell.formgong.com",
+  "siteOrigins": [
+    "https://quell.formgong.com"
+  ],
+  "build": null,
+  "outputDir": ".",
+  "routes": {
+    "include": [
+      "index.html"
+    ],
+    "exclude": []
+  },
+  "content": [],
+  "extras": [
+    {
+      "name": "quell-astro",
+      "url": "https://downloads.formgong.com/formgong-templates/quell-1.0.0/quell-astro.zip",
+      "sha256": "dcbeb4fa474218286245d6d5c476deb47c09084490da021565cbcb26ffe85080",
+      "take": [
+        "public/fonts/**",
+        "public/site.css",
+        "src/**",
+        "package.json",
+        "README.md",
+        "LICENSE"
+      ],
+      "skip": [],
+      "why": "Official Astro variant of the same template (v1.0.0): self-hosted woff2 fonts with OFL texts, content.json and the section components that mark the section boundaries. The HTML repo stays the markup authority."
+    }
+  ],
+  "notes": "Plain HTML one-pager. Archivo variable (wdth 62-125) comes from the Astro zip.",
+  "licenceFiles": [],
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

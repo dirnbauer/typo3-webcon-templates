@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Pricing</source>
+        <target>Preise</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders prices as notes or plan cards, each with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans.</source>
+        <target>Rendert Preise als Notizen oder Tarifkarten mit Name, Preis, Zeitraum, Badge und Leistungsliste, optional mit einem Monat-Jahr-Umschalter, der ohne JavaScript funktioniert. Einsetzen für: Honorare, Mitgliedschaften, Abo-Tarife.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.pricing_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="palettes.pricing_details.label">
+      <segment state="final">
+        <source>Details</source>
+        <target>Details</target>
+      </segment>
+    </unit>
+    <unit id="period_label.label">
+      <segment state="final">
+        <source>Period switch</source>
+        <target>Zeitraum-Umschalter</target>
+      </segment>
+    </unit>
+    <unit id="period_label.description">
+      <segment state="final">
+        <source>Two labels separated by |, e.g. Monthly|Annual. Leave empty for no switch.</source>
+        <target>Zwei Bezeichnungen, getrennt durch |, z. B. Monatlich|Jährlich. Leer lassen für keinen Umschalter.</target>
+      </segment>
+    </unit>
+    <unit id="note.label">
+      <segment state="final">
+        <source>Note</source>
+        <target>Hinweis</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Plans</source>
+        <target>Tarife</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment state="final">
+        <source>Kicker</source>
+        <target>Kicker</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Plan</source>
+        <target>Tarif</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment state="final">
+        <source>Description</source>
+        <target>Beschreibung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.value.label">
+      <segment state="final">
+        <source>Price</source>
+        <target>Preis</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.unit.label">
+      <segment state="final">
+        <source>Currency or unit</source>
+        <target>Währung oder Einheit</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.price.label">
+      <segment state="final">
+        <source>Price for the second period</source>
+        <target>Preis im zweiten Zeitraum</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.period.label">
+      <segment state="final">
+        <source>Per</source>
+        <target>Pro</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.badge.label">
+      <segment state="final">
+        <source>Badge</source>
+        <target>Badge</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.featured.label">
+      <segment state="final">
+        <source>Featured</source>
+        <target>Hervorgehoben</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link_label.label">
+      <segment state="final">
+        <source>Link label</source>
+        <target>Link-Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.features.label">
+      <segment state="final">
+        <source>Features</source>
+        <target>Leistungen</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

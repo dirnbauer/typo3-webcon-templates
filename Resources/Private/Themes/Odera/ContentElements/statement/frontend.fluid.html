@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "statement" archetype, variant 10 intro (upstream section.appr): the dot
+    heading, the lead with a stack of round black-and-white faces (images, note = "+4"), and the
+    large Bodoni sentence: subheader in ink, the image as a pill inside the text, then the body
+    text (its paragraph is unwrapped so the sentence stays one line of type). With motion the
+    sentence inks word by word while it scrolls through (data-tpl-fill, Odera/motion).
+</f:comment>
+<odera:layout.section class="appr" tone="{data.frame_class}" id="c{data.uid}" anchor="approach" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div class="appr-top">
+        <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="dot" />
+        <f:if condition="{data.lead} || {data.images}">
+            <div class="appr-side" data-tpl-reveal>
+                <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+                <f:if condition="{data.images}">
+                    <div class="faces" aria-hidden="true"><f:for each="{data.images}" as="file"><odera:atom.photo image="{file}" class="ph bw" decorative="{true}" maxWidth="200" sizes="48px" /></f:for><f:if condition="{data.note}"><span class="more">{data -> f:render.text(field: 'note')}</span></f:if></div>
+                </f:if>
+            </div>
+        </f:if>
+    </div>
+    <f:if condition="{data.bodytext} || {data.subheader}">
+        <div class="appr-main">
+            <f:editMode>
+                <f:then><div class="wfill"><span class="lead">{data -> f:render.text(field: 'subheader')}</span> <f:render section="Pill" arguments="{data: data}" /> {data -> f:render.text(field: 'bodytext')}</div></f:then>
+                <f:else><p class="wfill" data-tpl-fill><f:if condition="{data.subheader}"><span class="lead">{data.subheader}</span> </f:if><f:render section="Pill" arguments="{data: data}" />{data -> f:render.text(field: 'bodytext') -> f:format.stripTags(allowedTags: '<em><strong><a><br><i><b>')}</p></f:else>
+            </f:editMode>
+        </div>
+    </f:if>
+</odera:layout.section>
+
+<f:section name="Pill"><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><span class="inl"><odera:atom.picture image="{file}" maxWidth="400" sizes="140px" /></span> </f:if></f:for></f:section>
+</html>

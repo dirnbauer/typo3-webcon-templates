@@ -1,0 +1,206 @@
+# Odera — licence manifest (contract §2/§6). Every shipped file has a row; the importer's
+# assets filter fails on an unknown licence, a sha256 mismatch or a denylisted file.
+# Images: generated for the template by Formgong with ChatGPT image generation (OpenAI),
+# fictional people and places (snapshot/extras/odera-astro/README.md, "Images"); MIT with the repo.
+defaults:
+  author: Formgong
+  licence: MIT
+  licenceUrl: https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE
+  origin: formgong/odera-template@4c14c0d
+  aiGenerated: true
+  generator: ChatGPT image generation by OpenAI, made for the template by Formgong
+  modifications: none (WebP as published)
+assets:
+  - source: assets/img/consult.webp
+    sha256: 9034e97fdff2718a4adfdb332a1f947aaa022e93c013df980d11fe8aee92da0f
+    kind: content
+    role: consult
+    decision: keep
+    alt: 'A dentist and a patient look at a 3D scan of teeth on a screen'
+  - source: assets/img/detail.webp
+    sha256: 746621277129f32456d913529e79d254083954f15a8a1e08cc1b1f360d62d643
+    kind: content
+    role: detail
+    decision: keep
+    alt: 'A dental mirror, shade tabs and a pencil smile sketch on folded linen'
+  - source: assets/img/hero.webp
+    sha256: 37eda29933fcbf02e3d5e524f27fc19c97b423f035e9abdb4fb075a5988afb64
+    kind: content
+    role: hero
+    decision: keep
+    alt: 'A quiet treatment room at Odera with a sculptural ivory chair in soft window light'
+  - source: assets/img/studio.webp
+    sha256: 79a418622e14a1c284bdfdbaf1086173f4b02323a5c1b8a4440d425a462401eb
+    kind: content
+    role: studio
+    decision: keep
+    alt: 'The Odera lounge with a travertine desk, a linen sofa and an olive tree by an arched window'
+  - source: assets/img/svc-aligners.webp
+    sha256: aedf12532ece1a265ee92b9ad11f0706095bc89225478bd8105596e9a6ab32e0
+    kind: content
+    role: svc-aligners
+    decision: keep
+    alt: 'A young man holds up a clear aligner and smiles'
+  - source: assets/img/svc-hygiene.webp
+    sha256: 577ccc3bccdb64635eeb92018a29f2ba4d4efe378190e05d59e59c9e3fcd53ea
+    kind: content
+    role: svc-hygiene
+    decision: keep
+    alt: 'A patient rests in the chair under a blue blanket while a hygienist prepares'
+  - source: assets/img/svc-implants.webp
+    sha256: 4b3e963f26cc7da703e962c69071c613486ac77758fa37f8200fa01ca65fd788
+    kind: content
+    role: svc-implants
+    decision: keep
+    alt: 'A dentist shows a ceramic crown model to a patient'
+  - source: assets/img/svc-veneers.webp
+    sha256: 97512de99928fc0c7d4866e9af0ff02db32125fbb61e71691163f898a1fcbad9
+    kind: content
+    role: svc-veneers
+    decision: keep
+    alt: 'Porcelain veneers and shade tabs on a travertine tray'
+  - source: assets/img/svc-whitening.webp
+    sha256: 740b5e04616c5f099d34cbd12b6adcfefce6b4316ba9591451362a380c02c13e
+    kind: content
+    role: svc-whitening
+    decision: keep
+    alt: 'A smiling woman checks her teeth in a round hand mirror'
+  - source: assets/img/team-1.webp
+    sha256: ae9acd6432245909e59dafdec51713732320d3849e9f8afd510c7832a636b94c
+    kind: content
+    role: team-1
+    decision: keep
+    alt: 'Black-and-white portrait of Dr. Selene Oduya'
+  - source: assets/img/team-2.webp
+    sha256: ff6b491e39c767605e9493879859a9192eb02fe032f9cb737658fe3255bc7760
+    kind: content
+    role: team-2
+    decision: keep
+    alt: 'Black-and-white portrait of Dr. Marek Antal'
+  - source: assets/img/team-3.webp
+    sha256: 3614b98186d88855c89af4eb591a4919ed135966a49677bf48e48f4be69bb0d8
+    kind: content
+    role: team-3
+    decision: keep
+    alt: 'Black-and-white portrait of Hana Ferreira'
+  - source: extras/odera-astro/public/fonts/OFL-BodoniModa.txt
+    sha256: 931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Bodoni Moda Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/OFL-HankenGrotesk.txt
+    sha256: e02ccb89a86839b22feff7872ff5cc355cc0f58318d29eee20e2cf83a612f16d
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Hanken Grotesk Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/bodoni-moda-italic-400-600-latin-ext.woff2
+    sha256: 028e7c63074f7f64d914b48cdf490c8b6c275a960509f885e55dd9d4b5fa8550
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Bodoni Moda Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/bodoni-moda-italic-400-600-latin.woff2
+    sha256: 3fac62d55a70c44bce64ff97db280b6b1c346575ea4c26c99b40eaf2367511b5
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Bodoni Moda Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/bodoni-moda-normal-400-600-latin-ext.woff2
+    sha256: e00904cd96a4b289e3e56f9f12c59d2f49b33f56baf384336534e61024c088d0
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Bodoni Moda Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/bodoni-moda-normal-400-600-latin.woff2
+    sha256: fe710b15e2acd1f30159cec96b10c3455a32d27104c29d4027c5465d81fc11fe
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Bodoni Moda Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/hanken-grotesk-normal-400-latin-ext.woff2
+    sha256: a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Hanken Grotesk Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/hanken-grotesk-normal-400-latin.woff2
+    sha256: 1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Hanken Grotesk Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/hanken-grotesk-normal-500-latin-ext.woff2
+    sha256: a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Hanken Grotesk Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/hanken-grotesk-normal-500-latin.woff2
+    sha256: 1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Hanken Grotesk Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/hanken-grotesk-normal-600-latin-ext.woff2
+    sha256: a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Hanken Grotesk Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/odera-astro/public/fonts/hanken-grotesk-normal-600-latin.woff2
+    sha256: 1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Hanken Grotesk Project Authors
+    origin: formgong odera-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+denylist: []

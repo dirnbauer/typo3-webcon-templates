@@ -1,0 +1,11 @@
+# EXT:form set for the Quell template (owned by the Quell theme).
+# Registers Resources/Private/Forms/Quell/ for its *.form.yaml definitions.
+# Add theme-specific form configuration below if a definition needs it;
+# keep markup in the theme set's form.templates.* site settings instead.
+name: webconsulting/webcon-templates-forms-quell
+label: 'Webcon Templates: Quell forms'
+priority: 210
+
+persistenceManager:
+  allowedExtensionPaths:
+    7020: 'EXT:webcon_templates/Resources/Private/Forms/Quell/'

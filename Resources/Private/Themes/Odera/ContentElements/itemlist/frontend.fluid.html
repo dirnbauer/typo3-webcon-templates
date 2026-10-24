@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "itemlist" archetype, variant 11 treatments (upstream section.tx#treatments):
+    section head, then one row per entry with its photo (left), the two-part title (accent in
+    italic above the roman title), the lead, the spec facts and the sub-service links. A link's
+    "detail" is the booking topic: the link gets the fragment #topic=<detail>, which preselects
+    that chip of the form (JS module "topic"; a fragment adds no cHash and no cache variant), and
+    stays on the page when the page has the booking form. From 1024 px with motion the rows pin
+    into upstream's photo track (Odera/motion): the counter, the index (each entry's kicker, else
+    its title) and the CTA appear over it. Without that the rows stack and the CTA closes the list.
+</f:comment>
+<f:variable name="total" value="{data.webcon_items -> f:count()}" />
+<odera:layout.section class="tx" tone="{data.frame_class}" id="c{data.uid}" anchor="treatments" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <odera:molecule.sectionHead record="{data}" class="tx-head" id="c{data.uid}-h" level="{data.header_layout}" />
+    <f:if condition="{data.webcon_items}">
+        <div class="tx-track">
+            <div class="tx-stick">
+                <f:for each="{data.webcon_items}" as="item" iteration="i">
+                    <article class="tx-item{f:if(condition: i.isFirst, then: ' on')}" aria-labelledby="c{data.uid}-t{i.cycle}">
+                        <f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><odera:atom.photo image="{file}" class="tx-media ph" maxWidth="1200" sizes="(min-width: 768px) 50vw, 92vw" /></f:if></f:for>
+                        <h3 class="tx-title" id="c{data.uid}-t{i.cycle}"><f:if condition="{item.accent}"><em class="ln"><span>{item -> f:render.text(field: 'accent')}</span></em> </f:if><span class="ln"><span>{item -> f:render.text(field: 'title')}</span></span></h3>
+                        <div class="tx-body">
+                            <f:if condition="{item.text}"><p class="lead">{item -> f:render.text(field: 'text')}</p></f:if>
+                            <f:if condition="{item.facts}"><odera:molecule.facts facts="{item.facts}" class="spec" /></f:if>
+                            <f:if condition="{item.links}">
+                                <ul class="tx-list">
+                                    <f:for each="{item.links}" as="link"><f:if condition="{link.link.url}"><f:then>
+                                        <f:variable name="target" value="{f:uri.typolink(parameter: link.link)}" />
+                                        <f:variable name="href"><f:if condition="{link.detail} && {target -> f:split(separator: '#') -> f:count()} == 1"><f:then>{target}#topic={link.detail -> f:format.urlencode()}</f:then><f:else>{target}</f:else></f:if></f:variable>
+                                        <li><a href="{href}">{link -> f:render.text(field: 'label')}<odera:atom.icon name="diagonal" /></a></li>
+                                    </f:then><f:else><li><span>{link -> f:render.text(field: 'label')}</span></li></f:else></f:if></f:for>
+                                </ul>
+                            </f:if>
+                        </div>
+                    </article>
+                </f:for>
+                <p class="tx-count" aria-hidden="true"><span data-count>01</span><small>/ {f:format.printf(value: '%02d', arguments: {0: total})}</small></p>
+                <div class="tx-index">
+                    <span class="lbl">{f:translate(key: 'treatments.index', domain: 'webcon_templates.themes.odera')}</span>
+                    <f:for each="{data.webcon_items}" as="item" iteration="i"><button type="button" aria-current="{f:if(condition: i.isFirst, then: 'true', else: 'false')}"><f:if condition="{item.kicker}"><f:then>{item.kicker}</f:then><f:else>{item.title}</f:else></f:if></button></f:for>
+                </div>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><div class="tx-cta"><odera:atom.slant href="{f:uri.typolink(parameter: data.cta_link)}" fill="{true}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</odera:atom.slant></div></f:if>
+            </div>
+        </div>
+    </f:if>
+</odera:layout.section>
+</html>

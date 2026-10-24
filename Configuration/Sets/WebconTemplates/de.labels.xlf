@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="sets.webcon_templates">
+    <unit id="label">
+      <segment state="final">
+        <source>Webcon Templates: base</source>
+        <target>Webcon Templates: Basis</target>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates">
+      <segment state="final">
+        <source>Webcon Templates</source>
+        <target>Webcon Templates</target>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.theme">
+      <segment state="final">
+        <source>Theme</source>
+        <target>Theme</target>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.brand">
+      <segment state="final">
+        <source>Brand</source>
+        <target>Marke</target>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.social">
+      <segment state="final">
+        <source>Social profiles</source>
+        <target>Social-Media-Profile</target>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.navigation">
+      <segment state="final">
+        <source>Navigation</source>
+        <target>Navigation</target>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.legal">
+      <segment state="final">
+        <source>Legal pages</source>
+        <target>Rechtliche Seiten</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.theme.name">
+      <segment state="final">
+        <source>Theme folder</source>
+        <target>Theme-Ordner</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.theme.name">
+      <segment state="final">
+        <source>Folder under Resources/Private/Themes/ (UpperCamel, e.g. Odera). Set by the template set; page templates and skins resolve from it.</source>
+        <target>Ordner unter Resources/Private/Themes/ (UpperCamel, z. B. Odera). Vom Template-Set gesetzt; Seitentemplates und Skins werden daraus aufgelöst.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.theme.slug">
+      <segment state="final">
+        <source>Theme slug</source>
+        <target>Theme-Kürzel</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.theme.slug">
+      <segment state="final">
+        <source>Rendered as data-tpl-template on the body element; theme CSS is scoped to it.</source>
+        <target>Wird als data-tpl-template am body-Element ausgegeben; das Theme-CSS ist darauf beschränkt.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.jsModules">
+      <segment state="final">
+        <source>JavaScript modules</source>
+        <target>JavaScript-Module</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.jsModules">
+      <segment state="final">
+        <source>Space-separated modules the page loads, e.g. menu slider reveal Odera/hotspots. Set by the template set.</source>
+        <target>Durch Leerzeichen getrennte Module, die die Seite lädt, z. B. menu slider reveal Odera/hotspots. Vom Template-Set gesetzt.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.name">
+      <segment state="final">
+        <source>Business name</source>
+        <target>Name des Unternehmens</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.name">
+      <segment state="final">
+        <source>Shown in header and footer. Demo sites use the template's fictional name.</source>
+        <target>Erscheint in Kopf- und Fußzeile. Demo-Websites nutzen den fiktiven Namen des Templates.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.tagline">
+      <segment state="final">
+        <source>Tagline</source>
+        <target>Slogan</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.tagline">
+      <segment state="final">
+        <source>One short line under the name.</source>
+        <target>Eine kurze Zeile unter dem Namen.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.description">
+      <segment state="final">
+        <source>Short description</source>
+        <target>Kurzbeschreibung</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.description">
+      <segment state="final">
+        <source>A sentence or two for the footer.</source>
+        <target>Ein, zwei Sätze für die Fußzeile.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.email">
+      <segment state="final">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.email">
+      <segment state="final">
+        <source>Fictional demo address, for example hello@example.com.</source>
+        <target>Fiktive Demo-Adresse, zum Beispiel hello@example.com.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.phone">
+      <segment state="final">
+        <source>Use a fictional drama-range number, for example +1 555-0123.</source>
+        <target>Eine fiktive Nummer aus einem Film-Nummernbereich, zum Beispiel +1 555-0123.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.address">
+      <segment state="final">
+        <source>Address</source>
+        <target>Adresse</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.address">
+      <segment state="final">
+        <source>One line per row; use an invented street.</source>
+        <target>Eine Zeile pro Zeile; eine erfundene Straße verwenden.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.hours">
+      <segment state="final">
+        <source>Opening hours</source>
+        <target>Öffnungszeiten</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.hours">
+      <segment state="final">
+        <source>One line per day or range.</source>
+        <target>Eine Zeile pro Tag oder Zeitraum.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.mapUrl">
+      <segment state="final">
+        <source>Map link</source>
+        <target>Kartenlink</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.mapUrl">
+      <segment state="final">
+        <source>Link to a map service, for example an OpenStreetMap URL.</source>
+        <target>Link zu einem Kartendienst, zum Beispiel eine OpenStreetMap-URL.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.founded">
+      <segment state="final">
+        <source>Founded</source>
+        <target>Gegründet</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.founded">
+      <segment state="final">
+        <source>Year or short line, for example EST. 2014.</source>
+        <target>Jahr oder kurze Zeile, zum Beispiel EST. 2014.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.instagram">
+      <segment state="final">
+        <source>Instagram</source>
+        <target>Instagram</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.facebook">
+      <segment state="final">
+        <source>Facebook</source>
+        <target>Facebook</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.linkedin">
+      <segment state="final">
+        <source>LinkedIn</source>
+        <target>LinkedIn</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.x">
+      <segment state="final">
+        <source>X</source>
+        <target>X</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.youtube">
+      <segment state="final">
+        <source>YouTube</source>
+        <target>YouTube</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.pinterest">
+      <segment state="final">
+        <source>Pinterest</source>
+        <target>Pinterest</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.github">
+      <segment state="final">
+        <source>GitHub</source>
+        <target>GitHub</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.navigation.footerPages">
+      <segment state="final">
+        <source>Footer pages</source>
+        <target>Seiten in der Fußzeile</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.navigation.footerPages">
+      <segment state="final">
+        <source>Comma-separated page IDs listed in the footer menu.</source>
+        <target>Kommagetrennte Seiten-IDs für das Fußzeilenmenü.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.navigation.ctaPage">
+      <segment state="final">
+        <source>Header button page</source>
+        <target>Seite des Kopf-Buttons</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.navigation.ctaPage">
+      <segment state="final">
+        <source>Page the header's main button links to (booking, reservation, contact); 0 for no button.</source>
+        <target>Seite, auf die der Haupt-Button im Kopf verlinkt (Buchung, Reservierung, Kontakt); 0 für keinen Button.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.legal.imprintPage">
+      <segment state="final">
+        <source>Imprint page</source>
+        <target>Impressum-Seite</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.legal.imprintPage">
+      <segment state="final">
+        <source>Linked from every footer, also across sites. Default: the lab operator's imprint (page 102).</source>
+        <target>Wird in jeder Fußzeile verlinkt, auch site-übergreifend. Standard: Impressum des Lab-Betreibers (Seite 102).</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.legal.privacyPage">
+      <segment state="final">
+        <source>Privacy page</source>
+        <target>Datenschutz-Seite</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.legal.privacyPage">
+      <segment state="final">
+        <source>Linked from every footer, also across sites. Default: the lab operator's privacy policy (page 101).</source>
+        <target>Wird in jeder Fußzeile verlinkt, auch site-übergreifend. Standard: Datenschutzerklärung des Lab-Betreibers (Seite 101).</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

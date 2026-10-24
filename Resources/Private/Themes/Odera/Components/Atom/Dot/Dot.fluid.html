@@ -1,0 +1,6 @@
+<f:comment>
+    Eyebrow with the small ultramarine dot (upstream p.dot; on dark and blue sections the dot turns
+    lavender through the section's class). The slot is the text, usually f:render.text output.
+</f:comment>
+<f:argument name="class" type="string" optional="{true}" default="" />
+<p class="dot{f:if(condition: class, then: ' {class}')}"><f:slot /></p>

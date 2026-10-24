@@ -1,0 +1,12 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The ODERA wordmark: half-moon icon + the brand name in capitals (upstream a.logo).
+    label is the link's accessible name (theme label header.home).
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="name" type="string" />
+<f:argument name="label" type="string" />
+<a class="logo" href="{href}" aria-label="{label}"><odera:atom.icon name="logo" />
+    {name -> f:format.case(mode: 'upper')}
+</a>
+</html>

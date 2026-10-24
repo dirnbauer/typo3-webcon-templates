@@ -1,0 +1,75 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/contact
+typeName: webcon_templates_contact
+title: 'Contact'
+description: 'Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site''s forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: contact_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: bodytext
+    useExistingField: true
+    enableRichtext: true
+    richtextConfiguration: default
+  -
+    identifier: image
+    type: File
+    maxitems: 1
+    allowed: common-image-types
+  -
+    identifier: address
+    type: Textarea
+    rows: 3
+  -
+    identifier: contact_actions
+    type: Palette
+    fields:
+      -
+        identifier: cta_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: cta_link
+        type: Link
+  -
+    identifier: webcon_facts
+    type: Collection
+    foreign_table: webcon_templates_fact
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 24
+  -
+    identifier: records
+    useExistingField: true
+    # Only a Form element (form_formframework) renders here. Content Blocks cannot narrow the
+    # shared records field per type (Relation "allowed" is non-overridable), so skins check
+    # the record type and theme sets point the record browser at the data folder
+    # (Architecture.md §3, records decision).
+    maxitems: 1
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

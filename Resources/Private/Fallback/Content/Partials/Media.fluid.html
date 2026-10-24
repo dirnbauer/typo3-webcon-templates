@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{files}">
+    <div class="tpl-core__media" data-tpl-orient="{record.imageorient}">
+        <f:for each="{files}" as="file">
+        <figure class="tpl-core__figure">
+            <f:switch expression="{file.type}">
+                <f:case value="4"><f:media file="{file}" class="tpl-core__video"/></f:case>
+                <f:case value="3"><f:media file="{file}" class="tpl-core__audio"/></f:case>
+                <f:defaultCase><f:image image="{file}" maxWidth="1600" loading="lazy" class="tpl-core__image"/></f:defaultCase>
+            </f:switch>
+            <f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if>
+        </figure>
+        </f:for>
+    </div>
+</f:if>
+</html>

@@ -1,0 +1,281 @@
+{
+    "$comment": "Denylist for Build/Scripts/check-banned.php. strings[].pattern is a PCRE body (no delimiters), matched per line of every text file below the roots; flags may contain i. strings[].example must match its own pattern and strings[].allowed entries must not (php Build/Scripts/check-banned.php --self-test). files[] match by basename regex (name, case-insensitive) or by content (sha256); a shipped file whose name carries the first 8 hex digits of a banned sha256 (importer naming <slug>-<role>-<sha8>.webp) fails too. Sources: Build/Research/selected-templates.json, per-template-notes.json, synthesis.json and the snapshots in Build/Templates/<slug>/snapshot/.",
+    "roots": [
+        "Resources",
+        "ContentBlocks",
+        "Configuration"
+    ],
+    "skipPaths": [
+        "node_modules/"
+    ],
+    "textExtensions": [
+        "html",
+        "htm",
+        "css",
+        "js",
+        "mjs",
+        "json",
+        "yaml",
+        "yml",
+        "xlf",
+        "xml",
+        "svg",
+        "md",
+        "txt",
+        "typoscript",
+        "tsconfig",
+        "php",
+        "ts"
+    ],
+    "strings": [
+        {
+            "id": "michelin",
+            "pattern": "michelin",
+            "flags": "i",
+            "reason": "Ombra: Michelin is a trademark; the stars SVG and every Michelin claim are dropped",
+            "example": "two Michelin stars"
+        },
+        {
+            "id": "real-restaurants",
+            "pattern": "\\b(mugaritz|etxebarri|luis tinoco)\\b",
+            "flags": "i",
+            "reason": "Ombra: real restaurants and a real composer in the upstream copy; replace with fictional names",
+            "example": "trained at Mugaritz"
+        },
+        {
+            "id": "ombra-real-contact",
+            "pattern": "ombra\\.rest|4477[\\s.-]?0014",
+            "flags": "i",
+            "reason": "Ombra: upstream contact data (Milan phone, house@ombra.rest); use fictional @example.com and drama-range numbers",
+            "example": "house@ombra.rest, +39 02 4477 0014"
+        },
+        {
+            "id": "formgong-endpoint",
+            "pattern": "formgong\\.com/(submit|new|api)",
+            "flags": "i",
+            "reason": "Formgong templates post to a third-party form service; template forms are EXT:form only",
+            "example": "<form action=\"https://formgong.com/submit\" method=\"POST\">"
+        },
+        {
+            "id": "formgong-access-key",
+            "pattern": "\\bfk_[A-Za-z0-9_]{3,}",
+            "reason": "Formgong form access key or its placeholder (fk_your_access_key)",
+            "example": "<input type=\"hidden\" name=\"access_key\" value=\"fk_your_access_key\">",
+            "allowed": [
+                "the fkey field",
+                "hrefk_x"
+            ]
+        },
+        {
+            "id": "upstream-demo-origin",
+            "pattern": "https?://[a-z0-9-]+\\.(formgong\\.com|vercel\\.app)",
+            "flags": "i",
+            "reason": "Upstream demo, download and canonical origins must not leak into the sites (canonical/og links, assets, requests)",
+            "example": "<link rel=\"canonical\" href=\"https://odera.formgong.com/\">"
+        },
+        {
+            "id": "google-fonts",
+            "pattern": "fonts\\.(googleapis|gstatic)\\.com",
+            "flags": "i",
+            "reason": "Fonts are self-hosted woff2 with their OFL texts; no Google Fonts requests",
+            "example": "<link href=\"https://fonts.googleapis.com/css2?family=Archivo\" rel=\"stylesheet\">"
+        },
+        {
+            "id": "vercel-analytics",
+            "pattern": "_vercel/(insights|speed-insights)|va\\.vercel-scripts\\.com|@vercel/(analytics|speed-insights)",
+            "flags": "i",
+            "reason": "Vercel analytics and speed insights are upstream runtime, never shipped",
+            "example": "<script defer src=\"/_vercel/insights/script.js\"></script>"
+        },
+        {
+            "id": "trackers",
+            "pattern": "googletagmanager\\.com|google-analytics\\.com|\\bgtag\\(|plausible\\.io/js|cloud\\.umami\\.is|umami\\.js|static\\.cloudflareinsights\\.com|clarity\\.ms",
+            "flags": "i",
+            "reason": "No analytics or third-party requests on template sites",
+            "example": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-X\"></script>"
+        },
+        {
+            "id": "upstream-runtime",
+            "pattern": "lottie(-web)?(\\.min)?\\.js|lottie-player|@lottiefiles|lenis(\\.min)?\\.js|data-lenis|swiper-bundle|swiper(\\.min)?\\.js|<astro-island|data-astro-cid-|[\"'(]/_astro/|\\bsveltia\\b|StoreBadge",
+            "flags": "i",
+            "reason": "Upstream framework runtime (Lottie, Lenis, Swiper, Astro islands/scoping/asset URLs, Sveltia CMS, store badges) is stripped by the importer",
+            "example": "<div data-astro-cid-x7k2 class=\"hero\">"
+        },
+        {
+            "id": "halftone-pro",
+            "pattern": "halftone pro",
+            "flags": "i",
+            "reason": "Only the free MIT Halftone repository may be used, never Halftone Pro",
+            "example": "Upgrade to Halftone Pro"
+        },
+        {
+            "id": "astro-favicon",
+            "pattern": "M50\\.4 78\\.5a75\\.1 75\\.1 0 0 0-28\\.5 6\\.9l24\\.2-65\\.7",
+            "reason": "Halftone: the Astro logo favicon is dropped",
+            "example": "<path d=\"M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29\"/>"
+        },
+        {
+            "id": "stock-sources",
+            "pattern": "shutterstock|vecteezy",
+            "flags": "i",
+            "reason": "Stock photos whose licences forbid template redistribution (Ombra hero and menu photo)",
+            "example": "image from Shutterstock"
+        },
+        {
+            "id": "parley-real-brands",
+            "pattern": "\\b(Zapier|Trello|OneNote|Google Calendar)\\b",
+            "reason": "Parley: real third-party brands in the integrations strip; use fictional wordmarks or neutral glyphs",
+            "example": "<img src=\"icons/zapier.svg\" alt=\"Zapier\">"
+        },
+        {
+            "id": "parley-real-brand-labels",
+            "pattern": "(alt|aria-label|title)=\"(Slack|Notion|Loom|Linear)( logo)?\"",
+            "reason": "Parley: real brand logos labelled Slack, Notion, Loom or Linear (common words, so only labels are checked)",
+            "example": "<img src=\"icons/slack.svg\" alt=\"Slack\">",
+            "allowed": [
+                "a linear-gradient(90deg, red, blue)",
+                "cut some slack",
+                "alt=\"Linear timeline of the build\""
+            ]
+        },
+        {
+            "id": "non-example-email",
+            "pattern": "(?<![\\w.+-])[\\w.+-]+@(?!\\d+x\\.)(?!(?:[a-z0-9-]+\\.)*(?:example\\.(?:com|org|net)|[a-z0-9-]+\\.(?:example|test|invalid)|webconsulting\\.at)\\b)[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}\\b",
+            "flags": "i",
+            "reason": "Template sites are fictional businesses: e-mail addresses use example.com or a reserved .example/.test domain (lab operator data only as webconsulting.at)",
+            "example": "Write to hello@odera-dental.com",
+            "allowed": [
+                "ada@example.com",
+                "hello@fernlow.example",
+                "desk@news.halftone.example",
+                "office@webconsulting.at",
+                "url(avatar@2x.webp)",
+                "@media (min-width: 40rem)",
+                "npm i @vercel/og"
+            ]
+        }
+    ],
+    "files": [
+        {
+            "id": "michelin-file",
+            "name": "michelin",
+            "reason": "Ombra: Michelin stars artwork"
+        },
+        {
+            "id": "stock-file",
+            "name": "shutterstock|vecteezy",
+            "reason": "Stock photo files"
+        },
+        {
+            "id": "quiet-pages-hero-mist-name",
+            "name": "hero-mist",
+            "reason": "Quiet Pages: hero-mist is replaced by a generated landscape"
+        },
+        {
+            "id": "parley-brand-icon-name",
+            "name": "(^|[-_.])(zapier|trello|onenote|gcal|slack|notion|loom|linear)\\.(svg|png|webp|avif)$",
+            "reason": "Parley: real brand icons"
+        },
+        {
+            "id": "social-preview-name",
+            "name": "^(og|og-image|og-default|twitter-card)\\.(png|jpe?g|webp)$",
+            "reason": "Upstream social preview images are never shipped"
+        },
+        {
+            "id": "ombra-hero-shutterstock",
+            "sha256": "cd6eb31763f23929fd03f8b0a2d09aadba84b1c520659e9816434595ad319e30",
+            "origin": "Build/Templates/ombra/snapshot/assets/_astro/hero.DLSKqXhp_1Gv7Kn.webp",
+            "reason": "Ombra hero: Shutterstock match; regenerate"
+        },
+        {
+            "id": "ombra-menu-vecteezy",
+            "sha256": "41d3e978439f49ee40834a5866672ad1f500c1fe469817e42707ecb506686b52",
+            "origin": "Build/Templates/ombra/snapshot/assets/_astro/menu.OI912BVC_2uPfA4.webp",
+            "reason": "Ombra menu photo: Vecteezy, which forbids template use; regenerate"
+        },
+        {
+            "id": "ombra-michelin-svg",
+            "sha256": "4af73be8c27ecd42743e52908d16a9986e5c060d90962c85b6c5c911ec3f3047",
+            "origin": "Build/Templates/ombra/snapshot/assets/_astro/michelin-stars.CbroH3dW.svg",
+            "reason": "Ombra: Michelin stars SVG (trademark)"
+        },
+        {
+            "id": "quiet-pages-hero-mist",
+            "sha256": "967c56b126023a572213b0a4effb2dc290820ea15cf99d1a646878cb9052ab60",
+            "origin": "Build/Templates/quiet-pages/snapshot/assets/_astro/hero-mist.cj0qzTaS_ZAw9q5.webp",
+            "reason": "Quiet Pages hero: replaced by a generated image"
+        },
+        {
+            "id": "quiet-pages-portrait-elena-march",
+            "sha256": "e1f07936f23eadf4c2c008ac4f231468a64c722a85a888330605f310937a0399",
+            "origin": "Build/Templates/quiet-pages/snapshot/assets/_astro/elena-march.CIdtdOlG_Z222ITP.webp",
+            "reason": "Quiet Pages: Pexels photo of a real person under a fictional name; use a generated portrait"
+        },
+        {
+            "id": "quiet-pages-portrait-mira-iwasaki",
+            "sha256": "fc5792a7c6b8b799bd5e945930928a7dc09b60762058565f712683f11f23f5bf",
+            "origin": "Build/Templates/quiet-pages/snapshot/assets/_astro/mira-iwasaki.CCQEjttq_ZxzRLv.webp",
+            "reason": "Quiet Pages: Pexels photo of a real person under a fictional name; use a generated portrait"
+        },
+        {
+            "id": "quiet-pages-portrait-samuel-okafor",
+            "sha256": "410381e23181ef2e13dfe77ecca39aeac3082e4d648780ce85231e828c472cd4",
+            "origin": "Build/Templates/quiet-pages/snapshot/assets/_astro/samuel-okafor.BBOIWS0a_Z2pVE42.webp",
+            "reason": "Quiet Pages: Pexels photo of a real person under a fictional name; use a generated portrait"
+        },
+        {
+            "id": "halftone-astro-favicon",
+            "sha256": "2d7a310283d6f9cc753210d83224cd6db6348cb82a5536348884e5831d46203f",
+            "origin": "Build/Templates/halftone/snapshot/assets/favicon.svg",
+            "reason": "Halftone: the Astro favicon is dropped"
+        },
+        {
+            "id": "parley-icon-gcal",
+            "sha256": "b407db4037a83cf351cb04266944f1aeac18d7bb8e24b78c55e7709969a6ca12",
+            "origin": "Build/Templates/parley/snapshot/assets/assets/icons/gcal.svg",
+            "reason": "Parley: Google Calendar logo"
+        },
+        {
+            "id": "parley-icon-linear",
+            "sha256": "8723b596469d7276807ee24de9dcdb2590d352a4ba96632596db33f208972fb9",
+            "origin": "Build/Templates/parley/snapshot/assets/assets/icons/linear.svg",
+            "reason": "Parley: Linear logo"
+        },
+        {
+            "id": "parley-icon-loom",
+            "sha256": "b8659dae10387ab7b3a4cbc00b8fbc5f9989cb60bc34761a491003cf3fedc121",
+            "origin": "Build/Templates/parley/snapshot/assets/assets/icons/loom.svg",
+            "reason": "Parley: Loom logo"
+        },
+        {
+            "id": "parley-icon-notion",
+            "sha256": "0279e09aa5d2a525715d7c044a1565bf855c5fade8c66e3313db30bc5302ef81",
+            "origin": "Build/Templates/parley/snapshot/assets/assets/icons/notion.svg",
+            "reason": "Parley: Notion logo"
+        },
+        {
+            "id": "parley-icon-onenote",
+            "sha256": "7a62a10f58fe5fb77fd9032839f44ea9bf13ff86996c3e7e47f09dba81724a55",
+            "origin": "Build/Templates/parley/snapshot/assets/assets/icons/onenote.svg",
+            "reason": "Parley: OneNote logo"
+        },
+        {
+            "id": "parley-icon-slack",
+            "sha256": "41b1204456bedbe8e69a75ce4fb5e7b0736f8e2c50dc7e791d7647150b5527e0",
+            "origin": "Build/Templates/parley/snapshot/assets/assets/icons/slack.svg",
+            "reason": "Parley: Slack logo"
+        },
+        {
+            "id": "parley-icon-trello",
+            "sha256": "d1eb2df98b0669e6e837e765244065720c3aca27c66b583b720be70f4c7e1ea6",
+            "origin": "Build/Templates/parley/snapshot/assets/assets/icons/trello.svg",
+            "reason": "Parley: Trello logo"
+        },
+        {
+            "id": "parley-icon-zapier",
+            "sha256": "8f5f2ac571a695eb64753a6849f6009c09aa27938d27067a51612929b76d3528",
+            "origin": "Build/Templates/parley/snapshot/assets/assets/icons/zapier.svg",
+            "reason": "Parley: Zapier logo"
+        }
+    ]
+}

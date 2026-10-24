@@ -1,0 +1,117 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/pricing
+typeName: webcon_templates_pricing
+title: 'Pricing'
+description: 'Renders prices as notes or plan cards, each with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: pricing_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: pricing_details
+    type: Palette
+    fields:
+      -
+        identifier: period_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: note
+        type: Textarea
+        rows: 2
+  -
+    identifier: webcon_items
+    type: Collection
+    foreign_table: webcon_templates_item
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 6
+    overrideType:
+      -
+        identifier: kicker
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: title
+        type: Textarea
+        useExistingField: true
+        rows: 1
+        required: true
+      -
+        identifier: text
+        type: Textarea
+        useExistingField: true
+        rows: 4
+      -
+        identifier: value
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: unit
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: price
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: period
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: badge
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: featured
+        type: Checkbox
+        useExistingField: true
+        renderType: checkboxToggle
+      -
+        identifier: link_label
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: link
+        type: Link
+        useExistingField: true
+      -
+        identifier: features
+        type: Collection
+        useExistingField: true
+        foreign_table: webcon_templates_fact
+        shareAcrossTables: true
+        shareAcrossFields: true
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

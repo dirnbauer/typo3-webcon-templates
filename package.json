@@ -1,0 +1,21 @@
+{
+  "name": "webcon-templates",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Host-side build tools of the webcon_templates TYPO3 extension: template harvest (Build/Importer) and theme CSS (Build/Scripts/build-css.mjs).",
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "harvest": "node Build/Importer/harvest.mjs",
+    "build:css": "node Build/Scripts/build-css.mjs",
+    "check:css": "node Build/Scripts/build-css.mjs --all --check",
+    "test:js": "node --test 'Tests/JavaScript/*.test.mjs'"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "tailwindcss": "4.3.3"
+  }
+}

@@ -1,0 +1,14 @@
+<f:comment>
+    Odera's inline icons, exactly as upstream draws them: arrow (→, buttons), back (←, review
+    slider), diagonal (↗, treatment links), logo (the half moon of the wordmark; the filled half
+    carries class "half"), mark (the large half moon of the solid visit card, class "vs-mark").
+    All are decorative (aria-hidden); the link or button next to them carries the text.
+</f:comment>
+<f:argument name="name" type="string" />
+<f:switch expression="{name}">
+    <f:case value="arrow"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></f:case>
+    <f:case value="back"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6 2 1 7l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></f:case>
+    <f:case value="diagonal"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></f:case>
+    <f:case value="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0 0 25" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="half" d="M16 3.5a12.5 12.5 0 0 1 0 25z"/></svg></f:case>
+    <f:case value="mark"><svg class="vs-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0 0 25" fill="none" stroke="currentColor" stroke-width=".22"/><path d="M16 3.5a12.5 12.5 0 0 1 0 25z" fill="currentColor" opacity=".16"/></svg></f:case>
+</f:switch>

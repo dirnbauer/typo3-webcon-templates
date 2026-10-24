@@ -1,0 +1,11 @@
+# EXT:form set for the Parley template (owned by the Parley theme).
+# Registers Resources/Private/Forms/Parley/ for its *.form.yaml definitions.
+# Add theme-specific form configuration below if a definition needs it;
+# keep markup in the theme set's form.templates.* site settings instead.
+name: webconsulting/webcon-templates-forms-parley
+label: 'Webcon Templates: Parley forms'
+priority: 210
+
+persistenceManager:
+  allowedExtensionPaths:
+    7050: 'EXT:webcon_templates/Resources/Private/Forms/Parley/'

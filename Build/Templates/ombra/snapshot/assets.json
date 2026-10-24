@@ -1,0 +1,165 @@
+{
+  "aliases": {},
+  "external": [],
+  "files": {
+    "assets/_astro/chef.ByOMfsm6_dFQeW.webp": {
+      "bytes": 67282,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "d555652cebec622ac7cda89e9482186a12a01dcf0f956bf0f4c29d952e6db5f0"
+    },
+    "assets/_astro/concept.DxQYs0yM_Z1pitqQ.webp": {
+      "bytes": 88970,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "723d59ca5e807a9e1093e8a6e36d02521dc114313d085e68ca6c612da1d15339"
+    },
+    "assets/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff": {
+      "bytes": 32888,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1"
+    },
+    "assets/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2": {
+      "bytes": 23660,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2"
+    },
+    "assets/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2": {
+      "bytes": 22876,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "8048ac209bec741e1c29cd0cfac5aac1c0c2ba8c3ddbd4a58fa9bd92ef5c63c2"
+    },
+    "assets/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff": {
+      "bytes": 30980,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "b926f33f9d3d5cb64e639b8fe9ad5380560a63f3e7a29d212f2b80a2d22ec051"
+    },
+    "assets/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff": {
+      "bytes": 31304,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "6d837ba78b1d06e83248201bfc5de93b6e1c67aed36820021cff3db9602542c8"
+    },
+    "assets/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2": {
+      "bytes": 23396,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "ae062b6d5ae308e7edf61b28b07b9984bbb6e961b1f34d9b2c2f4389c33f21ea"
+    },
+    "assets/_astro/detail.CnnXWnRq_yDXQA.webp": {
+      "bytes": 61444,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "7c6b7d8589c0f21dd32e7a0508fb8fe859271c66520fad525ad20c60229ec92b"
+    },
+    "assets/_astro/hero.DLSKqXhp_1Gv7Kn.webp": {
+      "bytes": 160620,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "cd6eb31763f23929fd03f8b0a2d09aadba84b1c520659e9816434595ad319e30"
+    },
+    "assets/_astro/index.DbO1g8az.css": {
+      "bytes": 13923,
+      "kind": "css",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "17bd36c4f84dd01151b64e32c59a4327e4bbf0b5410f437fedc8f329a6439afa"
+    },
+    "assets/_astro/interior.DThgacfC_Z23yJql.webp": {
+      "bytes": 118512,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "09cec229b739ad7ee8f5143e57b964f23a9473583cf0ab3faeb7dabe50ed3250"
+    },
+    "assets/_astro/menu.OI912BVC_2uPfA4.webp": {
+      "bytes": 74578,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "41d3e978439f49ee40834a5866672ad1f500c1fe469817e42707ecb506686b52"
+    },
+    "assets/_astro/michelin-stars.CbroH3dW.svg": {
+      "bytes": 3005,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "4af73be8c27ecd42743e52908d16a9986e5c060d90962c85b6c5c911ec3f3047"
+    },
+    "assets/_astro/source-sans-3-latin-400-normal.AFMiCETP.woff": {
+      "bytes": 19900,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "0993784572e60931aeef55e51aad47aaabb6aad99647fd9846ee8539707e539e"
+    },
+    "assets/_astro/source-sans-3-latin-400-normal.DQi5PRDE.woff2": {
+      "bytes": 15696,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b"
+    },
+    "assets/_astro/source-sans-3-latin-600-normal.BvDVuF-j.woff": {
+      "bytes": 19900,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "d0c10bc29d07ecd2057786b961a628e683b5aa8d9d541d7d81f79c3d8d83b37e"
+    },
+    "assets/_astro/source-sans-3-latin-600-normal.DeckBYAU.woff2": {
+      "bytes": 15668,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/index.DbO1g8az.css"
+      ],
+      "sha256": "14527d193b0e30bc32ef931549a246cdfd286573bb12869b7e052b8101a39d38"
+    },
+    "assets/_astro/wine.CjklicBW_q1ysA.webp": {
+      "bytes": 52882,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "000dff0f7ff699b404ce93e706f16e2e552754d585f29a787cd26a8afc6b5c78"
+    }
+  },
+  "skipped": [
+    {
+      "path": "og.png",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/"
+    }
+  ]
+}

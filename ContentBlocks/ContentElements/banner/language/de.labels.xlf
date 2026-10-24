@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Banner</source>
+        <target>Banner</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders one large image with a headline, short text and caption, optionally with a few notes underneath. Use it for: a full-width interior or workshop photo, a statement band between sections, a wide image with its credit.</source>
+        <target>Rendert ein großes Bild mit Überschrift, kurzem Text und Bildunterschrift, optional mit einigen Notizen darunter. Einsetzen für: ein bildschirmbreites Raum- oder Werkstattfoto, ein Statement-Band zwischen Abschnitten, ein breites Bild mit Bildnachweis.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.banner_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="caption.label">
+      <segment state="final">
+        <source>Caption</source>
+        <target>Bildunterschrift</target>
+      </segment>
+    </unit>
+    <unit id="palettes.banner_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Notes</source>
+        <target>Notizen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment state="final">
+        <source>Kicker</source>
+        <target>Kicker</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

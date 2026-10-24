@@ -1,0 +1,35 @@
+{
+  "slug": "ombra",
+  "theme": "Ombra",
+  "family": "xoco-astro",
+  "repo": "https://github.com/xocothemes/ombra",
+  "ref": "3d005a7eef5b9fd624e6af2861e1a32fb8997599",
+  "commit": "3d005a7eef5b9fd624e6af2861e1a32fb8997599",
+  "licence": "MIT",
+  "demoUrl": "https://ombra-lemon.vercel.app",
+  "siteOrigins": [
+    "https://ombra-astro.vercel.app",
+    "https://ombra-lemon.vercel.app"
+  ],
+  "build": {
+    "install": "npm ci --ignore-scripts",
+    "command": "npm run build",
+    "network": false
+  },
+  "outputDir": "dist",
+  "routes": {
+    "include": [
+      "**/*.html"
+    ],
+    "exclude": []
+  },
+  "content": [
+    "src/config/**"
+  ],
+  "licenceFiles": [
+    "node_modules/@fontsource/cormorant-garamond/LICENSE",
+    "node_modules/@fontsource/source-sans-3/LICENSE"
+  ],
+  "notes": "Pinned to main (v1.1.0 + npm audit lockfile fix, d00db6d..3d005a7 touches only README and package-lock). Sharp 0.35 ships prebuilt @img binaries, so --ignore-scripts is enough.",
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

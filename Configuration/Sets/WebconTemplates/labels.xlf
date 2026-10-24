@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="sets.webcon_templates">
+    <unit id="label">
+      <segment>
+        <source>Webcon Templates: base</source>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates">
+      <segment>
+        <source>Webcon Templates</source>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.theme">
+      <segment>
+        <source>Theme</source>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.brand">
+      <segment>
+        <source>Brand</source>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.social">
+      <segment>
+        <source>Social profiles</source>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.navigation">
+      <segment>
+        <source>Navigation</source>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.legal">
+      <segment>
+        <source>Legal pages</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.theme.name">
+      <segment>
+        <source>Theme folder</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.theme.name">
+      <segment>
+        <source>Folder under Resources/Private/Themes/ (UpperCamel, e.g. Odera). Set by the template set; page templates and skins resolve from it.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.theme.slug">
+      <segment>
+        <source>Theme slug</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.theme.slug">
+      <segment>
+        <source>Rendered as data-tpl-template on the body element; theme CSS is scoped to it.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.jsModules">
+      <segment>
+        <source>JavaScript modules</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.jsModules">
+      <segment>
+        <source>Space-separated modules the page loads, e.g. menu slider reveal Odera/hotspots. Set by the template set.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.name">
+      <segment>
+        <source>Business name</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.name">
+      <segment>
+        <source>Shown in header and footer. Demo sites use the template's fictional name.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.tagline">
+      <segment>
+        <source>Tagline</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.tagline">
+      <segment>
+        <source>One short line under the name.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.description">
+      <segment>
+        <source>Short description</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.description">
+      <segment>
+        <source>A sentence or two for the footer.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.email">
+      <segment>
+        <source>E-mail</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.email">
+      <segment>
+        <source>Fictional demo address, for example hello@example.com.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.phone">
+      <segment>
+        <source>Phone</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.phone">
+      <segment>
+        <source>Use a fictional drama-range number, for example +1 555-0123.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.address">
+      <segment>
+        <source>Address</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.address">
+      <segment>
+        <source>One line per row; use an invented street.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.hours">
+      <segment>
+        <source>Opening hours</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.hours">
+      <segment>
+        <source>One line per day or range.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.mapUrl">
+      <segment>
+        <source>Map link</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.mapUrl">
+      <segment>
+        <source>Link to a map service, for example an OpenStreetMap URL.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.brand.founded">
+      <segment>
+        <source>Founded</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.brand.founded">
+      <segment>
+        <source>Year or short line, for example EST. 2014.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.instagram">
+      <segment>
+        <source>Instagram</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.facebook">
+      <segment>
+        <source>Facebook</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.linkedin">
+      <segment>
+        <source>LinkedIn</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.x">
+      <segment>
+        <source>X</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.youtube">
+      <segment>
+        <source>YouTube</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.pinterest">
+      <segment>
+        <source>Pinterest</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.github">
+      <segment>
+        <source>GitHub</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.navigation.footerPages">
+      <segment>
+        <source>Footer pages</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.navigation.footerPages">
+      <segment>
+        <source>Comma-separated page IDs listed in the footer menu.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.navigation.ctaPage">
+      <segment>
+        <source>Header button page</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.navigation.ctaPage">
+      <segment>
+        <source>Page the header's main button links to (booking, reservation, contact); 0 for no button.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.legal.imprintPage">
+      <segment>
+        <source>Imprint page</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.legal.imprintPage">
+      <segment>
+        <source>Linked from every footer, also across sites. Default: the lab operator's imprint (page 102).</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.legal.privacyPage">
+      <segment>
+        <source>Privacy page</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.legal.privacyPage">
+      <segment>
+        <source>Linked from every footer, also across sites. Default: the lab operator's privacy policy (page 101).</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

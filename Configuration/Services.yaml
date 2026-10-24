@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Webconsulting\WebconTemplates\:
+    resource: '../Classes/*'
+    exclude:
+      # Plain objects created per run with runtime data (value objects, filters,
+      # reports), never services: the container must not try to autowire them.
+      - '../Classes/Importer/*'
+      - '../Classes/Seeding/Definition/*'
+      - '../Classes/Seeding/Exception/*'
+      - '../Classes/Seeding/Run/*'

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Team</source>
+        <target>Team</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders the people behind the site: portrait, name, role and a short bio for each person, with optional profile links. Use it for: a team or coaches section, a magazine masthead, contributors.</source>
+        <target>Rendert die Menschen hinter der Website: Porträt, Name, Rolle und kurze Biografie je Person, optional mit Profil-Links. Einsetzen für: ein Team oder Trainer:innen, ein Magazin-Impressum, Beitragende.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.team_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="palettes.team_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>People</source>
+        <target>Personen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Name</source>
+        <target>Name</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.accent.label">
+      <segment state="final">
+        <source>Role</source>
+        <target>Rolle</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment state="final">
+        <source>Credentials</source>
+        <target>Qualifikation</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment state="final">
+        <source>Bio</source>
+        <target>Biografie</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment state="final">
+        <source>Portrait</source>
+        <target>Porträt</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link_label.label">
+      <segment state="final">
+        <source>Link label</source>
+        <target>Link-Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.links.label">
+      <segment state="final">
+        <source>Profiles</source>
+        <target>Profile</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

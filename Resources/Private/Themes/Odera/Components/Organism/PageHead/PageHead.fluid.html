@@ -1,0 +1,36 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Title band of Odera's inner pages (the one-pager has none upstream; built from its own parts:
+    dot eyebrow, a Bodoni .lines headline like the section heads, the muted side text, a slanted
+    button, a framed photo like the hero's and a row of facts like the treatment specs).
+    Slots: eyebrow, heading (inline-editable headline text), lead, actions, facts. The hero
+    archetype's "page" variant and the page templates (page title fallback) both use it.
+</f:comment>
+<f:argument name="id" type="string" />
+<f:argument name="sectionId" type="string" optional="{true}" default="" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="image" type="object" optional="{true}" />
+<f:argument name="badge" type="string" optional="{true}" default="" />
+<f:variable name="eyebrowContent"><f:slot name="eyebrow" /></f:variable>
+<f:variable name="headingContent"><f:slot name="heading" /></f:variable>
+<f:variable name="leadContent"><f:slot name="lead" /></f:variable>
+<f:variable name="actionsContent"><f:slot name="actions" /></f:variable>
+<f:variable name="factsContent"><f:slot name="facts" /></f:variable>
+<odera:layout.section class="pg{f:if(condition: image, then: ' pg--media')}" tone="{tone}" id="{sectionId}" labelledby="{f:if(condition: '{level} == 100', then: '', else: id)}">
+    <div class="pg-head">
+        <div>
+            <f:if condition="{eyebrowContent -> f:format.trim()}"><p class="dot">{eyebrowContent -> f:format.raw()}</p></f:if>
+            <odera:atom.heading level="{level}" id="{id}" class="pg-h lines" reveal="{true}">{headingContent -> f:format.raw()}</odera:atom.heading>
+        </div>
+        <f:if condition="{leadContent -> f:format.trim()} || {actionsContent -> f:format.trim()}">
+            <div class="pg-side" data-tpl-reveal>
+                <f:if condition="{leadContent -> f:format.trim()}"><p class="muted">{leadContent -> f:format.raw()}</p></f:if>
+                <f:if condition="{actionsContent -> f:format.trim()}">{actionsContent -> f:format.raw()}</f:if>
+            </div>
+        </f:if>
+    </div>
+    <f:if condition="{image}"><odera:atom.photo image="{image}" class="pg-media ph" priority="{true}" maxWidth="2400" sizes="100vw"><f:if condition="{badge}"><odera:molecule.frame text="{badge}" /></f:if></odera:atom.photo></f:if>
+    <f:if condition="{factsContent -> f:format.trim()}">{factsContent -> f:format.raw()}</f:if>
+</odera:layout.section>
+</html>

@@ -1,3 +1,13 @@
+# Hidden base set: the rendering engine every "Template: <Name>" set builds on.
+# It owns PAGE + PAGEVIEW, the menus, core content rendering and robots; a
+# theme set only fills in its theme name, paths, CSS and labels. It depends
+# on no Desiderio or Astryx set, and deliberately on no Content Blocks
+# virtual set (including one would hide every other block in the wizard of
+# the sites that use it — theme sets list their own archetypes instead).
 name: webconsulting/webcon-templates
 label: 'Webcon Templates: base'
 hidden: true
+dependencies:
+  # EXT:form's plugin TypoScript (view paths, lib.tx_form.*) for the
+  # form_formframework elements that contact/cta archetypes embed.
+  - typo3/form

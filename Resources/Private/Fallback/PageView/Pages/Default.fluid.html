@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default"/>
+
+<f:section name="Main">
+    <f:comment>Exactly one h1: a content element with header_layout 1 (hero, cover) owns it, otherwise the page title.</f:comment>
+    <f:variable name="contentOwnsH1" value="0"/>
+    <f:for each="{content.main}" as="record"><f:if condition="{record.header_layout} == 1"><f:variable name="contentOwnsH1" value="1"/></f:if></f:for>
+    <f:if condition="{contentOwnsH1} == 0"><h1 class="tpl-page-title">{page -> f:render.text(field: 'title')}</h1></f:if>
+    <f:if condition="{breadcrumb -> f:count()} > 1">
+        <nav class="tpl-breadcrumb" aria-label="{f:translate(key: 'LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:page.breadcrumb')}">
+            <ol><f:for each="{breadcrumb}" as="item"><li><f:if condition="{item.current}"><f:then><span aria-current="page">{item.title}</span></f:then><f:else><a href="{item.link}">{item.title}</a></f:else></f:if></li></f:for></ol>
+        </nav>
+    </f:if>
+    <f:render.contentArea contentArea="{content.main}"/>
+</f:section>
+</html>

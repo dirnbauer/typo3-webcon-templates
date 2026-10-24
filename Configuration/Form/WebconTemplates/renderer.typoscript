@@ -1,0 +1,27 @@
+# Renders an EXT:form definition from inside a (cached) Content Blocks skin.
+#
+# Imported by the base set: @import 'EXT:webcon_templates/Configuration/Form/WebconTemplates/renderer.typoscript'
+#
+# Why not <formvh:render> in the skin: Content Blocks renders a FLUIDTEMPLATE
+# without an Extbase request, so formvh:render throws (#1791965474); and inside
+# a cached element a submission would be answered from the page cache. This is
+# the real form plugin (Form/Formframework, FormFrontend->render) as an
+# EXTBASEPLUGIN: the first step is cached with the page, the submit goes to the
+# non-cacheable perform action, which Extbase turns into a USER_INT, so
+# validation, the honeypot, the HMAC-signed __state and the finishers run on
+# every POST.
+#
+# Usage in a skin (one generic object for every theme and form; the form is
+# picked by the persistenceIdentifier, the element uid keeps form ids unique):
+#
+#   <f:cObject typoscriptObjectPath="lib.webconTemplatesForm"
+#       data="{uid: data.uid, pid: data.pid, pi_flexform: {settings: {persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Odera/contact.form.yaml'}}}"/>
+#
+# The pi_flexform array is the plugin's FlexForm settings, already parsed:
+# Extbase merges data.pi_flexform.settings over plugin settings, which is how
+# the form CE passes its persistenceIdentifier too.
+lib.webconTemplatesForm = EXTBASEPLUGIN
+lib.webconTemplatesForm {
+    extensionName = Form
+    pluginName = Formframework
+}

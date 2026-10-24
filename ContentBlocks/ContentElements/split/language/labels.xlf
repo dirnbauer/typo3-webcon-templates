@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Split</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders text beside an image: headline, rich text, an optional quote with its author, and a column of points or facts, with the image on the left or right. Use it for: a concept or about section, a chef or founder portrait, a feature with its specification, a before and after comparison.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.split_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Headline</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="subheader.label">
+      <segment>
+        <source>Subheadline</source>
+      </segment>
+    </unit>
+    <unit id="bodytext.label">
+      <segment>
+        <source>Text</source>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment>
+        <source>Image</source>
+      </segment>
+    </unit>
+    <unit id="images.label">
+      <segment>
+        <source>Images</source>
+      </segment>
+    </unit>
+    <unit id="palettes.split_media.label">
+      <segment>
+        <source>Image</source>
+      </segment>
+    </unit>
+    <unit id="imageorient.label">
+      <segment>
+        <source>Image side</source>
+      </segment>
+    </unit>
+    <unit id="caption.label">
+      <segment>
+        <source>Caption</source>
+      </segment>
+    </unit>
+    <unit id="palettes.split_quote.label">
+      <segment>
+        <source>Quote</source>
+      </segment>
+    </unit>
+    <unit id="quote_text.label">
+      <segment>
+        <source>Quote</source>
+      </segment>
+    </unit>
+    <unit id="author.label">
+      <segment>
+        <source>Quote author</source>
+      </segment>
+    </unit>
+    <unit id="role.label">
+      <segment>
+        <source>Author role</source>
+      </segment>
+    </unit>
+    <unit id="palettes.split_compare.label">
+      <segment>
+        <source>Comparison</source>
+      </segment>
+    </unit>
+    <unit id="left_title.label">
+      <segment>
+        <source>Left title</source>
+      </segment>
+    </unit>
+    <unit id="right_title.label">
+      <segment>
+        <source>Right title</source>
+      </segment>
+    </unit>
+    <unit id="palettes.split_actions.label">
+      <segment>
+        <source>Buttons</source>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment>
+        <source>Button label</source>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment>
+        <source>Button link</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment>
+        <source>Points</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment>
+        <source>Kicker</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment>
+        <source>Title</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment>
+        <source>Text</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment>
+        <source>Image</source>
+      </segment>
+    </unit>
+    <unit id="webcon_facts.label">
+      <segment>
+        <source>Facts</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

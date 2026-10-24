@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Template item</source>
+        <target>Template-Eintrag</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>One entry of a template section: a course, treatment, step, person, quote, question, logo, plan or tab.</source>
+        <target>Ein Eintrag eines Template-Abschnitts: Gang, Behandlung, Schritt, Person, Zitat, Frage, Logo, Tarif oder Reiter.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.item_text.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="palettes.item_figures.label">
+      <segment state="final">
+        <source>Figures</source>
+        <target>Zahlen</target>
+      </segment>
+    </unit>
+    <unit id="palettes.item_link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="palettes.item_display.label">
+      <segment state="final">
+        <source>Display</source>
+        <target>Darstellung</target>
+      </segment>
+    </unit>
+    <unit id="kicker.label">
+      <segment state="final">
+        <source>Kicker</source>
+        <target>Kicker</target>
+      </segment>
+    </unit>
+    <unit id="title.label">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="accent.label">
+      <segment state="final">
+        <source>Accent</source>
+        <target>Akzent</target>
+      </segment>
+    </unit>
+    <unit id="category.label">
+      <segment state="final">
+        <source>Category</source>
+        <target>Kategorie</target>
+      </segment>
+    </unit>
+    <unit id="text.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="content.label">
+      <segment state="final">
+        <source>Content</source>
+        <target>Inhalt</target>
+      </segment>
+    </unit>
+    <unit id="value.label">
+      <segment state="final">
+        <source>Value</source>
+        <target>Wert</target>
+      </segment>
+    </unit>
+    <unit id="unit.label">
+      <segment state="final">
+        <source>Unit</source>
+        <target>Einheit</target>
+      </segment>
+    </unit>
+    <unit id="price.label">
+      <segment state="final">
+        <source>Price</source>
+        <target>Preis</target>
+      </segment>
+    </unit>
+    <unit id="period.label">
+      <segment state="final">
+        <source>Period</source>
+        <target>Zeitraum</target>
+      </segment>
+    </unit>
+    <unit id="badge.label">
+      <segment state="final">
+        <source>Badge</source>
+        <target>Badge</target>
+      </segment>
+    </unit>
+    <unit id="link_label.label">
+      <segment state="final">
+        <source>Link label</source>
+        <target>Link-Text</target>
+      </segment>
+    </unit>
+    <unit id="link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="images.label">
+      <segment state="final">
+        <source>Images</source>
+        <target>Bilder</target>
+      </segment>
+    </unit>
+    <unit id="placement.label">
+      <segment state="final">
+        <source>Placement</source>
+        <target>Platzierung</target>
+      </segment>
+    </unit>
+    <unit id="tone.label">
+      <segment state="final">
+        <source>Tone</source>
+        <target>Ton</target>
+      </segment>
+    </unit>
+    <unit id="featured.label">
+      <segment state="final">
+        <source>Featured</source>
+        <target>Hervorgehoben</target>
+      </segment>
+    </unit>
+    <unit id="facts.label">
+      <segment state="final">
+        <source>Facts</source>
+        <target>Fakten</target>
+      </segment>
+    </unit>
+    <unit id="links.label">
+      <segment state="final">
+        <source>Links</source>
+        <target>Links</target>
+      </segment>
+    </unit>
+    <unit id="features.label">
+      <segment state="final">
+        <source>Features</source>
+        <target>Leistungen</target>
+      </segment>
+    </unit>
+    <unit id="placement.items.auto.label">
+      <segment state="final">
+        <source>Automatic</source>
+        <target>Automatisch</target>
+      </segment>
+    </unit>
+    <unit id="placement.items.start.label">
+      <segment state="final">
+        <source>Start</source>
+        <target>Anfang</target>
+      </segment>
+    </unit>
+    <unit id="placement.items.center.label">
+      <segment state="final">
+        <source>Centre</source>
+        <target>Mitte</target>
+      </segment>
+    </unit>
+    <unit id="placement.items.end.label">
+      <segment state="final">
+        <source>End</source>
+        <target>Ende</target>
+      </segment>
+    </unit>
+    <unit id="placement.items.wide.label">
+      <segment state="final">
+        <source>Wide</source>
+        <target>Breit</target>
+      </segment>
+    </unit>
+    <unit id="tone.items.default.label">
+      <segment state="final">
+        <source>Default</source>
+        <target>Standard</target>
+      </segment>
+    </unit>
+    <unit id="tone.items.accent.label">
+      <segment state="final">
+        <source>Accent</source>
+        <target>Akzent</target>
+      </segment>
+    </unit>
+    <unit id="tone.items.muted.label">
+      <segment state="final">
+        <source>Muted</source>
+        <target>Gedämpft</target>
+      </segment>
+    </unit>
+    <unit id="tone.items.inverse.label">
+      <segment state="final">
+        <source>Inverse</source>
+        <target>Invertiert</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

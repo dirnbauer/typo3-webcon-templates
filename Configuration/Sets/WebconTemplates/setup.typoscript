@@ -1,0 +1,196 @@
+# ---------------------------------------------------------------------------
+# webcon_templates base set: the engine of every template site (contract §11).
+#
+# A theme set ("Template: <Name>") only declares
+#   settings.yaml:   webconTemplates.theme.name: <Theme>   (folder name, UpperCamel)
+#                    webconTemplates.theme.slug: <slug>
+# and gets, from the paths derived below:
+#   page templates   Resources/Private/Themes/<Theme>/Templates/{Pages,Layouts,Partials}/
+#   archetype skins  Resources/Private/Themes/<Theme>/ContentElements/<x>/frontend.fluid.html
+#   core CE skins    Resources/Private/Themes/<Theme>/CoreContent/{Templates,Partials,Layouts}/
+# A missing file simply falls back to the neutral template one key lower, so a
+# theme skins only what it needs. Its own setup.typoscript adds CSS, favicon
+# and anything theme-specific; it may also override any key set here.
+#
+# Root path keys (higher wins):
+#    0  neutral fallback of this base set     (PAGEVIEW, lib.contentElement .10)
+#   10  theme page templates                  (PAGEVIEW paths.10)
+#   20  Content Blocks default (frontend.fluid.html in ContentBlocks/…)
+#   30  theme skins                           (tt_content.webcon_templates_<x>, lib.contentElement)
+#   40  reserved for per-site overrides
+# ---------------------------------------------------------------------------
+
+# lib.webconTemplatesForm: EXT:form plugin for skins (forms slice, contract §3).
+@import 'EXT:webcon_templates/Configuration/Form/WebconTemplates/renderer.typoscript'
+
+page = PAGE
+page {
+  # <body data-tpl-template="<slug>" data-tpl-modules="menu reveal …">: the hook
+  # theme CSS scopes to, and the module list boot.js loads (JavaScript.md).
+  bodyTagCObject = COA
+  bodyTagCObject {
+    10 = TEXT
+    10 {
+      data = sitesettings:webconTemplates.theme.slug
+      htmlSpecialChars = 1
+      wrap = <body data-tpl-template="|"
+    }
+    20 = TEXT
+    20 {
+      data = sitesettings:webconTemplates.jsModules
+      htmlSpecialChars = 1
+      required = 1
+      noTrimWrap = | data-tpl-modules="|"|
+    }
+    30 = TEXT
+    30.value = >
+  }
+
+  # Template sites reproduce upstream demo copy: keep them out of search
+  # indexes, but let crawlers follow the cross-site legal links.
+  meta.robots = noindex, follow
+  meta.robots.replace = 1
+
+  10 = PAGEVIEW
+  10 {
+    paths {
+      0 = EXT:webcon_templates/Resources/Private/Fallback/PageView/
+      10 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/Templates/
+    }
+
+    dataProcessing {
+      # Two levels, for header menus with a dropdown or a mega panel.
+      10 = menu
+      10 {
+        as = mainMenu
+        levels = 2
+        expandAll = 1
+        titleField = nav_title // title
+      }
+
+      # Footer links of this site (comma-separated page uids in the setting).
+      20 = menu
+      20 {
+        if.isTrue = {$webconTemplates.navigation.footerPages}
+        special = list
+        special.value = {$webconTemplates.navigation.footerPages}
+        as = footerMenu
+        titleField = nav_title // title
+      }
+
+      # The lab operator's real legal pages, linked cross-site (contract §2).
+      30 = menu
+      30 {
+        if.isTrue = {$webconTemplates.legal.imprintPage}{$webconTemplates.legal.privacyPage}
+        special = list
+        special.value = {$webconTemplates.legal.imprintPage},{$webconTemplates.legal.privacyPage}
+        as = legalMenu
+        titleField = nav_title // title
+      }
+
+      40 = menu
+      40 {
+        special = rootline
+        special.range = 0|-1
+        as = breadcrumb
+        titleField = nav_title // title
+        dataProcessing.10 = record-transformation
+        dataProcessing.10.table = pages
+      }
+
+      50 = site
+      50.as = site
+    }
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Core content elements (Camino-style, without fluid_styled_content): one
+# FLUIDTEMPLATE, template name = CType in UpperCamelCase, record API data.
+# The plugin TypoScript of form_formframework (=< lib.contentElement,
+# templateName Generic, plugin at .20) picks this object up as well.
+# ---------------------------------------------------------------------------
+lib.contentElement = FLUIDTEMPLATE
+lib.contentElement {
+  templateName >
+  templateName.ifEmpty.cObject = TEXT
+  templateName.ifEmpty.cObject {
+    field = CType
+    required = 1
+    case = uppercamelcase
+  }
+
+  templateRootPaths.10 = EXT:webcon_templates/Resources/Private/Fallback/Content/Templates/
+  partialRootPaths.10 = EXT:webcon_templates/Resources/Private/Fallback/Content/Partials/
+  layoutRootPaths.10 = EXT:webcon_templates/Resources/Private/Fallback/Content/Layouts/
+  templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/CoreContent/Templates/
+  partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/CoreContent/Partials/
+  layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/CoreContent/Layouts/
+
+  dataProcessing.10 = record-transformation
+}
+
+tt_content.text =< lib.contentElement
+tt_content.textmedia =< lib.contentElement
+tt_content.image =< lib.contentElement
+tt_content.header =< lib.contentElement
+tt_content.shortcut =< lib.contentElement
+
+# ---------------------------------------------------------------------------
+# Archetype skins. Content Blocks registers every archetype as
+#   tt_content.webcon_templates_<x> =< lib.contentBlock   (templateName = frontend,
+#   templateRootPaths.20 = ContentBlocks/ContentElements/<x>/templates/)
+# before any set loads; the theme's skin folder goes on top at .30.
+# ---------------------------------------------------------------------------
+tt_content.webcon_templates_hero.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/hero/
+tt_content.webcon_templates_marquee.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/marquee/
+tt_content.webcon_templates_statement.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/statement/
+tt_content.webcon_templates_split.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/split/
+tt_content.webcon_templates_itemlist.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/itemlist/
+tt_content.webcon_templates_cards.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/cards/
+tt_content.webcon_templates_banner.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/banner/
+tt_content.webcon_templates_team.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/team/
+tt_content.webcon_templates_testimonials.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/testimonials/
+tt_content.webcon_templates_faq.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/faq/
+tt_content.webcon_templates_pricing.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/pricing/
+tt_content.webcon_templates_facts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/facts/
+tt_content.webcon_templates_logos.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/logos/
+tt_content.webcon_templates_contact.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/contact/
+tt_content.webcon_templates_cta.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/cta/
+tt_content.webcon_templates_posts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/posts/
+tt_content.webcon_templates_gallery.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/gallery/
+tt_content.webcon_templates_tabs.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/ContentElements/tabs/
+
+# One shared partials folder per theme for all its archetype skins.
+tt_content.webcon_templates_hero.partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/Partials/
+tt_content.webcon_templates_marquee.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_statement.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_split.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_itemlist.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_cards.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_banner.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_team.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_testimonials.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_faq.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_pricing.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_facts.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_logos.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_contact.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_cta.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_posts.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_gallery.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+tt_content.webcon_templates_tabs.partialRootPaths.30 < tt_content.webcon_templates_hero.partialRootPaths.30
+
+# posts: besides the chosen pages ({data.pages}, resolved by Content Blocks),
+# their subpages as {directory}; each entry carries the page as a record
+# ({entry.record}: title, subtitle, abstract, media, author, categories …).
+tt_content.webcon_templates_posts.dataProcessing.20 = menu
+tt_content.webcon_templates_posts.dataProcessing.20 {
+  if.isTrue.field = pages
+  special = directory
+  special.value.field = pages
+  as = directory
+  titleField = nav_title // title
+  dataProcessing.10 = record-transformation
+  dataProcessing.10.table = pages
+}

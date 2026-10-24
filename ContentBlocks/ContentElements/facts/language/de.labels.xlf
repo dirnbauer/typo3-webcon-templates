@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Facts</source>
+        <target>Fakten</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders label and value pairs as a band, a specification table, a sidebar rail or large figures. Use it for: project specifications, key figures, opening hours, a by-the-numbers box.</source>
+        <target>Rendert Paare aus Bezeichnung und Wert als Band, Datentabelle, Seitenleiste oder große Zahlen. Einsetzen für: Projektdaten, Kennzahlen, Öffnungszeiten, einen Kasten mit Zahlen.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.facts_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="note.label">
+      <segment state="final">
+        <source>Note</source>
+        <target>Hinweis</target>
+      </segment>
+    </unit>
+    <unit id="webcon_facts.label">
+      <segment state="final">
+        <source>Facts</source>
+        <target>Fakten</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

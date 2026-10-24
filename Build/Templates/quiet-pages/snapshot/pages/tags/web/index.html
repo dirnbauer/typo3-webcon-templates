@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Writing tagged Web | Quiet Pages</title><meta name="description" content="3 pieces tagged Web."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fbfdfe" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#07141d" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v7.4.1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://quietpages.xocoweb.workers.dev/tags/web/"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Quiet Pages" href="/rss.xml"><link rel="preload" href="/fonts/newsreader/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><meta property="og:locale" content="en_US"><meta property="og:type" content="website"><meta property="og:site_name" content="Quiet Pages"><meta property="og:title" content="Writing tagged Web | Quiet Pages"><meta property="og:description" content="3 pieces tagged Web."><meta property="og:url" content="https://quietpages.xocoweb.workers.dev/tags/web/"><meta property="og:image" content="https://quietpages.xocoweb.workers.dev/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Quiet Pages"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Writing tagged Web | Quiet Pages"><meta name="twitter:description" content="3 pieces tagged Web."><meta name="twitter:image" content="https://quietpages.xocoweb.workers.dev/og-image.png"><meta name="twitter:image:alt" content="Quiet Pages"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quietpages.xocoweb.workers.dev/"},{"@type":"ListItem","position":2,"name":"Tags","item":"https://quietpages.xocoweb.workers.dev/tags/"},{"@type":"ListItem","position":3,"name":"Web"}]}]}</script><script>
+      (() => {
+        const storageKey = "quietpages-theme";
+        const root = document.documentElement;
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+        let stored = null;
+
+        try {
+          stored = localStorage.getItem(storageKey);
+        } catch {}
+
+        const apply = (isDark) => {
+          root.classList.toggle("dark", isDark);
+          document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+            button.setAttribute("aria-pressed", String(isDark));
+          });
+        };
+
+        apply(stored ? stored === "dark" : systemDark.matches);
+
+        systemDark.addEventListener("change", (event) => {
+          if (!stored) apply(event.matches);
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+          apply(root.classList.contains("dark"));
+          document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+            button.addEventListener("click", () => {
+              const isDark = !root.classList.contains("dark");
+              stored = isDark ? "dark" : "light";
+              try {
+                localStorage.setItem(storageKey, stored);
+              } catch {}
+              apply(isDark);
+            });
+          });
+        });
+      })();
+    </script><noscript><style>
+        [data-needs-js] {
+          display: none !important;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/BaseLayout.CpB0PJ8K.css"></head><body class="flex min-h-screen flex-col"><a class="skip-link" href="#content">Skip to content</a><header class="site-header" data-site-header data-astro-cid-kbzixps5><div class="shell flex h-(--header-h) items-center gap-4" data-astro-cid-kbzixps5><a href="/" class="serif mr-auto rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]" data-astro-cid-kbzixps5>Quiet Pages</a><nav class="hidden md:block" aria-label="Primary" data-astro-cid-kbzixps5><ul class="flex items-center gap-1" data-astro-cid-kbzixps5><li data-astro-cid-kbzixps5><a href="/blog/" class="nav-link" data-astro-cid-kbzixps5>Writing</a></li><li data-astro-cid-kbzixps5><a href="/categories/" class="nav-link" data-astro-cid-kbzixps5>Sections</a></li><li data-astro-cid-kbzixps5><a href="/authors/" class="nav-link" data-astro-cid-kbzixps5>Contributors</a></li><li data-astro-cid-kbzixps5><a href="/about/" class="nav-link" data-astro-cid-kbzixps5>About</a></li></ul></nav><div class="flex items-center gap-1 md:ml-4" data-astro-cid-kbzixps5><a href="/blog/" class="search-trigger" data-search-open aria-label="Search" data-astro-cid-kbzixps5><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-4" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</span><span class="hidden lg:inline" data-astro-cid-kbzixps5>Search</span><kbd data-needs-js data-astro-cid-kbzixps5>/</kbd></a><button type="button" class="icon-btn" aria-label="Dark mode" aria-pressed="false" data-theme-toggle data-needs-js><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.125rem] dark:hidden" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full hidden size-[1.125rem] dark:inline-grid" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span></button><a href="#subscribe" class="btn btn-primary btn-sm ml-2 hidden sm:inline-flex" data-astro-cid-kbzixps5>Subscribe</a><button type="button" class="icon-btn md:hidden" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle data-astro-cid-kbzixps5><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full menu-icon-open size-5" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg>
+</span><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full menu-icon-close hidden size-5" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</span></button></div></div><div id="mobile-menu" class="mobile-menu md:hidden" hidden data-menu data-astro-cid-kbzixps5><nav class="shell pb-8 pt-2" aria-label="Mobile" data-astro-cid-kbzixps5><ul class="divide-y divide-line border-y border-line" data-astro-cid-kbzixps5><li data-astro-cid-kbzixps5><a href="/blog/" class="serif flex items-center justify-between py-4 text-2xl" data-astro-cid-kbzixps5>Writing<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li><li data-astro-cid-kbzixps5><a href="/categories/" class="serif flex items-center justify-between py-4 text-2xl" data-astro-cid-kbzixps5>Sections<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li><li data-astro-cid-kbzixps5><a href="/authors/" class="serif flex items-center justify-between py-4 text-2xl" data-astro-cid-kbzixps5>Contributors<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li><li data-astro-cid-kbzixps5><a href="/about/" class="serif flex items-center justify-between py-4 text-2xl" data-astro-cid-kbzixps5>About<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li></ul><a href="#subscribe" class="btn btn-primary mt-6 w-full" data-menu-close data-astro-cid-kbzixps5>Subscribe</a></nav></div></header><script type="module">var e=document.querySelector(`[data-site-header]`),t=document.querySelector(`[data-menu-toggle]`),n=document.querySelector(`[data-menu]`),r=window.scrollY,i=()=>{if(!e)return;let t=Math.max(0,window.scrollY),n=e.hasAttribute(`data-open`),i=t>e.offsetHeight;!n&&i&&t>r+2?e.setAttribute(`data-hidden`,``):(t<r-2||!i||n)&&e.removeAttribute(`data-hidden`),r=t,e.toggleAttribute(`data-scrolled`,t>8)};if(i(),window.addEventListener(`scroll`,i,{passive:!0}),e?.addEventListener(`focusin`,()=>e.removeAttribute(`data-hidden`)),e&&t&&n){let r=(r,a=!1)=>{n.hidden=!r,t.setAttribute(`aria-expanded`,String(r)),e.toggleAttribute(`data-open`,r),i(),document.documentElement.style.overflow=r?`hidden`:``,!r&&a&&t.focus()};t.addEventListener(`click`,()=>r(n.hidden===!0)),n.querySelectorAll(`[data-menu-close]`).forEach(e=>{e.addEventListener(`click`,()=>r(!1))}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&!n.hidden&&r(!1,!0)}),window.matchMedia(`(min-width: 48rem)`).addEventListener(`change`,e=>{e.matches&&r(!1)})}</script><main id="content" class="flex-1"><header><div class="shell pb-14 pt-14 sm:pb-20 sm:pt-20"><nav aria-label="Breadcrumb" class="max-w-full rise"><ol class="flex min-w-0 items-center gap-1.5 text-sm text-muted"><li class="flex items-center gap-1.5 shrink-0"><a href="/" class="transition-colors hover:text-ink">Home</a></li><li class="flex items-center gap-1.5 shrink-0"><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-3.5 shrink-0 opacity-60" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span><a href="/tags/" class="transition-colors hover:text-ink">Tags</a></li><li class="flex items-center gap-1.5 min-w-0"><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-3.5 shrink-0 opacity-60" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span><span aria-current="page" class="truncate text-ink">Web</span></li></ol></nav><h1 class="serif rise mt-5 max-w-4xl text-headline font-normal" style="--rise-order: 1">Web</h1><p class="rise mt-5 max-w-2xl text-lead text-body" style="--rise-order: 2">3 pieces tagged Web.</p></div></header><div class="shell grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"><article class="group relative flex flex-col" data-post-card data-category="essays" data-tags="writing web process" data-search="the quiet craft of writing on the web notes on publishing slowly in a fast medium, and why the open web still rewards patience and care. essays elena march writing web process"><div class="media aspect-[3/2]"><img src="/_astro/cover.D3ncYwyv_Z2rAzDL.webp" srcset="/_astro/cover.D3ncYwyv_1vHAsC.webp 400w, /_astro/cover.D3ncYwyv_Z1lf7nY.webp 640w, /_astro/cover.D3ncYwyv_1dOubl.webp 880w" alt sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 92vw" loading="lazy" decoding="async" width="1800" height="1200"></div><div class="meta mt-5"><a href="/categories/essays/" class="relative z-10">Essays</a><time datetime="2026-06-04">Jun 4, 2026</time></div><h2 class="serif mt-2.5 text-title font-medium"><a href="/blog/the-quiet-craft-of-writing-on-the-web/" class="card-title after:absolute after:inset-0 after:content-['']">The quiet craft of writing on the web</a></h2><p class="mt-3 line-clamp-2 text-[0.9375rem] leading-relaxed text-muted">Notes on publishing slowly in a fast medium, and why the open web still rewards patience and care.</p><div class="mt-5 flex items-center gap-2.5 text-sm text-muted"><img src="/_astro/elena-march.CIdtdOlG_Z16GB5F.webp" srcset="/_astro/elena-march.CIdtdOlG_Z16GB5F.webp 1x, /_astro/elena-march.CIdtdOlG_Z1npOuj.webp 2x" alt style="width:24px;height:24px" loading="lazy" decoding="async" width="24" height="24" class="shrink-0 rounded-full bg-sunken object-cover"><span class="text-ink">Elena March</span><span aria-hidden="true">&middot;</span><span>2 min read</span></div></article><article class="group relative flex flex-col" data-post-card data-category="engineering" data-tags="tools minimalism web" data-search="building tools that disappear the best software for thinking gets out of the way. a short meditation on restraint as an engineering value. engineering samuel okafor tools minimalism web"><div class="media aspect-[3/2]"><img src="/_astro/cover.DO-sRHQV_Zy5Q2O.webp" srcset="/_astro/cover.DO-sRHQV_1Jrgxo.webp 400w, /_astro/cover.DO-sRHQV_Z17vrjd.webp 640w, /_astro/cover.DO-sRHQV_1ryag7.webp 880w" alt sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 92vw" loading="lazy" decoding="async" width="1800" height="1200"></div><div class="meta mt-5"><a href="/categories/engineering/" class="relative z-10">Engineering</a><time datetime="2026-04-30">Apr 30, 2026</time></div><h2 class="serif mt-2.5 text-title font-medium"><a href="/blog/building-tools-that-disappear/" class="card-title after:absolute after:inset-0 after:content-['']">Building tools that disappear</a></h2><p class="mt-3 line-clamp-2 text-[0.9375rem] leading-relaxed text-muted">The best software for thinking gets out of the way. A short meditation on restraint as an engineering value.</p><div class="mt-5 flex items-center gap-2.5 text-sm text-muted"><img src="/_astro/samuel-okafor.BBOIWS0a_Z2fTjwn.webp" srcset="/_astro/samuel-okafor.BBOIWS0a_Z2fTjwn.webp 1x, /_astro/samuel-okafor.BBOIWS0a_AsgzX.webp 2x" alt style="width:24px;height:24px" loading="lazy" decoding="async" width="24" height="24" class="shrink-0 rounded-full bg-sunken object-cover"><span class="text-ink">Samuel Okafor</span><span aria-hidden="true">&middot;</span><span>2 min read</span></div></article><article class="group relative flex flex-col" data-post-card data-category="essays" data-tags="writing web" data-search="writing against the algorithm a short argument for publishing in places that don't optimise for you, and for readers who arrive on purpose. essays elena march writing web"><div class="media aspect-[3/2]"><img src="/_astro/about.CzfB2WbA_Z1c8pcO.webp" srcset="/_astro/about.CzfB2WbA_p8j4r.webp 400w, /_astro/about.CzfB2WbA_Z2rOoMa.webp 640w, /_astro/about.CzfB2WbA_7fcMa.webp 880w" alt sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 92vw" loading="lazy" decoding="async" width="1800" height="1200"></div><div class="meta mt-5"><a href="/categories/essays/" class="relative z-10">Essays</a><time datetime="2026-03-28">Mar 28, 2026</time></div><h2 class="serif mt-2.5 text-title font-medium"><a href="/blog/writing-against-the-algorithm/" class="card-title after:absolute after:inset-0 after:content-['']">Writing against the algorithm</a></h2><p class="mt-3 line-clamp-2 text-[0.9375rem] leading-relaxed text-muted">A short argument for publishing in places that don&#39;t optimise for you, and for readers who arrive on purpose.</p><div class="mt-5 flex items-center gap-2.5 text-sm text-muted"><img src="/_astro/elena-march.CIdtdOlG_Z16GB5F.webp" srcset="/_astro/elena-march.CIdtdOlG_Z16GB5F.webp 1x, /_astro/elena-march.CIdtdOlG_Z1npOuj.webp 2x" alt style="width:24px;height:24px" loading="lazy" decoding="async" width="24" height="24" class="shrink-0 rounded-full bg-sunken object-cover"><span class="text-ink">Elena March</span><span aria-hidden="true">&middot;</span><span>2 min read</span></div></article></div></main><section id="subscribe" class="shell mt-24 sm:mt-32" aria-labelledby="subscribe-title"><div class="relative isolate overflow-hidden rounded-panel border border-line bg-surface px-6 py-16 text-center sm:px-12 sm:py-24"><h2 id="subscribe-title" class="serif text-section font-normal">A quieter inbox.</h2><p class="mx-auto mt-4 max-w-xl text-lead text-body">One considered letter every other Sunday: new essays, a few things worth reading, and the occasional photograph.</p><form class="mx-auto mt-9 max-w-md" method="post" data-demo-form data-needs-js data-success="Thanks. You're on the list (demo mode: set an endpoint in src/config/site.ts to collect sign-ups)."><div class="flex flex-col gap-2 rounded-[1.5rem] border border-line-strong bg-surface p-1.5 shadow-[var(--shadow-card)] transition-colors focus-within:border-accent sm:flex-row sm:rounded-full"><label for="subscribe-email" class="sr-only">Email address</label><input id="subscribe-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="min-h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 text-base outline-none placeholder:text-muted"><button type="submit" class="btn btn-primary">Subscribe</button></div><p class="mt-4 min-h-6 text-sm text-muted" data-form-status role="status">Free, and one click to leave.</p></form></div></section><script type="module" src="/_astro/SubscribePanel.astro_astro_type_script_index_0_lang.DrXdJ3n5.js"></script><footer class="mt-24 border-t border-line sm:mt-32" data-astro-cid-3a5wmu7c><div class="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]" data-astro-cid-3a5wmu7c><div class="max-w-sm" data-astro-cid-3a5wmu7c><a href="/" class="serif rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]" data-astro-cid-3a5wmu7c>Quiet Pages</a><p class="mt-4 text-[0.9375rem] leading-relaxed text-muted" data-astro-cid-3a5wmu7c>An independent magazine on writing, design, and the slow web. Essays, field notes, and conversations, published occasionally and read closely.</p><ul class="mt-6 flex items-center gap-1" data-astro-cid-3a5wmu7c><li data-astro-cid-3a5wmu7c><a href="https://x.com/" class="icon-btn" aria-label="Quiet Pages on X" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+</svg></span></a></li><li data-astro-cid-3a5wmu7c><a href="https://bsky.app/" class="icon-btn" aria-label="Quiet Pages on Bluesky" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"/>
+</svg></span></a></li><li data-astro-cid-3a5wmu7c><a href="https://github.com/xocothemes/quietpages" class="icon-btn" aria-label="Quiet Pages on GitHub" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg></span></a></li><li data-astro-cid-3a5wmu7c><a href="mailto:hello@example.com" class="icon-btn" aria-label="Email the editors" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg>
+</span></a></li></ul></div><nav aria-labelledby="footer-sections" data-astro-cid-3a5wmu7c><h2 id="footer-sections" class="text-sm font-medium" data-astro-cid-3a5wmu7c>Sections</h2><ul class="mt-4 space-y-2.5" data-astro-cid-3a5wmu7c><li data-astro-cid-3a5wmu7c><a href="/categories/essays/" class="footer-link" data-astro-cid-3a5wmu7c>Essays</a></li><li data-astro-cid-3a5wmu7c><a href="/categories/design/" class="footer-link" data-astro-cid-3a5wmu7c>Design</a></li><li data-astro-cid-3a5wmu7c><a href="/categories/engineering/" class="footer-link" data-astro-cid-3a5wmu7c>Engineering</a></li><li data-astro-cid-3a5wmu7c><a href="/categories/field-notes/" class="footer-link" data-astro-cid-3a5wmu7c>Field Notes</a></li><li data-astro-cid-3a5wmu7c><a href="/categories/interviews/" class="footer-link" data-astro-cid-3a5wmu7c>Interviews</a></li></ul></nav><nav aria-labelledby="footer-magazine" data-astro-cid-3a5wmu7c><h2 id="footer-magazine" class="text-sm font-medium" data-astro-cid-3a5wmu7c>The magazine</h2><ul class="mt-4 space-y-2.5" data-astro-cid-3a5wmu7c><li data-astro-cid-3a5wmu7c><a href="/blog/" class="footer-link" data-astro-cid-3a5wmu7c>Archive</a></li><li data-astro-cid-3a5wmu7c><a href="/authors/" class="footer-link" data-astro-cid-3a5wmu7c>Contributors</a></li><li data-astro-cid-3a5wmu7c><a href="/tags/" class="footer-link" data-astro-cid-3a5wmu7c>Tags</a></li><li data-astro-cid-3a5wmu7c><a href="/about/" class="footer-link" data-astro-cid-3a5wmu7c>About</a></li><li data-astro-cid-3a5wmu7c><a href="/contact/" class="footer-link" data-astro-cid-3a5wmu7c>Contact</a></li><li data-astro-cid-3a5wmu7c><a href="/rss.xml" class="footer-link" data-astro-cid-3a5wmu7c>RSS feed</a></li></ul></nav></div><div class="shell" data-astro-cid-3a5wmu7c><div class="flex flex-col gap-2 border-t border-line py-7 text-sm text-muted sm:flex-row sm:items-center sm:justify-between" data-astro-cid-3a5wmu7c><p data-astro-cid-3a5wmu7c>&copy; 2026 Quiet Pages. Independent and reader-supported.</p><p data-astro-cid-3a5wmu7c>Set in Newsreader and Geist.</p></div></div></footer><dialog class="search-dialog rounded-card border border-line bg-surface p-0 text-ink" aria-label="Search" data-search-dialog data-astro-cid-eg6iub3i><div class="search-head flex items-center gap-3 border-b border-line pl-5 pr-3" data-astro-cid-eg6iub3i><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full search-icon size-5 text-muted" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</span><label for="search-input" class="sr-only" data-astro-cid-eg6iub3i>Search the magazine</label><input id="search-input" class="search-input" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search essays, notes, and interviews" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-listbox" autofocus data-search-input data-astro-cid-eg6iub3i><button type="button" class="search-close" aria-label="Close search" data-search-close data-astro-cid-eg6iub3i><kbd class="search-kbd hidden sm:inline-grid" data-astro-cid-eg6iub3i>Esc</kbd><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 sm:hidden" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</span></button></div><div class="search-body" data-astro-cid-eg6iub3i><p id="search-label" class="search-label" data-search-label data-astro-cid-eg6iub3i>Recent</p><p class="search-message" data-search-message hidden data-astro-cid-eg6iub3i></p><ul id="search-listbox" role="listbox" aria-labelledby="search-label" data-search-list hidden data-astro-cid-eg6iub3i></ul></div><div class="hidden items-center gap-5 border-t border-line px-5 py-3 text-xs text-muted sm:flex" data-astro-cid-eg6iub3i><span class="flex items-center gap-1.5" data-astro-cid-eg6iub3i><kbd class="search-kbd" data-astro-cid-eg6iub3i>↑</kbd><kbd class="search-kbd" data-astro-cid-eg6iub3i>↓</kbd> to move</span><span class="flex items-center gap-1.5" data-astro-cid-eg6iub3i><kbd class="search-kbd" data-astro-cid-eg6iub3i>↵</kbd> to open</span><span class="flex items-center gap-1.5" data-astro-cid-eg6iub3i><kbd class="search-kbd" data-astro-cid-eg6iub3i>esc</kbd> to close</span></div><p class="sr-only" aria-live="polite" data-search-status data-astro-cid-eg6iub3i></p><template data-search-icons data-astro-cid-eg6iub3i><span class="search-enter" data-icon="enter" data-astro-cid-eg6iub3i><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-4" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+  <path d="m9 10-5 5 5 5" />
+</svg>
+</span></span></template></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.Dh-bHfrO.js"></script></body></html>

@@ -1,0 +1,51 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/facts
+typeName: webcon_templates_facts
+title: 'Facts'
+description: 'Renders label and value pairs as a band, a specification table, a sidebar rail or large figures. Use it for: project specifications, key figures, opening hours, a by-the-numbers box.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: facts_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: image
+    type: File
+    maxitems: 1
+    allowed: common-image-types
+  -
+    identifier: note
+    type: Textarea
+    rows: 2
+  -
+    identifier: webcon_facts
+    type: Collection
+    foreign_table: webcon_templates_fact
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 40
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>FAQ</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders questions that open to show their answers, built on native details elements so every answer stays readable without JavaScript. Use it for: frequently asked questions, booking conditions, practical information.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.faq_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Headline</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment>
+        <source>Lead</source>
+      </segment>
+    </unit>
+    <unit id="palettes.faq_actions.label">
+      <segment>
+        <source>Buttons</source>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment>
+        <source>Button label</source>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment>
+        <source>Button link</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment>
+        <source>Questions</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment>
+        <source>Question</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.content.label">
+      <segment>
+        <source>Answer</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.category.label">
+      <segment>
+        <source>Group</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

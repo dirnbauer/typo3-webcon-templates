@@ -1,0 +1,483 @@
+{
+  "aliases": {},
+  "external": [],
+  "files": {
+    "assets/_astro/BaseLayout.i1QegNl8.css": {
+      "bytes": 38491,
+      "kind": "css",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/",
+        "/blog/mobility-strength-and-mindful-movement/",
+        "/blog/rest-days-and-recovery/",
+        "/contact/"
+      ],
+      "sha256": "887ffa4bf0bd31d92234aababc4e3acef547efa70003ec486b8456c0216530e3"
+    },
+    "assets/_astro/fonts/160bc54d9b8fd94c.woff2": {
+      "bytes": 44872,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/",
+        "/blog/mobility-strength-and-mindful-movement/",
+        "/blog/rest-days-and-recovery/",
+        "/contact/"
+      ],
+      "sha256": "77fefe8ca19b9f69b5284832c519e0493127c1f091f0a8936884be7721c4e618"
+    },
+    "assets/_astro/fonts/43d7d59c8ae4be2c.woff2": {
+      "bytes": 22128,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/",
+        "/blog/mobility-strength-and-mindful-movement/",
+        "/blog/rest-days-and-recovery/",
+        "/contact/"
+      ],
+      "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+    },
+    "assets/_astro/fonts/d0af4a32285ac127.woff2": {
+      "bytes": 21032,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/",
+        "/blog/mobility-strength-and-mindful-movement/",
+        "/blog/rest-days-and-recovery/",
+        "/contact/"
+      ],
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+    },
+    "assets/favicon.svg": {
+      "bytes": 614,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/",
+        "/blog/mobility-strength-and-mindful-movement/",
+        "/blog/rest-days-and-recovery/",
+        "/contact/"
+      ],
+      "sha256": "1ddd839c47af6c89d66ba24836e1cbb1dac299f7bab888fe0e46a525827b39d2"
+    },
+    "assets/images/avatar-01.webp": {
+      "bytes": 2128,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "37d187a1feaab4943eb3d15b052351e566f50a24909f65b2d8d3b2b53dc74553"
+    },
+    "assets/images/avatar-02.webp": {
+      "bytes": 4886,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "ffdaba21a0e6cf48c56f57621731c265933e451e7d57a130c47a5de6b24fc15f"
+    },
+    "assets/images/avatar-03.webp": {
+      "bytes": 2220,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "0628f405426229a33a1068028fd93cd851a7c743b2949c7322094418d7297109"
+    },
+    "assets/images/blog-01.webp": {
+      "bytes": 262662,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/",
+        "/blog/mobility-strength-and-mindful-movement/",
+        "/blog/rest-days-and-recovery/"
+      ],
+      "sha256": "294b9a45ab46304a31163f5f53f1b384b585b5a6f2f64523e1429399abec2687"
+    },
+    "assets/images/blog-02.webp": {
+      "bytes": 17060,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/",
+        "/blog/mobility-strength-and-mindful-movement/",
+        "/blog/rest-days-and-recovery/"
+      ],
+      "sha256": "ffca95c7f207f1917391e3c5059c62806a26bf225865d1544c60a70f0b2be673"
+    },
+    "assets/images/blog-03.webp": {
+      "bytes": 33866,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/",
+        "/blog/mobility-strength-and-mindful-movement/",
+        "/blog/rest-days-and-recovery/"
+      ],
+      "sha256": "f3d6b26fe323c1122ae1591a9a1b5681d9ed841d66805393dcbed6da9c324b60"
+    },
+    "assets/images/blog-04.webp": {
+      "bytes": 46944,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/beginner-yoga-what-to-expect/",
+        "/blog/rest-days-and-recovery/"
+      ],
+      "sha256": "c31f7f3d955cffa7b07774f48735472dfe724af3b0607af97f3f88c8c6c8f5c2"
+    },
+    "assets/images/blog-05.webp": {
+      "bytes": 38584,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/breathwork-for-your-daily-routine/",
+        "/blog/building-a-consistent-yoga-practice/",
+        "/blog/creating-a-calmer-morning-routine/"
+      ],
+      "sha256": "762442f3aa5dd86cc915bc27dac8264babe1230ba55660dc53226f7757463d9e"
+    },
+    "assets/images/blog-06.webp": {
+      "bytes": 73616,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/",
+        "/blog/mobility-strength-and-mindful-movement/"
+      ],
+      "sha256": "414160bc25d9cbc158e9a43710d44eed41ace536e05c79125b1e6b4a45b73d32"
+    },
+    "assets/images/class-breathwork.webp": {
+      "bytes": 47572,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "93843f1561d08f2c175a5d5e363ef8c71b676d901269b5af8b632e216606187d"
+    },
+    "assets/images/class-hatha.webp": {
+      "bytes": 29100,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "9e9abb7871fe58ea43f7dbd8e677a0f2a7e34d7bde49a78ce3f8d04f7addfab1"
+    },
+    "assets/images/class-power.webp": {
+      "bytes": 32688,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "b00c515aae4b17e51324bcaad938ce35a8de1a662808e55bab4c0cb833d66d4e"
+    },
+    "assets/images/class-prenatal.webp": {
+      "bytes": 62132,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "3955cc97c855c84df68ae366ad90da2e413242cd1b71c0b45479cae250e182d7"
+    },
+    "assets/images/class-vinyasa.webp": {
+      "bytes": 60576,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "406bb2faa6f56809b5021721ae31b45e84d1a1e5c2ec2cb045096c5cac2b04ed"
+    },
+    "assets/images/class-yin.webp": {
+      "bytes": 22822,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "da7dfa96fbb9f47db23158c1441e9505acee3acc27a2b346214660aed1943269"
+    },
+    "assets/images/coach-01.webp": {
+      "bytes": 37250,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "87dd6989f7b87e5131c6d3755d510cbfa1afa813ab02585828ec6198e47a9f4f"
+    },
+    "assets/images/coach-02.webp": {
+      "bytes": 24220,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "3c55ed91696b686279bf41409812cbfcb535c0ad4dbcf5cc2cdc8418ec5548f3"
+    },
+    "assets/images/coach-03.webp": {
+      "bytes": 160196,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "9f9ba6a83a6cf53d96c5bd8a151b60a7e87913249d1dd3fa480b100cef9981f5"
+    },
+    "assets/images/coach-04.webp": {
+      "bytes": 51840,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "b32c6d7f14a6814bba79b1b0a9ff671f29f786d57f5fd1e69fb7748d07892f83"
+    },
+    "assets/images/cta-coast.webp": {
+      "bytes": 189204,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/contact/"
+      ],
+      "sha256": "ab79ed5f91986fdadd4e0118eae055ab169be0a151f00e8e170b0adbb1deb077"
+    },
+    "assets/images/focus-seated.webp": {
+      "bytes": 124134,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "20af621defa25304e11d6a2e9c3cd38bc2c2778984582054d00f02ba53d7ffde"
+    },
+    "assets/images/gallery-01.webp": {
+      "bytes": 57170,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "624e87c27b5bcbf22b82ead567f4b1d537d5595835521c8fc9a71da9e8c65558"
+    },
+    "assets/images/gallery-02.webp": {
+      "bytes": 168336,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "50d1bed183cf5b396c62173152baa30d8be210bf3f7774e175d6975cf2562873"
+    },
+    "assets/images/gallery-03.webp": {
+      "bytes": 24402,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "fccc557024fbb3c5cc5277fa5b0a968535d98519c2e8a793b112230a9385e7ff"
+    },
+    "assets/images/gallery-04.webp": {
+      "bytes": 33476,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "8d5373de01c75524f4b0126d2502dcdd6b8b6ce240c91940b7ace8daca5e8688"
+    },
+    "assets/images/page-404.webp": {
+      "bytes": 100246,
+      "kind": "image",
+      "referencedBy": [
+        "/404"
+      ],
+      "sha256": "2e685bfe9014baa259e42b38e8d6cc716fb720015cece3a0384b9a204a1c05fb"
+    },
+    "assets/images/page-blog.webp": {
+      "bytes": 105974,
+      "kind": "image",
+      "referencedBy": [
+        "/blog/"
+      ],
+      "sha256": "bd96a6ec491a3c54f6ca2bf4805d814a42bc2398ea1899754927028da7b4d91a"
+    },
+    "assets/images/page-contact.webp": {
+      "bytes": 109160,
+      "kind": "image",
+      "referencedBy": [
+        "/contact/"
+      ],
+      "sha256": "f6915081f412931d131c0e303ff9fa3ab884a4d213f03cb6994fcc3a82f3b532"
+    },
+    "assets/images/retreat-01.webp": {
+      "bytes": 32974,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "633f634f1352d8777ee7adb8ea669292156ba99a0feb52461e34d9f1c7f37bf7"
+    },
+    "assets/images/retreat-02.webp": {
+      "bytes": 40496,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "f014c3481a797be4c94b09d3f84665e4798955e579fa38380ef1f9bb93384811"
+    },
+    "assets/images/retreat-03.webp": {
+      "bytes": 41526,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "ad323685b2200367d000a536a8fb78d3973fede96c25ac5c102829e124915ffc"
+    },
+    "assets/images/story-01.webp": {
+      "bytes": 14266,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "d19ef2305093ab02c15373d3b5ebe84db9ffb86fc217bc2d3392145af950265e"
+    },
+    "assets/images/yoga-hero.webp": {
+      "bytes": 147852,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "2b0bbcd5e7eeb0a84f0af7831e18ab23cf87e97015665ad8f868277cbe9db2f2"
+    },
+    "assets/images/yoga-meditation.webp": {
+      "bytes": 50580,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "1dd2278e738fec91887e2c1bec6b0a801d64eee42db2d8ba1b675c659e55cd0d"
+    }
+  },
+  "skipped": [
+    {
+      "path": "A woman meditating cross-legged in tall grass at sunset",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/404"
+    },
+    {
+      "path": "blog/beginner-yoga-what-to-expect/A smiling woman in tabletop position on an orange mat in a bright room",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/beginner-yoga-what-to-expect/"
+    },
+    {
+      "path": "blog/breathwork-for-your-daily-routine/Smooth black stones stacked beside calm water under a soft pink sky",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/breathwork-for-your-daily-routine/"
+    },
+    {
+      "path": "blog/building-a-consistent-yoga-practice/Seen from above, a person lowers into a stretch on a red mat on a wooden floor",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/building-a-consistent-yoga-practice/"
+    },
+    {
+      "path": "blog/creating-a-calmer-morning-routine/A steaming cup of tea beside a soft flower and an open book on a white bed",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/creating-a-calmer-morning-routine/"
+    },
+    {
+      "path": "blog/mobility-strength-and-mindful-movement/A woman in triangle pose on a sandy beach with the sea behind her",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/mobility-strength-and-mindful-movement/"
+    },
+    {
+      "path": "blog/rest-days-and-recovery/A woman resting on her back with knees bent on an orange mat",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/rest-days-and-recovery/"
+    },
+    {
+      "path": "blog/Two smooth stones balanced on a mossy ledge in warm light",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/"
+    },
+    {
+      "path": "contact/A group meditating on blankets on the beach at dusk",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/contact/"
+    },
+    {
+      "path": "images/blog-01.webp",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/building-a-consistent-yoga-practice/"
+    },
+    {
+      "path": "images/blog-02.webp",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/breathwork-for-your-daily-routine/"
+    },
+    {
+      "path": "images/blog-03.webp",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/beginner-yoga-what-to-expect/"
+    },
+    {
+      "path": "images/blog-04.webp",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/rest-days-and-recovery/"
+    },
+    {
+      "path": "images/blog-05.webp",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/creating-a-calmer-morning-routine/"
+    },
+    {
+      "path": "images/blog-06.webp",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/mobility-strength-and-mindful-movement/"
+    },
+    {
+      "path": "images/page-blog.webp",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/blog/"
+    },
+    {
+      "path": "images/page-contact.webp",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/contact/"
+    },
+    {
+      "path": "og-default.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/404"
+    }
+  ]
+}

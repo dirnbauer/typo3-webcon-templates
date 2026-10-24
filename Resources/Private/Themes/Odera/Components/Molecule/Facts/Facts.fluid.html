@@ -1,0 +1,12 @@
+<f:comment>
+    Label/value pairs as upstream writes them: <dl class="…"><div><dt class="lbl">…</dt><dd>…</dd></div></dl>
+    (treatment specs, visit card facts, booking details, page band facts). A fact with a link
+    (tel:, mailto:, a page) wraps its value in it; line breaks in the value stay.
+</f:comment>
+<f:argument name="facts" type="iterable" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:if condition="{class}">
+    <f:then><dl class="{class}"><f:render section="Facts" arguments="{facts: facts}" /></dl></f:then>
+    <f:else><dl><f:render section="Facts" arguments="{facts: facts}" /></dl></f:else>
+</f:if>
+<f:section name="Facts"><f:for each="{facts}" as="fact"><div><dt class="lbl">{fact -> f:render.text(field: 'label')}</dt><dd><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}">{fact -> f:render.text(field: 'value')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'value')}</f:else></f:if></dd></div></f:for></f:section>

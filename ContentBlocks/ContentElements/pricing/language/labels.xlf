@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Pricing</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders prices as notes or plan cards, each with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.pricing_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Headline</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment>
+        <source>Lead</source>
+      </segment>
+    </unit>
+    <unit id="palettes.pricing_details.label">
+      <segment>
+        <source>Details</source>
+      </segment>
+    </unit>
+    <unit id="period_label.label">
+      <segment>
+        <source>Period switch</source>
+      </segment>
+    </unit>
+    <unit id="period_label.description">
+      <segment>
+        <source>Two labels separated by |, e.g. Monthly|Annual. Leave empty for no switch.</source>
+      </segment>
+    </unit>
+    <unit id="note.label">
+      <segment>
+        <source>Note</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment>
+        <source>Plans</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment>
+        <source>Kicker</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment>
+        <source>Plan</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment>
+        <source>Description</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.value.label">
+      <segment>
+        <source>Price</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.unit.label">
+      <segment>
+        <source>Currency or unit</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.price.label">
+      <segment>
+        <source>Price for the second period</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.period.label">
+      <segment>
+        <source>Per</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.badge.label">
+      <segment>
+        <source>Badge</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.featured.label">
+      <segment>
+        <source>Featured</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link_label.label">
+      <segment>
+        <source>Link label</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment>
+        <source>Link</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.features.label">
+      <segment>
+        <source>Features</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

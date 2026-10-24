@@ -1,0 +1,405 @@
+{
+  "aliases": {
+    "_astro/p-arvid-1.9la9aM0U_2toBNP.webp": "assets/_astro/p-arvid-1.9la9aM0U_ZCnnYA.webp",
+    "_astro/p-arvid-2.cxa-LbzD_Z1WMbPx.webp": "assets/_astro/p-arvid-2.cxa-LbzD_tLW9L.webp",
+    "_astro/p-arvid-3.BmDp2nLv_Z16aklk.webp": "assets/_astro/p-arvid-3.BmDp2nLv_1mbMHl.webp",
+    "_astro/p-arvid-3.BmDp2nLv_Z22Q79C.webp": "assets/_astro/p-arvid-3.BmDp2nLv_1mbMHl.webp",
+    "_astro/p-halla-1.jzRdYSz3_1pAr7l.webp": "assets/_astro/p-halla-1.jzRdYSz3_221b8H.webp",
+    "_astro/p-halla-1.jzRdYSz3_ZqkVTX.webp": "assets/_astro/p-halla-1.jzRdYSz3_221b8H.webp",
+    "_astro/p-halla-2.DCPNZsHH_pI8OK.webp": "assets/_astro/p-halla-2.DCPNZsHH_1B7K71.webp",
+    "_astro/p-monolith-1.DKv_fRzK_1JJBm1.webp": "assets/_astro/p-monolith-1.DKv_fRzK_d19gC.webp",
+    "_astro/p-monolith-1.DKv_fRzK_Z1vitxO.webp": "assets/_astro/p-monolith-1.DKv_fRzK_d19gC.webp",
+    "_astro/p-monolith-1.DKv_fRzK_ZbJgz4.webp": "assets/_astro/p-monolith-1.DKv_fRzK_d19gC.webp",
+    "_astro/p-monolith-2.TPOQnRXr_ZJFunR.webp": "assets/_astro/p-monolith-2.TPOQnRXr_ZXg6KN.webp",
+    "_astro/p-oken-1.B6o-BlcA_2rHKa1.webp": "assets/_astro/p-oken-1.B6o-BlcA_24fDYp.webp",
+    "_astro/p-oken-1.B6o-BlcA_Z23jd1L.webp": "assets/_astro/p-oken-1.B6o-BlcA_24fDYp.webp",
+    "_astro/p-oken-1.B6o-BlcA_Z7g310.webp": "assets/_astro/p-oken-1.B6o-BlcA_24fDYp.webp",
+    "_astro/p-oken-2.D8qVKbvd_Z1upTsL.webp": "assets/_astro/p-oken-2.D8qVKbvd_Z12Vu0k.webp",
+    "_astro/p-plinth-1.n3qgCCmL_1nHr5k.webp": "assets/_astro/p-plinth-1.n3qgCCmL_2raX3Y.webp",
+    "_astro/p-plinth-1.n3qgCCmL_Z1TjVkr.webp": "assets/_astro/p-plinth-1.n3qgCCmL_2raX3Y.webp",
+    "_astro/p-plinth-2.C5-oR-45_Z226Gvp.webp": "assets/_astro/p-plinth-2.C5-oR-45_Z1Xjvec.webp",
+    "_astro/p-tora-1.BtjGgI1X_Z25xETT.webp": "assets/_astro/p-tora-1.BtjGgI1X_Z2t0L5v.webp",
+    "_astro/p-tora-1.BtjGgI1X_fP4aq.webp": "assets/_astro/p-tora-1.BtjGgI1X_Z2t0L5v.webp",
+    "_astro/p-tora-2.BgKyCG0-_Z1O9sOl.webp": "assets/_astro/p-tora-2.BgKyCG0-_ZTbEkf.webp"
+  },
+  "external": [],
+  "files": {
+    "assets/_astro/BaseLayout.DGcUG68y.css": {
+      "bytes": 29319,
+      "kind": "css",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/about/",
+        "/catalog/",
+        "/products/arvid-chair/",
+        "/products/halla-shelf/",
+        "/products/low-plinth-table/",
+        "/products/monolith-bench/",
+        "/products/oken-stool/",
+        "/products/tora-desk/"
+      ],
+      "sha256": "de6d818942a4f0c52d4cdc43ad80e83c87a6d9d14f5360bff12041ffe10ef7f6"
+    },
+    "assets/_astro/archivo-latin-ext-wght-normal.C4zznr8T.woff2": {
+      "bytes": 32608,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/BaseLayout.DGcUG68y.css"
+      ],
+      "sha256": "ff4f17d21930e36d6d93baba663e624cb767afc3feebf7adaebd82242638de05"
+    },
+    "assets/_astro/archivo-latin-wght-normal.E0tuGl4L.woff2": {
+      "bytes": 34928,
+      "kind": "font",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/_astro/BaseLayout.DGcUG68y.css",
+        "/about/",
+        "/catalog/",
+        "/products/arvid-chair/",
+        "/products/halla-shelf/",
+        "/products/low-plinth-table/",
+        "/products/monolith-bench/",
+        "/products/oken-stool/",
+        "/products/tora-desk/"
+      ],
+      "sha256": "8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967"
+    },
+    "assets/_astro/atelier-hands.WCKHfa79_Hnkib.webp": {
+      "bytes": 88048,
+      "kind": "image",
+      "referencedBy": [
+        "/about/"
+      ],
+      "sha256": "dfd348123f0b2b739d5719ba9ca3c54382fcf8cc4de051e8a97e32f393595a23"
+    },
+    "assets/_astro/atelier-hero.CnfV2bAf_Z18uy5.webp": {
+      "bytes": 37420,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "72fcc460bc2e6a8da11d27c8aa20488e94fb4fc6d14d7d6829f8f5e897d7b6b4"
+    },
+    "assets/_astro/atelier-workshop.D8Oj3mnL_1EADmy.webp": {
+      "bytes": 205090,
+      "kind": "image",
+      "referencedBy": [
+        "/about/"
+      ],
+      "sha256": "ea8a85c30640b6ef9c04022ab7171cb5afb8aa8d85a673940b38a15061a7172e"
+    },
+    "assets/_astro/ibm-plex-mono-latin-400-normal.DMJ8VG8y.woff2": {
+      "bytes": 14708,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/BaseLayout.DGcUG68y.css"
+      ],
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    "assets/_astro/ibm-plex-mono-latin-ext-400-normal.BmRBH3aV.woff2": {
+      "bytes": 13348,
+      "kind": "font",
+      "referencedBy": [
+        "/_astro/BaseLayout.DGcUG68y.css"
+      ],
+      "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb"
+    },
+    "assets/_astro/p-arvid-1.9la9aM0U_ZCnnYA.webp": {
+      "bytes": 24020,
+      "kind": "image",
+      "referencedBy": [
+        "/products/arvid-chair/"
+      ],
+      "sha256": "9055a1cd8c717a903032ff41a2d4accf4b9f512a493fd29e3fc75206be25ccbf"
+    },
+    "assets/_astro/p-arvid-2.cxa-LbzD_tLW9L.webp": {
+      "bytes": 33456,
+      "kind": "image",
+      "referencedBy": [
+        "/products/arvid-chair/"
+      ],
+      "sha256": "7736744d542972b7718c9610014f9093851546f889593e3a7ad93515a53a95f5"
+    },
+    "assets/_astro/p-arvid-3.BmDp2nLv_1mbMHl.webp": {
+      "bytes": 28602,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/catalog/",
+        "/products/arvid-chair/",
+        "/products/halla-shelf/",
+        "/products/low-plinth-table/",
+        "/products/monolith-bench/",
+        "/products/oken-stool/",
+        "/products/tora-desk/"
+      ],
+      "sha256": "e2f01ee41a36fdf0d614f9381c710e8f9c0a49fa09f2713860010827e7730ab5"
+    },
+    "assets/_astro/p-halla-1.jzRdYSz3_221b8H.webp": {
+      "bytes": 12842,
+      "kind": "image",
+      "referencedBy": [
+        "/catalog/",
+        "/products/halla-shelf/"
+      ],
+      "sha256": "fbdb968eb2089cd2d9d3a2e09a149b65037542929ed283e59b96b727f6b75eb0"
+    },
+    "assets/_astro/p-halla-2.DCPNZsHH_1B7K71.webp": {
+      "bytes": 10326,
+      "kind": "image",
+      "referencedBy": [
+        "/products/halla-shelf/"
+      ],
+      "sha256": "12bd862003f1558c3504b5861f3c81001d009d3aab1b1e68a1cf8027c49e8c79"
+    },
+    "assets/_astro/p-monolith-1.DKv_fRzK_d19gC.webp": {
+      "bytes": 15274,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/catalog/",
+        "/products/arvid-chair/",
+        "/products/monolith-bench/",
+        "/products/oken-stool/"
+      ],
+      "sha256": "3aec9d4e7cf386a8222b6a378fcac5b11d4520c2d67abc9325b2f28e2bc73852"
+    },
+    "assets/_astro/p-monolith-2.TPOQnRXr_ZXg6KN.webp": {
+      "bytes": 59706,
+      "kind": "image",
+      "referencedBy": [
+        "/products/monolith-bench/"
+      ],
+      "sha256": "b56df90f0cdc422519e36317e60262dcb7a8435f607064ba9350143722bcdddd"
+    },
+    "assets/_astro/p-oken-1.B6o-BlcA_24fDYp.webp": {
+      "bytes": 18880,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/about/",
+        "/catalog/",
+        "/products/arvid-chair/",
+        "/products/halla-shelf/",
+        "/products/low-plinth-table/",
+        "/products/monolith-bench/",
+        "/products/oken-stool/",
+        "/products/tora-desk/"
+      ],
+      "sha256": "875851879b731442716c40da4c4eeb88914507beafd26594be12e3316afa9f89"
+    },
+    "assets/_astro/p-oken-2.D8qVKbvd_Z12Vu0k.webp": {
+      "bytes": 22202,
+      "kind": "image",
+      "referencedBy": [
+        "/products/oken-stool/"
+      ],
+      "sha256": "65e33247837e5ae7eb35694a41891f4791190410c9b98b0313cafe4af1884561"
+    },
+    "assets/_astro/p-plinth-1.n3qgCCmL_2raX3Y.webp": {
+      "bytes": 19594,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/catalog/",
+        "/products/arvid-chair/",
+        "/products/halla-shelf/",
+        "/products/low-plinth-table/",
+        "/products/monolith-bench/",
+        "/products/oken-stool/",
+        "/products/tora-desk/"
+      ],
+      "sha256": "16155c661cf879b07298b25e00cc0bc20295a4faed56cde7263f8a44f4dd969f"
+    },
+    "assets/_astro/p-plinth-2.C5-oR-45_Z1Xjvec.webp": {
+      "bytes": 230314,
+      "kind": "image",
+      "referencedBy": [
+        "/products/low-plinth-table/"
+      ],
+      "sha256": "864be2e4263bbd109ffc49883f820064e1630afe5e72bb4fa3f28aaa05e2db27"
+    },
+    "assets/_astro/p-tora-1.BtjGgI1X_Z2t0L5v.webp": {
+      "bytes": 61016,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/catalog/",
+        "/products/low-plinth-table/",
+        "/products/tora-desk/"
+      ],
+      "sha256": "49efa1fb10d20a61be5eab2fd63cba26c3ce9d544e6a761bf178c8d3d3534398"
+    },
+    "assets/_astro/p-tora-2.BgKyCG0-_ZTbEkf.webp": {
+      "bytes": 110950,
+      "kind": "image",
+      "referencedBy": [
+        "/products/tora-desk/"
+      ],
+      "sha256": "f5df33de2d3cc8a3d07b4eef5bb244d6904c89ee999a66b94a7890095354d2ec"
+    },
+    "assets/favicon.svg": {
+      "bytes": 375,
+      "kind": "image",
+      "referencedBy": [
+        "/",
+        "/404",
+        "/about/",
+        "/catalog/",
+        "/products/arvid-chair/",
+        "/products/halla-shelf/",
+        "/products/low-plinth-table/",
+        "/products/monolith-bench/",
+        "/products/oken-stool/",
+        "/products/tora-desk/"
+      ],
+      "sha256": "a16ffa8766aae2cc12bde28f9a9d7b87c09f440f335e277f48903d0e4e7c7c48"
+    }
+  },
+  "skipped": [
+    {
+      "path": "_astro/atelier-workshop.D8Oj3mnL.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/about/"
+    },
+    {
+      "path": "_astro/p-arvid-3.BmDp2nLv.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/arvid-chair/"
+    },
+    {
+      "path": "_astro/p-halla-1.jzRdYSz3.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/halla-shelf/"
+    },
+    {
+      "path": "_astro/p-monolith-1.DKv_fRzK.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/monolith-bench/"
+    },
+    {
+      "path": "_astro/p-oken-1.B6o-BlcA.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/oken-stool/"
+    },
+    {
+      "path": "_astro/p-plinth-1.n3qgCCmL.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/low-plinth-table/"
+    },
+    {
+      "path": "_astro/p-tora-1.BtjGgI1X.jpg",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/tora-desk/"
+    },
+    {
+      "path": "1200",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/404"
+    },
+    {
+      "path": "630",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/404"
+    },
+    {
+      "path": "about/1080",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/about/"
+    },
+    {
+      "path": "about/1920",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/about/"
+    },
+    {
+      "path": "Atelier Kō — hand-carved furniture from the northern woods",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/404"
+    },
+    {
+      "path": "catalog/1200",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/catalog/"
+    },
+    {
+      "path": "catalog/630",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/catalog/"
+    },
+    {
+      "path": "catalog/Atelier Kō — hand-carved furniture from the northern woods",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/catalog/"
+    },
+    {
+      "path": "og-image.png",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/404"
+    },
+    {
+      "path": "products/arvid-chair/1122",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/arvid-chair/"
+    },
+    {
+      "path": "products/arvid-chair/1402",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/arvid-chair/"
+    },
+    {
+      "path": "products/halla-shelf/1024",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/halla-shelf/"
+    },
+    {
+      "path": "products/halla-shelf/1280",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/halla-shelf/"
+    },
+    {
+      "path": "products/low-plinth-table/1024",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/low-plinth-table/"
+    },
+    {
+      "path": "products/low-plinth-table/1280",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/low-plinth-table/"
+    },
+    {
+      "path": "products/monolith-bench/1024",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/monolith-bench/"
+    },
+    {
+      "path": "products/monolith-bench/1280",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/monolith-bench/"
+    },
+    {
+      "path": "products/oken-stool/1024",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/oken-stool/"
+    },
+    {
+      "path": "products/oken-stool/1280",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/oken-stool/"
+    },
+    {
+      "path": "products/tora-desk/1024",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/tora-desk/"
+    },
+    {
+      "path": "products/tora-desk/1536",
+      "reason": "social preview image (og/twitter), never shipped",
+      "referencedBy": "/products/tora-desk/"
+    }
+  ]
+}

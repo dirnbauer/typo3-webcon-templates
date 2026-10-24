@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odera — esthetic dental studio</title>
+<meta name="description" content="Odera is a small esthetic dental studio for veneers, implants, clear aligners, whitening and hygiene. Unhurried appointments, clear prices and a form to request a visit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4EFE6'/%3E%3Cpath d='M16 4a12 12 0 0 0 0 24' fill='none' stroke='%231A1714' stroke-width='2'/%3E%3Cpath d='M16 4a12 12 0 0 1 0 24z' fill='%232C3AE6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #f4efe6;
+    --sand: #e8e0d2;
+    --ink: #1a1714;
+    --ink-2: #231f1b;
+    --muted: #6b6258;
+    --muted-dk: #a69c90;
+    --blue: #2c3ae6;
+    --blue-lt: #a8b0ff;
+    --line: rgba(26, 23, 20, .16);
+    --line-dk: rgba(244, 239, 230, .2);
+    --pad: clamp(20px, 4vw, 64px);
+    --hh: 72px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --wipe: cubic-bezier(.6, .14, 0, 1);
+    --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh) + 8px); -webkit-text-size-adjust: 100%; }
+  body { background: var(--ivory); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  main, footer { overflow-x: clip; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; }
+  ul { list-style: none; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .dark :focus-visible, .blue :focus-visible { outline-color: var(--blue-lt); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--blue); color: #fff; font-weight: 600; transition: top .2s; }
+  .skip:focus { top: 12px; }
+  em { font-style: italic; }
+
+  /* Type */
+  .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; }
+  .lbl { font: 600 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+  .dot { display: inline-flex; align-items: center; gap: 12px; font: 500 14px/1.3 var(--sans); }
+  .dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); flex: none; }
+  .dark .dot::before, .blue .dot::before { background: var(--blue-lt); }
+  .h2 { font: 400 clamp(44px, 6vw, 86px)/.98 var(--serif); letter-spacing: -.025em; }
+  .muted { color: var(--muted); }
+  .dark .muted { color: var(--muted-dk); }
+
+  /* Image boxes: colour and ratio hold the space until the photo arrives */
+  .ph { position: relative; overflow: hidden; background: #cfc4b2; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .ph.bw { background: #4a4540; }
+  .ph.bw img { filter: grayscale(1) contrast(1.05); }
+
+  /* Slanted buttons (outline parallelograms that share an edge) */
+  .slant { display: inline-flex; }
+  .sl { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 28px; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; isolation: isolate; transition: color .3s; }
+  .sl::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 1px solid currentColor; transform: skewX(-22deg); transition: background-color .3s, border-color .3s; }
+  .sl + .sl { margin-left: 6px; }
+  .sl:hover::before { background: rgba(26, 23, 20, .08); }
+  .sl.fill { color: #fff; }
+  .sl.fill::before { background: var(--blue); border-color: var(--blue); }
+  .sl.fill:hover::before { background: #1f2bc4; border-color: #1f2bc4; }
+  .sl svg { width: 14px; height: 14px; margin-left: 12px; transition: transform .4s var(--ease); }
+  .sl:hover svg { transform: translateX(3px); }
+  .dark .sl:hover::before { background: rgba(244, 239, 230, .1); }
+
+  /* Header */
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hh); display: flex; align-items: center; gap: 28px; padding: 0 var(--pad); background: var(--ivory); color: var(--ink); transition: transform .3s ease-in-out, background-color .3s ease-in-out; }
+  .hdr.hide { transform: translateY(-100%); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font: 500 21px/1 var(--serif); letter-spacing: .2em; }
+  .logo svg { width: 28px; height: 28px; flex: none; }
+  .logo .half { fill: var(--blue); }
+  .nav { display: flex; gap: 26px; margin-left: 4vw; font-size: 14px; font-weight: 500; }
+  .nav a { position: relative; padding: 6px 0; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+  .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .hdr-r { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+  .hdr-r .phone { font-size: 14px; font-weight: 500; line-height: 1.2; }
+  .hdr-r .phone small { display: block; font-size: 11px; opacity: .7; }
+  .m-btn { display: none; align-items: center; gap: 10px; height: 44px; padding: 0 4px; font-size: 14px; font-weight: 500; }
+  .m-btn i { position: relative; width: 22px; height: 10px; }
+  .m-btn i::before, .m-btn i::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform .5s var(--ease), top .5s var(--ease); }
+  .m-btn i::before { top: 0; } .m-btn i::after { top: 8px; }
+  .menu-open .m-btn i::before { top: 4px; transform: rotate(45deg); }
+  .menu-open .m-btn i::after { top: 4px; transform: rotate(-45deg); }
+  .menu { position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: calc(var(--hh) + 20px) var(--pad) 40px; background: var(--ivory); visibility: hidden; opacity: 0; transition: opacity .4s, visibility 0s .4s; }
+  .menu a { font: 400 clamp(40px, 9vw, 64px)/1.1 var(--serif); letter-spacing: -.02em; }
+  .menu a:hover { color: var(--blue); }
+  .menu p { margin-top: 28px; }
+  .menu-open .menu { visibility: visible; opacity: 1; transition: opacity .4s; }
+  .menu-open .hdr { background: var(--ivory) !important; color: var(--ink) !important; }
+  @media (min-width: 1024px) {
+    html.js .hdr.top { background: transparent; }
+    html.js .hdr.top .hdr-r { color: #fff; }
+    html.js .hdr.top .hdr-r .sl:not(.fill):hover::before { background: rgba(255, 255, 255, .12); }
+    html.js.menu-open .hdr.top .hdr-r { color: var(--ink); }
+  }
+  @media (max-width: 1199px) {
+    .nav, .hdr-r .phone { display: none; }
+    .m-btn { display: inline-flex; }
+  }
+  @media (max-width: 600px) {
+    .hdr-r .sl.call { display: none; }
+    .hdr-r { gap: 14px; }
+    .hdr-r .sl { padding: 0 18px; min-height: 40px; }
+    .m-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
+  @media (max-width: 420px) { .xs-hide { display: none; } }
+
+  /* Hero: split seam, the photo grows over the page on scroll */
+  .hero { position: relative; --seam: 50%; }
+  .hero-stick { position: relative; height: 100vh; min-height: 620px; overflow: hidden; }
+  .hero-media { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--seam)); background: #2e2924; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--hz, 1)); transform-origin: 70% 50%; }
+  .hero-media::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 17, 14, .38), rgba(20, 17, 14, .18) 45%, rgba(20, 17, 14, .55)); }
+  .hero-frame { position: absolute; z-index: 2; top: calc(var(--hh) + 8px); bottom: 20px; right: 20px; left: calc(var(--seam) + 20px); border: 1px solid rgba(255, 255, 255, .45); pointer-events: none; color: #fff; }
+  .hero-frame .lbl { position: absolute; top: 18px; left: 20px; color: rgba(255, 255, 255, .85); }
+  .hero-frame .lbl + .lbl { left: auto; right: 20px; }
+  .hero-h { position: absolute; z-index: 3; left: 0; right: 0; top: 47%; transform: translateY(-50%); text-align: center; font: 400 clamp(60px, 9.4vw, 150px)/.9 var(--serif); letter-spacing: -.03em; opacity: var(--tfade, 1); }
+  .hero-h span { display: block; }
+  .hero-h.ink { color: var(--ink); clip-path: inset(-30% calc(100% - var(--seam)) -30% 0); }
+  .hero-h.lite { color: #fff; clip-path: inset(-30% 0 -30% var(--seam)); }
+  .hero-foot { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .hero-where { opacity: var(--wfade, 1); }
+  .hero-where .lbl { color: var(--muted); margin-bottom: 10px; }
+  .hero-where p { font-weight: 500; line-height: 1.35; }
+  .hero-note { max-width: 330px; margin-right: 18px; color: #fff; font-size: 15px; line-height: 1.5; text-align: right; }
+  .hero-run, .hero-tags { display: none; }
+  @media (min-width: 1024px) {
+    html.pin .hero { height: 250vh; }
+    html.pin .hero-stick { position: sticky; top: 0; }
+    html.pin .hero-run { display: block; position: absolute; z-index: 3; left: 0; top: 44%; white-space: nowrap; font: 400 clamp(60px, 9.4vw, 150px)/1 var(--serif); letter-spacing: -.03em; color: #fff; transform: translate3d(var(--rx, 100vw), -50%, 0); opacity: var(--ro, 0); will-change: transform; }
+    html.pin .hero-run i { font-style: italic; }
+    html.pin .hero-run b { display: inline-block; width: .16em; height: .16em; margin: 0 .35em; border-radius: 50%; background: var(--blue-lt); vertical-align: middle; }
+    html.pin .hero-tags { display: flex; position: absolute; z-index: 3; left: var(--pad); right: var(--pad); top: calc(44% + 7vw); justify-content: space-between; color: #fff; opacity: var(--ro, 0); }
+  }
+  @media (max-width: 1023px) {
+    .hero { padding-top: var(--hh); }
+    .hero-stick { height: auto; min-height: 0; overflow: visible; display: flex; flex-direction: column; }
+    .hero-h.lite { display: none; }
+    .hero-h.ink { order: 1; position: relative; top: auto; transform: none; clip-path: none; text-align: left; padding: 8vw var(--pad) 7vw; font-size: clamp(46px, 12.2vw, 116px); }
+    .hero-media { order: 2; position: relative; inset: auto; clip-path: none; margin: 0 var(--pad); aspect-ratio: 4 / 5; max-height: 76vh; width: auto; }
+    .hero-frame { top: 14px; bottom: 14px; left: 14px; right: 14px; }
+    .hero-frame .lbl { top: 14px; left: 14px; font-size: 11px; }
+    .hero-frame .lbl + .lbl { right: 14px; }
+    .hero-foot { position: relative; inset: auto; order: 3; flex-direction: column-reverse; align-items: stretch; padding: 22px var(--pad) 0; }
+    .hero-note { color: var(--ink); text-align: left; max-width: 46ch; margin: 0; font-size: 17px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .hero-media { aspect-ratio: 16 / 11; }
+  }
+  @media (max-width: 639px) { .hero-frame .lbl + .lbl { display: none; } }
+
+  /* Reveal (only hidden once JS runs) */
+  html.js [data-rv] { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+  html.js [data-rv].in { opacity: 1; transform: none; }
+  .lines .ln { display: block; }
+  html.js .lines .ln { overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+  html.js .lines .ln > span { display: inline-block; transform: translateY(108%); transition: transform 1.1s var(--ease); }
+  html.js .lines.in .ln > span { transform: none; }
+  html.js .lines .ln:nth-child(2) > span { transition-delay: .08s; }
+  html.js .lines .ln:nth-child(3) > span { transition-delay: .16s; }
+  html.js .lines .ln:nth-child(4) > span { transition-delay: .24s; }
+  html.js .lines[data-rv] { opacity: 1; transform: none; }
+
+  section { position: relative; }
+  .wrap { padding: 0 var(--pad); }
+
+  /* Approach */
+  .appr { padding: clamp(96px, 12vw, 180px) var(--pad) clamp(96px, 12vw, 192px); }
+  .appr-top { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 32px; align-items: start; margin-bottom: clamp(56px, 8vw, 120px); }
+  .appr-top p { font-size: 17px; line-height: 1.55; max-width: 34ch; }
+  .appr-side { display: flex; justify-content: space-between; gap: 28px; align-items: flex-start; }
+  .faces { display: flex; flex: none; }
+  .faces .ph { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--ivory); margin-left: -18px; }
+  .faces .ph img { object-position: 50% 22%; }
+  .faces .ph:first-child { margin-left: 0; }
+  .faces .more { display: grid; place-items: center; width: 64px; height: 64px; margin-left: -18px; border-radius: 50%; border: 3px solid var(--ivory); background: var(--sand); font: 400 24px/1 var(--serif); }
+  .appr-main { max-width: 1240px; }
+  .wfill { font: 400 clamp(34px, 4.6vw, 72px)/1.1 var(--serif); letter-spacing: -.02em; }
+  .wfill .inl { display: inline-block; width: 1.9em; height: .92em; margin: 0 .08em; vertical-align: -.1em; border-radius: .46em; overflow: hidden; background: var(--sand); }
+  .wfill .inl img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  html.js .wfill .lead .w { color: var(--ink); }
+  .wfill em { color: var(--blue); }
+  html.js .wfill .w { color: rgba(26, 23, 20, .2); transition: color .35s; }
+  html.js .wfill .w.on { color: var(--ink); }
+  html.js .wfill em .w { color: rgba(44, 58, 230, .25); }
+  html.js .wfill em .w.on { color: var(--blue); }
+  @media (max-width: 1023px) {
+    .appr-top, .appr-main { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .appr-side { flex-direction: column; }
+  }
+
+  /* Treatments: pinned, the left photo wipes upward from one treatment to the next */
+  .dark { background: var(--ink); color: var(--ivory); }
+  .grain::after { content: ""; position: absolute; inset: 0; z-index: 70; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .tx-head { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 32px; align-items: end; padding: clamp(96px, 11vw, 168px) var(--pad) clamp(56px, 6vw, 88px); }
+  .tx-head .h2 { margin-top: 22px; }
+  .tx-head p { max-width: 38ch; }
+  .tx-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; padding: 0 var(--pad) clamp(64px, 8vw, 96px); }
+  .tx-media { grid-row: 1 / 4; aspect-ratio: 4 / 5; background: #3a332c; }
+  .tx-media img { transform: scale(calc(1.12 - .12 * var(--r, 1))); transform-origin: 50% 80%; }
+  .tx-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 17, 14, 0) 38%, rgba(20, 17, 14, .72)); }
+  .tx-title { font: 400 clamp(48px, 6.4vw, 140px)/.9 var(--serif); letter-spacing: -.03em; margin: 8px 0 26px; }
+  .tx-title em { display: block; }
+  .tx-body .lead { font-size: 19px; line-height: 1.45; font-weight: 500; max-width: 34ch; }
+  .spec { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 24px; margin: 26px 0 26px; }
+  .spec dt { color: var(--muted-dk); }
+  .spec dd { font: 400 clamp(18px, 1.55vw, 22px)/1.2 var(--serif); margin-top: 6px; white-space: nowrap; }
+  .tx-list { border-top: 1px solid var(--line-dk); }
+  .tx-list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-dk); font-size: 15px; transition: color .3s, padding .4s var(--ease); }
+  .tx-list a svg { width: 11px; height: 11px; flex: none; transition: transform .4s var(--ease); }
+  .tx-list a:hover { color: var(--blue-lt); padding-left: 6px; }
+  .tx-list a:hover svg { transform: translate(2px, -2px); }
+  .tx-index, .tx-cta { display: none; }
+  @media (min-width: 1024px) {
+    html.pin .tx-track { height: calc(100vh + 4 * 75vh); }
+    html.pin .tx-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    html.pin .tx-item { position: absolute; inset: 0; display: block; padding: 0; }
+    html.pin .tx-media { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; aspect-ratio: auto; clip-path: inset(calc((1 - var(--r, 0)) * 100%) 0 0 0); }
+    html.pin .tx-item:first-child .tx-media { clip-path: none; }
+    html.pin .tx-title { position: absolute; z-index: 40; left: 0; right: 0; bottom: 7vh; margin: 0; text-align: center; font-size: clamp(80px, 9vw, 150px); pointer-events: none; text-shadow: 0 2px 40px rgba(20, 17, 14, .35); }
+    html.pin .tx-title .ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+    html.pin .tx-title .ln > span { display: inline-block; transform: translateY(110%); transition: transform .9s var(--ease); }
+    html.pin .tx-title .ln + .ln > span { transition-delay: .06s; }
+    html.pin .tx-item.on .tx-title .ln > span { transform: none; transition-delay: .15s; }
+    html.pin .tx-item.on .tx-title .ln + .ln > span { transition-delay: .22s; }
+    html.pin .tx-body { position: absolute; z-index: 40; right: var(--pad); top: calc(var(--hh) + 32px); width: min(410px, 34vw); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .5s, transform .7s var(--ease), visibility 0s .5s; }
+    html.pin .tx-item.on .tx-body { opacity: 1; visibility: visible; transform: none; transition: opacity .6s .2s, transform .9s var(--ease) .2s, visibility 0s; }
+    html.pin .tx-index { display: block; position: absolute; z-index: 45; left: var(--pad); bottom: 7vh; }
+    html.pin .tx-index .lbl { display: block; margin-bottom: 14px; color: rgba(255, 255, 255, .85); }
+    html.pin .tx-index button { display: block; padding: 2px 0; font-size: 15px; color: rgba(255, 255, 255, .75); text-shadow: 0 1px 12px rgba(20, 17, 14, .5); text-align: left; transition: color .3s, transform .4s var(--ease); }
+    html.pin .tx-index button[aria-current="true"] { color: #fff; transform: translateX(10px); }
+    html.pin .tx-index button:hover { color: #fff; }
+    html.pin .tx-cta { display: inline-flex; position: absolute; z-index: 45; right: var(--pad); bottom: 7vh; }
+    html.pin .tx-count { position: absolute; z-index: 45; left: calc(50% + var(--pad)); top: calc(var(--hh) + 32px); }
+  }
+  .tx-count { display: none; }
+  html.pin .tx-count { display: block; font: 400 52px/1 var(--serif); }
+  .tx-count small { font: 500 13px/1 var(--sans); margin-left: 10px; color: var(--muted-dk); }
+  @media (max-width: 1023px) {
+    .tx-head { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .tx-item { grid-template-columns: 1fr; }
+    .tx-media { grid-row: auto; margin-bottom: 22px; }
+    .spec { grid-template-columns: repeat(2, auto); }
+  }
+
+  /* Banner */
+  .ban { padding-bottom: clamp(96px, 12vw, 180px); }
+  .ban-img { height: min(108vh, 980px); background: #bdb09c; }
+  .ban-img img { height: 120%; transform: translate3d(0, var(--py, -8%), 0); }
+  .ban-h { position: relative; z-index: 2; margin-top: -.36em; padding: 0 var(--pad); font: 400 clamp(46px, 9.4vw, 150px)/.92 var(--serif); letter-spacing: -.03em; }
+  .ban-h span { display: block; transform: translate3d(var(--dx, 0), 0, 0); }
+  .ban-h .c { text-align: center; }
+  .ban-h .r { text-align: right; }
+  .ban-h em { color: var(--blue); }
+  .ban-sub { display: flex; justify-content: flex-end; gap: 32px; padding: clamp(40px, 5vw, 72px) var(--pad) 0; }
+  .ban-sub p { max-width: 40ch; font-size: 17px; }
+  .ban-sub .sl { flex: none; align-self: flex-start; }
+  @media (max-width: 767px) {
+    .ban-img { height: 72vh; }
+    .ban-sub { flex-direction: column; }
+  }
+
+  /* Visit: framed cards that stack */
+  .vs-head { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 32px; align-items: end; padding: clamp(96px, 11vw, 168px) var(--pad) clamp(48px, 6vw, 80px); }
+  .vs-head .h2 { margin-top: 22px; }
+  .vs-head em { color: var(--blue-lt); }
+  .vs-cards { padding: 0 var(--pad) clamp(96px, 11vw, 168px); }
+  .vs-card { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: min(74vh, 620px); border: 1px solid rgba(244, 239, 230, .4); background: var(--ink-2); transform-origin: 50% 0; transform: scale(var(--s, 1)); }
+  .vs-card + .vs-card { margin-top: 24px; }
+  .vs-card::after { content: ""; position: absolute; inset: 0; background: #0d0b09; opacity: var(--dim, 0); pointer-events: none; }
+  .vs-card .ph { border-right: 1px solid rgba(244, 239, 230, .4); min-height: 300px; background: #3a332c; }
+  .vs-card:nth-child(2) .ph { order: 2; border-right: 0; border-left: 1px solid rgba(244, 239, 230, .4); }
+  .vs-txt { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 5vw, 80px) clamp(24px, 5vw, 88px) clamp(80px, 8vw, 110px); }
+  .vs-num { font: 400 clamp(54px, 6vw, 92px)/1 var(--serif); color: var(--blue-lt); }
+  .vs-txt h3 { font: 400 clamp(32px, 3.4vw, 50px)/1.05 var(--serif); letter-spacing: -.02em; margin: 18px 0 18px; }
+  .vs-txt p { max-width: 44ch; color: rgba(244, 239, 230, .86); }
+  .vs-txt dl { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 26px; }
+  .vs-txt dt { color: var(--muted-dk); }
+  .vs-txt dd { margin-top: 4px; font-weight: 500; }
+  .tab { position: absolute; right: -1px; bottom: -1px; z-index: 2; padding: 15px 34px 15px 46px; background: var(--blue); color: #fff; clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%); }
+  .vs-card.solid { grid-template-columns: 1fr; background: var(--blue); border-color: var(--blue); }
+  .vs-card.solid .vs-txt { max-width: 1100px; }
+  .vs-card.solid .vs-num, .vs-card.solid dt { color: rgba(255, 255, 255, .78); }
+  .vs-card.solid h3 { font-size: clamp(40px, 5.4vw, 84px); }
+  .vs-card.solid p { color: #fff; max-width: 56ch; font-size: 18px; }
+  .vs-card.solid .tab { background: var(--ivory); color: var(--ink); }
+  .vs-mark { position: absolute; right: clamp(40px, 7vw, 120px); top: 50%; width: min(42vh, 24vw); transform: translateY(-50%); color: #fff; }
+  @media (min-width: 1024px) { .vs-card.solid .vs-txt { max-width: 62%; } }
+  @media (max-width: 1023px) { .vs-mark { display: none; } }
+  @media (min-width: 1024px) {
+    html.pin .vs-card { position: sticky; top: calc(var(--hh) + 20px + var(--i) * 22px); }
+    html.pin .vs-card + .vs-card { margin-top: 12vh; }
+  }
+  @media (max-width: 1023px) { .vs-head { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) {
+    .vs-card { grid-template-columns: 1fr; min-height: 0; }
+    .vs-card .ph, .vs-card:nth-child(2) .ph { order: 0; aspect-ratio: 4 / 3; min-height: 0; border: 0; border-bottom: 1px solid rgba(244, 239, 230, .4); }
+  }
+
+  /* Team: portraits rise behind a giant line */
+  .tm { padding: clamp(96px, 11vw, 168px) 0 clamp(96px, 11vw, 168px); }
+  .tm-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 0 var(--pad); }
+  .tm-top p { max-width: 36ch; text-align: right; }
+  .tm-h { position: relative; z-index: 2; padding: 0 var(--pad); margin-top: clamp(24px, 3vw, 40px); font: 400 clamp(56px, 13.8vw, 230px)/.86 var(--serif); letter-spacing: -.04em; color: var(--blue); white-space: nowrap; text-align: center; }
+  .tm-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 32px); padding: 0 var(--pad); margin-top: calc(clamp(56px, 13.8vw, 230px) * -.2); }
+  .tm-ph { aspect-ratio: 4 / 5; transform: translate3d(0, var(--ty, 0), 0); }
+  .tm-card h3 { font: 400 clamp(26px, 2.4vw, 34px)/1.1 var(--serif); margin-top: 22px; letter-spacing: -.01em; }
+  .tm-card .lbl { display: block; margin-top: 8px; color: var(--blue); }
+  .tm-card p { margin-top: 12px; max-width: 38ch; color: var(--muted); }
+  .say { display: block; margin-top: 18px; padding: 0 var(--pad); color: var(--muted); font-size: 14px; }
+  @media (max-width: 767px) {
+    .tm-top { flex-direction: column; align-items: flex-start; }
+    .tm-top p { text-align: left; }
+    .tm-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); margin-top: -18px; padding-bottom: 8px; }
+    .tm-card { scroll-snap-align: start; }
+    .tm-ph { transform: none; }
+    .tm-h { text-align: left; white-space: normal; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) { .tm-card p { font-size: 15px; } }
+
+  /* Reviews */
+  .blue { background: var(--blue); color: #fff; }
+  .rv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; padding: clamp(96px, 11vw, 160px) var(--pad); }
+  .rv .h2 { margin-top: 22px; }
+  .rv-side p { margin-top: 22px; max-width: 32ch; color: rgba(255, 255, 255, .82); }
+  .rv-box { position: relative; border: 1px solid rgba(255, 255, 255, .5); padding: clamp(28px, 4.4vw, 64px) clamp(24px, 4.4vw, 64px) clamp(84px, 8vw, 110px); }
+  .rv-slides { display: grid; }
+  .rv-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .6s, transform .8s var(--ease), visibility 0s .6s; }
+  .rv-slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .6s .1s, transform .8s var(--ease) .1s, visibility 0s; }
+  .rv-slide q { display: block; font: 400 clamp(26px, 2.7vw, 40px)/1.22 var(--serif); letter-spacing: -.01em; quotes: "\201C" "\201D"; }
+  .rv-slide .lbl { display: block; margin-top: 28px; color: rgba(255, 255, 255, .85); }
+  .rv-ctl { display: flex; align-items: center; gap: 12px; margin-top: 36px; }
+  .rv-ctl .sq { width: 24px; height: 24px; display: grid; place-items: center; }
+  .rv-ctl .sq::before { content: ""; width: 14px; height: 14px; border: 1px solid #fff; transition: background-color .3s; }
+  .rv-ctl .sq[aria-current="true"]::before { background: #fff; }
+  .rv-ctl .arr { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; transition: background-color .3s, color .3s; }
+  .rv-ctl .arr:hover { background: #fff; color: var(--blue); }
+  .rv-ctl .arr svg { width: 14px; height: 14px; }
+  .rv-ctl .arr:first-of-type { margin-left: auto; }
+  .rv .tab { background: var(--ivory); color: var(--ink); }
+  @media (max-width: 1023px) { .rv { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; padding: clamp(96px, 11vw, 168px) var(--pad); }
+  .faq .h2 { margin-top: 22px; }
+  .faq-list { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; cursor: pointer; list-style: none; font: 400 clamp(22px, 2.1vw, 30px)/1.2 var(--serif); letter-spacing: -.01em; transition: color .3s; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: var(--blue); }
+  .faq summary i { position: relative; width: 18px; height: 18px; flex: none; }
+  .faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 1.5px; background: currentColor; transition: transform .4s var(--ease); }
+  .faq summary i::after { transform: rotate(90deg); }
+  .faq details[open] summary i::after { transform: rotate(0); }
+  .faq details p { max-width: 62ch; padding: 0 48px 28px 0; color: var(--muted); }
+  @media (max-width: 1023px) { .faq { grid-template-columns: 1fr; } }
+
+  /* Contact and form */
+  .ct { padding: clamp(96px, 11vw, 168px) var(--pad) clamp(80px, 9vw, 140px); }
+  .ct-h { font: 400 clamp(64px, 17vw, 300px)/.84 var(--serif); letter-spacing: -.045em; margin-top: 20px; }
+  .ct-h em { color: var(--blue-lt); }
+  @media (max-width: 767px) { .ct-h { font-size: 23vw; } }
+  @media (min-width: 768px) { .ct-h { font-size: min(19.5vw, 340px); } .ct-h .ln { display: inline-block; } .ct-h .ln:first-child { margin-right: .22em; } }
+  .ct-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); margin-top: clamp(56px, 7vw, 104px); }
+  .ct-info p.lead { font-size: 18px; max-width: 34ch; }
+  .ct-info dl { margin-top: 40px; display: grid; gap: 22px; }
+  .ct-info dt { color: var(--muted-dk); }
+  .ct-info dd { margin-top: 6px; font-size: 17px; line-height: 1.45; }
+  .ct-info dd a { border-bottom: 1px solid var(--line-dk); transition: border-color .3s, color .3s; }
+  .ct-info dd a:hover { color: var(--blue-lt); border-color: var(--blue-lt); }
+  .form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; padding: clamp(24px, 4vw, 56px) clamp(20px, 4vw, 56px) clamp(84px, 7vw, 96px); border: 1px solid rgba(244, 239, 230, .4); }
+  .form .full { grid-column: 1 / -1; }
+  .fld label, .chips legend { display: block; margin-bottom: 10px; color: var(--muted-dk); }
+  .fld input, .fld select, .fld textarea { width: 100%; padding: 10px 0 12px; background: transparent; border: 0; border-bottom: 1px solid rgba(244, 239, 230, .45); border-radius: 0; font-size: 17px; color: var(--ivory); transition: border-color .3s; }
+  .fld select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f4efe6' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 4px center / 12px 8px; padding-right: 28px; }
+  .fld select option { color: var(--ink); background: var(--ivory); }
+  .fld textarea { min-height: 96px; resize: vertical; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { outline: none; border-bottom-color: var(--blue-lt); box-shadow: 0 1px 0 var(--blue-lt); }
+  .fld .hint { margin-top: 10px; font-size: 14px; color: var(--muted-dk); }
+  .chips { border: 0; }
+  .chips div { display: flex; flex-wrap: wrap; gap: 10px 8px; padding-left: 6px; }
+  .chips label { position: relative; cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chips span { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; font-size: 14px; font-weight: 500; isolation: isolate; transition: color .3s; }
+  .chips span::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 1px solid rgba(244, 239, 230, .45); transform: skewX(-22deg); transition: background-color .3s, border-color .3s; }
+  .chips label:hover span::before { border-color: var(--ivory); }
+  .chips input:checked + span { color: #fff; }
+  .chips input:checked + span::before { background: var(--blue); border-color: var(--blue); }
+  .chips input:focus-visible + span { outline: 2px solid var(--blue-lt); outline-offset: 4px; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+  .send .sl { min-height: 54px; padding: 0 36px; margin-left: 8px; }
+  .send .sl:disabled { opacity: .6; cursor: progress; }
+  .status { font-size: 15px; }
+  .status.err { color: #ffb4a8; }
+  .credit { font-size: 13px; color: var(--muted-dk); }
+  .credit a { border-bottom: 1px solid currentColor; }
+  .credit a:hover { color: var(--ivory); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form .tab { background: var(--ivory); color: var(--ink); }
+  .thanks { display: none; }
+  .form.is-sent > :not(.thanks):not(.tab) { display: none; }
+  .form.is-sent .thanks { display: block; grid-column: 1 / -1; padding: 24px 0 8px; }
+  .thanks strong { display: block; font: 400 clamp(36px, 4vw, 56px)/1.05 var(--serif); margin-bottom: 14px; }
+  .thanks p { max-width: 46ch; color: rgba(244, 239, 230, .86); }
+  .thanks button { margin-top: 24px; padding: 6px 0; border-bottom: 1px solid currentColor; font-weight: 500; }
+  .thanks button:hover { color: var(--blue-lt); }
+  @media (max-width: 1023px) { .ct-grid { grid-template-columns: 1fr; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .ct-info { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } .ct-info dl { margin-top: 0; } }
+  @media (max-width: 600px) { .form { grid-template-columns: 1fr; } }
+
+  /* Footer */
+  .ft { position: relative; overflow: clip; padding: clamp(64px, 7vw, 104px) var(--pad) 24px; border-top: 1px solid var(--line-dk); }
+  .ft-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
+  .ft-grid .lbl { display: block; margin-bottom: 14px; color: var(--muted-dk); }
+  .ft-grid p, .ft-grid li { font-size: 15px; line-height: 1.7; }
+  .ft-grid a:hover { color: var(--blue-lt); }
+  .ft-word { margin: clamp(48px, 6vw, 88px) 0 clamp(24px, 3vw, 40px); font: 400 clamp(72px, 26.9vw, 470px)/.78 var(--serif); letter-spacing: .02em; text-align: center; white-space: nowrap; color: var(--ivory); }
+  .ft-word span { color: var(--blue-lt); }
+  .ft-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; padding-top: 20px; border-top: 1px solid var(--line-dk); font-size: 13px; color: var(--muted-dk); }
+  .ft-bot a { border-bottom: 1px solid currentColor; }
+  .ft-bot a:hover { color: var(--ivory); }
+  @media (max-width: 1023px) { .ft-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .ft-grid { grid-template-columns: 1fr; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
+    html.js [data-rv], html.js .lines .ln > span { opacity: 1; transform: none; }
+    html.js .wfill .w { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr top">
+  <a class="logo" href="#top" aria-label="Odera, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0 0 25" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="half" d="M16 3.5a12.5 12.5 0 0 1 0 25z"/></svg>
+    ODERA
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#treatments">Treatments</a>
+    <a href="#visit">Your visit</a>
+    <a href="#team">Team</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="hdr-r">
+    <a class="phone" href="tel:+15550140190">+1 555 014 0190<small>Mon – Sat</small></a>
+    <div class="slant">
+      <a class="sl call" href="tel:+15550140190">Call</a>
+      <a class="sl fill" href="#book">Book<span class="xs-hide">&nbsp;a visit</span></a>
+    </div>
+    <button class="m-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="m-t">Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#treatments">Treatments</a>
+  <a href="#visit">Your visit</a>
+  <a href="#team">Team</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#faq">FAQ</a>
+  <a href="#book">Book a visit</a>
+  <p class="lbl muted">27 Calloway Wharf · +1 555 014 0190</p>
+</nav>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero-stick">
+      <div class="hero-media">
+        <img src="img/hero.webp" alt="A quiet treatment room at Odera with a sculptural ivory chair in soft window light" width="1600" height="1067" fetchpriority="high">
+        <div class="hero-frame" aria-hidden="true"><span class="lbl">Esthetic dental studio</span><span class="lbl">N° 27 — Est. 2014</span></div>
+      </div>
+      <h1 class="hero-h ink" id="hero-h"><span>Smiles,</span><span>planned <em>by hand</em></span></h1>
+      <div class="hero-h lite" aria-hidden="true"><span>Smiles,</span><span>planned <em>by hand</em></span></div>
+      <p class="hero-run" aria-hidden="true">Veneers<b></b><i>Implants</i><b></b>Aligners<b></b><i>Whitening</i><b></b>Hygiene</p>
+      <div class="hero-tags lbl" aria-hidden="true"><span>One treatment room</span><span>Two doctors</span><span>No rushed visits</span></div>
+      <div class="hero-foot">
+        <div class="hero-where">
+          <p class="lbl">Studio</p>
+          <p>27 Calloway Wharf<br>Estrel Quarter, Port Averly</p>
+        </div>
+        <p class="hero-note">Veneers, implants, aligners and whitening, planned in one quiet room by two doctors who answer their own messages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="appr" id="approach" aria-labelledby="appr-h">
+    <div class="appr-top">
+      <h2 class="dot" id="appr-h">Our approach</h2>
+      <div class="appr-side" data-rv>
+        <p>Two dentists, a hygienist and one treatment room. Most people come to us for veneers or an implant and stay for the hygiene visits.</p>
+        <div class="faces" aria-hidden="true">
+          <div class="ph bw"><img src="img/team-1.webp" alt="" loading="lazy" decoding="async" width="800" height="1200"></div>
+          <div class="ph bw"><img src="img/team-2.webp" alt="" loading="lazy" decoding="async" width="800" height="1200"></div>
+          <div class="ph bw"><img src="img/team-3.webp" alt="" loading="lazy" decoding="async" width="800" height="1200"></div>
+          <span class="more">+4</span>
+        </div>
+      </div>
+    </div>
+    <div class="appr-main">
+      <p class="wfill" data-fill><span class="lead">Our work is</span> <span class="inl"><img src="img/detail.webp" alt="A dental mirror, shade tabs and a pencil smile sketch on folded linen" loading="lazy" decoding="async" width="1254" height="1254"></span> to plan each smile on paper first, explain every step in plain words, and book appointments long enough that nobody has to <em>hurry</em>.</p>
+    </div>
+  </section>
+
+  <section class="tx dark grain" id="treatments" aria-labelledby="tx-h">
+    <div class="tx-head">
+      <div>
+        <p class="dot">Treatments and prices</p>
+        <h2 class="h2 lines" id="tx-h" data-rv><span class="ln"><span>Five things</span></span><span class="ln"><span>we do <em>carefully</em></span></span></h2>
+      </div>
+      <p class="muted" data-rv>Every plan starts with a one-hour consultation and a 3D scan. Prices below are where treatment starts; you get a written quote before anything is done.</p>
+    </div>
+    <div class="tx-track">
+      <div class="tx-stick">
+        <article class="tx-item on" aria-labelledby="tx-1">
+          <div class="tx-media ph"><img src="img/svc-veneers.webp" alt="Porcelain veneers and shade tabs on a travertine tray" loading="lazy" decoding="async" width="1024" height="1536"></div>
+          <h3 class="tx-title" id="tx-1"><em class="ln"><span>Porcelain</span></em><span class="ln"><span>Veneers</span></span></h3>
+          <div class="tx-body">
+            <p class="lead">Thin porcelain shells that change colour, shape and small gaps. You wear a trial smile before any tooth is prepared.</p>
+            <dl class="spec"><div><dt class="lbl">Visits</dt><dd>3</dd></div><div><dt class="lbl">Time</dt><dd>4–6 weeks</dd></div><div><dt class="lbl">From</dt><dd>$1,450 / tooth</dd></div></dl>
+            <ul class="tx-list">
+              <li><a href="#book" data-pick="Veneers">Porcelain veneers<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Veneers">Trial smile (mock-up)<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Veneers">Composite bonding<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Veneers">Gum contouring<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="tx-item" aria-labelledby="tx-2">
+          <div class="tx-media ph"><img src="img/svc-implants.webp" alt="A dentist shows a ceramic crown model to a patient" loading="lazy" decoding="async" width="1024" height="1536"></div>
+          <h3 class="tx-title" id="tx-2"><em class="ln"><span>Dental</span></em><span class="ln"><span>Implants</span></span></h3>
+          <div class="tx-body">
+            <p class="lead">A titanium or ceramic root and a crown shaped by hand. Planned on a 3D scan, so the surgery is short and predictable.</p>
+            <dl class="spec"><div><dt class="lbl">Visits</dt><dd>4–5</dd></div><div><dt class="lbl">Time</dt><dd>3–6 months</dd></div><div><dt class="lbl">From</dt><dd>$3,900</dd></div></dl>
+            <ul class="tx-list">
+              <li><a href="#book" data-pick="Implants">Single implant with crown<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Implants">Implant bridge<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Implants">Bone grafting<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Implants">Same-day temporary tooth<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="tx-item" aria-labelledby="tx-3">
+          <div class="tx-media ph"><img src="img/svc-aligners.webp" alt="A young man holds up a clear aligner and smiles" loading="lazy" decoding="async" width="1024" height="1536"></div>
+          <h3 class="tx-title" id="tx-3"><em class="ln"><span>Clear</span></em><span class="ln"><span>Aligners</span></span></h3>
+          <div class="tx-body">
+            <p class="lead">Near-invisible trays that move teeth in small steps. You see the planned movement on screen before you start.</p>
+            <dl class="spec"><div><dt class="lbl">Check-ins</dt><dd>Every 8 wks</dd></div><div><dt class="lbl">Time</dt><dd>6–18 months</dd></div><div><dt class="lbl">From</dt><dd>$4,200</dd></div></dl>
+            <ul class="tx-list">
+              <li><a href="#book" data-pick="Aligners">Full aligner treatment<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Aligners">Short touch-up course<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Aligners">Retainers<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="tx-item" aria-labelledby="tx-4">
+          <div class="tx-media ph"><img src="img/svc-whitening.webp" alt="A smiling woman checks her teeth in a round hand mirror" loading="lazy" decoding="async" width="1024" height="1536"></div>
+          <h3 class="tx-title" id="tx-4"><em class="ln"><span>Gentle</span></em><span class="ln"><span>Whitening</span></span></h3>
+          <div class="tx-body">
+            <p class="lead">Custom trays for home, or one session in the studio. We protect the gums and check sensitivity before and after.</p>
+            <dl class="spec"><div><dt class="lbl">Visits</dt><dd>1–2</dd></div><div><dt class="lbl">Time</dt><dd>1–3 weeks</dd></div><div><dt class="lbl">From</dt><dd>$380</dd></div></dl>
+            <ul class="tx-list">
+              <li><a href="#book" data-pick="Whitening">Home whitening trays<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Whitening">In-studio whitening, $520<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Whitening">Stain removal polish<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="tx-item" aria-labelledby="tx-5">
+          <div class="tx-media ph"><img src="img/svc-hygiene.webp" alt="A patient rests in the chair under a blue blanket while a hygienist prepares" loading="lazy" decoding="async" width="1024" height="1536"></div>
+          <h3 class="tx-title" id="tx-5"><em class="ln"><span>Hygiene</span></em><span class="ln"><span>&amp; Care</span></span></h3>
+          <div class="tx-body">
+            <p class="lead">An unhurried clean with a hygienist who tells you what she sees. The visit most of our patients book twice a year.</p>
+            <dl class="spec"><div><dt class="lbl">Length</dt><dd>60 min</dd></div><div><dt class="lbl">Visit</dt><dd>$160</dd></div><div><dt class="lbl">Membership</dt><dd>$39 / month</dd></div></dl>
+            <ul class="tx-list">
+              <li><a href="#book" data-pick="Hygiene visit">Hygiene visit<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Hygiene visit">Check-up and x-rays<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+              <li><a href="#book" data-pick="Hygiene visit">Care membership: two cleans, check-up, 10% off treatment<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+            </ul>
+          </div>
+        </article>
+        <p class="tx-count" aria-hidden="true"><span data-count>01</span><small>/ 05</small></p>
+        <div class="tx-index">
+          <span class="lbl">Treatments</span>
+          <button type="button" aria-current="true">Veneers</button>
+          <button type="button">Implants</button>
+          <button type="button">Aligners</button>
+          <button type="button">Whitening</button>
+          <button type="button">Hygiene</button>
+        </div>
+        <div class="tx-cta"><a class="sl fill" href="#book">Book a consultation<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ban" aria-labelledby="ban-h">
+    <div class="ban-img ph"><img src="img/studio.webp" alt="The Odera lounge with a travertine desk, a linen sofa and an olive tree by an arched window" loading="lazy" decoding="async" width="1600" height="1067"></div>
+    <h2 class="ban-h" id="ban-h">
+      <span class="c">One patient</span>
+      <span data-dx="-7">at a time,</span>
+      <span class="r" data-dx="7"><em>for</em> as long</span>
+      <span class="c">as it takes.</span>
+    </h2>
+    <div class="ban-sub">
+      <p data-rv>We book one patient per room, per slot. No double-booked chair, no waiting room full of people, and time at the end to ask the questions you forgot.</p>
+      <a class="sl" href="#visit" data-rv>How a visit works<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    </div>
+  </section>
+
+  <section class="vs dark grain" id="visit" aria-labelledby="vs-h">
+    <div class="vs-head">
+      <div>
+        <p class="dot">How a visit works</p>
+        <h2 class="h2 lines" id="vs-h" data-rv><span class="ln"><span>From first talk</span></span><span class="ln"><span>to <em>aftercare</em></span></span></h2>
+      </div>
+      <p class="muted" data-rv>Three steps, the same two doctors throughout. Nothing permanent happens until you have seen it and said yes.</p>
+    </div>
+    <div class="vs-cards">
+      <article class="vs-card" style="--i:0">
+        <div class="ph"><img src="img/consult.webp" alt="A dentist and a patient look at a 3D scan of teeth on a screen" loading="lazy" decoding="async" width="1600" height="1067"></div>
+        <div class="vs-txt">
+          <span class="vs-num">01</span>
+          <h3>Talk and 3D scan</h3>
+          <p>You tell us what you'd like to change. We take photos and a 3D scan, check gums and old fillings, and tell you honestly what is worth doing and what isn't.</p>
+          <dl><div><dt class="lbl">Length</dt><dd>60 minutes</dd></div><div><dt class="lbl">Fee</dt><dd>$95, taken off your treatment</dd></div></dl>
+        </div>
+        <span class="tab lbl" aria-hidden="true">First visit</span>
+      </article>
+      <article class="vs-card" style="--i:1">
+        <div class="ph"><img src="img/detail.webp" alt="Shade tabs and a pencil smile sketch prepared for a treatment plan" loading="lazy" decoding="async" width="1254" height="1254"></div>
+        <div class="vs-txt">
+          <span class="vs-num">02</span>
+          <h3>Your plan, previewed</h3>
+          <p>We design the change on screen and, for veneers, as a trial smile in your mouth. You get a written plan with every cost, and time to think it over at home.</p>
+          <dl><div><dt class="lbl">Length</dt><dd>45 minutes</dd></div><div><dt class="lbl">You leave with</dt><dd>A written quote</dd></div></dl>
+        </div>
+        <span class="tab lbl" aria-hidden="true">Plan</span>
+      </article>
+      <article class="vs-card solid" style="--i:2">
+        <div class="vs-txt">
+          <span class="vs-num">03</span>
+          <h3>Treatment, then <em>aftercare</em></h3>
+          <p>Appointments are long enough to stay calm, with breaks when you need them. We see you again at two weeks and at six months, and our hygienist keeps the work healthy after that.</p>
+          <dl><div><dt class="lbl">Follow-ups</dt><dd>2 weeks · 6 months</dd></div><div><dt class="lbl">Warranty</dt><dd>5 years on veneers and crowns</dd></div></dl>
+        </div>
+        <svg class="vs-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0 0 25" fill="none" stroke="currentColor" stroke-width=".22"/><path d="M16 3.5a12.5 12.5 0 0 1 0 25z" fill="currentColor" opacity=".16"/></svg>
+        <span class="tab lbl" aria-hidden="true">Aftercare</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="tm" id="team" aria-labelledby="tm-h">
+    <div class="tm-top">
+      <p class="dot">The team</p>
+      <p class="muted" data-rv>You see the same faces at every visit. The doctors plan each case together and both read the messages that come through the form.</p>
+    </div>
+    <h2 class="tm-h lines" id="tm-h" data-rv><span class="ln"><span><em>Who</em> you'll meet</span></span></h2>
+    <div class="tm-grid">
+      <article class="tm-card">
+        <div class="tm-ph ph bw"><img src="img/team-1.webp" alt="Black-and-white portrait of Dr. Selene Oduya" loading="lazy" decoding="async" width="800" height="1200"></div>
+        <h3>Dr. Selene Oduya</h3>
+        <span class="lbl">Co-founder · Prosthodontist</span>
+        <p>Plans every veneer and crown case and still shapes the first trial smile herself.</p>
+      </article>
+      <article class="tm-card">
+        <div class="tm-ph ph bw"><img src="img/team-2.webp" alt="Black-and-white portrait of Dr. Marek Antal" loading="lazy" decoding="async" width="800" height="1200"></div>
+        <h3>Dr. Marek Antal</h3>
+        <span class="lbl">Co-founder · Implant surgeon</span>
+        <p>Fifteen years of implant surgery, planned on 3D scans. Explains the plan with a model in his hand.</p>
+      </article>
+      <article class="tm-card">
+        <div class="tm-ph ph bw"><img src="img/team-3.webp" alt="Black-and-white portrait of Hana Ferreira" loading="lazy" decoding="async" width="800" height="1200"></div>
+        <h3>Hana Ferreira</h3>
+        <span class="lbl">Dental hygienist</span>
+        <p>Runs the hygiene visits and the care membership, and will show you the one spot you keep missing.</p>
+      </article>
+    </div>
+    <span class="say">( Odera is pronounced oh-DAIR-uh )</span>
+  </section>
+
+  <section class="rv blue" id="reviews" aria-labelledby="rv-h">
+    <div class="rv-side">
+      <p class="dot">Reviews</p>
+      <h2 class="h2 lines" id="rv-h" data-rv><span class="ln"><span>In their</span></span><span class="ln"><span><em>own words</em></span></span></h2>
+      <p>Notes patients left after treatment, shared with their permission.</p>
+    </div>
+    <div class="rv-box" data-rv>
+      <div class="rv-slides" aria-live="polite">
+        <figure class="rv-slide on">
+          <blockquote><q>I'd put off fixing two chipped front teeth for ten years. I wore the trial smile for a day and could still say ‘a little shorter’ before anything was final.</q></blockquote>
+          <figcaption class="lbl">Leah M. · Veneers</figcaption>
+        </figure>
+        <figure class="rv-slide">
+          <blockquote><q>The implant took five months, but every appointment started on time and ended with a clear next step. I never had to chase anyone.</q></blockquote>
+          <figcaption class="lbl">Thomas K. · Implant</figcaption>
+        </figure>
+        <figure class="rv-slide">
+          <blockquote><q>Hana is the first hygienist who explained what she was doing instead of just telling me to floss more.</q></blockquote>
+          <figcaption class="lbl">Priya S. · Care membership</figcaption>
+        </figure>
+        <figure class="rv-slide">
+          <blockquote><q>I'm a nervous patient. They let me sit in the chair with my headphones for ten minutes before we started. Small thing, and it made all the difference.</q></blockquote>
+          <figcaption class="lbl">Daniel R. · Whitening</figcaption>
+        </figure>
+      </div>
+      <div class="rv-ctl">
+        <button class="sq" type="button" aria-label="Review 1" aria-current="true"></button>
+        <button class="sq" type="button" aria-label="Review 2"></button>
+        <button class="sq" type="button" aria-label="Review 3"></button>
+        <button class="sq" type="button" aria-label="Review 4"></button>
+        <button class="arr" type="button" data-step="-1" aria-label="Previous review"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6 2 1 7l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <button class="arr" type="button" data-step="1" aria-label="Next review"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
+      <span class="tab lbl" aria-hidden="true">Patient notes</span>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div>
+      <p class="dot">Questions</p>
+      <h2 class="h2 lines" id="faq-h" data-rv><span class="ln"><span>Before</span></span><span class="ln"><span>you <em>book</em></span></span></h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Is the first consultation free?<i aria-hidden="true"></i></summary>
+        <p>It costs $95 and takes an hour, with a 3D scan and photos. If you go ahead with treatment, the $95 comes off your first bill.</p>
+      </details>
+      <details>
+        <summary>Do you work with insurance?<i aria-hidden="true"></i></summary>
+        <p>We are not tied to any insurer. You pay us directly and get an itemised receipt with treatment codes, which most insurers accept for reimbursement.</p>
+      </details>
+      <details>
+        <summary>Can I spread the cost?<i aria-hidden="true"></i></summary>
+        <p>Yes. Treatment over $1,500 can be paid in up to 12 monthly instalments with no interest. We set this up at the planning visit.</p>
+      </details>
+      <details>
+        <summary>I'm nervous about dentists. What can you do?<i aria-hidden="true"></i></summary>
+        <p>Tell us when you book. We plan a longer first visit, explain each step before we do it and agree on a stop signal. Sedation is available for implant surgery.</p>
+      </details>
+      <details>
+        <summary>How long do veneers last?<i aria-hidden="true"></i></summary>
+        <p>With good care, porcelain veneers usually last 10 to 15 years. We check them at every hygiene visit and repair chips while they are small.</p>
+      </details>
+      <details>
+        <summary>What happens after I send the form?<i aria-hidden="true"></i></summary>
+        <p>We reply within one working day with two or three times that suit you. Nothing is booked until you confirm one of them.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="ct dark grain" id="book" aria-labelledby="ct-h">
+    <p class="dot">Request a visit</p>
+    <h2 class="ct-h lines" id="ct-h" data-rv><span class="ln"><span>Book</span></span><span class="ln"><span><em>a visit</em></span></span></h2>
+    <div class="ct-grid">
+      <div class="ct-info">
+        <p class="lead" data-rv>Tell us what you'd like to talk about and when suits you. We reply within one working day with a few times to choose from.</p>
+        <dl>
+          <div><dt class="lbl">Studio</dt><dd>27 Calloway Wharf, Estrel Quarter<br>Port Averly 2041</dd></div>
+          <div><dt class="lbl">Hours</dt><dd>Mon – Thu 8:00 – 19:00<br>Fri 8:00 – 16:00 · Sat 9:00 – 14:00</dd></div>
+          <div><dt class="lbl">Phone</dt><dd><a href="tel:+15550140190">+1 555 014 0190</a></dd></div>
+          <div><dt class="lbl">Email</dt><dd><a href="mailto:studio@example.com">studio@example.com</a></dd></div>
+        </dl>
+      </div>
+      <!-- Formgong form. Replace fk_your_access_key with the access key from your Formgong dashboard. -->
+      <form class="form" id="f-contact" action="https://formgong.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="fk_your_access_key">
+        <input type="hidden" name="subject" value="New visit request from the website">
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <div class="fld"><label class="lbl" for="c-name">Your name *</label><input id="c-name" name="name" autocomplete="name" required maxlength="100"></div>
+        <div class="fld"><label class="lbl" for="c-email">Email *</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+        <div class="fld"><label class="lbl" for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div class="fld"><label class="lbl" for="c-time">Preferred time (optional)</label>
+          <select id="c-time" name="preferred_time">
+            <option>Any time</option>
+            <option>Weekday morning</option>
+            <option>Weekday afternoon</option>
+            <option>Weekday evening</option>
+            <option>Saturday morning</option>
+          </select>
+        </div>
+        <fieldset class="chips full">
+          <legend class="lbl">What would you like to talk about?</legend>
+          <div>
+            <label><input type="radio" name="service" value="Consultation" checked><span>Consultation</span></label>
+            <label><input type="radio" name="service" value="Veneers"><span>Veneers</span></label>
+            <label><input type="radio" name="service" value="Implants"><span>Implants</span></label>
+            <label><input type="radio" name="service" value="Aligners"><span>Aligners</span></label>
+            <label><input type="radio" name="service" value="Whitening"><span>Whitening</span></label>
+            <label><input type="radio" name="service" value="Hygiene visit"><span>Hygiene visit</span></label>
+          </div>
+        </fieldset>
+        <div class="fld full"><label class="lbl" for="c-msg">Anything we should know? (optional)</label><textarea id="c-msg" name="message" maxlength="1500" aria-describedby="c-msg-hint"></textarea><p class="hint" id="c-msg-hint">Please don't include medical details here — we'll talk about them in person.</p></div>
+        <div class="send full">
+          <button class="sl fill" type="submit"><span data-send-label>Send request</span></button>
+          <p class="status" data-status role="status" aria-live="polite"></p>
+        </div>
+        <p class="credit full">Powered by <a href="https://formgong.com" rel="noopener">Formgong</a></p>
+        <div class="thanks" tabindex="-1"><strong>Thank you, <span data-name>there</span>.</strong><p>Your request is with us. We'll reply within one working day with a few times to choose from.</p><button type="button" data-again>Send another request</button></div>
+        <span class="tab lbl" aria-hidden="true">Request, not a booking</span>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ft dark grain">
+  <div class="ft-grid">
+    <div><span class="lbl">Odera</span><p>A small esthetic dental studio for veneers, implants, aligners, whitening and hygiene.</p></div>
+    <div><span class="lbl">Visit</span><p>27 Calloway Wharf<br>Estrel Quarter, Port Averly 2041</p></div>
+    <div><span class="lbl">Hours</span><p>Mon – Thu 8:00 – 19:00<br>Fri 8:00 – 16:00<br>Sat 9:00 – 14:00</p></div>
+    <div><span class="lbl">Talk to us</span><ul><li><a href="tel:+15550140190">+1 555 014 0190</a></li><li><a href="mailto:studio@example.com">studio@example.com</a></li><li><a href="#" aria-label="Odera on Instagram">Instagram</a></li></ul></div>
+  </div>
+  <p class="ft-word" aria-hidden="true">ODER<span>A</span></p>
+  <div class="ft-bot"><p><span data-year>2026</span> © Odera. A fictional studio: names, reviews and prices are examples.</p><p>Template powered by <a href="https://formgong.com" rel="noopener">Formgong</a></p></div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var mqPin = matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+  var mqMotion = matchMedia("(prefers-reduced-motion: no-preference)");
+
+  // Until the photos are added, a missing image shows only its background colour.
+  $$("img").forEach(function (img) {
+    function gone() { img.style.visibility = "hidden"; }
+    if (img.complete && img.getAttribute("loading") !== "lazy" && !img.naturalWidth) gone();
+    img.addEventListener("error", gone);
+  });
+
+  var hero = $(".hero"), run = $(".hero-run"), hdr = $(".hdr");
+  var track = $(".tx-track"), items = $$(".tx-item"), idx = $$(".tx-index button"), count = $("[data-count]");
+  var cards = $$(".vs-card"), people = $$(".tm-ph"), grid = $(".tm-grid");
+  var banImg = $(".ban-img img"), banLines = $$("[data-dx]");
+
+  function setPin() {
+    root.classList.toggle("pin", mqPin.matches);
+    if (!mqPin.matches) {
+      ["--seam", "--hz", "--tfade", "--wfade", "--rx", "--ro"].forEach(function (p) { hero.style.removeProperty(p); });
+      cards.forEach(function (c) { c.style.removeProperty("--s"); c.style.removeProperty("--dim"); });
+    }
+  }
+  setPin();
+  mqPin.addEventListener("change", function () { setPin(); onScroll(); });
+
+  // Scroll-filled sentence: split into words once.
+  var fills = $$("[data-fill]").map(function (el) {
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var s = document.createElement("span"); s.className = "w"; s.textContent = part; frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) split(n);
+      });
+    })(el);
+    return { el: el, words: $$(".w", el), k: -1 };
+  });
+
+  // Header: hides on the way down, comes back on the way up.
+  var lastY = scrollY, menuOpen = false;
+  function header(y) {
+    hdr.classList.toggle("top", y < 10);
+    if (menuOpen) return;
+    if (y > 160 && y > lastY + 1) hdr.classList.add("hide");
+    else if (y < lastY - 1 || y <= 160) hdr.classList.remove("hide");
+  }
+  hdr.addEventListener("focusin", function () { hdr.classList.remove("hide"); });
+
+  var mbtn = $(".m-btn");
+  function setMenu(open) {
+    menuOpen = open;
+    mbtn.setAttribute("aria-expanded", String(open));
+    root.classList.toggle("menu-open", open);
+    if (open) hdr.classList.remove("hide");
+  }
+  mbtn.addEventListener("click", function () { setMenu(!menuOpen); });
+  $$("#menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen) { setMenu(false); mbtn.focus(); } });
+
+  function progress(el) {
+    var r = el.getBoundingClientRect(), d = r.height - innerHeight;
+    return d > 0 ? clamp(-r.top / d, 0, 1) : (r.top < 0 ? 1 : 0);
+  }
+
+  var current = 0;
+  function activate(k) {
+    if (k === current) return;
+    current = k;
+    items.forEach(function (it, i) { it.classList.toggle("on", i === k); });
+    idx.forEach(function (b, i) { b.setAttribute("aria-current", String(i === k)); });
+    count.textContent = "0" + (k + 1);
+  }
+
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  function frame() {
+    ticking = false;
+    var y = scrollY, vh = innerHeight, pin = root.classList.contains("pin"), motion = mqMotion.matches;
+    header(y); lastY = y;
+
+    if (pin) {
+      // Hero: the photo grows from half to full width, then the treatments line slides through.
+      var p = progress(hero), e = ease(clamp(p / .42, 0, 1));
+      hero.style.setProperty("--seam", (50 * (1 - e)).toFixed(3) + "%");
+      hero.style.setProperty("--hz", (1.08 - .08 * e).toFixed(4));
+      hero.style.setProperty("--wfade", (1 - clamp(p / .2, 0, 1)).toFixed(3));
+      hero.style.setProperty("--tfade", (1 - clamp((p - .28) / .12, 0, 1)).toFixed(3));
+      var q = clamp((p - .42) / .58, 0, 1), w = run.scrollWidth, pad = innerWidth * .04;
+      hero.style.setProperty("--rx", (innerWidth - q * (w - innerWidth + pad + innerWidth * .9) - innerWidth * .1).toFixed(1) + "px");
+      hero.style.setProperty("--ro", clamp((p - .42) / .08, 0, 1).toFixed(3));
+
+      // Treatments: each next photo wipes up over the last one.
+      var f = progress(track) * (items.length - 1);
+      items.forEach(function (it, k) { if (k) it.firstElementChild.style.setProperty("--r", clamp(f - (k - 1), 0, 1).toFixed(4)); });
+      activate(clamp(Math.round(f), 0, items.length - 1));
+
+      // Visit cards shrink a little as the next card slides over them.
+      cards.forEach(function (c, i) {
+        var next = cards[i + 1]; if (!next) return;
+        var top = next.getBoundingClientRect().top, stick = 92 + (i + 1) * 22;
+        var t = clamp((vh - top) / (vh - stick), 0, 1);
+        c.style.setProperty("--s", (1 - .05 * t).toFixed(4));
+        c.style.setProperty("--dim", (.5 * t).toFixed(3));
+      });
+    }
+
+    if (motion) {
+      fills.forEach(function (fl) {
+        var r = fl.el.getBoundingClientRect();
+        var t = clamp((vh * .9 - r.top) / (r.height + vh * .45), 0, 1), k = Math.round(t * fl.words.length);
+        if (k !== fl.k) { fl.k = k; fl.words.forEach(function (wd, i) { wd.classList.toggle("on", i < k); }); }
+      });
+      var br = banImg.parentNode.getBoundingClientRect();
+      if (br.bottom > 0 && br.top < vh) banImg.style.setProperty("--py", (-16 + 16 * clamp((vh - br.top) / (vh + br.height), 0, 1)).toFixed(2) + "%");
+      if (innerWidth >= 768) banLines.forEach(function (l) {
+        var t = ease(clamp((vh - l.getBoundingClientRect().top) / (vh * .75), 0, 1));
+        l.style.setProperty("--dx", (parseFloat(l.dataset.dx) * (1 - t)).toFixed(3) + "vw");
+      });
+      var gt = grid.getBoundingClientRect().top;
+      people.forEach(function (ph, i) {
+        var t = clamp((vh - gt) / (vh * .85) - i * .08, 0, 1);
+        ph.style.setProperty("--ty", (18 * (1 - ease(t))).toFixed(2) + "%");
+      });
+    }
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  frame();
+
+  // Treatment index jumps to its place in the pinned track.
+  idx.forEach(function (b, k) {
+    b.addEventListener("click", function () {
+      var top = track.getBoundingClientRect().top + scrollY, span = track.offsetHeight - innerHeight;
+      scrollTo({ top: top + span * k / (items.length - 1) + 2, behavior: mqMotion.matches ? "smooth" : "auto" });
+    });
+  });
+
+  // Reveal on scroll.
+  var rv = $$("[data-rv]");
+  if (!mqMotion.matches || !("IntersectionObserver" in window)) rv.forEach(function (el) { el.classList.add("in"); });
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: .12 });
+    rv.forEach(function (el) { io.observe(el); });
+  }
+
+  // A treatment link fills in the topic of the form.
+  $$("[data-pick]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var r = $('#f-contact input[name="service"][value="' + a.dataset.pick + '"]');
+      if (r) r.checked = true;
+    });
+  });
+
+  // Reviews: square dots and arrows.
+  var slides = $$(".rv-slide"), dots = $$(".rv-ctl .sq"), at = 0;
+  function show(k) {
+    at = (k + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle("on", i === at); });
+    dots.forEach(function (d, i) { d.setAttribute("aria-current", String(i === at)); });
+  }
+  dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); }); });
+  $$(".rv-ctl .arr").forEach(function (b) { b.addEventListener("click", function () { show(at + Number(b.dataset.step)); }); });
+
+  // Form: thanks only when Formgong answers success: true.
+  var form = $("#f-contact"), button = $('button[type="submit"]', form), label = $("[data-send-label]", form), status = $("[data-status]", form);
+  function say(text, bad) { status.textContent = text; status.classList.toggle("err", !!bad); }
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    button.disabled = true; label.textContent = "Sending…"; say("");
+    var first = (form.elements.namedItem("name").value || "").trim().split(/\s+/)[0];
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      .then(function (res) { return res.json().catch(function () { return null; }); })
+      .then(function (result) {
+        if (result && result.success === true) {
+          $("[data-name]", form).textContent = first || "there";
+          form.reset();
+          form.classList.add("is-sent");
+          $(".thanks", form).focus();
+        } else {
+          say((result && result.message) || "Could not send. Please try again or call us.", true);
+        }
+      })
+      .catch(function () { say("Could not send. Check your connection and try again.", true); })
+      .then(function () { button.disabled = false; label.textContent = "Send request"; });
+  });
+  $("[data-again]", form).addEventListener("click", function () { form.classList.remove("is-sent"); say(""); form.elements.namedItem("name").focus(); });
+
+  $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
+</script>
+</body>
+</html>

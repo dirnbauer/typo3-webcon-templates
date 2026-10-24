@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Contact</source>
+        <target>Kontakt</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site&apos;s forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information.</source>
+        <target>Rendert einen Kontakt- oder Buchungsbereich: Überschrift, Text, Adresse, Fakten wie Öffnungszeiten oder Telefonnummern, ein Bild und ein Formular-Element aus dem Formularordner der Website. Einsetzen für: Reservierungen, Terminbuchungen, Projektanfragen, Informationen zum Besuch.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.contact_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="bodytext.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="address.label">
+      <segment state="final">
+        <source>Address</source>
+        <target>Adresse</target>
+      </segment>
+    </unit>
+    <unit id="palettes.contact_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_facts.label">
+      <segment state="final">
+        <source>Contact details</source>
+        <target>Kontaktdaten</target>
+      </segment>
+    </unit>
+    <unit id="records.label">
+      <segment state="final">
+        <source>Form</source>
+        <target>Formular</target>
+      </segment>
+    </unit>
+    <unit id="records.description">
+      <segment state="final">
+        <source>A Form element from this site&apos;s data folder. Only Form elements are rendered; leave it empty for a section without a form.</source>
+        <target>Ein Formular-Element aus dem Datenordner dieser Website. Nur Formular-Elemente werden angezeigt; leer lassen für einen Abschnitt ohne Formular.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

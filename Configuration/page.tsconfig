@@ -1,0 +1,41 @@
+# Leak guard. TCA is install-wide, so the 18 template archetypes would appear in
+# the content wizard and CType select of every site in the installation
+# (camino, the blogs, desiderio …). Hide them globally; each "Template: <Name>"
+# set re-adds only the archetypes it skins with
+#   TCEFORM.tt_content.CType.removeItems := removeFromList(webcon_templates_<x>)
+# (same pattern as typo3/theme-camino). The removeItems filter also applies to
+# the new content element wizard.
+TCEFORM.tt_content {
+  CType.removeItems := addToList(webcon_templates_hero)
+  CType.removeItems := addToList(webcon_templates_marquee)
+  CType.removeItems := addToList(webcon_templates_statement)
+  CType.removeItems := addToList(webcon_templates_split)
+  CType.removeItems := addToList(webcon_templates_itemlist)
+  CType.removeItems := addToList(webcon_templates_cards)
+  CType.removeItems := addToList(webcon_templates_banner)
+  CType.removeItems := addToList(webcon_templates_team)
+  CType.removeItems := addToList(webcon_templates_testimonials)
+  CType.removeItems := addToList(webcon_templates_faq)
+  CType.removeItems := addToList(webcon_templates_pricing)
+  CType.removeItems := addToList(webcon_templates_facts)
+  CType.removeItems := addToList(webcon_templates_logos)
+  CType.removeItems := addToList(webcon_templates_contact)
+  CType.removeItems := addToList(webcon_templates_cta)
+  CType.removeItems := addToList(webcon_templates_posts)
+  CType.removeItems := addToList(webcon_templates_gallery)
+  CType.removeItems := addToList(webcon_templates_tabs)
+}
+
+# Form guard. EXT:form's allowedExtensionPaths is install-wide, so the form element of
+# every site would offer the template sites' demo definitions (their confirmation says
+# nothing was sent: a real enquiry would be dropped silently). Hide every webcon_templates
+# definition here; a theme set re-adds its own with
+#   TCEFORM.tt_content.pi_flexform.form_formframework.sDEF.settings\.persistenceIdentifier {
+#     removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/<Theme>/<name>.form.yaml)
+#     keepItems = EXT:webcon_templates/Resources/Private/Forms/<Theme>/<name>.form.yaml
+#   }
+# (data-structure key form_formframework, verified with FormEngine). check-consistency.php
+# fails when a definition under Resources/Private/Forms/<Theme>/ is missing here.
+TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml)
+}

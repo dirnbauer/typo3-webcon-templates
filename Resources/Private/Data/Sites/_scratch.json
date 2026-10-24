@@ -1,0 +1,130 @@
+{
+  "$schema": "./_schema.json",
+  "$comment": "The seeder's own test site, never a demo: core CTypes only (header, text, shortcut) plus cms-styleguide's inline 1:n:n tables for nested collections. Seed with `webcon-templates:site:seed --scratch`, remove with `--scratch --remove --purge --force`. Its rootUid must be a free uid outside the reserved blocks 7000-7099 (7099 is the reservation sentinel).",
+  "slug": "_scratch",
+  "theme": "Scratch",
+  "set": "webconsulting/webcon-templates",
+  "rootUid": 7100,
+  "locale": "en-US",
+  "websiteTitle": "Seeder scratch",
+  "pages": [
+    {
+      "key": "home",
+      "title": "Seeder scratch",
+      "slug": "/",
+      "description": "Test site of the webcon_templates seeder.",
+      "media": [
+        { "src": "EXT:webcon_templates/Tests/Functional/Fixtures/Seeding/scratch-pattern-a.webp", "alt": "Teal and ink diagonal stripes", "title": "Scratch pattern A" }
+      ],
+      "content": [
+        {
+          "key": "intro",
+          "ctype": "header",
+          "header_layout": 1,
+          "fields": { "header": "Seeder *scratch*", "subheader": "Core content only" }
+        },
+        {
+          "key": "body",
+          "ctype": "text",
+          "fields": {
+            "header": "Links",
+            "bodytext": "<p>Read <a href=\"{{page:about}}\">about us</a>, meet the <a href=\"{{page:team}}#people\">team</a>, see the <a href=\"{{uid:102}}\">imprint</a> or the <a href=\"{{site:camino}}\">Camino site</a>.</p>"
+          }
+        },
+        {
+          "key": "repeat",
+          "ctype": "shortcut",
+          "fields": { "header": "The intro again", "records": "{{record:home/intro}}" }
+        }
+      ],
+      "children": [
+        {
+          "key": "about",
+          "title": "About",
+          "slug": "/about",
+          "subtitle": "Who we are",
+          "abstract": "A short abstract of the about page.",
+          "author": "The seeder",
+          "content": [
+            {
+              "key": "text",
+              "ctype": "text",
+              "fields": {
+                "header": "About the scratch site",
+                "header_link": "{{page:contact}}",
+                "bodytext": "<p>Back to <a href=\"{{page:home}}\">the start page</a>.</p>"
+              }
+            }
+          ],
+          "children": [
+            {
+              "key": "team",
+              "title": "Team",
+              "slug": "/about/team",
+              "content": [
+                { "key": "people", "ctype": "header", "header_layout": 2, "fields": { "header": "People" } }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "contact",
+          "title": "Contact",
+          "slug": "/contact",
+          "navTitle": "Write to us",
+          "media": [
+            { "src": "EXT:webcon_templates/Tests/Functional/Fixtures/Seeding/scratch-pattern-b.webp", "alt": "" },
+            { "src": "EXT:webcon_templates/Tests/Functional/Fixtures/Seeding/scratch-pattern-a.webp", "alt": "Stripes again, second reference", "description": "Caption of the second image", "link": "{{page:about}}" }
+          ]
+        },
+        {
+          "key": "records",
+          "title": "Records",
+          "slug": "/records",
+          "doktype": 254,
+          "navHide": true,
+          "content": [
+            {
+              "key": "nested",
+              "table": "tx_styleguide_inline_1n1n",
+              "collections": {
+                "inline_1": [
+                  {
+                    "key": "first",
+                    "collections": {
+                      "inline_1": [
+                        { "fields": { "input_1": "First child, item A" } },
+                        { "fields": { "input_1": "First child, item B" } }
+                      ]
+                    }
+                  },
+                  {
+                    "key": "second",
+                    "collections": {
+                      "inline_1": [
+                        { "fields": { "input_1": "Second child, item A" } }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "404",
+      "title": "Page not found",
+      "slug": "/404",
+      "navHide": true,
+      "content": [
+        {
+          "key": "message",
+          "ctype": "text",
+          "fields": { "header": "Page not found", "bodytext": "<p>Go to <a href=\"{{page:home}}\">the start page</a>.</p>" }
+        }
+      ]
+    }
+  ]
+}

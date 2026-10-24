@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "team" archetype, variant 10 portraits (upstream section.tm#team): eyebrow
+    and lead on top, the giant ultramarine line the black-and-white portraits rise behind, then
+    name, role (accent), bio and, where given, credentials (kicker) per person, and the
+    pronunciation note (theme label). On phones the portraits become a swipe row (scroll-snap,
+    a focusable region with its own name); overrides.css keeps the line clear of them there.
+</f:comment>
+<odera:layout.section class="tm" tone="{data.frame_class}" id="c{data.uid}" anchor="team" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <f:if condition="{data.eyebrow} || {data.lead}">
+        <div class="tm-top">
+            <f:if condition="{data.eyebrow}"><odera:atom.dot>{data -> f:render.text(field: 'eyebrow')}</odera:atom.dot></f:if>
+            <f:if condition="{data.lead}"><p class="muted" data-tpl-reveal>{data -> f:render.text(field: 'lead')}</p></f:if>
+        </div>
+    </f:if>
+    <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" mode="lines" class="tm-h lines" reveal="{true}" />
+    <f:if condition="{data.webcon_items}">
+        <div class="tm-grid" tabindex="0" role="region" aria-label="{f:translate(key: 'team.strip', domain: 'webcon_templates.themes.odera')}">
+            <f:for each="{data.webcon_items}" as="person">
+                <article class="tm-card">
+                    <f:for each="{person.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><odera:atom.photo image="{file}" class="tm-ph ph bw" maxWidth="900" sizes="(min-width: 768px) 32vw, 78vw" /></f:if></f:for>
+                    <h3>{person -> f:render.text(field: 'title')}</h3>
+                    <f:if condition="{person.accent}"><span class="lbl">{person -> f:render.text(field: 'accent')}</span></f:if>
+                    <f:if condition="{person.text}"><p>{person -> f:render.text(field: 'text')}</p></f:if>
+                    <f:if condition="{person.kicker}"><p class="tm-cred">{person -> f:render.text(field: 'kicker')}</p></f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+    <span class="say">{f:translate(key: 'team.pronunciation', domain: 'webcon_templates.themes.odera')}</span>
+</odera:layout.section>
+</html>

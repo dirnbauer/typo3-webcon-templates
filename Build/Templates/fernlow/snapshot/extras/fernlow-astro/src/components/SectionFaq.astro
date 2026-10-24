@@ -1,0 +1,17 @@
+---
+import c from "../content.json";
+---
+<section class="faq sheet" id="faq" aria-labelledby="faq-h">
+    <div class="g4">
+      <h2 class="label" id="faq-h">{c.faq.h2_1}</h2>
+      <p class="statement rv">{c.faq.p_2}</p>
+      <div class="faq-list rv">
+        <details><summary set:html={c.faq.summary_3_html}></summary><p>{c.faq.p_4}</p></details>
+        <details><summary set:html={c.faq.summary_5_html}></summary><p>{c.faq.p_6}</p></details>
+        <details><summary set:html={c.faq.summary_7_html}></summary><p>{c.faq.p_8}</p></details>
+        <details><summary set:html={c.faq.summary_9_html}></summary><p>{c.faq.p_10}</p></details>
+        <details><summary set:html={c.faq.summary_11_html}></summary><p>{c.faq.p_12}</p></details>
+        <details><summary set:html={c.faq.summary_13_html}></summary><p>{c.faq.p_14}</p></details>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Item list</source>
+        <target>Liste</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders a vertical list of entries, each with title, optional accent, text, price or value, image and nested facts or links, next to an optional sticky image. Use it for: a tasting menu, treatments or services, a project timeline, numbered principles.</source>
+        <target>Rendert eine senkrechte Liste von Einträgen mit Titel, optionalem Akzent, Text, Preis oder Wert, Bild und eingebetteten Fakten oder Links, neben einem optionalen mitlaufenden Bild. Einsetzen für: ein Degustationsmenü, Behandlungen oder Leistungen, eine Projekt-Zeitleiste, nummerierte Grundsätze.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.itemlist_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="palettes.itemlist_details.label">
+      <segment state="final">
+        <source>Details</source>
+        <target>Details</target>
+      </segment>
+    </unit>
+    <unit id="caption.label">
+      <segment state="final">
+        <source>Caption</source>
+        <target>Bildunterschrift</target>
+      </segment>
+    </unit>
+    <unit id="note.label">
+      <segment state="final">
+        <source>Note</source>
+        <target>Hinweis</target>
+      </segment>
+    </unit>
+    <unit id="palettes.itemlist_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Entries</source>
+        <target>Einträge</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment state="final">
+        <source>Kicker</source>
+        <target>Kicker</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.accent.label">
+      <segment state="final">
+        <source>Accent</source>
+        <target>Akzent</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.category.label">
+      <segment state="final">
+        <source>Category</source>
+        <target>Kategorie</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.content.label">
+      <segment state="final">
+        <source>Content</source>
+        <target>Inhalt</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.value.label">
+      <segment state="final">
+        <source>Value</source>
+        <target>Wert</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.unit.label">
+      <segment state="final">
+        <source>Unit</source>
+        <target>Einheit</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.price.label">
+      <segment state="final">
+        <source>Price</source>
+        <target>Preis</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.period.label">
+      <segment state="final">
+        <source>Period</source>
+        <target>Zeitraum</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.badge.label">
+      <segment state="final">
+        <source>Badge</source>
+        <target>Badge</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link_label.label">
+      <segment state="final">
+        <source>Link label</source>
+        <target>Link-Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.images.label">
+      <segment state="final">
+        <source>Images</source>
+        <target>Bilder</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.placement.label">
+      <segment state="final">
+        <source>Placement</source>
+        <target>Platzierung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.tone.label">
+      <segment state="final">
+        <source>Tone</source>
+        <target>Ton</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.featured.label">
+      <segment state="final">
+        <source>Featured</source>
+        <target>Hervorgehoben</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.facts.label">
+      <segment state="final">
+        <source>Facts</source>
+        <target>Fakten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.links.label">
+      <segment state="final">
+        <source>Links</source>
+        <target>Links</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

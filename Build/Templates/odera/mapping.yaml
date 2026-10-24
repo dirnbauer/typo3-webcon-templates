@@ -1,0 +1,548 @@
+# Odera (pilot) — mapping for `ddev typo3 webcon-templates:import odera`.
+# Schema: Documentation/Developer/Importer.md. Source: snapshot/pages/index.html
+# (formgong/odera-template v1.1.0 @4c14c0d). Every section of the one-pager is
+# mapped, in source order, onto the shared archetypes of Build/Data/archetypes.json.
+# Starter version: the pilot refines selectors, variants and inner pages here,
+# never in the generated files.
+schema: 1
+template: odera
+route: /
+rootUid: 7000
+locale: en-US
+websiteTitle: Odera
+
+strip:
+  drop:
+    - '.credit'                      # "Powered by Formgong" inside the form
+    - 'footer .ft-bot p:last-child'  # "Template powered by Formgong"
+    - 'form .hp'                     # Formgong honeypot (EXT:form brings its own)
+    - 'form .thanks'                 # JS-only success state (EXT:form confirmation finisher)
+    - 'form .status'
+
+# Upstream's in-page anchors. The booking CTA stays on the one-pager (its booking section keeps
+# upstream's id #book, as every Odera section keeps its upstream id); the banner's "How a visit
+# works" opens the Your visit page, which goes deeper than the home section.
+links:
+  anchors:
+    '#top': '{{page:home}}'
+    '#book': '{{page:home}}#book'
+    '#visit': '{{page:visit}}'
+    '#treatments': '{{page:treatments}}'
+    '#team': '{{page:team}}'
+    '#reviews': '{{page:home}}#reviews'
+    '#faq': '{{page:home}}#faq'
+
+text:
+  curlyQuotes: true
+  deny: ['formgong.com']            # endpoints and links; the credits still name Formgong
+
+layout:
+  header: 'body > header.hdr'
+  menu: 'body > nav#menu'
+  footer: 'body > footer.ft'
+
+css:
+  mode: plain
+  routes: ['/']
+  # Google Fonts is stripped; the Astro release zip carries the same faces as woff2.
+  fontFaces: ['extras/odera-astro/public/site.css']
+  # Upstream's inline script set html.js, html.menu-open and [data-rv].in; the shared
+  # runtime (Documentation/Developer/JavaScript.md) sets html.tpl-js, html.tpl-menu-open
+  # and [data-tpl-reveal-state="in"|"out"]. Specific rules first, the generic renames last.
+  # Lines stay visible unless the reveal module armed them (state attribute present).
+  replace:
+    - {from: '[data-rv].in', to: '[data-tpl-reveal-state="in"]'}
+    - {from: '.lines.in ', to: '.lines[data-tpl-reveal-state="in"] '}
+    - {from: 'html.js .lines .ln > span { display', to: 'html.js .lines[data-tpl-reveal-state] .ln > span { display'}
+    - {from: '[data-rv]', to: '[data-tpl-reveal-state]'}
+    - {from: 'html.js', to: 'html.tpl-js'}
+    - {from: '.menu-open', to: '.tpl-menu-open'}
+
+
+# Theme chrome → Resources/Private/Language/Themes/odera.xlf (domain webcon_templates.themes.odera).
+# The importer owns the whole file: frontend chrome first, then the backend wording of the
+# theme set (CType titles, variants, tones, backend layouts), all English (contract §8).
+labels:
+  skip.link: 'a.skip'
+  header.home: {source: 'Odera, home page', note: 'aria-label of the logo link (upstream: "Odera, back to top" on the one-pager).'}
+  header.navigation: {select: 'header nav.nav', attr: aria-label}
+  header.phoneHours: 'header .phone small'
+  header.call: 'header .slant .call'
+  header.book: {source: 'Book', note: 'Header button; "a visit" (header.bookMore) is hidden below 420 px.'}
+  header.bookMore: {source: 'a visit'}
+  menu.toggle: 'header .m-btn .m-t'
+  menu.close: {source: 'Close menu'}
+  menu.navigation: {select: 'nav#menu', attr: aria-label}
+  treatments.index: '.tx-index > .lbl'
+  team.pronunciation: '#team .say'
+  team.strip: {source: 'Team portraits, scrollable', note: 'aria-label of the portrait row (a scrolling region on phones); differs from the section heading.'}
+  reviews.tab: '#reviews .rv-box > .tab'
+  reviews.track: {source: 'Patient reviews', note: 'aria-label of the scrollable review track (a region); differs from the section heading.'}
+  reviews.carousel: {source: 'carousel', note: 'aria-roledescription of the review track.'}
+  reviews.slide: {source: 'Review {current} of {total}', note: 'aria-label of one review slide.'}
+  reviews.slideRole: {source: 'slide', note: 'aria-roledescription of one review (a group).'}
+  reviews.dot: {source: 'Review {index}', note: 'aria-label of a slider dot.'}
+  reviews.previous: {select: '#reviews .arr[data-step="-1"]', attr: aria-label}
+  reviews.next: {select: '#reviews .arr[data-step="1"]', attr: aria-label}
+  form.tab: '#book form > .tab'
+  form.hint: '#c-msg-hint'
+  form.send: '#book form [data-send-label]'
+  form.thanks: {source: 'Thank you.', note: 'Headline of the confirmation that replaces the booking form.'}
+  form.again: {source: 'Send another request'}
+  footer.studio: 'footer .ft-grid > div:nth-child(1) > .lbl'
+  footer.visit: 'footer .ft-grid > div:nth-child(2) > .lbl'
+  footer.hours: 'footer .ft-grid > div:nth-child(3) > .lbl'
+  footer.contact: 'footer .ft-grid > div:nth-child(4) > .lbl'
+  footer.instagram: {select: 'footer .ft-grid a[aria-label]', attr: aria-label}
+  footer.navigation: {source: 'Site'}
+  footer.legal: {source: 'Legal'}
+  footer.disclaimer: {source: 'A fictional studio: names, reviews and prices are examples.'}
+  footer.copyright: {source: '© {year} {siteName}', note: 'ICU: year and siteName are named arguments.'}
+  error.code: {source: '404', note: 'Oversized numeral on the error page (decorative, aria-hidden).'}
+  # Backend wording (theme set page.tsconfig and backend layouts).
+  wizard.group: {source: 'Odera'}
+  ctype.hero: {source: 'Opening (photo or page title)'}
+  ctype.statement: {source: 'Approach statement'}
+  ctype.itemlist: {source: 'Treatments and prices'}
+  ctype.banner: {source: 'Photo banner'}
+  ctype.cards: {source: 'Visit steps'}
+  ctype.team: {source: 'Team portraits'}
+  ctype.testimonials: {source: 'Patient reviews'}
+  ctype.faq: {source: 'Questions'}
+  ctype.contact: {source: 'Booking'}
+  variant.hero.10: {source: 'Studio opening: headline across the photo seam'}
+  variant.hero.14: {source: 'Page title band'}
+  variant.statement.10: {source: 'Approach: sentence with an image pill'}
+  variant.itemlist.11: {source: 'Treatments with facts and booking links'}
+  variant.banner.10: {source: 'Lounge photo, statement below'}
+  variant.cards.10: {source: 'Visit steps: framed cards'}
+  variant.team.10: {source: 'Black-and-white portraits'}
+  variant.testimonials.10: {source: 'Ultramarine review band'}
+  variant.faq.10: {source: 'Question list'}
+  variant.contact.11: {source: 'Booking: details and request form'}
+  tone.default: {source: 'Ivory'}
+  tone.tone-muted: {source: 'Sand'}
+  tone.tone-inverse: {source: 'Charcoal'}
+  tone.tone-accent: {source: 'Ultramarine'}
+  backendLayout.home: {source: 'Odera: home (one-pager)'}
+  backendLayout.page: {source: 'Odera: inner page'}
+  backendLayout.error: {source: 'Odera: error page'}
+  backendLayout.main: {source: 'Main content'}
+
+sections:
+  hero:
+    select: 'section#top'
+    archetype: hero
+    variant: split
+    header_layout: 1
+    frame_class: default
+    drop: ['.hero-h.lite']           # aria-hidden duplicate of the h1 for the wipe effect (skin draws it)
+    fields:
+      header: {select: 'h1.hero-h', lines: true, accent: true}          # Smiles,|planned *by hand*
+      subheader: {select: '.hero-run', accent: true}                    # Veneers *Implants* Aligners …
+      badge_text: {select: '.hero-frame', lines: true}                  # Esthetic dental studio|N° 27 — Est. 2014
+      eyebrow: '.hero-where .lbl'
+      address: {select: '.hero-where p:not(.lbl)', multiline: true}
+      lead: '.hero-note'
+    files:
+      image: '.hero-media img'
+    items:
+      select: '.hero-tags > span'
+      fields:
+        title: ':scope'
+
+  approach:
+    select: 'section#approach'
+    archetype: statement
+    variant: intro
+    header_layout: 2
+    fields:
+      header: '.appr-top > h2'
+      lead: '.appr-side > p'
+      # "Our work is" (ink) + the image pill + the rest of the sentence: the skin rebuilds
+      # <span class="lead">subheader</span> <span class="inl">image</span> bodytext.
+      subheader: '.wfill .lead'
+      bodytext: {select: '.wfill', html: true, replace: [{from: 'Our work is ', to: ''}]}
+      note: '.faces .more'                                              # +4
+    files:
+      image: '.wfill .inl img'                                          # the inline sketch pill
+      images: {select: '.faces img', all: true}                         # avatar stack
+
+  treatments:
+    select: 'section#treatments'
+    archetype: itemlist
+    variant: treatments
+    header_layout: 2
+    frame_class: tone-inverse
+    fields:
+      eyebrow: '.tx-head p.dot'
+      header: {select: '.tx-head h2', lines: true, accent: true}         # Five things|we do *carefully*
+      lead: '.tx-head p.muted'
+      cta_label: '.tx-cta a'
+      cta_link: {select: '.tx-cta a', attr: href}
+    items:
+      select: 'article.tx-item'
+      fields:
+        kicker: {select: '.tx-index button', parallel: true}            # the short name in the pinned index (Hygiene, not "& Care")
+        accent: 'h3.tx-title > em'                                      # Porcelain (italic)
+        title: 'h3.tx-title > span.ln'                                  # Veneers (roman)
+        text: '.tx-body > p.lead'
+      files:
+        image: '.tx-media img'
+      facts:
+        select: 'dl.spec > div'
+        fields:
+          label: 'dt'
+          value: 'dd'
+      links:
+        select: '.tx-list a'
+        fields:
+          label: ':scope'
+          detail: {select: ':scope', attr: data-pick}                    # booking topic: the skin appends #topic=<detail>
+          link: {value: '{{page:book}}'}                                 # JS keeps the link on a page that has the form
+
+  banner:
+    select: 'section.ban'
+    archetype: banner
+    variant: statement
+    header_layout: 2
+    fields:
+      header: {select: 'h2.ban-h', lines: true, accent: true}            # One patient|at a time,|*for* as long|as it takes.
+      lead: '.ban-sub > p'
+      cta_label: '.ban-sub > a'
+      cta_link: {select: '.ban-sub > a', attr: href}
+    files:
+      image: '.ban-img img'
+
+  visit:
+    select: 'section#visit'
+    archetype: cards
+    variant: process
+    header_layout: 2
+    frame_class: tone-inverse
+    fields:
+      eyebrow: '.vs-head p.dot'
+      header: {select: '.vs-head h2', lines: true, accent: true}         # From first talk|to *aftercare*
+      lead: '.vs-head p.muted'
+    items:
+      select: 'article.vs-card'
+      fields:
+        kicker: '.vs-num'
+        title: {select: 'h3', accent: true}                             # Treatment, then *aftercare*
+        text: '.vs-txt > p'
+        badge: '.tab'
+        tone: {select: ':scope', attr: class, map: {solid: accent}, optional: true}
+      files:
+        image: {select: '.ph img', optional: true}                       # the third card has the half-moon mark instead
+      facts:
+        select: '.vs-txt dl > div'
+        fields:
+          label: 'dt'
+          value: 'dd'
+
+  team:
+    select: 'section#team'
+    archetype: team
+    variant: portraits
+    header_layout: 2
+    drop: ['.say']                                                       # pronunciation note → label team.pronunciation
+    fields:
+      eyebrow: '.tm-top p.dot'
+      lead: '.tm-top p.muted'
+      header: {select: 'h2.tm-h', lines: true, accent: true}             # *Who* you’ll meet
+    items:
+      select: 'article.tm-card'
+      fields:
+        title: 'h3'
+        accent: '.lbl'                                                   # role ("Co-founder · Prosthodontist"; the team form calls accent "Role")
+        text: 'p'
+      files:
+        image: '.tm-ph img'
+
+  reviews:
+    select: 'section#reviews'
+    archetype: testimonials
+    variant: band
+    header_layout: 2
+    frame_class: tone-accent
+    fields:
+      eyebrow: '.rv-side p.dot'
+      header: {select: '.rv-side h2', lines: true, accent: true}         # In their|*own words*
+      lead: '.rv-side > p:not(.dot)'
+    items:
+      select: 'figure.rv-slide'
+      fields:
+        text: 'blockquote q'
+        title: 'figcaption'                                              # Leah M. · Veneers
+
+  faq:
+    select: 'section#faq'
+    archetype: faq
+    variant: list
+    header_layout: 2
+    fields:
+      eyebrow: 'p.dot'
+      header: {select: 'h2', lines: true, accent: true}                  # Before|you *book*
+    items:
+      select: '.faq-list > details'
+      fields:
+        title: 'summary'
+        content: {select: 'p', html: true}                               # faq answers are RTE (archetype item form)
+
+  book:
+    select: 'section#book'
+    archetype: contact
+    variant: booking
+    header_layout: 2
+    frame_class: tone-inverse
+    fields:
+      eyebrow: ':scope > p.dot'
+      header: {select: 'h2.ct-h', lines: true, accent: true}             # Book|*a visit*
+      lead: '.ct-info > p.lead'
+      # The booking form is an EXT:form element in the data folder (page "data" below);
+      # the contact skin renders the form it points to (Forms/Odera/booking.form.yaml).
+      records: {value: '{{record:data/booking-form}}', raw: true}
+    facts:
+      select: '.ct-info dl > div'
+      fields:
+        label: 'dt'
+        value: {select: 'dd', multiline: true}
+        link: {select: 'dd a', attr: href, optional: true}               # tel: / mailto:
+
+
+# Page tree. The upstream is a one-pager: home keeps every section in source order. The inner
+# pages go deeper than home instead of repeating it: each opens with a hero "page" band (layout
+# 14 = the page's h1) whose facts are new, then the home section the page is about, then copy
+# home does not have, and every page ends with a next step (the booking form or a closing band
+# with a Book button). Book, Treatments, Your visit, Team and Image credits use the block's spare
+# uids (root+3 … root+7) so the theme set can name them in settings.yaml (header button =
+# navigation.ctaPage, footer list = navigation.footerPages). "Reviews" and "FAQ" are link pages
+# (doktype 3) to the one-pager's sections, so the header has upstream's five entries.
+# One label per intent: every link to the booking form says "Book a visit"; only upstream's
+# treatments CTA keeps "Book a consultation" (the form's default topic).
+pages:
+  - key: home
+    route: /
+    title: Esthetic dental studio
+    navTitle: Home
+    slug: /
+    backendLayout: WebconOderaHome
+    backendLayoutNextLevel: WebconOderaPage
+    description: {select: 'meta[name="description"]', attr: content}
+    content: [hero, approach, treatments, banner, visit, team, reviews, faq, book]
+    children:
+      - key: treatments
+        uid: 7004
+        title: Treatments
+        slug: /treatments
+        description: Veneers, implants, clear aligners, whitening and hygiene at Odera, what every price includes, and answers to the questions people ask before they decide.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Treatments
+              header: 'On paper first,|then *by hand*'
+              lead: Five treatments, each planned on a 3D scan and carried out by the same two doctors in one quiet room, from the first sketch to the last check-up.
+              badge_text: 'Treatment planning|3D scan first'
+              cta_label: Book a visit
+              cta_link: '{{page:treatments}}#book'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-consult-9034e97f.webp', alt: 'A dentist and a patient look at a 3D scan of teeth on a screen'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Plans, value: Drawn on a 3D scan}}
+                - {fields: {label: Quotes, value: 'Written, itemised'}}
+                - {fields: {label: Ceramics, value: Shaded by hand}}
+          - {section: treatments, key: treatments, as: {fields: {cta_link: '{{page:treatments}}#book'}}}
+          - key: included
+            ctype: textmedia
+            header_layout: 2
+            fields:
+              header: 'What every *price* includes'
+              subheader: The prices above are where treatment starts. These are already part of them, whichever treatment you choose.
+              bodytext: '<ul><li><strong>A plan you can see</strong>A 3D design on screen and, for veneers, a trial smile you wear before any tooth is prepared.</li><li><strong>Temporary teeth and trays</strong>Nobody leaves without front teeth. Temporaries, starter aligners and whitening trays are in the price.</li><li><strong>No extras on the day</strong>Anaesthetic, x-rays and the lab work are part of the quote. If something changes, you get a new quote before we go on.</li><li><strong>Two check-ups</strong>At two weeks and at six months, to adjust the bite and polish the edges.</li><li><strong>Five-year warranty</strong>On veneers, crowns and implant crowns, as long as you keep your hygiene visits.</li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp', alt: 'Shade tabs and a pencil smile sketch prepared for a treatment plan', description: 'Every smile starts as a pencil sketch and a row of shade tabs.'}
+          - key: treatment-faq
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Treatment questions
+              header: 'Before|you *decide*'
+            collections:
+              webcon_items:
+                - {fields: {title: 'Do veneers damage my own teeth?', content: '<p>Porcelain veneers need a thin layer of enamel taken off, usually about half a millimetre, and we show you how much on the trial smile first. Composite bonding needs no preparation at all, and we say so when it is the better choice.</p>'}}
+                - {fields: {title: 'How long does an implant take from start to finish?', content: '<p>Three to six months. The surgery itself takes about an hour; the bone then heals around the implant for two to four months before the final crown is fitted. You wear a temporary tooth in between.</p>'}}
+                - {fields: {title: 'Can I take clear aligners out?', content: '<p>Yes, to eat, to drink anything but water and to brush. They work when you wear them about 22 hours a day, and we check the fit every eight weeks.</p>'}}
+                - {fields: {title: 'Does whitening make teeth sensitive?', content: '<p>Some people feel a short, sharp sensitivity for a day or two. We check for exposed roots and old fillings first, protect the gums in the studio and adjust the gel for home trays.</p>'}}
+                - {fields: {title: 'I brush well. Do I still need a hygiene visit?', content: '<p>A brush reaches about two thirds of each tooth. The hygiene visit cleans the rest, checks the gums and finds small problems while they are still small. Twice a year is enough for most people.</p>'}}
+          - book
+      - key: visit
+        uid: 7005
+        title: Your visit
+        slug: /your-visit
+        description: How a visit at Odera works, from the first talk and 3D scan to aftercare, and what to bring, how to get here and how paying works.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Your visit
+              header: 'Unhurried,|from the *start*'
+              lead: One treatment room, one patient per slot and appointments long enough to ask everything. This is what happens between your first message and your six-month check.
+              cta_label: Book a visit
+              cta_link: '{{page:visit}}#book'
+            collections:
+              webcon_facts:
+                - {fields: {label: Tram, value: 'Line 4, Estrel Quarter'}}
+                - {fields: {label: Parking, value: Two bays in the courtyard}}
+                - {fields: {label: Access, value: 'Step-free, with a lift'}}
+          - visit
+          - key: before
+            ctype: textmedia
+            header_layout: 2
+            imageorient: 26
+            fields:
+              header: 'Before you *come*'
+              subheader: A few practical things, so the first visit is about you and not about paperwork.
+              bodytext: '<ul><li><strong>What to bring</strong>A photo ID, the names of any medicines you take, and recent x-rays if another dentist has them. We can ask for them on your behalf.</li><li><strong>When you arrive</strong>Come five minutes early. The studio is on the first floor of the wharf building; we open the door for you, so there is no waiting room and no clipboard.</li><li><strong>Access</strong>Step-free from the street, a lift to the studio and a chair that lowers fully. Tell us if you need more time or a quieter slot.</li><li><strong>Paying</strong>Card or bank transfer. Treatment is paid in stages that follow the plan, never all at once up front.</li><li><strong>If you need to cancel</strong>Tell us one working day before and nothing is charged. We keep a short list of people who would like an earlier slot.</li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp', alt: 'A patient rests in the chair under a blue blanket while a hygienist prepares', description: 'Blankets, headphones and breaks are there for the asking.'}
+          - book
+      - key: team
+        uid: 7006
+        title: Team
+        slug: /team
+        description: The two doctors and the hygienist you meet at every visit, what each of them does and where they trained.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Our studio
+              header: 'Small on|*purpose*'
+              lead: The people who plan your treatment are the people who carry it out, and the people who answer your messages.
+              cta_label: Book a visit
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Founded, value: '2014'}}
+                - {fields: {label: Languages, value: 'English, Hungarian, Portuguese'}}
+                - {fields: {label: Visits a day, value: Eight at most}}
+          - key: team
+            ctype: webcon_templates_team
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: The team
+              header: '*Who* you''ll meet'
+              lead: Three people and one room. This is what each of them does at your visits, and where they trained.
+            collections:
+              webcon_items:
+                - fields: {title: Dr. Selene Oduya, accent: Co-founder · Prosthodontist, text: 'Plans every veneer and crown case and still shapes the first trial smile herself. She opened Odera in 2014 after ten years in a large clinic, because she wanted to see the same patients for longer than one appointment. Most weeks she spends a morning with the ceramist, matching shades by eye.', kicker: 'DDS · MSc in prosthodontics · 20 years in practice'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-1-ae9acd64.webp', alt: 'Black-and-white portrait of Dr. Selene Oduya'}]}
+                - fields: {title: Dr. Marek Antal, accent: Co-founder · Implant surgeon, text: 'Fifteen years of implant surgery, planned on 3D scans. He keeps the surgery short by doing the hard part on screen: every implant position is fixed on the scan before the day, and a printed guide carries it into the mouth. Explains the plan with a model in his hand.', kicker: 'DMD · Specialist in oral surgery · 15 years of implant work'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-2-ff6b491e.webp', alt: 'Black-and-white portrait of Dr. Marek Antal'}]}
+                - fields: {title: Hana Ferreira, accent: Dental hygienist, text: 'Runs the hygiene visits and the care membership, and will show you the one spot you keep missing. She trained in Lisbon and joined Odera in its second year; nervous patients often ask for her by name.', kicker: 'BSc in dental hygiene · At Odera since 2015'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-3-3614b981.webp', alt: 'Black-and-white portrait of Hana Ferreira'}]}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              eyebrow: Visit the studio
+              header: 'Meet|*us*'
+              lead: Come and see the room, meet the doctor who would treat you and leave with a written plan. Nothing is booked until you say yes.
+              cta_label: Book a visit
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Studio, value: "27 Calloway Wharf, Estrel Quarter\nPort Averly 2041"}}
+                - {fields: {label: Hours, value: "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00 · Sat 9:00 – 14:00"}}
+      - key: reviews-link
+        title: Reviews
+        slug: /reviews
+        doktype: 3
+        fields: {link: '{{page:home}}#reviews'}
+        content: []
+      - key: faq-link
+        title: FAQ
+        slug: /faq
+        doktype: 3
+        fields: {link: '{{page:home}}#faq'}
+        content: []
+      - key: book
+        uid: 7003
+        title: Book a visit
+        navTitle: Book a visit
+        slug: /book
+        description: Book a visit at Odera. We reply within one working day with a few times to choose from.
+        content:
+          - {section: book, key: book, header_layout: 1}
+          - faq
+      - key: credits
+        uid: 7007
+        title: Image credits
+        slug: /image-credits
+        navHide: true
+        description: Who made the photos on this site and under which licence.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: About this site
+              header: 'Image *credits*'
+              lead: Every photo on this site was made for the Odera template and is published with it under the MIT licence. The people, rooms and objects are fictional.
+          - key: credits
+            ctype: textmedia
+            header_layout: 100
+            generate: imageCredits
+            fields:
+              header: Photo credits
+              imagecols: 4
+  - key: '404'
+    uid: 7001
+    title: Page not found
+    slug: /404
+    navHide: true
+    backendLayout: WebconOderaError
+    content:
+      - key: not-found
+        ctype: text
+        header_layout: 1
+        fields:
+          header: This page is not here
+          bodytext: '<p>The address may have changed. Start again on the <a href="{{page:home}}">home page</a> or <a href="{{page:book}}">book a visit</a>.</p>'
+  - key: data
+    uid: 7002
+    title: Data
+    slug: /data
+    doktype: 254
+    navHide: true
+    content:
+      # Never rendered on its own: the booking sections point at it (records).
+      - key: booking-form
+        ctype: form_formframework
+        header_layout: 100
+        fields:
+          header: Odera booking form
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml'

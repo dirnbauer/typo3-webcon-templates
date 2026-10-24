@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Header of a core element: h1 in the page-band size (header_layout 1), else Odera's .h2; subheader as muted side text.</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <div class="pg-head">
+        <div>
+            <odera:molecule.headline record="{record}" id="c{record.uid}-h" level="{record.header_layout}" class="{f:if(condition: '{record.header_layout} == 1', then: 'pg-h', else: 'h2')}" />
+        </div>
+        <f:if condition="{record.subheader}"><div class="pg-side"><p class="muted">{record -> f:render.text(field: 'subheader')}</p></div></f:if>
+    </div>
+</f:if>
+</html>

@@ -1,0 +1,14 @@
+{
+  "bundles": [],
+  "note": "JavaScript is never copied into the snapshot (contract §6/§10). Names are kept for reference only.",
+  "routes": {
+    "/": [
+      {
+        "bytes": 6156,
+        "kind": "inline",
+        "sha256": "0ec62e27641661f479cfe257594e411b21c61767e038e75d3e9a24801928f25a",
+        "type": ""
+      }
+    ]
+  }
+}

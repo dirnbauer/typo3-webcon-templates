@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    An editor's own "Form" element (form_formframework: templateName Generic, plugin at .20) in
+    Odera's booking style: the charcoal .ct band, the header as the giant .ct-h line, the form
+    with Odera's EXT:form markup (site settings form.templates.*) and ?topic= preselection.
+</f:comment>
+<odera:layout.section class="ct ct--form" tone="tone-inverse" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <f:if condition="{record.header} && {record.header_layout} != 100"><odera:molecule.headline record="{record}" id="c{record.uid}-h" level="{record.header_layout}" class="ct-h" /></f:if>
+    <div class="ct-grid ct-grid--form">
+        <div class="ct-form" data-tpl-topic="topic">
+            <f:if condition="{content}">
+                <f:then>{content -> f:format.raw()}</f:then>
+                <f:else><f:cObject typoscriptObjectPath="{record.fullType}.20" data="{record}" table="{record.mainType}" /></f:else>
+            </f:if>
+        </div>
+    </div>
+</odera:layout.section>
+</html>

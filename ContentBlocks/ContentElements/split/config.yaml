@@ -1,0 +1,140 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/split
+typeName: webcon_templates_split
+title: 'Split'
+description: 'Renders text beside an image: headline, rich text, an optional quote with its author, and a column of points or facts, with the image on the left or right. Use it for: a concept or about section, a chef or founder portrait, a feature with its specification, a before and after comparison.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: split_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+      -
+        type: Linebreak
+      -
+        identifier: subheader
+        useExistingField: true
+  -
+    identifier: bodytext
+    useExistingField: true
+    enableRichtext: true
+    richtextConfiguration: default
+  -
+    identifier: image
+    type: File
+    maxitems: 1
+    allowed: common-image-types
+  -
+    identifier: images
+    type: File
+    maxitems: 6
+    allowed: common-image-types
+  -
+    identifier: split_media
+    type: Palette
+    fields:
+      -
+        identifier: imageorient
+        useExistingField: true
+      -
+        identifier: caption
+        type: Textarea
+        rows: 1
+  -
+    identifier: split_quote
+    type: Palette
+    fields:
+      -
+        identifier: quote_text
+        type: Textarea
+        rows: 4
+      -
+        identifier: author
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: role
+        type: Textarea
+        rows: 1
+  -
+    identifier: split_compare
+    type: Palette
+    fields:
+      -
+        identifier: left_title
+        type: Textarea
+        rows: 1
+      -
+        identifier: right_title
+        type: Textarea
+        rows: 1
+  -
+    identifier: split_actions
+    type: Palette
+    fields:
+      -
+        identifier: cta_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: cta_link
+        type: Link
+  -
+    identifier: webcon_items
+    type: Collection
+    foreign_table: webcon_templates_item
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 12
+    overrideType:
+      -
+        identifier: kicker
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: title
+        type: Textarea
+        useExistingField: true
+        rows: 1
+        required: true
+      -
+        identifier: text
+        type: Textarea
+        useExistingField: true
+        rows: 4
+      -
+        identifier: image
+        type: File
+        useExistingField: true
+        maxitems: 1
+        allowed: common-image-types
+  -
+    identifier: webcon_facts
+    type: Collection
+    foreign_table: webcon_templates_fact
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 12
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

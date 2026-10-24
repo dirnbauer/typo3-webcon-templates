@@ -1,0 +1,315 @@
+{
+  "aliases": {},
+  "external": [
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "preconnect"
+      ],
+      "url": "https://fonts.googleapis.com/"
+    },
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "css"
+      ],
+      "url": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
+    },
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "preconnect"
+      ],
+      "url": "https://fonts.gstatic.com/"
+    }
+  ],
+  "files": {
+    "assets/img/col-1.webp": {
+      "bytes": 77124,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "a4e15a22c2f5d470492e05512adc8b3a0645dfd114704c680cc028f79889bdf2"
+    },
+    "assets/img/col-2.webp": {
+      "bytes": 80820,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "127376511cdded5d6d8292e6611b497ba8a0df87dbd2ee83b4122fa2411a7498"
+    },
+    "assets/img/col-3.webp": {
+      "bytes": 52782,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "779970bc74e83ce72e9346bc52df0095d678cc77d96ca310ef954c72db4a1b9b"
+    },
+    "assets/img/hall.webp": {
+      "bytes": 218668,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "2a219554d3f5c5f143da3446fa8da3e892873a4e2630e8381d2cc76ce3e49d4a"
+    },
+    "assets/img/hero.webp": {
+      "bytes": 64730,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "4ebbaa4d1747a579076b487257eb74d3b3765b50af703a1e926a38973625e4e5"
+    },
+    "assets/img/models.webp": {
+      "bytes": 64750,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "f6dec973d74fe762b77b9bc313ed33b5e244cb8927f7b6745976fbb1d44e997f"
+    },
+    "assets/img/studio.webp": {
+      "bytes": 92812,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "8f1b24bdd53adbebd79966949ed5761fe47a091bf2708b3da72252820cafe336"
+    },
+    "assets/img/work-1.webp": {
+      "bytes": 57088,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "9b8205d08fe3c14a153b7bf07faa9b2ba7b12ef1e60e48648940b5c1637dfdc3"
+    },
+    "assets/img/work-2.webp": {
+      "bytes": 191316,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "cd5eceba373e7927720d993301159ed042f6c760b75d98973cc4d7c175724c9a"
+    },
+    "assets/img/work-3.webp": {
+      "bytes": 103262,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "4fc50eb021ee83c9b74ea4836079ee066e84268d3ea3fd9ae763a469ba7a811f"
+    },
+    "assets/img/work-4.webp": {
+      "bytes": 151150,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "ea6e3d85770dbe3f2086467f23b64771c0bbad766bda86df4b9690045c165883"
+    },
+    "assets/img/work-5.webp": {
+      "bytes": 48528,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "41ceffa63bb104bce5fb1d21926a23c4dee9441a69b54e9724534dac08a32b6b"
+    },
+    "assets/img/work-6.webp": {
+      "bytes": 69642,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "3e4f09d47f04c05c217ea0a0078d4f3ffb7d143f7fd494b5267c00793c987841"
+    },
+    "assets/img/work-7.webp": {
+      "bytes": 86634,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "0161ceedceb01f004724d66ca1669a872006d4583fcbd0099a14d54aa92c88bc"
+    },
+    "assets/img/work-8.webp": {
+      "bytes": 66176,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "46971e8213235b6d9d9b8a45c8a580cc00feee708a7ef2f31eec57e6c1214c7b"
+    },
+    "extras/quell-astro/LICENSE": {
+      "bytes": 1065,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "aa02160885be78cab8e6b68faa1578c24006070f728b7c81dbe619226585eca4"
+    },
+    "extras/quell-astro/README.md": {
+      "bytes": 1299,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "15aaf7122a90da15777b70899939c12763a9233130c39e6ffb1abeae9b7631c2"
+    },
+    "extras/quell-astro/package.json": {
+      "bytes": 259,
+      "kind": "json",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "0c89bf3079fb842140aabe84f63d3524e13d807d1434d9b2f0e35e25f3e3662e"
+    },
+    "extras/quell-astro/public/fonts/OFL-Archivo.txt": {
+      "bytes": 4388,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b"
+    },
+    "extras/quell-astro/public/fonts/archivo-normal-100-900-62125-latin-ext.woff2": {
+      "bytes": 85856,
+      "kind": "font",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "a75c792f980dc1dbe0e85efb721808267e32d2e7ef6c4a99d525c842d8712a08"
+    },
+    "extras/quell-astro/public/fonts/archivo-normal-100-900-62125-latin.woff2": {
+      "bytes": 90096,
+      "kind": "font",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "4c98b9d490d1698ec95f2ff17a6c7d0e72691864c0c5d7bc2a2c161b45afe5ad"
+    },
+    "extras/quell-astro/public/site.css": {
+      "bytes": 14690,
+      "kind": "css",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "8509a6a1f773f3cdd3748ddd6b18a620a6e1d8c11f665f191140415c40dfe814"
+    },
+    "extras/quell-astro/src/components/SectionContact.astro": {
+      "bytes": 2866,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "e5f9c776c1f6fe8eb1855a0292fbf555501a4d82b0acce340d1d5c2c1b25edb0"
+    },
+    "extras/quell-astro/src/components/SectionDuo.astro": {
+      "bytes": 431,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "71bd158f86a21c03ef687e3d37abbc5c30a85914f66f4b9587af397f457de967"
+    },
+    "extras/quell-astro/src/components/SectionFooter.astro": {
+      "bytes": 410,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "c8126820acdae9903a338ff6b47adc4e09a8dc15b9493123eeea9c87b4a046d8"
+    },
+    "extras/quell-astro/src/components/SectionHeader.astro": {
+      "bytes": 548,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "aed519c6604bfa87e72f067deddf648d9084eee994e7c6dc13a9ad4b9c021fd3"
+    },
+    "extras/quell-astro/src/components/SectionNotes.astro": {
+      "bytes": 235,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "4ed3aded01dd197906ecd363344b2255ef9c6a62d8e540debc9ca31f46cb26b8"
+    },
+    "extras/quell-astro/src/components/SectionPractice.astro": {
+      "bytes": 568,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "3feb0e0c0ff69d8a5c5820a50e1eeb8758db274f193e2ee006dcfc683092553c"
+    },
+    "extras/quell-astro/src/components/SectionStatement.astro": {
+      "bytes": 158,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "6724ae63aaf2569a3c4ac09d255b262a4ca76c27a91501c488d6e5ab55084929"
+    },
+    "extras/quell-astro/src/components/SectionTop.astro": {
+      "bytes": 1546,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "25a9a308a7b043dcd26456b0ec02aca8c17a13e26588a0d44808786479dd8059"
+    },
+    "extras/quell-astro/src/components/SectionWide.astro": {
+      "bytes": 302,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "28b8d94036a216dc04a6194eb2049958ecdc992908000797b9b37940b5e9a720"
+    },
+    "extras/quell-astro/src/components/SectionWork.astro": {
+      "bytes": 2835,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "3639e7695ed0874b8eb0983ccf4b6a81dbde5cdc563b57e7a9bebee754d7fa8c"
+    },
+    "extras/quell-astro/src/content.json": {
+      "bytes": 6565,
+      "kind": "json",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "010ac1c08b18daeba05e0d7c6fb27af5baa3e9821573fc68d3c299e1d2861560"
+    },
+    "extras/quell-astro/src/layouts/Base.astro": {
+      "bytes": 715,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "b962342b4fa9eb04ada856cce5908f44050149c498e9127664749f857fd90b93"
+    },
+    "extras/quell-astro/src/pages/index.astro": {
+      "bytes": 875,
+      "kind": "other",
+      "referencedBy": [
+        "extra:quell-astro"
+      ],
+      "sha256": "7ec998469b5983aa2043649fc940cfb0a70e2b89e7278a728b9a8342c94f526c"
+    }
+  },
+  "skipped": []
+}

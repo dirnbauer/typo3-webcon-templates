@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Images in Odera's photo boxes with muted captions.</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.image}"><div class="pg-figures pg-figures--grid"><f:for each="{record.image}" as="file"><figure><odera:atom.photo image="{file}" maxWidth="1600" sizes="(min-width: 768px) 30vw, 92vw" /><f:if condition="{file.description}"><figcaption class="pg-caption">{file.description}</figcaption></f:if></figure></f:for></div></f:if>
+</f:section>
+</html>

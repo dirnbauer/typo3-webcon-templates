@@ -1,0 +1,6 @@
+<f:comment>
+    The thin white frame inside a photo with one or two corner labels (upstream .hero-frame).
+    text is a badge field such as "Esthetic dental studio|N° 27 — Est. 2014". Decorative.
+</f:comment>
+<f:argument name="text" type="string" />
+<div class="hero-frame" aria-hidden="true">{text -> tpl:format.lines(wrap: 'span', class: 'lbl')}</div>

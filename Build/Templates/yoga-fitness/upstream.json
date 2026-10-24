@@ -1,0 +1,37 @@
+{
+  "slug": "yoga-fitness",
+  "theme": "YogaFitness",
+  "family": "scintilla-astro",
+  "repo": "https://github.com/Scintillaweb/Yoga-Fitness",
+  "ref": "e39096020ae7a04f1699dd9df114d5b964caf8ae",
+  "commit": "e39096020ae7a04f1699dd9df114d5b964caf8ae",
+  "licence": "MIT",
+  "demoUrl": "https://yoga-fitness-seven.vercel.app",
+  "siteOrigins": [
+    "https://yoga-fitness-seven.vercel.app"
+  ],
+  "build": {
+    "install": "npm ci --ignore-scripts",
+    "command": "npm run build",
+    "network": false
+  },
+  "outputDir": "dist",
+  "routes": {
+    "include": [
+      "**/*.html"
+    ],
+    "exclude": []
+  },
+  "content": [
+    "src/content/**",
+    "src/data/**",
+    "src/config/**"
+  ],
+  "licenceFiles": [
+    "src/assets/fonts/OFL-InterTight.txt",
+    "src/assets/fonts/OFL-InstrumentSerif.txt",
+    "README.md"
+  ],
+  "notes": "No tag; pinned main @e390960. Photos are CC0 from pxhere (README lists sources); the 5 identifiable-face images get replaced.",
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

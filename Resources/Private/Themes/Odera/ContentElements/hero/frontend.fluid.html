@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "hero" archetype. Variants (layout): 10 split = the one-pager's opening
+    (upstream section.hero#top: photo on the right half, the h1 crossing the seam in ink and white,
+    studio address and note at the foot; from 1024 px with motion the JS module Odera/motion pins
+    it: the seam opens to the full photo and the subheader runs through as "Veneers • Implants • …"
+    with the items as tags); 14 page = the title band of the inner pages (Organism/PageHead). The
+    band is the page's h1 whatever header_layout says (except 100 = hidden), because it is the
+    page title. Any other value renders the split opening.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Page" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Split" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Split">
+<odera:layout.section class="hero" id="c{data.uid}" anchor="top" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div class="hero-stick">
+        <div class="hero-media">
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><odera:atom.picture image="{file}" maxWidth="2400" sizes="(min-width: 1024px) 100vw, 92vw" priority="{true}" /></f:if></f:for>
+            <f:if condition="{data.badge_text}"><odera:molecule.frame text="{data.badge_text}" /></f:if>
+        </div>
+        <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" mode="spans" class="hero-h ink" />
+        <f:editMode><f:else><f:if condition="{data.header}"><div class="hero-h lite" aria-hidden="true">{data.header -> tpl:format.accent(class: '') -> tpl:format.lines(wrap: 'span', class: '')}</div></f:if></f:else></f:editMode>
+        <f:if condition="{data.subheader}"><p class="hero-run" aria-hidden="true"><f:for each="{data.subheader -> f:split(separator: ' ')}" as="word" iteration="w"><f:if condition="{w.isFirst}"><f:else><b></b></f:else></f:if>{word -> tpl:format.accent(tag: 'i', class: '')}</f:for></p></f:if>
+        <f:if condition="{data.webcon_items}"><div class="hero-tags lbl" aria-hidden="true"><f:for each="{data.webcon_items}" as="item"><span>{item.title}</span> </f:for></div></f:if>
+        <div class="hero-foot">
+            <div class="hero-where">
+                <f:if condition="{data.eyebrow}"><p class="lbl">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+                <f:if condition="{data.address}"><p>{data -> f:render.text(field: 'address')}</p></f:if>
+            </div>
+            <f:if condition="{data.lead}"><p class="hero-note">{data -> f:render.text(field: 'lead')}</p></f:if>
+        </div>
+    </div>
+</odera:layout.section>
+</f:section>
+
+<f:section name="Page">
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
+<odera:organism.pageHead id="c{data.uid}-h" sectionId="c{data.uid}" tone="{data.frame_class}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" badge="{data.badge_text}">
+    <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
+    <f:fragment name="heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines(wrap: 'span', class: 'ln', inner: 'span')}</f:else></f:editMode></f:fragment>
+    <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>
+    <f:fragment name="actions"><f:if condition="{data.cta_link.url} && {data.cta_label}"><odera:atom.slant href="{f:uri.typolink(parameter: data.cta_link)}" fill="{true}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</odera:atom.slant></f:if></f:fragment>
+    <f:fragment name="facts"><f:if condition="{data.webcon_facts}"><odera:molecule.facts facts="{data.webcon_facts}" class="pg-facts" /></f:if></f:fragment>
+</odera:organism.pageHead>
+</f:section>
+</html>

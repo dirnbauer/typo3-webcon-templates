@@ -1,0 +1,35 @@
+{
+  "build": null,
+  "commit": "be13b0d90d4690a56e8c81e2bc166e11a4f7f0db",
+  "commitDate": "2026-10-09T13:01:53+03:00",
+  "copyright": "Copyright (c) 2026 Formgong",
+  "extras": [
+    {
+      "name": "ocra-astro",
+      "sha256": "f67b7cf4066d5481d17531fd01652efff6cde7c8a09104755c5f8b560520ff26",
+      "url": "https://downloads.formgong.com/formgong-templates/ocra-1.0.0/ocra-astro.zip"
+    }
+  ],
+  "family": "formgong-html",
+  "harvestedAt": "2026-10-24",
+  "harvester": "1.0.0",
+  "licence": "MIT",
+  "licenceFile": "LICENSE",
+  "ref": "v1.0.0",
+  "repo": "https://github.com/formgong/ocra-template",
+  "routes": [
+    "/"
+  ],
+  "slug": "ocra",
+  "snapshot": {
+    "bytes": 1229756,
+    "files": 41
+  },
+  "theme": "Ocra",
+  "tools": {
+    "image": null,
+    "imageDigest": null,
+    "node": null,
+    "npm": null
+  }
+}

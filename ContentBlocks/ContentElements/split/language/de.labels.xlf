@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Split</source>
+        <target>Text und Bild</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders text beside an image: headline, rich text, an optional quote with its author, and a column of points or facts, with the image on the left or right. Use it for: a concept or about section, a chef or founder portrait, a feature with its specification, a before and after comparison.</source>
+        <target>Rendert Text neben einem Bild: Überschrift, Fließtext, ein optionales Zitat mit Urheber:in und eine Spalte mit Punkten oder Fakten, das Bild links oder rechts. Einsetzen für: einen Konzept- oder Über-uns-Abschnitt, das Porträt einer Köchin oder eines Gründers, ein Produktmerkmal mit Daten, einen Vorher-nachher-Vergleich.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.split_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="subheader.label">
+      <segment state="final">
+        <source>Subheadline</source>
+        <target>Unterzeile</target>
+      </segment>
+    </unit>
+    <unit id="bodytext.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="images.label">
+      <segment state="final">
+        <source>Images</source>
+        <target>Bilder</target>
+      </segment>
+    </unit>
+    <unit id="palettes.split_media.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="imageorient.label">
+      <segment state="final">
+        <source>Image side</source>
+        <target>Bildseite</target>
+      </segment>
+    </unit>
+    <unit id="caption.label">
+      <segment state="final">
+        <source>Caption</source>
+        <target>Bildunterschrift</target>
+      </segment>
+    </unit>
+    <unit id="palettes.split_quote.label">
+      <segment state="final">
+        <source>Quote</source>
+        <target>Zitat</target>
+      </segment>
+    </unit>
+    <unit id="quote_text.label">
+      <segment state="final">
+        <source>Quote</source>
+        <target>Zitat</target>
+      </segment>
+    </unit>
+    <unit id="author.label">
+      <segment state="final">
+        <source>Quote author</source>
+        <target>Zitat von</target>
+      </segment>
+    </unit>
+    <unit id="role.label">
+      <segment state="final">
+        <source>Author role</source>
+        <target>Rolle</target>
+      </segment>
+    </unit>
+    <unit id="palettes.split_compare.label">
+      <segment state="final">
+        <source>Comparison</source>
+        <target>Vergleich</target>
+      </segment>
+    </unit>
+    <unit id="left_title.label">
+      <segment state="final">
+        <source>Left title</source>
+        <target>Titel links</target>
+      </segment>
+    </unit>
+    <unit id="right_title.label">
+      <segment state="final">
+        <source>Right title</source>
+        <target>Titel rechts</target>
+      </segment>
+    </unit>
+    <unit id="palettes.split_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Points</source>
+        <target>Punkte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment state="final">
+        <source>Kicker</source>
+        <target>Kicker</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment state="final">
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_facts.label">
+      <segment state="final">
+        <source>Facts</source>
+        <target>Fakten</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

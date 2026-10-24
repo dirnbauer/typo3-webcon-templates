@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Posts</source>
+        <target>Beiträge</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders teasers for chosen pages or for the subpages of one page, from each page&apos;s title, subtitle, abstract, media, author and categories. Use it for: a magazine cover, the latest articles, related reading, a product catalogue.</source>
+        <target>Rendert Teaser für gewählte Seiten oder für die Unterseiten einer Seite, aus Titel, Untertitel, Zusammenfassung, Medien, Autor:in und Kategorien jeder Seite. Einsetzen für: ein Magazin-Cover, die neuesten Artikel, weiterführende Lektüre, einen Produktkatalog.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.posts_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="pages.label">
+      <segment state="final">
+        <source>Pages</source>
+        <target>Seiten</target>
+      </segment>
+    </unit>
+    <unit id="pages.description">
+      <segment state="final">
+        <source>Pick the pages to show, or one parent page whose subpages are listed.</source>
+        <target>Die anzuzeigenden Seiten wählen oder eine übergeordnete Seite, deren Unterseiten gelistet werden.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.posts_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

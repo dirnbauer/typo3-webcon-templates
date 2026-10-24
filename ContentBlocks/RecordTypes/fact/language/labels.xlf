@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Template fact</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>A label and value row: a specification, opening hours, a figure, a hotspot, a link or a plan feature.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.fact_row.label">
+      <segment>
+        <source>Row</source>
+      </segment>
+    </unit>
+    <unit id="label.label">
+      <segment>
+        <source>Label</source>
+      </segment>
+    </unit>
+    <unit id="value.label">
+      <segment>
+        <source>Value</source>
+      </segment>
+    </unit>
+    <unit id="detail.label">
+      <segment>
+        <source>Detail</source>
+      </segment>
+    </unit>
+    <unit id="link.label">
+      <segment>
+        <source>Link</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

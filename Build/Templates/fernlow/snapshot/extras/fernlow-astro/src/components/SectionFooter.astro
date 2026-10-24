@@ -1,0 +1,38 @@
+---
+import c from "../content.json";
+---
+<footer class="foot" aria-labelledby="foot-h">
+  <h2 class="sr" id="foot-h">{c.footer.h2_1}</h2>
+  <div class="foot-art" aria-hidden="true">
+    <svg viewBox="0 0 120 120" class="shape-sun" style="left:62%;top:22px;width:clamp(80px,9vw,130px)" fill="#FFA51F"><use href="#i-sun" /></svg>
+    <svg viewBox="0 0 110 200" style="left:4%;top:8px;width:clamp(64px,6vw,96px);color:#CDEDE5"><use href="#i-fern" /></svg>
+    <svg viewBox="0 0 110 200" style="left:9%;top:40px;width:clamp(44px,4vw,66px);color:#FFD84D;transform:rotate(14deg)"><use href="#i-fern" /></svg>
+    <svg viewBox="0 0 160 120" style="right:5%;top:46px;width:clamp(110px,11vw,170px)" fill="#FFC2D1"><use href="#i-blob" /></svg>
+    <svg viewBox="0 0 80 120" style="left:40%;top:70px;width:clamp(34px,3.4vw,52px);transform:rotate(-24deg)" fill="#D2295F"><use href="#i-leaf" /></svg>
+  </div>
+  <div class="foot-card">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="Fernlow Therapy, back to top"><svg aria-hidden="true"><use href="#i-koru" /></svg><span>{c.footer.span_2}</span></a>
+        <p>{c.footer.p_3}</p>
+      </div>
+      <div>
+        <h3 class="fh">{c.footer.h3_4}</h3>
+        <p set:html={c.footer.p_5_html}></p>
+      </div>
+      <div>
+        <h3 class="fh">{c.footer.h3_6}</h3>
+        <p set:html={c.footer.p_7_html}></p>
+      </div>
+      <div>
+        <h3 class="fh">{c.footer.h3_8}</h3>
+        <p><a href="tel:+15035550147">{c.footer.a_9}</a><br><a href="mailto:hello@fernlow.example">{c.footer.a_10}</a><br><a href="#book">{c.footer.a_11}</a></p>
+      </div>
+    </div>
+    <p class="emergency"><svg viewBox="0 0 40 36" aria-hidden="true" fill="#D2295F"><use href="#i-heart" /></svg>{c.footer.text_12}</p>
+    <div class="foot-bottom">
+      <p set:html={c.footer.p_13_html}></p>
+      <p set:html={c.footer.p_14_html}></p>
+    </div>
+  </div>
+</footer>

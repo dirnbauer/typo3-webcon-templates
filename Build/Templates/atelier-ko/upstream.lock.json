@@ -1,0 +1,47 @@
+{
+  "build": {
+    "command": "npm run build",
+    "install": "npm ci --ignore-scripts",
+    "network": false
+  },
+  "commit": "787c4aea68d3e28d117abfa8dfd3c174e903197d",
+  "commitDate": "2026-08-17T16:10:32+03:00",
+  "copyright": "Copyright (c) 2026 Andrei Alba",
+  "extras": [],
+  "family": "xoco-astro",
+  "harvestedAt": "2026-10-24",
+  "harvester": "1.0.0",
+  "licence": "MIT",
+  "licenceFile": "LICENSE",
+  "ref": "v2.0.0",
+  "repo": "https://github.com/xocothemes/atelier-ko",
+  "routes": [
+    "/",
+    "/404",
+    "/about/",
+    "/catalog/",
+    "/products/arvid-chair/",
+    "/products/halla-shelf/",
+    "/products/low-plinth-table/",
+    "/products/monolith-bench/",
+    "/products/oken-stool/",
+    "/products/tora-desk/"
+  ],
+  "slug": "atelier-ko",
+  "snapshot": {
+    "bytes": 1532702,
+    "files": 45
+  },
+  "theme": "AtelierKo",
+  "tools": {
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.2.2",
+    "image": "node:22",
+    "imageDigest": "node@sha256:63538dfe497cc29dfafdda25ada09b46db68a3f4cc205abf1f5d6bf0913f3384",
+    "node": "v22.23.4",
+    "npm": "10.9.9",
+    "sharp": "0.35.3",
+    "tailwindcss": "4.3.3",
+    "vite": "8.2.1"
+  }
+}

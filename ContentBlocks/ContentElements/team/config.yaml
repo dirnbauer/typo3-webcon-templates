@@ -1,0 +1,97 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/team
+typeName: webcon_templates_team
+title: 'Team'
+description: 'Renders the people behind the site: portrait, name, role and a short bio for each person, with optional profile links. Use it for: a team or coaches section, a magazine masthead, contributors.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: team_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: team_actions
+    type: Palette
+    fields:
+      -
+        identifier: cta_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: cta_link
+        type: Link
+  -
+    identifier: webcon_items
+    type: Collection
+    foreign_table: webcon_templates_item
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 40
+    overrideType:
+      -
+        identifier: title
+        type: Textarea
+        useExistingField: true
+        rows: 1
+        required: true
+      -
+        identifier: accent
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: kicker
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: text
+        type: Textarea
+        useExistingField: true
+        rows: 4
+      -
+        identifier: image
+        type: File
+        useExistingField: true
+        maxitems: 1
+        allowed: common-image-types
+      -
+        identifier: link_label
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: link
+        type: Link
+        useExistingField: true
+      -
+        identifier: links
+        type: Collection
+        useExistingField: true
+        foreign_table: webcon_templates_fact
+        shareAcrossTables: true
+        shareAcrossFields: true
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

@@ -1,0 +1,13 @@
+---
+import c from "../content.json";
+---
+<footer class="ft dark grain">
+  <div class="ft-grid">
+    <div><span class="lbl">{c.footer.span_1}</span><p>{c.footer.p_2}</p></div>
+    <div><span class="lbl">{c.footer.span_3}</span><p set:html={c.footer.p_4_html}></p></div>
+    <div><span class="lbl">{c.footer.span_5}</span><p set:html={c.footer.p_6_html}></p></div>
+    <div><span class="lbl">{c.footer.span_7}</span><ul><li><a href="tel:+15550140190">{c.footer.a_8}</a></li><li><a href="mailto:studio@example.com">{c.footer.a_9}</a></li><li><a href="#" aria-label="Odera on Instagram">{c.footer.a_10}</a></li></ul></div>
+  </div>
+  <p class="ft-word" aria-hidden="true" set:html={c.footer.p_11_html}></p>
+  <div class="ft-bot"><p set:html={c.footer.p_12_html}></p><p set:html={c.footer.p_13_html}></p></div>
+</footer>

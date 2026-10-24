@@ -1,0 +1,138 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/hero
+typeName: webcon_templates_hero
+title: 'Hero'
+description: 'Renders the opening section of a page: a headline with optional eyebrow, lead and up to two buttons, set against one image or a small image set, with optional chips, facts and a badge. Use it for: the first screen of a home page, a page title band, the head of a product or project page.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: hero_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+      -
+        type: Linebreak
+      -
+        identifier: subheader
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: image
+    type: File
+    maxitems: 1
+    allowed: common-image-types
+  -
+    identifier: images
+    type: File
+    maxitems: 6
+    allowed: common-image-types
+  -
+    identifier: hero_details
+    type: Palette
+    fields:
+      -
+        identifier: badge_text
+        type: Textarea
+        rows: 1
+      -
+        identifier: caption
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: note
+        type: Textarea
+        rows: 2
+      -
+        identifier: address
+        type: Textarea
+        rows: 3
+  -
+    identifier: hero_actions
+    type: Palette
+    fields:
+      -
+        identifier: cta_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: cta_link
+        type: Link
+      -
+        type: Linebreak
+      -
+        identifier: secondary_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: secondary_link
+        type: Link
+  -
+    identifier: webcon_items
+    type: Collection
+    foreign_table: webcon_templates_item
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 8
+    overrideType:
+      -
+        identifier: kicker
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: title
+        type: Textarea
+        useExistingField: true
+        rows: 1
+        required: true
+      -
+        identifier: text
+        type: Textarea
+        useExistingField: true
+        rows: 4
+      -
+        identifier: image
+        type: File
+        useExistingField: true
+        maxitems: 1
+        allowed: common-image-types
+      -
+        identifier: link_label
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: link
+        type: Link
+        useExistingField: true
+  -
+    identifier: webcon_facts
+    type: Collection
+    foreign_table: webcon_templates_fact
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 12
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

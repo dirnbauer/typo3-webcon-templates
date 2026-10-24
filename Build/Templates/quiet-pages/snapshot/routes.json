@@ -1,0 +1,228 @@
+{
+  "routes": [
+    {
+      "bytes": 46084,
+      "file": "pages/index.html",
+      "route": "/",
+      "sha256": "da5677fdaf260dd6592cb0491c10e740c7e23b0aff02eefedeb6fc7c81c9e273",
+      "title": "Quiet Pages - An independent magazine on writing, design, and the slow web"
+    },
+    {
+      "bytes": 20301,
+      "file": "pages/404.html",
+      "route": "/404",
+      "sha256": "bde432408b7a03dca7270f84e899a959fae4811c16cd232af636e78e2a0f4d5e",
+      "title": "Page not found | Quiet Pages"
+    },
+    {
+      "bytes": 26159,
+      "file": "pages/about/index.html",
+      "route": "/about/",
+      "sha256": "f2fd94397c3bada81b2ade28421e9cdd589e068d48fc2912488d21dd10684877",
+      "title": "About | Quiet Pages"
+    },
+    {
+      "bytes": 24680,
+      "file": "pages/authors/index.html",
+      "route": "/authors/",
+      "sha256": "e097972f86f46e50debb60d06b562f0551cdde13a852be3d34817b4fd8452aba",
+      "title": "Contributors | Quiet Pages"
+    },
+    {
+      "bytes": 27026,
+      "file": "pages/authors/elena-march/index.html",
+      "route": "/authors/elena-march/",
+      "sha256": "4cc78b3415eeeed05edca61448ddba761cc2279c78fab22a1a108ec50ea688d1",
+      "title": "Elena March | Quiet Pages"
+    },
+    {
+      "bytes": 28706,
+      "file": "pages/authors/mira-iwasaki/index.html",
+      "route": "/authors/mira-iwasaki/",
+      "sha256": "ef7d5b6c5595fec2f362f6e709fb0d8854b9b6e96972db0213a1d9587dbde0cb",
+      "title": "Mira Iwasaki | Quiet Pages"
+    },
+    {
+      "bytes": 28652,
+      "file": "pages/authors/samuel-okafor/index.html",
+      "route": "/authors/samuel-okafor/",
+      "sha256": "1acf06b855b6caf9c2349951ebc0a09812b8c06e4fcca25e40b800bb1173f5bf",
+      "title": "Samuel Okafor | Quiet Pages"
+    },
+    {
+      "bytes": 46776,
+      "file": "pages/blog/index.html",
+      "route": "/blog/",
+      "sha256": "83ed1f4576bdbd7c92da9b3613a93191e02391047a30d6d000f1f28d5486539c",
+      "title": "The archive | Quiet Pages"
+    },
+    {
+      "bytes": 68721,
+      "file": "pages/blog/a-conversation-with-a-bookbinder/index.html",
+      "route": "/blog/a-conversation-with-a-bookbinder/",
+      "sha256": "aa96d6301448caf9281a21f4af134e2a9f77bd7a8c89904b872f23050c9d1820",
+      "title": "A conversation with a bookbinder | Quiet Pages"
+    },
+    {
+      "bytes": 69147,
+      "file": "pages/blog/building-tools-that-disappear/index.html",
+      "route": "/blog/building-tools-that-disappear/",
+      "sha256": "66561e3a95d82ba56fb590967baac12e79e24f799e291c9f03957d3372bfa984",
+      "title": "Building tools that disappear | Quiet Pages"
+    },
+    {
+      "bytes": 68615,
+      "file": "pages/blog/field-notes-from-a-small-harbour/index.html",
+      "route": "/blog/field-notes-from-a-small-harbour/",
+      "sha256": "34ccfb76da05d0a1ad0d43093e9810ca40b6fff34f479e890dbe845b75d467e0",
+      "title": "Field notes from a small harbour | Quiet Pages"
+    },
+    {
+      "bytes": 68657,
+      "file": "pages/blog/in-praise-of-the-narrow-column/index.html",
+      "route": "/blog/in-praise-of-the-narrow-column/",
+      "sha256": "74062e9d60f65437b82a6af63fd9e51dd190af5390b739aa94c1ede098975a65",
+      "title": "In praise of the narrow column | Quiet Pages"
+    },
+    {
+      "bytes": 68383,
+      "file": "pages/blog/the-grammar-of-good-buttons/index.html",
+      "route": "/blog/the-grammar-of-good-buttons/",
+      "sha256": "527d37c1d7d058e8d75be2d6dc100599161f81f2c0e206d02299fde00f863c02",
+      "title": "The grammar of good buttons | Quiet Pages"
+    },
+    {
+      "bytes": 70200,
+      "file": "pages/blog/the-quiet-craft-of-writing-on-the-web/index.html",
+      "route": "/blog/the-quiet-craft-of-writing-on-the-web/",
+      "sha256": "27232def937441cd1c19e46c17d5c39f16094716c229a0dad4ee5767ecc36ab9",
+      "title": "The quiet craft of writing on the web | Quiet Pages"
+    },
+    {
+      "bytes": 68129,
+      "file": "pages/blog/what-i-learned-from-a-year-of-walking/index.html",
+      "route": "/blog/what-i-learned-from-a-year-of-walking/",
+      "sha256": "27acb1c5b6e0425bc589280c65e9bd293a6045a3c0f07f06cd5a526d02cfbefa",
+      "title": "What I learned from a year of walking | Quiet Pages"
+    },
+    {
+      "bytes": 68564,
+      "file": "pages/blog/writing-against-the-algorithm/index.html",
+      "route": "/blog/writing-against-the-algorithm/",
+      "sha256": "3d24604d57d10341eac33ad93a72d09a8c6c39280a8e8450b962e1611d0e2b2c",
+      "title": "Writing against the algorithm | Quiet Pages"
+    },
+    {
+      "bytes": 27171,
+      "file": "pages/categories/index.html",
+      "route": "/categories/",
+      "sha256": "bb0ad49ee4551025b683369fc1a1e8003e1b84cefe409929d781005d718f7d85",
+      "title": "Sections | Quiet Pages"
+    },
+    {
+      "bytes": 26336,
+      "file": "pages/categories/design/index.html",
+      "route": "/categories/design/",
+      "sha256": "fe71aecdbf6199f94bcd0890b8429a9075a5e72262c4082d7218ded26c51e46d",
+      "title": "Design | Quiet Pages"
+    },
+    {
+      "bytes": 24752,
+      "file": "pages/categories/engineering/index.html",
+      "route": "/categories/engineering/",
+      "sha256": "521100ec2747fc5ef339d29119f421ac614fedc24d8ffcdced056ecc8d6456a4",
+      "title": "Engineering | Quiet Pages"
+    },
+    {
+      "bytes": 26337,
+      "file": "pages/categories/essays/index.html",
+      "route": "/categories/essays/",
+      "sha256": "5a9260504ed8db48114f4eeaf77e227396be7a3166a3959afa1fce408e60518c",
+      "title": "Essays | Quiet Pages"
+    },
+    {
+      "bytes": 26390,
+      "file": "pages/categories/field-notes/index.html",
+      "route": "/categories/field-notes/",
+      "sha256": "7bc6667ddab390a6d35e1c37a8a8d045729811e7ddbc96d0600b3386d2502e21",
+      "title": "Field Notes | Quiet Pages"
+    },
+    {
+      "bytes": 24757,
+      "file": "pages/categories/interviews/index.html",
+      "route": "/categories/interviews/",
+      "sha256": "02805daa299576d0088d2a419bf413d5a8de596ed6073d96fc587bc3298bb2a4",
+      "title": "Interviews | Quiet Pages"
+    },
+    {
+      "bytes": 25891,
+      "file": "pages/contact/index.html",
+      "route": "/contact/",
+      "sha256": "3c8c29b6828ee74fc352fba03817fa6a26230b5d85cf031c45268eb40350e017",
+      "title": "Contact | Quiet Pages"
+    },
+    {
+      "bytes": 26915,
+      "file": "pages/tags/index.html",
+      "route": "/tags/",
+      "sha256": "82848f47d282d10107ad7a90cbf3f94bdc462047008a47b796c22d546abcdb80",
+      "title": "Tags | Quiet Pages"
+    },
+    {
+      "bytes": 24188,
+      "file": "pages/tags/books/index.html",
+      "route": "/tags/books/",
+      "sha256": "00214718f2638aca4bb51aecf21ccba36041b012d5dd35ed139f71475f909967",
+      "title": "Writing tagged Books | Quiet Pages"
+    },
+    {
+      "bytes": 25938,
+      "file": "pages/tags/minimalism/index.html",
+      "route": "/tags/minimalism/",
+      "sha256": "c1837a6153336f898a44c504a6537f92cc339b0d1c4c15d0ac85eb2839187786",
+      "title": "Writing tagged Minimalism | Quiet Pages"
+    },
+    {
+      "bytes": 27546,
+      "file": "pages/tags/process/index.html",
+      "route": "/tags/process/",
+      "sha256": "bc6633a234ebf30b1166551f0e58c5f50353aed9a1fdb4b9f0cba70a42cdf004",
+      "title": "Writing tagged Process | Quiet Pages"
+    },
+    {
+      "bytes": 25788,
+      "file": "pages/tags/tools/index.html",
+      "route": "/tags/tools/",
+      "sha256": "a404f8396eba2fcc94b6ddd7c0bc44ddc17921505c24f25ded9c15c6b796186a",
+      "title": "Writing tagged Tools | Quiet Pages"
+    },
+    {
+      "bytes": 25841,
+      "file": "pages/tags/travel/index.html",
+      "route": "/tags/travel/",
+      "sha256": "7e3b5feada871dadfed56ab0ec698fec39b80c574c5a1e69d2cff58dee0b20f0",
+      "title": "Writing tagged Travel | Quiet Pages"
+    },
+    {
+      "bytes": 25859,
+      "file": "pages/tags/typography/index.html",
+      "route": "/tags/typography/",
+      "sha256": "016113fa6321316d62862790afd3486605c937246620db5a75886aab0ad58e36",
+      "title": "Writing tagged Typography | Quiet Pages"
+    },
+    {
+      "bytes": 27457,
+      "file": "pages/tags/web/index.html",
+      "route": "/tags/web/",
+      "sha256": "d34aa0ebe69b5eaa76023942de32343b09c7a9df8e6fbdc7d511885aa93798a3",
+      "title": "Writing tagged Web | Quiet Pages"
+    },
+    {
+      "bytes": 27482,
+      "file": "pages/tags/writing/index.html",
+      "route": "/tags/writing/",
+      "sha256": "8471323bac55583ada470ab21aab36bad005079c621d9ee26dc8711b48bb0a25",
+      "title": "Writing tagged Writing | Quiet Pages"
+    }
+  ]
+}

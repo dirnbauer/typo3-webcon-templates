@@ -1,0 +1,23 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A record's marker headline (contract §4: editors type *accent* and | line breaks) in one of
+    Odera's three shapes:
+      lines  <span class="ln"><span>…</span></span> per line (.lines headings that rise line by line)
+      spans  <span>…</span> per line (the hero h1)
+    (wrapped lines are joined with a space: the heading's text reads "Book a visit", not "Booka visit")
+      plain  accents + <br> between lines (card titles)
+    level is the record's header_layout (100 = hidden, nothing rendered). In the Visual Editor the
+    raw field stays editable (f:editMode).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="id" type="string" />
+<f:argument name="field" type="string" optional="{true}" default="header" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="mode" type="string" optional="{true}" default="plain" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<f:variable name="text" value="{record.{field}}" />
+<f:if condition="{text}">
+<odera:atom.heading level="{level}" id="{id}" class="{class}" reveal="{reveal}"><f:editMode><f:then>{record -> f:render.text(field: field)}</f:then><f:else><f:switch expression="{mode}"><f:case value="lines">{text -> tpl:format.accent(class: '') -> tpl:format.lines(wrap: 'span', class: 'ln', inner: 'span')}</f:case><f:case value="spans">{text -> tpl:format.accent(class: '') -> tpl:format.lines(wrap: 'span', class: '')}</f:case><f:defaultCase>{text -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:defaultCase></f:switch></f:else></f:editMode></odera:atom.heading>
+</f:if>
+</html>

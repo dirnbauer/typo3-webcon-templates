@@ -1,0 +1,17 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Section opener of the dark bands (upstream .tx-head / .vs-head): dot eyebrow and a large
+    .h2 .lines headline on the left, the muted lead on the right. class picks the band's grid.
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="class" type="string" />
+<f:argument name="id" type="string" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<div class="{class}">
+    <div>
+        <f:if condition="{record.eyebrow}"><odera:atom.dot>{record -> f:render.text(field: 'eyebrow')}</odera:atom.dot></f:if>
+        <odera:molecule.headline record="{record}" id="{id}" level="{level}" mode="lines" class="h2 lines" reveal="{true}" />
+    </div>
+    <f:if condition="{record.lead}"><p class="muted" data-tpl-reveal>{record -> f:render.text(field: 'lead')}</p></f:if>
+</div>
+</html>

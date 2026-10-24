@@ -1,0 +1,331 @@
+{
+  "aliases": {},
+  "external": [
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "preconnect"
+      ],
+      "url": "https://fonts.googleapis.com/"
+    },
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "css"
+      ],
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap"
+    },
+    {
+      "referencedBy": [
+        "/"
+      ],
+      "roles": [
+        "preconnect"
+      ],
+      "url": "https://fonts.gstatic.com/"
+    }
+  ],
+  "files": {
+    "assets/img/bowl.webp": {
+      "bytes": 32778,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "61b460a85f2caddbdf5d8089f13540a85c7c71a62a26f62ddd2ea016d1b74e42"
+    },
+    "assets/img/cups.webp": {
+      "bytes": 18762,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "e11cfcd16752c6d3ede712ef799380465687e873124ed136e1ba009c0c9f3d4a"
+    },
+    "assets/img/hero.webp": {
+      "bytes": 98416,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "74a3205d7d9c7ced927b79a2b344764a3fd2799884d2309570b3edaabc318a44"
+    },
+    "assets/img/pitcher.webp": {
+      "bytes": 28558,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "44db742065e2039dd5f2667e0873e6847106b4b2bc54805810531fdd1653d534"
+    },
+    "assets/img/studio.webp": {
+      "bytes": 163026,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "693aa2b5bdd6fe19a7791dbed362717097b4c42995d669f3f8e85e2f9e86c0a4"
+    },
+    "assets/img/vase.webp": {
+      "bytes": 24790,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "7a4fffc36ffd61f0b504409bdccb43a38be9b6de8beb64d16dab7d241a09d3e8"
+    },
+    "assets/img/workshop.webp": {
+      "bytes": 47028,
+      "kind": "image",
+      "referencedBy": [
+        "/"
+      ],
+      "sha256": "86f0f10112ad99fb711f162d193f33b0a1889b535f9a36da14ad55c00e619462"
+    },
+    "extras/ocra-astro/LICENSE": {
+      "bytes": 1065,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "aa02160885be78cab8e6b68faa1578c24006070f728b7c81dbe619226585eca4"
+    },
+    "extras/ocra-astro/README.md": {
+      "bytes": 1291,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "877194b33f3379a89ce0fc8da675b6b76c13fb6d0d6970f5d7863553863498c4"
+    },
+    "extras/ocra-astro/package.json": {
+      "bytes": 258,
+      "kind": "json",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "f25171b80cb7d66e0b8b5bbe143aa8cf0e9ffbe59f918b7c20be2c20e54c1634"
+    },
+    "extras/ocra-astro/public/fonts/OFL-Inter.txt": {
+      "bytes": 4377,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    "extras/ocra-astro/public/fonts/OFL-InterTight.txt": {
+      "bytes": 4383,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "50240ab035cf1b6b3307940235481d515c4b6de3ab1fa843dbe59e7892cb9d58"
+    },
+    "extras/ocra-astro/public/fonts/inter-normal-400-latin-ext.woff2": {
+      "bytes": 85272,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "a28eb6d3ccb534ae0c94ca999371df024aab60b08c3c8a5720ee9e32fa0faaa2"
+    },
+    "extras/ocra-astro/public/fonts/inter-normal-400-latin.woff2": {
+      "bytes": 48432,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    "extras/ocra-astro/public/fonts/inter-normal-500-latin-ext.woff2": {
+      "bytes": 85272,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "a28eb6d3ccb534ae0c94ca999371df024aab60b08c3c8a5720ee9e32fa0faaa2"
+    },
+    "extras/ocra-astro/public/fonts/inter-normal-500-latin.woff2": {
+      "bytes": 48432,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    "extras/ocra-astro/public/fonts/inter-normal-600-latin-ext.woff2": {
+      "bytes": 85272,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "a28eb6d3ccb534ae0c94ca999371df024aab60b08c3c8a5720ee9e32fa0faaa2"
+    },
+    "extras/ocra-astro/public/fonts/inter-normal-600-latin.woff2": {
+      "bytes": 48432,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    "extras/ocra-astro/public/fonts/inter-tight-normal-500-latin-ext.woff2": {
+      "bytes": 89820,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "3c299662298bcf2cbf119996f900acce3782695a35e584bc22a566c5d6ea8b48"
+    },
+    "extras/ocra-astro/public/fonts/inter-tight-normal-500-latin.woff2": {
+      "bytes": 44916,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "83d548cd73ef2e039167db3adb5ea9d7a7870466ffc8a162c9820bc348938aaf"
+    },
+    "extras/ocra-astro/public/fonts/inter-tight-normal-600-latin-ext.woff2": {
+      "bytes": 89820,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "3c299662298bcf2cbf119996f900acce3782695a35e584bc22a566c5d6ea8b48"
+    },
+    "extras/ocra-astro/public/fonts/inter-tight-normal-600-latin.woff2": {
+      "bytes": 44916,
+      "kind": "font",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "83d548cd73ef2e039167db3adb5ea9d7a7870466ffc8a162c9820bc348938aaf"
+    },
+    "extras/ocra-astro/public/site.css": {
+      "bytes": 29336,
+      "kind": "css",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "5d4f4df17289dbcfb1de01a281bafa20b9cee4e66d9f66407a45099bf97023a0"
+    },
+    "extras/ocra-astro/src/components/SectionAsk.astro": {
+      "bytes": 141,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "4c9390f8930e467a41eeb90cff7668deb4fae23d7bd60316c1f6672f0b952ab6"
+    },
+    "extras/ocra-astro/src/components/SectionBand.astro": {
+      "bytes": 380,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "d45246a935398de94a2d4d9eacb9bf506bbbac027cedd9c3cbea06b6858ea63c"
+    },
+    "extras/ocra-astro/src/components/SectionFooter.astro": {
+      "bytes": 457,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "e5452f0010223591b3a4d38f03ba0616cb9f01762b024a83544b0f45cade9f84"
+    },
+    "extras/ocra-astro/src/components/SectionHeader.astro": {
+      "bytes": 1530,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "b9d295fa96f9a21c10a1722fdece1c0545c5d137e233f9e2c8988b42221f0f28"
+    },
+    "extras/ocra-astro/src/components/SectionHero.astro": {
+      "bytes": 872,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "89f3cdbdc3a1cf41710dd9b2972ca71032167ba0857a3255c17ad12480a4cbbb"
+    },
+    "extras/ocra-astro/src/components/SectionLetter.astro": {
+      "bytes": 1154,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "ce3628e43927a2af8b676da1fcb1090fc635f9e55a9ba24bd3c5d30e2ea56a71"
+    },
+    "extras/ocra-astro/src/components/SectionRows.astro": {
+      "bytes": 16985,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "bcb316b8501bda9ec868d3fa8cd8d48903374694c716a98b41dae8c01a014f95"
+    },
+    "extras/ocra-astro/src/components/SectionShop.astro": {
+      "bytes": 144,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "e928e2202503a548961a6737e287eef5aa2e237eb2b51c73db39e61a1624c4c3"
+    },
+    "extras/ocra-astro/src/components/SectionShop_2.astro": {
+      "bytes": 1458,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "c952279cc3b1e1ad350dbd235460f0db14d25016d10c677b4239a28f10b8891a"
+    },
+    "extras/ocra-astro/src/components/SectionSplit.astro": {
+      "bytes": 672,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "452762c998ad0cd1c36cd43809f61d738dc1808f7f841a49df2bcaa79fd75b38"
+    },
+    "extras/ocra-astro/src/components/SectionVisit.astro": {
+      "bytes": 570,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "690468eed0ada3b780225cfecbdddb83cd90014770b3c98da8185077de8998a5"
+    },
+    "extras/ocra-astro/src/content.json": {
+      "bytes": 8161,
+      "kind": "json",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "7b96aeddec3acc688bb55955a0ebc760a24dda79b77d7fc29c3ec83834258e08"
+    },
+    "extras/ocra-astro/src/layouts/Base.astro": {
+      "bytes": 827,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "7550b6b3024dc3a632150ca161591406580d5186a6f8a96208cfbc1c40301f12"
+    },
+    "extras/ocra-astro/src/pages/index.astro": {
+      "bytes": 941,
+      "kind": "other",
+      "referencedBy": [
+        "extra:ocra-astro"
+      ],
+      "sha256": "eb8af623996fa414f891d16e3305fb72dcc76babdaf366b2bf7cc5ab4b3dc9db"
+    }
+  },
+  "skipped": []
+}

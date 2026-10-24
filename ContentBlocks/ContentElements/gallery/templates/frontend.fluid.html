@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Neutral fallback for the "gallery" archetype: semantic HTML, no theme classes or CSS.
+    Template sets replace it per site with
+    tt_content.webcon_templates_gallery.templateRootPaths.30 = …/Themes/<Theme>/ContentElements/gallery/
+    and branch on {data.layout} (variant ints: Build/Data/archetypes.json).
+</f:comment>
+<section id="c{data.uid}" class="tpl-ce tpl-ce--gallery" data-tpl-ce="gallery" data-tpl-variant="{data.layout}" data-tpl-tone="{data.frame_class}">
+    <f:if condition="({data.header} && {data.header_layout} != 100) || {data.eyebrow} || {data.lead}">
+    <header class="tpl-ce__head">
+        <f:if condition="{data.eyebrow}"><p class="tpl-ce__eyebrow">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+        <f:render section="Headline" arguments="{data: data}"/>
+        <f:if condition="{data.lead}"><p class="tpl-ce__lead">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </header>
+    </f:if>
+    <f:if condition="{data.images}">
+        <ul class="tpl-ce__gallery" role="list">
+            <f:for each="{data.images}" as="file" iteration="i">
+            <li><figure>
+                <f:image image="{file}" maxWidth="1200" loading="lazy"/>
+                <f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if>
+            </figure></li>
+            </f:for>
+        </ul>
+    </f:if>
+    <f:if condition="{data.caption}"><p class="tpl-ce__caption">{data -> f:render.text(field: 'caption')}</p></f:if>
+</section>
+
+<f:section name="Headline">
+    <f:if condition="{data.header}">
+        <f:switch expression="{data.header_layout}">
+            <f:case value="1"><h1 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h1></f:case>
+            <f:case value="3"><h3 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h3></f:case>
+            <f:case value="4"><h4 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h4></f:case>
+            <f:case value="5"><h5 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h5></f:case>
+            <f:case value="100"></f:case>
+            <f:defaultCase><h2 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h2></f:defaultCase>
+        </f:switch>
+    </f:if>
+</f:section>
+
+<f:section name="HeadlineText"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:section>
+</html>

@@ -1,0 +1,59 @@
+{
+  "build": {
+    "command": "npm run build",
+    "install": "npm ci --ignore-scripts",
+    "network": false
+  },
+  "commit": "50a90560601c815081e31679e32a59a2b9ec33df",
+  "commitDate": "2026-10-13T10:25:13+03:00",
+  "copyright": "Copyright (c) 2026 Alex Prokhorov",
+  "extras": [],
+  "family": "startfrom-astro",
+  "harvestedAt": "2026-10-24",
+  "harvester": "1.0.0",
+  "licence": "MIT",
+  "licenceFile": "LICENSE",
+  "ref": "50a90560601c815081e31679e32a59a2b9ec33df",
+  "repo": "https://github.com/agnilem/parley-astro",
+  "routes": [
+    "/",
+    "/404",
+    "/blog/",
+    "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/",
+    "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/",
+    "/blog/how-smaller-models-yield-better-results/",
+    "/blog/how-we-built-real-time-agent-memory/",
+    "/blog/managing-customer-requests-with-parley-agents/",
+    "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/",
+    "/blog/parley-2.0-meet-the-new-agent-builder/",
+    "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/",
+    "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/",
+    "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/",
+    "/contact/",
+    "/pricing/",
+    "/terms-conditions/",
+    "/thank-you/",
+    "/waitlist/",
+    "/workflow-1/",
+    "/workflow-2/",
+    "/workflow-3/",
+    "/workflows/"
+  ],
+  "slug": "parley",
+  "snapshot": {
+    "bytes": 11212755,
+    "files": 141
+  },
+  "theme": "Parley",
+  "tools": {
+    "@tailwindcss/vite": null,
+    "astro": "7.3.2",
+    "image": "node:22",
+    "imageDigest": "node@sha256:63538dfe497cc29dfafdda25ada09b46db68a3f4cc205abf1f5d6bf0913f3384",
+    "node": "v22.23.4",
+    "npm": "10.9.9",
+    "sharp": "0.35.4",
+    "tailwindcss": null,
+    "vite": "8.2.2"
+  }
+}

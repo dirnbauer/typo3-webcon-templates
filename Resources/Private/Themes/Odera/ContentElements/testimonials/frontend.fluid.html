@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "testimonials" archetype, variant 10 band (upstream section.rv#reviews): the
+    ultramarine band with heading and intro on the left and the framed quote box on the right.
+    The quotes form a CSS scroll-snap track (JS module "slider": arrows; Odera/dots: the square
+    dots), one quote per view: a named region with the role description "carousel", each quote a
+    group described as "slide" (theme labels). Without JS all quotes stand one under the other
+    and the controls stay hidden.
+</f:comment>
+<odera:layout.section class="rv" tone="{data.frame_class}" id="c{data.uid}" anchor="reviews" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div class="rv-side">
+        <f:if condition="{data.eyebrow}"><odera:atom.dot>{data -> f:render.text(field: 'eyebrow')}</odera:atom.dot></f:if>
+        <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" mode="lines" class="h2 lines" reveal="{true}" />
+        <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+    </div>
+    <f:if condition="{data.webcon_items}">
+        <f:variable name="total" value="{data.webcon_items -> f:count()}" />
+        <f:variable name="slideRole" value="{f:translate(key: 'reviews.slideRole', domain: 'webcon_templates.themes.odera')}" />
+        <div class="rv-box" data-tpl-reveal data-tpl-slider>
+            <div class="rv-slides" data-tpl-slider-track tabindex="0" role="region" aria-roledescription="{f:translate(key: 'reviews.carousel', domain: 'webcon_templates.themes.odera')}" aria-label="{f:translate(key: 'reviews.track', domain: 'webcon_templates.themes.odera')}">
+                <f:for each="{data.webcon_items}" as="quote" iteration="i">
+                    <f:variable name="slideLabel" value="{f:translate(key: 'reviews.slide', domain: 'webcon_templates.themes.odera', arguments: {current: i.cycle, total: total})}" />
+                    <figure class="rv-slide{f:if(condition: i.isFirst, then: ' on')}" role="group" aria-roledescription="{slideRole}" aria-label="{slideLabel}" data-tpl-slider-label="{slideLabel}">
+                        <blockquote><q>{quote -> f:render.text(field: 'text')}</q></blockquote>
+                        <figcaption class="lbl">{quote -> f:render.text(field: 'title')}<f:if condition="{quote.accent}"> · {quote -> f:render.text(field: 'accent')}</f:if></figcaption>
+                    </figure>
+                </f:for>
+            </div>
+            <div class="rv-ctl">
+                <f:for each="{data.webcon_items}" as="quote" iteration="i"><button class="sq" type="button" aria-label="{f:translate(key: 'reviews.dot', domain: 'webcon_templates.themes.odera', arguments: {index: i.cycle})}" aria-current="{f:if(condition: i.isFirst, then: 'true', else: 'false')}" data-tpl-dot hidden></button></f:for>
+                <button class="arr" type="button" data-tpl-slider-prev aria-label="{f:translate(key: 'reviews.previous', domain: 'webcon_templates.themes.odera')}" hidden><odera:atom.icon name="back" /></button>
+                <button class="arr" type="button" data-tpl-slider-next aria-label="{f:translate(key: 'reviews.next', domain: 'webcon_templates.themes.odera')}" hidden><odera:atom.icon name="arrow" /></button>
+            </div>
+            <odera:atom.tab>{f:translate(key: 'reviews.tab', domain: 'webcon_templates.themes.odera')}</odera:atom.tab>
+        </div>
+    </f:if>
+</odera:layout.section>
+</html>

@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera's topic chips (upstream fieldset.chips): a fieldset with an uppercase legend and
+    slanted parallelogram labels; the native radios stay in the DOM (keyboard, ?topic= module).
+</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+        <fieldset class="{element.properties.containerClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}" id="{element.uniqueIdentifier}">
+            <legend class="lbl">{formvh:translateElementProperty(element: element, property: 'label')}<f:if condition="{element.required}"> *</f:if></legend>
+            <div>
+                <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
+                    <label for="{element.uniqueIdentifier}-{idIterator.index}"><f:form.radio
+                        property="{element.identifier}"
+                        id="{element.uniqueIdentifier}-{idIterator.index}"
+                        value="{value}"
+                        errorClass="is-invalid"
+                        additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                    /><span>{formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}</span></label>
+                </f:for>
+            </div>
+            <f:if condition="{validationResults.flattenedErrors}">
+                <p id="{element.uniqueIdentifier}-errors" class="status err" role="alert"><f:for each="{validationResults.errors}" as="error">{formvh:translateElementError(element: element, error: error)} </f:for></p>
+            </f:if>
+        </fieldset>
+    </f:form.validationResults>
+</formvh:renderRenderable>
+</html>

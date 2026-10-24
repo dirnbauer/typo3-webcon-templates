@@ -1,0 +1,39 @@
+{
+  "slug": "quiet-pages",
+  "theme": "QuietPages",
+  "family": "xoco-astro",
+  "repo": "https://github.com/xocothemes/quietpages",
+  "ref": "v3.0.1",
+  "commit": "dfaf8e31cd1755fcb9b54fab6f96173d92c710c1",
+  "licence": "MIT",
+  "demoUrl": "https://quietpages.xocoweb.workers.dev",
+  "siteOrigins": [
+    "https://quietpages.xocoweb.workers.dev"
+  ],
+  "build": {
+    "install": "npm ci --ignore-scripts",
+    "command": "npm run build",
+    "network": false
+  },
+  "outputDir": "dist",
+  "routes": {
+    "include": [
+      "**/*.html"
+    ],
+    "exclude": []
+  },
+  "content": [
+    "src/content/**/*.md",
+    "src/content/**/*.mdx",
+    "src/config/**",
+    "src/styles/**"
+  ],
+  "licenceFiles": [
+    "public/fonts/newsreader/OFL.txt",
+    "public/fonts/geist/LICENSE.txt",
+    "src/icons/lucide/LICENSE",
+    "src/icons/bootstrap/LICENSE.md"
+  ],
+  "notes": "LICENSE excludes the photos (Unsplash/Pexels, credited per image). hero-mist.jpg and the 3 Pexels portraits must be replaced (contract §2).",
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

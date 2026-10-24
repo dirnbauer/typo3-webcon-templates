@@ -1,0 +1,87 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/cta
+typeName: webcon_templates_cta
+title: 'Call to action'
+description: 'Renders a call to action: headline, short text and one or two buttons, optionally over an image, with scrolling words or with an embedded newsletter form. Use it for: the closing band of a page, a newsletter sign-up, a waitlist invitation.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: cta_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: image
+    type: File
+    maxitems: 1
+    allowed: common-image-types
+  -
+    identifier: cta_actions
+    type: Palette
+    fields:
+      -
+        identifier: cta_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: cta_link
+        type: Link
+      -
+        type: Linebreak
+      -
+        identifier: secondary_label
+        type: Textarea
+        rows: 1
+      -
+        identifier: secondary_link
+        type: Link
+  -
+    identifier: records
+    useExistingField: true
+    # Only a Form element (form_formframework) renders here. Content Blocks cannot narrow the
+    # shared records field per type (Relation "allowed" is non-overridable), so skins check
+    # the record type and theme sets point the record browser at the data folder
+    # (Architecture.md §3, records decision).
+    maxitems: 1
+  -
+    identifier: webcon_items
+    type: Collection
+    foreign_table: webcon_templates_item
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 12
+    overrideType:
+      -
+        identifier: title
+        type: Textarea
+        useExistingField: true
+        rows: 1
+        required: true
+      -
+        identifier: accent
+        type: Textarea
+        useExistingField: true
+        rows: 1
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "cards" archetype, variant 10 process (upstream section.vs): section head
+    and framed step cards — photo and text side by side (the second card mirrors), the number in
+    lavender Bodoni, facts, the corner tab (badge). A card with tone "accent" is the solid
+    ultramarine card with the large half-moon mark instead of a photo. From 1024 px with motion
+    the cards stick one below the other and the covered card shrinks and darkens (Odera/motion).
+</f:comment>
+<odera:layout.section class="vs" tone="{data.frame_class}" id="c{data.uid}" anchor="visit" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <odera:molecule.sectionHead record="{data}" class="vs-head" id="c{data.uid}-h" level="{data.header_layout}" />
+    <f:if condition="{data.webcon_items}">
+        <div class="vs-cards">
+            <f:for each="{data.webcon_items}" as="item" iteration="i">
+                <f:variable name="solid"><f:switch expression="{item.tone}"><f:case value="accent">1</f:case><f:defaultCase>0</f:defaultCase></f:switch></f:variable>
+                <article class="vs-card{f:if(condition: '{solid} == 1', then: ' solid')}">
+                    <f:if condition="{solid} == 0"><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><odera:atom.photo image="{file}" maxWidth="1600" sizes="(min-width: 768px) 46vw, 92vw" /></f:if></f:for></f:if>
+                    <div class="vs-txt">
+                        <f:if condition="{item.kicker}"><span class="vs-num">{item -> f:render.text(field: 'kicker')}</span></f:if>
+                        <odera:molecule.headline record="{item}" field="title" id="c{data.uid}-s{i.cycle}" level="3" />
+                        <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
+                        <f:if condition="{item.facts}"><odera:molecule.facts facts="{item.facts}" /></f:if>
+                    </div>
+                    <f:if condition="{solid} == 1"><odera:atom.icon name="mark" /></f:if>
+                    <f:if condition="{item.badge}"><odera:atom.tab>{item.badge}</odera:atom.tab></f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+</odera:layout.section>
+</html>

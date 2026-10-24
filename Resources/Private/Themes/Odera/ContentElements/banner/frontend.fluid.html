@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "banner" archetype, variant 10 statement (upstream section.ban): the tall
+    lounge photo, then the giant four-line statement whose lines alternate centre / left / right
+    / centre (classes c, l, r, c; with motion the second and third line drift in from the sides,
+    overrides.css) and the short text with a slanted outline button. From 768 px the first line
+    overlaps the photo's lower edge as upstream; on phones it starts below the photo.
+</f:comment>
+<odera:layout.section class="ban" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><odera:atom.photo image="{file}" class="ban-img ph" maxWidth="2400" sizes="100vw" /></f:if></f:for>
+    <f:if condition="{data.header}">
+        <odera:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="ban-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines(wrap: 'span', classes: 'c,l,r,c')}</f:else></f:editMode></odera:atom.heading>
+    </f:if>
+    <f:if condition="{data.lead} || {data.cta_link.url}">
+        <div class="ban-sub">
+            <f:if condition="{data.lead}"><p data-tpl-reveal>{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><odera:atom.slant href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}" attributes="{data-tpl-reveal: ''}">{data -> f:render.text(field: 'cta_label')}</odera:atom.slant></f:if>
+        </div>
+    </f:if>
+</odera:layout.section>
+</html>

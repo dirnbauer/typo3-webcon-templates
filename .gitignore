@@ -6,3 +6,28 @@
 /Build/Reports/
 /Build/.cache/
 composer.lock
+/Build/Research/
+
+# Importer: review aid written by --propose-assets (never committed)
+/Build/Templates/*/assets.proposed.yaml
+
+# Upstream snapshots: text (HTML/CSS/JSON/MD) is committed; binary media and fonts
+# are NOT — some originals are not redistributable (see Build/Templates/*/assets.yaml).
+# `node Build/Importer/harvest.mjs <slug>` recreates them from the pinned commit.
+/Build/Templates/*/snapshot/**/*.jpg
+/Build/Templates/*/snapshot/**/*.jpeg
+/Build/Templates/*/snapshot/**/*.png
+/Build/Templates/*/snapshot/**/*.webp
+/Build/Templates/*/snapshot/**/*.avif
+/Build/Templates/*/snapshot/**/*.gif
+/Build/Templates/*/snapshot/**/*.mp4
+/Build/Templates/*/snapshot/**/*.webm
+/Build/Templates/*/snapshot/**/*.json.lottie
+/Build/Templates/*/snapshot/**/*.lottie
+/Build/Templates/*/snapshot/**/*.woff
+/Build/Templates/*/snapshot/**/*.woff2
+/Build/Templates/*/snapshot/**/*.ttf
+/Build/Templates/*/snapshot/**/*.otf
+/Build/Templates/*/snapshot/**/*.ico
+/Build/Templates/*/snapshot/**/*.pdf
+/Build/Templates/*/snapshot/**/*.svg

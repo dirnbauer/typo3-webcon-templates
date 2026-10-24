@@ -1,0 +1,33 @@
+{
+    "note": "sha256 of every file webcon-templates:import last wrote; a file whose current sha differs was edited by hand and is not overwritten without --force.",
+    "outputs": {
+        "Resources/Private/Data/Sites/odera.json": "195bbd7f4dd9cba795896db7d10d875a00b10aabac7ab85fde90d850535a4e5d",
+        "Resources/Private/Fixtures/Odera/odera-consult-9034e97f.webp": "9034e97fdff2718a4adfdb332a1f947aaa022e93c013df980d11fe8aee92da0f",
+        "Resources/Private/Fixtures/Odera/odera-detail-74662127.webp": "746621277129f32456d913529e79d254083954f15a8a1e08cc1b1f360d62d643",
+        "Resources/Private/Fixtures/Odera/odera-hero-37eda299.webp": "37eda29933fcbf02e3d5e524f27fc19c97b423f035e9abdb4fb075a5988afb64",
+        "Resources/Private/Fixtures/Odera/odera-studio-79a41862.webp": "79a418622e14a1c284bdfdbaf1086173f4b02323a5c1b8a4440d425a462401eb",
+        "Resources/Private/Fixtures/Odera/odera-svc-aligners-aedf1253.webp": "aedf12532ece1a265ee92b9ad11f0706095bc89225478bd8105596e9a6ab32e0",
+        "Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp": "577ccc3bccdb64635eeb92018a29f2ba4d4efe378190e05d59e59c9e3fcd53ea",
+        "Resources/Private/Fixtures/Odera/odera-svc-implants-4b3e963f.webp": "4b3e963f26cc7da703e962c69071c613486ac77758fa37f8200fa01ca65fd788",
+        "Resources/Private/Fixtures/Odera/odera-svc-veneers-97512de9.webp": "97512de99928fc0c7d4866e9af0ff02db32125fbb61e71691163f898a1fcbad9",
+        "Resources/Private/Fixtures/Odera/odera-svc-whitening-740b5e04.webp": "740b5e04616c5f099d34cbd12b6adcfefce6b4316ba9591451362a380c02c13e",
+        "Resources/Private/Fixtures/Odera/odera-team-1-ae9acd64.webp": "ae9acd6432245909e59dafdec51713732320d3849e9f8afd510c7832a636b94c",
+        "Resources/Private/Fixtures/Odera/odera-team-2-ff6b491e.webp": "ff6b491e39c767605e9493879859a9192eb02fe032f9cb737658fe3255bc7760",
+        "Resources/Private/Fixtures/Odera/odera-team-3-3614b981.webp": "3614b98186d88855c89af4eb591a4919ed135966a49677bf48e48f4be69bb0d8",
+        "Resources/Private/Language/Themes/odera.xlf": "da86a7c4ca9dd67871d2eeb582e30682e2ec85c3aac290331c8d5652f76fb200",
+        "Resources/Private/Themes/Odera/Css/upstream.generated.css": "9d79915a1e94301de381b8307afe804be622ccce08500d5f70bd136b7e5eff08",
+        "Resources/Public/Themes/Odera/Css/theme.css": "03c02f7992c1c12faeb879bfe7d6f5b1dd3c91783ca64067f75fcb5a0dd863b0",
+        "Resources/Public/Themes/Odera/Fonts/OFL-BodoniModa.txt": "931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046",
+        "Resources/Public/Themes/Odera/Fonts/OFL-HankenGrotesk.txt": "e02ccb89a86839b22feff7872ff5cc355cc0f58318d29eee20e2cf83a612f16d",
+        "Resources/Public/Themes/Odera/Fonts/bodoni-moda-italic-400-600-latin-ext.woff2": "028e7c63074f7f64d914b48cdf490c8b6c275a960509f885e55dd9d4b5fa8550",
+        "Resources/Public/Themes/Odera/Fonts/bodoni-moda-italic-400-600-latin.woff2": "3fac62d55a70c44bce64ff97db280b6b1c346575ea4c26c99b40eaf2367511b5",
+        "Resources/Public/Themes/Odera/Fonts/bodoni-moda-normal-400-600-latin-ext.woff2": "e00904cd96a4b289e3e56f9f12c59d2f49b33f56baf384336534e61024c088d0",
+        "Resources/Public/Themes/Odera/Fonts/bodoni-moda-normal-400-600-latin.woff2": "fe710b15e2acd1f30159cec96b10c3455a32d27104c29d4027c5465d81fc11fe",
+        "Resources/Public/Themes/Odera/Fonts/hanken-grotesk-normal-400-latin-ext.woff2": "a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2",
+        "Resources/Public/Themes/Odera/Fonts/hanken-grotesk-normal-400-latin.woff2": "1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59",
+        "Resources/Public/Themes/Odera/Fonts/hanken-grotesk-normal-500-latin-ext.woff2": "a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2",
+        "Resources/Public/Themes/Odera/Fonts/hanken-grotesk-normal-500-latin.woff2": "1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59",
+        "Resources/Public/Themes/Odera/Fonts/hanken-grotesk-normal-600-latin-ext.woff2": "a1376a563717f1efa2f5286ab23da2b61ae8dec827a77b97adfa01cad4ec4ee2",
+        "Resources/Public/Themes/Odera/Fonts/hanken-grotesk-normal-600-latin.woff2": "1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59"
+    }
+}

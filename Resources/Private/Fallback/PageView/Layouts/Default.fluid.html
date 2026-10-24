@@ -1,0 +1,58 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Neutral page shell of the base set (PAGEVIEW paths.0). Theme sets put their
+    own templates at paths.10; this one only renders when a theme has no
+    template for the page's backend layout, or on a site without a theme. Plain
+    semantic HTML, no CSS: skip link, header with the main menu, one main
+    landmark, footer with brand facts and the cross-site legal links.
+    Brand data comes from the site's settings object: PAGEVIEW's {settings} are the
+    TypoScript constants, which keep only the first line of a multi-line value
+    (address, hours).
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:variable name="facts" value="{site.settings.all.webconTemplates.brand}"/>
+<f:variable name="brand" value="{f:if(condition: facts.name, then: facts.name, else: site.configuration.websiteTitle)}"/>
+<a class="tpl-skip-link" href="#main-content"><f:translate key="LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:page.skipToContent"/></a>
+<header class="tpl-site-header">
+    <p class="tpl-site-header__brand"><f:link.page pageUid="{site.rootPageId}">{brand}</f:link.page></p>
+    <f:if condition="{mainMenu}">
+        <nav class="tpl-site-header__nav" aria-label="{f:translate(key: 'LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:page.mainNavigation')}">
+            <ul>
+                <f:for each="{mainMenu}" as="item">
+                <li>
+                    <a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a>
+                    <f:if condition="{item.children}">
+                        <ul>
+                            <f:for each="{item.children}" as="child"><li><a href="{child.link}"{f:if(condition: child.current, then: ' aria-current="page"') -> f:format.raw()}>{child.title}</a></li></f:for>
+                        </ul>
+                    </f:if>
+                </li>
+                </f:for>
+            </ul>
+        </nav>
+    </f:if>
+</header>
+<main id="main-content" class="tpl-site-main">
+    <f:render section="Main"/>
+</main>
+<footer class="tpl-site-footer">
+    <p class="tpl-site-footer__brand">{brand}<f:if condition="{facts.tagline}"> · {facts.tagline}</f:if></p>
+    <f:if condition="{facts.address}"><address>{facts.address -> f:format.nl2br()}</address></f:if>
+    <f:if condition="{facts.email} || {facts.phone}">
+        <p class="tpl-site-footer__contact">
+            <f:if condition="{facts.email}"><f:link.email email="{facts.email}"/></f:if>
+            <f:if condition="{facts.phone}"> <a href="tel:{facts.phone -> f:format.trim() -> f:replace(search: ' ', replace: '')}">{facts.phone}</a></f:if>
+        </p>
+    </f:if>
+    <f:if condition="{footerMenu}">
+        <nav aria-label="{f:translate(key: 'LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:page.footerNavigation')}">
+            <ul><f:for each="{footerMenu}" as="item"><li><a href="{item.link}">{item.title}</a></li></f:for></ul>
+        </nav>
+    </f:if>
+    <f:if condition="{legalMenu}">
+        <nav aria-label="{f:translate(key: 'LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:page.legalNavigation')}">
+            <ul><f:for each="{legalMenu}" as="item"><li><a href="{item.link}">{item.title}</a></li></f:for></ul>
+        </nav>
+    </f:if>
+</footer>
+</html>

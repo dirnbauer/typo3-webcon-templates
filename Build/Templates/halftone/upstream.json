@@ -1,0 +1,38 @@
+{
+  "slug": "halftone",
+  "theme": "Halftone",
+  "family": "ondelva-astro",
+  "repo": "https://github.com/ondelva/astro-theme-halftone",
+  "ref": "v1.1.2",
+  "commit": "d389a3d049b1754c42b0ba103bc644a8b3b4683a",
+  "licence": "MIT",
+  "demoUrl": "https://halftone-free.ondelva.com",
+  "siteOrigins": [
+    "https://halftone-free.ondelva.com",
+    "https://example.com"
+  ],
+  "build": {
+    "install": "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "command": "corepack pnpm run build",
+    "network": true
+  },
+  "outputDir": "dist",
+  "routes": {
+    "include": [
+      "**/*.html"
+    ],
+    "exclude": [
+      "styleguide/**"
+    ]
+  },
+  "content": [
+    "src/content/**",
+    "src/config.ts",
+    "src/styles/**"
+  ],
+  "licenceFiles": [
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "notes": "FREE repo only, never Halftone Pro. pnpm via corepack (COREPACK_HOME inside the mounted checkout). The build needs network: Astro's fonts API with the fontsource provider downloads Spectral, Schibsted Grotesk and IBM Plex Mono at build time.",
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

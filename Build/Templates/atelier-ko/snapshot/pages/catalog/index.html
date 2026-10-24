@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Catalogue — Atelier Kō</title><meta name="description" content="Browse every piece in the Atelier Kō catalogue. Filter by category and material — solid oak, ash, walnut. Hand-built to order."><meta name="author" content="Atelier Kō"><meta name="theme-color" content="#f4f4f2"><link rel="canonical" href="https://atelier-ko-topaz.vercel.app/catalog/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preload" href="/_astro/archivo-latin-wght-normal.E0tuGl4L.woff2" as="font" type="font/woff2" crossorigin><meta property="og:title" content="The Catalogue — Atelier Kō"><meta property="og:description" content="Browse every piece in the Atelier Kō catalogue. Filter by category and material — solid oak, ash, walnut. Hand-built to order."><meta property="og:site_name" content="Atelier Kō"><meta property="og:type" content="website"><meta property="og:url" content="https://atelier-ko-topaz.vercel.app/catalog/"><meta property="og:image" content="https://atelier-ko-topaz.vercel.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Atelier Kō — hand-carved furniture from the northern woods"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Catalogue — Atelier Kō"><meta name="twitter:description" content="Browse every piece in the Atelier Kō catalogue. Filter by category and material — solid oak, ash, walnut. Hand-built to order."><meta name="twitter:image" content="https://atelier-ko-topaz.vercel.app/og-image.png"><meta name="twitter:image:alt" content="Atelier Kō — hand-carved furniture from the northern woods"><script>
+      // Opt in to scroll motion before first paint, so revealed elements are
+      // never briefly visible. Without this flag every [data-reveal] target
+      // renders in its final state.
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches === false &&
+        "IntersectionObserver" in window
+      ) {
+        document.documentElement.dataset.motion = "on";
+      }
+    </script><script>
+      (() => {
+        const storageKey = "atelier-ko-cart";
+
+        function readCart() {
+          try {
+            return JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+          } catch {
+            return [];
+          }
+        }
+
+        function writeCart(items) {
+          window.localStorage.setItem(storageKey, JSON.stringify(items));
+          document.dispatchEvent(new CustomEvent("atelier-cart-change", { detail: items }));
+        }
+
+        function count(items = readCart()) {
+          return items.reduce((total, item) => total + Number(item.quantity || 0), 0);
+        }
+
+        function updateBadges() {
+          const total = count();
+          document.querySelectorAll("[data-cart-count]").forEach((node) => {
+            node.textContent = String(total).padStart(2, "0");
+          });
+          document.querySelectorAll("[data-cart-label]").forEach((node) => {
+            node.setAttribute("aria-label", `Cart, ${total} ${total === 1 ? "item" : "items"}`);
+          });
+        }
+
+        window.AtelierCart = {
+          read: readCart,
+          write: writeCart,
+          count,
+          add(slug, quantity = 1) {
+            const items = readCart();
+            const existing = items.find((item) => item.slug === slug);
+            if (existing) {
+              existing.quantity += quantity;
+              writeCart(items);
+              return;
+            }
+            writeCart([...items, { slug, quantity }]);
+          },
+          remove(slug) {
+            writeCart(readCart().filter((item) => item.slug !== slug));
+          },
+          setQuantity(slug, quantity) {
+            if (quantity <= 0) {
+              this.remove(slug);
+              return;
+            }
+            writeCart(readCart().map((item) => (item.slug === slug ? { ...item, quantity } : item)));
+          },
+          updateBadges,
+        };
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", updateBadges);
+        } else {
+          updateBadges();
+        }
+        window.addEventListener("storage", updateBadges);
+        document.addEventListener("atelier-cart-change", updateBadges);
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.DGcUG68y.css"><style>.product-card-meta[data-astro-cid-4fhpls6h]{border-top:1px solid var(--line);transition:border-top-color .4s var(--ease-out-quart)}.product-card[data-astro-cid-4fhpls6h]:hover .product-card-meta[data-astro-cid-4fhpls6h],.product-card[data-astro-cid-4fhpls6h]:focus-visible .product-card-meta[data-astro-cid-4fhpls6h]{border-top-color:var(--accent)}
+</style></head><body><a href="#main-content" class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]">Skip to content</a><header class="site-header sticky top-0 z-50" data-astro-cid-fzpbxy5g><nav class="shell flex h-[4.5rem] items-center justify-between gap-6" aria-label="Main" data-astro-cid-fzpbxy5g><a href="/" class="-m-2 p-2 text-[0.9375rem] font-semibold uppercase tracking-[-0.01em] transition-colors hover:text-accent" aria-label="Atelier Kō, home" data-astro-cid-fzpbxy5g>Atelier Kō</a><ul class="hidden items-center gap-9 md:flex" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a href="/" class="nav-link link-mono" data-astro-cid-fzpbxy5g>Index</a></li><li data-astro-cid-fzpbxy5g><a href="/catalog" class="nav-link link-mono is-current" aria-current="page" data-astro-cid-fzpbxy5g>Catalogue</a></li><li data-astro-cid-fzpbxy5g><a href="/about" class="nav-link link-mono" data-astro-cid-fzpbxy5g>Studio</a></li></ul><div class="flex items-center gap-1" data-astro-cid-fzpbxy5g><a href="/cart" data-cart-toggle data-cart-label aria-label="Cart, 0 items" aria-expanded="false" aria-controls="cart-drawer-panel" class="link-mono -m-2 inline-flex items-center gap-2 p-2 transition-colors hover:text-accent" data-astro-cid-fzpbxy5g><span class="hidden sm:inline" data-astro-cid-fzpbxy5g>Cart</span><span class="mono text-[0.6875rem]" data-cart-count data-astro-cid-fzpbxy5g>00</span></a><button type="button" class="-mr-2 inline-flex size-10 items-center justify-center transition-colors hover:text-accent md:hidden" aria-controls="mobile-menu" aria-expanded="false" data-mobile-menu-open data-astro-cid-fzpbxy5g><span class="sr-only" data-astro-cid-fzpbxy5g>Open menu</span><span class="flex w-[1.125rem] flex-col gap-[5px]" aria-hidden="true" data-astro-cid-fzpbxy5g><span class="h-px w-full bg-current" data-astro-cid-fzpbxy5g></span><span class="h-px w-full bg-current" data-astro-cid-fzpbxy5g></span></span></button></div></nav></header><div id="mobile-menu" class="fixed inset-0 z-[60] h-dvh bg-canvas md:hidden" role="dialog" aria-modal="true" aria-label="Site menu" data-mobile-menu hidden data-astro-cid-fzpbxy5g><div class="flex h-full flex-col px-[var(--gutter)] pb-8 pt-0" data-astro-cid-fzpbxy5g><div class="flex h-[4.5rem] shrink-0 items-center justify-between" data-astro-cid-fzpbxy5g><span class="text-[0.9375rem] font-semibold uppercase tracking-[-0.01em]" data-astro-cid-fzpbxy5g>Menu</span><button type="button" class="-mr-2 inline-flex size-10 items-center justify-center transition-colors hover:text-accent" data-mobile-menu-close data-astro-cid-fzpbxy5g><span class="sr-only" data-astro-cid-fzpbxy5g>Close menu</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="M5 5l14 14" data-astro-cid-fzpbxy5g></path><path d="M19 5L5 19" data-astro-cid-fzpbxy5g></path></svg></button></div><ul class="mt-6 border-t border-line" data-astro-cid-fzpbxy5g><li class="menu-item border-b border-line" style="--i:0" data-astro-cid-fzpbxy5g><a href="/" class="flex items-baseline gap-4 py-5 transition-colors hover:text-accent text-muted" data-mobile-menu-link data-astro-cid-fzpbxy5g><span class="mono text-[0.6875rem] text-accent" data-astro-cid-fzpbxy5g>01</span><span class="type-h3" data-astro-cid-fzpbxy5g>Index</span></a></li><li class="menu-item border-b border-line" style="--i:1" data-astro-cid-fzpbxy5g><a href="/catalog" class="flex items-baseline gap-4 py-5 transition-colors hover:text-accent" aria-current="page" data-mobile-menu-link data-astro-cid-fzpbxy5g><span class="mono text-[0.6875rem] text-accent" data-astro-cid-fzpbxy5g>02</span><span class="type-h3" data-astro-cid-fzpbxy5g>Catalogue</span></a></li><li class="menu-item border-b border-line" style="--i:2" data-astro-cid-fzpbxy5g><a href="/about" class="flex items-baseline gap-4 py-5 transition-colors hover:text-accent text-muted" data-mobile-menu-link data-astro-cid-fzpbxy5g><span class="mono text-[0.6875rem] text-accent" data-astro-cid-fzpbxy5g>03</span><span class="type-h3" data-astro-cid-fzpbxy5g>Studio</span></a></li><li class="menu-item border-b border-line" style="--i:3" data-astro-cid-fzpbxy5g><a href="/cart" data-cart-label aria-label="Cart, 0 items" class="flex items-baseline gap-4 py-5 text-muted transition-colors hover:text-accent" data-mobile-menu-link data-astro-cid-fzpbxy5g><span class="mono text-[0.6875rem] text-accent" data-astro-cid-fzpbxy5g>04</span><span class="type-h3" data-astro-cid-fzpbxy5g>Cart</span><span class="mono ml-auto self-center text-[0.6875rem]" data-cart-count data-astro-cid-fzpbxy5g>00</span></a></li></ul><a href="/products/oken-stool" class="menu-item group mt-auto block pt-8" style="--i:4" data-mobile-menu-link data-astro-cid-fzpbxy5g><div class="overflow-hidden bg-surface" data-astro-cid-fzpbxy5g><img src="/_astro/p-oken-1.B6o-BlcA_Z7g310.webp" alt="Oken Stool — Solid White Oak" loading="lazy" data-astro-cid-fzpbxy5g="true" decoding="async" width="900" height="560" class="aspect-[16/10] max-h-[28dvh] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"></div><div class="mt-3 flex items-baseline justify-between gap-4" data-astro-cid-fzpbxy5g><p class="label" data-astro-cid-fzpbxy5g>In the workshop — Oken Stool</p><p class="mono text-[0.6875rem]" data-astro-cid-fzpbxy5g>$320</p></div></a></div></div><div class="cart-drawer" data-cart-drawer hidden><div class="cart-backdrop" data-cart-backdrop></div><!-- A plain div, not <aside>: role="dialog" is not permitted on an element
+       whose implicit role is already complementary. --><div id="cart-drawer-panel" class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-heading" data-cart-panel><div class="cart-panel-head"><h2 id="cart-drawer-heading" class="text-[0.9375rem] font-semibold uppercase tracking-[-0.01em]">Cart <span class="mono text-[0.6875rem] font-normal text-muted" data-cart-count>00</span></h2><button type="button" class="-mr-2 inline-flex size-10 items-center justify-center transition-colors hover:text-accent" data-cart-close><span class="sr-only">Close cart</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 5l14 14"></path><path d="M19 5L5 19"></path></svg></button></div><div class="cart-panel-body"><ul data-cart-lines></ul><div class="py-14 text-center" data-cart-drawer-empty><p class="type-body text-[0.9375rem]">Nothing selected yet.</p><a href="/catalog" class="btn btn-outline mt-6 w-full" data-cart-close>Browse the catalogue</a></div></div><div class="cart-panel-foot" data-cart-drawer-foot hidden><div class="flex items-baseline justify-between gap-4"><span class="label">Subtotal</span><span class="mono text-lg" data-cart-drawer-subtotal>$0</span></div><p class="mono mt-2 text-[0.625rem] uppercase tracking-[0.05em] text-muted">Delivery calculated at checkout</p><a href="/cart" class="btn btn-primary mt-5 w-full">Checkout</a><button type="button" class="link link-mono mx-auto mt-4 block text-muted" data-cart-close>Continue browsing</button></div></div></div><script type="application/json" id="cart-drawer-data">{"locale":"en-US","currency":"USD","shippingFlatRate":120,"products":[{"slug":"oken-stool","name":"Oken Stool","price":320,"meta":"Oak · Matte Hard-Wax Oil","href":"/products/oken-stool","image":"/_astro/p-oken-1.B6o-BlcA_Z2vvedI.webp"},{"slug":"arvid-chair","name":"Arvid Chair","price":840,"meta":"Ash · Soap-Treated","href":"/products/arvid-chair","image":"/_astro/p-arvid-3.BmDp2nLv_ZiQbKr.webp"},{"slug":"low-plinth-table","name":"Low Plinth Table","price":1200,"meta":"Walnut · Natural Oil","href":"/products/low-plinth-table","image":"/_astro/p-plinth-1.n3qgCCmL_7YBnu.webp"},{"slug":"monolith-bench","name":"Monolith Bench","price":1480,"meta":"Oak · Raw / Unfinished","href":"/products/monolith-bench","image":"/_astro/p-monolith-1.DKv_fRzK_Z18gs7n.webp"},{"slug":"halla-shelf","name":"Halla Shelf","price":460,"meta":"Oak · Matte Hard-Wax Oil","href":"/products/halla-shelf","image":"/_astro/p-halla-1.jzRdYSz3_Z1UALip.webp"},{"slug":"tora-desk","name":"Tora Desk","price":1980,"meta":"Walnut · Natural Oil","href":"/products/tora-desk","image":"/_astro/p-tora-1.BtjGgI1X_ZclW1w.webp"}]}</script><script>
+  (() => {
+    const drawer = document.querySelector("[data-cart-drawer]");
+    if (!drawer) return;
+
+    const data = JSON.parse(document.getElementById("cart-drawer-data").textContent);
+    const bySlug = new Map(data.products.map((product) => [product.slug, product]));
+    const money = (value) =>
+      new Intl.NumberFormat(data.locale, {
+        style: "currency",
+        currency: data.currency,
+        maximumFractionDigits: 0,
+      }).format(value);
+
+    const list = drawer.querySelector("[data-cart-lines]");
+    const empty = drawer.querySelector("[data-cart-drawer-empty]");
+    const foot = drawer.querySelector("[data-cart-drawer-foot]");
+    const subtotal = drawer.querySelector("[data-cart-drawer-subtotal]");
+
+    function render() {
+      const rows = window.AtelierCart.read()
+        .map((item) => ({ item, product: bySlug.get(item.slug) }))
+        .filter((row) => row.product);
+
+      empty.hidden = rows.length > 0;
+      foot.hidden = rows.length === 0;
+      subtotal.textContent = money(
+        rows.reduce((total, row) => total + row.product.price * row.item.quantity, 0),
+      );
+
+      list.replaceChildren();
+
+      for (const { item, product } of rows) {
+        const line = document.createElement("li");
+        line.className = "cart-line";
+        line.innerHTML = `
+          <a class="block" tabindex="-1" aria-hidden="true"><img alt="" width="72" height="72" loading="lazy" /></a>
+          <div class="flex min-w-0 flex-col gap-3">
+            <div class="flex justify-between gap-3">
+              <div class="min-w-0">
+                <a class="link block truncate text-[0.9375rem] font-medium" data-line-name></a>
+                <p class="mono mt-1 truncate text-[0.625rem] uppercase tracking-[0.05em] text-muted" data-line-meta></p>
+              </div>
+              <span class="mono shrink-0 text-[0.8125rem]" data-line-price></span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="qty qty-sm">
+                <button type="button" data-line-decrease>&minus;</button>
+                <output data-line-quantity></output>
+                <button type="button" data-line-increase>+</button>
+              </div>
+              <button type="button" class="link link-mono text-muted" data-line-remove>Remove</button>
+            </div>
+          </div>`;
+
+        const image = line.querySelector("img");
+        image.src = product.image;
+        line.querySelector("a").href = product.href;
+
+        const name = line.querySelector("[data-line-name]");
+        name.textContent = product.name;
+        name.href = product.href;
+
+        line.querySelector("[data-line-meta]").textContent = product.meta;
+        line.querySelector("[data-line-price]").textContent = money(product.price * item.quantity);
+        line.querySelector("[data-line-quantity]").textContent = String(item.quantity);
+
+        const decrease = line.querySelector("[data-line-decrease]");
+        decrease.setAttribute("aria-label", `Decrease ${product.name} quantity`);
+        decrease.addEventListener("click", () =>
+          window.AtelierCart.setQuantity(item.slug, item.quantity - 1),
+        );
+
+        const increase = line.querySelector("[data-line-increase]");
+        increase.setAttribute("aria-label", `Increase ${product.name} quantity`);
+        increase.addEventListener("click", () =>
+          window.AtelierCart.setQuantity(item.slug, item.quantity + 1),
+        );
+
+        const remove = line.querySelector("[data-line-remove]");
+        remove.setAttribute("aria-label", `Remove ${product.name} from cart`);
+        remove.addEventListener("click", () => window.AtelierCart.remove(item.slug));
+
+        list.appendChild(line);
+      }
+    }
+
+    document.addEventListener("atelier-cart-change", render);
+    render();
+  })();
+</script><script>
+  (() => {
+    const menu = document.querySelector("[data-mobile-menu]");
+    const openButton = document.querySelector("[data-mobile-menu-open]");
+    const closeButton = document.querySelector("[data-mobile-menu-close]");
+
+    if (!menu || !openButton || !closeButton) return;
+
+    const focusableSelector = "a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex='-1'])";
+    let lastFocused = null;
+
+    function getFocusable() {
+      return Array.from(menu.querySelectorAll(focusableSelector)).filter((node) => node.offsetParent !== null);
+    }
+
+    function openMenu() {
+      lastFocused = document.activeElement;
+      menu.hidden = false;
+      openButton.setAttribute("aria-expanded", "true");
+      document.documentElement.style.overflow = "hidden";
+      closeButton.focus({ preventScroll: true });
+    }
+
+    function closeMenu({ restoreFocus = true } = {}) {
+      menu.hidden = true;
+      openButton.setAttribute("aria-expanded", "false");
+      document.documentElement.style.overflow = "";
+      if (restoreFocus && lastFocused) lastFocused.focus({ preventScroll: true });
+    }
+
+    openButton.addEventListener("click", openMenu);
+    closeButton.addEventListener("click", () => closeMenu());
+
+    menu.querySelectorAll("[data-mobile-menu-link]").forEach((link) => {
+      link.addEventListener("click", () => closeMenu({ restoreFocus: false }));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (menu.hidden) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = getFocusable();
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (!menu.hidden && window.matchMedia("(min-width: 768px)").matches) {
+        closeMenu({ restoreFocus: false });
+      }
+    });
+  })();
+</script><main id="main-content"><section class="shell pb-12 pt-12 md:pb-16 md:pt-20"><h1 class="type-h1 hero-in max-w-[12ch]">Every piece, made to order</h1><p class="type-lead hero-in mt-8 max-w-[52ch]" style="--reveal-delay:120ms">Six pieces, three materials. Filter to find what fits your room — then we begin by selecting the board.</p></section><div class="shell pb-32"><section class="border-t border-line pb-10 pt-7" aria-label="Filter and sort the catalogue"><div class="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between"><div class="space-y-5"><div data-filter-group="category"><p class="label mb-2.5" id="filter-category">Category</p><div class="flex flex-wrap items-center gap-2" role="group" aria-labelledby="filter-category"><button class="chip" type="button" data-filter-value="all" aria-pressed="true">All pieces</button><button class="chip" type="button" data-filter-value="Seating" aria-pressed="false">Seating</button><button class="chip" type="button" data-filter-value="Tables" aria-pressed="false">Tables</button><button class="chip" type="button" data-filter-value="Storage" aria-pressed="false">Storage</button></div></div><div data-filter-group="material"><p class="label mb-2.5" id="filter-material">Material</p><div class="flex flex-wrap items-center gap-2" role="group" aria-labelledby="filter-material"><button class="chip" type="button" data-filter-value="all" aria-pressed="true">All materials</button><button class="chip" type="button" data-filter-value="Oak" aria-pressed="false">Oak</button><button class="chip" type="button" data-filter-value="Ash" aria-pressed="false">Ash</button><button class="chip" type="button" data-filter-value="Walnut" aria-pressed="false">Walnut</button></div></div></div><div class="shrink-0"><label class="label mb-2.5 block" for="catalog-sort">Sort by</label><select id="catalog-sort" class="field mono w-full text-[0.8125rem] lg:w-52" data-catalog-sort><option value="featured">Featured</option><option value="price-asc">Price — low to high</option><option value="price-desc">Price — high to low</option></select></div></div></section><p class="mono border-t border-line py-4 text-[0.6875rem] uppercase tracking-[0.05em] text-muted" aria-live="polite"><span data-catalog-count>06</span>&#32;<span data-catalog-count-label>pieces</span>&#32;shown</p><p class="type-h3 hidden py-32 text-center text-muted" data-catalog-empty>No pieces match that combination.</p><ul class="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3" data-catalog-grid><li data-catalog-item data-category="Seating" data-material="Oak" data-price="320" data-index="0"><a href="/products/oken-stool" class="product-card group block" data-product-card data-reveal data-astro-cid-4fhpls6h><div class="overflow-hidden bg-surface" data-astro-cid-4fhpls6h><img src="/_astro/p-oken-1.B6o-BlcA_2rHKa1.webp" alt="Oken Stool — Solid White Oak" loading="eager" decoding="sync" data-astro-cid-4fhpls6h="true" width="1024" height="1280" class="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"></div><div class="product-card-meta mt-4 flex items-baseline justify-between gap-4 pt-3" data-astro-cid-4fhpls6h><div class="flex min-w-0 items-baseline gap-3" data-astro-cid-4fhpls6h><span class="mono shrink-0 text-[0.6875rem] text-muted" data-astro-cid-4fhpls6h>01</span><div class="min-w-0" data-astro-cid-4fhpls6h><h2 class="truncate text-[0.9375rem] font-medium tracking-[-0.015em]" data-astro-cid-4fhpls6h="true">Oken Stool</h2><p class="mt-1 truncate text-[0.8125rem] text-muted" data-astro-cid-4fhpls6h>Solid White Oak</p></div></div><span class="mono shrink-0 text-[0.8125rem]" data-astro-cid-4fhpls6h>$320</span></div></a></li><li data-catalog-item data-category="Seating" data-material="Ash" data-price="840" data-index="1"><a href="/products/arvid-chair" class="product-card group block" data-product-card data-reveal style="--reveal-delay:110ms" data-astro-cid-4fhpls6h><div class="overflow-hidden bg-surface" data-astro-cid-4fhpls6h><img src="/_astro/p-arvid-3.BmDp2nLv_Z16aklk.webp" alt="Arvid Chair — Curved Ash" loading="eager" decoding="sync" data-astro-cid-4fhpls6h="true" width="1024" height="1280" class="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"></div><div class="product-card-meta mt-4 flex items-baseline justify-between gap-4 pt-3" data-astro-cid-4fhpls6h><div class="flex min-w-0 items-baseline gap-3" data-astro-cid-4fhpls6h><span class="mono shrink-0 text-[0.6875rem] text-muted" data-astro-cid-4fhpls6h>02</span><div class="min-w-0" data-astro-cid-4fhpls6h><h2 class="truncate text-[0.9375rem] font-medium tracking-[-0.015em]" data-astro-cid-4fhpls6h="true">Arvid Chair</h2><p class="mt-1 truncate text-[0.8125rem] text-muted" data-astro-cid-4fhpls6h>Curved Ash</p></div></div><span class="mono shrink-0 text-[0.8125rem]" data-astro-cid-4fhpls6h>$840</span></div></a></li><li data-catalog-item data-category="Tables" data-material="Walnut" data-price="1200" data-index="2"><a href="/products/low-plinth-table" class="product-card group block" data-product-card data-reveal style="--reveal-delay:220ms" data-astro-cid-4fhpls6h><div class="overflow-hidden bg-surface" data-astro-cid-4fhpls6h><img src="/_astro/p-plinth-1.n3qgCCmL_Z1TjVkr.webp" alt="Low Plinth Table — American Walnut" loading="eager" decoding="sync" data-astro-cid-4fhpls6h="true" width="1024" height="1280" class="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"></div><div class="product-card-meta mt-4 flex items-baseline justify-between gap-4 pt-3" data-astro-cid-4fhpls6h><div class="flex min-w-0 items-baseline gap-3" data-astro-cid-4fhpls6h><span class="mono shrink-0 text-[0.6875rem] text-muted" data-astro-cid-4fhpls6h>03</span><div class="min-w-0" data-astro-cid-4fhpls6h><h2 class="truncate text-[0.9375rem] font-medium tracking-[-0.015em]" data-astro-cid-4fhpls6h="true">Low Plinth Table</h2><p class="mt-1 truncate text-[0.8125rem] text-muted" data-astro-cid-4fhpls6h>American Walnut</p></div></div><span class="mono shrink-0 text-[0.8125rem]" data-astro-cid-4fhpls6h>$1,200</span></div></a></li><li data-catalog-item data-category="Seating" data-material="Oak" data-price="1480" data-index="3"><a href="/products/monolith-bench" class="product-card group block" data-product-card data-reveal data-astro-cid-4fhpls6h><div class="overflow-hidden bg-surface" data-astro-cid-4fhpls6h><img src="/_astro/p-monolith-1.DKv_fRzK_ZbJgz4.webp" alt="Monolith Bench — Quarter-sawn Oak" loading="lazy" decoding="async" data-astro-cid-4fhpls6h="true" width="1024" height="1280" class="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"></div><div class="product-card-meta mt-4 flex items-baseline justify-between gap-4 pt-3" data-astro-cid-4fhpls6h><div class="flex min-w-0 items-baseline gap-3" data-astro-cid-4fhpls6h><span class="mono shrink-0 text-[0.6875rem] text-muted" data-astro-cid-4fhpls6h>04</span><div class="min-w-0" data-astro-cid-4fhpls6h><h2 class="truncate text-[0.9375rem] font-medium tracking-[-0.015em]" data-astro-cid-4fhpls6h="true">Monolith Bench</h2><p class="mt-1 truncate text-[0.8125rem] text-muted" data-astro-cid-4fhpls6h>Quarter-sawn Oak</p></div></div><span class="mono shrink-0 text-[0.8125rem]" data-astro-cid-4fhpls6h>$1,480</span></div></a></li><li data-catalog-item data-category="Storage" data-material="Oak" data-price="460" data-index="4"><a href="/products/halla-shelf" class="product-card group block" data-product-card data-reveal style="--reveal-delay:110ms" data-astro-cid-4fhpls6h><div class="overflow-hidden bg-surface" data-astro-cid-4fhpls6h><img src="/_astro/p-halla-1.jzRdYSz3_ZqkVTX.webp" alt="Halla Shelf — Floating Oak Shelf" loading="lazy" decoding="async" data-astro-cid-4fhpls6h="true" width="1024" height="1280" class="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"></div><div class="product-card-meta mt-4 flex items-baseline justify-between gap-4 pt-3" data-astro-cid-4fhpls6h><div class="flex min-w-0 items-baseline gap-3" data-astro-cid-4fhpls6h><span class="mono shrink-0 text-[0.6875rem] text-muted" data-astro-cid-4fhpls6h>05</span><div class="min-w-0" data-astro-cid-4fhpls6h><h2 class="truncate text-[0.9375rem] font-medium tracking-[-0.015em]" data-astro-cid-4fhpls6h="true">Halla Shelf</h2><p class="mt-1 truncate text-[0.8125rem] text-muted" data-astro-cid-4fhpls6h>Floating Oak Shelf</p></div></div><span class="mono shrink-0 text-[0.8125rem]" data-astro-cid-4fhpls6h>$460</span></div></a></li><li data-catalog-item data-category="Tables" data-material="Walnut" data-price="1980" data-index="5"><a href="/products/tora-desk" class="product-card group block" data-product-card data-reveal style="--reveal-delay:220ms" data-astro-cid-4fhpls6h><div class="overflow-hidden bg-surface" data-astro-cid-4fhpls6h><img src="/_astro/p-tora-1.BtjGgI1X_Z25xETT.webp" alt="Tora Desk — Architectural Walnut Desk" loading="lazy" decoding="async" data-astro-cid-4fhpls6h="true" width="1024" height="1280" class="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"></div><div class="product-card-meta mt-4 flex items-baseline justify-between gap-4 pt-3" data-astro-cid-4fhpls6h><div class="flex min-w-0 items-baseline gap-3" data-astro-cid-4fhpls6h><span class="mono shrink-0 text-[0.6875rem] text-muted" data-astro-cid-4fhpls6h>06</span><div class="min-w-0" data-astro-cid-4fhpls6h><h2 class="truncate text-[0.9375rem] font-medium tracking-[-0.015em]" data-astro-cid-4fhpls6h="true">Tora Desk</h2><p class="mt-1 truncate text-[0.8125rem] text-muted" data-astro-cid-4fhpls6h>Architectural Walnut Desk</p></div></div><span class="mono shrink-0 text-[0.8125rem]" data-astro-cid-4fhpls6h>$1,980</span></div></a></li></ul></div></main><script>
+    (() => {
+      const grid = document.querySelector("[data-catalog-grid]");
+      const items = Array.from(document.querySelectorAll("[data-catalog-item]"));
+      const countNode = document.querySelector("[data-catalog-count]");
+      const countLabel = document.querySelector("[data-catalog-count-label]");
+      const empty = document.querySelector("[data-catalog-empty]");
+      const sort = document.querySelector("[data-catalog-sort]");
+      const filters = { category: "all", material: "all" };
+
+      if (!grid || !sort) return;
+
+      function applyFilters() {
+        const visible = items.filter(
+          (item) =>
+            (filters.category === "all" || item.dataset.category === filters.category) &&
+            (filters.material === "all" || item.dataset.material === filters.material),
+        );
+
+        visible.sort((a, b) => {
+          if (sort.value === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
+          if (sort.value === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
+          return Number(a.dataset.index) - Number(b.dataset.index);
+        });
+
+        items.forEach((item) => (item.hidden = true));
+        visible.forEach((item) => {
+          item.hidden = false;
+          grid.appendChild(item);
+        });
+
+        countNode.textContent = String(visible.length).padStart(2, "0");
+        countLabel.textContent = visible.length === 1 ? "piece" : "pieces";
+        empty.classList.toggle("hidden", visible.length > 0);
+        grid.classList.toggle("hidden", visible.length === 0);
+      }
+
+      document.querySelectorAll("[data-filter-group]").forEach((group) => {
+        group.addEventListener("click", (event) => {
+          const button = event.target.closest("button[data-filter-value]");
+          if (!button) return;
+
+          filters[group.dataset.filterGroup] = button.dataset.filterValue;
+          group.querySelectorAll("button").forEach((chip) => {
+            chip.setAttribute("aria-pressed", String(chip === button));
+          });
+          applyFilters();
+        });
+      });
+
+      sort.addEventListener("change", applyFilters);
+    })();
+  </script><footer id="studio" class="mt-24 border-t border-line md:mt-36"><section class="shell border-b border-line py-16 md:py-24" aria-labelledby="newsletter-heading"><div class="mx-auto max-w-[34rem] text-center" data-reveal><h2 id="newsletter-heading" class="type-h2">New pieces, one email at a time</h2><form class="mx-auto mt-9 max-w-[24rem]" data-newsletter-form novalidate><label class="sr-only" for="newsletter-email">Email address</label><div class="newsletter-field"><input id="newsletter-email" name="email" type="email" required autocomplete="email" placeholder="email@example.com"></div><button type="submit" class="btn btn-primary mt-5 w-full" data-newsletter-button>Notify me</button><p class="mono mt-4 min-h-[1rem] text-[0.6875rem] text-accent" data-newsletter-status role="status"></p></form></div></section><div class="shell pt-16"><div class="grid gap-12 md:grid-cols-12 md:gap-8"><div class="md:col-span-5"><p class="text-[0.9375rem] font-semibold uppercase tracking-[-0.01em]">Atelier Kō</p><p class="type-body mt-4 max-w-[34ch] text-[0.9375rem]">A two-person workshop in Småland, Sweden. Solid oak, ash and walnut — cut, joined and finished by hand.</p></div><nav class="md:col-span-2 md:last:col-span-3" aria-label="Catalogue"><h2 class="label">Catalogue</h2><ul class="mt-5 space-y-2.5"><li><a href="/catalog" class="link text-[0.9375rem] text-muted">All pieces</a></li><li><a href="/about" class="link text-[0.9375rem] text-muted">The studio</a></li><li><a href="/cart" class="link text-[0.9375rem] text-muted">Your cart</a></li></ul></nav><nav class="md:col-span-2 md:last:col-span-3" aria-label="Enquiries"><h2 class="label">Enquiries</h2><ul class="mt-5 space-y-2.5"><li><a href="/about#studio" class="link text-[0.9375rem] text-muted">Custom orders</a></li><li><a href="/about#studio" class="link text-[0.9375rem] text-muted">Trade portal</a></li><li><a href="/about#studio" class="link text-[0.9375rem] text-muted">Studio visits</a></li></ul></nav><nav class="md:col-span-2 md:last:col-span-3" aria-label="Elsewhere"><h2 class="label">Elsewhere</h2><ul class="mt-5 space-y-2.5"><li><a href="https://www.instagram.com/" class="link text-[0.9375rem] text-muted">Instagram</a></li><li><a href="mailto:email@example.com" class="link text-[0.9375rem] text-muted">email@example.com</a></li></ul></nav></div><div class="mt-20 border-t border-line py-8"><p class="mono text-[0.6875rem] uppercase tracking-[0.05em] text-muted">© 2026 Atelier Kō — all pieces made to order</p></div></div></footer><script>
+  (() => {
+    const form = document.querySelector("[data-newsletter-form]");
+    if (!form) return;
+
+    const button = form.querySelector("[data-newsletter-button]");
+    const status = form.querySelector("[data-newsletter-status]");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        status.textContent = "Please enter a valid email address.";
+        form.reportValidity();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Saving";
+      window.setTimeout(() => {
+        form.reset();
+        button.disabled = false;
+        button.textContent = "Notify me";
+        status.textContent = "You're on the list. We'll be in touch.";
+      }, 450);
+    });
+  })();
+</script><script>
+      // Cart drawer. The panel lives once in the header, so open/close is
+      // delegated from the document. Any element with `data-cart-toggle` opens
+      // it and any `data-cart-close` closes it, which means pages never wire up
+      // their own handlers. Without JavaScript the header cart stays an
+      // ordinary link to /cart and this never runs.
+      (() => {
+        const drawer = document.querySelector("[data-cart-drawer]");
+        if (!drawer) return;
+
+        const panel = drawer.querySelector("[data-cart-panel]");
+        const focusableSelector =
+          "a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex='-1'])";
+        let lastFocused = null;
+
+        function setOpen(open) {
+          drawer.hidden = !open;
+          document.documentElement.style.overflow = open ? "hidden" : "";
+          document.querySelectorAll("[data-cart-toggle]").forEach((toggle) => {
+            toggle.setAttribute("aria-expanded", String(open));
+          });
+
+          if (open) {
+            lastFocused = document.activeElement;
+            panel.querySelector("[data-cart-close]")?.focus({ preventScroll: true });
+          } else if (lastFocused) {
+            lastFocused.focus({ preventScroll: true });
+          }
+        }
+
+        window.AtelierCart.openDrawer = () => setOpen(true);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          if (!target) return;
+
+          if (target.closest("[data-cart-toggle]")) {
+            event.preventDefault();
+            setOpen(drawer.hidden);
+          } else if (target.closest("[data-cart-close]") || target.matches("[data-cart-backdrop]")) {
+            setOpen(false);
+          }
+        });
+
+        // Any control with `data-add-to-cart` adds its product and opens the
+        // panel, so the drawer is the confirmation rather than a label swap.
+        document.addEventListener("click", (event) => {
+          const button = event.target instanceof Element && event.target.closest("[data-add-to-cart]");
+          if (!button) return;
+
+          const quantity = Number(button.dataset.addQuantity || 1);
+          window.AtelierCart.add(button.dataset.addToCart, Math.max(1, quantity));
+          setOpen(true);
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (drawer.hidden) return;
+
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setOpen(false);
+            return;
+          }
+
+          if (event.key !== "Tab") return;
+
+          const focusable = Array.from(panel.querySelectorAll(focusableSelector)).filter(
+            (node) => node.offsetParent !== null,
+          );
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (!first || !last) return;
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
+      })();
+    </script><script>
+      // Scroll reveals. Each target unobserves itself after firing once, so the
+      // observer costs nothing after the first pass down the page.
+      (() => {
+        if (document.documentElement.dataset.motion !== "on") return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-in");
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+        );
+
+        const observeAll = () => {
+          document.querySelectorAll("[data-reveal]:not(.is-in)").forEach((node) => observer.observe(node));
+        };
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", observeAll);
+        } else {
+          observeAll();
+        }
+      })();
+    </script></body></html>

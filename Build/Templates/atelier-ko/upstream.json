@@ -1,0 +1,37 @@
+{
+  "slug": "atelier-ko",
+  "theme": "AtelierKo",
+  "family": "xoco-astro",
+  "repo": "https://github.com/xocothemes/atelier-ko",
+  "ref": "v2.0.0",
+  "commit": "787c4aea68d3e28d117abfa8dfd3c174e903197d",
+  "licence": "MIT",
+  "demoUrl": "https://atelier-ko-topaz.vercel.app",
+  "siteOrigins": [
+    "https://atelier-ko-topaz.vercel.app"
+  ],
+  "build": {
+    "install": "npm ci --ignore-scripts",
+    "command": "npm run build",
+    "network": false
+  },
+  "outputDir": "dist",
+  "routes": {
+    "include": [
+      "**/*.html"
+    ],
+    "exclude": [
+      "cart/**",
+      "cart.html"
+    ]
+  },
+  "content": [
+    "src/content/**",
+    "src/data/**",
+    "src/config/**",
+    "src/styles.css"
+  ],
+  "notes": "Tailwind v4 via @tailwindcss/vite. The client-side cart is dropped (route excluded). src/styles.css is kept as the Tailwind entry for npm run build:css.",
+  "licenceFiles": [],
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

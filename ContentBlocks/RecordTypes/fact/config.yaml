@@ -1,0 +1,36 @@
+# Shared label/value rows: spec lines, opening hours, stats, hotspots, link
+# rows and pricing features. Parents: tt_content.webcon_facts and the item
+# collections facts / links / features (webcon_templates_item), told apart by
+# `tablenames` + `fieldname` (shareAcrossTables + shareAcrossFields).
+name: webcon-templates/fact
+table: webcon_templates_fact
+prefixFields: false
+labelField: label
+fallbackLabelFields:
+  - value
+restriction:
+  disabled: true
+  startTime: false
+  endTime: false
+  userGroup: false
+fields:
+  -
+    identifier: fact_row
+    type: Palette
+    fields:
+      -
+        identifier: label
+        type: Textarea
+        rows: 1
+        required: true
+      -
+        identifier: value
+        type: Textarea
+        rows: 1
+  -
+    identifier: detail
+    type: Textarea
+    rows: 2
+  -
+    identifier: link
+    type: Link

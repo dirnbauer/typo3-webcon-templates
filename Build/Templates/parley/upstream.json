@@ -1,0 +1,37 @@
+{
+  "slug": "parley",
+  "theme": "Parley",
+  "family": "startfrom-astro",
+  "repo": "https://github.com/agnilem/parley-astro",
+  "ref": "50a90560601c815081e31679e32a59a2b9ec33df",
+  "commit": "50a90560601c815081e31679e32a59a2b9ec33df",
+  "licence": "MIT",
+  "demoUrl": "https://parley.startfrom.co",
+  "siteOrigins": [
+    "https://parley.startfrom.co"
+  ],
+  "build": {
+    "install": "npm ci --ignore-scripts",
+    "command": "npm run build",
+    "network": false
+  },
+  "outputDir": "dist",
+  "routes": {
+    "include": [
+      "**/*.html"
+    ],
+    "exclude": [
+      "admin/**"
+    ]
+  },
+  "content": [
+    "src/content/**"
+  ],
+  "licenceFiles": [
+    "buyer-docs/LICENSES.txt",
+    "node_modules/@fontsource-variable/dm-sans/LICENSE",
+    "node_modules/@fontsource-variable/geist/LICENSE"
+  ],
+  "notes": "No tag; pinned main @50a9056. inlineStylesheets: 'always' puts the CSS inside each page; the importer extracts it. Lottie JSON (hiw-*.json) and lottie.min.js are not harvested (contract: static frames).",
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="labels">
+    <unit id="title">
+      <segment state="final">
+        <source>Call to action</source>
+        <target>Handlungsaufruf</target>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment state="final">
+        <source>Renders a call to action: headline, short text and one or two buttons, optionally over an image, with scrolling words or with an embedded newsletter form. Use it for: the closing band of a page, a newsletter sign-up, a waitlist invitation.</source>
+        <target>Rendert einen Handlungsaufruf: Überschrift, kurzer Text und ein oder zwei Buttons, optional über einem Bild, mit laufenden Wörtern oder einem eingebetteten Newsletter-Formular. Einsetzen für: das Schlussband einer Seite, eine Newsletter-Anmeldung, eine Einladung auf die Warteliste.</target>
+      </segment>
+    </unit>
+    <unit id="palettes.cta_heading.label">
+      <segment state="final">
+        <source>Heading</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment state="final">
+        <source>Eyebrow</source>
+        <target>Dachzeile</target>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment state="final">
+        <source>Headline</source>
+        <target>Überschrift</target>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment state="final">
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+        <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment state="final">
+        <source>Image</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="palettes.cta_actions.label">
+      <segment state="final">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment state="final">
+        <source>Button label</source>
+        <target>Button-Text</target>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment state="final">
+        <source>Button link</source>
+        <target>Button-Link</target>
+      </segment>
+    </unit>
+    <unit id="secondary_label.label">
+      <segment state="final">
+        <source>Second button label</source>
+        <target>Text zweiter Button</target>
+      </segment>
+    </unit>
+    <unit id="secondary_link.label">
+      <segment state="final">
+        <source>Second button link</source>
+        <target>Link zweiter Button</target>
+      </segment>
+    </unit>
+    <unit id="records.label">
+      <segment state="final">
+        <source>Newsletter form</source>
+        <target>Newsletter-Formular</target>
+      </segment>
+    </unit>
+    <unit id="records.description">
+      <segment state="final">
+        <source>A Form element from this site&apos;s data folder. Only Form elements are rendered; leave it empty for a section without a form.</source>
+        <target>Ein Formular-Element aus dem Datenordner dieser Website. Nur Formular-Elemente werden angezeigt; leer lassen für einen Abschnitt ohne Formular.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment state="final">
+        <source>Scrolling words</source>
+        <target>Laufende Wörter</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_items.accent.label">
+      <segment state="final">
+        <source>Accent</source>
+        <target>Akzent</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,5000 @@
+{
+    "_meta": {
+        "generated": "2026-10-24T00:58:05+02:00",
+        "generator": "Build/.cache/field-library.php (throwaway, re-runnable)",
+        "blocksParsed": 513,
+        "ttContentColumns": 940,
+        "ttContentColumnsSource": "SHOW COLUMNS snapshot taken before webcon_templates added webcon_items + webcon_facts (940 → 942)",
+        "note": "Identifiers that Content Blocks define on tt_content without a prefix (prefixFields:false, prefixField:false or useExistingField). cbType = most common CB type; dbType = live MariaDB column type (null = no column yet)."
+    },
+    "fields": {
+        "accept_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cookie-banner",
+                "desiderio/gdpr-banner"
+            ]
+        },
+        "action_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/notification"
+            ]
+        },
+        "action_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/notification"
+            ]
+        },
+        "additional_info": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                4
+            ],
+            "richtext": true,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/imprint"
+            ]
+        },
+        "address": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3
+            ],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-contact",
+                "desiderio/imprint",
+                "desiderio/map-embed"
+            ]
+        },
+        "align": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 95
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 95,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/anchor-bar",
+                "astryx-typo3/article-header",
+                "astryx-typo3/awards-row"
+            ]
+        },
+        "alignment": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compliance-badges",
+                "desiderio/content-highlight"
+            ]
+        },
+        "allow_multiple": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/accordion"
+            ]
+        },
+        "animate": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "innesto/terminal"
+            ]
+        },
+        "announcement_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-announcement"
+            ]
+        },
+        "announcement_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-announcement"
+            ]
+        },
+        "app_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-app"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "apply_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/job-card"
+            ]
+        },
+        "appstore_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-app-links"
+            ]
+        },
+        "aspect_ratio": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/video-embed"
+            ]
+        },
+        "attribution": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/mission-statement"
+            ]
+        },
+        "audio_file": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/audio-player"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "author": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 22
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 22,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/article-header",
+                "astryx-typo3/article-meta",
+                "astryx-typo3/author-box"
+            ]
+        },
+        "author_company": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/testimonial",
+                "desiderio/testimonial-featured",
+                "desiderio/testimonial-video"
+            ]
+        },
+        "author_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 3
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-testimonial",
+                "desiderio/testimonial",
+                "desiderio/testimonial-featured"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "author_name": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 5
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 5,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/article-hero",
+                "desiderio/hero-testimonial",
+                "desiderio/testimonial"
+            ]
+        },
+        "author_role": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-testimonial"
+            ]
+        },
+        "author_title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/testimonial",
+                "desiderio/testimonial-featured",
+                "desiderio/testimonial-video"
+            ]
+        },
+        "autoplay": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/testimonial-carousel"
+            ]
+        },
+        "autoplay_interval": {
+            "cbType": "Number",
+            "cbTypes": {
+                "Number": 1
+            },
+            "dbType": "int(11)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/content-carousel"
+            ]
+        },
+        "availability": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/product-gallery"
+            ]
+        },
+        "available": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/emergency-contact"
+            ]
+        },
+        "avatar": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/header-profile"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "avatars": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-startup"
+            ],
+            "maxitems": [
+                5
+            ]
+        },
+        "average_score": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/product-reviews"
+            ]
+        },
+        "axes": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                6
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-radar"
+            ]
+        },
+        "background_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 3
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/header-banner",
+                "desiderio/hero-parallax",
+                "desiderio/testimonial-featured"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "background_style": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cta"
+            ]
+        },
+        "badge": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cta-card",
+                "desiderio/product-card"
+            ]
+        },
+        "badge_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 35
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 35,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/conversion-deadline-cta",
+                "astryx-typo3/conversion-offer-dismissible",
+                "astryx-typo3/conversion-trial-signup"
+            ]
+        },
+        "bars": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                6
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-bar"
+            ]
+        },
+        "bg_style": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cta-banner"
+            ]
+        },
+        "billing_period": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/pricing-simple"
+            ]
+        },
+        "bio": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3,
+                4
+            ],
+            "richtext": true,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/header-profile",
+                "desiderio/team-member"
+            ]
+        },
+        "body": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                6
+            ],
+            "richtext": true,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/brand-story"
+            ]
+        },
+        "bodytext": {
+            "cbType": "(existing core field)",
+            "cbTypes": [],
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": true,
+            "usedBy": 23,
+            "useExistingField": 23,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/callout-note",
+                "astryx-typo3/conversion-contact-band",
+                "astryx-typo3/conversion-cta-split"
+            ]
+        },
+        "brand": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 18
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 18,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer",
+                "desiderio/footer-brand",
+                "desiderio/footer-columns"
+            ]
+        },
+        "brand_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 9
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 9,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/mega-menu",
+                "desiderio/navbar",
+                "desiderio/navbar-dropdown"
+            ]
+        },
+        "brand_tagline": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/mega-menu"
+            ]
+        },
+        "bundle_price": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/bundle-pricing"
+            ]
+        },
+        "button_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 21
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 21,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/bundle-pricing",
+                "desiderio/card",
+                "desiderio/header-banner"
+            ]
+        },
+        "button_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 22
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 22,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/bundle-pricing",
+                "desiderio/card",
+                "desiderio/header-banner"
+            ]
+        },
+        "caption": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 23
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1,
+                2
+            ],
+            "richtext": false,
+            "usedBy": 23,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/article-header",
+                "astryx-typo3/code-block",
+                "astryx-typo3/conversion-cta-split"
+            ]
+        },
+        "caption_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/data-table"
+            ]
+        },
+        "captions_file": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/feature-video"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "card_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/card"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "center_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-donut"
+            ]
+        },
+        "center_value": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-donut"
+            ]
+        },
+        "chart_data": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 10
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                6,
+                8,
+                4
+            ],
+            "richtext": false,
+            "usedBy": 10,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart",
+                "desiderio/chart-area",
+                "desiderio/chart-bar"
+            ]
+        },
+        "chart_height": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart"
+            ]
+        },
+        "chart_series_label": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/metric-dashboard"
+            ]
+        },
+        "chart_size": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-pie"
+            ]
+        },
+        "chart_type": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart"
+            ]
+        },
+        "chart_unit": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/metric-dashboard"
+            ]
+        },
+        "circle_size": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "innesto/orbiting-circles"
+            ]
+        },
+        "client_logo": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 2
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/case-study-card",
+                "desiderio/case-study-featured"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "client_name": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/case-study-card",
+                "desiderio/case-study-featured"
+            ]
+        },
+        "code": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                12
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/code-block"
+            ]
+        },
+        "col_labels": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-heatmap"
+            ]
+        },
+        "color": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/content-divider",
+                "desiderio/progress-bar"
+            ]
+        },
+        "color_variant": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 5
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 5,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart",
+                "desiderio/chart-area",
+                "desiderio/chart-bar"
+            ]
+        },
+        "columns": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 92
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 92,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/advisory-board",
+                "astryx-typo3/alumni-list",
+                "astryx-typo3/before-after-result"
+            ]
+        },
+        "compact": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 97
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 97,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/alumni-list",
+                "astryx-typo3/author-box",
+                "astryx-typo3/awards-row"
+            ]
+        },
+        "company_logo": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/testimonial-featured"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "company_name": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/imprint"
+            ]
+        },
+        "compare_at_price": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/product-gallery"
+            ]
+        },
+        "conformance_level": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/accessibility-statement"
+            ]
+        },
+        "contact_email": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 2
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/accessibility-statement",
+                "desiderio/imprint"
+            ]
+        },
+        "contact_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/pricing-enterprise"
+            ]
+        },
+        "contact_phone": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/imprint"
+            ]
+        },
+        "contact_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/pricing-enterprise"
+            ]
+        },
+        "content": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 9
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                8,
+                4,
+                6,
+                3
+            ],
+            "richtext": true,
+            "usedBy": 9,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/accessibility-statement",
+                "desiderio/callout",
+                "desiderio/content-highlight"
+            ]
+        },
+        "copyright": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 11
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 11,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer",
+                "desiderio/footer-app-links",
+                "desiderio/footer-brand"
+            ]
+        },
+        "count_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/waitlist-signup"
+            ]
+        },
+        "cover_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/article-hero"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "cta_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cta"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "cta_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 118
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 118,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/author-box",
+                "astryx-typo3/back-to-parent",
+                "astryx-typo3/case-study-metrics"
+            ]
+        },
+        "cta_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 129
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 129,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/author-box",
+                "astryx-typo3/back-to-parent",
+                "astryx-typo3/case-study-metrics"
+            ]
+        },
+        "cta_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 10
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 10,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/about-us",
+                "desiderio/cta-banner",
+                "desiderio/cta-card"
+            ]
+        },
+        "dashboard_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-saas"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "data_points": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                6
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-line",
+                "desiderio/chart-sparkline"
+            ]
+        },
+        "data_summary": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                2
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart"
+            ]
+        },
+        "decline_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cookie-banner"
+            ]
+        },
+        "default_tab": {
+            "cbType": "Number",
+            "cbTypes": {
+                "Number": 1
+            },
+            "dbType": "int(11)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/tabs"
+            ]
+        },
+        "dek": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/article-hero"
+            ]
+        },
+        "department": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/job-card"
+            ]
+        },
+        "description": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 59
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                5,
+                3,
+                2,
+                4
+            ],
+            "richtext": true,
+            "usedBy": 59,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/about-us",
+                "desiderio/alert",
+                "desiderio/audio-player"
+            ]
+        },
+        "description_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 7
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 7,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cta-floating",
+                "desiderio/cta-inline",
+                "desiderio/cta-minimal"
+            ]
+        },
+        "discount_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/order-summary"
+            ]
+        },
+        "discount_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/special-offer"
+            ]
+        },
+        "discount_value": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/order-summary"
+            ]
+        },
+        "dismissible": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/notification"
+            ]
+        },
+        "divider_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/content-divider"
+            ]
+        },
+        "email": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 2
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-contact",
+                "desiderio/team-member"
+            ]
+        },
+        "embed_url": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/map-embed"
+            ]
+        },
+        "eyebrow": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 262
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 262,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/accordion-faq",
+                "astryx-typo3/advisory-board",
+                "astryx-typo3/alumni-list"
+            ]
+        },
+        "featured": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 2
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/feature-showcase",
+                "astryx-typo3/pricing-plan-card"
+            ]
+        },
+        "filename": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/code-block"
+            ]
+        },
+        "fill_opacity": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-area",
+                "desiderio/chart-radar"
+            ]
+        },
+        "fill_type": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart"
+            ]
+        },
+        "footer_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/navbar-sidebar"
+            ]
+        },
+        "form_action": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 2
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-search",
+                "desiderio/search-header"
+            ]
+        },
+        "form_title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/contact"
+            ]
+        },
+        "full_terms_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/terms-summary"
+            ]
+        },
+        "header": {
+            "cbType": "(existing core field)",
+            "cbTypes": [],
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 495,
+            "useExistingField": 495,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/accordion-faq",
+                "astryx-typo3/advisory-board",
+                "astryx-typo3/alumni-list"
+            ]
+        },
+        "header_link": {
+            "cbType": "(existing core field)",
+            "cbTypes": [],
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 1,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/hero-announcement"
+            ]
+        },
+        "height": {
+            "cbType": "Number",
+            "cbTypes": {
+                "Number": 1
+            },
+            "dbType": "int(11)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/map-embed"
+            ]
+        },
+        "hero_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 3
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero",
+                "desiderio/hero-asymmetric",
+                "desiderio/hero-stacked"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "hours": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-contact"
+            ]
+        },
+        "icon": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 12
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 12,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/callout-note",
+                "astryx-typo3/conversion-callback",
+                "astryx-typo3/conversion-cta-inline"
+            ]
+        },
+        "icon_style": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/card-interactive"
+            ]
+        },
+        "illustration": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-illustration"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 86
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 86,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/article-header",
+                "astryx-typo3/article-meta",
+                "astryx-typo3/author-box"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "image_position": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 5
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 5,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/card",
+                "desiderio/cta-with-image",
+                "desiderio/feature-image"
+            ]
+        },
+        "images": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 5
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 5,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/culture-band",
+                "astryx-typo3/feature-before-after",
+                "astryx-typo3/hero-slideshow"
+            ],
+            "maxitems": [
+                12,
+                8
+            ]
+        },
+        "info_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/contact"
+            ]
+        },
+        "info_title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/contact"
+            ]
+        },
+        "intro": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3
+            ],
+            "richtext": true,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/privacy-notice",
+                "desiderio/terms-summary"
+            ]
+        },
+        "intro_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3
+            ],
+            "richtext": true,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/mega-menu"
+            ]
+        },
+        "intro_title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/mega-menu"
+            ]
+        },
+        "label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/back-to-top"
+            ]
+        },
+        "language": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/code-block"
+            ]
+        },
+        "last_updated": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/accessibility-statement",
+                "desiderio/privacy-notice",
+                "desiderio/terms-summary"
+            ]
+        },
+        "lead": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 174
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3
+            ],
+            "richtext": false,
+            "usedBy": 174,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/accordion-faq",
+                "astryx-typo3/advisory-board",
+                "astryx-typo3/alumni-list"
+            ]
+        },
+        "left_button_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 3
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare",
+                "desiderio/cta-split",
+                "desiderio/hero-dual-cta"
+            ]
+        },
+        "left_button_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare",
+                "desiderio/cta-split",
+                "desiderio/hero-dual-cta"
+            ]
+        },
+        "left_description": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3,
+                2
+            ],
+            "richtext": true,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare",
+                "desiderio/cta-split",
+                "desiderio/hero-dual-cta"
+            ]
+        },
+        "left_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/feature-matrix"
+            ]
+        },
+        "left_stat_detail": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                2
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution"
+            ]
+        },
+        "left_stat_label": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution"
+            ]
+        },
+        "left_stat_value": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution"
+            ]
+        },
+        "left_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/utility-bar"
+            ]
+        },
+        "left_title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 4
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 4,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare",
+                "desiderio/cta-split",
+                "desiderio/feature-comparison"
+            ]
+        },
+        "legend_position": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart"
+            ]
+        },
+        "link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 9
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 9,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/announcement-bar",
+                "desiderio/card",
+                "desiderio/card-interactive"
+            ]
+        },
+        "link_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 5
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 5,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/announcement-bar",
+                "desiderio/card-overlay",
+                "desiderio/content-highlight"
+            ]
+        },
+        "location": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/job-card"
+            ]
+        },
+        "logo": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-brand"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "media": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/textmedia"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "media_rounded": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/textmedia"
+            ]
+        },
+        "message": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/announcement-bar"
+            ]
+        },
+        "metric_label": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution"
+            ]
+        },
+        "name": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/founder-quote"
+            ]
+        },
+        "newsletter_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-mega"
+            ]
+        },
+        "next_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/nav-pagination"
+            ]
+        },
+        "note": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 140
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                2
+            ],
+            "richtext": false,
+            "usedBy": 140,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/advisory-board",
+                "astryx-typo3/alumni-list",
+                "astryx-typo3/article-header"
+            ]
+        },
+        "open_count": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/team-cta"
+            ]
+        },
+        "orientation": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-bar"
+            ]
+        },
+        "original_price": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/product-card",
+                "desiderio/special-offer"
+            ]
+        },
+        "overall_status": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/status-indicator"
+            ]
+        },
+        "overlay_intensity": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/card-overlay"
+            ]
+        },
+        "overlay_opacity": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero"
+            ]
+        },
+        "palette": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-pie",
+                "desiderio/chart-stacked-bar"
+            ]
+        },
+        "pause_on_hover": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "innesto/marquee"
+            ]
+        },
+        "period": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 8
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 8,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/hero-price",
+                "astryx-typo3/pricing-billing-note",
+                "astryx-typo3/pricing-bundle-panel"
+            ]
+        },
+        "period_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/analytics-overview"
+            ]
+        },
+        "phone": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 3
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/emergency-contact",
+                "desiderio/footer-contact",
+                "desiderio/team-member"
+            ]
+        },
+        "phone_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/emergency-contact"
+            ]
+        },
+        "placeholder": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-search",
+                "desiderio/search-header"
+            ]
+        },
+        "playstore_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-app-links"
+            ]
+        },
+        "points": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                8
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-area"
+            ]
+        },
+        "position": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/back-to-top",
+                "desiderio/cookie-banner",
+                "desiderio/cta-floating"
+            ]
+        },
+        "poster": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/feature-video"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "poster_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/testimonial-video"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "previous_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/nav-pagination"
+            ]
+        },
+        "price": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 15
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 15,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/hero-price",
+                "astryx-typo3/pricing-billing-note",
+                "astryx-typo3/pricing-bundle-panel"
+            ]
+        },
+        "price_note": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/product-hero"
+            ]
+        },
+        "price_period": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-pricing"
+            ]
+        },
+        "primary_button_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 20
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 20,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution",
+                "desiderio/cta",
+                "desiderio/header-profile"
+            ]
+        },
+        "primary_button_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 20
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 20,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution",
+                "desiderio/cta",
+                "desiderio/header-profile"
+            ]
+        },
+        "primary_button_variant": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero"
+            ]
+        },
+        "privacy_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/gdpr-banner"
+            ]
+        },
+        "privacy_notice": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-newsletter",
+                "desiderio/hero-form"
+            ]
+        },
+        "privacy_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                2
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/data-request-form",
+                "desiderio/newsletter-signup"
+            ]
+        },
+        "product_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-product"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "progress_value": {
+            "cbType": "Number",
+            "cbTypes": {
+                "Number": 1
+            },
+            "dbType": "int(11)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/progress-bar"
+            ]
+        },
+        "publish_date": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/article-hero"
+            ]
+        },
+        "qr_image": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 1
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-app-links"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "quote": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 5
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                4,
+                3
+            ],
+            "richtext": false,
+            "usedBy": 5,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/founder-quote",
+                "desiderio/hero-testimonial",
+                "desiderio/testimonial"
+            ]
+        },
+        "quote_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 13
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                4
+            ],
+            "richtext": false,
+            "usedBy": 13,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/conversion-contact-person",
+                "astryx-typo3/customer-story-quote",
+                "astryx-typo3/endorsement-single"
+            ]
+        },
+        "radius": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "innesto/orbiting-circles"
+            ]
+        },
+        "rating": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/testimonial"
+            ]
+        },
+        "reading_time": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/article-hero"
+            ]
+        },
+        "reassurance": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/booking-form",
+                "desiderio/demo-request",
+                "desiderio/download-form"
+            ]
+        },
+        "reassurance_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-asymmetric"
+            ]
+        },
+        "registry_info": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/imprint"
+            ]
+        },
+        "resource_title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/download-form"
+            ]
+        },
+        "result_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/case-study-card"
+            ]
+        },
+        "result_value": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/case-study-card"
+            ]
+        },
+        "reverse": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 42
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 42,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/case-study-teaser",
+                "astryx-typo3/contact-person",
+                "astryx-typo3/conversion-app-badges"
+            ]
+        },
+        "right_badge": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare"
+            ]
+        },
+        "right_button_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 3
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare",
+                "desiderio/cta-split",
+                "desiderio/hero-dual-cta"
+            ]
+        },
+        "right_button_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare",
+                "desiderio/cta-split",
+                "desiderio/hero-dual-cta"
+            ]
+        },
+        "right_description": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 3
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3,
+                2
+            ],
+            "richtext": true,
+            "usedBy": 3,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare",
+                "desiderio/cta-split",
+                "desiderio/hero-dual-cta"
+            ]
+        },
+        "right_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/feature-matrix"
+            ]
+        },
+        "right_stat_detail": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                2
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution"
+            ]
+        },
+        "right_stat_label": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution"
+            ]
+        },
+        "right_stat_value": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-contribution"
+            ]
+        },
+        "right_title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 4
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 4,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/compare",
+                "desiderio/cta-split",
+                "desiderio/feature-comparison"
+            ]
+        },
+        "role": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 25
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 25,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/article-header",
+                "astryx-typo3/article-meta",
+                "astryx-typo3/author-box"
+            ]
+        },
+        "sale_price": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/special-offer"
+            ]
+        },
+        "save_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/gdpr-banner"
+            ]
+        },
+        "savings_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/bundle-pricing"
+            ]
+        },
+        "secondary_button_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 10
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 10,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cta",
+                "desiderio/header-profile",
+                "desiderio/hero"
+            ]
+        },
+        "secondary_button_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 10
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 10,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cta",
+                "desiderio/header-profile",
+                "desiderio/hero"
+            ]
+        },
+        "secondary_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 37
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 37,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/contact-person",
+                "astryx-typo3/conversion-callback",
+                "astryx-typo3/conversion-closing-cta"
+            ]
+        },
+        "secondary_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 37
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 37,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/contact-person",
+                "astryx-typo3/conversion-callback",
+                "astryx-typo3/conversion-closing-cta"
+            ]
+        },
+        "segments": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                6
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-pie"
+            ]
+        },
+        "separator": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/legal-links"
+            ]
+        },
+        "series": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                6
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-heatmap"
+            ]
+        },
+        "series_label": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 2
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-line",
+                "desiderio/chart-sparkline"
+            ]
+        },
+        "series_labels": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-stacked-bar"
+            ]
+        },
+        "series_name": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 4
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 4,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart",
+                "desiderio/chart-area",
+                "desiderio/chart-bar"
+            ]
+        },
+        "settings_link": {
+            "cbType": "Link",
+            "cbTypes": {
+                "Link": 1
+            },
+            "dbType": "text",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cookie-banner"
+            ]
+        },
+        "settings_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/cookie-banner"
+            ]
+        },
+        "shadcn_layout": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 9
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 9,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/definition-list",
+                "desiderio/feature-list",
+                "desiderio/footer"
+            ]
+        },
+        "show_caption": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/data-table"
+            ]
+        },
+        "show_close_button": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/alert"
+            ]
+        },
+        "show_dots": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-line"
+            ]
+        },
+        "show_download": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/audio-player"
+            ]
+        },
+        "show_grid": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 2
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart",
+                "desiderio/chart-bar"
+            ]
+        },
+        "show_header_row": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/data-table"
+            ]
+        },
+        "show_label": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/back-to-top"
+            ]
+        },
+        "show_legend": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 4
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 4,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart",
+                "desiderio/chart-donut",
+                "desiderio/chart-pie"
+            ]
+        },
+        "show_names": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/logo-grid"
+            ]
+        },
+        "show_navigation": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/content-carousel"
+            ]
+        },
+        "show_pagination": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/content-carousel"
+            ]
+        },
+        "show_path": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "innesto/orbiting-circles"
+            ]
+        },
+        "show_percentage": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/progress-bar"
+            ]
+        },
+        "show_rank": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/leaderboard"
+            ]
+        },
+        "show_separator": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/stats-inline"
+            ]
+        },
+        "show_values": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart"
+            ]
+        },
+        "sidebar_content": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                6
+            ],
+            "richtext": true,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/content-sidebar"
+            ]
+        },
+        "sidebar_position": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/content-sidebar"
+            ]
+        },
+        "smooth": {
+            "cbType": "Checkbox",
+            "cbTypes": {
+                "Checkbox": 1
+            },
+            "dbType": "smallint(5) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-line"
+            ]
+        },
+        "social_proof_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-startup"
+            ]
+        },
+        "spacing": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/content-divider"
+            ]
+        },
+        "speed": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 4
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 4,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/logo-carousel",
+                "innesto/marquee",
+                "innesto/orbiting-circles"
+            ]
+        },
+        "statement": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                4
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/mission-statement"
+            ]
+        },
+        "subheader": {
+            "cbType": "(existing core field)",
+            "cbTypes": [],
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 32,
+            "useExistingField": 32,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/contact-person",
+                "astryx-typo3/conversion-callback",
+                "astryx-typo3/conversion-closing-cta"
+            ]
+        },
+        "subheadline": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 89
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                2,
+                3
+            ],
+            "richtext": false,
+            "usedBy": 89,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/advisor-grid",
+                "desiderio/awards",
+                "desiderio/benefit-cards"
+            ]
+        },
+        "subtotal": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/order-summary"
+            ]
+        },
+        "summary": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                3
+            ],
+            "richtext": true,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/analytics-overview",
+                "desiderio/case-study-card"
+            ]
+        },
+        "supporting_text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/announcement-bar"
+            ]
+        },
+        "tagline": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/footer-brand",
+                "desiderio/navbar-stacked"
+            ]
+        },
+        "target_date": {
+            "cbType": "DateTime",
+            "cbTypes": {
+                "DateTime": 1
+            },
+            "dbType": "bigint(20)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-countdown"
+            ]
+        },
+        "terminal_title": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "innesto/terminal"
+            ]
+        },
+        "text": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 39
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                4
+            ],
+            "richtext": false,
+            "usedBy": 39,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/author-box",
+                "astryx-typo3/case-study-teaser",
+                "astryx-typo3/code-block"
+            ]
+        },
+        "title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/founder-quote"
+            ]
+        },
+        "tone": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 243
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 243,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/accordion-faq",
+                "astryx-typo3/advisory-board",
+                "astryx-typo3/alumni-list"
+            ]
+        },
+        "topic": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/article-hero"
+            ]
+        },
+        "total": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/order-summary"
+            ]
+        },
+        "total_reviews": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/product-reviews"
+            ]
+        },
+        "trend_badge": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart-sparkline"
+            ]
+        },
+        "type": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/job-card"
+            ]
+        },
+        "unit": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 29
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 29,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/case-study-teaser",
+                "astryx-typo3/conversion-deadline-cta",
+                "astryx-typo3/conversion-survey-invite"
+            ]
+        },
+        "unit_label": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 2
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/pricing-calculator",
+                "desiderio/pricing-slider"
+            ]
+        },
+        "value": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 24
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 24,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/case-study-teaser",
+                "astryx-typo3/conversion-deadline-cta",
+                "astryx-typo3/conversion-survey-invite"
+            ]
+        },
+        "value_unit": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/chart"
+            ]
+        },
+        "variant": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 23
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 23,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/alert",
+                "desiderio/announcement-bar",
+                "desiderio/badge-grid"
+            ]
+        },
+        "vat_id": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 1
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/imprint"
+            ]
+        },
+        "video_description": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                2
+            ],
+            "richtext": true,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-video"
+            ]
+        },
+        "video_file": {
+            "cbType": "File",
+            "cbTypes": {
+                "File": 2
+            },
+            "dbType": "int(10) unsigned",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 2,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/feature-video",
+                "desiderio/video-embed"
+            ],
+            "maxitems": [
+                1
+            ]
+        },
+        "video_title": {
+            "cbType": "Textarea",
+            "cbTypes": {
+                "Textarea": 1
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [
+                1
+            ],
+            "richtext": false,
+            "usedBy": 1,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/hero-video"
+            ]
+        },
+        "video_url": {
+            "cbType": "Text",
+            "cbTypes": {
+                "Text": 4
+            },
+            "dbType": "varchar(255)",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 4,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "desiderio/feature-video",
+                "desiderio/hero-video",
+                "desiderio/testimonial-video"
+            ]
+        },
+        "width": {
+            "cbType": "Select",
+            "cbTypes": {
+                "Select": 219
+            },
+            "dbType": "longtext",
+            "inDatabase": true,
+            "rows": [],
+            "richtext": false,
+            "usedBy": 219,
+            "useExistingField": 0,
+            "installed": true,
+            "examples": [
+                "astryx-typo3/accordion-faq",
+                "astryx-typo3/advisory-board",
+                "astryx-typo3/alumni-list"
+            ]
+        }
+    },
+    "coreColumns": {
+        "CType": {
+            "tcaType": "select",
+            "dbType": "varchar(255)"
+        },
+        "assets": {
+            "tcaType": "file",
+            "dbType": "int(10) unsigned"
+        },
+        "bodytext": {
+            "tcaType": "text",
+            "dbType": "longtext"
+        },
+        "categories": {
+            "tcaType": "category",
+            "dbType": "int(10) unsigned"
+        },
+        "category_field": {
+            "tcaType": "select",
+            "dbType": "varchar(64)"
+        },
+        "colPos": {
+            "tcaType": "select",
+            "dbType": "int(10) unsigned"
+        },
+        "date": {
+            "tcaType": "datetime",
+            "dbType": "bigint(20)"
+        },
+        "frame_class": {
+            "tcaType": "select",
+            "dbType": "varchar(60)"
+        },
+        "header": {
+            "tcaType": "input",
+            "dbType": "varchar(255)"
+        },
+        "header_layout": {
+            "tcaType": "select",
+            "dbType": "int(10) unsigned"
+        },
+        "header_link": {
+            "tcaType": "link",
+            "dbType": "text"
+        },
+        "header_position": {
+            "tcaType": "select",
+            "dbType": "varchar(255)"
+        },
+        "image": {
+            "tcaType": "file",
+            "dbType": "int(10) unsigned"
+        },
+        "image_zoom": {
+            "tcaType": "check",
+            "dbType": "smallint(5) unsigned"
+        },
+        "imageborder": {
+            "tcaType": "check",
+            "dbType": "smallint(5) unsigned"
+        },
+        "imagecols": {
+            "tcaType": "select",
+            "dbType": "int(10) unsigned"
+        },
+        "imageheight": {
+            "tcaType": "number",
+            "dbType": "int(10) unsigned"
+        },
+        "imageorient": {
+            "tcaType": "select",
+            "dbType": "int(10) unsigned"
+        },
+        "imagewidth": {
+            "tcaType": "number",
+            "dbType": "int(10) unsigned"
+        },
+        "layout": {
+            "tcaType": "select",
+            "dbType": "int(10) unsigned"
+        },
+        "linkToTop": {
+            "tcaType": "check",
+            "dbType": "smallint(5) unsigned"
+        },
+        "media": {
+            "tcaType": "file",
+            "dbType": "int(10) unsigned"
+        },
+        "pages": {
+            "tcaType": "group",
+            "dbType": "longtext"
+        },
+        "pi_flexform": {
+            "tcaType": "flex",
+            "dbType": "longtext"
+        },
+        "records": {
+            "tcaType": "group",
+            "dbType": "longtext"
+        },
+        "recursive": {
+            "tcaType": "select",
+            "dbType": "int(10) unsigned"
+        },
+        "sectionIndex": {
+            "tcaType": "check",
+            "dbType": "smallint(5) unsigned"
+        },
+        "selected_categories": {
+            "tcaType": "category",
+            "dbType": "longtext"
+        },
+        "space_after_class": {
+            "tcaType": "select",
+            "dbType": "varchar(60)"
+        },
+        "space_before_class": {
+            "tcaType": "select",
+            "dbType": "varchar(60)"
+        },
+        "subheader": {
+            "tcaType": "input",
+            "dbType": "varchar(255)"
+        }
+    },
+    "newColumns": {
+        "webcon_items": {
+            "cbType": "Collection",
+            "dbType": "int(10) unsigned",
+            "foreignTable": "webcon_templates_item",
+            "note": "added by webcon_templates (Build/Scripts/apply-schema.php)"
+        },
+        "webcon_facts": {
+            "cbType": "Collection",
+            "dbType": "int(10) unsigned",
+            "foreignTable": "webcon_templates_fact",
+            "note": "added by webcon_templates (Build/Scripts/apply-schema.php)"
+        }
+    }
+}

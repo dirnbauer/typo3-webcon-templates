@@ -1,0 +1,35 @@
+# Single static-analysis configuration: level 8, no baseline, no ignores.
+#
+#   Standalone:  composer install && vendor/bin/phpstan analyse
+#   In the lab:  ddev exec vendor/bin/phpstan analyse -c packages/webcon_templates/phpstan.neon --memory-limit=2G
+#
+# Build/phpstan/extensions.php adds saschaegerer/phpstan-typo3 (and
+# phpstan-phpunit when installed) from the vendor/ that exists, so the same file
+# works standalone and with the package linked into the lab's vendor/.
+includes:
+    - Build/phpstan/extensions.php
+
+parameters:
+    phpVersion: 80400
+    level: 8
+    paths:
+        - Classes/
+        - Configuration/
+        - Tests/Unit/
+        - Build/Scripts/apply-schema.php
+        - Build/Scripts/build-notices.php
+        - Build/Scripts/check-banned.php
+        - Build/Scripts/check-consistency.php
+        - Build/phpunit/bootstrap.php
+        - Build/phpstan/extensions.php
+    bootstrapFiles:
+        # Registers the Tests\ and Classes\ namespaces when the package is linked
+        # into the lab (a linked package's autoload-dev is not in the root autoloader).
+        - Build/phpunit/bootstrap.php
+    tmpDir: var/phpstan
+    # PHPDoc types are documentation, not proof; keep runtime checks that
+    # "cannot" fail according to a docblock.
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: true
+    checkUninitializedProperties: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true

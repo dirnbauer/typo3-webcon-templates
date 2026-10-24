@@ -1,0 +1,41 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera's footer (upstream footer.ft): four columns from the site settings (studio, visit,
+    hours, contact), the oversized wordmark with a lavender last letter, and the bottom line with
+    the copyright, the site's footer pages and the lab operator's real legal pages (cross-site,
+    contract §2).
+</f:comment>
+<f:argument name="brand" type="array" />
+<f:argument name="social" type="array" optional="{true}" default="{}" />
+<f:argument name="footerMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="legalMenu" type="array" optional="{true}" default="{}" />
+<f:variable name="tel" value="{brand.phone -> f:replace(search: ' ', replace: '')}" />
+<f:variable name="word" value="{brand.name -> f:format.case(mode: 'upper')}" />
+<f:variable name="wordLength" value="{word -> f:length()}" />
+<f:variable name="headLength" value="{wordLength - 1}" />
+<f:variable name="wordHead" value="{word -> f:format.crop(maxCharacters: headLength, append: '', respectWordBoundaries: false, respectHtml: false)}" />
+<f:variable name="wordLast" value="{word -> f:replace(search: wordHead, replace: '')}" />
+<f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+<footer class="ft dark grain">
+    <div class="ft-grid">
+        <div><span class="lbl">{brand.name}</span><f:if condition="{brand.description}"><p>{brand.description}</p></f:if></div>
+        <f:if condition="{brand.address}"><div><span class="lbl">{f:translate(key: 'footer.visit', domain: 'webcon_templates.themes.odera')}</span><p>{brand.address -> f:format.nl2br()}</p></div></f:if>
+        <f:if condition="{brand.hours}"><div><span class="lbl">{f:translate(key: 'footer.hours', domain: 'webcon_templates.themes.odera')}</span><p>{brand.hours -> f:format.nl2br()}</p></div></f:if>
+        <div><span class="lbl">{f:translate(key: 'footer.contact', domain: 'webcon_templates.themes.odera')}</span><ul>
+            <f:if condition="{brand.phone}"><li><a href="tel:{tel}">{brand.phone}</a></li></f:if>
+            <f:if condition="{brand.email}"><li><a href="mailto:{brand.email}">{brand.email}</a></li></f:if>
+            <f:if condition="{social.instagram}"><li><a href="{social.instagram}" aria-label="{f:translate(key: 'footer.instagram', domain: 'webcon_templates.themes.odera')}">Instagram</a></li></f:if>
+        </ul></div>
+    </div>
+    <p class="ft-word" aria-hidden="true">{wordHead}<span>{wordLast}</span></p>
+    <div class="ft-bot">
+        <p>{f:translate(key: 'footer.copyright', domain: 'webcon_templates.themes.odera', arguments: {year: year, siteName: brand.name})}. {f:translate(key: 'footer.disclaimer', domain: 'webcon_templates.themes.odera')}</p>
+        <f:if condition="{footerMenu} || {legalMenu}">
+            <ul class="ft-links">
+                <f:if condition="{footerMenu}"><li><nav aria-label="{f:translate(key: 'footer.navigation', domain: 'webcon_templates.themes.odera')}"><f:for each="{footerMenu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for></nav></li></f:if>
+                <f:if condition="{legalMenu}"><li><nav aria-label="{f:translate(key: 'footer.legal', domain: 'webcon_templates.themes.odera')}"><f:for each="{legalMenu}" as="item"><a href="{item.link}">{item.title}</a></f:for></nav></li></f:if>
+            </ul>
+        </f:if>
+    </div>
+</footer>
+</html>

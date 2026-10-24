@@ -1,0 +1,91 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/tabs
+typeName: webcon_templates_tabs
+title: 'Tabs'
+description: 'Renders panels the visitor switches between, each with title, text, image and optional rows; without JavaScript every panel is shown in order. Use it for: product feature tabs, a weekly class schedule, practice areas with image hotspots.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: tabs_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: webcon_items
+    type: Collection
+    foreign_table: webcon_templates_item
+    shareAcrossTables: true
+    shareAcrossFields: true
+    maxitems: 12
+    overrideType:
+      -
+        identifier: title
+        type: Textarea
+        useExistingField: true
+        rows: 1
+        required: true
+      -
+        identifier: kicker
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: category
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: text
+        type: Textarea
+        useExistingField: true
+        rows: 4
+      -
+        identifier: content
+        type: Textarea
+        useExistingField: true
+        enableRichtext: true
+      -
+        identifier: image
+        type: File
+        useExistingField: true
+        maxitems: 1
+        allowed: common-image-types
+      -
+        identifier: link_label
+        type: Textarea
+        useExistingField: true
+        rows: 1
+      -
+        identifier: link
+        type: Link
+        useExistingField: true
+      -
+        identifier: facts
+        type: Collection
+        useExistingField: true
+        foreign_table: webcon_templates_fact
+        shareAcrossTables: true
+        shareAcrossFields: true
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

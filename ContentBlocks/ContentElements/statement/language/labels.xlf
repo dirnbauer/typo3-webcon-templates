@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Statement</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders a short editorial statement: eyebrow, large headline, lead and optional rich text, with a few images, small notes and figures around it. Use it for: an approach or philosophy section, a studio introduction, one bold sentence between sections.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.statement_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Headline</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="subheader.label">
+      <segment>
+        <source>Subheadline</source>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment>
+        <source>Lead</source>
+      </segment>
+    </unit>
+    <unit id="bodytext.label">
+      <segment>
+        <source>Text</source>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment>
+        <source>Image</source>
+      </segment>
+    </unit>
+    <unit id="images.label">
+      <segment>
+        <source>Images</source>
+      </segment>
+    </unit>
+    <unit id="note.label">
+      <segment>
+        <source>Note</source>
+      </segment>
+    </unit>
+    <unit id="palettes.statement_actions.label">
+      <segment>
+        <source>Buttons</source>
+      </segment>
+    </unit>
+    <unit id="cta_label.label">
+      <segment>
+        <source>Button label</source>
+      </segment>
+    </unit>
+    <unit id="cta_link.label">
+      <segment>
+        <source>Button link</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment>
+        <source>Notes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.kicker.label">
+      <segment>
+        <source>Kicker</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment>
+        <source>Title</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment>
+        <source>Text</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment>
+        <source>Image</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link_label.label">
+      <segment>
+        <source>Link label</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment>
+        <source>Link</source>
+      </segment>
+    </unit>
+    <unit id="webcon_facts.label">
+      <segment>
+        <source>Figures</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

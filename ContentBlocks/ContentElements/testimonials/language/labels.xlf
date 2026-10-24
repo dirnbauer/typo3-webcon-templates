@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Testimonials</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders quotes from clients or readers with name, role, optional portrait and rating, as a band, a slider, a marquee or a single pull quote. Use it for: reviews, kind words, press quotes.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.testimonials_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Headline</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment>
+        <source>Lead</source>
+      </segment>
+    </unit>
+    <unit id="image.label">
+      <segment>
+        <source>Image</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.label">
+      <segment>
+        <source>Quotes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.text.label">
+      <segment>
+        <source>Quote</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.title.label">
+      <segment>
+        <source>Name</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.accent.label">
+      <segment>
+        <source>Role or context</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.value.label">
+      <segment>
+        <source>Rating (1 to 5)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.image.label">
+      <segment>
+        <source>Portrait</source>
+      </segment>
+    </unit>
+    <unit id="webcon_items.link.label">
+      <segment>
+        <source>Link</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

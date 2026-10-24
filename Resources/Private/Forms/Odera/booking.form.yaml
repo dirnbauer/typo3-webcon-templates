@@ -1,0 +1,137 @@
+# Odera's "Request a visit" form (upstream: the Formgong form in section#book), rebuilt as an
+# EXT:form definition per Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; Odera markup comes from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/Odera/Form/), the class names below are upstream's (.fld, .lbl,
+#     .chips, .full) so the template CSS styles the form as it is
+#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - the topic radios keep upstream's values, so /book#topic=Veneers (treatment links, JS
+#     module "topic"; a fragment, so no cHash) preselects the same chip as upstream's data-pick did
+identifier: oderaBooking
+label: 'Odera: request a visit'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Send request'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Your request is with us, {name}. This is a demo site, so nothing was sent or stored; a real studio would reply within one working day with a few times to choose from.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Odera/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: request
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: 'Your name'
+        properties:
+          containerClassAttribute: fld
+          labelClassAttribute: lbl
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: 'Email'
+        properties:
+          containerClassAttribute: fld
+          labelClassAttribute: lbl
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: phone
+        type: Telephone
+        label: 'Phone (optional)'
+        properties:
+          containerClassAttribute: fld
+          labelClassAttribute: lbl
+          fluidAdditionalAttributes:
+            autocomplete: tel
+            maxlength: 40
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 40
+      -
+        identifier: time
+        type: SingleSelect
+        label: 'Preferred time (optional)'
+        defaultValue: 'Any time'
+        properties:
+          containerClassAttribute: fld
+          labelClassAttribute: lbl
+          options:
+            'Any time': 'Any time'
+            'Weekday morning': 'Weekday morning'
+            'Weekday afternoon': 'Weekday afternoon'
+            'Weekday evening': 'Weekday evening'
+            'Saturday morning': 'Saturday morning'
+      -
+        identifier: topic
+        type: RadioButton
+        label: 'What would you like to talk about?'
+        defaultValue: Consultation
+        properties:
+          containerClassAttribute: 'chips full'
+          options:
+            Consultation: Consultation
+            Veneers: Veneers
+            Implants: Implants
+            Aligners: Aligners
+            Whitening: Whitening
+            'Hygiene visit': 'Hygiene visit'
+      -
+        identifier: message
+        type: Textarea
+        label: 'Anything we should know? (optional)'
+        properties:
+          containerClassAttribute: 'fld full'
+          labelClassAttribute: lbl
+          elementDescription: 'Please don’t include medical details here — we’ll talk about them in person.'
+          fluidAdditionalAttributes:
+            maxlength: 1500
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 1500
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: 'credit full'
+          text: 'Demo form: nothing you enter here is sent or stored.'

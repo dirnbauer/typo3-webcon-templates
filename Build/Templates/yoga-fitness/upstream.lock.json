@@ -1,0 +1,47 @@
+{
+  "build": {
+    "command": "npm run build",
+    "install": "npm ci --ignore-scripts",
+    "network": false
+  },
+  "commit": "e39096020ae7a04f1699dd9df114d5b964caf8ae",
+  "commitDate": "2026-10-02T12:40:58+05:30",
+  "copyright": "Copyright (c) 2026 Scintillaweb",
+  "extras": [],
+  "family": "scintilla-astro",
+  "harvestedAt": "2026-10-24",
+  "harvester": "1.0.0",
+  "licence": "MIT",
+  "licenceFile": "LICENSE",
+  "ref": "e39096020ae7a04f1699dd9df114d5b964caf8ae",
+  "repo": "https://github.com/Scintillaweb/Yoga-Fitness",
+  "routes": [
+    "/",
+    "/404",
+    "/blog/",
+    "/blog/beginner-yoga-what-to-expect/",
+    "/blog/breathwork-for-your-daily-routine/",
+    "/blog/building-a-consistent-yoga-practice/",
+    "/blog/creating-a-calmer-morning-routine/",
+    "/blog/mobility-strength-and-mindful-movement/",
+    "/blog/rest-days-and-recovery/",
+    "/contact/"
+  ],
+  "slug": "yoga-fitness",
+  "snapshot": {
+    "bytes": 2721221,
+    "files": 72
+  },
+  "theme": "YogaFitness",
+  "tools": {
+    "@tailwindcss/vite": null,
+    "astro": "7.3.5",
+    "image": "node:22",
+    "imageDigest": "node@sha256:63538dfe497cc29dfafdda25ada09b46db68a3f4cc205abf1f5d6bf0913f3384",
+    "node": "v22.23.4",
+    "npm": "10.9.9",
+    "sharp": "0.35.5",
+    "tailwindcss": null,
+    "vite": "8.3.2"
+  }
+}

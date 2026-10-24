@@ -1,0 +1,32 @@
+# Brand defaults of the fictional studio (contract §2: fictional names, drama-range phone,
+# @example.com, invented street — all from the upstream template). Editors may change them in
+# the site settings; content text lives in the database.
+webconTemplates:
+  theme:
+    name: Odera
+    slug: odera
+  # boot.js modules (Documentation/Developer/JavaScript.md): menu dialog, review arrows,
+  # #topic= form preselection, Odera's header bar and review dots, and Odera/motion, which loads
+  # the motion parts on demand (reveal on scroll + word fill when motion is allowed, the pinned
+  # scenes from 1024 px; Architecture.md §10, motion decision).
+  jsModules: 'menu slider topic Odera/header Odera/dots Odera/motion'
+  brand:
+    name: Odera
+    tagline: 'Esthetic dental studio'
+    description: 'A small esthetic dental studio for veneers, implants, aligners, whitening and hygiene.'
+    email: studio@example.com
+    phone: '+1 555 014 0190'
+    address: "27 Calloway Wharf\nEstrel Quarter, Port Averly 2041"
+    hours: "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00\nSat 9:00 – 14:00"
+    founded: '2014'
+  navigation:
+    # Spare uids of the Odera block (Resources/Private/Data/Sites/odera.json):
+    # 7003 Book a visit, 7004 Treatments, 7005 Your visit, 7006 Team, 7007 Image credits.
+    ctaPage: 7003
+    footerPages: '7004,7005,7006,7003,7007'
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Odera/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Odera/Form/Partials/'
+  translation:
+    translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/odera.xlf'

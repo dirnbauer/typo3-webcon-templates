@@ -1,0 +1,89 @@
+# Reference definition for template forms: copy it to
+# Resources/Private/Forms/<Theme>/<name>.form.yaml and change identifier, labels
+# and fields. The pattern every template form keeps:
+#   - prototype "standard" (theme markup comes from the site's form.templates.* settings)
+#   - the core honeypot, enabled explicitly
+#   - one Confirmation finisher: nothing is mailed, stored or uploaded
+#   - a visible note that the demo form sends nothing
+identifier: webconTemplatesExampleContact
+label: 'Example contact form'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Send message'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thank you. This is a demo site, so your message was not sent or stored anywhere.'
+renderables:
+  -
+    identifier: page-1
+    type: Page
+    label: 'Write to us'
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: 'Name'
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+            maxlength: 120
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 2
+              maximum: 120
+      -
+        identifier: email
+        type: Email
+        label: 'Email'
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+      -
+        identifier: topic
+        type: RadioButton
+        label: 'Topic'
+        defaultValue: general
+        properties:
+          options:
+            general: 'A general question'
+            booking: 'A booking'
+      -
+        identifier: message
+        type: Textarea
+        label: 'Message'
+        properties:
+          fluidAdditionalAttributes:
+            rows: 6
+            required: required
+            maxlength: 4000
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 10
+              maximum: 4000
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          text: 'Demo form: nothing you enter here is sent or stored.'

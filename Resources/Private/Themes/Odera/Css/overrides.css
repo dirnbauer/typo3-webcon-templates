@@ -1,0 +1,264 @@
+/*
+ * Odera — hand fixes, appended last and unlayered (contract §9). Upstream's CSS stays as it is
+ * in upstream.generated.css; this file only
+ *   1. adapts it to the TYPO3 markup and the shared runtime (menu dialog, review track, EXT:form),
+ *   2. fixes the static state, which is what phones, reduced motion and JS-off visitors get
+ *      (rules for it are scoped html:not(.pin)); from 1024 px with motion the JS module
+ *      Odera/motion sets html.pin and upstream's own pinned rules take over (hero seam, photo
+ *      track, stacking cards, word fill),
+ *   3. styles the parts the one-pager never had: inner-page title bands, text pages, the 404
+ *      page, credits thumbnails, closing bands, footer links — built from Odera's own tokens,
+ *      type and patterns.
+ */
+
+/* ---------------------------------------------------------------- shell */
+
+/* Inner pages: the fixed header covers the top of the page (the home hero handles it itself). */
+.pg-main { padding-top: var(--hh); }
+
+/* TYPO3's content anchor (#c<uid>) inside a section that carries upstream's id (#book …). */
+.tpl-anchor { position: absolute; }
+
+/* Display headings break into even lines, never one orphan word ("This page is not / here"). */
+.pg-h, .h2, .ct-h { text-wrap: balance; }
+
+.sand { background: var(--sand); }
+
+/* Over the split hero the transparent header shows ivory on the left half anyway (the photo is
+   clipped to the right half in the static state); painting it keeps contrast checkers right. */
+@media (min-width: 1024px) {
+  html.tpl-js .hdr.top { background: linear-gradient(90deg, var(--ivory) 50%, transparent 50%); }
+  html:not(.pin) .hero-where { background: var(--ivory); }
+}
+
+/* The current page in the header menu keeps its underline. */
+.nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Menu: upstream's nav#menu is a modal <dialog> here (JS module "menu"). The dialog lives in the
+   top layer above the header, so it carries its own copy of the header bar. */
+dialog.menu { width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; color: var(--ink); }
+dialog.menu:not([open]) { display: none; }
+dialog.menu[open] { visibility: visible; opacity: 1; transition: opacity .4s; }
+@starting-style { dialog.menu[open] { opacity: 0; } }
+dialog.menu::backdrop { background: transparent; }
+.menu .menu-bar { z-index: 1; }
+.menu .menu-bar .logo { font: 500 21px/1 var(--serif); letter-spacing: .2em; }
+.menu .menu-bar .sl { font: 600 12px/1 var(--sans); letter-spacing: .16em; }
+.menu > a[aria-current="page"] { color: var(--blue); }
+
+/* Footer bottom line: the site's pages and the operator's legal pages, quiet and unboxed. */
+.ft-links, .ft-links nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.ft-links nav { gap: 8px 20px; }
+.ft-bot .ft-links a { border-bottom: 0; }
+.ft-bot .ft-links a:hover, .ft-bot .ft-links a[aria-current="page"] { color: var(--ivory); }
+/* Phones: the site's pages as two even columns, the legal pages on their own row below — no
+   link left alone on a ragged line. */
+@media (max-width: 639px) {
+  .ft-links { display: grid; gap: 18px; }
+  .ft-links nav { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 32px; }
+}
+
+/* -------------------------------------------------------- static state */
+
+/* Treatments: without the pinned photo track the rows stack, photo left as upstream's static
+   layout has it, and the CTA (upstream shows it only inside the pinned track) closes the list. */
+html:not(.pin) .tx-cta { display: flex; justify-content: center; padding: 0 var(--pad) clamp(96px, 11vw, 168px); }
+
+/* Banner: from 768 px the statement's first line overlaps the lobby photo's lower edge as
+   upstream draws it; on phones that line would be cut by the photo, so it starts below it. */
+@media (max-width: 767px) {
+  .ban-h { margin-top: clamp(28px, 3.6vw, 56px); }
+}
+
+/* Booking head: the two words of "Book a visit" stand side by side from 768 px; the space
+   between the line spans (accessible name "Book a visit") replaces upstream's margin. */
+@media (min-width: 768px) {
+  .ct-h .ln:first-child { margin-right: 0; }
+}
+
+/* Team: on phones the two-line headline sits above the portrait row, not behind it. */
+@media (max-width: 767px) {
+  .tm-grid { margin-top: clamp(20px, 5vw, 28px); }
+}
+.tm-grid:focus-visible { outline-offset: 6px; }
+
+/* Reviews: upstream stacks the slides and shows one with JS. Here they are a CSS scroll-snap
+   track (modules "slider" + Odera/dots); without JS every quote stands in the box. */
+.rv-slides { display: grid; gap: 40px; }
+.rv-slide { grid-area: auto; opacity: 1; visibility: visible; transform: none; transition: none; }
+.tpl-js .rv-slides { grid-auto-flow: column; grid-auto-columns: 100%; gap: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.tpl-js .rv-slides::-webkit-scrollbar { display: none; }
+.tpl-js .rv-slide { scroll-snap-align: start; }
+.rv-slides:focus-visible { outline-offset: 10px; }
+.rv-ctl:not(:has(> button:not([hidden]))) { display: none; }
+.rv-ctl .arr:disabled { opacity: .4; cursor: default; }
+.rv-ctl .arr:disabled:hover { background: none; color: inherit; }
+
+/* --------------------------------------------- pinned choreography (html.pin) */
+
+/* Upstream's pinned rules (upstream.generated.css, html.pin …) need a few numbers its inline
+   styles carried: the stacking offset of each visit card (style="--i:n" upstream) and the
+   track height for any number of treatments (--n, set by Odera/pin-track). */
+.vs-card { --i: 0; }
+.vs-card:nth-child(2) { --i: 1; }
+.vs-card:nth-child(3) { --i: 2; }
+.vs-card:nth-child(4) { --i: 3; }
+.vs-card:nth-child(5) { --i: 4; }
+.vs-card:nth-child(n+6) { --i: 5; }
+@media (min-width: 1024px) {
+  html.pin .tx-track { height: calc(100vh + (var(--n, 5) - 1) * 75vh); }
+}
+
+/* -------------------------------------------------- same-tone seams */
+
+/* Two ivory (or two charcoal) sections in a row would stack their paddings into one empty band:
+   keep one gap and mark the seam with a hairline and an ultramarine dot (the eyebrow's dot).
+   A title band and the section it introduces stay one unit (below), as do two text elements. */
+section:not(.dark, .blue, .sand, .hero, .pg):has(+ section:not(.dark, .blue, .sand, .hero)),
+section.pg--text:not(.dark, .blue, .sand):has(+ section:not(.dark, .blue, .sand, .hero, .pg--text)),
+section.dark:has(+ section.dark) { padding-bottom: clamp(48px, 5vw, 80px); }
+section:not(.dark, .blue, .sand, .hero, .pg) + section:not(.dark, .blue, .sand, .hero),
+section.pg--text:not(.dark, .blue, .sand) + section:not(.dark, .blue, .sand, .hero, .pg--text),
+section.dark + section.dark { position: relative; padding-top: clamp(48px, 5vw, 80px); }
+section:not(.dark, .blue, .sand, .hero, .pg) + section:not(.dark, .blue, .sand, .hero)::before,
+section.pg--text:not(.dark, .blue, .sand) + section:not(.dark, .blue, .sand, .hero, .pg--text)::before,
+section.dark + section.dark::before {
+  content: ""; position: absolute; top: -3px; left: var(--pad); right: var(--pad); height: 7px; pointer-events: none;
+  background: radial-gradient(circle at 3.5px 50%, var(--blue) 3.5px, transparent 4px) no-repeat, linear-gradient(var(--line), var(--line)) no-repeat 0 50% / 100% 1px;
+}
+section.dark + section.dark::before { background: radial-gradient(circle at 3.5px 50%, var(--blue-lt) 3.5px, transparent 4px) no-repeat, linear-gradient(var(--line-dk), var(--line-dk)) no-repeat 0 50% / 100% 1px; }
+
+/* -------------------------------------------------- inner-page bands */
+
+/* Title band of the inner pages (Organism/PageHead) — the section-head grid of the dark bands,
+   set in ivory, with a framed photo like the hero's and a spec-style row of facts. */
+.pg { padding: clamp(56px, 8vw, 128px) var(--pad) clamp(72px, 9vw, 144px); }
+.pg-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px; align-items: end; }
+.pg-h { margin-top: 22px; font: 400 clamp(52px, 8.4vw, 132px)/.92 var(--serif); letter-spacing: -.03em; }
+.pg-h em { color: var(--blue); }
+.dark .pg-h em, .blue .pg-h em { color: var(--blue-lt); }
+.pg-side { display: grid; gap: 28px; justify-items: start; padding-bottom: .5em; }
+.pg-side .sl { margin-left: 10px; }
+/* An ivory title band followed by an ivory section: one gap, not two (one unit, no seam). */
+.pg:not(.pg--text, .dark, .blue, .sand) + section:not(.dark, .blue, .sand) { padding-top: clamp(24px, 3vw, 48px); }
+.pg-side p { font-size: 17px; line-height: 1.55; max-width: 38ch; }
+.pg-media { margin-top: clamp(48px, 6vw, 96px); height: min(78vh, 760px); background: #2e2924; }
+.pg-media::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 17, 14, .28), rgba(20, 17, 14, 0) 40%, rgba(20, 17, 14, .32)); pointer-events: none; }
+.pg-media .hero-frame { top: 20px; right: 20px; bottom: 20px; left: 20px; }
+.pg-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 32px; margin-top: clamp(40px, 5vw, 72px); padding-top: 26px; border-top: 1px solid var(--line); }
+.pg-facts dt { color: var(--muted); }
+.pg-facts dd { margin-top: 10px; font: 400 clamp(22px, 2.1vw, 30px)/1.2 var(--serif); letter-spacing: -.01em; }
+.dark .pg-facts, .blue .pg-facts { border-top-color: var(--line-dk); }
+.dark .pg-facts dt { color: var(--muted-dk); }
+@media (max-width: 1023px) {
+  .pg-head { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 639px) {
+  .pg-media { height: auto; aspect-ratio: 4 / 5; }
+  .pg-media .hero-frame { top: 14px; right: 14px; bottom: 14px; left: 14px; }
+  .pg-media .hero-frame .lbl { top: 14px; left: 14px; font-size: 11px; }
+  .pg-media .hero-frame .lbl + .lbl { display: none; }
+}
+
+/* Core text elements (Text, Text & media, Image, Header): the same band rhythm, copy in a
+   readable column with Odera's hairlines. */
+.pg--text .pg-head { margin-bottom: clamp(36px, 5vw, 72px); }
+.pg--text .pg-head:only-child { margin-bottom: 0; }
+.pg--text + .pg--text { padding-top: 0; }
+.pg--text .h2 { margin-top: 0; }
+.pg-copy { max-width: 68ch; font-size: 17px; line-height: 1.65; }
+.pg-copy > * + * { margin-top: 1em; }
+.pg-copy h2, .pg-copy h3 { font: 400 clamp(28px, 2.6vw, 38px)/1.15 var(--serif); letter-spacing: -.01em; margin-top: 1.6em; }
+.pg-copy a { border-bottom: 1px solid currentColor; transition: color .3s; }
+.pg-copy a:hover { color: var(--blue); }
+.dark .pg-copy a:hover { color: var(--blue-lt); }
+.pg-copy ul, .pg-copy ol { border-top: 1px solid var(--line); }
+.pg-copy li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.55; }
+.pg-copy li strong { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 500; font-size: 17px; }
+.pg-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.pg-split--left .pg-figures { order: -1; }
+.pg-figures { display: grid; gap: 24px; }
+.pg-figures--grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pg-figures .ph { aspect-ratio: 4 / 5; }
+.pg-caption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+@media (max-width: 767px) { .pg-split { grid-template-columns: 1fr; } }
+
+/* 404: the oversized numeral in ultramarine Bodoni beside the way back. */
+.err { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; padding: clamp(40px, 7vw, 120px) var(--pad) clamp(24px, 3vw, 48px); }
+.err-code { font: 400 clamp(130px, 20vw, 300px)/.8 var(--serif); letter-spacing: -.05em; color: var(--blue); }
+.err .pg { padding: 0 0 clamp(56px, 7vw, 112px); }
+.err .pg-head { grid-template-columns: 1fr; }
+.err .pg-h { font-size: clamp(44px, 6vw, 90px); }
+@media (max-width: 1023px) { .err { grid-template-columns: 1fr; align-items: start; gap: 8px; } }
+/* Image credits: the shared credit once, then every photo as a small captioned thumbnail. */
+.pg-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 32px 24px; margin-top: clamp(36px, 4vw, 64px); padding-top: 28px; border-top: 1px solid var(--line); }
+.pg-thumbs .ph { aspect-ratio: 4 / 3; }
+.pg-thumbs .pg-caption { line-height: 1.45; }
+@media (max-width: 639px) { .pg-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } }
+
+/* Team page: a person's credentials under the bio, quiet, behind a hairline. */
+.tm-card .tm-cred { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+
+/* Credits as a text list (a text element instead of text & media): two columns on wide screens. */
+.pg-copy:has(> ul:only-child) { max-width: none; }
+.pg-copy > ul:only-child { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); column-gap: 32px; border-top: 0; }
+.pg-copy > ul:only-child > li { border-top: 1px solid var(--line); border-bottom: 0; }
+
+/* -------------------------------------------------- forms (EXT:form) */
+
+.ct-grid--info { grid-template-columns: minmax(0, 1fr); }
+.ct-grid--info .ct-info { max-width: 720px; }
+/* A booking band without the form closes a page with its button (the next step): the lead on
+   the left, the studio facts and the button where the form would stand, so the band is full. */
+.ct-act { margin-top: clamp(28px, 3vw, 44px); }
+@media (min-width: 1024px) {
+  .ct-grid--info:has(.ct-act) .ct-info { max-width: none; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 96px); align-items: start; }
+  .ct-grid--info:has(.ct-act) .ct-info > :not(.lead) { grid-column: 2; }
+  .ct-grid--info:has(.ct-act) .ct-info > .lead { grid-row: 1 / span 3; }
+  .ct-grid--info:has(.ct-act) .ct-info > dl { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+}
+.ct--form .ct-h { font-size: clamp(56px, 9vw, 150px); margin-top: 0; }
+.ct-grid--form { grid-template-columns: minmax(0, 1fr); max-width: 980px; margin-top: clamp(32px, 4vw, 64px); }
+.ct-copy { margin-top: 24px; max-width: 52ch; color: rgba(244, 239, 230, .86); }
+.ct-copy > * + * { margin-top: .8em; }
+.form .status.err { margin-top: 10px; font-size: 14px; }
+.form .is-invalid input, .form .is-invalid select, .form .is-invalid textarea { border-bottom-color: #ffb4a8; }
+.form .is-invalid.chips span::before { border-color: #ffb4a8; }
+.form .credit { align-self: end; }
+.thanks .again { display: inline-block; margin-top: 24px; padding: 6px 0; border-bottom: 1px solid currentColor; font-weight: 500; transition: color .3s; }
+.thanks .again:hover { color: var(--blue-lt); }
+.ct-form > p:empty { display: none; }
+/* Extbase wraps the form's hidden state fields in a div: keep it out of the two-column grid. */
+.form > div:has(> input[type="hidden"]) { display: none; }
+/* One column below 1024 px: the scrolling review track must not widen its grid track. */
+.rv > * { min-width: 0; }
+/* The demo note sits where upstream's credit line sat: after the send row. */
+.form > .send { order: 1; }
+.form > .credit { order: 2; }
+
+/* ---------------------------------------------------------------- motion */
+
+/* Upstream drives these from its scroll script; here they are CSS scroll-driven animations where
+   the browser has them and motion is allowed (the pinned scenes and the word fill are the JS
+   module Odera/motion). Everywhere else the static state above stands: the lounge photo drifts
+   into place, the statement lines drift in, the treatment photos settle (unpinned rows only),
+   the portraits rise. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.tpl-edit) .ban-img img { animation: odera-drift linear both; animation-timeline: view(); animation-range: cover; }
+    html:not(.tpl-edit, .pin) .tx-media img { animation: odera-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @media (min-width: 768px) {
+      html:not(.tpl-edit) .tm-ph { animation: odera-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+      html:not(.tpl-edit) .tm-card:nth-child(2) .tm-ph { animation-range: entry 6% cover 46%; }
+      html:not(.tpl-edit) .tm-card:nth-child(3) .tm-ph { animation-range: entry 12% cover 52%; }
+      /* Upstream's [data-dx] lines: "at a time," drifts in from the left, "for as long" from the right. */
+      html:not(.tpl-edit) .ban-h .l { animation: odera-from-left both cubic-bezier(.33, 1, .68, 1); animation-timeline: view(); animation-range: entry 0% cover 55%; }
+      html:not(.tpl-edit) .ban-h .r { animation: odera-from-right both cubic-bezier(.33, 1, .68, 1); animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    }
+  }
+}
+@keyframes odera-drift { from { transform: translate3d(0, -16%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes odera-settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes odera-rise { from { transform: translate3d(0, 18%, 0); } to { transform: none; } }
+@keyframes odera-from-left { from { transform: translate3d(-7vw, 0, 0); } to { transform: none; } }
+@keyframes odera-from-right { from { transform: translate3d(7vw, 0, 0); } to { transform: none; } }

@@ -1,0 +1,42 @@
+{
+  "slug": "ocra",
+  "theme": "Ocra",
+  "family": "formgong-html",
+  "repo": "https://github.com/formgong/ocra-template",
+  "ref": "v1.0.0",
+  "commit": "be13b0d90d4690a56e8c81e2bc166e11a4f7f0db",
+  "licence": "MIT",
+  "demoUrl": "https://ocra.formgong.com",
+  "siteOrigins": [
+    "https://ocra.formgong.com"
+  ],
+  "build": null,
+  "outputDir": ".",
+  "routes": {
+    "include": [
+      "index.html"
+    ],
+    "exclude": []
+  },
+  "content": [],
+  "extras": [
+    {
+      "name": "ocra-astro",
+      "url": "https://downloads.formgong.com/formgong-templates/ocra-1.0.0/ocra-astro.zip",
+      "sha256": "f67b7cf4066d5481d17531fd01652efff6cde7c8a09104755c5f8b560520ff26",
+      "take": [
+        "public/fonts/**",
+        "public/site.css",
+        "src/**",
+        "package.json",
+        "README.md",
+        "LICENSE"
+      ],
+      "skip": [],
+      "why": "Official Astro variant of the same template (v1.0.0): self-hosted woff2 fonts with OFL texts, content.json and the section components that mark the section boundaries. The HTML repo stays the markup authority."
+    }
+  ],
+  "notes": "Plain HTML one-pager. Inter + Inter Tight from the Astro zip. Six Formgong forms with endpoints/keys to strip.",
+  "licenceFiles": [],
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

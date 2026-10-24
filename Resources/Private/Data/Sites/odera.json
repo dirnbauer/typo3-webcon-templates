@@ -1,0 +1,1893 @@
+{
+  "slug": "odera",
+  "theme": "Odera",
+  "set": "webconsulting/webcon-templates-odera",
+  "rootUid": 7000,
+  "locale": "en-US",
+  "websiteTitle": "Odera",
+  "pages": [
+    {
+      "key": "home",
+      "title": "Esthetic dental studio",
+      "slug": "/",
+      "backendLayout": "WebconOderaHome",
+      "backendLayoutNextLevel": "WebconOderaPage",
+      "navTitle": "Home",
+      "description": "Odera is a small esthetic dental studio for veneers, implants, clear aligners, whitening and hygiene. Unhurried appointments, clear prices and a form to request a visit.",
+      "content": [
+        {
+          "key": "hero",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "layout": 10,
+          "frame_class": "default",
+          "header_layout": 1,
+          "fields": {
+            "header": "Smiles,|planned *by hand*",
+            "subheader": "Veneers *Implants* Aligners *Whitening* Hygiene",
+            "badge_text": "Esthetic dental studio|N° 27 — Est. 2014",
+            "eyebrow": "Studio",
+            "address": "27 Calloway Wharf\nEstrel Quarter, Port Averly",
+            "lead": "Veneers, implants, aligners and whitening, planned in one quiet room by two doctors who answer their own messages."
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-hero-37eda299.webp",
+                "alt": "A quiet treatment room at Odera with a sculptural ivory chair in soft window light"
+              }
+            ]
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "One treatment room"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Two doctors"
+                }
+              },
+              {
+                "fields": {
+                  "title": "No rushed visits"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "approach",
+          "ctype": "webcon_templates_statement",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 2,
+          "fields": {
+            "header": "Our approach",
+            "lead": "Two dentists, a hygienist and one treatment room. Most people come to us for veneers or an implant and stay for the hygiene visits.",
+            "subheader": "Our work is",
+            "bodytext": "<p>to plan each smile on paper first, explain every step in plain words, and book appointments long enough that nobody has to <em>hurry</em>.</p>",
+            "note": "+4"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp",
+                "alt": "A dental mirror, shade tabs and a pencil smile sketch on folded linen"
+              }
+            ],
+            "images": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-1-ae9acd64.webp",
+                "alt": ""
+              },
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-2-ff6b491e.webp",
+                "alt": ""
+              },
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-3-3614b981.webp",
+                "alt": ""
+              }
+            ]
+          }
+        },
+        {
+          "key": "treatments",
+          "ctype": "webcon_templates_itemlist",
+          "colPos": 0,
+          "layout": 11,
+          "frame_class": "tone-inverse",
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Treatments and prices",
+            "header": "Five things|we do *carefully*",
+            "lead": "Every plan starts with a one-hour consultation and a 3D scan. Prices below are where treatment starts; you get a written quote before anything is done.",
+            "cta_label": "Book a consultation",
+            "cta_link": "{{page:home}}#book"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "kicker": "Veneers",
+                  "accent": "Porcelain",
+                  "title": "Veneers",
+                  "text": "Thin porcelain shells that change colour, shape and small gaps. You wear a trial smile before any tooth is prepared."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-veneers-97512de9.webp",
+                      "alt": "Porcelain veneers and shade tabs on a travertine tray"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Visits",
+                        "value": "3"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Time",
+                        "value": "4–6 weeks"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "From",
+                        "value": "$1,450 / tooth"
+                      }
+                    }
+                  ],
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Porcelain veneers",
+                        "detail": "Veneers",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Trial smile (mock-up)",
+                        "detail": "Veneers",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Composite bonding",
+                        "detail": "Veneers",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Gum contouring",
+                        "detail": "Veneers",
+                        "link": "{{page:book}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "Implants",
+                  "accent": "Dental",
+                  "title": "Implants",
+                  "text": "A titanium or ceramic root and a crown shaped by hand. Planned on a 3D scan, so the surgery is short and predictable."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-implants-4b3e963f.webp",
+                      "alt": "A dentist shows a ceramic crown model to a patient"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Visits",
+                        "value": "4–5"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Time",
+                        "value": "3–6 months"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "From",
+                        "value": "$3,900"
+                      }
+                    }
+                  ],
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Single implant with crown",
+                        "detail": "Implants",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Implant bridge",
+                        "detail": "Implants",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Bone grafting",
+                        "detail": "Implants",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Same-day temporary tooth",
+                        "detail": "Implants",
+                        "link": "{{page:book}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "Aligners",
+                  "accent": "Clear",
+                  "title": "Aligners",
+                  "text": "Near-invisible trays that move teeth in small steps. You see the planned movement on screen before you start."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-aligners-aedf1253.webp",
+                      "alt": "A young man holds up a clear aligner and smiles"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Check-ins",
+                        "value": "Every 8 wks"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Time",
+                        "value": "6–18 months"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "From",
+                        "value": "$4,200"
+                      }
+                    }
+                  ],
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Full aligner treatment",
+                        "detail": "Aligners",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Short touch-up course",
+                        "detail": "Aligners",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Retainers",
+                        "detail": "Aligners",
+                        "link": "{{page:book}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "Whitening",
+                  "accent": "Gentle",
+                  "title": "Whitening",
+                  "text": "Custom trays for home, or one session in the studio. We protect the gums and check sensitivity before and after."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-whitening-740b5e04.webp",
+                      "alt": "A smiling woman checks her teeth in a round hand mirror"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Visits",
+                        "value": "1–2"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Time",
+                        "value": "1–3 weeks"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "From",
+                        "value": "$380"
+                      }
+                    }
+                  ],
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Home whitening trays",
+                        "detail": "Whitening",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "In-studio whitening, $520",
+                        "detail": "Whitening",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Stain removal polish",
+                        "detail": "Whitening",
+                        "link": "{{page:book}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "Hygiene",
+                  "accent": "Hygiene",
+                  "title": "& Care",
+                  "text": "An unhurried clean with a hygienist who tells you what she sees. The visit most of our patients book twice a year."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp",
+                      "alt": "A patient rests in the chair under a blue blanket while a hygienist prepares"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Length",
+                        "value": "60 min"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Visit",
+                        "value": "$160"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Membership",
+                        "value": "$39 / month"
+                      }
+                    }
+                  ],
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Hygiene visit",
+                        "detail": "Hygiene visit",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Check-up and x-rays",
+                        "detail": "Hygiene visit",
+                        "link": "{{page:book}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Care membership: two cleans, check-up, 10% off treatment",
+                        "detail": "Hygiene visit",
+                        "link": "{{page:book}}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "banner",
+          "ctype": "webcon_templates_banner",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 2,
+          "fields": {
+            "header": "One patient|at a time,|*for* as long|as it takes.",
+            "lead": "We book one patient per room, per slot. No double-booked chair, no waiting room full of people, and time at the end to ask the questions you forgot.",
+            "cta_label": "How a visit works",
+            "cta_link": "{{page:visit}}"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-studio-79a41862.webp",
+                "alt": "The Odera lounge with a travertine desk, a linen sofa and an olive tree by an arched window"
+              }
+            ]
+          }
+        },
+        {
+          "key": "visit",
+          "ctype": "webcon_templates_cards",
+          "colPos": 0,
+          "layout": 10,
+          "frame_class": "tone-inverse",
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "How a visit works",
+            "header": "From first talk|to *aftercare*",
+            "lead": "Three steps, the same two doctors throughout. Nothing permanent happens until you have seen it and said yes."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "kicker": "01",
+                  "title": "Talk and 3D scan",
+                  "text": "You tell us what you’d like to change. We take photos and a 3D scan, check gums and old fillings, and tell you honestly what is worth doing and what isn’t.",
+                  "badge": "First visit"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-consult-9034e97f.webp",
+                      "alt": "A dentist and a patient look at a 3D scan of teeth on a screen"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Length",
+                        "value": "60 minutes"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Fee",
+                        "value": "$95, taken off your treatment"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "02",
+                  "title": "Your plan, previewed",
+                  "text": "We design the change on screen and, for veneers, as a trial smile in your mouth. You get a written plan with every cost, and time to think it over at home.",
+                  "badge": "Plan"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp",
+                      "alt": "Shade tabs and a pencil smile sketch prepared for a treatment plan"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Length",
+                        "value": "45 minutes"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "You leave with",
+                        "value": "A written quote"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "03",
+                  "title": "Treatment, then *aftercare*",
+                  "text": "Appointments are long enough to stay calm, with breaks when you need them. We see you again at two weeks and at six months, and our hygienist keeps the work healthy after that.",
+                  "badge": "Aftercare",
+                  "tone": "accent"
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Follow-ups",
+                        "value": "2 weeks · 6 months"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Warranty",
+                        "value": "5 years on veneers and crowns"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "team",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "The team",
+            "lead": "You see the same faces at every visit. The doctors plan each case together and both read the messages that come through the form.",
+            "header": "*Who* you’ll meet"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Dr. Selene Oduya",
+                  "accent": "Co-founder · Prosthodontist",
+                  "text": "Plans every veneer and crown case and still shapes the first trial smile herself."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-1-ae9acd64.webp",
+                      "alt": "Black-and-white portrait of Dr. Selene Oduya"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Dr. Marek Antal",
+                  "accent": "Co-founder · Implant surgeon",
+                  "text": "Fifteen years of implant surgery, planned on 3D scans. Explains the plan with a model in his hand."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-2-ff6b491e.webp",
+                      "alt": "Black-and-white portrait of Dr. Marek Antal"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Hana Ferreira",
+                  "accent": "Dental hygienist",
+                  "text": "Runs the hygiene visits and the care membership, and will show you the one spot you keep missing."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-3-3614b981.webp",
+                      "alt": "Black-and-white portrait of Hana Ferreira"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "reviews",
+          "ctype": "webcon_templates_testimonials",
+          "colPos": 0,
+          "layout": 10,
+          "frame_class": "tone-accent",
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Reviews",
+            "header": "In their|*own words*",
+            "lead": "Notes patients left after treatment, shared with their permission."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "text": "I’d put off fixing two chipped front teeth for ten years. I wore the trial smile for a day and could still say ‘a little shorter’ before anything was final.",
+                  "title": "Leah M. · Veneers"
+                }
+              },
+              {
+                "fields": {
+                  "text": "The implant took five months, but every appointment started on time and ended with a clear next step. I never had to chase anyone.",
+                  "title": "Thomas K. · Implant"
+                }
+              },
+              {
+                "fields": {
+                  "text": "Hana is the first hygienist who explained what she was doing instead of just telling me to floss more.",
+                  "title": "Priya S. · Care membership"
+                }
+              },
+              {
+                "fields": {
+                  "text": "I’m a nervous patient. They let me sit in the chair with my headphones for ten minutes before we started. Small thing, and it made all the difference.",
+                  "title": "Daniel R. · Whitening"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "faq",
+          "ctype": "webcon_templates_faq",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Questions",
+            "header": "Before|you *book*"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Is the first consultation free?",
+                  "content": "<p>It costs $95 and takes an hour, with a 3D scan and photos. If you go ahead with treatment, the $95 comes off your first bill.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Do you work with insurance?",
+                  "content": "<p>We are not tied to any insurer. You pay us directly and get an itemised receipt with treatment codes, which most insurers accept for reimbursement.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Can I spread the cost?",
+                  "content": "<p>Yes. Treatment over $1,500 can be paid in up to 12 monthly instalments with no interest. We set this up at the planning visit.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "I’m nervous about dentists. What can you do?",
+                  "content": "<p>Tell us when you book. We plan a longer first visit, explain each step before we do it and agree on a stop signal. Sedation is available for implant surgery.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "How long do veneers last?",
+                  "content": "<p>With good care, porcelain veneers usually last 10 to 15 years. We check them at every hygiene visit and repair chips while they are small.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "What happens after I send the form?",
+                  "content": "<p>We reply within one working day with two or three times that suit you. Nothing is booked until you confirm one of them.</p>"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "book",
+          "ctype": "webcon_templates_contact",
+          "colPos": 0,
+          "layout": 11,
+          "frame_class": "tone-inverse",
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Request a visit",
+            "header": "Book|*a visit*",
+            "lead": "Tell us what you’d like to talk about and when suits you. We reply within one working day with a few times to choose from.",
+            "records": "{{record:data/booking-form}}"
+          },
+          "collections": {
+            "webcon_facts": [
+              {
+                "fields": {
+                  "label": "Studio",
+                  "value": "27 Calloway Wharf, Estrel Quarter\nPort Averly 2041"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Hours",
+                  "value": "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00 · Sat 9:00 – 14:00"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Phone",
+                  "value": "+1 555 014 0190",
+                  "link": "tel:+15550140190"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Email",
+                  "value": "studio@example.com",
+                  "link": "mailto:studio@example.com"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "children": [
+        {
+          "key": "treatments",
+          "uid": 7004,
+          "title": "Treatments",
+          "slug": "/treatments",
+          "description": "Veneers, implants, clear aligners, whitening and hygiene at Odera, what every price includes, and answers to the questions people ask before they decide.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Treatments",
+                "header": "On paper first,|then *by hand*",
+                "lead": "Five treatments, each planned on a 3D scan and carried out by the same two doctors in one quiet room, from the first sketch to the last check-up.",
+                "badge_text": "Treatment planning|3D scan first",
+                "cta_label": "Book a visit",
+                "cta_link": "{{page:treatments}}#book"
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-consult-9034e97f.webp",
+                    "alt": "A dentist and a patient look at a 3D scan of teeth on a screen"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Plans",
+                      "value": "Drawn on a 3D scan"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Quotes",
+                      "value": "Written, itemised"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Ceramics",
+                      "value": "Shaded by hand"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "treatments",
+              "ctype": "webcon_templates_itemlist",
+              "colPos": 0,
+              "layout": 11,
+              "frame_class": "tone-inverse",
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Treatments and prices",
+                "header": "Five things|we do *carefully*",
+                "lead": "Every plan starts with a one-hour consultation and a 3D scan. Prices below are where treatment starts; you get a written quote before anything is done.",
+                "cta_label": "Book a consultation",
+                "cta_link": "{{page:treatments}}#book"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "kicker": "Veneers",
+                      "accent": "Porcelain",
+                      "title": "Veneers",
+                      "text": "Thin porcelain shells that change colour, shape and small gaps. You wear a trial smile before any tooth is prepared."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-veneers-97512de9.webp",
+                          "alt": "Porcelain veneers and shade tabs on a travertine tray"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Visits",
+                            "value": "3"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Time",
+                            "value": "4–6 weeks"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "From",
+                            "value": "$1,450 / tooth"
+                          }
+                        }
+                      ],
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Porcelain veneers",
+                            "detail": "Veneers",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Trial smile (mock-up)",
+                            "detail": "Veneers",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Composite bonding",
+                            "detail": "Veneers",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Gum contouring",
+                            "detail": "Veneers",
+                            "link": "{{page:book}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "Implants",
+                      "accent": "Dental",
+                      "title": "Implants",
+                      "text": "A titanium or ceramic root and a crown shaped by hand. Planned on a 3D scan, so the surgery is short and predictable."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-implants-4b3e963f.webp",
+                          "alt": "A dentist shows a ceramic crown model to a patient"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Visits",
+                            "value": "4–5"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Time",
+                            "value": "3–6 months"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "From",
+                            "value": "$3,900"
+                          }
+                        }
+                      ],
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Single implant with crown",
+                            "detail": "Implants",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Implant bridge",
+                            "detail": "Implants",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Bone grafting",
+                            "detail": "Implants",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Same-day temporary tooth",
+                            "detail": "Implants",
+                            "link": "{{page:book}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "Aligners",
+                      "accent": "Clear",
+                      "title": "Aligners",
+                      "text": "Near-invisible trays that move teeth in small steps. You see the planned movement on screen before you start."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-aligners-aedf1253.webp",
+                          "alt": "A young man holds up a clear aligner and smiles"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Check-ins",
+                            "value": "Every 8 wks"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Time",
+                            "value": "6–18 months"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "From",
+                            "value": "$4,200"
+                          }
+                        }
+                      ],
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Full aligner treatment",
+                            "detail": "Aligners",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Short touch-up course",
+                            "detail": "Aligners",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Retainers",
+                            "detail": "Aligners",
+                            "link": "{{page:book}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "Whitening",
+                      "accent": "Gentle",
+                      "title": "Whitening",
+                      "text": "Custom trays for home, or one session in the studio. We protect the gums and check sensitivity before and after."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-whitening-740b5e04.webp",
+                          "alt": "A smiling woman checks her teeth in a round hand mirror"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Visits",
+                            "value": "1–2"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Time",
+                            "value": "1–3 weeks"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "From",
+                            "value": "$380"
+                          }
+                        }
+                      ],
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Home whitening trays",
+                            "detail": "Whitening",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "In-studio whitening, $520",
+                            "detail": "Whitening",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Stain removal polish",
+                            "detail": "Whitening",
+                            "link": "{{page:book}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "Hygiene",
+                      "accent": "Hygiene",
+                      "title": "& Care",
+                      "text": "An unhurried clean with a hygienist who tells you what she sees. The visit most of our patients book twice a year."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp",
+                          "alt": "A patient rests in the chair under a blue blanket while a hygienist prepares"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Length",
+                            "value": "60 min"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Visit",
+                            "value": "$160"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Membership",
+                            "value": "$39 / month"
+                          }
+                        }
+                      ],
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Hygiene visit",
+                            "detail": "Hygiene visit",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Check-up and x-rays",
+                            "detail": "Hygiene visit",
+                            "link": "{{page:book}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Care membership: two cleans, check-up, 10% off treatment",
+                            "detail": "Hygiene visit",
+                            "link": "{{page:book}}"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "included",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "What every *price* includes",
+                "subheader": "The prices above are where treatment starts. These are already part of them, whichever treatment you choose.",
+                "bodytext": "<ul><li><strong>A plan you can see</strong>A 3D design on screen and, for veneers, a trial smile you wear before any tooth is prepared.</li><li><strong>Temporary teeth and trays</strong>Nobody leaves without front teeth. Temporaries, starter aligners and whitening trays are in the price.</li><li><strong>No extras on the day</strong>Anaesthetic, x-rays and the lab work are part of the quote. If something changes, you get a new quote before we go on.</li><li><strong>Two check-ups</strong>At two weeks and at six months, to adjust the bite and polish the edges.</li><li><strong>Five-year warranty</strong>On veneers, crowns and implant crowns, as long as you keep your hygiene visits.</li></ul>"
+              },
+              "header_layout": 2,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp",
+                    "alt": "Shade tabs and a pencil smile sketch prepared for a treatment plan",
+                    "description": "Every smile starts as a pencil sketch and a row of shade tabs."
+                  }
+                ]
+              }
+            },
+            {
+              "key": "treatment-faq",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Treatment questions",
+                "header": "Before|you *decide*"
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Do veneers damage my own teeth?",
+                      "content": "<p>Porcelain veneers need a thin layer of enamel taken off, usually about half a millimetre, and we show you how much on the trial smile first. Composite bonding needs no preparation at all, and we say so when it is the better choice.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "How long does an implant take from start to finish?",
+                      "content": "<p>Three to six months. The surgery itself takes about an hour; the bone then heals around the implant for two to four months before the final crown is fitted. You wear a temporary tooth in between.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I take clear aligners out?",
+                      "content": "<p>Yes, to eat, to drink anything but water and to brush. They work when you wear them about 22 hours a day, and we check the fit every eight weeks.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Does whitening make teeth sensitive?",
+                      "content": "<p>Some people feel a short, sharp sensitivity for a day or two. We check for exposed roots and old fillings first, protect the gums in the studio and adjust the gel for home trays.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "I brush well. Do I still need a hygiene visit?",
+                      "content": "<p>A brush reaches about two thirds of each tooth. The hygiene visit cleans the rest, checks the gums and finds small problems while they are still small. Twice a year is enough for most people.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "book",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "layout": 11,
+              "frame_class": "tone-inverse",
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Request a visit",
+                "header": "Book|*a visit*",
+                "lead": "Tell us what you’d like to talk about and when suits you. We reply within one working day with a few times to choose from.",
+                "records": "{{record:data/booking-form}}"
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Studio",
+                      "value": "27 Calloway Wharf, Estrel Quarter\nPort Averly 2041"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Hours",
+                      "value": "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00 · Sat 9:00 – 14:00"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Phone",
+                      "value": "+1 555 014 0190",
+                      "link": "tel:+15550140190"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "studio@example.com",
+                      "link": "mailto:studio@example.com"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "visit",
+          "uid": 7005,
+          "title": "Your visit",
+          "slug": "/your-visit",
+          "description": "How a visit at Odera works, from the first talk and 3D scan to aftercare, and what to bring, how to get here and how paying works.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Your visit",
+                "header": "Unhurried,|from the *start*",
+                "lead": "One treatment room, one patient per slot and appointments long enough to ask everything. This is what happens between your first message and your six-month check.",
+                "cta_label": "Book a visit",
+                "cta_link": "{{page:visit}}#book"
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Tram",
+                      "value": "Line 4, Estrel Quarter"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Parking",
+                      "value": "Two bays in the courtyard"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Access",
+                      "value": "Step-free, with a lift"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "visit",
+              "ctype": "webcon_templates_cards",
+              "colPos": 0,
+              "layout": 10,
+              "frame_class": "tone-inverse",
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "How a visit works",
+                "header": "From first talk|to *aftercare*",
+                "lead": "Three steps, the same two doctors throughout. Nothing permanent happens until you have seen it and said yes."
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "kicker": "01",
+                      "title": "Talk and 3D scan",
+                      "text": "You tell us what you’d like to change. We take photos and a 3D scan, check gums and old fillings, and tell you honestly what is worth doing and what isn’t.",
+                      "badge": "First visit"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-consult-9034e97f.webp",
+                          "alt": "A dentist and a patient look at a 3D scan of teeth on a screen"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Length",
+                            "value": "60 minutes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Fee",
+                            "value": "$95, taken off your treatment"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "02",
+                      "title": "Your plan, previewed",
+                      "text": "We design the change on screen and, for veneers, as a trial smile in your mouth. You get a written plan with every cost, and time to think it over at home.",
+                      "badge": "Plan"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp",
+                          "alt": "Shade tabs and a pencil smile sketch prepared for a treatment plan"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Length",
+                            "value": "45 minutes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "You leave with",
+                            "value": "A written quote"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "03",
+                      "title": "Treatment, then *aftercare*",
+                      "text": "Appointments are long enough to stay calm, with breaks when you need them. We see you again at two weeks and at six months, and our hygienist keeps the work healthy after that.",
+                      "badge": "Aftercare",
+                      "tone": "accent"
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Follow-ups",
+                            "value": "2 weeks · 6 months"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Warranty",
+                            "value": "5 years on veneers and crowns"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "before",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Before you *come*",
+                "subheader": "A few practical things, so the first visit is about you and not about paperwork.",
+                "bodytext": "<ul><li><strong>What to bring</strong>A photo ID, the names of any medicines you take, and recent x-rays if another dentist has them. We can ask for them on your behalf.</li><li><strong>When you arrive</strong>Come five minutes early. The studio is on the first floor of the wharf building; we open the door for you, so there is no waiting room and no clipboard.</li><li><strong>Access</strong>Step-free from the street, a lift to the studio and a chair that lowers fully. Tell us if you need more time or a quieter slot.</li><li><strong>Paying</strong>Card or bank transfer. Treatment is paid in stages that follow the plan, never all at once up front.</li><li><strong>If you need to cancel</strong>Tell us one working day before and nothing is charged. We keep a short list of people who would like an earlier slot.</li></ul>"
+              },
+              "header_layout": 2,
+              "imageorient": 26,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp",
+                    "alt": "A patient rests in the chair under a blue blanket while a hygienist prepares",
+                    "description": "Blankets, headphones and breaks are there for the asking."
+                  }
+                ]
+              }
+            },
+            {
+              "key": "book",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "layout": 11,
+              "frame_class": "tone-inverse",
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Request a visit",
+                "header": "Book|*a visit*",
+                "lead": "Tell us what you’d like to talk about and when suits you. We reply within one working day with a few times to choose from.",
+                "records": "{{record:data/booking-form}}"
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Studio",
+                      "value": "27 Calloway Wharf, Estrel Quarter\nPort Averly 2041"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Hours",
+                      "value": "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00 · Sat 9:00 – 14:00"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Phone",
+                      "value": "+1 555 014 0190",
+                      "link": "tel:+15550140190"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "studio@example.com",
+                      "link": "mailto:studio@example.com"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "team",
+          "uid": 7006,
+          "title": "Team",
+          "slug": "/team",
+          "description": "The two doctors and the hygienist you meet at every visit, what each of them does and where they trained.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Our studio",
+                "header": "Small on|*purpose*",
+                "lead": "The people who plan your treatment are the people who carry it out, and the people who answer your messages.",
+                "cta_label": "Book a visit",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Founded",
+                      "value": "2014"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Languages",
+                      "value": "English, Hungarian, Portuguese"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Visits a day",
+                      "value": "Eight at most"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "team",
+              "ctype": "webcon_templates_team",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "The team",
+                "header": "*Who* you’ll meet",
+                "lead": "Three people and one room. This is what each of them does at your visits, and where they trained."
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Dr. Selene Oduya",
+                      "accent": "Co-founder · Prosthodontist",
+                      "text": "Plans every veneer and crown case and still shapes the first trial smile herself. She opened Odera in 2014 after ten years in a large clinic, because she wanted to see the same patients for longer than one appointment. Most weeks she spends a morning with the ceramist, matching shades by eye.",
+                      "kicker": "DDS · MSc in prosthodontics · 20 years in practice"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-1-ae9acd64.webp",
+                          "alt": "Black-and-white portrait of Dr. Selene Oduya"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Dr. Marek Antal",
+                      "accent": "Co-founder · Implant surgeon",
+                      "text": "Fifteen years of implant surgery, planned on 3D scans. He keeps the surgery short by doing the hard part on screen: every implant position is fixed on the scan before the day, and a printed guide carries it into the mouth. Explains the plan with a model in his hand.",
+                      "kicker": "DMD · Specialist in oral surgery · 15 years of implant work"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-2-ff6b491e.webp",
+                          "alt": "Black-and-white portrait of Dr. Marek Antal"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Hana Ferreira",
+                      "accent": "Dental hygienist",
+                      "text": "Runs the hygiene visits and the care membership, and will show you the one spot you keep missing. She trained in Lisbon and joined Odera in its second year; nervous patients often ask for her by name.",
+                      "kicker": "BSc in dental hygiene · At Odera since 2015"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-3-3614b981.webp",
+                          "alt": "Black-and-white portrait of Hana Ferreira"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Visit the studio",
+                "header": "Meet|*us*",
+                "lead": "Come and see the room, meet the doctor who would treat you and leave with a written plan. Nothing is booked until you say yes.",
+                "cta_label": "Book a visit",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 11,
+              "frame_class": "tone-inverse",
+              "header_layout": 2,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Studio",
+                      "value": "27 Calloway Wharf, Estrel Quarter\nPort Averly 2041"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Hours",
+                      "value": "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00 · Sat 9:00 – 14:00"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "reviews-link",
+          "title": "Reviews",
+          "slug": "/reviews",
+          "doktype": 3,
+          "fields": {
+            "link": "{{page:home}}#reviews"
+          },
+          "content": []
+        },
+        {
+          "key": "faq-link",
+          "title": "FAQ",
+          "slug": "/faq",
+          "doktype": 3,
+          "fields": {
+            "link": "{{page:home}}#faq"
+          },
+          "content": []
+        },
+        {
+          "key": "book",
+          "uid": 7003,
+          "title": "Book a visit",
+          "slug": "/book",
+          "navTitle": "Book a visit",
+          "description": "Book a visit at Odera. We reply within one working day with a few times to choose from.",
+          "content": [
+            {
+              "key": "book",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "layout": 11,
+              "frame_class": "tone-inverse",
+              "header_layout": 1,
+              "fields": {
+                "eyebrow": "Request a visit",
+                "header": "Book|*a visit*",
+                "lead": "Tell us what you’d like to talk about and when suits you. We reply within one working day with a few times to choose from.",
+                "records": "{{record:data/booking-form}}"
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Studio",
+                      "value": "27 Calloway Wharf, Estrel Quarter\nPort Averly 2041"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Hours",
+                      "value": "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00 · Sat 9:00 – 14:00"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Phone",
+                      "value": "+1 555 014 0190",
+                      "link": "tel:+15550140190"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "studio@example.com",
+                      "link": "mailto:studio@example.com"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "faq",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "layout": 10,
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Questions",
+                "header": "Before|you *book*"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Is the first consultation free?",
+                      "content": "<p>It costs $95 and takes an hour, with a 3D scan and photos. If you go ahead with treatment, the $95 comes off your first bill.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Do you work with insurance?",
+                      "content": "<p>We are not tied to any insurer. You pay us directly and get an itemised receipt with treatment codes, which most insurers accept for reimbursement.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I spread the cost?",
+                      "content": "<p>Yes. Treatment over $1,500 can be paid in up to 12 monthly instalments with no interest. We set this up at the planning visit.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "I’m nervous about dentists. What can you do?",
+                      "content": "<p>Tell us when you book. We plan a longer first visit, explain each step before we do it and agree on a stop signal. Sedation is available for implant surgery.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "How long do veneers last?",
+                      "content": "<p>With good care, porcelain veneers usually last 10 to 15 years. We check them at every hygiene visit and repair chips while they are small.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "What happens after I send the form?",
+                      "content": "<p>We reply within one working day with two or three times that suit you. Nothing is booked until you confirm one of them.</p>"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "uid": 7007,
+          "title": "Image credits",
+          "slug": "/image-credits",
+          "navHide": true,
+          "description": "Who made the photos on this site and under which licence.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "About this site",
+                "header": "Image *credits*",
+                "lead": "Every photo on this site was made for the Odera template and is published with it under the MIT licence. The people, rooms and objects are fictional."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1
+            },
+            {
+              "key": "credits",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Photo credits",
+                "imagecols": 4,
+                "bodytext": "<p>All 12 images: <strong>Formgong</strong>, <a href=\"https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE\">MIT</a>, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published).</p>"
+              },
+              "header_layout": 100,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-hero-37eda299.webp",
+                    "alt": "",
+                    "description": "A quiet treatment room at Odera with a sculptural ivory chair in soft window light"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp",
+                    "alt": "",
+                    "description": "A dental mirror, shade tabs and a pencil smile sketch on folded linen"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-1-ae9acd64.webp",
+                    "alt": "",
+                    "description": "Black-and-white portrait of Dr. Selene Oduya"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-2-ff6b491e.webp",
+                    "alt": "",
+                    "description": "Black-and-white portrait of Dr. Marek Antal"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-3-3614b981.webp",
+                    "alt": "",
+                    "description": "Black-and-white portrait of Hana Ferreira"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-veneers-97512de9.webp",
+                    "alt": "",
+                    "description": "Porcelain veneers and shade tabs on a travertine tray"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-implants-4b3e963f.webp",
+                    "alt": "",
+                    "description": "A dentist shows a ceramic crown model to a patient"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-aligners-aedf1253.webp",
+                    "alt": "",
+                    "description": "A young man holds up a clear aligner and smiles"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-whitening-740b5e04.webp",
+                    "alt": "",
+                    "description": "A smiling woman checks her teeth in a round hand mirror"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp",
+                    "alt": "",
+                    "description": "A patient rests in the chair under a blue blanket while a hygienist prepares"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-studio-79a41862.webp",
+                    "alt": "",
+                    "description": "The Odera lounge with a travertine desk, a linen sofa and an olive tree by an arched window"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-consult-9034e97f.webp",
+                    "alt": "",
+                    "description": "A dentist and a patient look at a 3D scan of teeth on a screen"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "404",
+      "uid": 7001,
+      "title": "Page not found",
+      "slug": "/404",
+      "backendLayout": "WebconOderaError",
+      "navHide": true,
+      "content": [
+        {
+          "key": "not-found",
+          "ctype": "text",
+          "colPos": 0,
+          "fields": {
+            "header": "This page is not here",
+            "bodytext": "<p>The address may have changed. Start again on the <a href=\"{{page:home}}\">home page</a> or <a href=\"{{page:book}}\">book a visit</a>.</p>"
+          },
+          "header_layout": 1
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "uid": 7002,
+      "title": "Data",
+      "slug": "/data",
+      "doktype": 254,
+      "navHide": true,
+      "content": [
+        {
+          "key": "booking-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Odera booking form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

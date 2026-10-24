@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# Template: Odera — TypoScript on top of the base set (webconsulting/webcon-templates).
+#
+# The base set derives every path from webconTemplates.theme.name (settings.yaml); the keys
+# below repeat those values for the parts Odera ships, so the theme reads on its own:
+#   PAGEVIEW paths.10                     Resources/Private/Themes/Odera/Templates/
+#   lib.contentElement .30                Resources/Private/Themes/Odera/CoreContent/
+#   tt_content.webcon_templates_<x> .30   Resources/Private/Themes/Odera/ContentElements/<x>/
+# Body tag (data-tpl-template, data-tpl-modules) and robots come from the base set.
+# ---------------------------------------------------------------------------
+
+page.10.paths.10 = EXT:webcon_templates/Resources/Private/Themes/Odera/Templates/
+
+lib.contentElement {
+  templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/CoreContent/Templates/
+  partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/CoreContent/Partials/
+  layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/CoreContent/Layouts/
+}
+
+tt_content.webcon_templates_hero.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/hero/
+tt_content.webcon_templates_statement.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/statement/
+tt_content.webcon_templates_itemlist.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/itemlist/
+tt_content.webcon_templates_banner.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/banner/
+tt_content.webcon_templates_cards.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/cards/
+tt_content.webcon_templates_team.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/team/
+tt_content.webcon_templates_testimonials.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/testimonials/
+tt_content.webcon_templates_faq.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/faq/
+tt_content.webcon_templates_contact.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/contact/
+
+# Favicon: upstream's half-moon mark, as upstream ships it (an inline SVG data URI, no file).
+page.headerData.7000 = TEXT
+page.headerData.7000.value = <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4EFE6'/%3E%3Cpath d='M16 4a12 12 0 0 0 0 24' fill='none' stroke='%231A1714' stroke-width='2'/%3E%3Cpath d='M16 4a12 12 0 0 1 0 24z' fill='%232C3AE6'/%3E%3C/svg%3E">
+
+# The footer lists the site's pages including "Image credits" (hidden from the header menu).
+page.10.dataProcessing.20.includeNotInMenu = 1

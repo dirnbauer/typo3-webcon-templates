@@ -1,0 +1,44 @@
+# Generated from Build/Data/archetypes.json (variants, field meaning and
+# which templates use this archetype live there).
+name: webcon-templates/gallery
+typeName: webcon_templates_gallery
+title: 'Gallery'
+description: 'Renders a set of images with captions and credits as a grid, a masonry wall or a photo essay sequence. Use it for: project photos, a studio gallery, a photo essay.'
+group: webcon_templates
+prefixFields: false
+fields:
+  -
+    identifier: gallery_heading
+    type: Palette
+    fields:
+      -
+        identifier: eyebrow
+        type: Textarea
+        rows: 1
+      -
+        type: Linebreak
+      -
+        identifier: header
+        useExistingField: true
+      -
+        identifier: header_layout
+        useExistingField: true
+  -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
+    identifier: images
+    type: File
+    maxitems: 24
+    allowed: common-image-types
+  -
+    identifier: caption
+    type: Textarea
+    rows: 1
+  -
+    identifier: TYPO3/Appearance
+    type: Basic
+  -
+    identifier: sectionIndex
+    useExistingField: true

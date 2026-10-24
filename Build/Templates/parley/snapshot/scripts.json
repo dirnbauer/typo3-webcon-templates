@@ -1,0 +1,341 @@
+{
+  "bundles": [
+    {
+      "bytes": 44,
+      "path": "_astro/Bare.astro_astro_type_script_index_0_lang.CCPRYmvZ.js"
+    },
+    {
+      "bytes": 8872,
+      "path": "_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js"
+    },
+    {
+      "bytes": 1316,
+      "path": "_astro/forms.CXe2JGEG.js"
+    },
+    {
+      "bytes": 305543,
+      "path": "assets/lottie.min.js"
+    }
+  ],
+  "note": "JavaScript is never copied into the snapshot (contract §6/§10). Names are kept for reference only.",
+  "routes": {
+    "/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/404": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/how-smaller-models-yield-better-results/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/how-we-built-real-time-agent-memory/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/managing-customer-requests-with-parley-agents/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/parley-2.0-meet-the-new-agent-builder/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/smarter-handoffs-enhancing-agent-to-human-escalation/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/contact/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/pricing/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/terms-conditions/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/thank-you/": [
+      {
+        "bytes": 44,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Bare.astro_astro_type_script_index_0_lang.CCPRYmvZ.js",
+        "type": "module"
+      }
+    ],
+    "/waitlist/": [
+      {
+        "bytes": 44,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Bare.astro_astro_type_script_index_0_lang.CCPRYmvZ.js",
+        "type": "module"
+      }
+    ],
+    "/workflow-1/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/workflow-2/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/workflow-3/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ],
+    "/workflows/": [
+      {
+        "bytes": 8872,
+        "kind": "external",
+        "notCopied": true,
+        "src": "/_astro/Base.astro_astro_type_script_index_0_lang.DRjozA3c.js",
+        "type": "module"
+      },
+      {
+        "bytes": 1619,
+        "kind": "inline",
+        "sha256": "2d5769f8189d041dde9c1834945dd0e77e930e20e9787baf968fc24af0a2a511",
+        "type": "application/ld+json"
+      }
+    ]
+  }
+}

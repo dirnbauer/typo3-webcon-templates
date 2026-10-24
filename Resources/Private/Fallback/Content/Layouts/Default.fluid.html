@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Neutral wrapper for core content elements (lib.contentElement, paths .10).
+    Theme sets override templates, partials and this layout at .30
+    (Resources/Private/Themes/<Theme>/CoreContent/).
+</f:comment>
+<div id="c{record.uid}" class="tpl-core tpl-core--{record.recordType}" data-tpl-tone="{record.frame_class}">
+    <f:render section="Header" optional="true">
+        <f:render partial="Header" arguments="{record: record}"/>
+    </f:render>
+    <f:render section="Main" optional="true"/>
+</div>
+</html>

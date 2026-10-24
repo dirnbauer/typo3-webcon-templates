@@ -1,0 +1,836 @@
+# webcon_templates — architecture contract
+
+This file is the binding contract for everyone (human or agent) working on the
+extension. Change it only together with the code that changes the contract, and
+say so in the commit message.
+
+Research behind the decisions: `Build/Research/` (local only, git-ignored) and the
+contact sheets in `Build/Research/contact-sheets/`.
+
+## 1. What this is
+
+One TYPO3 14.3 extension (`webconsulting/webcon-templates`, key `webcon_templates`,
+namespace `Webconsulting\WebconTemplates`, GPL-2.0-or-later, repo
+`github.com/dirnbauer/typo3-webcon-templates`, GitLab mirror
+`extensions/typo3-webcon-templates`) that ships **ten MIT-licensed site templates**,
+rebuilt as Fluid 5.3 components + PAGEVIEW page templates + re-skinned Content
+Blocks, and seeds **ten demo websites** in the lab, one per template, with the
+templates' own text and images.
+
+It is standalone: it does **not** depend on `webconsulting/desiderio` or Astryx. It
+copies Desiderio's *structure* (component taxonomy, sets, Content Blocks
+conventions, XLIFF 2.0 + ICU, small own JS), not its CSS or site set. No Desiderio
+or Astryx CSS, components (`d:`/`a:`/`g:`) or TypoScript is used on template sites.
+
+## 2. The ten templates
+
+Ranked by a three-judge visual panel (see contact sheets). All MIT; image notes are
+binding.
+
+| # | Theme (UpperCamel) | slug | snake | prefix | root uid | Upstream (pin the commit you import, record it) | Vertical |
+|---|---|---|---|---|---|---|---|
+| 1 | Odera | odera | odera | odera | 7000 | github.com/formgong/odera-template (v1.1.0; odera-astro.zip release asset has content.json + fonts) | esthetic dental studio |
+| 2 | Ombra | ombra | ombra | ombra | 7010 | github.com/xocothemes/ombra | fine-dining restaurant |
+| 3 | Quell | quell | quell | quell | 7020 | github.com/formgong/quell-template | architect / engineer portfolio |
+| 4 | Fernlow | fernlow | fernlow | fernlow | 7030 | github.com/formgong/fernlow-template | therapy practice |
+| 5 | AtelierKo | atelier-ko | atelier_ko | atelierko | 7040 | github.com/xocothemes/atelier-ko (v2.0.0) | furniture workshop / catalogue |
+| 6 | Parley | parley | parley | parley | 7050 | github.com/agnilem/parley-astro (@50a9056) | SaaS / AI agent |
+| 7 | Ocra | ocra | ocra | ocra | 7060 | github.com/formgong/ocra-template | ceramics studio + workshops |
+| 8 | Halftone | halftone | halftone | halftone | 7070 | github.com/ondelva/astro-theme-halftone (v1.1.2, FREE repo only — never copy Halftone Pro) | photo-led news magazine |
+| 9 | QuietPages | quiet-pages | quiet_pages | quietpages | 7080 | github.com/xocothemes/quietpages (v3.0.1) | independent journal |
+| 10 | YogaFitness | yoga-fitness | yoga_fitness | yogafitness | 7090 | github.com/Scintillaweb/Yoga-Fitness | yoga studio |
+
+Bench (only if one of the ten fails): Kavelle (formgong, MIT incl. images), Masthead
+free (ondelva), Shoal (formgong; caveat: measured copy of an unnamed reference design).
+Dropped: Marby (none of its ~97 images is redistributable), Solenne (copy lifted from a
+real hotel site), Lexington paid themes (licence forbids redistribution; the free
+Swissfolio is GPL-3.0-only and lost on beauty).
+
+**Image rules per template** (from licence verification):
+- Odera, Quell, Fernlow, Ocra, Atelier Kō: keep the bundled MIT images (AI-made by the
+  authors; credit as such).
+- Ombra: keep chef/concept/detail/interior/wine; REPLACE hero and menu photo (stock
+  matches: Shutterstock/Vecteezy) with generated images; DROP michelin-stars.svg, any
+  Michelin/real-restaurant/real-chef names, preview/og images.
+- Parley: keep the painterly art, avatars, mockups; replace the 8 real brand logos with
+  fictional wordmarks; regenerate blog covers; Lottie → static frames.
+- Halftone: Wikimedia photos (CC BY/CC0/PD) with full visible credits; drop the Astro
+  favicon.
+- Quiet Pages: Unsplash covers OK with credits (add the missing Dane Deaner credit);
+  REPLACE hero-mist.jpg and the 3 Pexels real-person portraits (generated images).
+- Yoga Fitness: CC0 pxhere photos OK; REPLACE the 5 identifiable-face images (coaches,
+  avatars) with generated portraits; re-export soft photos from the CC0 originals if
+  needed.
+- Every shipped image has a row in `Build/Templates/<slug>/assets.yaml` (sha256, role,
+  origin, author, licence, licenceUrl, modifications, aiGenerated, alt, decision).
+- Generate images with `ddev typo3 sitepackage:llm:generate-image` (lab command; keys
+  stay in the vault). Prompts go into `Build/Templates/<slug>/image-prompts.json`, one
+  art-direction preamble per template so each set reads as one shoot.
+
+**Identity/contact data:** every site is a *fictional* business. Keep the template's
+fictional names; scrub anything real (real restaurants, chefs, brands, real phone
+numbers, real e-mails). Phones: fictional/drama ranges (e.g. +1 555-01xx, UK 020 7946
+0xxx), e-mails `@example.com`, invented streets. The footer additionally links the
+lab operator's real legal pages cross-site: Imprint `t3://page?uid=102`, Privacy
+`t3://page?uid=101` (Camino site, real webconsulting.at data).
+
+All template sites render `<meta name="robots" content="noindex, follow">` (they
+reproduce upstream demo copy).
+
+## 3. Directory layout (Desiderio structure)
+
+```
+Classes/
+  Command/ImportCommand.php          webcon-templates:import  (mini importer, in ddev)
+  Command/SeedSiteCommand.php        webcon-templates:site:seed
+  Components/<Theme>/ComponentCollection.php   one Fluid 5.3 collection per theme
+  DataProcessing/…                   only if a skin needs data core cannot give
+  Importer/…                         filters + emitters (PHP 8.5 Dom\HTMLDocument)
+  Seeding/…                          site.json loader, DataHandler map builder, FAL importer, identity map
+  ViewHelpers/Format/{Accent,Lines,Plain}ViewHelper.php   tpl: namespace (global)
+Configuration/
+  Fluid/Namespaces.php               global `tpl` → Webconsulting\WebconTemplates\ViewHelpers (14.1 file;
+                                     TYPO3_CONF_VARS fluid namespaces are deprecated, #108524)
+  Icons.php
+  BackendLayouts/<Theme>/*.tsconfig  backend layouts Webcon<Theme><Name>, imported only by that theme's set (§11)
+  page.tsconfig                      global leak guard (hide our CTypes and form definitions on non-template sites)
+  TCA/Overrides/tt_content.php       wizard group 'webcon_templates'
+  Form/WebconTemplates/config.yaml   EXT:form set: shared config, registers no folder (+ renderer.typoscript → lib.webconTemplatesForm)
+  Form/Template<Theme>/config.yaml   EXT:form set per theme: registers Forms/<Theme>/ (key = root uid)
+  Sets/WebconTemplates/              hidden base set (PAGE, PAGEVIEW engine, menus, core CE rendering, robots)
+  Sets/Template<Theme>/              visible set "Template: <Name>" — one per theme: config.yaml
+                                     (name webconsulting/webcon-templates-<slug>, depends on the base set),
+                                     settings.yaml (webconTemplates.theme.*, jsModules, brand, form.*),
+                                     page.tsconfig (CTypes, variants, tones, backend layouts), setup.typoscript
+ContentBlocks/
+  ContentElements/<archetype>/       18 archetypes (see §5): config.yaml, templates/frontend.fluid.html
+                                     (neutral fallback), templates/backend-preview.fluid.html,
+                                     language/labels.xlf, assets/icon.svg
+  RecordTypes/item/, RecordTypes/fact/   child tables (see §5)
+Resources/Private/
+  Fallback/PageView/{Pages,Layouts}/  neutral page shell of the base set (PAGEVIEW paths.0)
+  Fallback/Content/{Templates,Partials,Layouts}/   neutral core CE templates (lib.contentElement .10)
+  Themes/<Theme>/
+    Components/{Atom,Molecule,Organism,Layout}/<Name>/<Name>.fluid.html
+    Templates/{Pages,Layouts,Partials}/                  PAGEVIEW paths.10: Pages/<backend layout id>.fluid.html
+                                                         (e.g. Pages/WebconOderaHome.fluid.html), Layouts/<Theme>.fluid.html
+    ContentElements/<archetype>/frontend.fluid.html      skins (CB templateName is "frontend")
+    Partials/                                            partials shared by all archetype skins (partialRootPaths.30)
+    CoreContent/{Templates,Partials,Layouts}/            skins for core CTypes: Text, Textmedia, Image, Header,
+                                                         Shortcut, Generic (= form_formframework)
+    Css/upstream.generated.css, Css/overrides.css        CSS parts (§9); Css/tailwind.css for Tailwind themes
+    Form/{Templates,Partials,Layouts}/                   EXT:form markup for this theme
+  Forms/<Theme>/*.form.yaml           EXT:form definitions (confirmation finisher only, honeypot, no storage)
+  Forms/_shared/                      pattern README, example definition, reference Honeypot partial (documentation; not registered)
+  Fixtures/<Theme>/*.webp             content images (FAL-imported by the seeder, never public)
+  Data/Sites/<slug>.json              site definition consumed by the seeder (§7)
+  Language/labels.xlf, Themes/<snake>.xlf (+ de.*)    XLIFF 2.0 + ICU (§8)
+Resources/Public/
+  Themes/<Theme>/Css/theme.css        built CSS (committed; see §9)
+  Js/boot.js, Js/theme-boot.js, Js/modules/*.js   shared runtime (see §10, Documentation/Developer/JavaScript.md)
+  Themes/<Theme>/Js/*.js              theme-only ES modules, same contract (see §10)
+  Themes/<Theme>/{Fonts,Images,Icons}/  chrome only (wordmarks, sprites, favicons, fonts + OFL texts)
+  Icons/Extension.svg
+Build/
+  Data/field-library.json            every prefixFields:false tt_content identifier in the lab (CB type + DB type)
+  Data/archetypes.json               the 18 archetypes: fields, item subsets, labels, stable variant ints (§5)
+  Importer/harvest.mjs               host-side fetch/build of a pinned upstream (§6)
+  Templates/<slug>/                  upstream.json (pin), upstream.lock.json, LICENSE.upstream, mapping.yaml,
+                                     assets.yaml, image-prompts.json, import.lock.json,
+                                     snapshot/ (built HTML/CSS/JSON; NO node_modules)
+  Scripts/                           build-css.mjs, apply-schema.php, build-notices.php, check-banned.php,
+                                     check-consistency.php (one truth for names, below)
+  phpunit/UnitTests.xml, phpunit/bootstrap.php, phpstan/extensions.php   test + analysis config
+  Research/                          local-only research (git-ignored)
+  .cache/                            throwaway scripts and tool caches (git-ignored)
+Tests/{Unit,JavaScript,Functional}/   Unit: plain PHPUnit; JavaScript: node --test; Functional: fixtures only
+phpstan.neon                         level 8, no baseline (standalone and in the lab)
+Documentation/                       Developer/{Architecture,Importer,JavaScript,AddingATemplate}.md
+THIRD_PARTY_NOTICES.md               per template: repo@commit + full MIT text; fonts OFL; photo credits
+```
+
+**Decision (forms, 2026-10-24):** EXT:form 14.2 auto-discovers every
+`Configuration/Form/<Dir>/config.yaml`, and a definition loads only when its own folder
+is listed in `allowedExtensionPaths` (sub folders are not covered). So each theme has its
+own set `Configuration/Form/Template<Theme>/config.yaml` (pre-created for all ten, key =
+root uid) and parallel theme work never edits a shared file (`_shared` is no longer registered,
+see the form guard below). There are
+**no per-theme prototypes**: the `standard` prototype is ~287 KB serialized and ten copies
+would load with every form; markup switches per site through the 14.2 site settings
+`form.templates.{templateRootPath,partialRootPath,layoutRootPath}` and
+`form.translation.translationFile` in the theme set's `settings.yaml` (key 20 over core
+key 10, verified with the real configuration manager). `<formvh:render>` cannot be used in a
+Content Blocks skin (no Extbase request → #1791965474; a cached element would also answer
+POSTs from the page cache); skins render forms with
+`<f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{uid: data.uid, pi_flexform:
+{settings: {persistenceIdentifier: '…'}}}"/>` (EXTBASEPLUGIN Form/Formframework: first step
+cached, submit via the non-cacheable perform action). Verified in the lab: cached render,
+POST → confirmation, honeypot → rejected, invalid e-mail → error, tampered `__state` → 400.
+The base set must depend on `typo3/form` and `@import`
+`EXT:webcon_templates/Configuration/Form/WebconTemplates/renderer.typoscript`. Pattern:
+`Resources/Private/Forms/_shared/README.md`.
+
+**Decision (Odera pilot, 2026-10-24) — a booking section and its form.** The form is an
+ordinary `form_formframework` element in the site's data folder (root+2, never rendered on its
+own); the contact section points at it through `records`, so editors can swap or edit it. The skin
+renders it with `<f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}"
+table="tt_content"/>`: f:cObject hands the plugin the record's **raw row**, and the plugin reads
+`settings.persistenceIdentifier` from the FlexForm XML itself. Reading `{form.pi_flexform}` through
+the Record API instead throws `RecordPropertyException` #1725892139 in the frontend (EXT:form's
+FlexForm data-structure event, `FlexFormTools::parseDataStructureByIdentifier`), so skins never touch
+it. The theme's thank-you markup is set per definition (`finishers[Confirmation].options.
+templateRootPaths.20`), because the `form.templates.*` site settings cover only the form itself.
+`Configuration/Form/Template<Theme>/config.yaml` is an EXT:form configuration set, not a site set:
+it must not appear in a theme set's `dependencies`. Verified on Odera: cached render on three
+pages, invalid e-mail → error, valid POST → confirmation with the visitor's name, `?topic=Implants`
+→ chip preselected, honeypot field present without inline style.
+
+**Decision (review round, 2026-10-24) — form guard.** `allowedExtensionPaths` is install-wide:
+every registered folder's definitions appeared in the Form element of every site (camino 99,
+desiderio 505, Odera 7004 all offered Odera's demo booking form and `_shared/example-contact`,
+whose confirmations say nothing was sent — a real enquiry would be dropped). Now `_shared/` is not
+registered (documentation only), the global `Configuration/page.tsconfig` hides every
+`EXT:webcon_templates/Resources/Private/Forms/<Theme>/*.form.yaml` with
+`TCEFORM.tt_content.pi_flexform.form_formframework.sDEF.settings\.persistenceIdentifier.removeItems
+:= addToList(…)` (data-structure key `form_formframework`, verified with FormEngine), and a theme
+set re-adds its own with `removeItems := removeFromList(…)` plus `keepItems` (which also hides
+other extensions' demo forms on the template site). Verified: 99, 15 and 505 offer no
+webcon_templates definition, 7000/7004 exactly Odera's booking form. `check-consistency.php` fails
+when `_shared` (or any folder) is registered by the shared form set, when a definition is missing
+from the guard, or when a theme set does not offer its definitions again. Page TSconfig changes
+reach FormEngine only after `cache:flush -g pages`.
+
+**Decision (review round) — the booking section's `records` field.** Content Blocks lists a
+Relation field's `allowed` as non-overridable per type (`TcaGenerator::getNonOverridableOptions`:
+the column is shared, here with core's shortcut), so `allowed: tt_content` cannot be set on the
+contact/cta archetype. Instead: the field's description says it takes the site's Form element, a
+theme set points the record browser at its data folder
+(`TCEFORM.tt_content.records.types.webcon_templates_contact.config.elementBrowserEntryPoints._default
+= <root+2>`, verified: `data-entry-point="7002"`), and skins pick only a `form_formframework`
+record (anything else renders the section without a form, in the info layout).
+
+**Decision (integration, 2026-10-24) — one truth for names.** Templates (slug, theme, root
+uid) come from `Classes/Seeding/ReservedBlocks.php` `BLOCKS`; archetypes, item subsets,
+variant ints, tones, child tables and collection columns from `Build/Data/archetypes.json`.
+Fixed names: CTypes `webcon_templates_<archetype>`, Content Blocks `webcon-templates/<x>`,
+child tables `webcon_templates_item` / `webcon_templates_fact`, tt_content collection columns
+`webcon_items` (→ item) / `webcon_facts` (→ fact), item collections `facts` / `links` /
+`features` (→ fact), theme set `webconsulting/webcon-templates-<slug>` in
+`Configuration/Sets/Template<Theme>/`, form set `webconsulting/webcon-templates-forms-<slug>`,
+site `template-<slug>`, XLIFF domain `webcon_templates.themes.<snake>`.
+`Build/Scripts/check-consistency.php` checks every other place against these two sources: the
+§2 table, `_meta.templates`, `upstream.json`, every Content Block's fields/collections/item
+subset/files, variant labels, the base set's skin paths and TSconfig, the leak guard, the form
+sets, theme sets (when present), each site JSON (unknown archetype/variant/tone/collection =
+error; an item field outside the archetype's item form = warning, because editors cannot see
+it) and the lab's `config/sites` (only `template-<slug>` may claim a reserved root). The
+importer warns about item fields outside the item form as well (the Odera FAQ answers were
+mapped to `text`, which the FAQ form does not show; they are `content` now).
+
+## 4. Fluid 5.3 components
+
+- One collection per theme, exactly like Desiderio:
+  `Classes/Components/<Theme>/ComponentCollection.php extends AbstractComponentCollection`,
+  template path `EXT:webcon_templates/Resources/Private/Themes/<Theme>/Components/`.
+  Templates declare it per file:
+  `xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection"`
+  (prefix = the theme prefix from §2). Calls: `<odera:molecule.sectionHeader …>`.
+- Taxonomy Atom → Molecule → Organism (+ Layout), top-down: fix atoms first, CE skins
+  only compose atoms/molecules of their own theme; page layouts may use organisms.
+- Typed `<f:argument>` at the top of every component; undeclared arguments throw in
+  Fluid 5 — new arguments must be optional. `class` + `attributes` (array) arguments
+  for extra classes/data-*/aria-*. Default `<f:slot/>` and named slots where useful.
+- Keep upstream class names and DOM nesting exactly — beauty comes from the
+  template's own markup + CSS. Astro scoped attributes `data-astro-cid-*` are renamed
+  to stable `data-tpl-<component>` in HTML and CSS.
+- Plain text fields: `{data -> f:render.text(field: 'header')}` style (Visual Editor
+  inline editing); RTE: `f:format.html`. A Content Blocks `Link` field is an object:
+  test `{x.link.url}`, never `{x.link}`.
+- Accent headlines: editors type `*word*` (emphasis) and `|` (line break) in plain
+  header fields; `tpl:format.accent` / `tpl:format.lines` render them (escape first).
+  Both return `UnsafeHTML`, so they chain in either order
+  (`{data.header -> tpl:format.accent() -> tpl:format.lines()}`) and survive being passed
+  on as a component argument typed `string|TYPO3Fluid\Fluid\Core\Parser\UnsafeHTML`.
+  Arguments: accent `tag` (em|i|strong|b|mark|span|small|u, default em), `class` (default
+  `accent`); lines `wrap` (same tags; one element per line instead of `<br>`), `class`
+  (default `line`), `inner` (a second, class-less element inside each line: `<span
+  class="ln"><span>…</span></span>`), `classes` (comma list cycled over the lines, e.g. `c,l,r,c`).
+  Wrapped lines are joined with one space, so headings read "Book a visit" (not "Booka visit") in
+  accessible names, reader mode and snippets; skins use these arguments instead of `f:split` loops,
+  which would ignore `\|`. `\*` / `\|` are literal. `tpl:format.plain` drops the markers for
+  attributes, `aria-label`, meta and sr-only h1s (normal Fluid escaping). In the Visual
+  Editor the raw field must stay editable, so headlines use
+  `<f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header
+  -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode>` (the neutral CB
+  templates do).
+- Component attributes are public API: a value printed into a tag through a raw string is escaped
+  inside it (`{f:if(condition: id, then: ' id="{id -> f:format.htmlspecialchars()}"') ->
+  f:format.raw()}`), and an attribute is printed only when it has a value (no `class=""`/`id=""`).
+  A section keeps upstream's id (`#book`, `#treatments` …) through the layout component's `anchor`
+  argument; TYPO3's own `#c<uid>` target then sits on an empty `.tpl-anchor` inside it.
+- Fluid 5 traps: braces in static text/inline CSS/JSON must be escaped or moved out of
+  templates; `f:translate extensionName=` reads locallang.xlf — always use the full
+  `LLL:EXT:…` path or a translation domain key; `{g:present}`-style inline VH output in
+  tag attributes arrives as a string.
+
+## 5. Content elements: 18 shared archetypes, re-skinned per site
+
+Why: tt_content has 940 of 1017 possible columns and the TcaSchema cache is ~267 MB
+(each CType ≈ +0.7 MB). 10 × ~12 per-template CTypes would add ~100 MB; 18 shared
+archetypes add ~13 MB and **zero** new scalar columns.
+
+CTypes (`typeName: webcon_templates_<x>`, Content Blocks name `webcon-templates/<x>`,
+`prefixFields: false`, group `webcon_templates`):
+
+`hero, marquee, statement, split, itemlist, cards, banner, team, testimonials, faq,
+pricing, facts, logos, contact, cta, posts, gallery, tabs`
+
+"Content elements for these templates only" is enforced per site:
+1. Each theme set's `page.tsconfig` sets `TCEFORM.tt_content.CType.keepItems` to the
+   archetypes that theme uses + `text, textmedia, image, header, form_formframework,
+   shortcut` and renames them (`mod.wizards.newContentElement.wizardItems…`,
+   `TCEFORM.tt_content.CType.altLabels`) in the template's own words ("Tasting menu").
+2. Content Blocks site-set restriction (the theme set lists exactly its archetype CB sets
+   if CB provides them).
+3. Global `Configuration/page.tsconfig` removes all `webcon_templates_*` CTypes; theme
+   sets re-add theirs. Verify on camino/blogs/desiderio that none appear.
+
+**Fields.** Only existing `prefixFields:false` tt_content identifiers with their
+existing type (header, header_layout, subheader, bodytext, eyebrow, lead, note,
+caption, badge_text, cta_label, cta_link, secondary_label, secondary_link, quote_text,
+author, role, address, image, images, period_label, … — verify every identifier and
+its type against the existing Content Blocks before use; single-line text =
+`Textarea rows: 1`, never `Text`). No new Select/Radio/Checkbox on tt_content.
+Exactly **two** new tt_content columns (INT, collection pointers), added with
+`Build/Scripts/apply-schema.php` (innodb_strict_mode off; copy from astryx):
+- `webcon_items` → table `webcon_templates_item`
+- `webcon_facts` → table `webcon_templates_fact`
+(shared across archetypes via overrideType/columnsOverrides; if Content Blocks cannot
+share one collection column across blocks, fall back to `prefixField: true` per
+archetype and record the decision + column count here.)
+
+`webcon_templates_item` fields: kicker, title, accent, text (Textarea), content (RTE),
+value, unit, price, period, badge, link (Link), link_label, category (all single-line
+= Textarea rows 1), image (File max 1), images (File max 12), placement (select),
+tone (select), featured (checkbox), nested collections `facts`, `links`, `features` →
+`webcon_templates_fact`. `webcon_templates_fact`: label, value, detail, link.
+
+**Variants** = core `layout` field (int), relabelled per CType and site:
+`TCEFORM.tt_content.layout.types.webcon_templates_<x> { disabled = 0, keepItems = …,
+addItems.<int> = LLL:…, altLabels… }`. Stable global ints per archetype variant live in
+`Build/Data/archetypes.json` (≥ 10). **Tone** = core `frame_class` relabelled per theme
+(default / tone-muted / tone-inverse / tone-accent). Media side = `imageorient`.
+Skins branch with `f:switch` on `{data.layout}`.
+
+**Skin resolution.** Content Blocks renders with `templateRootPaths.20` and
+templateName `frontend`. Each theme set adds
+`tt_content.webcon_templates_<x>.templateRootPaths.30 =
+EXT:webcon_templates/Resources/Private/Themes/<Theme>/ContentElements/<x>/` (+ partials).
+Core CTypes: `lib.contentElement.{template,partial,layout}RootPaths.30 = …/Themes/<Theme>/CoreContent/…`.
+
+**Decision (core, 2026-10-24) — collection model: ONE shared column works.** Spiked for real
+with Content Blocks 2.4.10 (18 blocks): every archetype declares `webcon_items` /
+`webcon_facts` (`type: Collection`, `foreign_table`, `shareAcrossTables`,
+`shareAcrossFields`, block-level `prefixFields: false`, no `prefixField`). CB compiles it to
+one tt_content column whose TCA holds only the non-overridable relation keys
+(`foreign_table`, `foreign_field: foreign_table_parent_uid`, `foreign_table_field: tablenames`,
+`foreign_match_fields.fieldname`); label, `maxitems` and the archetype's child form
+(`overrideType` → `overrideChildTca.types.1.{showitem,columnsOverrides}`) live in each
+CType's `columnsOverrides`. Verified: FormEngine compiles **and renders** a new record of all
+18 types and the edit form of existing ones with children (CLI, `TcaDatabaseRecord` group +
+`NodeFactory`); the inline child form of each archetype shows only its field subset with its
+labels (faq: Question/Answer/Group); DataHandler writes nested children (items → facts /
+links / features) through the one column with correct `tablenames`/`fieldname`/parent uid;
+the frontend record transformation exposes `{data.webcon_items}`, `{item.facts}`,
+`{item.links}`, `{item.features}`, `{data.records}`, `{data.pages}` and files. **tt_content
+940 → 942 columns** (only `webcon_items`, `webcon_facts`, applied with
+`Build/Scripts/apply-schema.php --apply`, which by default touches only this extension's
+statements). A fully populated hero row (every field it shows, lead 2.2 KB, note 1 KB, three
+file references, two items, two facts) was written without "Row size too large".
+Child fields in `overrideType` repeat `type` + `useExistingField: true` (the item table is
+not base TCA) and their rows/required/richtext. **Seeder trap (also found by the seeder):**
+DataHandler NEW ids in inline/group values must not contain `_` (RelationHandler reads
+`<table>_<uid>` out of them → children silently not attached); use `NEW` + alnum.
+
+**Decision (integration, 2026-10-24) — `testimonials` shows `lead`.** Odera (and most
+review bands) set an intro paragraph under the heading; `lead` is an existing tt_content
+column, so the archetype gained the field (archetypes.json, config.yaml, labels, both
+templates) without a schema change. Changing an archetype's fields is always that recipe plus
+one full cache flush; a field that does not exist in `Build/Data/field-library.json` with the
+same type would be a new column and is not allowed.
+
+**Decision (core) — cost, measured.** TcaSchema `267,011,792 → 288,085,229 B` (+21.1 MB,
+≈ 1.17 MB per CType: more than the 0.7 MB estimate because each type carries the
+`overrideChildTca` of its item form); `ContentBlocks_Compiled.php` 11,955,260 → 12,459,829 B;
+`tca_base` 5,976,274 → 6,143,578 B.
+
+**Decision (core) — variants, tones, proven on a throwaway site.** FormEngine applies
+`keepItems` *before* `addItems` and `removeItems` after (TcaSelectItems), so `keepItems`
+only filters core's own items. The base set therefore sets, per archetype,
+`layout.types.<ctype>.keepItems = 0` (drops core's Layout 1–3) and relabels 0 as
+"Standard"; a theme set adds exactly its variants with `addItems.<int> = LLL:…` (+ `altLabels`)
+— proven: `keepItems = 0` + `addItems.10/11` + `altLabels.0` gave exactly {0, 10, 11} with
+the site's labels on that site and the untouched core list elsewhere. Tones: the base set
+keeps `default` and adds `tone-muted|tone-inverse|tone-accent` per archetype; theme sets
+rename with `frame_class.types.<ctype>.altLabels.<tone>` or drop with `removeItems` (both
+proven). `imageorient` on split: `keepItems = 25,26` (beside right/left). `sectionIndex`
+sits in the Appearance tab after the frames palette (`useExistingField`), no TYPO3/Links.
+
+**Decision (Odera pilot) — layer 2 proven.** `Configuration/Sets/TemplateOdera/config.yaml` lists
+the nine Content Blocks sets it skins plus `webcon-templates/item` and `webcon-templates/fact`; with
+layers 1 and 3 the Odera wizard (`NewContentElementController::getWizards` + the CB event) and
+the CType select both show exactly the nine archetypes in Odera's words + the six core types (15),
+variants and tones carry Odera's labels, and camino (99) and desiderio (505) still show no
+`webcon_templates_*` element.
+
+**Decision (review round) — core content elements on template sites.** The neutral and theme core
+skins read `frame_class` as the tone and ignore core's Layout 1–3 and frames. The base set therefore
+gives text, textmedia, image, header, shortcut and form_formframework `layout keepItems = 0`
+("Standard") and `frame_class keepItems = default` + the three tones; theme sets rename the tones
+for these six types like for the archetypes (Odera: Ivory/Sand/Charcoal/Ultramarine, verified on
+7004; camino unchanged).
+
+**Decision (core) — CType restriction, proven.** Global guard
+`CType.removeItems := addToList(webcon_templates_<x>)` (Camino pattern); a theme set
+re-adds with `:= removeFromList(…)` and narrows with `CType.keepItems`. On the spike site the
+CType select listed exactly the kept archetypes + six core types (tabs excluded by
+keepItems; `CType.altLabels` and the wizard's `…wizardItems.webcon_templates.header` /
+`elements.<ctype>.title` applied); the real wizard (`NewContentElementController::getWizards`
++ `ModifyNewContentElementWizardItemsEvent`) showed the same 17. On camino (99), blog (15)
+and desiderio (505) neither the CType select (camino: 554 types) nor the wizard contains any
+`webcon_templates_*` item (the empty group is dropped by the wizard). The base set includes no
+Content Blocks virtual set (that would hide every other block on the site). The virtual sets
+exist as `webcon-templates/<x>` (+ `webcon-templates/item`, `webcon-templates/fact`,
+`webcontemplates/content-blocks-bundle`); a theme set that lists its archetypes there (plus
+item and fact) also hides every Desiderio/Astryx block on its site (layer 2 above).
+
+**Decision (core) — skin paths come from one setting.** The base set derives every theme
+path from `webconTemplates.theme.name` (UpperCamel folder, set in the theme set's
+`settings.yaml`): PAGEVIEW `paths.10`, `tt_content.webcon_templates_<x>.templateRootPaths.30
+= …/Themes/<Theme>/ContentElements/<x>/` for all 18, one shared
+`partialRootPaths.30 = …/Themes/<Theme>/Partials/` for all archetype skins, and
+`lib.contentElement.{template,partial,layout}RootPaths.30 = …/Themes/<Theme>/CoreContent/…`.
+A missing file falls back to the key below, so a theme set needs no path TypoScript (it may
+still set the keys explicitly). Proven: a spike set's `.30` skin replaced the faq archetype on
+its site only.
+
+## 6. Mini importer
+
+Two steps, deliberately small:
+
+1. **harvest** (host, `node Build/Importer/harvest.mjs <slug>`): clone the pinned upstream
+   into `~/.cache/webcon-templates/<slug>/src` (outside the lab tree and Mutagen); plain
+   HTML templates need no build; Astro templates build in a throwaway container
+   (`docker run --rm -v …:/src node:22 sh -c "npm ci --ignore-scripts && npm run build"`,
+   no lab mounts). Copy the built output's HTML, CSS, fonts, images and content JSON
+   (no node_modules, no JS bundles beyond what is needed for reference) into
+   `Build/Templates/<slug>/snapshot/`; write `upstream.lock.json` (repo, commit, licence,
+   copyright line, tool versions) and `LICENSE.upstream`.
+2. **import** (ddev, `ddev typo3 webcon-templates:import <slug> [--filter=…] [--dry-run]
+   [--write-templates]`): reads the snapshot + `mapping.yaml` and runs an ordered,
+   idempotent filter chain:
+   - `strip`: remove framework runtime (astro islands, ClientRouter, prefetch, analytics,
+     third-party form endpoints/keys, Google Fonts links)
+   - `scope`: `data-astro-cid-*` → `data-tpl-<component>` (HTML + CSS)
+   - `assets`: images → WebP (≤ 2400 px, ≤ 350 KB) into `Resources/Private/Fixtures/<Theme>/`
+     as `<slug>-<role>-<sha8>.webp`; chrome art/fonts → `Resources/Public/Themes/<Theme>/`;
+     rewrite `url()`/`src`; enforce `assets.yaml` (unknown licence or denylisted file = fail)
+   - `links`: internal routes → `{{page:<key>}}` placeholders; mailto/tel kept
+   - `text`: section texts → `Resources/Private/Data/Sites/<slug>.json` fields; chrome UI
+     strings → XLIFF units (`Themes/<snake>.xlf`), ICU placeholders; text rules from
+     mapping.yaml (curly quotes, identity scrub)
+   - `css`: upstream CSS (+ filters) → `Resources/Public/Themes/<Theme>/Css/theme.css`
+     (Tailwind themes: compile with `@tailwindcss/cli` and `@source` over the theme's
+     Fluid files + site.json)
+   - `fluid`: escape `{`/`}` in static text, drop comments, emit section fragments as
+     **first-draft** Fluid skins/components only with `--write-templates` and only where
+     the target file does not exist (hand-refined templates are never overwritten).
+   "Basic filter updates" = `ddev typo3 webcon-templates:import <slug> --filter=text,assets,css,labels`
+   re-runs the data filters on the frozen snapshot in seconds.
+
+Schemas of `upstream.json`, `mapping.yaml` and `assets.yaml`, the snapshot layout and every
+option: `Documentation/Developer/Importer.md`.
+
+**Decision (importer, 2026-10-24):**
+- `labels` is its own filter (the XLIFF half of `text`), so the documented
+  `--filter=text,assets,css,labels` works; canonical order
+  `strip,scope,assets,links,text,labels,css,fluid`. Labels read the pristine page (section
+  drops never take a label away) and merge into the XLIFF file (units the mapping does not
+  own are kept).
+- Formgong release zips are not GitHub assets: `upstream.json` `extras` pins
+  `downloads.formgong.com/…/<slug>-astro.zip` (v1.0.0) by sha256 for the self-hosted fonts,
+  `site.css` @font-face and `content.json`; the HTML repo (Odera v1.1.0) stays the markup.
+- Snapshot = `pages/` (byte-exact HTML per route), `assets/` (only referenced images, fonts,
+  CSS, mirroring site paths), `extras/`, `content/`, `licences/`, plus `routes.json`,
+  `assets.json` (sha256 + `aliases`: smaller srcset candidates and Astro derivatives of the
+  same source point at the one kept file) and `scripts.json` (JS names only). Social
+  preview images are not harvested. Halftone builds with network (Astro fonts API).
+- Only images claimed by a `files:` rule become fixtures; other section images are
+  reported, never shipped. `sha8` is the first 8 hex of the shipped source bytes; a WebP
+  already within budget ships byte-identical, re-encoded ones lose their metadata.
+- `Build/Templates/<slug>/import.lock.json` records the sha256 of every generated file:
+  a file edited since the last import (or written by someone else) is skipped and
+  reported unless `--force`; any error blocks every write. The site JSON is validated
+  against `Resources/Private/Data/Sites/_schema.json`. A field an archetype's form does not
+  show is a warning (the column exists), an unknown child-table field an error.
+- Review round: the text extractor writes a literal `*` (accent mode) / `|` (lines mode) of
+  upstream text as `\*` / `\|`, and RTE links keep only http(s), mailto, tel, relative, fragment
+  and `{{…}}` targets (anything else unwraps to its words; `TextExtractorTest`). A collection item
+  field may read `parallel: true`: the n-th match of its selector in the collection's parent feeds
+  the n-th item (Odera's treatment index labels live beside the items). Pages take literal
+  `fields:` (e.g. `link` of a doktype 3 menu entry, link placeholders resolved). `generate:
+  imageCredits` states the credit most images share once and adds a differing credit to the image's
+  own line; on a `textmedia` entry it also writes every image as a captioned thumbnail
+  (`files.assets`, alt "" because the caption describes it); `none (…)` modifications read
+  "unmodified (…)".
+- Drafts (`--write-templates`) go to `Themes/<Theme>/ContentElements/<archetype>/frontend.fluid.html`
+  (one `f:switch` case per variant) and `Themes/<Theme>/Components/Organism/{SiteHeader,SiteMenu,SiteFooter}/`.
+
+## 7. Sites and seeding
+
+- Site identifier `template-<slug>`, `config/sites/template-<slug>/config.yaml` in the lab
+  repo: `base: 'https://webconsulting-typo3-lab.ddev.site/templates/<slug>/'`,
+  baseVariant for `applicationContext == "Production"`:
+  `https://typo3-lab.webconsulting.at/templates/<slug>/`; `rootPageId` from §2;
+  `dependencies: [webconsulting/webcon-templates-<slug>]`; one language (id 0, `en-US`
+  or `en-GB` as the copy is written); errorHandling 404 → `t3://page?uid=<root+1>`.
+- Reserved uids: root = `<root>`, 404 page = `<root+1>`, Forms/data sysfolder = `<root+2>`,
+  `<root+3..+9>` reserved. **Before any ordinary page is created, the seeder reserves all
+  ten blocks in one pass** (create every root/404/folder with explicit uids via DataHandler
+  `suggestedInsertUids`, highest last) so AUTO_INCREMENT jumps past 7099 and ordinary pages
+  never land inside a block. A guard (QueryBuilder with `removeAll()` restrictions)
+  refuses to run if a reserved uid is held by a foreign page (also deleted/hidden ones).
+- `ddev typo3 webcon-templates:site:seed --template=<slug>|--all|--scratch|--reserve-only [--dry-run] [--force]
+  [--remove [--purge]] [--allow-production]` (`-v` lists every planned write):
+  DataHandler only (datamap/cmdmap, NEW ids), workspace 0, refuses Production unless
+  `--allow-production`; takes an exclusive lock so two seed runs never overlap. Upsert by
+  identity map in `sys_registry` (namespace `webcon_templates.seed`: key → uid + hash of
+  seeded values); a record whose current values differ from the stored hash was edited
+  by someone → skip and report (unless `--force`); removed keys → soft delete (filter
+  `t3ver_wsid = 0`). Files: copy fixture to temp, `addFile` into
+  `fileadmin/webcon-templates/<slug>/`, set `sys_file_metadata` alt/title; references via
+  DataHandler NEW `sys_file_reference`. Then `referenceindex:update`-equivalent and a page
+  cache flush for that site. Two runs in a row = 0 changes.
+- `Resources/Private/Data/Sites/<slug>.json` schema (keys are stable identities):
+
+```json
+{
+  "slug": "odera", "theme": "Odera", "set": "webconsulting/webcon-templates-odera",
+  "rootUid": 7000, "locale": "en-US", "websiteTitle": "Odera",
+  "pages": [
+    { "key": "home", "title": "Odera", "slug": "/", "backendLayout": "WebconOderaHome",
+      "backendLayoutNextLevel": "WebconOderaPage", "navTitle": "", "navHide": false,
+      "description": "…", "subtitle": "", "abstract": "", "author": "", "media": [],
+      "content": [
+        { "key": "hero", "ctype": "webcon_templates_hero", "colPos": 0, "layout": 10,
+          "frame_class": "default", "header_layout": 1,
+          "fields": { "header": "Smiles, planned *by hand*", "eyebrow": "…",
+                      "cta_label": "Book a visit", "cta_link": "{{page:book}}" },
+          "files": { "image": [ { "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-hero-ab12cd34.webp",
+                                  "alt": "…", "title": "", "description": "" } ] },
+          "collections": { "webcon_items": [
+              { "fields": { "title": "…" }, "files": {}, "collections": { "facts": [ { "fields": { "label": "Visits", "value": "2" } } ] } } ] } }
+      ],
+      "children": [ { "key": "treatments", "title": "Treatments", "slug": "/treatments", "…": "…" } ] },
+    { "key": "404", "uid": 7001, "title": "Page not found", "slug": "/404", "navHide": true, "content": [] }
+  ]
+}
+```
+  Link placeholders: `{{page:<key>}}` (this site), `{{site:<identifier>}}`/`{{uid:<n>}}`.
+
+**Decision (seeder, 2026-10-24):** built as `Classes/Seeding/` + `SeedSiteCommand`; schema
+`Resources/Private/Data/Sites/_schema.json` (draft 2020-12, checked by our own
+`JsonSchemaValidator`, which implements only the keywords the schema uses and throws on any
+other, so no new Composer dependency). Where reality forced a choice:
+- **Reservation = 31 pages:** root, 404 and data folder of every block **plus a hidden
+  sentinel sysfolder at 7099** (pid 0), created ascending in one DataHandler pass with
+  `suggestedInsertUids`. Without the sentinel the highest uid would be 7092 and
+  AUTO_INCREMENT would stop inside block 7090. Placeholders are hidden, appended to the end
+  of the page tree, listed in sys_registry `@reserved`; `--reserve-only` runs just this step.
+  Seeding a template *adopts* its three placeholders; `--remove` turns them back into
+  placeholders and never deletes them. The reservation exists in the lab since 2026-10-24.
+- **Identity map:** one sys_registry row per site (`webcon_templates.seed` / `<slug>`), whose
+  value maps identity key → `{table, uid, fixtureHash, recordHash, columns, fileColumns,
+  placement, parentKey}` (keys such as `rec:home/hero/webcon_items/0/facts/1` outgrow the
+  128-char `entry_key`). Keys: `page:<key>`, `rec:<pageKey>/<key>`,
+  `<parent>/<collection field>/<item key or position>`. **Two hashes:** `fixtureHash` (fixture
+  input, file sha1s, placement, child keys, resolved link targets) decides unchanged vs.
+  update; `recordHash` (seeded columns + `pid` + file references, read back *after*
+  DataHandler wrote them, so RTE/slug transformations cannot cause false alarms) decides
+  "edited by someone" → skip + report. tstamp is never used. A record an editor deleted is
+  reported and only re-created with `--force`; children of a skipped parent are neither
+  created nor deleted; a removed key whose record was edited is kept (report) unless `--force`.
+- **JSON additions** (all optional): pages `doktype`, `hidden`, `fields`, `files`; content
+  `table` (records other than tt_content, e.g. sys_category in the data folder),
+  `imageorient`, `hidden`, `flexform` (`{sheet: {field: value}}` → pi_flexform, e.g. the form
+  CE's `settings.persistenceIdentifier`); collection items `key`, `hidden`. The one page with
+  slug `/` is the root; other top-level pages become its children (after its own). A missing
+  404 page (root+1) or data folder (root+2) is added with defaults. New placeholder
+  `{{record:<pageKey>/<recordKey>}}` → bare uid (relation fields, e.g. a shortcut's `records`).
+  The child table of a collection comes from the field's TCA (`foreign_table`), so the
+  seeder follows whatever ContentBlocks defines.
+- **Passes:** 1 pages, 2 records + collection children (each parent's list = fixture children
+  in order, then editor-added children), 3 values that link to records created in passes 1/2,
+  moves, file references, deletes. Created rows are written to the identity map after each
+  pass, so an aborted run never duplicates records.
+- **DataHandler traps found:** NEW ids must not contain `_` (the remap stack reads
+  `<table>_<uid>` out of them, and inline children/file references are silently not
+  attached), so ids are `NEW` + 24 hex chars. `_cli_` starts in workspace -99:
+  `setTemporaryWorkspace(0)` before writing. `deleteAction()` hard deletes (also core's
+  `cleanup:deletedrecords`) skip the reference index, so `--purge` soft-deletes through the
+  cmdmap first and then hard-deletes.
+- **No autogenerated site configs (integration, 2026-10-24):** core's
+  `CreateSiteConfiguration` hook writes `config/sites/autogenerated-<uid>-<md5>/` for every new
+  root-level page a DataHandler creates; the reservation (ten roots + sentinel) and the scratch
+  site produced twelve of them in the lab, each claiming a reserved root and able to shadow the
+  later `template-<slug>` site. The seeder's DataHandler instances now set `isImporting = true`
+  (a bulk import; the flag only switches off interactive hooks: autogenerated sites, sudo mode,
+  file-mount checks, password policy — DataHandler itself does not read it). The twelve lab
+  folders were deleted; a scratch run with a new root page 7100 proved none is written any more;
+  `check-consistency.php` fails if one reappears.
+- **Files:** reuse a file with the same sha1 inside `1:/webcon-templates/<slug>/`, else copy to
+  `var/transient` and `addFile(…, removeOriginal: false)`; metadata alternative/title only
+  when the file is first added (editors may change it). A JSON `alt` that is absent leaves the
+  reference's alternative NULL (inherits the metadata); `""` writes an empty one (decorative).
+- **Dropped values (review round):** a column or file field the previous run seeded and the site
+  definition no longer sets goes back to its TCA default / loses its references (the fixture is the
+  truth: Odera's Team band kept the lounge photo and frame label after they left the JSON). Columns
+  and files the seeder never set are untouched. Verified on the scratch site: subheader and file
+  reference removed, next run 0 changes. Records seeded before this fix may still hold such stale
+  values; check them once after removing a field.
+- **File metadata is the FAL exception:** `sys_file` and `sys_file_metadata` (alternative, title on
+  first import) are written through FAL's own API (`ResourceStorage::addFile`,
+  `MetaDataAspect::add()->save()`), which owns those tables; every record and every file
+  *reference* goes through DataHandler.
+- **Fixed inner pages (Odera pilot):** a page with `uid` root+3 … root+9 is created with exactly
+  that uid (`suggestedInsertUids`), so a theme set can name pages in `settings.yaml` before they
+  exist: Odera's Book (7003) is `navigation.ctaPage`, `footerPages` is `7004,7005,7006,7003,7007`.
+- **Scratch site:** `--scratch` seeds `_scratch.json` (core header/text/shortcut + cms-styleguide
+  inline 1:n:n tables for nested collections) without the reservation; it needs a free
+  `rootUid` outside the blocks (7099 was used for the first idempotence proof, before the
+  reservation made it the sentinel; the file now uses 7100). `--scratch --remove --purge
+  --force` leaves nothing behind.
+
+## 8. Labels — XLIFF 2.0 + ICU MessageFormat
+
+TYPO3 14.3 parses XLIFF 2.x with the 2.0 parser and formats ICU MessageFormat (MF1, PHP
+intl `MessageFormatter`, feature #104546 in 14.2) when `f:translate` gets **named**
+arguments. There is no "ICU 2.1" (XLIFF 2.1 exists but adds nothing TYPO3 reads; Unicode
+MessageFormat 2 is not supported). Files: `version="2.0"`,
+`xmlns="urn:oasis:names:tc:xliff:document:2.0"`, `srcLang="en"`; German `de.*.xlf` with
+`trgLang="de"` and `state="final"`. One segment per unit. Stable ids
+`<component>.<role>`. Theme chrome → `Resources/Private/Language/Themes/<snake>.xlf`
+(domain `webcon_templates.themes.<snake>`). Examples:
+`{count, plural, one {# course} other {# courses}}`, `© {year} {siteName}`,
+`{current} of {total}`. Content text lives in the database (seeded), not in XLIFF.
+
+**Decision (core, 2026-10-24):** archetype field labels live only in
+`ContentBlocks/…/language/labels.xlf` (+ `de.labels.xlf`), keys `<field>.label`,
+`<field>.description`, `<collection>.<childField>.label` (the archetype's item form),
+`palettes.<palette>.label`; `config.yaml` carries only title/description as fallback.
+Shared labels (`Resources/Private/Language/labels.xlf`): `variant.<archetype>.<int>` (neutral
+variant names theme sets may reuse), `variant.default`, `tone.<frame_class>`,
+`contentElementGroup.webcon_templates`, `page.*` (fallback shell). All generated from
+`Build/Data/archetypes.json`.
+
+## 9. CSS
+
+Each theme keeps its upstream CSS verbatim (tokens, fonts, class names), filtered by the
+importer, built to `Resources/Public/Themes/<Theme>/Css/theme.css` (committed) and
+loaded by the theme's page layout with `f:asset.css` — **no lab Vite build**, no
+Desiderio CSS. Tailwind themes (Atelier Kō, Halftone, Quiet Pages) compile with the
+extension's own `npm run build:css -- <slug>` (`@tailwindcss/cli`, `@import "tailwindcss"
+source(none)` + explicit `@source`). Hand fixes go to
+`Resources/Private/Themes/<Theme>/Css/overrides.css`, appended last, unlayered.
+Fonts self-hosted woff2 with their OFL texts; no Google Fonts requests.
+
+**Decision (CSS build, 2026-10-24):** the css filter writes
+`Resources/Private/Themes/<Theme>/Css/upstream.generated.css` (upstream CSS, @font-face from
+`css.fontFaces` first, url()s → `../Fonts|../Images`, scope renamed). `theme.css` =
+`[compiled tailwind.css] + upstream.generated.css + other *.css by name + overrides.css`, each
+part under a `/* <name> */` line; for plain themes the importer writes the same bytes as
+`npm run build:css -- <slug>` (`npm run check:css` is the drift gate). Tailwind themes
+(`css.mode: tailwind`): the bundle keeps its theme/base/components layers verbatim and loses
+only `@layer utilities`; the generated entry `tailwind.css` imports `tailwindcss/theme.css` +
+`tailwindcss/utilities.css … source(none)`, `@source "../**/*.html"` + the site JSON, and the
+upstream `@theme`/`@custom-variant`/`@utility`/`@plugin` rules, so utilities come only from
+what the TYPO3 templates and seeded content use. Tailwind CLI 4.3.3, host only.
+
+**Decision (Odera pilot) — upstream runtime hooks.** Upstream CSS often styles states its own
+script sets (`html.js`, `.menu-open`, `[data-rv].in`). The importer's `css.replace` renames them to
+the shared runtime (`html.tpl-js`, `.tpl-menu-open`, `[data-tpl-reveal-state]`), specific rules
+first, and arms hidden states only when a module has set its attribute, so a failed module never
+hides text. Upstream's static state (phones, reduced motion, JS off) is the design: `overrides.css`
+fixes only what is broken there, scoped `html:not(.pin)` where the pinned layout must not inherit
+it, and only at the widths where it breaks (Odera's banner headline overlaps the photo from 768 px
+as upstream; only phones move it below). Upstream's pinned choreography is rebuilt, not dropped
+(review round): the theme module sets `html.pin` and the CSS variables upstream's own pinned rules
+read (§10), values its inline styles carried become CSS (`.vs-card:nth-child(n) { --i }`, the
+track height from `--n`), and simple effects stay CSS scroll-driven animations under `@supports
+(animation-timeline: view())` + `prefers-reduced-motion: no-preference` (Odera: banner drift and
+line drift, treatment photos settling on unpinned rows, portraits rising). Compared step by step
+with the original at 1440 × 900, motion on (`steps.mjs` + `pairs.py`): identical scenes.
+
+**Decision (review round) — same-tone seams.** Two sections of one tone in a row (ivory + ivory on
+inner pages, or two charcoal bands) would stack both paddings into an empty band (331 px on
+Odera's Team page). Theme CSS keeps one gap and marks the seam with a hairline and the eyebrow's
+accent dot; a title band and the section it introduces stay one unit, two text elements one flow.
+Display headings get `text-wrap: balance` (no orphan word).
+
+## 10. JavaScript
+
+Static HTML first; every page must read completely with JS disabled. No framework, no
+upstream runtime (no Lottie, Lenis, Swiper, astro islands, analytics). Prefer native
+`<details>`, `<dialog>`, popover, CSS scroll-snap, CSS keyframe marquees, `:has()`,
+scroll-driven animations inside `@supports (animation-timeline: view())` with a designed
+static fallback and `prefers-reduced-motion` off. Remaining behaviours are tiny
+`data-tpl-*` ES modules in `Resources/Public/Themes/<Theme>/Js/` (or a shared
+`Resources/Public/Js/modules/`), ≤ 3 KB gzip per site, idempotent `init(root)`, loaded
+with `f:asset.script type="module"` (no inline scripts). Modules: reveal, menu, slider,
+tabs, filter, lightbox, theme, toggle.
+
+**Decision (runtime, 2026-10-24):** one loader, `Resources/Public/Js/boot.js`
+(`f:asset.script type="module"`), sets `html.tpl-js` (+ `html.tpl-edit` in the Visual
+Editor) and imports the modules named in `<body data-tpl-modules="menu reveal Odera/x">`
+(`name` = `Js/modules/name.js`, `Theme/name` = `Themes/<Theme>/Js/name.js`, other tokens
+ignored); every `init(root)` re-runs on the Visual Editor's `ve_reloadFrames` message, on a
+`tpl:init` document event and via `window.tplInit`. Shared modules: reveal, menu, slider,
+tabs, filter, sort (split from filter), lightbox, theme (+ classic `theme-boot.js` in
+`<head>`, no inline script), toggle, topic (`#topic=` form preselect), copy, share, and the
+helper `icu.js` (flat ICU plurals via `Intl.PluralRules` for live labels). Modules ship
+readable and unminified (no JS build step): each file ≤ 1 KB gzip and each site bundle ≤ 6 KB
+gzip, enforced by `Tests/JavaScript/budget.test.mjs` (it reads `data-tpl-modules="…"` /
+`jsModules: '…'` from the theme config). The 3 KB per site above holds for most sites; the
+largest planned sets are Atelier Kō ≈ 4.4 KB and Quiet Pages ≈ 5.8 KB (≈ 3 KB / 3.9 KB if a
+minifier is ever added). Markup contracts: `Documentation/Developer/JavaScript.md`.
+**Decision (review round) — motion loads on demand.** The site bundle (≤ 6 KB gzip, enforced) is
+what *every* visitor downloads. Motion-only behaviour may load later through a theme gate module
+that imports its parts with `import()` once `matchMedia` allows it (never in the Visual Editor):
+those parts keep the ≤ 1 KB per-file limit, are not part of the site bundle and have their own
+budget of ≤ 5 KB gzip on top (`Tests/JavaScript/odera.test.mjs`). The per-file limit is now tested
+for theme modules as well (`budget.test.mjs`). Odera: site bundle `menu slider topic Odera/header
+Odera/dots Odera/motion` = 5.6 KB; `Odera/motion` loads `reveal` + `Odera/fill` (word fill) when
+motion is allowed and `Odera/pin` (+ `pin-hero`, `pin-track`, `pin-cards`: hero seam and run,
+treatment photo track with index and counter, stacking visit cards) from 1024 px = 4.4 KB. A phone
+or reduced-motion visitor never downloads the pinned scenes; upstream's single inline script was
+3.5 KB gzip (minified, one file), the readable modular rebuild costs 9.9 KB on a desktop with motion.
+
+**Decision (review round) — `topic` reads the fragment.** `?topic=` takes part in the cHash on this
+install (`cacheHash.enforceValidation`), so a hand-written `/book?topic=Implants` answered 404 and
+every value cached its own copy of the page. Skins append `#topic=<value>` to the booking link
+(no cHash, one cache entry); the module preselects from `location.hash`, scrolls the form's section
+into view, and keeps a `#topic=` link on the current page when that page has the form (upstream's
+in-page booking on the one-pager; without JS the link opens the booking page).
+
+## 11. Page templates
+
+Base set: `page = PAGE`, `page.10 = PAGEVIEW` with `paths.10 =
+EXT:webcon_templates/Resources/Private/Themes/<Theme>/Templates/` set by the theme set
+(one theme per site), data processing for `mainMenu` (2 levels), `footerMenu`,
+`breadcrumb`, `site`/`settings`; `bodyTagCObject` `<body data-tpl-template="<slug>">`;
+robots noindex; favicon per theme. Backend layouts per theme in
+`Configuration/BackendLayouts/<Theme>/*.tsconfig`, imported only by that theme's set,
+ids `Webcon<Theme><Name>` (e.g. `WebconOderaHome`, `WebconOderaPage`), column `main`
+colPos 0 (+ `rail` colPos 1 where needed). Layout renders: skip link, header organism,
+`<main id="main-content">` with `<f:render.contentArea contentArea="{content.main}"/>`,
+footer organism (brand facts from site settings + cross-site legal links). Exactly one
+`h1` per page (hero/cover with `header_layout = 1`, else the page title).
+
+**Decision (core, 2026-10-24) — base set `webconsulting/webcon-templates`.** Depends only on
+`typo3/form` (imports the forms slice's `renderer.typoscript`); no fluid_styled_content, no
+Desiderio, no Content Blocks virtual set. Settings (`settings.definitions.yaml`, labels in
+the set's XLIFF 2.0 `labels.xlf` + de): `webconTemplates.theme.{name,slug}`,
+`webconTemplates.jsModules` (→ `<body data-tpl-template="<slug>" data-tpl-modules="…">`),
+`webconTemplates.brand.{name,tagline,description,email,phone,address,hours,mapUrl,founded}`,
+`webconTemplates.social.{instagram,facebook,linkedin,x,youtube,pinterest,github}`,
+`webconTemplates.navigation.{footerPages (uid list),ctaPage}`,
+`webconTemplates.legal.{imprintPage = 102, privacyPage = 101}` (type `page`). PAGEVIEW
+variables: `mainMenu` (2 levels, `nav_title // title`), `footerMenu` (only if
+`footerPages` is set — an empty `special = list` would list the current page),
+`legalMenu` (the two legal pages; cross-site links resolve to absolute camino URLs),
+`breadcrumb` (rootline, items carry `record`), `site`, `settings`, `content.<column>`.
+`paths.0` is a neutral shell (`Resources/Private/Fallback/PageView/`, template `Default`):
+skip link, header + menu, `<main id="main-content">`, footer with brand facts and legal
+links, and the h1 rule (page title only when no element in `content.main` has
+`header_layout = 1`). Core CEs are rendered Camino-style: `lib.contentElement = FLUIDTEMPLATE`,
+template name = CType in UpperCamelCase, `record-transformation`, neutral templates at `.10`
+(Text, Textmedia, Image, Header, Shortcut via `f:render.record`, Generic for
+form_formframework), theme skins at `.30`. `posts` additionally gets `{directory}`
+(MenuProcessor `special = directory` over `pages`, each entry with `record`); with no
+subpages the skin falls back to `{data.pages}`. `meta.robots = noindex, follow`.
+Verified on the throwaway site: 200, one h1, all 18 neutral fallbacks, nested data, embedded
+record, legal links, breadcrumb on an inner page, no log entries.
+
+One-page templates (Odera, Ombra, Quell, Fernlow, Ocra) keep the home page in source
+order; inner pages are composed only from the same theme's skins.
+
+**Decision (review round) — inner pages of a one-pager go deeper, they do not repeat.** Each inner
+page opens with a title band whose facts are new, then the home section it is about, then content
+home does not have (Odera: what every price includes and a treatment FAQ; what to bring, access
+and paying; longer bios with credentials), and ends with a next step (the booking form or a closing
+band with the Book button). A band never repeats a sentence of the section below it, and never
+reuses a photo home shows full-bleed (a text-only band is fine). Upstream's in-page nav entries
+that live only on the one-pager (Odera: Reviews, FAQ) are link pages (doktype 3, `link =
+{{page:home}}#reviews`), so the header keeps upstream's five entries; the menu renders `#reviews`
+on home and `/templates/odera/#reviews` elsewhere. The header's booking button scrolls to the
+page's booking form when the page has one (`#book`), else opens the booking page, where it is
+marked `aria-current="page"` and drawn quiet. One label per intent: every link to the booking form
+says "Book a visit" (upstream's treatments CTA keeps "Book a consultation", the form's default
+topic). The root page's title is not the brand (`<title>` = websiteTitle: title → "Odera:
+Esthetic dental studio"; nav title "Home").
+
+**Decision (Odera pilot, 2026-10-24) — PAGEVIEW variables.** `{settings}` of PAGEVIEW are the
+TypoScript constants, which keep only the first line of a multi-line site setting (brand address,
+hours). Theme layouts and the neutral fallback layout read brand, social and navigation settings
+from the site object, `{site.settings.all.webconTemplates.…}` (fallback fixed in the review round).
+Inner pages of a one-pager open with the hero archetype's `page` variant (14), which is the page's
+h1 whatever `header_layout` says (except 100 = hidden); without one the theme's
+`Templates/Partials/PageTitle` prints the page title as the same band. The h1 rule counts an
+element only when its header is not empty (`header_layout == 1`, or a hero page band), and looks
+into the elements a shortcut shows. A page template signals the layout through an optional section (Odera:
+`HeaderMode` = `top` → transparent header over the split hero; other pages get `main.pg-main`
+padded below the fixed header).
+
+Magazine templates (Halftone, Quiet Pages): articles are ordinary pages (doktype 1)
+with subtitle/abstract/media/author/lastUpdated/categories, listed by the `posts`
+archetype (MenuProcessor). No EXT:blog.
+
+## 12. Quality gates (per template)
+
+- Renders 200 on every seeded URL, one `h1`, 404 works, no PHP/Fluid warnings in the log.
+- Visual review: original vs TYPO3 side by side at 1440 and 390 (Playwright from
+  `packages/desiderio` node_modules; the in-app browser pane blocks ddev assets), plus
+  the user's design preferences: no empty areas/orphans, muted captions, quiet repeated
+  buttons.
+- JS off: all text visible. Reduced motion: no motion. Keyboard: menus/dialogs/tabs.
+- axe: 0 serious/critical. Contrast AA on text.
+- Licence: every asset in assets.yaml; THIRD_PARTY_NOTICES.md complete; no
+  denylisted string (Michelin, real brands, Formgong endpoints/keys).
+- Seeder idempotent (second run = 0 changes).
+
+Commands (all must pass before a template counts as done; `composer check` runs the PHP ones
+in a standalone checkout):
+
+```
+ddev exec vendor/bin/phpunit -c packages/webcon_templates/Build/phpunit/UnitTests.xml
+ddev exec vendor/bin/phpstan analyse -c packages/webcon_templates/phpstan.neon --memory-limit=2G
+ddev exec php packages/webcon_templates/Build/Scripts/check-consistency.php
+ddev exec php packages/webcon_templates/Build/Scripts/build-notices.php --check
+ddev exec php packages/webcon_templates/Build/Scripts/check-banned.php
+(cd packages/webcon_templates && npm run test:js && npm run check:css)       # host, Node >= 22
+ddev typo3 content-blocks:lint ; ddev typo3 fluid:analyze --json
+```
+
+The per-template recipe with every known trap: `Documentation/Developer/AddingATemplate.md`.
+
+## 13. Lab rules that apply
+
+- Edit in `packages/webcon_templates` (linked into vendor by `Build/Scripts/lab-link.sh`).
+  Never `composer install/update` in the lab while working; never two seeders at once.
+- Throwaway scripts under `packages/webcon_templates/Build/.cache/` (git-ignored; var/ is not
+  synced into ddev).
+- After template/TypoScript changes: `ddev typo3 cache:flush` (avoid tight loops — every
+  full flush rebuilds a 267 MB schema cache); page-only changes: `cache:flush -g pages`.
+- Mutagen: after big file writes run `ddev mutagen sync` before testing in the container.
+- Naming: never `wc_`; use `webcon_`.
+- Commit with explicit paths, never `-a`; other sessions may commit in the lab repo.

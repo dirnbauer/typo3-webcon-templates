@@ -1,0 +1,35 @@
+{
+  "build": null,
+  "commit": "4c14c0d995250348f0c07b6b7e73e676dc2e529c",
+  "commitDate": "2026-10-11T16:44:16+03:00",
+  "copyright": "Copyright (c) 2026 Formgong",
+  "extras": [
+    {
+      "name": "odera-astro",
+      "sha256": "d4d2706855699fdc75c9ac29b858505850c683c3b6d50839d038ecaf615b6de4",
+      "url": "https://downloads.formgong.com/formgong-templates/odera-1.0.0/odera-astro.zip"
+    }
+  ],
+  "family": "formgong-html",
+  "harvestedAt": "2026-10-24",
+  "harvester": "1.0.0",
+  "licence": "MIT",
+  "licenceFile": "LICENSE",
+  "ref": "v1.1.0",
+  "repo": "https://github.com/formgong/odera-template",
+  "routes": [
+    "/"
+  ],
+  "slug": "odera",
+  "snapshot": {
+    "bytes": 1653874,
+    "files": 46
+  },
+  "theme": "Odera",
+  "tools": {
+    "image": null,
+    "imageDigest": null,
+    "node": null,
+    "npm": null
+  }
+}

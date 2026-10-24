@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.odera">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.home">
+      <notes>
+        <note>aria-label of the logo link (upstream: &quot;Odera, back to top&quot; on the one-pager).</note>
+      </notes>
+      <segment>
+        <source>Odera, home page</source>
+      </segment>
+    </unit>
+    <unit id="header.navigation">
+      <segment>
+        <source>Main</source>
+      </segment>
+    </unit>
+    <unit id="header.phoneHours">
+      <segment>
+        <source>Mon – Sat</source>
+      </segment>
+    </unit>
+    <unit id="header.call">
+      <segment>
+        <source>Call</source>
+      </segment>
+    </unit>
+    <unit id="header.book">
+      <notes>
+        <note>Header button; &quot;a visit&quot; (header.bookMore) is hidden below 420 px.</note>
+      </notes>
+      <segment>
+        <source>Book</source>
+      </segment>
+    </unit>
+    <unit id="menu.toggle">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.navigation">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="treatments.index">
+      <segment>
+        <source>Treatments</source>
+      </segment>
+    </unit>
+    <unit id="treatments.counter">
+      <notes>
+        <note>Counter of the pinned photo track; the skin zero-pads the numbers.</note>
+      </notes>
+      <segment>
+        <source>{current} / {total}</source>
+      </segment>
+    </unit>
+    <unit id="team.pronunciation">
+      <segment>
+        <source>( Odera is pronounced oh-DAIR-uh )</source>
+      </segment>
+    </unit>
+    <unit id="reviews.tab">
+      <segment>
+        <source>Patient notes</source>
+      </segment>
+    </unit>
+    <unit id="reviews.dot">
+      <notes>
+        <note>aria-label of a slider dot.</note>
+      </notes>
+      <segment>
+        <source>Review {index}</source>
+      </segment>
+    </unit>
+    <unit id="reviews.previous">
+      <segment>
+        <source>Previous review</source>
+      </segment>
+    </unit>
+    <unit id="reviews.next">
+      <segment>
+        <source>Next review</source>
+      </segment>
+    </unit>
+    <unit id="form.tab">
+      <segment>
+        <source>Request, not a booking</source>
+      </segment>
+    </unit>
+    <unit id="form.hint">
+      <segment>
+        <source>Please don’t include medical details here — we’ll talk about them in person.</source>
+      </segment>
+    </unit>
+    <unit id="form.send">
+      <segment>
+        <source>Send request</source>
+      </segment>
+    </unit>
+    <unit id="footer.studio">
+      <segment>
+        <source>Odera</source>
+      </segment>
+    </unit>
+    <unit id="footer.visit">
+      <segment>
+        <source>Visit</source>
+      </segment>
+    </unit>
+    <unit id="footer.hours">
+      <segment>
+        <source>Hours</source>
+      </segment>
+    </unit>
+    <unit id="footer.contact">
+      <segment>
+        <source>Talk to us</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <segment>
+        <source>A fictional studio: names, reviews and prices are examples.</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments.</note>
+      </notes>
+      <segment>
+        <source>© {year} {siteName}</source>
+      </segment>
+    </unit>
+    <unit id="header.bookMore">
+      <segment>
+        <source>a visit</source>
+      </segment>
+    </unit>
+    <unit id="menu.close">
+      <segment>
+        <source>Close menu</source>
+      </segment>
+    </unit>
+    <unit id="reviews.track">
+      <notes>
+        <note>aria-label of the scrollable review track (a region); differs from the section heading.</note>
+      </notes>
+      <segment>
+        <source>Patient reviews</source>
+      </segment>
+    </unit>
+    <unit id="reviews.slide">
+      <notes>
+        <note>aria-label of one review slide.</note>
+      </notes>
+      <segment>
+        <source>Review {current} of {total}</source>
+      </segment>
+    </unit>
+    <unit id="form.thanks">
+      <notes>
+        <note>Headline of the confirmation that replaces the booking form.</note>
+      </notes>
+      <segment>
+        <source>Thank you.</source>
+      </segment>
+    </unit>
+    <unit id="form.again">
+      <segment>
+        <source>Send another request</source>
+      </segment>
+    </unit>
+    <unit id="footer.instagram">
+      <segment>
+        <source>Odera on Instagram</source>
+      </segment>
+    </unit>
+    <unit id="footer.navigation">
+      <segment>
+        <source>Site</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="error.code">
+      <notes>
+        <note>Oversized numeral on the error page (decorative, aria-hidden).</note>
+      </notes>
+      <segment>
+        <source>404</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Odera</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening (photo or page title)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.statement">
+      <segment>
+        <source>Approach statement</source>
+      </segment>
+    </unit>
+    <unit id="ctype.itemlist">
+      <segment>
+        <source>Treatments and prices</source>
+      </segment>
+    </unit>
+    <unit id="ctype.banner">
+      <segment>
+        <source>Photo banner</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cards">
+      <segment>
+        <source>Visit steps</source>
+      </segment>
+    </unit>
+    <unit id="ctype.team">
+      <segment>
+        <source>Team portraits</source>
+      </segment>
+    </unit>
+    <unit id="ctype.testimonials">
+      <segment>
+        <source>Patient reviews</source>
+      </segment>
+    </unit>
+    <unit id="ctype.faq">
+      <segment>
+        <source>Questions</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Booking</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.10">
+      <segment>
+        <source>Studio opening: headline across the photo seam</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title band</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.10">
+      <segment>
+        <source>Approach: sentence with an image pill</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.11">
+      <segment>
+        <source>Treatments with facts and booking links</source>
+      </segment>
+    </unit>
+    <unit id="variant.banner.10">
+      <segment>
+        <source>Lounge photo, statement below</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.10">
+      <segment>
+        <source>Visit steps: framed cards</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.10">
+      <segment>
+        <source>Black-and-white portraits</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.10">
+      <segment>
+        <source>Ultramarine review band</source>
+      </segment>
+    </unit>
+    <unit id="variant.faq.10">
+      <segment>
+        <source>Question list</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.11">
+      <segment>
+        <source>Booking: details and request form</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Ivory</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Sand</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-inverse">
+      <segment>
+        <source>Charcoal</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-accent">
+      <segment>
+        <source>Ultramarine</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Odera: home (one-pager)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Odera: inner page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Odera: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+    <unit id="team.strip">
+      <notes>
+        <note>aria-label of the portrait row (a scrolling region on phones); differs from the section heading.</note>
+      </notes>
+      <segment>
+        <source>Team portraits, scrollable</source>
+      </segment>
+    </unit>
+    <unit id="reviews.carousel">
+      <notes>
+        <note>aria-roledescription of the review track.</note>
+      </notes>
+      <segment>
+        <source>carousel</source>
+      </segment>
+    </unit>
+    <unit id="reviews.slideRole">
+      <notes>
+        <note>aria-roledescription of one review (a group).</note>
+      </notes>
+      <segment>
+        <source>slide</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="labels">
+    <unit id="title">
+      <segment>
+        <source>Gallery</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Renders a set of images with captions and credits as a grid, a masonry wall or a photo essay sequence. Use it for: project photos, a studio gallery, a photo essay.</source>
+      </segment>
+    </unit>
+    <unit id="palettes.gallery_heading.label">
+      <segment>
+        <source>Heading</source>
+      </segment>
+    </unit>
+    <unit id="eyebrow.label">
+      <segment>
+        <source>Eyebrow</source>
+      </segment>
+    </unit>
+    <unit id="header.label">
+      <segment>
+        <source>Headline</source>
+      </segment>
+    </unit>
+    <unit id="header.description">
+      <segment>
+        <source>Wrap words in *asterisks* to accent them; a | starts a new line.</source>
+      </segment>
+    </unit>
+    <unit id="lead.label">
+      <segment>
+        <source>Lead</source>
+      </segment>
+    </unit>
+    <unit id="images.label">
+      <segment>
+        <source>Images</source>
+      </segment>
+    </unit>
+    <unit id="caption.label">
+      <segment>
+        <source>Caption</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

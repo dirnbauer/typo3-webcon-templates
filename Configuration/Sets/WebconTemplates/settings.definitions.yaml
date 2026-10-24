@@ -1,0 +1,122 @@
+categories:
+  webconTemplates: ~
+  webconTemplates.theme:
+    parent: webconTemplates
+  webconTemplates.brand:
+    parent: webconTemplates
+  webconTemplates.social:
+    parent: webconTemplates
+  webconTemplates.navigation:
+    parent: webconTemplates
+  webconTemplates.legal:
+    parent: webconTemplates
+
+settings:
+  # ------------------------------------------------------------------ Theme
+  # Set by each "Template: <Name>" set in its settings.yaml, never by editors.
+  webconTemplates.theme.name:
+    type: string
+    default: ''
+    category: webconTemplates.theme
+  webconTemplates.theme.slug:
+    type: string
+    default: ''
+    category: webconTemplates.theme
+  # Modules boot.js imports (Documentation/Developer/JavaScript.md), e.g.
+  # 'menu slider topic reveal Odera/hotspots'; written into <body data-tpl-modules>.
+  webconTemplates.jsModules:
+    type: string
+    default: ''
+    category: webconTemplates.theme
+
+  # ------------------------------------------------------------------ Brand
+  # Fictional business data of the demo site (contract §2). Header and footer
+  # organisms read these; content text stays in the database.
+  webconTemplates.brand.name:
+    type: string
+    default: ''
+    category: webconTemplates.brand
+  webconTemplates.brand.tagline:
+    type: string
+    default: ''
+    category: webconTemplates.brand
+  webconTemplates.brand.description:
+    type: text
+    default: ''
+    category: webconTemplates.brand
+  webconTemplates.brand.email:
+    type: string
+    default: ''
+    category: webconTemplates.brand
+  webconTemplates.brand.phone:
+    type: string
+    default: ''
+    category: webconTemplates.brand
+  webconTemplates.brand.address:
+    type: text
+    default: ''
+    category: webconTemplates.brand
+  webconTemplates.brand.hours:
+    type: text
+    default: ''
+    category: webconTemplates.brand
+  webconTemplates.brand.mapUrl:
+    type: url
+    default: ''
+    category: webconTemplates.brand
+  webconTemplates.brand.founded:
+    type: string
+    default: ''
+    category: webconTemplates.brand
+
+  # ----------------------------------------------------------------- Social
+  webconTemplates.social.instagram:
+    type: url
+    default: ''
+    category: webconTemplates.social
+  webconTemplates.social.facebook:
+    type: url
+    default: ''
+    category: webconTemplates.social
+  webconTemplates.social.linkedin:
+    type: url
+    default: ''
+    category: webconTemplates.social
+  webconTemplates.social.x:
+    type: url
+    default: ''
+    category: webconTemplates.social
+  webconTemplates.social.youtube:
+    type: url
+    default: ''
+    category: webconTemplates.social
+  webconTemplates.social.pinterest:
+    type: url
+    default: ''
+    category: webconTemplates.social
+  webconTemplates.social.github:
+    type: url
+    default: ''
+    category: webconTemplates.social
+
+  # ------------------------------------------------------------- Navigation
+  webconTemplates.navigation.footerPages:
+    type: string
+    default: ''
+    category: webconTemplates.navigation
+  webconTemplates.navigation.ctaPage:
+    type: page
+    default: 0
+    category: webconTemplates.navigation
+
+  # ------------------------------------------------------------------ Legal
+  # The lab operator's real legal pages on the Camino site (contract §2),
+  # linked cross-site from every template footer.
+  webconTemplates.legal.imprintPage:
+    type: page
+    default: 102
+    category: webconTemplates.legal
+  webconTemplates.legal.privacyPage:
+    type: page
+    default: 101
+    category: webconTemplates.legal

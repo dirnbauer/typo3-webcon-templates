@@ -1,0 +1,12 @@
+---
+import c from "../content.json";
+---
+<footer class="foot">
+  <p class="wordmark" aria-hidden="true" data-fit><svg class="slice" viewBox="0 0 100 100"><use href="#slice" /></svg>{c.footer.text_1}</p>
+  <div class="row-end">
+    <p class="credit" set:html={c.footer.p_2_html}></p>
+    <p>{c.footer.p_3}</p>
+    <p set:html={c.footer.p_4_html}></p>
+  </div>
+</footer>
+<a class="float-order" href="#order" data-float-order set:html={c.footer.a_5_html}></a>

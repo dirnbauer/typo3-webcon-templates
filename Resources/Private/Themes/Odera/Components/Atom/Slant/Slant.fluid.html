@@ -1,0 +1,13 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera's slanted outline button (upstream a.sl: a parallelogram drawn by ::before). fill = the
+    ultramarine variant, arrow = the trailing → icon. The default slot is the label; attributes
+    adds data-* / aria-* (keys written by templates, values escaped).
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="fill" type="bool" optional="{true}" default="{false}" />
+<f:argument name="arrow" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+<a class="sl{f:if(condition: fill, then: ' fill')}{f:if(condition: class, then: ' {class}')}" href="{href}"<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>><f:slot /><f:if condition="{arrow}"><odera:atom.icon name="arrow" /></f:if></a>
+</html>

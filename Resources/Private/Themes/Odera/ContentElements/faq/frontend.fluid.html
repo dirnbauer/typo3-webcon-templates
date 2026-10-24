@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "faq" archetype, variant 10 list (upstream section.faq): heading column and
+    the list of native details elements with the plus/minus mark. Answers read without JS.
+</f:comment>
+<odera:layout.section class="faq" tone="{data.frame_class}" id="c{data.uid}" anchor="faq" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div>
+        <f:if condition="{data.eyebrow}"><odera:atom.dot>{data -> f:render.text(field: 'eyebrow')}</odera:atom.dot></f:if>
+        <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" mode="lines" class="h2 lines" reveal="{true}" />
+        <f:if condition="{data.lead}"><p class="faq-lead muted">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="faq-act"><odera:atom.slant href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</odera:atom.slant></p></f:if>
+    </div>
+    <f:if condition="{data.webcon_items}">
+        <div class="faq-list">
+            <f:for each="{data.webcon_items}" as="question"><details><summary>{question -> f:render.text(field: 'title')}<i aria-hidden="true"></i></summary>{question -> f:render.text(field: 'content')}</details></f:for>
+        </div>
+    </f:if>
+</odera:layout.section>
+</html>

@@ -1,0 +1,42 @@
+{
+  "slug": "fernlow",
+  "theme": "Fernlow",
+  "family": "formgong-html",
+  "repo": "https://github.com/formgong/fernlow-template",
+  "ref": "v1.0.0",
+  "commit": "ffd4f9fa5129134e98fa5dad6042fd8555f616a0",
+  "licence": "MIT",
+  "demoUrl": "https://fernlow.formgong.com",
+  "siteOrigins": [
+    "https://fernlow.formgong.com"
+  ],
+  "build": null,
+  "outputDir": ".",
+  "routes": {
+    "include": [
+      "index.html"
+    ],
+    "exclude": []
+  },
+  "content": [],
+  "extras": [
+    {
+      "name": "fernlow-astro",
+      "url": "https://downloads.formgong.com/formgong-templates/fernlow-1.0.0/fernlow-astro.zip",
+      "sha256": "0fa509c0c6475250425679297dc3d3ea196ee1ec30913d35fa61a90e756247b1",
+      "take": [
+        "public/fonts/**",
+        "public/site.css",
+        "src/**",
+        "package.json",
+        "README.md",
+        "LICENSE"
+      ],
+      "skip": [],
+      "why": "Official Astro variant of the same template (v1.0.0): self-hosted woff2 fonts with OFL texts, content.json and the section components that mark the section boundaries. The HTML repo stays the markup authority."
+    }
+  ],
+  "notes": "Plain HTML one-pager. Bricolage Grotesque + Lexend from the Astro zip.",
+  "licenceFiles": [],
+  "$comment": "Harvest input for Build/Importer/harvest.mjs. Pin = commit (full SHA); ref must resolve to it."
+}

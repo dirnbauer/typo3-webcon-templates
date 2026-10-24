@@ -1,0 +1,42 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Neutral fallback for the "marquee" archetype: semantic HTML, no theme classes or CSS.
+    Template sets replace it per site with
+    tt_content.webcon_templates_marquee.templateRootPaths.30 = …/Themes/<Theme>/ContentElements/marquee/
+    and branch on {data.layout} (variant ints: Build/Data/archetypes.json).
+</f:comment>
+<section id="c{data.uid}" class="tpl-ce tpl-ce--marquee" data-tpl-ce="marquee" data-tpl-variant="{data.layout}" data-tpl-tone="{data.frame_class}">
+    <f:if condition="({data.header} && {data.header_layout} != 100) || {data.eyebrow}">
+    <header class="tpl-ce__head">
+        <f:if condition="{data.eyebrow}"><p class="tpl-ce__eyebrow">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+        <f:render section="Headline" arguments="{data: data}"/>
+    </header>
+    </f:if>
+    <f:if condition="{data.webcon_items}">
+        <ul class="tpl-ce__items" role="list">
+            <f:for each="{data.webcon_items}" as="item">
+            <li class="tpl-item">
+                <span class="tpl-item__title">{item -> f:render.text(field: 'title')}<f:if condition="{item.accent}"> <em class="tpl-item__accent">{item -> f:render.text(field: 'accent')}</em></f:if></span>
+                <f:for each="{item.image}" as="file"><f:image image="{file}" maxWidth="900" loading="lazy" class="tpl-item__image"/></f:for>
+                <f:if condition="{item.link.url}"><p class="tpl-item__link"><f:link.typolink parameter="{item.link}">{item.title}</f:link.typolink></p></f:if>
+            </li>
+            </f:for>
+        </ul>
+    </f:if>
+</section>
+
+<f:section name="Headline">
+    <f:if condition="{data.header}">
+        <f:switch expression="{data.header_layout}">
+            <f:case value="1"><h1 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h1></f:case>
+            <f:case value="3"><h3 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h3></f:case>
+            <f:case value="4"><h4 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h4></f:case>
+            <f:case value="5"><h5 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h5></f:case>
+            <f:case value="100"></f:case>
+            <f:defaultCase><h2 class="tpl-ce__title"><f:render section="HeadlineText" arguments="{data: data}"/></h2></f:defaultCase>
+        </f:switch>
+    </f:if>
+</f:section>
+
+<f:section name="HeadlineText"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:section>
+</html>
