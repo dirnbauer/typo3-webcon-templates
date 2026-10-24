@@ -1,0 +1,50 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra's radio groups as upstream drew them, by properties.ocraStyle: "chips" (pills that fill
+    orange when picked, .fgk-chips), "opts" (three cards with a line icon and a dot, .fgk-opts;
+    icons below by element and option position), "faces" (five round faces, .fgk-faces, the option
+    label is read out, properties.ocraEnds "Not good|Lovely" under the row). The native radios stay
+    in the DOM (keyboard, the JS module "topic"); the legend is the question. After a failed submit
+    the radios are aria-invalid and the group is described by its error line.
+</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+        <f:variable name="style" value="{f:if(condition: element.properties.ocraStyle, then: element.properties.ocraStyle, else: 'chips')}" />
+        <f:variable name="invalid" value="{f:if(condition: validationResults.flattenedErrors, then: 1, else: 0)}" />
+        <fieldset class="fgk-group{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}" id="{element.uniqueIdentifier}"{f:if(condition: invalid, then: ' aria-describedby="{element.uniqueIdentifier -> f:format.htmlspecialchars()}-errors"') -> f:format.raw()}>
+            <legend>{formvh:translateElementProperty(element: element, property: 'label')}</legend>
+            <div class="fgk-{style}">
+                <f:for each="{element.properties.options}" as="label" key="value" iteration="option">
+                    <f:variable name="text">{formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}</f:variable>
+                    <f:switch expression="{style}">
+                        <f:case value="faces"><label class="fgk-face" for="{element.uniqueIdentifier}-{option.index}"><f:render section="Radio" arguments="{element: element, value: value, index: option.index, invalid: invalid}" /><f:render section="Icon" arguments="{key: 'face-{option.index}'}" /><span class="fgk-sr">{text}</span></label></f:case>
+                        <f:case value="opts"><label class="fgk-opt" for="{element.uniqueIdentifier}-{option.index}"><f:render section="Radio" arguments="{element: element, value: value, index: option.index, invalid: invalid}" /><f:render section="Icon" arguments="{key: '{element.identifier}-{option.index}'}" />{text}</label></f:case>
+                        <f:defaultCase><label class="fgk-chip" for="{element.uniqueIdentifier}-{option.index}"><f:render section="Radio" arguments="{element: element, value: value, index: option.index, invalid: invalid}" />{text}</label></f:defaultCase>
+                    </f:switch>
+                </f:for>
+            </div>
+            <f:if condition="{style} == 'faces' && {element.properties.ocraEnds}"><div class="fgk-ends" aria-hidden="true"><f:for each="{element.properties.ocraEnds -> f:split(separator: '|')}" as="end"><span>{end}</span></f:for></div></f:if>
+            <f:if condition="{validationResults.flattenedErrors}">
+                <p id="{element.uniqueIdentifier}-errors" class="fgk-status err" role="alert"><f:for each="{validationResults.errors}" as="error">{formvh:translateElementError(element: element, error: error)} </f:for></p>
+            </f:if>
+        </fieldset>
+    </f:form.validationResults>
+</formvh:renderRenderable>
+
+<f:section name="Radio"><f:if condition="{invalid}"><f:then><f:form.radio property="{element.identifier}" id="{element.uniqueIdentifier}-{index}" value="{value}" errorClass="is-invalid" additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}" aria="{invalid: 'true'}" /></f:then><f:else><f:form.radio property="{element.identifier}" id="{element.uniqueIdentifier}-{index}" value="{value}" errorClass="is-invalid" additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}" /></f:else></f:if></f:section>
+
+<f:section name="Icon"><f:switch expression="{key}">
+    <f:case value="wheel-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/></svg></f:case>
+    <f:case value="wheel-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/></svg></f:case>
+    <f:case value="wheel-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="10.5"/></svg></f:case>
+    <f:case value="business-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5H6.2z" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></f:case>
+    <f:case value="business-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" stroke-linejoin="round"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M11 3.5v2.5"/></svg></f:case>
+    <f:case value="business-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg></f:case>
+    <f:case value="face-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15.2" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8 16.5c2.4-2.6 5.6-2.6 8 0"/></svg></f:case>
+    <f:case value="face-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15.2" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 16c2.2-1.3 4.8-1.3 7 0"/></svg></f:case>
+    <f:case value="face-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15.2" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 15.5h7"/></svg></f:case>
+    <f:case value="face-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15.2" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 14.5c2.2 1.3 4.8 1.3 7 0"/></svg></f:case>
+    <f:case value="face-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15.2" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M7.5 13.5c2.4 3.4 6.6 3.4 9 0"/></svg></f:case>
+    <f:defaultCase><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/></svg></f:defaultCase>
+</f:switch></f:section>
+</html>

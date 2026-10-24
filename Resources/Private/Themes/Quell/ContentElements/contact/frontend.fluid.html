@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "contact" archetype, variant 12 enquiry (upstream section.contact#contact):
+    one third for the bracketed label (header), the short text (lead) and the contact lines
+    (facts: e-mail, phone, each linked), two thirds for the project form: the Form element the
+    section points to (records), rendered through lib.webconTemplatesForm with Quell's form markup
+    (Molecule/ProjectForm); only then does the section take upstream's anchor #contact.
+    Without a Form element it is a closing band: the same first column, and upstream's large ruled
+    "Send" row as a link (cta_label, cta_link) in the second.
+</f:comment>
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<quell:layout.section class="contact{f:if(condition: form, else: ' contact--next')}" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: form, then: 'contact', else: '')}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}" label="{data.header}">
+    <div class="intro-c">
+        <quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="label">{data -> f:render.text(field: 'header')}</quell:atom.heading>
+        <f:if condition="{data.lead}"><p class="small c-lead">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.bodytext}"><div class="small c-copy">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+        <f:if condition="{data.webcon_facts}"><p class="small c-lines"><f:for each="{data.webcon_facts}" as="fact" iteration="i"><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}"><f:render section="Line" arguments="{fact: fact}" /></f:link.typolink></f:then><f:else><f:render section="Line" arguments="{fact: fact}" /></f:else></f:if><f:if condition="{i.isLast}"><f:else><br></f:else></f:if></f:for></p></f:if>
+    </div>
+    <f:if condition="{form}">
+        <f:then><quell:molecule.projectForm form="{form}" /></f:then>
+        <f:else><f:if condition="{data.cta_link.url} && {data.cta_label}"><div class="c-next"><quell:molecule.send href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</quell:molecule.send></div></f:if></f:else>
+    </f:if>
+</quell:layout.section>
+
+<f:section name="Line"><f:if condition="{fact.value}"><f:then>{fact -> f:render.text(field: 'value')}</f:then><f:else>{fact -> f:render.text(field: 'label')}</f:else></f:if></f:section>
+</html>

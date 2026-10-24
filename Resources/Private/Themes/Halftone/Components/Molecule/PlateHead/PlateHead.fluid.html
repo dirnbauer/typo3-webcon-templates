@@ -1,0 +1,21 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The type laid on a cover plate (upstream PlateHead.astro): label box, headline, deck, inside
+    32rem (the plate's scrim depends on it). href links the headline (absent on an article's own
+    head: the headline is the page); level is the heading rank (1 on the cover and an essay, 2 on
+    a desk front and the essay strip); spot draws the label box in the spot red.
+</f:comment>
+<f:argument name="title" type="string" />
+<f:argument name="kicker" type="string" optional="{true}" default="" />
+<f:argument name="spot" type="bool" optional="{true}" default="{false}" />
+<f:argument name="deck" type="string" optional="{true}" default="" />
+<f:argument name="href" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<div class="max-w-[32rem]{f:if(condition: class, then: ' {class}')}">
+    <halftone:atom.kicker text="{kicker}" spot="{spot}" />
+    <halftone:atom.heading level="{level}" id="{id}" class="font-ui text-[clamp(1.75rem,4.6vw,3rem)] leading-[0.95] font-extrabold tracking-[-0.025em] uppercase{f:if(condition: kicker, then: ' mt-3')}"><f:if condition="{href}"><f:then><a class="no-underline hover:text-[var(--primary-on-plate)]" href="{href}">{title}</a></f:then><f:else>{title}</f:else></f:if></halftone:atom.heading>
+    <f:if condition="{deck}"><p class="font-ui mt-3 max-w-[26rem] text-[0.9375rem] leading-relaxed text-[var(--on-plate-muted)]">{deck}</p></f:if>
+</div>
+</html>

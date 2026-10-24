@@ -1,0 +1,16 @@
+# Backend layout WebconAtelierKoProduct (Architecture.md §11): a piece of the catalogue, opened by the breadcrumb. One column "main"
+# (colPos 0), rendered by Resources/Private/Themes/AtelierKo/Templates/Pages/WebconAtelierKoProduct.fluid.html.
+# Imported only by the "Template: Atelier Kō" set (Configuration/Sets/TemplateAtelierKo/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconAtelierKoProduct {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/atelier_ko.xlf:backendLayout.product
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/atelier_ko.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

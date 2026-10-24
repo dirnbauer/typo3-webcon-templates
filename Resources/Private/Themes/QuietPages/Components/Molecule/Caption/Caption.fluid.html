@@ -1,0 +1,15 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A figure caption with its photo credit, as upstream sets it: "A fountain pen … Photo by Aaron
+    Burden on Unsplash", the credit ("Photo by …", the end of the file reference's description)
+    linked with the quiet caption underline to the file reference's link (the photo's source page).
+    Without a link, or without "Photo by", the caption is plain text (generated pictures).
+</f:comment>
+<f:argument name="text" type="string" optional="{true}" default="" />
+<f:argument name="link" type="mixed" optional="{true}" default="" />
+<f:variable name="parts" value="{text -> f:split(separator: 'Photo by ', limit: 2)}" />
+<f:if condition="{link} && {parts.1}">
+    <f:then>{parts.0}<a href="{link}" class="text-link" rel="noopener noreferrer">Photo by {parts.1}</a></f:then>
+    <f:else>{text}</f:else>
+</f:if>
+</html>

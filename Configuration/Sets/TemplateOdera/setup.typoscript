@@ -26,10 +26,22 @@ tt_content.webcon_templates_team.templateRootPaths.30 = EXT:webcon_templates/Res
 tt_content.webcon_templates_testimonials.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/testimonials/
 tt_content.webcon_templates_faq.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/faq/
 tt_content.webcon_templates_contact.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/contact/
+tt_content.webcon_templates_pricing.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/pricing/
+tt_content.webcon_templates_posts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Odera/ContentElements/posts/
 
 # Favicon: upstream's half-moon mark, as upstream ships it (an inline SVG data URI, no file).
 page.headerData.7000 = TEXT
 page.headerData.7000.value = <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4EFE6'/%3E%3Cpath d='M16 4a12 12 0 0 0 0 24' fill='none' stroke='%231A1714' stroke-width='2'/%3E%3Cpath d='M16 4a12 12 0 0 1 0 24z' fill='%232C3AE6'/%3E%3C/svg%3E">
 
-# The footer lists the site's pages including "Image credits" (hidden from the header menu).
-page.10.dataProcessing.20.includeNotInMenu = 1
+# The footer lists every page below the root in page-tree order, including those hidden from the
+# header menu (New patients, Team, Image credits), instead of the base set's fixed uid list
+# (navigation.footerPages): the pages beyond the block's spare uids get ordinary uids, which differ
+# between installations. The 404 page and the data folder (root+1, root+2) stay out.
+page.10.dataProcessing.20 {
+  if >
+  special = directory
+  special.value >
+  special.value.data = site:rootPageId
+  includeNotInMenu = 1
+  excludeUidList = 7001,7002
+}

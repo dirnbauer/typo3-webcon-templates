@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Text in upstream's body style, in the studio story's measure (from column seven on wide screens when there is a header).</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.bodytext}"><div class="ak-prose type-body mt-8 max-w-[64ch]" data-tpl-reveal>{record -> f:render.text(field: 'bodytext')}</div></f:if>
+</f:section>
+</html>

@@ -1,0 +1,17 @@
+<html xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The square social buttons of the footer and the thank-you page (upstream .footer__social-btn),
+    one per network the site settings name (webconTemplates.social.x / .linkedin). tag: ul for
+    the thank-you list (ty__socials), div for the footer row.
+</f:comment>
+<f:argument name="social" type="array" optional="{true}" default="{}" />
+<f:argument name="list" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="footer__social-btns" />
+<f:if condition="{social.x} || {social.linkedin}">
+    <f:if condition="{list}">
+        <f:then><ul class="{class}" role="list"><f:if condition="{social.x}"><li><f:render section="Button" arguments="{href: social.x, name: 'x'}" /></li></f:if><f:if condition="{social.linkedin}"><li><f:render section="Button" arguments="{href: social.linkedin, name: 'linkedin'}" /></li></f:if></ul></f:then>
+        <f:else><div class="{class}"><f:if condition="{social.x}"><f:render section="Button" arguments="{href: social.x, name: 'x'}" /></f:if><f:if condition="{social.linkedin}"><f:render section="Button" arguments="{href: social.linkedin, name: 'linkedin'}" /></f:if></div></f:else>
+    </f:if>
+</f:if>
+<f:section name="Button"><a class="footer__social-btn" href="{href}" rel="noopener" aria-label="{f:translate(key: 'social.{name}', domain: 'webcon_templates.themes.parley')}"><parley:atom.icon name="{name}" /></a></f:section>
+</html>

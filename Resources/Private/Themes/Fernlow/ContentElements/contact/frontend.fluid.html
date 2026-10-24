@@ -1,0 +1,44 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "contact" archetype, variant 11 booking (upstream section.book#book): the
+    peach sheet ruled like writing paper, the label, the heavy "Let's find a time to talk." with
+    its underline, the lead, how to reach us (facts) and the garden illustration, beside the
+    request form in its envelope. The form is the Form element the section points to (records),
+    rendered through lib.webconTemplatesForm (Molecule/BookingForm) with Fernlow's form markup;
+    only then does the section take upstream's anchor #book (the header's in-page target).
+    Without a Form element it is a closing band: the same intro on the left and, on the right,
+    the reach lines, the button (cta_label / cta_link) and the illustration.
+</f:comment>
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<fernlow:layout.sheet class="book sheet{f:if(condition: form, else: ' book--close')}" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: form, then: 'book', else: '')}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="book-grid">
+        <div class="book-intro">
+            <f:if condition="{data.eyebrow}"><p class="label">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+            <f:if condition="{data.header}"><fernlow:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="h2 rv" reveal="{true}"><fernlow:molecule.marked record="{data}" field="header" /></fernlow:atom.heading></f:if>
+            <f:if condition="{form}">
+                <f:then>
+                    <f:render section="Details" arguments="{data: data}" />
+                    <fernlow:atom.art name="garden" class="book-art" />
+                </f:then>
+            </f:if>
+        </div>
+        <f:if condition="{form}">
+            <f:then><fernlow:molecule.bookingForm form="{form}" /></f:then>
+            <f:else>
+                <div class="book-close">
+                    <f:render section="Details" arguments="{data: data}" />
+                    <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="book-act"><fernlow:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</fernlow:atom.button></p></f:if>
+                    <fernlow:atom.art name="garden" class="book-art" />
+                </div>
+            </f:else>
+        </f:if>
+    </div>
+</fernlow:layout.sheet>
+
+<f:section name="Details">
+    <f:if condition="{data.lead}"><p class="book-lead">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <f:if condition="{data.bodytext}"><div class="book-copy">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+    <f:if condition="{data.webcon_facts}"><fernlow:molecule.reach facts="{data.webcon_facts}" /></f:if>
+</f:section>
+</html>

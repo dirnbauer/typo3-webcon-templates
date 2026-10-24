@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra's thank-you state (upstream .fgk.is-sent .fgk-sent), set by each Ocra definition's
+    Confirmation finisher (option templateRootPaths.20). The message is "headline|line|link text"
+    with the visitor's name filled in (escaped here); the order form draws upstream's tick. The
+    demo note says that nothing was sent or stored; the link reloads the page at the form.
+</f:comment>
+<f:variable name="parts" value="{message -> f:split(separator: '|')}" />
+<div class="fgk {form.renderingOptions.ocraVariant} is-sent" id="{form.identifier}">
+    <div class="fgk-sent" tabindex="-1">
+        <f:if condition="{form.renderingOptions.ocraVariant} == 'fgk-order'"><svg class="fgk-tick" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="26"/><path d="m19 31 7.5 7.5L41.5 23"/></svg></f:if>
+        <p class="fgk-big" role="status">{parts.0}</p>
+        <f:if condition="{parts.1}"><p class="fgk-small">{parts.1}</p></f:if>
+        <p class="fgk-small fgk-demo">{f:translate(key: 'form.demo', domain: 'webcon_templates.themes.ocra')}</p>
+        <f:if condition="{parts.2}"><a class="fgk-ghost" href="{f:uri.page()}#{form.identifier}">{parts.2}</a></f:if>
+    </div>
+</div>
+</html>

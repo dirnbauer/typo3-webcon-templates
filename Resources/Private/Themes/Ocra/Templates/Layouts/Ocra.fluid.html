@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page shell of the Ocra theme (PAGEVIEW paths.10, contract §11): theme CSS and the shared JS
+    loader, skip link, the citrus symbol every slice uses, the header (+ phone menu dialog), one main
+    landmark (with upstream's floating "Order a piece" pill), the footer with the wordmark.
+    The Order links scroll to the order form when this page has one (a form row whose Form element
+    is the "Order form": Atom/FormAnchor), else they open the order page (navigation.ctaPage) at
+    #order.
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-ocra" href="EXT:webcon_templates/Resources/Public/Themes/Ocra/Css/theme.css" />
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+<f:comment>{settings} of PAGEVIEW are TypoScript constants (first line of a multi-line value only):
+    brand and navigation data come from the site's settings object.</f:comment>
+<f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+<f:variable name="ctaUid" value="{site.settings.all.webconTemplates.navigation.ctaPage}" />
+<f:variable name="homeLink"><f:uri.page pageUid="{site.rootPageId}" /></f:variable>
+<f:variable name="orderHere"><f:render partial="OrderHere" arguments="{content: content}" /></f:variable>
+<f:variable name="orderLink"><f:if condition="{orderHere -> f:format.trim()}"><f:then>#order</f:then><f:else><f:if condition="{ctaUid}"><f:uri.page pageUid="{ctaUid}" section="order" /></f:if></f:else></f:if></f:variable>
+<a class="skip" href="#main-content">{f:translate(key: 'skip.link', domain: 'webcon_templates.themes.ocra')}</a>
+<ocra:atom.sprite />
+<ocra:organism.siteHeader homeLink="{homeLink}" brand="{brand}" menu="{mainMenu}" orderLink="{orderLink -> f:format.trim()}" />
+<ocra:organism.siteMenu homeLink="{homeLink}" brand="{brand}" menu="{mainMenu}" orderLink="{orderLink -> f:format.trim()}" />
+<main id="main-content">
+    <f:render section="Main" />
+    <f:comment>The floating pill is fixed to the viewport; it lives in the main landmark so it is not stray content outside every landmark.</f:comment>
+    <f:if condition="{orderLink -> f:format.trim()}"><ocra:atom.pill href="{orderLink -> f:format.trim()}" float="{true}">{f:translate(key: 'float.order', domain: 'webcon_templates.themes.ocra')}</ocra:atom.pill></f:if>
+</main>
+<ocra:organism.siteFooter brand="{brand}" footerMenu="{footerMenu}" legalMenu="{legalMenu}" creditsMenu="{creditsMenu}" />
+</html>

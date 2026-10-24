@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra markup of an EXT:form form (site setting form.templates.templateRootPath, key 20 over
+    core): upstream's form.fgk grid. The definition names upstream's variant class in
+    renderingOptions.ocraVariant (fgk-order, fgk-steps, fgk-rating, fgk-float, fgk-inline …). A form
+    with several pages gets upstream's progress bar and "Step 1 of 3" line (server-side: every step
+    is a page of the definition, so the steps work without JavaScript). Fields come from the
+    partials next to this folder; anything Ocra does not restyle falls back to core per file.
+</f:comment>
+<formvh:renderRenderable renderable="{form}">
+    <f:variable name="total" value="{form.pages -> f:count()}" />
+    <f:variable name="current" value="{form.currentPage.index + 1}" />
+    <formvh:form
+        object="{form}"
+        action="{form.renderingOptions.controllerAction}"
+        method="{form.renderingOptions.httpMethod}"
+        id="{form.identifier}"
+        section="{form.identifier}"
+        enctype="{form.renderingOptions.httpEnctype}"
+        addQueryString="{form.renderingOptions.addQueryString}"
+        argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}"
+        additionalParams="{form.renderingOptions.additionalParams}"
+        additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}"
+        class="fgk {form.renderingOptions.ocraVariant}{f:if(condition: '{total} > 1', then: ' fgk-at-{current}')}"
+    >
+        <f:if condition="{total} > 1"><div class="fgk-top"><div class="fgk-bar"><i></i></div><p class="fgk-steplabel">{f:translate(key: 'form.step', domain: 'webcon_templates.themes.ocra', arguments: {current: current, total: total})}</p></div></f:if>
+        <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage}" />
+        <f:render partial="Form/Navigation" arguments="{form: form}" />
+    </formvh:form>
+</formvh:renderRenderable>
+</html>

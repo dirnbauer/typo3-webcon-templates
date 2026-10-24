@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page head (hero, variant 14; upstream PageHead.astro): label box (eyebrow), display title (the
+    page's h1), standfirst (lead), the mono folio (note), and a way on (cta) where the page needs one
+    (the 404 back to the cover).
+</f:comment>
+<div id="c{data.uid}" class="ht-head">
+    <halftone:organism.pageHead kicker="{data.eyebrow}" lede="{data.lead}" folio="{data.note}" editable="{true}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" id="c{data.uid}-h">
+        <f:fragment name="heading">{data -> f:render.text(field: 'header')}</f:fragment>
+        <f:fragment name="kicker">{data -> f:render.text(field: 'eyebrow')}</f:fragment>
+        <f:fragment name="lede">{data -> f:render.text(field: 'lead')}</f:fragment>
+        <f:fragment name="folio">{data -> f:render.text(field: 'note')}</f:fragment>
+        <f:fragment name="after"><f:if condition="{data.cta_link.url} || {data.secondary_link.url}">
+            <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase">
+                <f:if condition="{data.cta_link.url}"><li><f:link.typolink parameter="{data.cta_link}" class="hover:text-primary inline-block py-1.5">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></li></f:if>
+                <f:if condition="{data.secondary_link.url}"><li><f:link.typolink parameter="{data.secondary_link}" class="hover:text-primary inline-block py-1.5">{data -> f:render.text(field: 'secondary_label')}</f:link.typolink></li></f:if>
+            </ul>
+        </f:if></f:fragment>
+    </halftone:organism.pageHead>
+</div>
+</html>

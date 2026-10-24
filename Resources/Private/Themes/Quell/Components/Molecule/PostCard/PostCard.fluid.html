@@ -1,0 +1,21 @@
+<html xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A page as a card in Quell's terms (the notes, the projects): the cover (page media) in a slate
+    photo box under a hairline, the page's subtitle as the small label, the title as the link
+    (stretched over the card, so the whole card is one target with one name) and the abstract in
+    small type. page is a pages record (Record API); the cover is decorative, the title names it.
+</f:comment>
+<f:argument name="page" type="object" />
+<f:argument name="href" type="string" />
+<f:argument name="id" type="string" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<f:argument name="sizes" type="string" optional="{true}" default="(min-width: 1100px) 24vw, (min-width: 561px) 46vw, 92vw" />
+<f:variable name="cover" value="" />
+<f:for each="{page.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<article class="card" aria-labelledby="{id}">
+    <f:if condition="{cover}"><quell:atom.photo image="{cover}" class="ph card-ph" tag="div" maxWidth="1200" sizes="{sizes}" decorative="{true}" /></f:if>
+    <f:if condition="{page.subtitle}"><p class="label card-meta">{page.subtitle}</p></f:if>
+    <quell:atom.heading level="{level}" id="{id}" class="card-h"><a href="{href}">{page.title}</a></quell:atom.heading>
+    <f:if condition="{page.abstract}"><p class="small card-abs">{page.abstract}</p></f:if>
+</article>
+</html>

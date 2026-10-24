@@ -1,0 +1,8 @@
+<f:comment>
+    Quell's large ruled action (upstream's form button .send: a full-width row, 3rem type, the
+    arrow sliding right on hover), here as a link: the closing bands' "Start a project". The
+    default slot is the label.
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<a class="send{f:if(condition: class, then: ' {class}')}" href="{href}"><span><f:slot /></span><span class="arr" aria-hidden="true">→</span></a>

@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow markup of an EXT:form form (site setting form.templates.templateRootPath, key 20 over
+    core): upstream's form.form — the cream card inside the envelope (Molecule/BookingForm draws the
+    envelope and the stamp). Fields come from the partials next to this folder; anything Fernlow
+    does not restyle falls back to core's partials per file.
+</f:comment>
+<formvh:renderRenderable renderable="{form}">
+    <formvh:form
+        object="{form}"
+        action="{form.renderingOptions.controllerAction}"
+        method="{form.renderingOptions.httpMethod}"
+        id="{form.identifier}"
+        section="{form.identifier}"
+        enctype="{form.renderingOptions.httpEnctype}"
+        addQueryString="{form.renderingOptions.addQueryString}"
+        argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}"
+        additionalParams="{form.renderingOptions.additionalParams}"
+        additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}"
+        class="form"
+    >
+        <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage}" />
+        <f:render partial="Form/Navigation" arguments="{form: form}" />
+    </formvh:form>
+</formvh:renderRenderable>
+</html>

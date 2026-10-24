@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Field frame of Quell's form (core Partials/Field/Field with upstream's markup): the element's
+    containerClassAttribute (.field, .field.full) with its ruled top line, the small dim label, the
+    control in large type, errors as .status.err and the description as .hint.
+</f:comment>
+<f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+    <f:if condition="{renderFieldset} == 1">
+        <f:then>
+            <fieldset class="{element.properties.fieldsetClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}">
+                <legend{f:if(condition: '{doNotShowLabel} == 1', then: ' class="sr"') -> f:format.raw()}>{formvh:translateElementProperty(element: element, property: 'label')}</legend>
+                <f:render section="Element" arguments="{_all}" />
+            </fieldset>
+        </f:then>
+        <f:else>
+            <div class="{element.properties.containerClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}">
+                <label{f:if(condition: '{doNotShowLabel} == 1', then: ' class="sr"') -> f:format.raw()} for="{element.uniqueIdentifier}">{formvh:translateElementProperty(element: element, property: 'label')}</label>
+                <f:render section="Element" arguments="{_all}" />
+            </div>
+        </f:else>
+    </f:if>
+</f:form.validationResults>
+
+<f:section name="Element">
+    <f:format.raw>{elementContent}</f:format.raw>
+    <f:if condition="{validationResults.flattenedErrors} && {renderFieldset} != 1">
+        <p id="{element.uniqueIdentifier}-errors" class="status err" role="alert"><f:for each="{validationResults.errors}" as="error" iteration="e">{formvh:translateElementError(element: element, error: error)}<f:if condition="{e.isLast}"><f:else> </f:else></f:if></f:for></p>
+    </f:if>
+    <f:if condition="{element.properties.elementDescription}">
+        <p id="{element.uniqueIdentifier}-desc" class="hint">{formvh:translateElementProperty(element: element, property: 'elementDescription')}</p>
+    </f:if>
+</f:section>
+</html>

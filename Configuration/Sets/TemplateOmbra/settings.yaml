@@ -1,0 +1,36 @@
+# Brand defaults of the fictional restaurant (contract §2: fictional names, a drama-range phone,
+# @example.com, an invented town). The street is the template's own; upstream's real phone and
+# e-mail are not used (Build/Templates/ombra/mapping.yaml, identity scrub). Editors may change
+# these in the site settings; content text lives in the database.
+webconTemplates:
+  theme:
+    name: Ombra
+    slug: ombra
+  # boot.js modules (Documentation/Developer/JavaScript.md): reveal on scroll (upstream's .reveal
+  # rise, armed only with motion allowed) and Ombra/header (upstream's is-scrolled bar, closing the
+  # native <details> menu after a link, on a click outside, when the focus leaves it and on Escape).
+  jsModules: 'reveal Ombra/header'
+  brand:
+    name: Ombra
+    tagline: 'Tasting counter'
+    description: 'A counter for twelve, behind an unmarked door in the old quarter.'
+    email: house@example.com
+    phone: '+44 20 7946 0140'
+    address: "No. 14 Vico dei Fonditori\nOld quarter, Valcenere"
+    hours: "Wed – Sat\n19:30 and 21:45\nClosed Sun, Mon, Tue"
+    founded: '2014'
+  social:
+    instagram: 'https://www.instagram.com/'
+    journal: 'https://substack.com/'
+    spotify: 'https://open.spotify.com/'
+  navigation:
+    # Spare uids of the Ombra block (Resources/Private/Data/Sites/ombra.json):
+    # 7013 Reserve, 7014 Menu, 7015 Chef, 7016 Sala, 7017 Image credits.
+    ctaPage: 7013
+    footerPages: '7014,7015,7016,7013,7017'
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Ombra/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Ombra/Form/Partials/'
+  translation:
+    translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/ombra.xlf'

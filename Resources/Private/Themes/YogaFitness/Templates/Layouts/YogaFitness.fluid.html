@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page shell of the Yoga Fitness theme (PAGEVIEW paths.10, contract §11): theme CSS and the shared
+    JS loader, skip link, upstream's SVG sprite, the header over the photo band every page opens
+    with, one main landmark, the footer. Brand, social and navigation settings come from the site
+    object ({settings} of PAGEVIEW keep only the first line of multi-line values).
+    The header's Schedule button scrolls to this page's timetable when it has one (a schedule tab
+    element, upstream's #schedule), else it opens home's; the bag opens the memberships page
+    (navigation.ctaPage), marked as current there.
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-yoga-fitness" href="EXT:webcon_templates/Resources/Public/Themes/YogaFitness/Css/theme.css" />
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+<f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+<f:variable name="ctaUid" value="{site.settings.all.webconTemplates.navigation.ctaPage}" />
+<f:variable name="homeLink"><f:uri.page pageUid="{site.rootPageId}" /></f:variable>
+<f:variable name="homeTitle" value="{breadcrumb.0.title}" />
+<f:variable name="scheduleHere"><f:for each="{content.main}" as="element"><f:if condition="{element.recordType} == 'webcon_templates_tabs' && {element.layout} == 12">1</f:if></f:for></f:variable>
+<f:variable name="scheduleLink"><f:if condition="{scheduleHere}"><f:then>#schedule</f:then><f:else>{homeLink}#schedule</f:else></f:if></f:variable>
+<f:variable name="passesLink"><f:if condition="{ctaUid}"><f:uri.page pageUid="{ctaUid}" /></f:if></f:variable>
+<f:variable name="homeCurrent" value="{f:if(condition: '{page.id} == {site.rootPageId}', then: 1, else: 0)}" />
+<f:variable name="passesCurrent" value="{f:if(condition: '{ctaUid} && {ctaUid} == {page.id}', then: 1, else: 0)}" />
+<a class="skip-link" href="#main-content">{f:translate(key: 'skip.link', domain: 'webcon_templates.themes.yoga_fitness')}</a>
+<yogafitness:organism.sprite />
+<yogafitness:organism.siteHeader homeLink="{homeLink}" homeTitle="{homeTitle}" homeCurrent="{homeCurrent}" brand="{brand}" menu="{mainMenu}" scheduleLink="{scheduleLink}" passesLink="{passesLink}" passesCurrent="{passesCurrent}" />
+<main id="main-content">
+    <f:render section="Main" />
+</main>
+<yogafitness:organism.siteFooter homeLink="{homeLink}" brand="{brand}" social="{site.settings.all.webconTemplates.social}" footerMenu="{footerMenu}" classes="{yogaClasses}" extraMenu="{rootPages}" legalMenu="{legalMenu}" />
+</html>

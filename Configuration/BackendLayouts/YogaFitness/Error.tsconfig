@@ -1,0 +1,16 @@
+# Backend layout WebconYogaFitnessError (Architecture.md §11): the 404 page, one column "main" (colPos 0) with the
+# full-screen "Off the Mat" band.
+# Imported only by the "Template: Yoga Fitness" set (Configuration/Sets/TemplateYogaFitness/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconYogaFitnessError {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/yoga_fitness.xlf:backendLayout.error
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/yoga_fitness.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

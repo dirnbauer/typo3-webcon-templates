@@ -37,7 +37,7 @@
       "type": ["string", "integer", "number", "boolean"]
     },
     "fields": {
-      "description": "Column => value. Columns must exist in the table's TCA. Strings may hold link placeholders: {{page:<key>}}, {{uid:<n>}}, {{site:<identifier>}} (all become t3://page?uid=…) and {{record:<pageKey>/<recordKey>}} (the bare uid of a seeded record).",
+      "description": "Column => value. Columns must exist in the table's TCA. Strings may hold link placeholders: {{page:<key>}}, {{uid:<n>}}, {{site:<identifier>}} (all become t3://page?uid=…) and {{record:<pageKey>/<recordKey>}} (the bare uid of a seeded record), {{pageuid:<key>}} (the bare uid of a page of this site, for page relations such as posts `pages`).",
       "type": "object",
       "propertyNames": { "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$", "maxLength": 64 },
       "additionalProperties": { "$ref": "#/$defs/scalar" }

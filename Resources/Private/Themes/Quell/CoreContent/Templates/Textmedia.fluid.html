@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Text with its media in the wide column. With 3 or more columns (imagecols) the media become a
+    grid of small captioned thumbnails (the image credits page; the caption under the photo, small
+    and dim, because it is long); otherwise the photos follow the text with their corner captions.
+</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <div class="essay-main">
+        <f:if condition="{record.bodytext}"><div class="essay-body essay-body--plain">{record -> f:render.text(field: 'bodytext')}</div></f:if>
+        <f:if condition="{record.assets}">
+            <f:if condition="{record.imagecols} >= 3">
+                <f:then><ul class="thumbs" role="list"><f:for each="{record.assets}" as="file"><li><figure><quell:atom.photo image="{file}" tag="div" maxWidth="640" sizes="(min-width: 861px) 16vw, 45vw" /><f:if condition="{file.description}"><figcaption class="small dim">{file.description}</figcaption></f:if></figure></li></f:for></ul></f:then>
+                <f:else><div class="essay-figs"><f:for each="{record.assets}" as="file"><quell:atom.photo image="{file}" reveal="{true}" maxWidth="1600" sizes="(min-width: 861px) 64vw, 92vw" /></f:for></div></f:else>
+            </f:if>
+        </f:if>
+    </div>
+</f:section>
+</html>

@@ -1,0 +1,138 @@
+# Quell's "Start a project" form (upstream: the Formgong form in section#contact), rebuilt as an
+# EXT:form definition per Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; Quell markup comes from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/Quell/Form/), the class names below are upstream's (.field, .full,
+#     .chips) so the template CSS styles the form as it is: ruled fields with large type, pill chips
+#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - the radios keep upstream's values, so /contact#project=Lecture%20or%20visit (JS module
+#     "topic"; a fragment, so no cHash) preselects the lecture chip
+identifier: quellProject
+label: 'Quell: start a project'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: Send
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Your message is with the studio, {name}. This is a demo site, so nothing was sent or stored; a real studio would reply within three working days.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Quell/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: project-page
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: Name
+        properties:
+          containerClassAttribute: field
+          fluidAdditionalAttributes:
+            placeholder: 'Your name'
+            autocomplete: name
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: Email
+        properties:
+          containerClassAttribute: field
+          fluidAdditionalAttributes:
+            placeholder: 'you@example.com'
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: project
+        type: RadioButton
+        label: 'What are you building?'
+        defaultValue: House
+        properties:
+          containerClassAttribute: 'field full'
+          options:
+            House: 'A house'
+            'Public building': 'A public building'
+            'Structure for another architect': 'A structure for another architect'
+            'Lecture or visit': 'A lecture or a visit'
+      -
+        identifier: location
+        type: Text
+        label: Where
+        properties:
+          containerClassAttribute: field
+          fluidAdditionalAttributes:
+            placeholder: 'Town, country'
+            autocomplete: address-level2
+            maxlength: 120
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 120
+      -
+        identifier: timing
+        type: Text
+        label: When
+        properties:
+          containerClassAttribute: field
+          fluidAdditionalAttributes:
+            placeholder: 'Spring 2027'
+            maxlength: 80
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 80
+      -
+        identifier: message
+        type: Textarea
+        label: 'The project'
+        properties:
+          containerClassAttribute: 'field full'
+          fluidAdditionalAttributes:
+            placeholder: 'The site, the size, the budget, and what worries you'
+            required: required
+            maxlength: 4000
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 4000
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: credit
+          text: 'Demo form: nothing you enter here is sent or stored.'

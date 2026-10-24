@@ -99,6 +99,12 @@ labels:
   footer.disclaimer: {source: 'A fictional studio: names, reviews and prices are examples.'}
   footer.copyright: {source: '© {year} {siteName}', note: 'ICU: year and siteName are named arguments.'}
   error.code: {source: '404', note: 'Oversized numeral on the error page (decorative, aria-hidden).'}
+  treatments.more: {source: 'In detail', note: 'Link to a treatment''s own page when the item has a link but no link label.'}
+  journal.by: {source: 'By {author}', note: 'ICU: author is a named argument (meta line of a journal card).'}
+  journal.author: {source: 'Written by', note: 'Fact label in the head of a journal article.'}
+  journal.published: {source: 'Published', note: 'Fact label before the date of a journal article.'}
+  journal.read: {source: 'Read the article', note: 'Link text under the newest article of the journal listing.'}
+  faq.topics: {source: 'Topics', note: 'Label of the topic index beside a grouped question list.'}
   # Backend wording (theme set page.tsconfig and backend layouts).
   wizard.group: {source: 'Odera'}
   ctype.hero: {source: 'Opening (photo or page title)'}
@@ -110,12 +116,18 @@ labels:
   ctype.testimonials: {source: 'Patient reviews'}
   ctype.faq: {source: 'Questions'}
   ctype.contact: {source: 'Booking'}
+  ctype.pricing: {source: 'Fee table'}
+  ctype.posts: {source: 'Journal and related pages'}
   variant.hero.10: {source: 'Studio opening: headline across the photo seam'}
   variant.hero.14: {source: 'Page title band'}
   variant.statement.10: {source: 'Approach: sentence with an image pill'}
   variant.itemlist.11: {source: 'Treatments with facts and booking links'}
   variant.banner.10: {source: 'Lounge photo, statement below'}
   variant.cards.10: {source: 'Visit steps: framed cards'}
+  variant.cards.11: {source: 'Numbered steps in a row'}
+  variant.pricing.10: {source: 'Fee table: groups with price rows'}
+  variant.posts.15: {source: 'Journal: the newest article large, then the rest'}
+  variant.posts.16: {source: 'Related pages: a row of cards'}
   variant.team.10: {source: 'Black-and-white portraits'}
   variant.testimonials.10: {source: 'Ultramarine review band'}
   variant.faq.10: {source: 'Question list'}
@@ -127,6 +139,7 @@ labels:
   backendLayout.home: {source: 'Odera: home (one-pager)'}
   backendLayout.page: {source: 'Odera: inner page'}
   backendLayout.error: {source: 'Odera: error page'}
+  backendLayout.article: {source: 'Odera: journal article'}
   backendLayout.main: {source: 'Main content'}
 
 sections:
@@ -187,6 +200,9 @@ sections:
         accent: 'h3.tx-title > em'                                      # Porcelain (italic)
         title: 'h3.tx-title > span.ln'                                  # Veneers (roman)
         text: '.tx-body > p.lead'
+        # Each treatment's own page (beyond upstream's one-pager), keyed by upstream's title ids.
+        link: {select: 'h3.tx-title', attr: id, map: {tx-1: '{{page:veneers}}', tx-2: '{{page:implants}}', tx-3: '{{page:aligners}}', tx-4: '{{page:whitening}}', tx-5: '{{page:hygiene}}'}}
+        link_label: {select: 'h3.tx-title', attr: id, map: {tx-1: 'Veneers in detail', tx-2: 'Implants in detail', tx-3: 'Aligners in detail', tx-4: 'Whitening in detail', tx-5: 'Hygiene in detail'}}
       files:
         image: '.tx-media img'
       facts:
@@ -315,11 +331,16 @@ sections:
 # 14 = the page's h1) whose facts are new, then the home section the page is about, then copy
 # home does not have, and every page ends with a next step (the booking form or a closing band
 # with a Book button). Book, Treatments, Your visit, Team and Image credits use the block's spare
-# uids (root+3 … root+7) so the theme set can name them in settings.yaml (header button =
-# navigation.ctaPage, footer list = navigation.footerPages). "Reviews" and "FAQ" are link pages
-# (doktype 3) to the one-pager's sections, so the header has upstream's five entries.
+# uids (root+3 … root+7): the header button is navigation.ctaPage. Beyond upstream, the site has a
+# page per treatment (below Treatments), Prices, New patients, the studio's story, a journal with
+# articles (backend layout WebconOderaArticle: the head comes from the page properties) and the
+# full FAQ, so the header lists Treatments, Prices, Your visit, Studio, Journal and FAQ; Team, New
+# patients and Image credits are hidden from it and listed in the footer, which shows every page
+# below the root (setup.typoscript). Generated pictures (image-prompts.json) ship as assets.yaml
+# `derived/` files and are referenced by their fixture path.
 # One label per intent: every link to the booking form says "Book a visit"; only upstream's
-# treatments CTA keeps "Book a consultation" (the form's default topic).
+# treatments CTA keeps "Book a consultation" (the form's default topic). Closing bands carry the
+# booking topic as a fragment (#topic=…), never as a query parameter.
 pages:
   - key: home
     route: /
@@ -329,13 +350,22 @@ pages:
     backendLayout: WebconOderaHome
     backendLayoutNextLevel: WebconOderaPage
     description: {select: 'meta[name="description"]', attr: content}
-    content: [hero, approach, treatments, banner, visit, team, reviews, faq, book]
+    content:
+      - hero
+      - approach
+      - treatments
+      - banner
+      - visit
+      - team
+      - reviews
+      - {section: faq, key: faq, as: {fields: {cta_label: All questions, cta_link: '{{page:faq}}'}}}
+      - book
     children:
       - key: treatments
         uid: 7004
         title: Treatments
         slug: /treatments
-        description: Veneers, implants, clear aligners, whitening and hygiene at Odera, what every price includes, and answers to the questions people ask before they decide.
+        description: Veneers, implants, clear aligners, whitening and hygiene at Odera, where to start, and answers to the questions people ask before they decide.
         content:
           - key: page-hero
             ctype: webcon_templates_hero
@@ -358,16 +388,16 @@ pages:
                 - {fields: {label: Quotes, value: 'Written, itemised'}}
                 - {fields: {label: Ceramics, value: Shaded by hand}}
           - {section: treatments, key: treatments, as: {fields: {cta_link: '{{page:treatments}}#book'}}}
-          - key: included
+          - key: which
             ctype: textmedia
             header_layout: 2
             fields:
-              header: 'What every *price* includes'
-              subheader: The prices above are where treatment starts. These are already part of them, whichever treatment you choose.
-              bodytext: '<ul><li><strong>A plan you can see</strong>A 3D design on screen and, for veneers, a trial smile you wear before any tooth is prepared.</li><li><strong>Temporary teeth and trays</strong>Nobody leaves without front teeth. Temporaries, starter aligners and whitening trays are in the price.</li><li><strong>No extras on the day</strong>Anaesthetic, x-rays and the lab work are part of the quote. If something changes, you get a new quote before we go on.</li><li><strong>Two check-ups</strong>At two weeks and at six months, to adjust the bite and polish the edges.</li><li><strong>Five-year warranty</strong>On veneers, crowns and implant crowns, as long as you keep your hygiene visits.</li></ul>'
+              header: 'Where to *start*'
+              subheader: Most people come with a feeling about their smile, not the name of a treatment. This is how the feeling usually maps.
+              bodytext: '<ul><li><strong>Chipped, worn or uneven front teeth</strong><a href="{{page:veneers}}">Porcelain veneers</a>, or composite bonding when the change is small.</li><li><strong>A missing tooth, or one that cannot be saved</strong>A <a href="{{page:implants}}">dental implant</a>, or a bridge when the teeth beside the gap need crowns anyway.</li><li><strong>Crowded, crooked or spaced teeth</strong><a href="{{page:aligners}}">Clear aligners</a>, often before any veneer is considered.</li><li><strong>Teeth that have yellowed</strong><a href="{{page:whitening}}">Whitening</a>, before new porcelain is matched to them.</li><li><strong>Gums that bleed, or simply time for a clean</strong>A <a href="{{page:hygiene}}">hygiene visit</a>. Most plans start here.</li></ul><p>Every fee, and what it includes, is on the <a href="{{page:prices}}">prices page</a>.</p>'
             files:
               assets:
-                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp', alt: 'Shade tabs and a pencil smile sketch prepared for a treatment plan', description: 'Every smile starts as a pencil sketch and a row of shade tabs.'}
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp', alt: 'Shade tabs and a pencil smile sketch prepared for a treatment plan', description: 'Every plan starts as a pencil sketch and a row of shade tabs.'}
           - key: treatment-faq
             ctype: webcon_templates_faq
             layout: 10
@@ -384,11 +414,751 @@ pages:
                 - {fields: {title: 'Does whitening make teeth sensitive?', content: '<p>Some people feel a short, sharp sensitivity for a day or two. We check for exposed roots and old fillings first, protect the gums in the studio and adjust the gel for home trays.</p>'}}
                 - {fields: {title: 'I brush well. Do I still need a hygiene visit?', content: '<p>A brush reaches about two thirds of each tooth. The hygiene visit cleans the rest, checks the gums and finds small problems while they are still small. Twice a year is enough for most people.</p>'}}
           - book
+        children:
+          - key: veneers
+            title: Porcelain veneers
+            navTitle: Veneers
+            slug: /treatments/porcelain-veneers
+            description: 'Porcelain veneers at Odera: who they suit, the three visits from trial smile to fit, what they cost, how to look after them and the questions people ask.'
+            subtitle: '3 visits · 4–6 weeks'
+            abstract: Thin porcelain for colour, shape and small gaps, designed on your scan and worn as a trial smile before anything is final.
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-veneers-12cdfb55.webp', alt: 'A ceramist paints a thin porcelain veneer with a fine brush beside a plaster model of front teeth'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Treatments
+                  header: 'Porcelain|*veneers*'
+                  lead: For teeth that are chipped, worn, stained deep inside or slightly uneven. Thin porcelain, designed on your scan, shaded by hand and bonded to the front of each tooth.
+                  badge_text: 'Porcelain veneers|Trial smile first'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-veneers-12cdfb55.webp', alt: 'A ceramist paints a thin porcelain veneer with a fine brush beside a plaster model of front teeth'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Visits, value: '3'}}
+                    - {fields: {label: Time, value: 4–6 weeks}}
+                    - {fields: {label: From, value: '$1,450 per tooth'}}
+                    - {fields: {label: Lasts, value: 10–15 years}}
+              - key: what
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: 'What a veneer *is*'
+                  subheader: A shell of porcelain about as thick as a contact lens, made for one tooth and bonded to its front.
+                  bodytext: '<p>A veneer changes what you see of a tooth: its colour, its length, its edge and a small gap beside it. The tooth underneath stays your own. To make room for the porcelain we usually smooth away about half a millimetre of enamel, and the trial smile shows you exactly where.</p><p>Not every smile needs porcelain. When the change is small, composite bonding does the same job without touching the enamel, and we will tell you so.</p><h3>Who veneers suit</h3><ul><li><strong>Chipped or worn edges</strong>Front teeth that have shortened over the years or broken at a corner.</li><li><strong>Stains whitening cannot reach</strong>Colour deep inside a tooth, from an old root treatment or from medicines in childhood.</li><li><strong>Small gaps and uneven shapes</strong>When the teeth stand in the right place and only their shape does not suit you. Crooked teeth are a job for aligners first.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-veneers-97512de9.webp', alt: 'Porcelain veneers and shade tabs on a travertine tray', description: 'Each veneer is matched against shade tabs in daylight.'}
+              - key: steps
+                ctype: webcon_templates_cards
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: How it works
+                  header: 'Three visits,|*one trial*'
+                  lead: Four to six weeks after the consultation and scan, with time between the visits to live with the plan.
+                collections:
+                  webcon_items:
+                    - fields: {kicker: '01', title: 'The *trial smile*', text: 'We design the new edges on your scan and copy them onto your own teeth in a soft resin. Wear it home for a day: too long, too white, too even, now is the time to say so.'}
+                      collections: {facts: [{fields: {label: Length, value: 45 minutes}}, {fields: {label: Fee, value: Included}}]}
+                    - fields: {kicker: '02', title: 'Preparation', text: 'Under local anaesthetic we smooth a thin layer of enamel and scan the teeth again. You leave with temporary veneers shaped like the trial.'}
+                      collections: {facts: [{fields: {label: Length, value: 2 hours}}, {fields: {label: You leave with, value: Temporary veneers}}]}
+                    - fields: {kicker: '03', title: 'The *fit*', text: 'Two weeks later each veneer is tried in with water first, so you see the shade before anything is bonded. Then it is set, polished and the bite checked.'}
+                      collections: {facts: [{fields: {label: Length, value: 2 hours}}, {fields: {label: Check-up, value: Two weeks later}}]}
+              - key: fees
+                ctype: webcon_templates_pricing
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Time and price
+                  header: 'What veneers|*cost*'
+                  lead: Six upper front teeth, the most common case, come to between $8,700 and $11,400 with the trial smile and the temporaries included.
+                  note: Fees from 1 September 2026, in US dollars, tax included.
+                collections:
+                  webcon_items:
+                    - fields: {title: 'Veneer *fees*', text: 'Prices per tooth. Your written quote names one price for each tooth before anything is done.', link_label: All prices, link: '{{page:prices}}'}
+                      collections:
+                        features:
+                          - {fields: {label: Porcelain veneer, value: '$1,450 – $1,900', detail: per tooth}}
+                          - {fields: {label: Trial smile, value: Included, detail: with every veneer plan}}
+                          - {fields: {label: Composite bonding, value: '$380 – $520', detail: 'per tooth, no preparation'}}
+                          - {fields: {label: Gum contouring, value: '$240', detail: per tooth}}
+                          - {fields: {label: Night guard, value: Included, detail: if you grind your teeth}}
+              - key: care
+                ctype: text
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: 'Looking after|*them*'
+                  subheader: Porcelain does not stain, but the edges and the gum line around it need the same care as your own teeth.
+                  bodytext: '<ul><li><strong>The first two days</strong>Teeth can feel sensitive to cold while the bite settles. Tell us if one tooth meets before the others.</li><li><strong>Every day</strong>A soft brush, an ordinary fluoride paste and floss or small brushes along each edge.</li><li><strong>At night</strong>If you grind your teeth, wear the thin night guard we make with your veneers.</li><li><strong>Twice a year</strong>A hygiene visit, where every edge is checked and polished. The five-year warranty assumes these visits.</li></ul>'
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Veneer questions
+                  header: 'Asked|*often*'
+                  lead: 'Hana’s longer guide to living with veneers is in the journal.'
+                  cta_label: Looking after veneers
+                  cta_link: '{{page:journal-veneer-care}}'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Does the preparation hurt?', content: '<p>It is done under local anaesthetic and feels much like a filling. Afterwards most people take nothing stronger than ibuprofen, if anything at all.</p>'}}
+                    - {fields: {title: 'Can I choose the shade?', content: '<p>Yes, within reason. We look at the shade on the trial smile in daylight by the window, and we advise against a white that would not suit your skin or eyes.</p>'}}
+                    - {fields: {title: 'How many veneers will I need?', content: '<p>As many as show when you smile broadly, often six or eight upper teeth. A single veneer is possible but the hardest to match, and we tell you honestly how close it will get.</p>'}}
+                    - {fields: {title: 'Can veneers be whitened later?', content: '<p>No. Porcelain keeps the shade it was made in. If you would like whiter teeth overall, whiten first and we match the veneers to the new colour.</p>'}}
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'Before you *decide*'
+                  pages: '{{pageuid:journal-trial-smile}},{{pageuid:whitening}},{{pageuid:journal-veneer-care}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'Talk about|*veneers*'
+                  lead: Book a consultation about veneers. We scan, take photos and tell you honestly whether porcelain, bonding or nothing at all is the right answer.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Veneers'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: First visit, value: '60 minutes · $95'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+          - key: implants
+            title: Dental implants
+            navTitle: Implants
+            slug: /treatments/dental-implants
+            description: 'Dental implants at Odera: who they suit, how a 3D plan keeps the surgery short, the steps from scan to crown, what they cost and how to look after them.'
+            subtitle: '4–5 visits · 3–6 months'
+            abstract: A root of titanium or ceramic and a crown shaped by hand, planned on a 3D scan so the surgery itself is short.
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-implants-555f95e7.webp', alt: 'A planning desk with a 3D jaw scan on screen, a plaster model, a surgical guide and a ceramic crown'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Treatments
+                  header: 'Dental|*implants*'
+                  lead: For a missing tooth, or one that cannot be saved. A small root of titanium or ceramic heals into the bone and carries a crown made for that gap alone.
+                  badge_text: 'Dental implants|Planned on a 3D scan'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-implants-555f95e7.webp', alt: 'A planning desk with a 3D jaw scan on screen, a plaster model, a surgical guide and a ceramic crown'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Visits, value: 4–5}}
+                    - {fields: {label: Time, value: 3–6 months}}
+                    - {fields: {label: From, value: '$3,900 with crown'}}
+                    - {fields: {label: Surgery, value: About one hour}}
+              - key: what
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: 'What an implant *is*'
+                  subheader: 'Three parts: a root in the bone, a short connector and the crown you see.'
+                  bodytext: '<p>An implant replaces the root of a tooth, so the new crown stands on its own and the teeth beside it are left alone. Titanium has forty years of evidence behind it; ceramic suits people who prefer no metal, with a little less freedom in where it can go.</p><p>Every implant goes where the scan shows the most bone. Its position is fixed on screen before the day of surgery and carried into the mouth by a printed guide, which is why the surgery itself is short.</p><h3>Who implants suit</h3><ul><li><strong>One missing tooth</strong>Lost recently or years ago, with healthy teeth on either side.</li><li><strong>A tooth that cannot be saved</strong>Cracked to the root, or failing after a root treatment.</li><li><strong>Several missing teeth</strong>Two implants can carry a bridge of three teeth, so not every gap needs its own.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-implants-4b3e963f.webp', alt: 'A dentist shows a ceramic crown model to a patient', description: 'The crown is explained with a model in the hand, not a diagram.'}
+              - key: steps
+                ctype: webcon_templates_cards
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: How it works
+                  header: 'Planned on screen,|*placed* in an hour'
+                  lead: Three to six months from the scan to the final crown. You never leave the studio with a gap.
+                collections:
+                  webcon_items:
+                    - fields: {kicker: '01', title: 'Scan and *plan*', text: 'A 3D x-ray shows the bone and the nerve. We place the implant on screen, check the crown it will carry and print a guide that fits over your teeth.'}
+                      collections: {facts: [{fields: {label: Length, value: 45 minutes}}]}
+                    - fields: {kicker: '02', title: 'Surgery', text: 'Under local anaesthetic, with light sedation if you like. The guide sets the position, so it takes about an hour, and a temporary tooth goes in the same day.'}
+                      collections: {facts: [{fields: {label: Length, value: 1–1.5 hours}}, {fields: {label: Back to work, value: The next day}}]}
+                    - fields: {kicker: '03', title: 'Healing', text: 'Two to four months while the bone grows onto the implant. We look at it twice and adjust the temporary tooth when it needs it.'}
+                      collections: {facts: [{fields: {label: Checks, value: Two short visits}}]}
+                    - fields: {kicker: '04', title: 'The *crown*', text: 'A scan of the healed implant, a crown shaded by hand to match its neighbours, and a fit that takes less than an hour.'}
+                      collections: {facts: [{fields: {label: Length, value: 45 minutes}}, {fields: {label: Warranty, value: Five years}}]}
+              - key: fees
+                ctype: webcon_templates_pricing
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Time and price
+                  header: 'What implants|*cost*'
+                  lead: One implant with its crown usually comes to $3,900 to $4,600. Bone grafting is quoted only when the scan shows it is needed.
+                  note: Fees from 1 September 2026, in US dollars, tax included.
+                collections:
+                  webcon_items:
+                    - fields: {title: 'Implant *fees*', text: 'Each price includes the 3D x-ray, the printed guide, the temporary tooth and every check-up while it heals.', link_label: All prices, link: '{{page:prices}}'}
+                      collections:
+                        features:
+                          - {fields: {label: Single implant with crown, value: '$3,900 – $4,600', detail: titanium or ceramic}}
+                          - {fields: {label: 'Implant bridge, three teeth', value: '$8,200 – $9,400', detail: on two implants}}
+                          - {fields: {label: Bone grafting, value: '$650 – $1,400', detail: only when needed}}
+                          - {fields: {label: Same-day temporary tooth, value: Included, detail: worn while it heals}}
+                          - {fields: {label: Light sedation, value: '$290', detail: for the surgery}}
+              - key: care
+                ctype: text
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: 'After|*surgery*'
+                  subheader: Most people are back at work the next day. These first weeks decide how well the implant heals.
+                  bodytext: '<ul><li><strong>The first day</strong>Cool the cheek, eat soft food on the other side, and skip hot drinks and rinsing.</li><li><strong>The first week</strong>Rinse gently with salt water after meals. Mild swelling peaks on day two and is gone by day five.</li><li><strong>While it heals</strong>Do not bite on the temporary tooth: it is there to look right, not to chew.</li><li><strong>For good</strong>Clean around the crown like a natural tooth and keep two hygiene visits a year. Gum disease is the main reason an implant fails.</li></ul>'
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Implant questions
+                  header: 'Asked|*often*'
+                  lead: Dr. Antal compares implants and bridges in the journal.
+                  cta_label: Implant or bridge?
+                  cta_link: '{{page:journal-implant-bridge}}'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Am I too old for an implant?', content: '<p>Age matters less than bone and health. We place implants for people in their eighties; what we check is the scan, your medicines and how well your gums heal.</p>'}}
+                    - {fields: {title: 'Is the surgery painful?', content: '<p>You feel pressure, not pain. Afterwards it is usually less sore than having a tooth out, and two days of ibuprofen is enough for most people.</p>'}}
+                    - {fields: {title: 'Titanium or ceramic?', content: '<p>Titanium for most cases: it has the longest record and the most options. Ceramic if you prefer no metal and the bone allows it. Both cost the same.</p>'}}
+                    - {fields: {title: 'What if I smoke?', content: '<p>Implants heal more slowly and fail more often in smokers. We still place them, and we ask you to stop for two weeks around the surgery.</p>'}}
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'Before you *decide*'
+                  pages: '{{pageuid:journal-implant-bridge}},{{pageuid:journal-3d-scan}},{{pageuid:hygiene}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'Talk about|*implants*'
+                  lead: Book a consultation about an implant. Dr. Antal looks at the scan with you and explains whether an implant, a bridge or waiting is the better choice.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Implants'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: First visit, value: '60 minutes · $95'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+          - key: aligners
+            title: Clear aligners
+            navTitle: Aligners
+            slug: /treatments/clear-aligners
+            description: 'Clear aligners at Odera: how the trays move teeth, who they suit, the steps from preview to retainers, what they cost and how to live with them.'
+            subtitle: 'Check-ins every 8 weeks · 6–18 months'
+            abstract: Near-invisible trays that move teeth in small steps. You see the planned movement on screen before you decide.
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-aligners-a9c5e324.webp', alt: 'A clear aligner in an open blue case on a linen napkin beside a cup of coffee'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Treatments
+                  header: 'Clear|*aligners*'
+                  lead: For crowded, crooked or spaced teeth in adults. A series of thin clear trays, each one a small step, worn about 22 hours a day.
+                  badge_text: 'Clear aligners|Movement shown first'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-aligners-a9c5e324.webp', alt: 'A clear aligner in an open blue case on a linen napkin beside a cup of coffee'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Check-ins, value: Every 8 weeks}}
+                    - {fields: {label: Time, value: 6–18 months}}
+                    - {fields: {label: From, value: '$4,200'}}
+                    - {fields: {label: Wear, value: 22 hours a day}}
+              - key: what
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: 'How aligners *work*'
+                  subheader: Each tray is shaped a fraction of a millimetre ahead of your teeth. Wear it, and the teeth follow.
+                  bodytext: '<p>We scan your teeth and plan the whole movement on screen, tray by tray, before you commit to anything. You see the start, the finish and every step between, and you can ask for a different finish. Each tray is worn for one to two weeks before you change to the next.</p><p>Small tooth-coloured bumps are bonded to a few teeth to give the trays something to hold. They come off at the end and leave no mark.</p><h3>Who aligners suit</h3><ul><li><strong>Crowding</strong>Teeth that overlap a little or a lot, often more so from the late twenties.</li><li><strong>Gaps</strong>Spaces between front teeth, as long as the gums are healthy.</li><li><strong>Teeth that moved back</strong>After braces as a teenager and years without a retainer.</li><li><strong>Before veneers</strong>Moving the teeth first often means fewer veneers, or none.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-aligners-aedf1253.webp', alt: 'A young man holds up a clear aligner and smiles', description: 'The trays come out to eat and go back in to work.'}
+              - key: steps
+                ctype: webcon_templates_cards
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: How it works
+                  header: 'Seen on screen,|*worn* at home'
+                  lead: Six to eighteen months, with a short check-in every eight weeks and new trays you change at home.
+                collections:
+                  webcon_items:
+                    - fields: {kicker: '01', title: 'Scan and *preview*', text: 'A 3D scan and a simulation of the whole movement. You take the preview home and decide in your own time.'}
+                      collections: {facts: [{fields: {label: Length, value: 60 minutes}}]}
+                    - fields: {kicker: '02', title: 'Fitting', text: 'We bond the small attachments, fit the first trays and show you how to put them in and take them out.'}
+                      collections: {facts: [{fields: {label: Length, value: 45 minutes}}, {fields: {label: You leave with, value: The first three trays}}]}
+                    - fields: {kicker: '03', title: 'Check-ins', text: 'Every eight weeks we compare your teeth with the plan, hand over the next trays and adjust when a tooth lags behind.'}
+                      collections: {facts: [{fields: {label: Length, value: 20 minutes}}]}
+                    - fields: {kicker: '04', title: 'Retainers', text: 'The attachments come off, the teeth are polished, and clear retainers for the night keep the result where it is.'}
+                      collections: {facts: [{fields: {label: Retainers, value: Included}}]}
+              - key: fees
+                ctype: webcon_templates_pricing
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Time and price
+                  header: 'What aligners|*cost*'
+                  lead: Most adult cases come to $4,200 to $6,400, depending on how far the teeth move. A second round of trays is included if a tooth needs it.
+                  note: Fees from 1 September 2026, in US dollars, tax included.
+                collections:
+                  webcon_items:
+                    - fields: {title: 'Aligner *fees*', text: 'Every price includes the scan, the simulation, all trays, the check-ins and the first pair of retainers.', link_label: All prices, link: '{{page:prices}}'}
+                      collections:
+                        features:
+                          - {fields: {label: Full aligner treatment, value: '$4,200 – $6,400', detail: 6–18 months}}
+                          - {fields: {label: Short touch-up course, value: '$2,300', detail: 'up to 6 months, front teeth'}}
+                          - {fields: {label: Replacement retainers, value: '$320', detail: a pair}}
+                          - {fields: {label: A lost tray, value: '$60', detail: each}}
+              - key: care
+                ctype: text
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: 'Living with|*trays*'
+                  subheader: Aligners only work while they are in. These habits make 22 hours a day easy.
+                  bodytext: '<ul><li><strong>Meals</strong>Take the trays out for food and anything but water. Brush, or at least rinse, before they go back in.</li><li><strong>Cleaning</strong>Rinse the trays in cool water and brush them gently once a day. Hot water bends them.</li><li><strong>The case</strong>Trays get lost in napkins. Keep the case in your pocket and the trays in the case.</li><li><strong>After treatment</strong>Wear the retainers every night for the first year, then most nights for good.</li></ul>'
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Aligner questions
+                  header: 'Asked|*often*'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Will people notice?', content: '<p>Mostly not. The trays are clear and thin; up close, people see a slight shine on the teeth. The attachments are tooth-coloured.</p>'}}
+                    - {fields: {title: 'Will they change how I speak?', content: '<p>For a day or two, a slight lisp on s sounds. It goes as soon as the tongue is used to the trays.</p>'}}
+                    - {fields: {title: 'What if I forget to wear them?', content: '<p>A missed afternoon does not matter. Missed days do: the next tray stops fitting. Tell us at the check-in and we adjust the plan.</p>'}}
+                    - {fields: {title: 'Can I have aligners with crowns or veneers?', content: '<p>Yes. The attachments bond to porcelain too, and we plan the movement around existing crowns.</p>'}}
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'Before you *decide*'
+                  pages: '{{pageuid:journal-3d-scan}},{{pageuid:veneers}},{{pageuid:journal-trial-smile}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'Talk about|*aligners*'
+                  lead: Book a consultation about aligners. We scan your teeth and show you the movement on screen before you decide anything.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Aligners'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: First visit, value: '60 minutes · $95'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+          - key: whitening
+            title: Gentle whitening
+            navTitle: Whitening
+            slug: /treatments/whitening
+            description: 'Whitening at Odera: home trays or one studio session, who it suits, what it costs and how to keep the new shade.'
+            subtitle: '1–2 visits · 1–3 weeks'
+            abstract: Custom trays for home, or one session in the studio, with the gums protected and sensitivity checked before and after.
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-whitening-3f478c4c.webp', alt: 'Clear whitening trays in a small blue case beside a round brass mirror on a stone ledge'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Treatments
+                  header: 'Gentle|*whitening*'
+                  lead: For teeth that have yellowed with time, coffee or tea. Your own enamel a few shades lighter, without the chalky white that looks applied.
+                  badge_text: 'Gentle whitening|Shade checked first'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-whitening-3f478c4c.webp', alt: 'Clear whitening trays in a small blue case beside a round brass mirror on a stone ledge'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Visits, value: 1–2}}
+                    - {fields: {label: Time, value: 1–3 weeks}}
+                    - {fields: {label: From, value: '$380'}}
+                    - {fields: {label: Lasts, value: 1–3 years}}
+              - key: what
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: 'How whitening *works*'
+                  subheader: A peroxide gel lifts colour from inside the enamel. It does not sand the teeth or coat them.
+                  bodytext: '<p>Whitening lightens natural enamel only. Fillings, crowns and veneers keep their colour, so before we start we look at which teeth have them and how the result will sit beside them. Sometimes the honest advice is to whiten first and replace an old front filling afterwards.</p><p>There are two ways. Home trays use a mild gel over one to two weeks and are kinder to sensitive teeth. The studio session uses a stronger gel for ninety minutes and is followed by trays for touch-ups.</p><h3>Who whitening suits</h3><ul><li><strong>Yellow and brown tones</strong>From age, coffee, tea or red wine. These respond best.</li><li><strong>Before veneers or crowns</strong>New porcelain is matched to the whitened shade, not the old one.</li><li><strong>An occasion</strong>Start three weeks ahead: the colour settles for a few days after the last session.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-whitening-740b5e04.webp', alt: 'A smiling woman checks her teeth in a round hand mirror', description: 'The new shade is checked by the window, in daylight.'}
+              - key: steps
+                ctype: webcon_templates_cards
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: How it works
+                  header: 'Two ways to a|*lighter shade*'
+                  lead: Both start with a shade check and a polish. Then you choose home trays, the studio session or both.
+                collections:
+                  webcon_items:
+                    - fields: {kicker: '01', title: 'Shade and *check*', text: 'We record your shade by the window in daylight, look for exposed roots and old fillings, and polish off surface stains.'}
+                      collections: {facts: [{fields: {label: Length, value: 30 minutes}}]}
+                    - fields: {kicker: '02', title: 'Home *trays*', text: 'Thin trays made from your scan and a mild gel you wear for an hour a day or overnight, for one to two weeks.'}
+                      collections: {facts: [{fields: {label: Time, value: 1–2 weeks}}, {fields: {label: Fee, value: '$380'}}]}
+                    - fields: {kicker: '03', title: 'In the *studio*', text: 'Gums protected, a stronger gel in three short rounds, headphones on. You leave lighter the same day, with trays for touch-ups.'}
+                      collections: {facts: [{fields: {label: Length, value: 90 minutes}}, {fields: {label: Fee, value: '$520'}}]}
+              - key: fees
+                ctype: webcon_templates_pricing
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Time and price
+                  header: 'What whitening|*costs*'
+                  lead: Home trays are $380 and yours to keep. A refill of gel for touch-ups costs $45.
+                  note: Fees from 1 September 2026, in US dollars, tax included.
+                collections:
+                  webcon_items:
+                    - fields: {title: 'Whitening *fees*', text: 'Each price includes the shade check, the polish, the custom trays and a review two weeks later.', link_label: All prices, link: '{{page:prices}}'}
+                      collections:
+                        features:
+                          - {fields: {label: Home whitening trays, value: '$380', detail: two weeks of gel}}
+                          - {fields: {label: In-studio whitening, value: '$520', detail: one session and trays}}
+                          - {fields: {label: Stain removal polish, value: '$110', detail: 30 minutes}}
+                          - {fields: {label: Gel refill, value: '$45', detail: for touch-ups}}
+              - key: care
+                ctype: text
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: 'Keeping the|*shade*'
+                  subheader: The new colour settles over the first days and then fades slowly, mostly with what you drink.
+                  bodytext: '<ul><li><strong>The first 48 hours</strong>Teeth take up colour easily. Skip coffee, tea, red wine and curry, or drink through a straw.</li><li><strong>Sensitivity</strong>A short twinge is common for a day or two. A sensitivity paste helps; tell us if it lasts.</li><li><strong>Touch-ups</strong>One or two nights with the trays every six months keeps the shade.</li><li><strong>Fillings and crowns</strong>They stay the colour they are. A front filling can be replaced to match once the shade has settled.</li></ul>'
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Whitening questions
+                  header: 'Asked|*often*'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Is whitening safe for enamel?', content: '<p>Yes, at the strengths dentists use. The gel passes through the enamel and lifts colour; it does not dissolve or roughen it.</p>'}}
+                    - {fields: {title: 'How white will my teeth get?', content: '<p>Most people go three to five shades lighter. We show you the likely result on a shade guide first and stop where it still looks like you.</p>'}}
+                    - {fields: {title: 'Why not use strips from the shop?', content: '<p>They can work, but they do not fit your teeth, so the gel reaches the gums and misses the edges. Custom trays put it only where it should be.</p>'}}
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'Before you *decide*'
+                  pages: '{{pageuid:veneers}},{{pageuid:hygiene}},{{pageuid:journal-veneer-care}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'Talk about|*whitening*'
+                  lead: Book a shade check and polish. We tell you which way suits your teeth, and you can start with home trays the same week.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Whitening'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: First visit, value: '60 minutes · $95'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+          - key: hygiene
+            title: Hygiene and care
+            navTitle: Hygiene
+            slug: /treatments/hygiene
+            description: 'Hygiene visits at Odera: an unhurried hour with our hygienist, what happens in it, the care membership and what to do between visits.'
+            subtitle: '60 minutes · twice a year'
+            abstract: An unhurried clean with a hygienist who tells you what she sees, and a membership that covers the year.
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-hygiene-b415ed2d.webp', alt: 'A treatment chair prepared with a blue knit blanket, headphones and polished instruments on linen'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Treatments
+                  header: 'Hygiene|*and care*'
+                  lead: For everyone, with or without treatment here. An hour with Hana, the gums checked, the stains gone and the one spot you keep missing pointed out kindly.
+                  badge_text: 'Hygiene and care|Sixty unhurried minutes'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-hygiene-b415ed2d.webp', alt: 'A treatment chair prepared with a blue knit blanket, headphones and polished instruments on linen'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Length, value: 60 minutes}}
+                    - {fields: {label: Visit, value: '$160'}}
+                    - {fields: {label: Membership, value: '$39 a month'}}
+                    - {fields: {label: How often, value: Twice a year}}
+              - key: what
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: 'What happens in *an hour*'
+                  subheader: Not a quick scrape. A clean, a check and time to talk about what you see in the mirror.
+                  bodytext: '<p>Hana starts by measuring the gums around every tooth, which tells her more than a glance can. Then she removes hardened tartar above and below the gum line, by hand where the work is fine and with a gentle ultrasonic tip where it is not, and polishes the stains away.</p><p>Every visit ends with a few minutes at the mirror: where the brush misses, which small brush fits which gap, and whether anything needs the doctor.</p><h3>Who it is for</h3><ul><li><strong>Everyone, twice a year</strong>Most people need no more. With gum disease in the family, every three or four months.</li><li><strong>After veneers, crowns or implants</strong>The edges and the gum line around new work need the same care as your own teeth.</li><li><strong>Nervous patients</strong>Many start here. An hour that is only a clean is a gentle way back to a dentist.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp', alt: 'A patient rests in the chair under a blue blanket while a hygienist prepares', description: 'Blankets, headphones and breaks are there for the asking.'}
+              - key: steps
+                ctype: webcon_templates_cards
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: The visit
+                  header: 'An hour,|*not a rush*'
+                  lead: Every hygiene visit follows the same order, so you always know what comes next.
+                collections:
+                  webcon_items:
+                    - fields: {kicker: '01', title: 'Look and *measure*', text: 'The gums are measured around every tooth and compared with last time. Small changes are easy to treat.'}
+                      collections: {facts: [{fields: {label: Time, value: 10 minutes}}]}
+                    - fields: {kicker: '02', title: 'Clean', text: 'Tartar removed by hand and with a gentle ultrasonic tip, then a polish. A break whenever you ask for one.'}
+                      collections: {facts: [{fields: {label: Time, value: 35 minutes}}]}
+                    - fields: {kicker: '03', title: 'Show and *tell*', text: 'Fifteen minutes at the mirror: what we saw, the brushes that fit your gaps, and a note to the doctor if anything needs a look.'}
+                      collections: {facts: [{fields: {label: Time, value: 15 minutes}}]}
+              - key: fees
+                ctype: webcon_templates_pricing
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Time and price
+                  header: 'What care|*costs*'
+                  lead: A hygiene visit is $160. The care membership spreads the year into monthly payments and takes 10% off any treatment.
+                  note: Fees from 1 September 2026, in US dollars, tax included.
+                collections:
+                  webcon_items:
+                    - fields: {title: 'Care *fees*', text: 'The membership includes two hygiene visits, a yearly check-up with x-rays and 10% off treatment. It can be cancelled in any month.', link_label: All prices, link: '{{page:prices}}'}
+                      collections:
+                        features:
+                          - {fields: {label: Hygiene visit, value: '$160', detail: 60 minutes}}
+                          - {fields: {label: Check-up with x-rays, value: '$120', detail: once a year}}
+                          - {fields: {label: Care membership, value: '$39 a month', detail: 'two cleans, check-up, 10% off'}}
+                          - {fields: {label: Extra clean for members, value: '$95', detail: when advised}}
+              - key: care
+                ctype: text
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: 'Between|*visits*'
+                  subheader: What you do at home matters more than any visit, and five minutes a day is enough.
+                  bodytext: '<ul><li><strong>Brush twice, two minutes</strong>A soft brush angled at the gum line, small circles. Technique matters more than the brush.</li><li><strong>Clean between</strong>Floss or small interdental brushes once a day. Hana fits the sizes to your gaps.</li><li><strong>Spit, do not rinse</strong>After brushing, leave the fluoride on the teeth.</li><li><strong>Watch for bleeding</strong>Gums that bleed need more cleaning, not less. If it lasts two weeks, come in.</li></ul>'
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Care questions
+                  header: 'Asked|*often*'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Does a hygiene visit hurt?', content: '<p>It should not. Tell Hana when something is sensitive; she uses a numbing gel, warm water instead of cold, or simply a break.</p>'}}
+                    - {fields: {title: 'How often should I come?', content: '<p>Twice a year for most people. After gum treatment, or with diabetes, every three or four months keeps things stable.</p>'}}
+                    - {fields: {title: 'Can I join the membership without treatment here?', content: '<p>Yes. Many members only ever come for hygiene visits and check-ups.</p>'}}
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'Also *worth reading*'
+                  pages: '{{pageuid:journal-veneer-care}},{{pageuid:whitening}},{{pageuid:implants}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'An hour|*with Hana*'
+                  lead: Book a hygiene visit on its own or together with a check-up. Members book the next one before they leave.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Hygiene%20visit'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Hygiene visit, value: '60 minutes · $160'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+      - key: prices
+        title: Prices
+        slug: /prices
+        description: 'Fees at Odera for the consultation and every treatment, what each price includes, how paying and instalments work, and how to claim from your insurer.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Prices
+              header: 'Every cost,|*in writing*'
+              lead: The fees for everything we do, what they include and how to pay them. You get a written, itemised quote before any treatment, and it only changes if you agree.
+              badge_text: 'Fees 2026|Quote first'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-prices-9edd7039.webp', alt: 'A treatment plan in a cream folder on a stone desk with a fountain pen and a small blue bowl'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Consultation, value: '$95, taken off treatment'}}
+                - {fields: {label: Quotes, value: Written and itemised}}
+                - {fields: {label: Instalments, value: 'Up to 12 months, no interest'}}
+                - {fields: {label: Warranty, value: Five years on porcelain}}
+          - key: fees
+            ctype: webcon_templates_pricing
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Fees
+              header: 'What things|*cost*'
+              lead: Prices are ranges because cases differ in the number of teeth, the bone and the shade. Your quote names one price for each step.
+              period_label: Fees from 1 September 2026
+              note: All prices in US dollars, tax included. Anaesthetic, x-rays and lab work are part of every quote.
+            collections:
+              webcon_items:
+                - fields: {kicker: '01', title: '*First* visit', text: 'An hour with a doctor, photos and a 3D scan, and a plan you can take home.', value: '$95', period: 60 minutes}
+                  collections:
+                    features:
+                      - {fields: {label: Consultation with 3D scan and photos, value: '$95', detail: taken off your first treatment}}
+                      - {fields: {label: Planning visit and written quote, value: Included, detail: 45 minutes}}
+                      - {fields: {label: X-rays, value: Included, detail: when needed}}
+                      - {fields: {label: Second opinion on another plan, value: '$95', detail: bring your x-rays}}
+                - fields: {kicker: '02', title: '*Porcelain* veneers', text: 'Designed on your scan, worn as a trial smile, shaded by hand.', value: 'from $1,450', unit: per tooth, period: '3 visits · 4–6 weeks', link_label: Veneers in detail, link: '{{page:veneers}}'}
+                  collections:
+                    features:
+                      - {fields: {label: Porcelain veneer, value: '$1,450 – $1,900', detail: per tooth}}
+                      - {fields: {label: Trial smile, value: Included, detail: with every veneer plan}}
+                      - {fields: {label: Composite bonding, value: '$380 – $520', detail: per tooth}}
+                      - {fields: {label: Gum contouring, value: '$240', detail: per tooth}}
+                - fields: {kicker: '03', title: '*Dental* implants', text: 'Planned on a 3D x-ray, placed with a printed guide, crowned by hand.', value: 'from $3,900', unit: with crown, period: '4–5 visits · 3–6 months', link_label: Implants in detail, link: '{{page:implants}}'}
+                  collections:
+                    features:
+                      - {fields: {label: Single implant with crown, value: '$3,900 – $4,600', detail: titanium or ceramic}}
+                      - {fields: {label: 'Implant bridge, three teeth', value: '$8,200 – $9,400', detail: on two implants}}
+                      - {fields: {label: Bone grafting, value: '$650 – $1,400', detail: only when needed}}
+                      - {fields: {label: Light sedation, value: '$290', detail: for the surgery}}
+                - fields: {kicker: '04', title: '*Clear* aligners', text: 'Every tray, check-in and the first retainers, from a simulation you see first.', value: 'from $4,200', unit: whole course, period: 6–18 months, link_label: Aligners in detail, link: '{{page:aligners}}'}
+                  collections:
+                    features:
+                      - {fields: {label: Full aligner treatment, value: '$4,200 – $6,400', detail: 6–18 months}}
+                      - {fields: {label: Short touch-up course, value: '$2,300', detail: front teeth}}
+                      - {fields: {label: Replacement retainers, value: '$320', detail: a pair}}
+                      - {fields: {label: A lost tray, value: '$60', detail: each}}
+                - fields: {kicker: '05', title: '*Gentle* whitening', text: 'A shade check and polish first, then trays at home or a session here.', value: 'from $380', unit: home trays, period: '1–2 visits · 1–3 weeks', link_label: Whitening in detail, link: '{{page:whitening}}'}
+                  collections:
+                    features:
+                      - {fields: {label: Home whitening trays, value: '$380', detail: two weeks of gel}}
+                      - {fields: {label: In-studio whitening, value: '$520', detail: one session and trays}}
+                      - {fields: {label: Stain removal polish, value: '$110', detail: 30 minutes}}
+                      - {fields: {label: Gel refill, value: '$45', detail: for touch-ups}}
+                - fields: {kicker: '06', title: '*Hygiene* and care', text: 'An unhurried hour with a hygienist, or the year in a membership.', value: '$160', unit: a visit, period: 60 minutes, link_label: Hygiene in detail, link: '{{page:hygiene}}'}
+                  collections:
+                    features:
+                      - {fields: {label: Hygiene visit, value: '$160', detail: 60 minutes}}
+                      - {fields: {label: Check-up with x-rays, value: '$120', detail: once a year}}
+                      - {fields: {label: Care membership, value: '$39 a month', detail: 'two cleans, check-up, 10% off'}}
+                      - {fields: {label: Extra clean for members, value: '$95', detail: when advised}}
+          - key: included
+            ctype: textmedia
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              header: 'What every *price* includes'
+              subheader: The prices above are where treatment starts. These are already part of them, whichever treatment you choose.
+              bodytext: '<ul><li><strong>A plan you can see</strong>A 3D design on screen and, for veneers, a trial smile you wear before any tooth is prepared.</li><li><strong>Temporary teeth and trays</strong>Nobody leaves without front teeth. Temporaries, starter aligners and whitening trays are in the price.</li><li><strong>No extras on the day</strong>Anaesthetic, x-rays and the lab work are part of the quote. If something changes, you get a new quote before we go on.</li><li><strong>Two check-ups</strong>At two weeks and at six months, to adjust the bite and polish the edges.</li><li><strong>Five-year warranty</strong>On veneers, crowns and implant crowns, as long as you keep your hygiene visits.</li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp', alt: 'Shade tabs and a pencil smile sketch prepared for a treatment plan', description: 'Every smile starts as a pencil sketch and a row of shade tabs.'}
+          - key: paying
+            ctype: text
+            header_layout: 2
+            fields:
+              header: 'Paying, in *stages*'
+              subheader: You never pay for a whole treatment up front. Each payment follows a step of the plan.
+              bodytext: '<ul><li><strong>The consultation</strong>$95 by card at the end of the visit. It comes off your first treatment bill.</li><li><strong>Treatment</strong>A deposit of 20% when the treatment visits are booked, the rest after each step: preparation, fit, crown.</li><li><strong>Instalments</strong>Treatment over $1,500 can be spread over up to twelve months with no interest. We set it up at the planning visit.</li><li><strong>Card or transfer</strong>Debit and credit cards in the studio, or a bank transfer within ten days. No cash.</li><li><strong>If the plan changes</strong>You get a new written quote before we go on, and nothing you have paid is lost.</li><li><strong>Receipts</strong>Itemised, by email, on the day you pay.</li></ul>'
+          - key: insurance
+            ctype: text
+            header_layout: 2
+            fields:
+              header: 'Working with your *insurer*'
+              subheader: We are not tied to any insurer, so you pay us directly and claim the part your plan covers.
+              bodytext: '<ul><li><strong>Treatment codes</strong>Every receipt lists the codes, dates and treating dentist that insurers ask for.</li><li><strong>Approval first</strong>Some plans want to see the quote before treatment. We send it to your insurer, with x-rays, when you ask.</li><li><strong>What plans tend to cover</strong>Hygiene visits, x-rays and implant surgery more often than veneers or whitening, which most treat as cosmetic.</li><li><strong>Health savings accounts</strong>Treatment can be paid from a health savings or flexible spending account where your plan allows it.</li></ul>'
+          - key: next
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              eyebrow: Next step
+              header: 'Ask for|*a quote*'
+              lead: Book a consultation and leave with a written plan and every price in it. The $95 comes off your first treatment bill.
+              cta_label: Book a visit
+              cta_link: '{{page:book}}#topic=Consultation'
+            collections:
+              webcon_facts:
+                - {fields: {label: First visit, value: '60 minutes · $95'}}
+                - {fields: {label: We reply, value: Within one working day}}
       - key: visit
         uid: 7005
         title: Your visit
         slug: /your-visit
-        description: How a visit at Odera works, from the first talk and 3D scan to aftercare, and what to bring, how to get here and how paying works.
+        description: How a visit at Odera works, from the first talk and 3D scan to treatment, and what the months after treatment look like.
         content:
           - key: page-hero
             ctype: webcon_templates_hero
@@ -407,21 +1177,168 @@ pages:
                 - {fields: {label: Parking, value: Two bays in the courtyard}}
                 - {fields: {label: Access, value: 'Step-free, with a lift'}}
           - visit
-          - key: before
+          - key: after
             ctype: textmedia
             header_layout: 2
             imageorient: 26
             fields:
-              header: 'Before you *come*'
-              subheader: A few practical things, so the first visit is about you and not about paperwork.
-              bodytext: '<ul><li><strong>What to bring</strong>A photo ID, the names of any medicines you take, and recent x-rays if another dentist has them. We can ask for them on your behalf.</li><li><strong>When you arrive</strong>Come five minutes early. The studio is on the first floor of the wharf building; we open the door for you, so there is no waiting room and no clipboard.</li><li><strong>Access</strong>Step-free from the street, a lift to the studio and a chair that lowers fully. Tell us if you need more time or a quieter slot.</li><li><strong>Paying</strong>Card or bank transfer. Treatment is paid in stages that follow the plan, never all at once up front.</li><li><strong>If you need to cancel</strong>Tell us one working day before and nothing is charged. We keep a short list of people who would like an earlier slot.</li></ul>'
+              header: 'After *treatment*'
+              subheader: Treatment ends with a fit. Care does not, and this is what the months after it look like.
+              bodytext: '<ul><li><strong>The two-week check</strong>Bite, gums and edges looked at, adjusted and polished. Fifteen minutes, no charge.</li><li><strong>The six-month check</strong>A hygiene visit and a close look at the new work under magnification.</li><li><strong>Your hygienist</strong>Hana sees you twice a year and tells the doctor when anything changes.</li><li><strong>If something feels wrong</strong>A loose temporary or a sharp edge is seen the same or the next working day.</li></ul><p>Coming for the first time? The <a href="{{page:new-patients}}">guide for new patients</a> covers what to bring, the health form, getting here and paying.</p>'
             files:
               assets:
                 - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp', alt: 'A patient rests in the chair under a blue blanket while a hygienist prepares', description: 'Blankets, headphones and breaks are there for the asking.'}
           - book
+      - key: new-patients
+        title: New patients
+        navHide: true
+        slug: /new-patients
+        description: 'Your first visit to Odera: what to bring, the one health form, the hour step by step, getting here, access, paying and cancelling.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: New patients
+              header: 'Your first|*visit*'
+              lead: 'Everything practical about coming to Odera for the first time: what to bring, the one form, how to find the door and what happens in the hour.'
+              badge_text: 'New patients|An hour, unhurried'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-welcome-29e57290.webp', alt: 'A pale oak door standing open at the top of a step-free stone ramp beside an olive tree'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Arrive, value: Five minutes early}}
+                - {fields: {label: Bring, value: Photo ID and your medicines}}
+                - {fields: {label: Forms, value: 'One, sent by email'}}
+          - key: bring
+            ctype: text
+            header_layout: 2
+            fields:
+              header: 'What to *bring*'
+              subheader: Very little, and nothing you need to prepare for days.
+              bodytext: '<ul><li><strong>Photo ID</strong>A passport or driving licence, for your record.</li><li><strong>Your medicines</strong>The names and doses, or simply the packets. Some affect bleeding and healing.</li><li><strong>Recent x-rays</strong>If another dentist took them in the last two years, we ask for them so you need no new ones.</li><li><strong>Insurance details</strong>Your policy number if you plan to claim, so the receipt has what your insurer needs.</li><li><strong>Your questions</strong>Written down, if that helps. Nobody minds a list.</li><li><strong>Something to listen to</strong>Headphones are welcome, and we keep a few pairs.</li></ul>'
+          - key: form
+            ctype: text
+            header_layout: 2
+            fields:
+              header: 'One *form*'
+              subheader: No clipboard in a waiting room. One health form, sent by email when your visit is booked.
+              bodytext: '<p>The form takes about ten minutes and asks about your health, your medicines and what you would like to talk about. Fill it in online before you come, or on paper at the studio if you prefer; there is a quiet corner of the lounge for it.</p><p>Please never write medical details into the booking form or an email. We talk about them in person, in the treatment room, with the door closed.</p>'
+          - key: day
+            ctype: webcon_templates_cards
+            layout: 11
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              eyebrow: On the day
+              header: 'Sixty minutes,|*step by step*'
+              lead: The first visit is the same for everyone, whatever brings you.
+            collections:
+              webcon_items:
+                - fields: {kicker: '01', title: 'We open *the door*', text: 'Ring at the courtyard door and take the lift to the first floor. We meet you there; there is no desk to queue at.'}
+                  collections: {facts: [{fields: {label: When, value: Minute 0}}]}
+                - fields: {kicker: '02', title: 'Talk', text: 'In the lounge, with a glass of water: what you would like to change, what worries you, your health and medicines.'}
+                  collections: {facts: [{fields: {label: When, value: Minutes 5–25}}]}
+                - fields: {kicker: '03', title: 'Photos and *scan*', text: 'In the treatment room: gums and old fillings checked, photos and a 3D scan. Nothing hurts and nothing is treated.'}
+                  collections: {facts: [{fields: {label: When, value: Minutes 25–45}}]}
+                - fields: {kicker: '04', title: 'What we *found*', text: 'Your scan on the screen and what we would suggest, if anything, with honest prices. A summary follows by email the same day.'}
+                  collections: {facts: [{fields: {label: When, value: Minutes 45–60}}]}
+          - key: access
+            ctype: text
+            header_layout: 2
+            fields:
+              header: 'Getting here,|*getting in*'
+              subheader: '27 Calloway Wharf in the Estrel Quarter, step-free from the street to the chair.'
+              bodytext: '<ul><li><strong>By tram</strong>Line 4 to Estrel Quarter, then three minutes along the water.</li><li><strong>By car</strong>Two bays in the courtyard, booked with your visit. Street parking is free after six.</li><li><strong>By bike</strong>Racks just inside the courtyard gate.</li><li><strong>Step-free</strong>A ramp at the courtyard door, a lift to the first floor and a chair that lowers fully.</li><li><strong>Hearing and sight</strong>A hearing loop in the treatment room, large-print forms, and guide dogs are welcome.</li><li><strong>More time</strong>Ask for a longer or quieter slot, and we plan the day around it.</li></ul>'
+          - key: paying
+            ctype: text
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              header: 'Paying and|*cancelling*'
+              subheader: The first visit costs $95. This is how paying and changing your plans work.
+              bodytext: '<ul><li><strong>On the day</strong>$95 by card at the end of the visit. If you go ahead with treatment, it comes off your first bill.</li><li><strong>For treatment</strong>In stages that follow the plan, never all at once, and in up to twelve monthly instalments over $1,500.</li><li><strong>Changing your time</strong>As often as you need, by phone or by email.</li><li><strong>Cancelling</strong>Free up to one working day before. Later, a long treatment visit costs $60, because the room stays empty.</li></ul>'
+          - book
+      - key: studio
+        title: About the studio
+        navTitle: Studio
+        slug: /studio
+        description: 'The story of Odera since 2014: one treatment room in a harbour warehouse, the one-room principle, the space and what we hold to.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Our story
+              header: 'One room,|*since 2014*'
+              lead: Odera began with a decision Dr. Selene Oduya made after ten years in a large clinic, to see fewer people for longer, in one room she could keep quiet.
+              badge_text: 'Calloway Wharf|Since 2014'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-studio-wharf-9cbc1fdd.webp', alt: 'A converted brick and stone warehouse on a calm harbour at golden hour, one arched window lit'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Opened, value: Spring 2014}}
+                - {fields: {label: Building, value: A wharf warehouse of 1908}}
+                - {fields: {label: Rooms, value: 'One to treat, one to talk'}}
+          - key: history
+            ctype: webcon_templates_cards
+            layout: 11
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              eyebrow: Since 2014
+              header: 'Twelve years,|*one room*'
+              lead: The studio has grown by adding time to each visit, never chairs to the room.
+            collections:
+              webcon_items:
+                - fields: {kicker: '2014', title: 'The *first* room', text: 'Dr. Oduya rents the first floor of a wharf warehouse, puts one chair by the arched window and opens with two appointments a morning.'}
+                - fields: {kicker: '2015', title: 'Hana *joins*', text: 'Hana Ferreira arrives from Lisbon and the hygiene visits begin: an hour each, which every adviser said was far too long.'}
+                - fields: {kicker: '2017', title: 'Implants *in house*', text: 'Dr. Marek Antal becomes co-founder. Implant planning moves onto 3D scans, and surgery onto its own quiet days.'}
+                - fields: {kicker: '2021', title: 'The *shade* bench', text: 'A small ceramics bench by the window, so every shade is matched in the light the patient will see it in.'}
+          - key: room
+            ctype: textmedia
+            header_layout: 2
+            fields:
+              header: 'The one-room *principle*'
+              subheader: One treatment room means one patient at a time. Most of what makes Odera different follows from that.
+              bodytext: '<p>There is no second chair to fill, so nobody is booked into a gap. An appointment is as long as the work needs, the doctor who planned your treatment is the one who carries it out, and the room is quiet because nobody else is waiting in it.</p><ul><li><strong>No waiting room</strong>We meet you at the door at your time. The lounge is for talking plans through, not for waiting.</li><li><strong>Ten minutes between patients</strong>To air the room, reset it and read the next notes properly.</li><li><strong>Surgery on its own days</strong>So nobody hears a drill on the way to a hygiene visit.</li></ul><h3>The space</h3><p>The studio fills the first floor of a wharf warehouse built in 1908: brick walls plastered in warm stone tones, oak floors and tall arched windows over the water. The treatment room faces the harbour. Beside it are the lounge with its linen sofa and a small bench where shades are matched in daylight.</p>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-hero-37eda299.webp', alt: 'A quiet treatment room at Odera with a sculptural ivory chair in soft window light', description: 'The one treatment room, facing the harbour.'}
+          - key: values
+            ctype: text
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              header: 'What we *hold to*'
+              subheader: Six promises we make to every patient, written down so that we can be held to them.
+              bodytext: '<ul><li><strong>Plain words</strong>Every step explained before we take it, with your scan on the screen and time for questions.</li><li><strong>Nothing permanent without a yes</strong>You see the plan, and for veneers wear it, before any tooth is prepared.</li><li><strong>Prices in writing</strong>An itemised quote before treatment, which changes only if you agree.</li><li><strong>The same people</strong>The doctor who plans your treatment carries it out and sees you at every check-up.</li><li><strong>Honest advice</strong>If something is not worth doing, we say so, even when it is something we offer.</li><li><strong>Time</strong>Appointments long enough that nobody hurries, including you.</li></ul>'
+          - key: next
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              eyebrow: The people
+              header: 'Meet|*the people*'
+              lead: Read about the two doctors and the hygienist you meet at every visit, or come and meet them at a first consultation.
+              bodytext: '<p><a href="{{page:team}}">Meet the team</a></p>'
+              cta_label: Book a visit
+              cta_link: '{{page:book}}#topic=Consultation'
+            collections:
+              webcon_facts:
+                - {fields: {label: Studio, value: "27 Calloway Wharf, Estrel Quarter\nPort Averly 2041"}}
+                - {fields: {label: Hours, value: "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00 · Sat 9:00 – 14:00"}}
       - key: team
         uid: 7006
         title: Team
+        navHide: true
         slug: /team
         description: The two doctors and the hygienist you meet at every visit, what each of them does and where they trained.
         content:
@@ -473,18 +1390,391 @@ pages:
               webcon_facts:
                 - {fields: {label: Studio, value: "27 Calloway Wharf, Estrel Quarter\nPort Averly 2041"}}
                 - {fields: {label: Hours, value: "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00 · Sat 9:00 – 14:00"}}
-      - key: reviews-link
-        title: Reviews
-        slug: /reviews
-        doktype: 3
-        fields: {link: '{{page:home}}#reviews'}
-        content: []
-      - key: faq-link
-        title: FAQ
+      - key: journal
+        title: Journal
+        slug: /journal
+        backendLayoutNextLevel: WebconOderaArticle
+        description: Short, plain explanations from the Odera studio about trial smiles, implants and bridges, 3D scans and looking after veneers.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Journal
+              header: 'Notes from|*the chair*'
+              lead: Short, plain explanations of the things patients ask us most, written by the people who do the work.
+            collections:
+              webcon_facts:
+                - {fields: {label: Written by, value: The people who treat you}}
+                - {fields: {label: Topics, value: 'Planning, treatment, care'}}
+                - {fields: {label: New articles, value: About once a month}}
+          - key: articles
+            ctype: webcon_templates_posts
+            layout: 15
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: Latest articles
+              pages: '{{pageuid:journal}}'
+          - key: next
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              eyebrow: Ask us
+              header: 'A question|*of your own*'
+              lead: If it is not in the journal or the questions, ask it at a consultation. We answer in plain words, with your scan on the screen.
+              bodytext: '<p><a href="{{page:faq}}">Read all questions</a></p>'
+              cta_label: Book a visit
+              cta_link: '{{page:book}}#topic=Consultation'
+            collections:
+              webcon_facts:
+                - {fields: {label: First visit, value: '60 minutes · $95'}}
+                - {fields: {label: We reply, value: Within one working day}}
+        children:
+          - key: journal-trial-smile
+            title: What a trial smile is
+            slug: /journal/what-is-a-trial-smile
+            description: 'Dr. Selene Oduya on the trial smile: how it is made, what to look for while you wear it, and why we never prepare a tooth for veneers without one.'
+            subtitle: Wearing your new teeth for a day, before a single tooth is touched
+            abstract: The trial smile is the step that lets you change your mind. How it is made, what to look for while you wear it, and why we never skip it.
+            author: Dr. Selene Oduya
+            fields: {lastUpdated: 1789714800}
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-trial-smile-dc434433.webp', alt: 'Two plaster models of upper teeth, one with longer front teeth modelled in white wax', description: 'A study model of the teeth as they are, and one with the new edges modelled in wax.'}
+            content:
+              - key: s1
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'A rehearsal, not *a promise*'
+                  bodytext: '<p>Before we prepare a single tooth for veneers, you wear the new smile for a day. We call it the trial smile; textbooks call it a mock-up. It is a soft, tooth-coloured resin pressed over your own teeth, it comes off in one piece, and it is the most useful hour of the whole treatment.</p><p>Photos and screens are good at showing shape. They are poor at showing how a smile feels: how your lips close over longer teeth, how an s sounds, whether anyone at work notices anything at all. Only teeth in your own mouth can tell you that.</p>'
+              - key: s2
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'How it is *made*'
+                  bodytext: '<p>It starts with the 3D scan and the photos from your first visit. On screen I lengthen an edge here, close a small gap there, and keep the proportions your face already has. The design is printed as a model, and from the model we make a thin, clear mould.</p><p>At the trial visit we fill the mould with resin and hold it over your teeth for a minute. Nothing is drilled and nothing is bonded; the resin holds by its shape alone. Forty-five minutes later you stand at the window with a hand mirror and see the plan as a smile, not as a picture.</p>'
+              - key: s3
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: 'What to *look for*'
+                  bodytext: '<p>Take it home. Wear it to dinner, look at it in the bathroom mirror in the morning, send a photo to the one person whose opinion you trust. Then tell us what you noticed.</p><ul><li><strong>Length</strong>Do the edges show when your lips are relaxed? A millimetre makes a visible difference.</li><li><strong>Shade</strong>The resin is more opaque than porcelain will be. Judge the shape, not the colour.</li><li><strong>Speech</strong>Say fifty, sixty, Mississippi. A whistle or a lisp means an edge needs to move.</li><li><strong>Your face</strong>Does it look like you on a good day, or like somebody else? The second is a reason to change the plan.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp', alt: 'Shade tabs and a pencil smile sketch prepared for a treatment plan', description: 'The design begins as a pencil sketch over a photo of your smile.'}
+              - key: s4
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'Changing *your mind*'
+                  bodytext: '<p>Most people ask for one or two changes, usually a little shorter or slightly less even. We adjust the design on screen and, when the change is large, make a second trial. It costs nothing more; it is part of every veneer plan.</p><p>Some people wear the trial smile and decide they do not want veneers at all. That is a good outcome too. It cost one visit, and no tooth has been touched.</p>'
+              - key: s5
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'Why we never *skip it*'
+                  bodytext: '<p>Veneers cannot be undone. Once enamel has been shaped, the tooth will always need a covering. A plan should therefore be tested in the only place that matters before it becomes permanent, and the person who will live with it should have the last word.</p><p>In twelve years I have not regretted a single trial smile. I have met patients from elsewhere who wish they had been offered one.</p>'
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'More from|*the journal*'
+                  pages: '{{pageuid:journal-3d-scan}},{{pageuid:journal-veneer-care}},{{pageuid:veneers}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'Try it|*yourself*'
+                  lead: Every veneer plan starts with a consultation, a scan and a design you can wear. Nothing is prepared until you have said yes.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Veneers'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: First visit, value: '60 minutes · $95'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+          - key: journal-implant-bridge
+            title: Implant or bridge?
+            slug: /journal/implant-or-bridge
+            description: 'Dr. Marek Antal compares implants and bridges for a missing tooth: what each asks of your teeth, how long each takes and lasts, and when the bridge is the better answer.'
+            subtitle: Two good ways to fill a gap, and how we help you choose
+            abstract: A missing tooth can be replaced by an implant or by a bridge on the teeth beside it. An honest comparison, and the cases in which the bridge wins.
+            author: Dr. Marek Antal
+            fields: {lastUpdated: 1787814000}
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-implant-bridge-88b14b19.webp', alt: 'A model of a single implant with a crown beside a model of a three-tooth porcelain bridge on linen', description: 'One implant with its crown, and a bridge of three teeth on two crowns.'}
+            content:
+              - key: s1
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'Two answers to *one gap*'
+                  bodytext: '<p>When a tooth is lost, the gap can be closed in two good ways. An implant replaces the root and carries its own crown. A bridge holds a false tooth between crowns on the two neighbouring teeth. Both look natural when they are done well, and both have decades of evidence behind them.</p><p>The question is never which is better in general. It is which is better for your gap, for the teeth on either side of it and for the next twenty years.</p>'
+              - key: s2
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'What a bridge asks of *your teeth*'
+                  bodytext: '<p>A bridge needs the teeth on either side of the gap shaped for crowns. If those teeth are healthy and untouched, that means removing sound enamel to hold a tooth that is no longer there. If they already carry large fillings or old crowns, the shaping costs them little and the bridge protects them.</p><p>A bridge is quicker: two visits two or three weeks apart, no surgery and no healing time. It is cleaned with a threader under the false tooth, and it usually lasts ten to fifteen years.</p>'
+              - key: s3
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'What an implant asks of *you*'
+                  bodytext: '<p>An implant leaves the neighbouring teeth alone. In return it asks for a short surgery, two to four months of healing and enough bone in the right place. The 3D x-ray tells us, before anything else, whether the bone is there or whether a small graft has to come first.</p><p>Once healed, an implant is cleaned like a natural tooth and, with good care, often lasts for life. The crown on top may need renewing after fifteen or twenty years.</p>'
+              - key: s4
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: 'Side by *side*'
+                  bodytext: '<ul><li><strong>Time</strong>Bridge: two to three weeks. Implant: three to six months, with a temporary tooth.</li><li><strong>The neighbouring teeth</strong>Bridge: shaped for crowns. Implant: left alone.</li><li><strong>Cleaning</strong>Bridge: a threader under the false tooth. Implant: like any other tooth.</li><li><strong>How long it lasts</strong>Bridge: ten to fifteen years. Implant: often for life, the crown fifteen years or more.</li><li><strong>Cost for one tooth</strong>Close at the start; over twenty years the implant usually costs less.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-consult-9034e97f.webp', alt: 'A dentist and a patient look at a 3D scan of teeth on a screen', description: 'Both options are compared on your own scan before you choose.'}
+              - key: s5
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'When I recommend *the bridge*'
+                  bodytext: '<p>When the neighbouring teeth need crowns anyway. When the bone would need a large graft and you would rather avoid a second surgery. When your health or your medicines make surgery unwise. And sometimes simply when time matters more than anything else.</p><p>In every other case I usually recommend the implant, and I show you why on your own scan. The choice is yours either way, made with the plan on the screen in front of you.</p>'
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'More from|*the journal*'
+                  pages: '{{pageuid:implants}},{{pageuid:journal-3d-scan}},{{pageuid:journal-trial-smile}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'Ask about|*your gap*'
+                  lead: Book a consultation with a 3D x-ray. Dr. Antal shows you on your own scan whether an implant or a bridge suits you better.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Implants'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: First visit, value: '60 minutes · $95'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+          - key: journal-3d-scan
+            title: How a 3D scan plans a smile
+            slug: /journal/how-a-3d-scan-plans-a-smile
+            description: 'Dr. Marek Antal on the 3D scan: how a small camera replaces putty, what the scan records, how it plans veneers, implants and aligners, and what it cannot show.'
+            subtitle: A few minutes of light instead of a mouthful of putty
+            abstract: A small camera records every tooth in a few minutes, and the scan becomes the drawing board for veneers, implants and aligners alike. What it shows, and what it does not.
+            author: Dr. Marek Antal
+            fields: {lastUpdated: 1785394800}
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-scan-4d891bea.webp', alt: 'An intraoral scanner on a folded linen cloth, a 3D scan of teeth glowing on a screen behind it', description: 'The scanner, and the model it builds while you watch.'}
+            content:
+              - key: s1
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'Light, not *putty*'
+                  bodytext: '<p>For decades, a model of your teeth began with a tray of cold putty held in the mouth for three minutes. Today a small camera does the same job with light. It moves slowly along the teeth and records thousands of images a second, which the software joins into a 3D model while you watch the screen.</p><p>A scan of both jaws takes about four minutes. There is no taste, no gagging and nothing to bite into, and if you need a break we simply pause.</p>'
+              - key: s2
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'What the scan *records*'
+                  bodytext: '<p>The surface of every tooth and of the gums around it, in colour and to a fraction of a millimetre, and how the upper and lower teeth meet when you bite. Together with photos of your face, it shows how your teeth sit in your smile, not only in your mouth.</p><p>For implants we add a low-dose 3D x-ray, which shows what the camera cannot see: the bone, the roots and the nerve.</p>'
+              - key: s3
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'From scan *to plan*'
+                  bodytext: '<ul><li><strong>Veneers</strong>New edges and shapes are drawn over the scan, then printed as a model for the trial smile.</li><li><strong>Implants</strong>The implant is placed on screen where the bone is thickest, and a printed guide carries that position into the mouth.</li><li><strong>Aligners</strong>Every step of the movement is simulated before the first tray is made, so you see the finish at the start.</li><li><strong>Check-ups</strong>Scans taken a year apart show wear and gum changes too small to see in a mirror.</li></ul>'
+              - key: s4
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'What it *cannot show*'
+                  bodytext: '<p>A scan is a precise picture of a surface. It cannot tell us how a tooth feels, whether an old filling is sound underneath, or how your bite behaves when you are tired. Those answers still come from looking, listening and testing, which is why every plan is also checked in the chair.</p>'
+              - key: s5
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'Your scan is *yours*'
+                  bodytext: '<p>We keep your scans in your record and compare them at each check-up. If you move away or would like a second opinion, we send them to the dentist you name, free of charge, in a standard format any practice can open.</p>'
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'More from|*the journal*'
+                  pages: '{{pageuid:journal-trial-smile}},{{pageuid:journal-implant-bridge}},{{pageuid:aligners}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'Start with|*a scan*'
+                  lead: Every consultation includes photos and a 3D scan. You see your own teeth on the screen and leave with a summary by email.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Consultation'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: First visit, value: '60 minutes · $95'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+          - key: journal-veneer-care
+            title: Looking after veneers
+            slug: /journal/looking-after-veneers
+            description: 'Hygienist Hana Ferreira on making porcelain veneers last: brushes and pastes, night guards, the habits that chip porcelain and what happens at the hygiene visit.'
+            subtitle: Porcelain does not decay. The tooth underneath still can
+            abstract: Veneers last ten to fifteen years when the edges and gums around them are cared for. Brushes, night guards, coffee, and the habits that shorten their life.
+            author: Hana Ferreira
+            fields: {lastUpdated: 1782370800}
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-veneer-care-ec59ffef.webp', alt: 'A soft toothbrush, a night guard in an open blue case and floss on a stone bathroom shelf', description: 'A soft brush, floss and a night guard: most of what veneers need.'}
+            content:
+              - key: s1
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'What actually *wears out*'
+                  bodytext: '<p>Porcelain does not decay and barely stains. What ages a veneer is everything around it: the fine line where porcelain meets tooth, the gum that frames it, and the force of a bite at night. Look after those three and most veneers last ten to fifteen years, many of them much longer.</p>'
+              - key: s2
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'Every *day*'
+                  bodytext: '<ul><li><strong>A soft brush</strong>Electric or manual, angled at the gum line. Hard bristles do not clean better; they wear the gums back.</li><li><strong>A gentle paste</strong>Whitening and charcoal pastes are abrasive and dull the glaze. Any ordinary fluoride paste is fine.</li><li><strong>Between the teeth</strong>Floss or small interdental brushes once a day, along each edge.</li><li><strong>Water after coffee</strong>Porcelain will not stain, but the bonding line can. A sip of water helps.</li></ul>'
+              - key: s3
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'At *night*'
+                  bodytext: '<p>Many people clench or grind their teeth in their sleep without knowing it. Porcelain is hard but brittle, and the edges of the front teeth take the force. If we see signs of grinding at your planning visit, a thin clear night guard is part of your plan. It is the best insurance your veneers can have.</p>'
+              - key: s4
+                ctype: textmedia
+                header_layout: 2
+                imageorient: 26
+                fields:
+                  header: 'Habits *that chip*'
+                  bodytext: '<p>Most chips I see come from using teeth as tools. A short list of jobs to hand to something else:</p><ul><li><strong>Packets and tape</strong>Scissors are always nearer than they seem.</li><li><strong>Nails and pens</strong>A habit that wears natural edges too.</li><li><strong>Ice and hard sweets</strong>Crunch with the back teeth, if at all.</li><li><strong>Bottle tops</strong>Never.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp', alt: 'A patient rests in the chair under a blue blanket while a hygienist prepares', description: 'Each hygiene visit includes a close look at every veneer edge.'}
+              - key: s5
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'At the hygiene *visit*'
+                  bodytext: '<p>Twice a year I check every edge under magnification, polish the porcelain with a paste made for it and look closely at the gums around each veneer. Small chips can be smoothed on the spot; larger ones are repaired from the design we keep on file. The five-year warranty assumes these visits, but the real reason to come is that small things stay small.</p>'
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Read next
+                  header: 'More from|*the journal*'
+                  pages: '{{pageuid:journal-trial-smile}},{{pageuid:hygiene}},{{pageuid:veneers}}'
+              - key: next
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  eyebrow: Next step
+                  header: 'Book|*with Hana*'
+                  lead: An hour with Hana, every veneer edge checked and polished. Members book the next visit before they leave.
+                  cta_label: Book a visit
+                  cta_link: '{{page:book}}#topic=Hygiene%20visit'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Hygiene visit, value: '60 minutes · $160'}}
+                    - {fields: {label: We reply, value: Within one working day}}
+      - key: faq
+        title: Questions
+        navTitle: FAQ
         slug: /faq
-        doktype: 3
-        fields: {link: '{{page:home}}#faq'}
-        content: []
+        description: 'Answers to the questions people ask Odera most: the first visit, costs and insurance, treatment, comfort and aftercare.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: FAQ
+              header: 'Questions,|*answered plainly*'
+              lead: What people ask us before they book, while they decide and after treatment. If yours is not here, ask it in the booking form.
+            collections:
+              webcon_facts:
+                - {fields: {label: Questions, value: 'Twenty, in five topics'}}
+                - {fields: {label: Answered by, value: The doctors and Hana}}
+                - {fields: {label: 'Not here?', value: Ask in the booking form}}
+          - key: all
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: By topic
+              header: 'Every|*question*'
+              lead: Grouped as they usually come up, from the first message to the years after treatment.
+            collections:
+              webcon_items:
+                - {fields: {category: First visit, title: 'Is the first consultation free?', content: '<p>It costs $95 and takes an hour, with a 3D scan and photos. If you go ahead with treatment, the $95 comes off your first bill.</p>'}}
+                - {fields: {category: First visit, title: 'How long is the first visit?', content: '<p>An hour. We talk first, then take photos and a 3D scan, and finish with what we found and what we would suggest, if anything.</p>'}}
+                - {fields: {category: First visit, title: 'Do I need a referral?', content: '<p>No, you can book directly. If another dentist has recent x-rays, we ask them to send them, so you need no new ones.</p>'}}
+                - {fields: {category: First visit, title: 'What happens after I send the form?', content: '<p>We reply within one working day with two or three times that suit you. Nothing is booked until you confirm one of them.</p>'}}
+                - {fields: {category: Costs and insurance, title: 'Do you work with insurance?', content: '<p>We are not tied to any insurer. You pay us directly and get an itemised receipt with treatment codes, which most insurers accept for reimbursement.</p>'}}
+                - {fields: {category: Costs and insurance, title: 'Can I spread the cost?', content: '<p>Yes. Treatment over $1,500 can be paid in up to 12 monthly instalments with no interest. We set this up at the planning visit.</p>'}}
+                - {fields: {category: Costs and insurance, title: 'Why are prices given as ranges?', content: '<p>Because cases differ: how many teeth, how much bone, which shade. Your written quote names one price for each step, and it does not change unless you agree to a change.</p>'}}
+                - {fields: {category: Costs and insurance, title: 'What does it cost to cancel?', content: '<p>Nothing, if you tell us one working day before. A long treatment visit cancelled later costs $60, because the room stays empty.</p>'}}
+                - {fields: {category: Treatment, title: 'Which treatment should I start with?', content: '<p>Usually the one that changes the least. Aligners before veneers, whitening before new porcelain, healthy gums before anything else. We plan the order with you.</p>'}}
+                - {fields: {category: Treatment, title: 'Can you treat only one tooth?', content: '<p>Yes. A single implant, veneer or crown is common. Matching one front tooth to its neighbours is the hardest work we do, and we tell you how close it will get.</p>'}}
+                - {fields: {category: Treatment, title: 'How long do veneers last?', content: '<p>With good care, porcelain veneers usually last 10 to 15 years. We check them at every hygiene visit and repair chips while they are small.</p>'}}
+                - {fields: {category: Treatment, title: 'Do you treat children?', content: '<p>We treat adults and teenagers from sixteen. For younger children a family dentist is the better place, and we are glad to suggest one.</p>'}}
+                - {fields: {category: Comfort, title: 'I’m nervous about dentists. What can you do?', content: '<p>Tell us when you book. We plan a longer first visit, explain each step before we do it and agree on a stop signal. Sedation is available for implant surgery.</p>'}}
+                - {fields: {category: Comfort, title: 'Is the studio accessible?', content: '<p>Yes: step-free from the street, a lift to the first floor, a chair that lowers fully and a wide door to the treatment room. Tell us what else would help.</p>'}}
+                - {fields: {category: Comfort, title: 'Can I listen to music during treatment?', content: '<p>Please do. We have headphones, or bring your own. Many people listen to something for the whole visit.</p>'}}
+                - {fields: {category: Comfort, title: 'Is sedation possible?', content: '<p>For implant surgery, yes: a light sedation through the arm, given by a colleague who does nothing else that day. You need someone to take you home.</p>'}}
+                - {fields: {category: Aftercare, title: 'What does the warranty cover?', content: '<p>Five years on veneers, crowns and implant crowns, as long as you keep your hygiene visits. If one fails within that time, we repair or replace it without charge.</p>'}}
+                - {fields: {category: Aftercare, title: 'What if something breaks at the weekend?', content: '<p>Call the studio number. Outside opening hours it goes through to the doctor on call that weekend, who sees you if it cannot wait.</p>'}}
+                - {fields: {category: Aftercare, title: 'How often should I come for a hygiene visit?', content: '<p>Twice a year for most people, every three or four months after gum treatment.</p>'}}
+                - {fields: {category: Aftercare, title: 'Can I keep my own dentist?', content: '<p>Yes. Many patients see us for one treatment and their own dentist for everything else. We send your dentist a summary when we finish.</p>'}}
+          - key: next
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              eyebrow: Next step
+              header: 'Still|*unsure*'
+              lead: Book a consultation and bring your questions with you. The $95 fee comes off your first treatment bill.
+              cta_label: Book a visit
+              cta_link: '{{page:book}}#topic=Consultation'
+            collections:
+              webcon_facts:
+                - {fields: {label: First visit, value: '60 minutes · $95'}}
+                - {fields: {label: We reply, value: Within one working day}}
       - key: book
         uid: 7003
         title: Book a visit
@@ -493,7 +1783,7 @@ pages:
         description: Book a visit at Odera. We reply within one working day with a few times to choose from.
         content:
           - {section: book, key: book, header_layout: 1}
-          - faq
+          - {section: faq, key: faq, as: {fields: {cta_label: All questions, cta_link: '{{page:faq}}'}}}
       - key: credits
         uid: 7007
         title: Image credits
@@ -509,7 +1799,7 @@ pages:
             fields:
               eyebrow: About this site
               header: 'Image *credits*'
-              lead: Every photo on this site was made for the Odera template and is published with it under the MIT licence. The people, rooms and objects are fictional.
+              lead: The photos of the original template were made for it by Formgong and are published with it under the MIT licence; the pictures of the treatment, journal and studio pages were generated for this demo. Every person, room and object is fictional.
           - key: credits
             ctype: textmedia
             header_layout: 100

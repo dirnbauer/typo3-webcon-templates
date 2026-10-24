@@ -1,0 +1,17 @@
+# Backend layout WebconAtelierKoArticle (Architecture.md §11): a journal note. Its head comes from the page properties (title,
+# subtitle, abstract, author, last updated, media); one column "main" (colPos 0) holds the text elements, the related notes and the
+# closing band. Rendered by Resources/Private/Themes/AtelierKo/Templates/Pages/WebconAtelierKoArticle.fluid.html.
+# Imported only by the "Template: Atelier Kō" set (Configuration/Sets/TemplateAtelierKo/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconAtelierKoArticle {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/atelier_ko.xlf:backendLayout.article
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/atelier_ko.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

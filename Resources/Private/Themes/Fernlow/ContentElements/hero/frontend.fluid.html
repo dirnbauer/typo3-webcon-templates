@@ -1,0 +1,53 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "hero" archetype. Variants (layout): 12 wordmark = the one-pager's opening
+    (upstream section.hero#top: the room photo full-bleed under a warm gradient, the lead and two
+    buttons, the turning sun badge, and the giant lower-case wordmark (subheader) with its berry
+    dot rising letter by letter; the h1's text is the header, read by screen readers. The page
+    sheets slide over it while it dims and drifts (CSS scroll timeline); 14 page = the title band
+    of the inner pages (Organism/PageHead), the page's h1 whatever header_layout says (except
+    100 = hidden). Its button is the quiet outline one: the berry booking button of the header sits
+    right above it and the page's closing band repeats the berry one (one loud button per view); a
+    band without a photo shows one of the four step-card drawings, chosen by the
+    page (uid), so neighbouring pages differ. Any other value renders the wordmark opening.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Page" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Wordmark" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Wordmark">
+<fernlow:layout.sheet class="hero" id="c{data.uid}" anchor="top" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="hero-media"><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.picture image="{file}" maxWidth="2400" sizes="100vw" priority="{true}" /></f:if></f:for></div>
+    <div class="hero-dim"></div>
+    <div class="hero-in">
+        <div class="hero-row">
+            <div>
+                <f:if condition="{data.lead}"><p class="hero-lead">{data -> f:render.text(field: 'lead')}</p></f:if>
+                <f:if condition="({data.cta_link.url} && {data.cta_label}) || ({data.secondary_link.url} && {data.secondary_label})">
+                    <div class="hero-btns">
+                        <f:if condition="{data.cta_link.url} && {data.cta_label}"><fernlow:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</fernlow:atom.button></f:if>
+                        <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><fernlow:atom.button href="{f:uri.typolink(parameter: data.secondary_link)}" variant="ghost">{data -> f:render.text(field: 'secondary_label')}</fernlow:atom.button></f:if>
+                    </div>
+                </f:if>
+            </div>
+            <f:if condition="{data.badge_text} && {data.cta_link.url}"><fernlow:molecule.badge href="{f:uri.typolink(parameter: data.cta_link)}" text="{data.badge_text}" id="c{data.uid}-ring" /></f:if>
+        </div>
+        <fernlow:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="giant"><f:if condition="{data.subheader}"><f:then><span class="sr">{data -> f:render.text(field: 'header')}</span><f:editMode><f:then><span class="word">{data -> f:render.text(field: 'subheader')}</span></f:then><f:else><fernlow:molecule.wordmark text="{data.subheader}" /></f:else></f:editMode></f:then><f:else><span class="word">{data -> f:render.text(field: 'header')}</span></f:else></f:if></fernlow:atom.heading>
+    </div>
+</fernlow:layout.sheet>
+</f:section>
+
+<f:section name="Page">
+<f:variable name="artSeed" value="{data.pid + 1}" />
+<f:variable name="artIndex" value="{artSeed % 4}" />
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
+<fernlow:organism.pageHead id="c{data.uid}-h" sectionId="c{data.uid}" tone="{data.frame_class}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" caption="{data.caption}" art="{artIndex + 1}">
+    <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
+    <f:fragment name="heading"><fernlow:molecule.marked record="{data}" field="header" /></f:fragment>
+    <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>
+    <f:fragment name="actions"><f:if condition="{data.cta_link.url} && {data.cta_label}"><fernlow:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" variant="quiet" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</fernlow:atom.button></f:if><f:if condition="{data.secondary_link.url} && {data.secondary_label}"> <fernlow:atom.button href="{f:uri.typolink(parameter: data.secondary_link)}" variant="quiet">{data -> f:render.text(field: 'secondary_label')}</fernlow:atom.button></f:if></f:fragment>
+    <f:fragment name="facts"><f:if condition="{data.webcon_facts}"><fernlow:molecule.facts facts="{data.webcon_facts}" class="pg-facts" /></f:if></f:fragment>
+</fernlow:organism.pageHead>
+</f:section>
+</html>

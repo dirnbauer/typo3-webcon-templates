@@ -1,0 +1,64 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "logos" archetype. Variants (layout):
+      10 strip         the client strip under the hero (upstream section.logos): the eyebrow as the
+                       small label, one row of grey wordmarks that take their colour on hover;
+                       below 1201 px the row becomes a moving ticker (three copies, CSS keyframes,
+                       still under reduced motion, with a pause switch, WCAG 2.2.2); the copies are
+                       hidden from assistive technology, the static list stays readable for it
+      11 integrations  "Connect your workflow" (upstream section.integrations): heading and lede,
+                       then two rows of tiles drifting in opposite directions (CSS keyframes), the
+                       second row and every copy decorative; a pause switch below them
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="11"><f:render section="Integrations" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Strip" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Strip">
+<parley:layout.section class="logos" id="c{data.uid}" tone="{data.frame_class}">
+    <f:if condition="{data.eyebrow}"><p class="logos__label">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+    <f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" level="{data.header_layout}" class="logos__label" /></f:if>
+    <f:if condition="{data.webcon_items}">
+        <ul class="logos__list" role="list">
+            <f:for each="{data.webcon_items}" as="item"><li class="logo"><f:render section="Logo" arguments="{item: item, decorative: 0}" /></li></f:for>
+        </ul>
+        <div class="logos__ticker" aria-hidden="true">
+            <div class="logos__track">
+                <f:for each="{0: 1, 1: 2, 2: 3}" as="copy"><f:for each="{data.webcon_items}" as="item"><div class="logo logos__cell"><f:render section="Logo" arguments="{item: item, decorative: 1}" /></div></f:for></f:for>
+            </div>
+        </div>
+        <div class="logos__pause"><parley:atom.pause label="{f:translate(key: 'pause.logos', domain: 'webcon_templates.themes.parley')}" /></div>
+    </f:if>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Logo"><f:for each="{item.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="logo" value="{file}" /></f:if></f:for><f:if condition="{logo}"><f:then><f:if condition="{item.link.url}"><f:then><f:link.typolink parameter="{item.link}" class="logo__link"><f:render section="Img" arguments="{file: logo, item: item, decorative: decorative}" /></f:link.typolink></f:then><f:else><f:render section="Img" arguments="{file: logo, item: item, decorative: decorative}" /></f:else></f:if></f:then><f:else><span class="logo__name">{item.title}</span></f:else></f:if></f:section>
+
+<f:section name="Img"><f:comment>Upstream draws the logos at 1.15 × their size (--logo-scale): width and height carry it.</f:comment><f:variable name="w" value="{file.properties.width * 1.15}" /><f:variable name="h" value="{file.properties.height * 1.15}" /><img class="logo__img" src="{f:uri.image(image: file)}" alt="{f:if(condition: decorative, else: item.title)}" width="{w -> f:format.number(decimals: 0)}" height="{h -> f:format.number(decimals: 0)}" loading="lazy" decoding="async"></f:section>
+
+<f:section name="Integrations">
+<parley:layout.section class="integrations" id="c{data.uid}" anchor="integrations" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <header class="integrations__header">
+        <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+        <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2 h2--center" />
+        <f:if condition="{data.lead}"><p class="integrations__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </header>
+    <f:if condition="{data.webcon_items}">
+        <div class="int-marquee">
+            <div class="int-marquee__row" data-dir="left">
+                <div class="int-marquee__set" role="list" aria-label="{f:translate(key: 'integrations.list', domain: 'webcon_templates.themes.parley')}"><f:for each="{data.webcon_items}" as="item"><span class="int-tile" role="listitem"><f:render section="Tile" arguments="{item: item, decorative: 0}" /></span></f:for></div>
+                <div class="int-marquee__set" aria-hidden="true"><f:for each="{data.webcon_items}" as="item"><span class="int-tile"><f:render section="Tile" arguments="{item: item, decorative: 1}" /></span></f:for></div>
+            </div>
+            <div class="int-marquee__row" data-dir="right" aria-hidden="true">
+                <f:for each="{0: 1, 1: 2}" as="copy"><div class="int-marquee__set"><f:for each="{data.webcon_items}" as="item"><span class="int-tile"><f:render section="Tile" arguments="{item: item, decorative: 1}" /></span></f:for></div></f:for>
+            </div>
+        </div>
+        <div class="integrations__pause"><parley:atom.pause label="{f:translate(key: 'pause.integrations', domain: 'webcon_templates.themes.parley')}" /></div>
+    </f:if>
+</parley:layout.section>
+</f:section>
+
+<f:comment>The glyphs are tiny SVGs that slide in sideways: loaded at once, not lazily (a lazy image outside the clipped row stays blank until it scrolls in).</f:comment>
+<f:section name="Tile"><f:for each="{item.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><img src="{f:uri.image(image: file)}" alt="{f:if(condition: decorative, else: item.title)}" width="48" height="48" decoding="async"></f:if></f:for></f:section>
+</html>

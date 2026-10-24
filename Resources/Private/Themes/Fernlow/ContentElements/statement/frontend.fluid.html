@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "statement" archetype, variant 12 bento (upstream section.about#practice,
+    "The practice"): the dotted label and the large statement with its hand-drawn underline, then
+    an off-grid composition of the first of "images" in the arched door frame, the main image as
+    the wide rounded photo and the text (the access notes, bold openings) beside them, and the row
+    of figures (facts). A sun, a fern and a cloud float in the margins and drift while the page
+    scrolls (CSS, motion only).
+</f:comment>
+<fernlow:layout.sheet class="about sheet" tone="{data.frame_class}" id="c{data.uid}" anchor="practice" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <fernlow:atom.shape name="s-sun" symbol="sun" />
+    <fernlow:atom.shape name="s-fern" symbol="fern" />
+    <fernlow:atom.shape name="s-blob" symbol="blob" />
+    <fernlow:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+    <f:if condition="{data.images} || {data.image} || {data.bodytext}">
+        <div class="about-media">
+            <f:for each="{data.images}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.photo image="{file}" class="ph door rv" reveal="{true}" maxWidth="800" sizes="(min-width: 641px) 23vw, 46vw" /></f:if></f:for>
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.photo image="{file}" class="ph nook rv" reveal="{true}" maxWidth="1600" sizes="(min-width: 641px) 48vw, 92vw" /></f:if></f:for>
+            <f:if condition="{data.bodytext}"><div class="about-text rv" data-tpl-reveal>{data -> f:render.text(field: 'bodytext')}</div></f:if>
+        </div>
+    </f:if>
+    <f:if condition="{data.webcon_facts}"><fernlow:molecule.facts facts="{data.webcon_facts}" /></f:if>
+</fernlow:layout.sheet>
+</html>

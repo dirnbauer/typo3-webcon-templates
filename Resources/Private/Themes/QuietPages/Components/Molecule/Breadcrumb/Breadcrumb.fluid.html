@@ -1,0 +1,27 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's breadcrumb (Home › Writing › Field Notes › title): items is the base set's rootline
+    menu (breadcrumb); the first entry reads "Home" (theme XLIFF), the last is the current page.
+    section (a sections menu entry) is inserted before the current page on essays, as upstream does.
+    centered = the essay header (centred; on phones the current page is left out).
+</f:comment>
+<f:argument name="items" type="array" />
+<f:argument name="section" type="mixed" optional="{true}" />
+<f:argument name="centered" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<nav aria-label="{f:translate(key: 'breadcrumb.label', domain: 'webcon_templates.themes.quiet_pages')}" class="max-w-full rise{f:if(condition: centered, then: ' flex justify-center max-sm:[&_li:last-child]:hidden [&_ol]:justify-center')}{f:if(condition: class, then: ' {class}')}">
+    <ol class="flex min-w-0 items-center gap-1.5 text-sm text-muted">
+        <f:for each="{items}" as="item" iteration="i">
+            <f:if condition="{i.isLast}">
+                <f:then>
+                    <f:if condition="{section}"><li class="flex items-center gap-1.5 shrink-0"><quietpages:atom.icon name="chevron-right" class="size-3.5 shrink-0 opacity-60" /><a href="{section.link}" class="transition-colors hover:text-ink">{section.title}</a></li></f:if>
+                    <li class="flex items-center gap-1.5 min-w-0"><f:if condition="{i.isFirst}"><f:else><quietpages:atom.icon name="chevron-right" class="size-3.5 shrink-0 opacity-60" /></f:else></f:if><span aria-current="page" class="truncate text-ink">{item.title}</span></li>
+                </f:then>
+                <f:else>
+                    <li class="flex items-center gap-1.5 shrink-0"><f:if condition="{i.isFirst}"><f:then><a href="{item.link}" class="transition-colors hover:text-ink">{f:translate(key: 'breadcrumb.home', domain: 'webcon_templates.themes.quiet_pages')}</a></f:then><f:else><quietpages:atom.icon name="chevron-right" class="size-3.5 shrink-0 opacity-60" /><a href="{item.link}" class="transition-colors hover:text-ink">{item.title}</a></f:else></f:if></li>
+                </f:else>
+            </f:if>
+        </f:for>
+    </ol>
+</nav>
+</html>

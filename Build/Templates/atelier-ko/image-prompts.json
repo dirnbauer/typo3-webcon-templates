@@ -1,0 +1,112 @@
+{
+  "$comment": "Atelier Kō: images generated for the pages that go beyond upstream (Commissions, the Studio's drying shed, and the expansion: journal, materials, care, visit, delivery, questions, makers). The sixteen upstream WebP stay as they are (contract §2). One art-direction preamble so the set reads as one shoot with the author's photographs: warm golden raking sunlight, pale plaster walls, honey-coloured wood, long soft window shadows, still life, nobody in the frame. Command: ddev typo3 sitepackage:llm:generate-image --size=<size> -o packages/webcon_templates/Build/.cache/atelier-ko/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none; credited as \"converted from PNG to WebP\") into Build/Templates/atelier-ko/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true). The two portraits of the fictional makers use portraitPreamble (same light, a fictional person instead of \"no people\").",
+  "generator": "GPT Image 2.5 (OpenAI) via nr-llm, configuration image-generation",
+  "preamble": "Photorealistic editorial still-life photograph for Atelier Kō, a two-person furniture workshop in rural Småland, Sweden. Warm golden late-afternoon sunlight rakes in from a tall window and draws long soft shadows; smooth pale warm-white plaster walls, a pale cream concrete floor, honey-coloured oak and ash and dark walnut. Muted warm palette of cream, sand, honey and walnut brown. Quiet, minimal, uncluttered composition with generous empty wall, shallow depth of field, as if shot on a medium-format camera. No people, no hands, no faces. No text, no lettering, no numbers, no logos, no brand marks.",
+  "images": [
+    {
+      "name": "commission-boards",
+      "size": "1536x1024",
+      "use": "Commissions: page band (full-bleed photo below the head)",
+      "prompt": "Five rough-sawn planks of oak and dark walnut lean upright side by side against a warm plaster wall in an empty corner of the workshop, set aside for one commission: each plank has a small blank cream paper tag tied on with natural string and a simple chalk cross on its face. Raking sunlight from the left catches the sawn texture and throws long diagonal shadows across the wall and floor. Wide composition, the planks in the centre right third, plenty of quiet wall around them."
+    },
+    {
+      "name": "commission-drawing",
+      "size": "1536x1024",
+      "use": "Commissions: \"Before the first cut\" (textmedia)",
+      "prompt": "On a pale oak workbench: a sheet of cream drawing paper with a simple pencil line drawing of a wooden side chair in front and side view with thin dimension lines and arrows but no numbers, a folding wooden carpenter's ruler, a sharpened flat carpenter's pencil, and three small finished wood samples lined up beside the drawing (pale oak, blond ash, dark walnut). Plaster wall behind, warm raking window light, long soft shadows across the paper."
+    },
+    {
+      "name": "studio-shed",
+      "size": "1024x1536",
+      "use": "Studio: \"Where the boards rest\" (textmedia, first of two)",
+      "prompt": "Inside the open-sided timber drying shed behind the workshop: tall neat stacks of rough-sawn oak and walnut boards separated by thin wooden stickers, their end grain sealed with pale wax, warm sunlight slanting through the gaps of the vertical board walls in bright stripes across the stacks, a gravel floor, soft blurred pine trees just visible beyond. Vertical composition."
+    },
+    {
+      "name": "studio-endgrain",
+      "size": "1024x1536",
+      "use": "Studio: \"Where the boards rest\" (textmedia, second of two)",
+      "prompt": "Close-up of the end grain of a stack of air-drying oak boards separated by thin sticks, the growth rings and medullary rays clearly visible, a coat of pale wax on the ends, warm late sunlight grazing across them from the side, deep soft shadows between the boards. Vertical composition, shallow depth of field."
+    },
+    {
+      "name": "materials-head",
+      "size": "1536x1024",
+      "use": "Materials: page band (full-bleed photo below the head)",
+      "prompt": "Three long planed boards lie side by side across two low wooden trestles in the empty workshop: pale quarter-sawn European oak with a fine silvery ray fleck, blond straight-grained ash, and dark chocolate American walnut with swirling figure. Raking sunlight from the tall window on the left crosses all three boards in long diagonal bars of light. Wide composition, the boards in the lower half, quiet plaster wall above."
+    },
+    {
+      "name": "timber-oak",
+      "size": "1536x1024",
+      "use": "Materials: European Oak (feature piece with specification)",
+      "prompt": "Close-up of a freshly planed board of quarter-sawn European oak lying diagonally on a pale workbench: silvery medullary ray fleck shimmering across the straight honey-coloured grain, the sawn end showing tight growth rings, one thin pale curl of shaving beside it. Low raking sunlight from the left picks out the ray fleck."
+    },
+    {
+      "name": "timber-ash",
+      "size": "1536x1024",
+      "use": "Materials: Curved Ash (feature piece with specification)",
+      "prompt": "A long thin strip of pale blond ash, freshly steam-bent, held around a curved wooden bending form on a workbench by two simple wooden clamps, its straight grain flowing smoothly around the curve. Warm raking sunlight from the left, soft shadow of the curve on the plaster wall behind. The curve sits in the right two thirds of the frame."
+    },
+    {
+      "name": "timber-walnut",
+      "size": "1536x1024",
+      "use": "Materials: American Walnut (feature piece with specification)",
+      "prompt": "A single wide plank of American black walnut with one natural live edge rests on two trestles in front of a plaster wall: dark chocolate heartwood with swirling figure and a narrow creamy sapwood stripe along the live edge, freshly planed and oiled so it glows. Warm low sunlight grazes across the figure. Wide composition."
+    },
+    {
+      "name": "care-head",
+      "size": "1536x1024",
+      "use": "Care guide: page band",
+      "prompt": "On the top of a dark oiled walnut table in sunlight: a small round plain metal tin of hard-wax oil with its lid off, a folded undyed cotton cloth, and a small ceramic dish of pale soap flakes beside a bowl of clear water. Warm raking window light from the left, long soft shadows, the plaster wall softly out of focus behind. The objects sit in the right half of the frame."
+    },
+    {
+      "name": "visit-head",
+      "size": "1536x1024",
+      "use": "Visit the workshop: page band",
+      "prompt": "The interior of the small workshop seen from its open double doors: a long solid oak workbench with a few hand planes and wooden clamps laid out neatly, three finished chairs in ash and walnut standing along the plaster wall, planed boards resting on a simple wall rack, a tall window with green birch leaves outside. Warm golden sunlight floods across the swept concrete floor. Wide, calm, inviting composition."
+    },
+    {
+      "name": "delivery-head",
+      "size": "1536x1024",
+      "use": "Delivery & returns: page band",
+      "prompt": "A wooden lounge chair completely wrapped in soft grey felted wool blankets and tied with undyed cotton straps stands on the swept concrete floor just inside the open workshop door, ready to leave; a smaller wrapped piece stands beside it, and a roll of brown kraft paper leans against the plaster wall. Warm late sunlight falls in through the doorway and casts long shadows. Wide composition."
+    },
+    {
+      "name": "faq-head",
+      "size": "1536x1024",
+      "use": "Questions: page band",
+      "prompt": "A row of well-used hand tools hanging from simple wooden pegs on a pale plaster wall above the end of a workbench: three chisels with ash handles, a marking gauge, a small block plane, a wooden mallet and a folding wooden ruler. Warm raking sunlight casts their long shadows across the wall. Calm, orderly composition with generous wall around the tools."
+    },
+    {
+      "name": "journal-board",
+      "size": "1536x1024",
+      "use": "Journal: \"Reading a board\" (cover)",
+      "prompt": "A rough-sawn oak board lying on a workbench, marked up for cutting with white chalk: a few straight chalk lines and a chalk circle around a small dark knot, a folding wooden ruler and a stub of white chalk beside it, the cleanly sawn end grain catching the light. Warm raking sunlight from the left, long soft shadows."
+    },
+    {
+      "name": "journal-tenon",
+      "size": "1536x1024",
+      "use": "Journal: \"The wedged tenon\" (cover)",
+      "prompt": "Close-up of a finished furniture joint on a workbench: the square end of a pale oak through-tenon passing through a thick oak leg, split by a thin dark walnut wedge driven in and planed flush, showing the contrast of the two woods. A wooden mallet and a chisel lie softly out of focus behind it. Warm raking sunlight from the left."
+    },
+    {
+      "name": "journal-ageing",
+      "size": "1536x1024",
+      "use": "Journal: \"What daylight does\" (cover)",
+      "prompt": "Two small offcuts of the same oak board lie side by side on a wide plaster windowsill in sunlight: the left one freshly planed and pale, the right one a deep warm honey-amber after years in the light, both with the same straight grain. Warm raking sunlight, long soft shadows, calm and simple."
+    },
+    {
+      "name": "maker-erik",
+      "size": "1024x1536",
+      "use": "The makers: Erik Lindgren (portrait, portrait preamble)",
+      "prompt": "Portrait of a fictional Swedish furniture maker in his late fifties, the founder of the workshop: weathered face, short grey beard, thick weathered hands relaxed at his sides, wearing a faded canvas work apron over a rolled-up linen shirt, standing calmly beside the oak workbench and looking slightly past the camera. Vertical composition, the person from the knees up, plaster wall and soft shadows behind.",
+      "preamble": "portraitPreamble"
+    },
+    {
+      "name": "maker-saga",
+      "size": "1024x1536",
+      "use": "The makers: Saga Nyström (portrait, portrait preamble)",
+      "prompt": "Portrait of a fictional Swedish furniture maker, a woman in her early thirties with dark blonde hair tied back, wearing a sand-coloured canvas work apron over a cream wool jumper with the sleeves pushed up, holding a small wooden block plane, standing beside a wall rack of planed boards and looking calmly towards the window. Vertical composition, the person from the waist up, plaster wall behind.",
+      "preamble": "portraitPreamble"
+    }
+  ],
+  "portraitPreamble": "Photorealistic editorial environmental portrait for Atelier Kō, a two-person furniture workshop in rural Småland, Sweden, in the same light as its still lifes: warm golden late-afternoon sunlight from a tall window on the left, smooth pale warm-white plaster walls, honey-coloured oak and dark walnut around. Muted warm palette of cream, sand, honey and walnut brown, shallow depth of field, as if shot on a medium-format camera, natural and unposed. The person is entirely fictional. No text, no lettering, no logos."
+}

@@ -1,0 +1,18 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow's photo frame (upstream figure.ph: a peach box with rounded corners that holds the
+    space; the photo covers it). class is the frame's class list ("ph door", "ph nook", "ph"
+    for portraits …); reveal makes it rise into view (JS module "reveal", motion only). The
+    default slot renders inside the frame after the photo (the tape note). The image itself is
+    Atom/Picture (srcset + sizes: pass the width the frame gets in the layout); priority loads
+    the first screen's photo eagerly.
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="class" type="string" optional="{true}" default="ph" />
+<f:argument name="maxWidth" type="int" optional="{true}" default="1600" />
+<f:argument name="sizes" type="string" optional="{true}" default="100vw" />
+<f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<figure class="{class}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><fernlow:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" /><f:slot /></figure>
+</html>

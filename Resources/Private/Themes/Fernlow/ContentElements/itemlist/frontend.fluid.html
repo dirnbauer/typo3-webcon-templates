@@ -1,0 +1,42 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "itemlist" archetype, variant 12 services (upstream section.help#help, "What
+    we help with"): the fern-green sheet with the label and statement, then a sticky photo frame
+    beside the numbered rows. Every entry's photo sits in the one frame (the first is shown, the
+    others are aria-hidden: nobody sees them); the JS module Fernlow/pick shows the photo of the
+    row you point at, focus or tap, moves aria-hidden with it and writes its title on the butter
+    tape note. Each row: number (kicker, else 01, 02 …), title, text, the
+    session length (period) and the pill link; the link's "category" is the booking topic, so it
+    gets the fragment #topic=<category>, which preselects that topic in the form (JS module
+    "topic"; a fragment adds no cHash and no cache variant) and stays on the page when the page
+    has the booking form.
+</f:comment>
+<fernlow:layout.sheet class="help sheet" tone="{data.frame_class}" id="c{data.uid}" anchor="help" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <fernlow:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" squiggle="b" />
+    <f:if condition="{data.webcon_items}">
+        <div class="help-body" data-fernlow-pick>
+            <div class="help-pic">
+                <figure class="ph">
+                    <f:for each="{data.webcon_items}" as="item" iteration="i"><f:variable name="aria" value="{}" /><f:if condition="!{i.isFirst}"><f:variable name="aria" value="{hidden: 'true'}" /></f:if><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 961px) 40vw, 92vw" class="{f:if(condition: i.isFirst, then: 'on')}" data="{pic: i.index}" aria="{aria}" /></f:if></f:for></f:for>
+                    <f:for each="{data.webcon_items}" as="item" iteration="i"><f:if condition="{i.isFirst}"><span class="pic-note" aria-hidden="true" data-pic-note>{item.title}</span></f:if></f:for>
+                </figure>
+            </div>
+            <ol class="rows">
+                <f:for each="{data.webcon_items}" as="item" iteration="i">
+                    <li class="row{f:if(condition: i.isFirst, then: ' on')}" data-pic="{i.index}">
+                        <span class="num"><f:if condition="{item.kicker}"><f:then>{item -> f:render.text(field: 'kicker')}</f:then><f:else>{f:format.printf(value: '%02d', arguments: {0: i.cycle})}</f:else></f:if></span>
+                        <h3>{item -> f:render.text(field: 'title')}</h3>
+                        <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
+                        <f:if condition="{item.period}"><p class="meta">{item -> f:render.text(field: 'period')}</p></f:if>
+                        <f:if condition="{item.link.url} && {item.link_label}">
+                            <f:variable name="target" value="{f:uri.typolink(parameter: item.link)}" />
+                            <f:variable name="href"><f:if condition="{item.category} && {target -> f:split(separator: '#') -> f:count()} == 1"><f:then>{target}#topic={item.category -> f:format.urlencode()}</f:then><f:else>{target}</f:else></f:if></f:variable>
+                            <a class="pick" href="{href}">{item -> f:render.text(field: 'link_label')} <fernlow:atom.icon name="arrow" size="18" /></a>
+                        </f:if>
+                    </li>
+                </f:for>
+            </ol>
+        </div>
+    </f:if>
+</fernlow:layout.sheet>
+</html>

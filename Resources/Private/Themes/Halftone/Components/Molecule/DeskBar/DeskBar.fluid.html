@@ -1,0 +1,15 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The desk bar over a block of stories on the cover: the desk name (linked to its front) and the
+    folio that counts what the desk has filed ("5 stories · August – September"), on a 2px rule.
+</f:comment>
+<f:argument name="title" type="string" />
+<f:argument name="href" type="string" optional="{true}" default="" />
+<f:argument name="folio" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b-2 border-current pb-2">
+    <halftone:atom.heading level="{level}" id="{id}" class="font-ui text-base font-extrabold uppercase"><f:if condition="{href}"><f:then><a class="no-underline" href="{href}">{title}</a></f:then><f:else>{title}</f:else></f:if></halftone:atom.heading>
+    <f:if condition="{folio}"><span class="text-muted font-mono text-xs">{folio}</span></f:if>
+</div>
+</html>

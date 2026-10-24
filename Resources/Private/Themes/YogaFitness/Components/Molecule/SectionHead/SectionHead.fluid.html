@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's .section-head: the heading (header, | = line break) and the lead in the left
+    column, the section's quiet action (slot, e.g. a .btn--line) on the right, a hairline below.
+    record is the content element (Visual Editor: the raw header stays editable). class lets the
+    first-visit and FAQ skins reuse the same heading and lead without the head row
+    (class "visit__intro").
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="id" type="string" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="class" type="string" optional="{true}" default="section-head" />
+<f:argument name="lead" type="bool" optional="{true}" default="{true}" />
+<f:argument name="leadText" type="string" optional="{true}" default="" />
+<div class="{class}">
+    <div>
+        <yogafitness:atom.heading level="{f:if(condition: record.header_layout, then: record.header_layout, else: level)}" id="{id}"><f:render section="Header" arguments="{record: record}" /></yogafitness:atom.heading>
+        <f:if condition="{leadText}">
+            <f:then><p>{leadText}</p></f:then>
+            <f:else if="{lead} && {record.lead}"><p>{record -> f:render.text(field: 'lead')}</p></f:else>
+        </f:if>
+    </div>
+    <f:slot />
+</div>
+<f:section name="Header"><f:editMode><f:then>{record -> f:render.text(field: 'header')}</f:then><f:else>{record.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:section>
+</html>

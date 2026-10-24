@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's round social buttons (ul.footer__social): Instagram (camera), YouTube (play),
+    WhatsApp (chat) and Website (globe) from the site settings webconTemplates.social.*; a profile
+    without a URL is left out. Names come from the theme XLIFF.
+</f:comment>
+<f:argument name="social" type="array" optional="{true}" default="{}" />
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:if condition="{social.instagram} || {social.youtube} || {social.whatsapp} || {social.website}">
+    <ul class="footer__social" aria-label="{f:translate(key: 'footer.social', domain: domain)}">
+        <f:if condition="{social.instagram}"><li><a href="{social.instagram}" aria-label="{f:translate(key: 'footer.instagram', domain: domain)}"><yogafitness:atom.icon name="camera" /></a></li></f:if>
+        <f:if condition="{social.youtube}"><li><a href="{social.youtube}" aria-label="{f:translate(key: 'footer.youtube', domain: domain)}"><yogafitness:atom.icon name="play" /></a></li></f:if>
+        <f:if condition="{social.whatsapp}"><li><a href="{social.whatsapp}" aria-label="{f:translate(key: 'footer.whatsapp', domain: domain)}"><yogafitness:atom.icon name="chat" /></a></li></f:if>
+        <f:if condition="{social.website}"><li><a href="{social.website}" aria-label="{f:translate(key: 'footer.website', domain: domain)}"><yogafitness:atom.icon name="globe" /></a></li></f:if>
+    </ul>
+</f:if>
+</html>

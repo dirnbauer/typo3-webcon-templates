@@ -1,0 +1,76 @@
+# ---------------------------------------------------------------------------
+# Template: Parley — TypoScript on top of the base set (webconsulting/webcon-templates).
+#
+# The base set derives every path from webconTemplates.theme.name (settings.yaml); the keys
+# below repeat those values for readability:
+#   PAGEVIEW paths.10                     Resources/Private/Themes/Parley/Templates/
+#   lib.contentElement .30                Resources/Private/Themes/Parley/CoreContent/
+#   tt_content.webcon_templates_<x> .30   Resources/Private/Themes/Parley/ContentElements/<x>/
+# Body tag (data-tpl-template, data-tpl-modules) and robots come from the base set.
+# ---------------------------------------------------------------------------
+
+page.10.paths.10 = EXT:webcon_templates/Resources/Private/Themes/Parley/Templates/
+
+lib.contentElement {
+  templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Parley/CoreContent/Templates/
+  partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Parley/CoreContent/Partials/
+  layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Parley/CoreContent/Layouts/
+}
+
+# Footer "Company" column: the waitlist is hidden from the header menu, the footer lists it.
+page.10.dataProcessing.20.includeNotInMenu = 1
+
+page.10.dataProcessing {
+  # Footer "Legal" column and the terms link of the footer and the sign-up pages: the site's
+  # Terms & Conditions (7058) and Image credits (7059), both hidden from the header menu.
+  7050 = menu
+  7050 {
+    special = list
+    special.value = 7058,7059
+    includeNotInMenu = 1
+    as = parleyLegalMenu
+    titleField = nav_title // title
+  }
+
+  # The current page as a record (blog posts: categories, abstract, author, media; the sign-up
+  # pages: the media image beside the form). PAGEVIEW hands record-transformation no "data"
+  # row, so the page is queried and transformed: {pageRecords.0.record}.
+  7051 = database-query
+  7051 {
+    table = pages
+    pidInList.field = pid
+    uidInList.field = uid
+    max = 1
+    as = pageRecords
+    dataProcessing.10 = record-transformation
+    dataProcessing.10.table = pages
+  }
+
+  # The author of a blog post: the person of the same name in the data folder's "Authors"
+  # elements (people archetype), for the portrait and the role under the post title.
+  7052 = database-query
+  7052 {
+    if.isTrue.field = author
+    table = webcon_templates_item
+    pidInList = 7052
+    where = title = ###author### AND fieldname = 'webcon_items'
+    markers.author.field = author
+    max = 1
+    as = postAuthor
+    dataProcessing.10 = record-transformation
+    dataProcessing.10.table = webcon_templates_item
+  }
+}
+
+# Favicon: upstream's orange "P" mark (favicon.png, 128 px), inlined as upstream ships it once.
+page.headerData.7050 = TEXT
+page.headerData.7050.value = <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAKlBMVEVMaXH0jRb1jRbzixf0jBb1jRb0jRf////3qlL6x4z+8uP2nTf4uXD72bFo3dlrAAAABnRSTlMA5IEaWbPOt5VdAAAACXBIWXMAABYlAAAWJQFJUiTwAAAADnRFWHRTb2Z0d2FyZQBGaWdtYZ6xlmMAAAIuSURBVHja7dthc4MgDAbgghIgwP//u9N2vV47RzUG3u1KPveOxxApKrlcXmOarTOG9MM4O0+XNzFZR03DVA2TNdQ+3K+ELsOvYbcvv9fw60RsJGHuOP5aCj/ST53Dgsd/EcwEiBlTf5uVCBl/EQAL4KkMJtT490lwMMAtBbgEfKdgBgKuKTBIgMPOwBITdgbW5dBiAbZ6Ewa/K7iUGJK0CMx5wJ0RRMsxaQGuhoQFLHE4DdqAhZDAgIOEFgDPAQzwPqIB+wWtAJ7RgL2CdgBf0IB9ddAS4DMa4BMawGjAjjJoDGA04P292Brg4YCIBrA+4OWaQuaqILQGrL9jeRmqAIiieA6UAJSlc6AFqAhyHwAVWRHoAYhFRaAIiKLFUBEQRLsCRQDBAfxXAeFjMoCugYC+DQt4IUoMXoqjbFOmBgjgf8PEwuczJUBlU9ZlR1Tk+/LzgJTLmSfkKoDSVkR+ipbPBQfvN9FLitYAJjAggwEn3w+cByQwIBIWwIQFcAIDAmEBmbCASFhAJihg/1ejNgBOBAVEIiTg2JdLdQAHxU+3xwHHv6BrAjgKPuBrAbhk2RGGKiDlrYjlKWLMwrHV3w8MwAAMwAAMwAAMwAD8U4D5cIARHOuNume74Qeb4Ue74YfbkQ0Wtz4Xi50BVJPRYwagKXDAPqtHAvCNTvhWL3yzG7zdD9/wiG/5xDe94tt+O06Dsb+2frsuw1e7z1uXgrPvG/DX9v8WV77d/v8F8vaG5Fa1obgAAAAASUVORK5CYII=">
+
+# The social buttons of the site settings inside a content skin (thank-you page, cta variant 12).
+lib.parleySocial = FLUIDTEMPLATE
+lib.parleySocial {
+  templateName = SocialList
+  templateRootPaths.10 = EXT:webcon_templates/Resources/Private/Themes/Parley/Lib/
+  dataProcessing.10 = site
+  dataProcessing.10.as = site
+}

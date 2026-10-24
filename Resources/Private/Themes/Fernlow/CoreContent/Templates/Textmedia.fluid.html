@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Text beside its photo: the photo in an arched frame in the first column (under the label) with
+    its caption on a butter tape note, the text under the statement (imageorient 25, "beside,
+    right", puts the photo in the last column instead). With 3 or more columns (imagecols) the text comes first and the media become
+    a grid of small captioned thumbnails with muted captions (the image credits page).
+</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.imagecols} >= 3">
+        <f:then>
+            <div class="txt-body">
+                <f:if condition="{record.bodytext}"><div class="txt-copy txt-copy--plain">{record -> f:render.text(field: 'bodytext')}</div></f:if>
+                <f:if condition="{record.assets}"><ul class="txt-thumbs" role="list"><f:for each="{record.assets}" as="file"><li><fernlow:atom.photo image="{file}" maxWidth="640" sizes="(min-width: 961px) 16vw, (min-width: 641px) 30vw, 45vw" /><f:if condition="{file.description}"><p class="txt-caption">{file.description}</p></f:if></li></f:for></ul></f:if>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="txt-media{f:if(condition: '{record.imageorient} == 25', then: ' txt-media--right')}">
+                <f:if condition="{record.assets}"><div class="txt-figures"><f:for each="{record.assets}" as="file"><fernlow:atom.photo image="{file}" class="ph txt-arch rv" reveal="{true}" maxWidth="1200" sizes="(min-width: 961px) 24vw, 92vw"><f:if condition="{file.description}"><figcaption class="pic-note">{file.description}</figcaption></f:if></fernlow:atom.photo></f:for></div></f:if>
+                <f:if condition="{record.bodytext}"><div class="txt-copy">{record -> f:render.text(field: 'bodytext')}</div></f:if>
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

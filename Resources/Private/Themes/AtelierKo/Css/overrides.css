@@ -1,0 +1,477 @@
+/*
+ * Atelier Kō — hand fixes on top of the upstream bundle (appended last, unlayered: these rules
+ * beat every @layer rule whatever the specificity, so they stay narrow). Upstream's static state
+ * is the design; this file only carries what the TYPO3 markup needs instead of upstream's inline
+ * styles and scripts (contract §9, AddingATemplate.md step 5).
+ */
+
+/* TYPO3's own #c<uid> target inside a section that keeps upstream's id. */
+.tpl-anchor {
+  position: absolute;
+}
+
+/* In-page targets (#enquire, #topic=…) land below the sticky header. */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+/* ---- Upstream's inline --reveal-delay / --i values (CSP: no style attributes) ----------- */
+
+.ak-hero > figure.hero-in { --reveal-delay: 120ms; }
+.ak-pagehead .shell > .type-lead.hero-in { --reveal-delay: 120ms; }
+.ak-pagehead .shell > p.mono + .type-h1.hero-in { --reveal-delay: 90ms; }
+.ak-pagehead .shell > p.mono ~ .type-lead.hero-in { --reveal-delay: 180ms; }
+.ak-pagehead .shell > div.hero-in,
+.ak-pagehead > figure.hero-in { --reveal-delay: 260ms; }
+
+.fact:nth-child(4n + 2) { --reveal-delay: 70ms; }
+.fact:nth-child(4n + 3) { --reveal-delay: 140ms; }
+.fact:nth-child(4n + 4) { --reveal-delay: 210ms; }
+
+.ak-cards > .product-card:nth-child(3n + 2),
+.ak-cards > li:nth-child(3n + 2) .product-card,
+.ak-columns .grid > :nth-child(3n + 2),
+.ak-steps ol > li:nth-child(4n + 2) { --reveal-delay: 110ms; }
+.ak-cards > .product-card:nth-child(3n + 3),
+.ak-cards > li:nth-child(3n + 3) .product-card,
+.ak-columns .grid > :nth-child(3n + 3),
+.ak-steps ol > li:nth-child(4n + 3) { --reveal-delay: 220ms; }
+.ak-steps ol > li:nth-child(4n + 4) { --reveal-delay: 330ms; }
+
+.ak-feature .grid > [data-tpl-reveal]:not([data-tpl-reveal="mask"]) { --reveal-delay: 140ms; }
+.ak-story > :nth-child(2) { --reveal-delay: 120ms; }
+.ak-quote > :nth-child(2) { --reveal-delay: 140ms; }
+.ak-enquiry-band .grid > :nth-child(2) { --reveal-delay: 120ms; }
+
+#mobile-menu li.menu-item:nth-child(2) { --i: 1; }
+#mobile-menu li.menu-item:nth-child(3) { --i: 2; }
+#mobile-menu li.menu-item:nth-child(4) { --i: 3; }
+#mobile-menu li.menu-item:nth-child(5) { --i: 4; }
+#mobile-menu a.menu-item { --i: 5; }
+
+/* ---- Phone menu: upstream's full-screen panel as a modal <dialog> (shared module "menu") ---- */
+
+dialog[data-mobile-menu] {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+}
+
+dialog[data-mobile-menu]::backdrop {
+  background: transparent;
+}
+
+html.tpl-menu-open {
+  overflow: hidden;
+}
+
+/* ---- Rhythm ------------------------------------------------------------------------------ */
+
+/* The figures band right below the home opening keeps upstream's tighter gap (mt-14 / md:mt-20). */
+.ak-hero + .ak-band {
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .ak-hero + .ak-band {
+    margin-top: 5rem;
+  }
+}
+
+/* A page head without a photo and the section it introduces stay one unit: the head's own
+   bottom padding is the gap (upstream's catalogue head → filters). */
+.ak-pagehead:not(:has(> figure)) + :is(section, div) {
+  margin-top: 0;
+}
+
+/* The catalogue grid flows straight into its closing band (no doubled gap above the footer). */
+.ak-listing:has(+ .ak-closing) {
+  padding-bottom: 0;
+}
+
+/* Stone tone (frame_class tone-muted): the surface grey, padded like a band. */
+.ak-tone-muted {
+  background-color: var(--surface);
+  padding-block: 3rem;
+}
+
+/* ---- Product gallery: the thumbnails are radio labels, so the photos switch without JS ---- */
+
+.gallery-panel[data-tpl-gallery]:not(:first-child) {
+  display: none;
+}
+
+@supports selector(:has(*)) {
+  [data-tpl-gallery]:has(input:checked) > div > .gallery-panel[data-tpl-gallery] {
+    display: none;
+  }
+
+  [data-tpl-gallery]:has(input[value="0"]:checked) .gallery-panel[data-gallery-panel="0"],
+  [data-tpl-gallery]:has(input[value="1"]:checked) .gallery-panel[data-gallery-panel="1"],
+  [data-tpl-gallery]:has(input[value="2"]:checked) .gallery-panel[data-gallery-panel="2"],
+  [data-tpl-gallery]:has(input[value="3"]:checked) .gallery-panel[data-gallery-panel="3"],
+  [data-tpl-gallery]:has(input[value="4"]:checked) .gallery-panel[data-gallery-panel="4"],
+  [data-tpl-gallery]:has(input[value="5"]:checked) .gallery-panel[data-gallery-panel="5"] {
+    display: block;
+  }
+}
+
+.gallery-thumb[data-tpl-gallery]:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- Product details: an exclusive <details> list in the spec table's line language ------- */
+
+.ak-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.ak-details summary {
+  transition: color 240ms ease;
+}
+
+.ak-details summary:hover {
+  color: var(--accent);
+}
+
+.ak-details-mark::before {
+  content: "+";
+}
+
+.ak-details details[open] .ak-details-mark::before {
+  content: "−";
+}
+
+/* ---- Rich text (bodytext) in upstream's body style --------------------------------------- */
+
+.ak-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.ak-prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ak-prose a:hover {
+  color: var(--accent);
+}
+
+.ak-prose ul {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.ak-prose ul > li {
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.75rem;
+}
+
+/* Preflight resets ol as well: an editor's numbered list keeps its numbers. */
+.ak-prose ol {
+  list-style: decimal;
+  padding-left: 1.25em;
+}
+
+.ak-prose ol > li + li {
+  margin-top: 0.5rem;
+}
+
+.ak-prose strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---- Forms (EXT:form markup of Themes/AtelierKo/Form) ------------------------------------ */
+
+/* Extbase wraps the hidden state fields in a div. */
+.ak-form > div:has(> input[type="hidden"]) {
+  display: none;
+}
+
+.ak-enquiry .ak-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .ak-enquiry .ak-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ak-enquiry .ak-form > * {
+    grid-column: 1 / -1;
+  }
+
+  .ak-enquiry .ak-form > .ak-half {
+    grid-column: auto;
+  }
+}
+
+.ak-enquiry .field-label {
+  margin-bottom: 0.25rem;
+}
+
+.ak-enquiry .ak-send {
+  order: 1;
+}
+
+.ak-enquiry .ak-note {
+  order: 2;
+}
+
+.ak-send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ak-newsletter .ak-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.ak-newsletter .newsletter-field {
+  flex-wrap: wrap;
+}
+
+.ak-newsletter .ak-error-msg {
+  flex-basis: 100%;
+  padding-bottom: 0.5rem;
+}
+
+.ak-newsletter .ak-send {
+  order: 2;
+}
+
+.ak-newsletter .ak-send .btn {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.ak-newsletter .ak-note {
+  order: 3;
+  margin-top: 1rem;
+}
+
+.ak-thanks:focus {
+  outline: none;
+}
+
+/* ---- 404: upstream's centred page head in the smaller hero type --------------------------- */
+
+.ak-error .ak-pagehead .shell {
+  padding-block: 0;
+}
+
+.ak-error .type-h1 {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 4.9vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.038em;
+}
+
+.ak-error .type-lead {
+  max-width: 46ch;
+}
+
+/* Form classes in the definitions (YAML) are not Tailwind sources: size the message box here. */
+.ak-enquiry textarea.field {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* ---- Skip link: the focus utilities (not-sr-only) zero the .btn padding; keep the button ---- */
+
+.ak-skip:focus {
+  padding: 1.0625rem 2rem;
+}
+
+/* ---- Field contrast (WCAG 1.4.3 / 1.4.11): upstream mixes the placeholders down to 2.4:1 and
+   draws the underlines at 1.8:1. Placeholders take --muted (6.2:1), underlines a grey at 3:1;
+   focus keeps upstream's walnut. ---------------------------------------------------------- */
+
+.field::placeholder,
+.newsletter-field input::placeholder {
+  color: var(--muted);
+}
+
+.field,
+.newsletter-field {
+  border-bottom-color: #8a8a86;
+}
+
+.field:focus,
+.newsletter-field:focus-within {
+  border-bottom-color: var(--accent);
+}
+
+/* The newsletter's label is visible above the centred field (a placeholder is no label). */
+.ak-newsletter .ak-newsletter-label {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+/* ---- Small print: no single word alone on the last line ------------------------------------ */
+
+.ak-caption,
+.ak-note {
+  text-wrap: pretty;
+}
+
+/* ---- Phone tracks: the picks, the related pieces and the commission steps scroll sideways
+   (cards at 80 %, the next one peeking) instead of stacking 1,300 px of cards. ------------- */
+
+@media (max-width: 767px) {
+  .ak-track {
+    display: flex;
+    gap: 1rem;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .ak-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ak-track > * {
+    flex: 0 0 80%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.ak-track:focus-visible {
+  outline-offset: 6px;
+}
+
+/* ---- Pages below a section page: the breadcrumb sits where the page head's top padding was ---- */
+
+.ak-crumbs + .ak-pagehead > .shell,
+.ak-crumbs + section > .ak-pagehead > .shell {
+  padding-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .ak-crumbs + .ak-pagehead > .shell,
+  .ak-crumbs + section > .ak-pagehead > .shell {
+    padding-top: 2rem;
+  }
+}
+
+/* ---- Journal: a note reads as a column — each text element's heading left (five columns), its
+   text from column seven, like the studio's "We started with one chair"; the abstract opens it as
+   a standfirst in ink. ---------------------------------------------------------------------- */
+
+.ak-standfirst {
+  color: var(--ink);
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.ak-article .ak-core {
+  margin-top: 4.5rem;
+}
+
+.ak-article .ak-core > h2.type-h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.ak-article .ak-core .ak-prose {
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 768px) {
+  .ak-article .ak-core {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 3rem;
+    margin-top: 6rem;
+  }
+
+  .ak-article .ak-core > * {
+    grid-column: 1 / -1;
+  }
+
+  .ak-article .ak-core > :is(h2, h3) {
+    grid-column: 1 / span 5;
+  }
+
+  .ak-article .ak-core > .ak-prose {
+    grid-column: 7 / -1;
+  }
+}
+
+/* A teaser's title is its link; the link's ::after covers the whole teaser (photo included). */
+.ak-post {
+  position: relative;
+}
+
+.ak-post-link {
+  transition: color 240ms ease;
+}
+
+.ak-post-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ak-post:hover :is(.ak-post-link, .ak-post-more) {
+  color: var(--accent);
+}
+
+.ak-post-link:focus-visible {
+  outline: none;
+}
+
+.ak-post:has(.ak-post-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.ak-journal .ak-track > :nth-child(3n + 2) { --reveal-delay: 110ms; }
+.ak-journal .ak-track > :nth-child(3n + 3) { --reveal-delay: 220ms; }
+.ak-more li:nth-child(2) { --reveal-delay: 90ms; }
+.ak-more li:nth-child(3) { --reveal-delay: 180ms; }
+
+/* ---- Questions: one group after another, the label above its hairline ---------------------- */
+
+.ak-faq-group + .ak-faq-group {
+  margin-top: 3.5rem;
+}
+
+/* ---- Makers: the text column follows its portrait in ---------------------------------------- */
+
+.ak-maker > [data-tpl-reveal]:not([data-tpl-reveal="mask"]) { --reveal-delay: 140ms; }
+
+/* ---- Thumbnail grids (image credits): an odd last thumbnail on phones spans the row as a
+   landscape crop instead of standing alone in half of it. ------------------------------------- */
+
+@media (max-width: 767px) {
+  .ak-thumbs > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .ak-thumbs > li:last-child:nth-child(odd) img {
+    aspect-ratio: 16 / 10;
+  }
+}

@@ -1,0 +1,17 @@
+# Backend layout WebconOderaArticle (Architecture.md §11): one column "main" (colPos 0), rendered by
+# Resources/Private/Themes/Odera/Templates/Pages/WebconOderaArticle.fluid.html, which builds the
+# article head from the page properties (title, subtitle, abstract, author, last updated, media).
+# Imported only by the "Template: Odera" set (Configuration/Sets/TemplateOdera/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconOderaArticle {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/odera.xlf:backendLayout.article
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/odera.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

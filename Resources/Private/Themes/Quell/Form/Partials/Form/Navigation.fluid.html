@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Quell's send row (upstream button.send: full width, a bright hairline on top, 3rem "Send" and an arrow that slides right on hover); back/next for multi-step forms.</f:comment>
+<f:if condition="{form.previousEnabledPage}">
+    <f:form.button property="__currentPage" value="{form.previousEnabledPage.index}" formnovalidate="formnovalidate" class="send send--back"><span>{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'previousButtonLabel')}</span></f:form.button>
+</f:if>
+<f:if condition="{form.nextEnabledPage}">
+    <f:then>
+        <f:form.button property="__currentPage" value="{form.nextEnabledPage.index}" class="send"><span>{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'nextButtonLabel')}</span><span class="arr" aria-hidden="true">→</span></f:form.button>
+    </f:then>
+    <f:else>
+        <f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="send"><span>{formvh:translateElementProperty(element: form, renderingOptionProperty: 'submitButtonLabel')}</span><span class="arr" aria-hidden="true">→</span></f:form.button>
+    </f:else>
+</f:if>
+</html>

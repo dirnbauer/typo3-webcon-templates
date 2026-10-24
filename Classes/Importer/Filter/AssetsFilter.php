@@ -37,11 +37,17 @@ final class AssetsFilter implements TemplateFilter
     {
         $this->targets = [];
         $this->sections($document, $context);
+        $this->pages($document, $context);
         $this->chrome($document, $context);
         $this->stylesheets($context);
         foreach ($context->manifest->all() as $record) {
             if ($record->kind === 'licence' && $record->ships()) {
                 $this->ship($record->source, 'licence', $context, 'assets.yaml licence text');
+            }
+            // Derived files (Snapshot::absolute) have no element to claim them: every shipping
+            // row ships, and the mapping references the fixture by its path (literal files).
+            if (str_starts_with($record->source, 'derived/') && $record->kind !== 'licence' && $record->ships()) {
+                $this->ship($record->source, $record->kind === 'content' ? 'content' : 'chrome', $context, 'assets.yaml derived file');
             }
         }
         $context->report->count($this->id(), 'files shipped', count($this->targets));
@@ -69,6 +75,28 @@ final class AssetsFilter implements TemplateFilter
                         $context->report->warn($this->id(), sprintf('section %s: image %s is not claimed by a File rule (map it under files:, or drop it).', $section->key, $source));
                     }
                 }
+            }
+        }
+    }
+
+    /**
+     * Page file fields (`files:` on a page, e.g. an article's `media` cover), read from the
+     * page's own route.
+     */
+    private function pages(ImportDocument $document, FilterContext $context): void
+    {
+        foreach ($context->mapping->allPages() as $page) {
+            $route = $page->route ?? $context->mapping->route;
+            if ($page->files === [] || !$context->snapshot->hasRoute($route)) {
+                continue;
+            }
+            $root = $document->document($route)->documentElement;
+            if ($root === null) {
+                continue;
+            }
+            $claimed = [];
+            foreach ($page->files as $rule) {
+                $this->files($root, $rule, $route, $context, 'page ' . $page->key, $claimed);
             }
         }
     }

@@ -1,0 +1,26 @@
+<f:comment>
+    A responsive img of a FAL image: src at maxWidth (never wider than the original), srcset with
+    480 / 800 / 1200 / 1600 / 2400 px candidates below that, and sizes = the width the layout gives
+    it. SVGs (the client wordmarks, the integration glyphs) are printed as they are. decorative
+    writes alt=""; priority = the first screen's image (eager, fetchpriority high). class goes on
+    the img (upstream classes such as hero__img, mock__img).
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="maxWidth" type="int" optional="{true}" default="1600" />
+<f:argument name="sizes" type="string" optional="{true}" default="100vw" />
+<f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:variable name="alt" value="{f:if(condition: decorative, then: '', else: image.alternative)}" />
+<f:if condition="{image.extension} == 'svg'">
+    <f:then><img src="{f:uri.image(image: image)}" alt="{alt}"{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"') -> f:format.raw()} loading="lazy" decoding="async"{f:if(condition: image.properties.width, then: ' width="{image.properties.width}" height="{image.properties.height}"') -> f:format.raw()}></f:then>
+    <f:else>
+        <f:variable name="original" value="{image.properties.width}" />
+        <f:variable name="largest" value="{f:if(condition: '{original} > 0 && {original} < {maxWidth}', then: original, else: maxWidth)}" />
+        <f:variable name="srcset"><f:for each="{0: 480, 1: 800, 2: 1200, 3: 1600}" as="candidate"><f:if condition="{candidate} < {largest}">{f:uri.image(image: image, maxWidth: candidate)} {candidate}w, </f:if></f:for>{f:uri.image(image: image, maxWidth: largest)} {largest}w</f:variable>
+        <f:if condition="{priority}">
+            <f:then><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" class="{class}" fetchpriority="high" /></f:then>
+            <f:else><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" class="{class}" loading="lazy" decoding="async" /></f:else>
+        </f:if>
+    </f:else>
+</f:if>

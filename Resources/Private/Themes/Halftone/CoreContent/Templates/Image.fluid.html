@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Pictures in the column, each with its caption and credit in the mono line (upstream .article-body figcaption).</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:for each="{record.image}" as="file">
+        <figure>
+            <halftone:atom.picture image="{file}" maxWidth="1400" sizes="(min-width: 768px) 42rem, 100vw" class="w-full" />
+            <f:if condition="{file.description} || {file.title}"><figcaption><f:if condition="{file.description}"><span>{file.description} </span></f:if><f:if condition="{file.title}"><span class="opacity-80">{file.title}</span></f:if></figcaption></f:if>
+        </figure>
+    </f:for>
+</f:section>
+</html>

@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "testimonials" archetype, variant 12 marquee (upstream section.testimonials):
+    centred heading and lede, then the review cards drifting across the full width (CSS keyframes;
+    paused on hover and focus and with the pause switch below, which touch and keyboard users reach
+    (WCAG 2.2.2); still under reduced motion). The cards are listed once for assistive
+    technology; the copy that closes the loop is rendered here (upstream's script cloned it) and is
+    hidden and inert, its names demoted from headings.
+</f:comment>
+<parley:layout.section class="testimonials bleed" id="c{data.uid}" anchor="testimonials" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <header class="testimonials__header">
+        <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+        <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" />
+        <f:if condition="{data.lead}"><p class="testimonials__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </header>
+    <f:if condition="{data.webcon_items}">
+        <div class="marquee" role="region" tabindex="0" aria-label="{f:translate(key: 'testimonials.track', domain: 'webcon_templates.themes.parley')}">
+            <ul class="marquee__track" role="list">
+                <f:for each="{data.webcon_items}" as="quote"><li class="tcard"><f:render section="Card" arguments="{quote: quote, copy: 0}" /></li></f:for>
+                <f:for each="{data.webcon_items}" as="quote"><li class="tcard" aria-hidden="true" inert><f:render section="Card" arguments="{quote: quote, copy: 1}" /></li></f:for>
+            </ul>
+        </div>
+        <div class="testimonials__pause"><parley:atom.pause label="{f:translate(key: 'pause.reviews', domain: 'webcon_templates.themes.parley')}" /></div>
+    </f:if>
+</parley:layout.section>
+
+<f:section name="Card">
+    <p class="tcard__quote">{quote -> f:render.text(field: 'text')}</p>
+    <figure class="tcard__author">
+        <f:for each="{quote.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:image image="{file}" maxWidth="208" class="tcard__avatar" alt="" loading="lazy" decoding="async" /></f:if></f:for>
+        <figcaption>
+            <f:if condition="{copy}"><f:then><span class="tcard__name">{quote.title}</span></f:then><f:else><h3 class="tcard__name">{quote -> f:render.text(field: 'title')}</h3></f:else></f:if>
+            <f:if condition="{quote.accent}"><span class="tcard__role">{quote -> f:render.text(field: 'accent')}</span></f:if>
+        </figcaption>
+    </figure>
+</f:section>
+</html>

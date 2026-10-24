@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Header of a core element: an h1 is set as a large statement (the 404 page), any other level as Quell's bracketed label; the subheader below it, small and dim.</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <div class="essay-head">
+        <quell:atom.heading level="{record.header_layout}" id="c{record.uid}-h" class="{f:if(condition: '{record.header_layout} == 1', then: 'big', else: 'label')}"><f:editMode><f:then>{record -> f:render.text(field: 'header')}</f:then><f:else>{record.header -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></quell:atom.heading>
+        <f:if condition="{record.subheader}"><p class="small dim">{record -> f:render.text(field: 'subheader')}</p></f:if>
+    </div>
+</f:if>
+</html>

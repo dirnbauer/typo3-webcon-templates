@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconQuietPagesPage: inner pages, upstream's breadcrumb above the page title element (a hero "page" band, the about story or the contact section).</f:comment>
+<f:layout name="QuietPages" />
+<f:section name="Main">
+    <div class="shell pt-14 sm:pt-20"><quietpages:molecule.breadcrumb items="{breadcrumb}" /></div>
+    <f:render partial="PageTitle" arguments="{content: content, page: page, pageRecord: page.pageRecord}" />
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

@@ -1,0 +1,16 @@
+# Backend layout WebconQuellHome (Architecture.md §11): one column "main" (colPos 0), rendered by
+# Resources/Private/Themes/Quell/Templates/Pages/WebconQuellHome.fluid.html. Imported only by the
+# "Template: Quell" set (Configuration/Sets/TemplateQuell/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconQuellHome {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:backendLayout.home
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

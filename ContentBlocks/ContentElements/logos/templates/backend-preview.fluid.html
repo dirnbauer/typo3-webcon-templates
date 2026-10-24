@@ -14,6 +14,7 @@
         </span></p>
         <f:if condition="{data.header}"><h3>{data.header -> tpl:format.plain() -> f:format.crop(maxCharacters: 140)}</h3></f:if>
         <f:if condition="{data.eyebrow}"><p><strong><f:translate key="LLL:EXT:webcon_templates/ContentBlocks/ContentElements/logos/language/labels.xlf:eyebrow.label"/>:</strong> {data.eyebrow -> f:format.crop(maxCharacters: 120)}</p></f:if>
+        <f:if condition="{data.lead}"><p><strong><f:translate key="LLL:EXT:webcon_templates/ContentBlocks/ContentElements/logos/language/labels.xlf:lead.label"/>:</strong> {data.lead -> f:format.crop(maxCharacters: 120)}</p></f:if>
         <ul>
             <f:if condition="{data.webcon_items}"><li><f:translate key="LLL:EXT:webcon_templates/ContentBlocks/ContentElements/logos/language/labels.xlf:webcon_items.label"/>: {data.webcon_items -> f:count()}</li></f:if>
         </ul>

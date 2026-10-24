@@ -24,6 +24,10 @@ fields:
         identifier: header_layout
         useExistingField: true
   -
+    identifier: lead
+    type: Textarea
+    rows: 3
+  -
     identifier: webcon_items
     type: Collection
     foreign_table: webcon_templates_item

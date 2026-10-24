@@ -1,0 +1,16 @@
+# Backend layout WebconHalftonePage (Architecture.md §11), rendered by
+# Resources/Private/Themes/Halftone/Templates/Pages/WebconHalftonePage.fluid.html. Imported only by the
+# "Template: Halftone" set (Configuration/Sets/TemplateHalftone/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconHalftonePage {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:backendLayout.page
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

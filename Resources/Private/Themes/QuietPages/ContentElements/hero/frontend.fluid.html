@@ -1,0 +1,46 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quiet Pages skin of the "hero" archetype. Variants (layout): 11 full bleed = the front page's
+    opening (upstream: the headline with italic accents over the misty hills, the lead, two buttons;
+    the section slides under the sticky header and the photo fades into the paper at the top);
+    14 page = the page header of inner pages (h1 + lead below the breadcrumb, upstream's PageHeader),
+    always the page's h1 unless its header is hidden (100); on the page that holds the essays
+    (Writing) the lead ends with their number ("8 pieces so far.", {articles} from setup.typoscript).
+    Any other value renders the opening.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Page" arguments="{data: data, articles: articles}" /></f:case>
+    <f:defaultCase><f:render section="Opening" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: 'italic') -> tpl:format.lines()}</f:else></f:editMode></f:section>
+
+<f:section name="Opening">
+<section class="relative isolate -mt-(--header-h) flex min-h-[min(100svh,58rem)] flex-col overflow-hidden pt-(--header-h)" id="c{data.uid}"{f:if(condition: data.header, then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()} data-tpl-hero>
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><quietpages:atom.picture image="{file}" maxWidth="2400" sizes="100vw" priority="{true}" decorative="{true}" class="hero-image absolute inset-0 -z-10 size-full object-cover object-bottom" data="{tpl-hero: 'true'}" /></f:if></f:for>
+    <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true" data-tpl-hero></div>
+    <div class="shell flex flex-col items-center pt-14 text-center sm:pt-20 lg:pt-24" data-tpl-hero>
+        <quietpages:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="serif rise max-w-5xl text-display font-light"><f:render section="Heading" arguments="{data: data}" /></quietpages:atom.heading>
+        <f:if condition="{data.lead}"><p class="rise rise-1 mt-7 max-w-xl text-lead text-body" data-tpl-hero>{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="({data.cta_link.url} && {data.cta_label}) || ({data.secondary_link.url} && {data.secondary_label})">
+            <div class="rise rise-2 mt-10 flex flex-wrap items-center justify-center gap-3" data-tpl-hero>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><f:link.typolink parameter="{data.cta_link}" class="btn btn-primary group">{data -> f:render.text(field: 'cta_label')}<quietpages:atom.icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" /></f:link.typolink></f:if>
+                <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><f:link.typolink parameter="{data.secondary_link}" class="btn btn-quiet">{data -> f:render.text(field: 'secondary_label')}</f:link.typolink></f:if>
+            </div>
+        </f:if>
+    </div>
+</section>
+</f:section>
+
+<f:section name="Page">
+<header id="c{data.uid}">
+    <div class="shell pb-14 sm:pb-20">
+        <f:if condition="{data.eyebrow}"><p class="rise mt-5 font-mono text-sm text-muted">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+        <quietpages:atom.heading level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" id="c{data.uid}-h" class="serif rise rise-1 {f:if(condition: data.eyebrow, then: 'mt-3', else: 'mt-5')} max-w-4xl text-headline font-normal"><f:render section="Heading" arguments="{data: data}" /></quietpages:atom.heading>
+        <f:variable name="pieces" value="0" />
+        <f:for each="{articles}" as="entry"><f:if condition="{entry.data.pid} == {data.pid}"><f:variable name="pieces" value="{pieces + 1}" /></f:if></f:for>
+        <f:if condition="{data.lead} || {pieces} > 0"><p class="rise rise-2 mt-5 max-w-2xl text-lead text-body"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if><f:if condition="{pieces} > 0"> {f:translate(key: 'archive.soFar', domain: 'webcon_templates.themes.quiet_pages', arguments: {count: pieces})}</f:if></p></f:if>
+    </div>
+</header>
+</f:section>
+</html>

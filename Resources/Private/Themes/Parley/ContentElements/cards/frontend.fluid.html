@@ -1,0 +1,110 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "cards" archetype. Variants (layout):
+      13 feature        "Why Parley" (upstream section.why): four numbered cards; the featured one
+                        (item "featured") stands open with its screen and text, the others show
+                        number, pixel mosaic and title. A card opens on hover or focus and stays
+                        open (JS module Parley/cards, as upstream; without JS hover and focus open it
+                        with CSS). Below 1201 px every card is open.
+      15 tiles          the workflow tiles (upstream section.wfgrid): group tag, title, text and the
+                        "View workflow" link
+      152 feature-tiles the product features of a workflow page (upstream section.wdprod): heading,
+                        then the first card wide with its screen, the others small, each marked with
+                        as many orange dots as its position
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="15"><f:render section="Tiles" arguments="{data: data}" /></f:case>
+    <f:case value="152"><f:render section="Product" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Why" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Why">
+<parley:layout.section class="why" id="c{data.uid}" anchor="why" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <header class="why__header">
+        <div class="why__heading">
+            <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+            <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" />
+        </div>
+        <f:if condition="{data.lead}"><p class="why__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </header>
+    <f:if condition="{data.webcon_items}">
+        <div class="why-cards" role="list" data-tpl-cards>
+            <f:for each="{data.webcon_items}" as="card" iteration="i">
+                <div class="wcard{f:if(condition: card.featured, then: ' is-active')}" data-index="{f:if(condition: '{i.cycle} < 10', then: '0')}{i.cycle}" tabindex="0" role="listitem" aria-labelledby="c{data.uid}-card{i.cycle}">
+                    <div class="wcard__closed" aria-hidden="true">
+                        <f:comment>The pale number of the closed card is decoration (as the whole closed face, aria-hidden): drawn from an attribute so it is no text a contrast checker or reader meets; editable in the Visual Editor.</f:comment>
+                        <f:if condition="{card.kicker}"><f:editMode><f:then><p class="wcard__number">{card -> f:render.text(field: 'kicker')}</p></f:then><f:else><p class="wcard__number" data-number="{card.kicker}"></p></f:else></f:editMode></f:if>
+                        <div class="wcard__mosaic"><f:switch expression="{i.index}"><f:case value="0"><parley:atom.mosaic name="a" /></f:case><f:case value="1"><parley:atom.mosaic name="d" /></f:case><f:case value="2"><parley:atom.mosaic name="b" /></f:case><f:defaultCase><parley:atom.mosaic name="c" /></f:defaultCase></f:switch></div>
+                        <p class="wcard__title-closed">{card.title}</p>
+                    </div>
+                    <div class="wcard__open">
+                        <f:if condition="{card.image}"><div class="wcard__img"><f:for each="{card.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><parley:atom.picture image="{file}" maxWidth="800" sizes="(min-width: 1201px) 386px, (min-width: 811px) 46vw, 92vw" /></f:if></f:for></div></f:if>
+                        <div class="wcard__content">
+                            <h3 class="wcard__title" id="c{data.uid}-card{i.cycle}">{card -> f:render.text(field: 'title')}</h3>
+                            <f:if condition="{card.text}"><p class="wcard__desc">{card -> f:render.text(field: 'text')}</p></f:if>
+                        </div>
+                    </div>
+                </div>
+            </f:for>
+        </div>
+    </f:if>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Tiles">
+<parley:layout.section class="wfgrid" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="visually-hidden" /></f:if>
+    <f:if condition="{data.webcon_items}">
+        <ul class="wfgrid__list" role="list">
+            <f:for each="{data.webcon_items}" as="tile">
+                <li class="wfcard">
+                    <f:if condition="{tile.category}"><p class="wfcard__tag">{tile -> f:render.text(field: 'category')}</p></f:if>
+                    <div class="wfcard__body">
+                        <parley:atom.heading level="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 3, else: 2)}" class="wfcard__title">{tile -> f:render.text(field: 'title')}</parley:atom.heading>
+                        <f:if condition="{tile.text}"><p class="wfcard__desc">{tile -> f:render.text(field: 'text')}</p></f:if>
+                        <f:if condition="{tile.link.url}"><f:link.typolink parameter="{tile.link}" class="wfcard__link"><f:if condition="{tile.link_label}"><f:then>{tile -> f:render.text(field: 'link_label')}</f:then><f:else>{f:translate(key: 'workflow.view', domain: 'webcon_templates.themes.parley')}</f:else></f:if><span class="visually-hidden">: {tile.title}</span><parley:atom.icon name="chevron" /></f:link.typolink></f:if>
+                    </div>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Product">
+<parley:layout.section class="wdprod" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <header class="wdprod__header">
+        <div class="wdprod__heading">
+            <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+            <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" />
+        </div>
+        <f:if condition="{data.lead}"><p class="wdprod__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </header>
+    <f:for each="{data.webcon_items}" as="feature" iteration="i">
+        <f:if condition="{i.isFirst}">
+            <div class="wdwide">
+                <div class="wdwide__text">
+                    <span class="wdwide__dots" aria-hidden="true"><i></i></span>
+                    <h3 class="wdwide__title">{feature -> f:render.text(field: 'title')}</h3>
+                    <f:if condition="{feature.text}"><p class="wdwide__desc">{feature -> f:render.text(field: 'text')}</p></f:if>
+                </div>
+                <f:if condition="{feature.image}"><div class="wdwide__media"><f:for each="{feature.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><parley:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 1201px) 740px, 92vw" /></f:if></f:for></div></f:if>
+            </div>
+        </f:if>
+    </f:for>
+    <f:if condition="{data.webcon_items -> f:count()} > 1">
+        <ul class="wdfeat" role="list">
+            <f:for each="{data.webcon_items}" as="feature" iteration="i">
+                <f:if condition="{i.isFirst}"><f:else>
+                    <li class="wdfeat__item">
+                        <span class="wdwide__dots" aria-hidden="true"><f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8}" as="dot" iteration="d"><f:if condition="{d.index} <= {i.index}"><i></i></f:if></f:for></span>
+                        <h3 class="wdfeat__title">{feature -> f:render.text(field: 'title')}</h3>
+                        <f:if condition="{feature.text}"><p class="wdfeat__desc">{feature -> f:render.text(field: 'text')}</p></f:if>
+                    </li>
+                </f:else></f:if>
+            </f:for>
+        </ul>
+    </f:if>
+</parley:layout.section>
+</f:section>
+</html>

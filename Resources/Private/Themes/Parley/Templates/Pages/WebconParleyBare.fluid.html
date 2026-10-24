@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Backend layout WebconParleyBare: upstream's Bare layout for the waitlist and the thank-you
+    page (.wl): no header, no footer; the wordmark, the sign-up element and a small foot on the
+    left, the page's media image (page properties, "Media") filling the right half.
+</f:comment>
+<f:layout name="Parley" />
+<f:section name="Shell">bare</f:section>
+<f:section name="Main">
+    <f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+    <f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+    <div class="wl">
+        <div class="wl__left">
+            <a class="wl__brand" href="{f:uri.page(pageUid: site.rootPageId)}" aria-label="{f:translate(key: 'header.home', domain: 'webcon_templates.themes.parley')}"><parley:atom.logo name="{brand.name}" decorative="{true}" /></a>
+            <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+            <f:render.contentArea contentArea="{content.main}" />
+            <footer class="wl__footer">
+                <p>{f:translate(key: 'footer.copyright', domain: 'webcon_templates.themes.parley', arguments: {year: year, siteName: brand.name})} {f:translate(key: 'waitlist.byline', domain: 'webcon_templates.themes.parley')}</p>
+                <p><f:for each="{parleyLegalMenu}" as="item" iteration="i"><f:if condition="{i.isFirst}"><a href="{item.link}">{item.title}</a></f:if></f:for></p>
+            </footer>
+        </div>
+        <div class="wl__right">
+            <f:for each="{pageRecords.0.record.media}" as="screen" iteration="m"><f:if condition="{m.isFirst}"><parley:atom.picture image="{screen}" maxWidth="2400" sizes="50vw" priority="{true}" /></f:if></f:for>
+        </div>
+    </div>
+</f:section>
+</html>

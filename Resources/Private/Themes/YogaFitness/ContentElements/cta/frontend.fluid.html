@@ -1,0 +1,70 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "cta" archetype.
+    11 image-band (upstream section#get-started): the photo fading up into white, the centred
+       heading (| = line break; the lotus chip follows the *accented* word), lead and the dark
+       button; a note turns on the studio's contact details from the site settings (note = their
+       label, "Get in touch with us"; site processor of setup.typoscript) — without it the band is
+       upstream's compact one; then the CSS marquee of the items (title + *accent* in Instrument
+       Serif, repeated, decorative).
+    12 newsletter (upstream .newsletter box): the mist box with heading and lead, then the form of
+       the Form element in "records" (Forms/YogaFitness/newsletter.form.yaml) or, without a form,
+       up to two buttons (upstream's "Ready to Roll Out Your Mat?" box of the articles).
+</f:comment>
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:switch expression="{data.layout}">
+    <f:case value="11">
+        <f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+        <f:variable name="image" value="" />
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="image" value="{file}" /></f:if></f:for>
+        <section class="cta{f:if(condition: data.note, else: ' cta--compact')}" id="get-started" aria-labelledby="c{data.uid}-h">
+            <span class="tpl-anchor" id="c{data.uid}"></span>
+            <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2000" sizes="100vw" decorative="{true}" class="cta__bg" /></f:if>
+            <div class="container cta__head">
+                <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(tag: 'span', class: 'cta__word') -> tpl:format.lines() -> f:replace(search: '</span>', replace: '</span> <span class="lotus-chip" aria-hidden="true"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-lotus"></use></svg></span>') -> f:format.raw()}</f:else></f:editMode></yogafitness:atom.heading>
+                <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--dark" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if>
+            </div>
+            <f:if condition="{data.note} && ({brand.email} || {brand.address} || {brand.phone})">
+                <div class="container contact">
+                    <div>
+                        <p class="contact__label">{data -> f:render.text(field: 'note')}</p>
+                        <f:if condition="{brand.email}"><a class="contact__email" href="mailto:{brand.email}">{brand.email}</a></f:if>
+                    </div>
+                    <address><f:if condition="{brand.address}">{brand.address -> f:format.nl2br()}</f:if><f:if condition="{brand.phone}"><a href="tel:{brand.phone -> f:replace(search: ' ', replace: '') -> f:replace(search: '(', replace: '') -> f:replace(search: ')', replace: '') -> f:replace(search: '-', replace: '')}">{brand.phone}</a></f:if></address>
+                </div>
+            </f:if>
+            <f:if condition="{data.webcon_items}">
+                <div class="marquee" aria-hidden="true">
+                    <div class="marquee__track">
+                        <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6}" as="round"><f:for each="{data.webcon_items}" as="word"><span>{word.title}<f:if condition="{word.accent}"> <em class="serif">{word.accent}</em></f:if><i class="slash"></i></span></f:for></f:for>
+                    </div>
+                </div>
+            </f:if>
+        </section>
+    </f:case>
+    <f:defaultCase>
+        <f:variable name="form" value="" />
+        <f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+        <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" labelledby="c{data.uid}-h">
+            <div class="newsletter">
+                <div>
+                    <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></yogafitness:atom.heading>
+                    <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+                </div>
+                <f:if condition="{form}">
+                    <f:then><div class="newsletter__form"><f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" /></div></f:then>
+                    <f:else>
+                        <f:if condition="{data.cta_link.url} || {data.secondary_link.url}">
+                            <div class="newsletter__actions">
+                                <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--dark" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if>
+                                <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><a class="btn btn--line" href="{f:uri.typolink(parameter: data.secondary_link)}">{data -> f:render.text(field: 'secondary_label')}</a></f:if>
+                            </div>
+                        </f:if>
+                    </f:else>
+                </f:if>
+            </div>
+        </yogafitness:layout.section>
+    </f:defaultCase>
+</f:switch>
+</html>

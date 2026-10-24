@@ -1,0 +1,89 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "cards" archetype. Variants (layout):
+    14 product (upstream header.section-head#shop + div.shop): the centred head and the pieces,
+       four a row (two on tablets and phones), each with its price tag and the quiet "Order this"
+       pill (Molecule/Piece). The columns follow the number of pieces: three pieces sit three a row
+       in a landscape frame (one a row on phones); more than four become a scroll-snap track on
+       phones (a labelled, focusable region). A piece's link opens the order form with the piece
+       preselected: its target plus #piece=<name> (only when the target has no fragment of its own).
+       The section keeps upstream's #shop and its huge head when its pieces carry prices (a shop);
+       a showcase without prices (past commissions) gets the compact head.
+    16 classes = the workshops (the Saturday class, the glaze morning, private evenings): the compact
+       centred head, then one card per class like a piece (Molecule/Piece): the photo with the price
+       tag, the name, a muted line, the class's facts (when, how long, how many) between hairlines and
+       the quiet pill to the class's page (link_label / link; no #piece fragment). Columns follow the
+       number of classes as for pieces.
+    17 events = dated sessions (the next Saturdays with seats left, the firing days): the compact
+       centred head, then one row per date between hairlines: the date (title) and the time
+       (kicker), a note (text), the seats or status (badge; featured = few left, drawn orange) and
+       the quiet button (link_label / link) when the date can be booked.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="16"><f:render section="Classes" arguments="{data: data}" /></f:case>
+    <f:case value="17"><f:render section="Events" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Product" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Product">
+<f:variable name="count" value="{data.webcon_items -> f:count()}" />
+<f:variable name="priced" value="0" />
+<f:for each="{data.webcon_items}" as="item"><f:if condition="{item.price}"><f:variable name="priced" value="1" /></f:if></f:for>
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<ocra:layout.section class="kiln" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}">
+    <f:if condition="{shown} || {data.lead}"><ocra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" anchor="{f:if(condition: priced, then: 'shop')}" class="{f:if(condition: priced, else: 'is-compact')}" /></f:if>
+    <f:if condition="{count}">
+        <f:variable name="layoutClass"><f:if condition="{count} == 3"><f:then> shop--3</f:then><f:else><f:if condition="{count} > 4"> shop--track</f:if></f:else></f:if></f:variable>
+        <f:variable name="regionAttributes"><f:if condition="{count} > 4"> role="region" tabindex="0" aria-label="{f:translate(key: 'shop.track', domain: 'webcon_templates.themes.ocra', arguments: {title: '{data.header -> tpl:format.plain()}'}) -> f:format.htmlspecialchars()}"</f:if></f:variable>
+        <f:variable name="sizes"><f:if condition="{count} == 3"><f:then>(min-width: 761px) 32vw, 92vw</f:then><f:else><f:if condition="{count} > 4"><f:then>(min-width: 1001px) 24vw, (min-width: 761px) 46vw, 62vw</f:then><f:else>(min-width: 1001px) 24vw, 46vw</f:else></f:if></f:else></f:if></f:variable>
+        <div class="shop{layoutClass}"{regionAttributes -> f:format.raw()}>
+            <f:for each="{data.webcon_items}" as="item">
+                <f:variable name="target"><f:if condition="{item.link.url}">{f:uri.typolink(parameter: item.link)}</f:if></f:variable>
+                <f:variable name="href"><f:if condition="{target}"><f:if condition="{target -> f:split(separator: '#') -> f:count()} == 1"><f:then>{target}#piece={item.title -> f:format.urlencode()}</f:then><f:else>{target}</f:else></f:if></f:if></f:variable>
+                <ocra:molecule.piece item="{item}" href="{href -> f:format.trim()}" label="{f:translate(key: 'shop.order', domain: 'webcon_templates.themes.ocra')}" sizes="{sizes -> f:format.trim()}" />
+            </f:for>
+        </div>
+    </f:if>
+</ocra:layout.section>
+</f:section>
+
+<f:section name="Classes">
+<f:variable name="count" value="{data.webcon_items -> f:count()}" />
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<ocra:layout.section class="kiln classes" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}">
+    <f:if condition="{shown} || {data.lead}"><ocra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="is-compact" /></f:if>
+    <f:if condition="{count}">
+        <f:variable name="layoutClass"><f:if condition="{count} == 3"><f:then> shop--3</f:then><f:else><f:if condition="{count} > 4"> shop--track</f:if></f:else></f:if></f:variable>
+        <f:variable name="regionAttributes"><f:if condition="{count} > 4"> role="region" tabindex="0" aria-label="{f:translate(key: 'shop.track', domain: 'webcon_templates.themes.ocra', arguments: {title: '{data.header -> tpl:format.plain()}'}) -> f:format.htmlspecialchars()}"</f:if></f:variable>
+        <div class="shop{layoutClass}"{regionAttributes -> f:format.raw()}>
+            <f:for each="{data.webcon_items}" as="item">
+                <f:variable name="href"><f:if condition="{item.link.url}">{f:uri.typolink(parameter: item.link)}</f:if></f:variable>
+                <ocra:molecule.piece item="{item}" href="{href -> f:format.trim()}" label="{f:translate(key: 'classes.more', domain: 'webcon_templates.themes.ocra')}" sizes="{f:if(condition: '{count} == 3', then: '(min-width: 761px) 32vw, 92vw', else: '(min-width: 1001px) 24vw, 46vw')}" />
+            </f:for>
+        </div>
+    </f:if>
+</ocra:layout.section>
+</f:section>
+
+<f:section name="Events">
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<ocra:layout.section class="dates" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}">
+    <f:if condition="{shown} || {data.lead}"><ocra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="is-compact" /></f:if>
+    <f:if condition="{data.webcon_items}">
+        <ul class="dates-list" role="list">
+            <f:for each="{data.webcon_items}" as="item">
+                <li class="date" data-tpl-reveal>
+                    <div class="date-when">
+                        <p class="date-title">{item -> f:render.text(field: 'title')}</p>
+                        <f:if condition="{item.kicker}"><p class="date-time">{item -> f:render.text(field: 'kicker')}</p></f:if>
+                    </div>
+                    <f:if condition="{item.text}"><p class="date-text">{item -> f:render.text(field: 'text')}</p></f:if>
+                    <f:if condition="{item.badge}"><p class="date-seats{f:if(condition: item.featured, then: ' is-low')}">{item -> f:render.text(field: 'badge')}</p></f:if>
+                    <f:if condition="{item.link.url} && {item.link_label}"><a class="ask" href="{f:uri.typolink(parameter: item.link)}">{item -> f:render.text(field: 'link_label')}<span class="sr">: {item.title}<f:if condition="{item.kicker}">, {item.kicker}</f:if></span></a></f:if>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+</ocra:layout.section>
+</f:section>
+</html>

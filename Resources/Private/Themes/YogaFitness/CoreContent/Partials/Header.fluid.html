@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>The heading of a core element as upstream's .section-head (heading, the subheader as its lead, hairline below); nothing when the header is empty or hidden.</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <div class="section-head">
+        <div>
+            <yogafitness:atom.heading level="{f:if(condition: record.header_layout, then: record.header_layout, else: 2)}" id="c{record.uid}-h"><f:editMode><f:then>{record -> f:render.text(field: 'header')}</f:then><f:else>{record.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></yogafitness:atom.heading>
+            <f:if condition="{record.subheader}"><p>{record -> f:render.text(field: 'subheader')}</p></f:if>
+        </div>
+    </div>
+</f:if>
+</html>

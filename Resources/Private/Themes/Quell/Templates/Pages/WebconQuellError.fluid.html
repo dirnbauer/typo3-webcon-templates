@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconQuellError: the 404 page. The giant numeral (set like the hero's name) is decoration; the content carries the h1 and the way back.</f:comment>
+<f:layout name="Quell" />
+<f:section name="Main">
+    <div class="err">
+        <p class="err-code" aria-hidden="true">{f:translate(key: 'error.code', domain: 'webcon_templates.themes.quell')}</p>
+        <div class="err-body">
+            <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+            <f:render.contentArea contentArea="{content.main}" />
+        </div>
+    </div>
+</f:section>
+</html>

@@ -1,0 +1,14 @@
+<f:comment>
+    "2 min read" for a page: the words of its main column (lib.quietpagesText: headers and text of
+    colPos 0, tags stripped) at 220 words a minute, rounded up, at least one minute (upstream's
+    estimate). page is the page row (a menu entry's data, or the page information's pageRecord).
+</f:comment>
+<f:argument name="page" type="array" />
+<f:variable name="text"><f:cObject typoscriptObjectPath="lib.quietpagesText" data="{page}" /></f:variable>
+<f:variable name="words" value="{text -> f:format.trim() -> f:split(separator: ' ') -> f:count()}" />
+<f:variable name="rounded" value="{words + 219}" />
+<f:variable name="rest" value="{rounded % 220}" />
+<f:variable name="minutes" value="{rounded - rest}" />
+<f:variable name="minutes" value="{minutes / 220}" />
+<f:if condition="{minutes} < 1"><f:variable name="minutes" value="1" /></f:if>
+{f:translate(key: 'card.readTime', domain: 'webcon_templates.themes.quiet_pages', arguments: {minutes: minutes})}

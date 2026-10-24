@@ -1,0 +1,23 @@
+<html xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    One piece from the kiln (upstream article.item): the photo in a rounded 4:5 frame with the
+    orange price tag, name, a muted line (glaze, size) and the quiet "Order this" pill. The link
+    opens the order form with the piece preselected: href is the order page, the piece's name
+    travels in the fragment (#piece=Dune%20vase, JS module "topic"; no query string, so no cHash).
+    On a page with the form the module keeps the visitor there. The name is added for screen
+    readers, so four "Order this" links stay distinguishable. reveal: the rise of upstream .rv.
+    sizes is the width the grid gives the photo (the skin knows its columns). A class (cards
+    "classes") lists its facts (label, value) as rows between hairlines above the pill.
+</f:comment>
+<f:argument name="item" type="object" />
+<f:argument name="href" type="string" optional="{true}" default="" />
+<f:argument name="label" type="string" optional="{true}" default="" />
+<f:argument name="sizes" type="string" optional="{true}" default="(min-width: 1001px) 24vw, 46vw" />
+<article class="item" data-tpl-reveal>
+    <figure><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><ocra:atom.picture image="{file}" maxWidth="1200" sizes="{sizes}" /></f:if></f:for><f:if condition="{item.price}"><span class="price">{item -> f:render.text(field: 'price')}</span></f:if></figure>
+    <h3>{item -> f:render.text(field: 'title')}</h3>
+    <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
+    <f:if condition="{item.facts}"><dl class="item-facts"><f:for each="{item.facts}" as="fact"><div><dt>{fact -> f:render.text(field: 'label')}</dt><dd>{fact -> f:render.text(field: 'value')}</dd></div></f:for></dl></f:if>
+    <f:if condition="{href}"><a class="ask" href="{href}"><f:if condition="{item.link_label}"><f:then>{item -> f:render.text(field: 'link_label')}</f:then><f:else>{label}</f:else></f:if><span class="sr">: {item.title}</span></a></f:if>
+</article>
+</html>

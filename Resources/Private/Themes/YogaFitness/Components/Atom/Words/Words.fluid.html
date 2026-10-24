@@ -1,0 +1,10 @@
+<f:comment>
+    Upstream's big words with the double slash between them ("GROUND // Soften // RISE", "SAY //
+    Hello", the marquee's "BEGIN YOUR Practice //"): every | line of text becomes a span (.ln), a
+    decorative .slash sits between two lines, and *accent* words are set in Instrument Serif
+    (.serif). The lines are joined with spaces, so the accessible name reads "Ground Soften Rise".
+    The text is escaped by tpl:format.accent before the static markup is added.
+</f:comment>
+<f:argument name="text" type="string" />
+<f:variable name="lines" value="{text -> tpl:format.accent(tag: 'span', class: 'serif') -> tpl:format.lines(wrap: 'span', class: 'ln')}" />
+{lines -> f:replace(search: '</span> <span class="ln">', replace: '</span> <span class="slash" aria-hidden="true"></span> <span class="ln">') -> f:format.raw()}

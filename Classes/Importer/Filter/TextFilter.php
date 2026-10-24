@@ -119,6 +119,25 @@ final class TextFilter implements TemplateFilter
             }
             $out['fields'][$name] = $value;
         }
+        // Page file fields (`media`: an article's cover, a contributor's portrait), read from the
+        // page's own route like the extracted properties above.
+        if ($page->files !== []) {
+            $pageRoot = $context->snapshot->hasRoute($route) ? $document->document($route)->documentElement : null;
+            if ($pageRoot === null) {
+                $context->report->error($this->id(), sprintf('page %s: files read route %s, which is not in the snapshot.', $page->key, $route));
+            } else {
+                foreach ($page->files as $rule) {
+                    $list = $this->files($pageRoot, $rule, $route, $context, 'page ' . $page->key);
+                    if ($list !== null) {
+                        $out['files'][$rule->name] = $list;
+                    }
+                }
+            }
+        }
+        // Literal page files name a shipped fixture (passed through like literal content files).
+        foreach ($page->literalFiles as $name => $list) {
+            $out['files'][$name] = $list;
+        }
         $content = [];
         foreach ($page->content as $ref) {
             $entry = $ref->section !== null ? $this->section($ref, $document, $context, $page->key) : $this->literal($ref, $context);
@@ -271,7 +290,11 @@ final class TextFilter implements TemplateFilter
      */
     private function literal(ContentRef $ref, FilterContext $context): array
     {
-        $entry = ['key' => $ref->key, 'ctype' => $ref->overrides['ctype'] ?? 'text', 'colPos' => 0, 'fields' => []];
+        $table = $ref->overrides['table'] ?? 'tt_content';
+        // Records of other tables (`table: sys_category`) carry neither CType nor colPos.
+        $entry = $table === 'tt_content'
+            ? ['key' => $ref->key, 'ctype' => $ref->overrides['ctype'] ?? 'text', 'colPos' => 0, 'fields' => []]
+            : ['key' => $ref->key, 'fields' => []];
         $entry = $this->override($entry, $ref, $context);
         if ($ref->generate !== null) {
             $entry['$generate'] = $ref->generate;
@@ -376,6 +399,9 @@ final class TextFilter implements TemplateFilter
             $description = $rule->description ?? $record?->description;
             if ($description !== null && $description !== '') {
                 $file['description'] = $context->textRules->apply($description);
+            }
+            if ($rule->link !== null && $rule->link !== '') {
+                $file['link'] = $rule->link;
             }
             $out[] = $file;
         }
@@ -570,11 +596,21 @@ final class TextFilter implements TemplateFilter
     {
         $records = [];
         $groups = [];
+        // Derived content files (assets.yaml `derived/…`) ship without a File rule: credit them too.
+        foreach ($context->manifest->all() as $record) {
+            if (str_starts_with($record->source, 'derived/') && $record->kind === 'content' && $record->ships()) {
+                $this->usedSources[$record->source] ??= $context->assets->target($record->source, 'content')->extPath();
+            }
+        }
+        $listed = [];
         foreach ($this->usedSources as $source => $src) {
             $record = $context->manifest->get($source);
-            if ($record === null) {
+            // Two upstream files that ship as one fixture (a logo's light and dark file replaced by
+            // the same SVG) are one image: list it once.
+            if ($record === null || isset($listed[$src])) {
                 continue;
             }
+            $listed[$src] = true;
             $key = json_encode([$record->author, $record->licence, $record->licenceUrl, $record->aiGenerated, $record->generator, $record->modifications], JSON_THROW_ON_ERROR);
             $records[] = ['src' => $src, 'record' => $record, 'key' => $key];
             $groups[$key] = ($groups[$key] ?? 0) + 1;
@@ -606,7 +642,12 @@ final class TextFilter implements TemplateFilter
             if ($record->licenceUrl !== '') {
                 $licences[$record->licence . "\n" . $record->licenceUrl] = sprintf('<a href="%s">%s</a>', htmlspecialchars($record->licenceUrl), htmlspecialchars($record->licence));
             }
-            $what = $record->alt !== null && $record->alt !== '' ? $record->alt : $record->role;
+            // A decorative picture (alt "") is named by its credit description, the role only as a last resort.
+            $what = match (true) {
+                $record->alt !== null && $record->alt !== '' => $record->alt,
+                $record->description !== null && $record->description !== '' => $record->description,
+                default => $record->role,
+            };
             $caption = $entry['key'] === $shared ? $what : $what . ' — ' . $this->credit($record, false);
             $items[] = ['src' => $entry['src'], 'caption' => $caption];
             $rows[] = sprintf('<li>%s</li>', htmlspecialchars($caption));

@@ -1,0 +1,24 @@
+# Backend layout WebconQuietPagesArticle (Architecture.md §11): an essay: title, deck, byline, cover, tags, author note, previous/next and "Keep reading" come from the page properties; the main column is the essay text.
+# Rendered by Resources/Private/Themes/QuietPages/Templates/Pages/WebconQuietPagesArticle.fluid.html; imported
+# only by the "Template: Quiet Pages" set (Configuration/Sets/TemplateQuietPages/page.tsconfig).
+# Column "closing" (colPos 1) slides: the subscribe box placed there on the front page shows on
+# every page below it until a page puts its own element into the column.
+mod.web_layout.BackendLayouts.WebconQuietPagesArticle {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:backendLayout.article
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 2
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+    rows.2.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:backendLayout.closing
+      colPos = 1
+      identifier = closing
+      slideMode = slide
+    }
+  }
+}

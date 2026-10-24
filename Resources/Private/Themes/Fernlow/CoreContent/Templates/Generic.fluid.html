@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    An editor's own "Form" element (form_formframework: templateName Generic, plugin at .20) in
+    Fernlow's booking style: the peach ruled sheet, the header as the heavy headline, the form in
+    its envelope with Fernlow's EXT:form markup (site settings form.templates.*) and #topic=
+    preselection.
+</f:comment>
+<fernlow:layout.sheet class="book sheet book--form" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <div class="book-grid">
+        <div class="book-intro">
+            <f:if condition="{record.header} && {record.header_layout} != 100"><fernlow:atom.heading level="{record.header_layout}" id="c{record.uid}-h" class="h2"><fernlow:molecule.marked record="{record}" field="header" /></fernlow:atom.heading></f:if>
+            <f:if condition="{record.subheader}"><p class="book-lead">{record -> f:render.text(field: 'subheader')}</p></f:if>
+            <fernlow:atom.art name="garden" class="book-art" />
+        </div>
+        <div class="envelope" data-tpl-topic="topic">
+            <span class="stamp" aria-hidden="true"><fernlow:atom.art name="stamp" /></span>
+            <f:if condition="{content}">
+                <f:then>{content -> f:format.raw()}</f:then>
+                <f:else><f:cObject typoscriptObjectPath="{record.fullType}.20" data="{record}" table="{record.mainType}" /></f:else>
+            </f:if>
+        </div>
+    </div>
+</fernlow:layout.sheet>
+</html>

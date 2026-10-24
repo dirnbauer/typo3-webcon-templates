@@ -1,0 +1,17 @@
+<f:comment>
+    A heading of the given level (core header_layout: 1–6, 0 = 2); 100 (hidden) renders nothing.
+    class and id are printed only when set, always escaped.
+</f:comment>
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:variable name="attributes">{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"')}{f:if(condition: id, then: ' id="{id -> f:format.htmlspecialchars()}"')}</f:variable>
+<f:switch expression="{level}">
+    <f:case value="100"></f:case>
+    <f:case value="1"><h1{attributes -> f:format.raw()}><f:slot /></h1></f:case>
+    <f:case value="3"><h3{attributes -> f:format.raw()}><f:slot /></h3></f:case>
+    <f:case value="4"><h4{attributes -> f:format.raw()}><f:slot /></h4></f:case>
+    <f:case value="5"><h5{attributes -> f:format.raw()}><f:slot /></h5></f:case>
+    <f:case value="6"><h6{attributes -> f:format.raw()}><f:slot /></h6></f:case>
+    <f:defaultCase><h2{attributes -> f:format.raw()}><f:slot /></h2></f:defaultCase>
+</f:switch>

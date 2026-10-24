@@ -1,0 +1,18 @@
+<f:comment>
+    Section wrapper of every Quell skin. tone is the element's frame_class: default = night (no
+    class), tone-muted = slate, tone-inverse = paper, tone-accent = sage; each tone class only
+    redefines upstream's colour tokens (--bg, --ink, --dim, --line), so every rule of the template
+    follows it. anchor is upstream's section id (#top, #work, #practice, #notes, #contact): deep
+    links keep working, and TYPO3's own content anchor (id = c<uid>) sits on an empty marker
+    inside. Without an anchor the section's id is id. label = aria-label for a section without a
+    visible heading (upstream labels its sections that way). Every attribute value is escaped.
+</f:comment>
+<f:argument name="class" type="string" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="anchor" type="string" optional="{true}" default="" />
+<f:argument name="labelledby" type="string" optional="{true}" default="" />
+<f:argument name="label" type="string" optional="{true}" default="" />
+<f:variable name="toneClass"><f:switch expression="{tone}"><f:case value="tone-muted"> tone-slate</f:case><f:case value="tone-inverse"> tone-paper</f:case><f:case value="tone-accent"> tone-sage</f:case><f:defaultCase></f:defaultCase></f:switch></f:variable>
+<f:variable name="sectionId" value="{f:if(condition: anchor, then: anchor, else: id)}" />
+<section class="{class}{toneClass}"{f:if(condition: sectionId, then: ' id="{sectionId -> f:format.htmlspecialchars()}"') -> f:format.raw()}{f:if(condition: labelledby, then: ' aria-labelledby="{labelledby -> f:format.htmlspecialchars()}"') -> f:format.raw()}{f:if(condition: '!{labelledby} && {label}', then: ' aria-label="{label -> tpl:format.plain() -> f:format.htmlspecialchars()}"') -> f:format.raw()}><f:if condition="{anchor} && {id}"><span class="tpl-anchor" id="{id}"></span></f:if><f:slot /></section>

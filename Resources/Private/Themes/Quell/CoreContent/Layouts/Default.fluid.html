@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell wrapper of the core content elements (lib.contentElement .30; the template variable is
+    {record}): a section on upstream's practice grid (one third for the bracketed label and the
+    subheader, two thirds for the content), toned like the archetype skins through frame_class.
+</f:comment>
+<quell:layout.section class="essay essay--{record.recordType}" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <f:render section="Header" optional="true"><f:render partial="Header" arguments="{record: record}" /></f:render>
+    <f:render section="Main" optional="true" />
+</quell:layout.section>
+</html>

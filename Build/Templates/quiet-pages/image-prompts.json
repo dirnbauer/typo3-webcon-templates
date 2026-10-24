@@ -1,0 +1,59 @@
+{
+  "$comment": "Quiet Pages (independent journal): prompts for the generated replacements (contract §2: hero-mist.jpg had no stated source, the three author portraits were Pexels photos of real people under fictional names). Generated with `ddev typo3 sitepackage:llm:generate-image` (model gpt-image-2.5-sunburst, nr-llm configuration image-generation), one shoot: the preamble is prefixed to every prompt. Four more pictures (figure-*) illustrate the rewritten essays; they are added files (assets.yaml derived/), not replacements.",
+  "preamble": "Editorial photograph for Quiet Pages, a small independent journal about writing, design and the slow web. Calm, unhurried, natural light, fine film grain, muted cool palette of mist white, slate blue and deep blue-grey ink with no saturated colours. Photographic and believable, no text, no logos, no watermarks, no frames.",
+  "images": [
+    {
+      "name": "opening-hills",
+      "replaces": "assets/_astro/hero-mist.cj0qzTaS_ZAw9q5.webp",
+      "size": "1536x1024",
+      "postprocess": "Graded to upstream's blue-grey duotone (shadows #021421, mid #708998, highlights #f8fbfd) so the opening keeps the original's deep ink foot; portraits were cropped to head and shoulders.",
+      "prompt": "Wide landscape of layered forested hills fading into morning mist. Dark conifer treelines in the lower third, ridge after ridge receding into soft blue-grey fog, the upper half an almost white, pale hazy sky. Seen from a distance, very quiet, no people, no buildings, no birds. Low contrast, deep blue-grey foreground forest, gentle tonal gradation from bottom to top."
+    },
+    {
+      "name": "elena-march",
+      "replaces": "assets/_astro/elena-march.CIdtdOlG_Z222ITP.webp",
+      "size": "1024x1024",
+      "prompt": "Head-and-shoulders portrait of a fictional woman in her late thirties, an editor and essayist, light brown hair loosely tied back, a few strands framing her face, calm attentive expression with a faint smile, wearing a soft grey knit sweater. Plain light grey studio background, soft window light from the left, centred square composition with room around the head, eye level."
+    },
+    {
+      "name": "samuel-okafor",
+      "replaces": "assets/_astro/samuel-okafor.BBOIWS0a_Z2pVE42.webp",
+      "size": "1024x1024",
+      "prompt": "Head-and-shoulders portrait of a fictional Black man in his early thirties, a software engineer and writer, short dark hair and a neatly trimmed beard, warm friendly expression, wearing a dark navy crew-neck sweater over a white T-shirt collar. Plain deep slate-grey background, soft directional light, centred square composition with room around the head, eye level."
+    },
+    {
+      "name": "mira-iwasaki",
+      "replaces": "assets/_astro/mira-iwasaki.CCQEjttq_ZxzRLv.webp",
+      "size": "1024x1024",
+      "prompt": "Head-and-shoulders portrait of a fictional Japanese woman in her early thirties, a photographer and essayist, straight dark shoulder-length hair with a side parting, gentle smile, wearing a cream linen shirt. Plain warm off-white background, soft diffused daylight, centred square composition with room around the head, eye level."
+    },
+    {
+      "name": "figure-quay",
+      "adds": "derived/figure-quay.webp (a picture inside the essay \"Field notes from a small harbour\")",
+      "size": "1536x1024",
+      "postprocess": "Converted from PNG to WebP (quality 80), no other change.",
+      "prompt": "A coil of wet mooring rope beside a worn iron bollard on an old stone harbour quay at first light. Still water behind it and the soft out-of-focus shapes of small moored wooden fishing boats. Cool dawn light just touching the far harbour wall. Still life, no people, no text, no signs."
+    },
+    {
+      "name": "figure-towpath",
+      "adds": "derived/figure-towpath.webp (a picture inside the essay \"What I learned from a year of walking\")",
+      "size": "1536x1024",
+      "postprocess": "Converted from PNG to WebP (quality 80), no other change.",
+      "prompt": "A narrow riverside towpath on a frosty winter morning, leading gently towards an old stone arch footbridge. Frost whitens one side of the path only, bare trees, thin mist over the slow river. Seen at walking height, calm and empty. No people, no animals, no text."
+    },
+    {
+      "name": "figure-sewing-frame",
+      "adds": "derived/figure-sewing-frame.webp (a picture inside the essay \"A conversation with a bookbinder\")",
+      "size": "1536x1024",
+      "postprocess": "Converted from PNG to WebP (quality 80), no other change.",
+      "prompt": "Still life on a bookbinder's wooden workbench: a simple wooden sewing frame holding a stack of folded paper signatures, sewn with natural waxed linen thread on taut tapes, a smooth bone folder and a small pot of wheat paste beside it. Soft north window light. No people, no hands, no text, no printed pages."
+    },
+    {
+      "name": "figure-chair",
+      "adds": "derived/figure-chair.webp (a picture inside the essay \"Building tools that disappear\")",
+      "size": "1536x1024",
+      "postprocess": "Converted from PNG to WebP (quality 80), no other change.",
+      "prompt": "A plain wooden chair pulled up to a simple oak writing desk beside a tall window. On the desk only a closed cloth-bound notebook and one pencil. Soft morning light, bare pale wall, a lot of quiet space. Still life, no people, no screens, no text."
+    }
+  ]
+}

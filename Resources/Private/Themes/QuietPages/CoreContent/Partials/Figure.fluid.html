@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    An image of the essay as upstream's Figure: the framed image opens the lightbox (JS module
+    "lightbox"; without JS the link opens the large file), the caption below carries the credit
+    (the file reference's description; Molecule/Caption links "Photo by …" to the reference's link).
+</f:comment>
+<figure class="figure">
+    <a href="{f:uri.image(image: file, maxWidth: 2400)}" class="figure-frame" data-tpl-lightbox-item data-tpl-lightbox-caption="{file.description}" aria-label="{f:translate(key: 'lightbox.enlarge', domain: 'webcon_templates.themes.quiet_pages', arguments: {alt: file.alternative})}"><quietpages:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 48rem) 42rem, 92vw" /></a>
+    <f:if condition="{file.description}"><figcaption><quietpages:molecule.caption text="{file.description}" link="{file.link}" /></figcaption></f:if>
+</figure>
+</html>

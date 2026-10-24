@@ -1,0 +1,14 @@
+<f:comment>
+    The ink pill with the orange dot (upstream a.float-order, drawn in place): page bands and closing
+    links use it for their one next step. float = upstream's floating "Order a piece" button, fixed
+    at the bottom right; the theme module Ocra/motion slides it in once the page has scrolled past
+    the first screen and out while the order form is in view (class "on"). Without JS it stays out of
+    sight and out of the tab order (visibility), as upstream's static state.
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="float" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:if condition="{float}">
+    <f:then><a class="float-order" href="{href}" data-ocra-float><i></i><f:slot /></a></f:then>
+    <f:else><a class="pill{f:if(condition: class, then: ' {class}')}" href="{href}"><i></i><f:slot /></a></f:else>
+</f:if>

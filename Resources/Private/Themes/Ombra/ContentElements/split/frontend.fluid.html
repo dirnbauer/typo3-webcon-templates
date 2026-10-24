@@ -1,0 +1,69 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ombra skin of the "split" archetype. Variants (layout):
+      10 editorial (upstream section#concept): numbered eyebrow and headline, the text in the
+         offset column (facts below it), the framed photo (image) with its "Fig." caption on the
+         right, then the wide fire photo (images) beside the italic quote with its author and role.
+         The element takes upstream's anchor #concept only when it carries the quote (its upstream
+         role); a pairing note without one stays anchorless.
+      11 chef (upstream section#chef): the black-and-white portrait (image) beside the quote, a
+         hairline and the year timeline (items: title = year, text). A longer story (bodytext, the
+         chef's page) follows the quote after its own hairline.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="11"><f:render section="Chef" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Editorial" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Editorial">
+<ombra:layout.section class="section concept-section" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: data.quote_text, then: 'concept')}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="container section-grid">
+        <ombra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+        <f:if condition="{data.bodytext} || {data.webcon_facts} || {data.cta_link.url}">
+            <div class="text-block reveal reveal-delay-1" data-tpl-reveal>
+                <f:if condition="{data.subheader}"><p class="text-lead">{data -> f:render.text(field: 'subheader')}</p></f:if>
+                {data -> f:render.text(field: 'bodytext')}
+                <f:if condition="{data.webcon_facts}"><ombra:molecule.facts facts="{data.webcon_facts}" class="split-facts" /></f:if>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="split-action"><ombra:atom.buttonLink href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</ombra:atom.buttonLink></p></f:if>
+            </div>
+        </f:if>
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}">
+            <figure class="figure-detail reveal" data-tpl-reveal>
+                <ombra:atom.frame image="{file}" aspect="aspect-3-4" maxWidth="1200" sizes="(min-width: 900px) 30vw, 92vw" />
+                <f:if condition="{data.caption}"><figcaption class="label-eyebrow">{data -> f:render.text(field: 'caption')}</figcaption></f:if>
+            </figure>
+        </f:if></f:for>
+        <f:if condition="{data.images} || {data.quote_text}">
+            <div class="fire-block reveal" data-tpl-reveal>
+                <f:for each="{data.images}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.frame image="{file}" class="fire-media" aspect="aspect-16-10" maxWidth="1600" sizes="(min-width: 900px) 55vw, 92vw" /></f:if></f:for>
+                <f:if condition="{data.quote_text}">
+                    <div class="quote-block">
+                        <blockquote>{data -> f:render.text(field: 'quote_text')}</blockquote>
+                        <f:if condition="{data.author}"><p class="label-eyebrow quote-by">— {data -> f:render.text(field: 'author')}<f:if condition="{data.role}">, {data -> f:render.text(field: 'role')}</f:if></p></f:if>
+                    </div>
+                </f:if>
+            </div>
+        </f:if>
+    </div>
+</ombra:layout.section>
+</f:section>
+
+<f:section name="Chef">
+<ombra:layout.section class="section chef-section" tone="{data.frame_class}" id="c{data.uid}" anchor="chef" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="container section-grid">
+        <ombra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.frame image="{file}" class="chef-media" aspect="aspect-4-5" maxWidth="1200" sizes="(min-width: 900px) 40vw, 92vw" reveal="{true}" /></f:if></f:for>
+        <div class="chef-bio reveal reveal-delay-1" data-tpl-reveal>
+            <f:if condition="{data.quote_text}"><p class="chef-quote">{data -> f:render.text(field: 'quote_text')}</p></f:if>
+            <f:if condition="{data.bodytext}"><f:if condition="{data.quote_text}"><div class="hairline"></div></f:if><div class="chef-text">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="{data.webcon_items}">
+                <div class="hairline"></div>
+                <ul class="timeline">
+                    <f:for each="{data.webcon_items}" as="item"><li><time>{item -> f:render.text(field: 'title')}</time><span>{item -> f:render.text(field: 'text')}</span></li></f:for>
+                </ul>
+            </f:if>
+        </div>
+    </div>
+</ombra:layout.section>
+</f:section>
+</html>

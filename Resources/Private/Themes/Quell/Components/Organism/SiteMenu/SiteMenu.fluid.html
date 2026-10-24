@@ -1,0 +1,19 @@
+<f:comment>
+    Upstream's pill "Menu" button (fixed top right; on wide screens it appears once the section nav
+    has scrolled away, CSS scroll-driven, and it is always there on phones) and the full-screen
+    menu as a modal dialog for the shared JS module "menu": Escape, the close button and a link
+    close it, focus returns to the button. Without JS, browsers with invoker commands open it
+    through commandfor/command; the section nav and the footer list every page as well.
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="homeCurrent" type="bool" optional="{true}" default="{false}" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="dialog" data-tpl-menu-open="menu" commandfor="menu" command="show-modal">{f:translate(key: 'menu.open', domain: 'webcon_templates.themes.quell')}</button>
+<dialog class="menu" id="menu" aria-label="{f:translate(key: 'menu.navigation', domain: 'webcon_templates.themes.quell')}">
+    <button class="x" type="button" data-tpl-menu-close commandfor="menu" command="close">{f:translate(key: 'menu.close', domain: 'webcon_templates.themes.quell')}</button>
+    <ul>
+        <li><a href="{homeLink}"{f:if(condition: homeCurrent, then: ' aria-current="page"') -> f:format.raw()}>{f:translate(key: 'nav.index', domain: 'webcon_templates.themes.quell')}</a></li>
+        <f:for each="{menu}" as="item"><li><f:variable name="state"><f:if condition="{item.current}"><f:then> aria-current="page"</f:then><f:else if="{item.active}"> aria-current="true"</f:else></f:if></f:variable><a href="{item.link}"{state -> f:format.raw()}>{item.title}</a></li>
+        </f:for>
+    </ul>
+</dialog>

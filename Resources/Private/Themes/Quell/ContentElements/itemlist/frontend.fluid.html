@@ -1,0 +1,60 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "itemlist" archetype, the timeline of upstream's section.work#work: the work
+    head (hairline, the giant "Work", the short text on the right), then the buildings as a collage
+    down a centre line. Each item: kicker = year (on the line), image, title = the building, text =
+    its structure (<h3>Salt Store<small>Barrel vault, 4 cm shell</small></h3>), link = its project
+    page (the photo and the name become one link, named by the h3). The collage positions repeat
+    upstream's eight placements (upstream's inline --c, here :nth-of-type rules in overrides.css; the
+    l class puts the title on the left of the photo); an item's placement (start, center, end, wide)
+    overrides its slot. With motion the centre line fills and the years light up as they pass the
+    middle of the screen (CSS scroll-driven).
+    Variants (layout):
+    13 timeline = upstream: from 861 px with a mouse the names appear beside the photo on hover, and
+       on keyboard focus of the item's link; elsewhere they stand under the photos.
+    120 timeline-named = the Work page: the names always stand under the photos, and the items keep
+       clear of each other's years.
+    header_layout 100 hides the head (the Work page's title band stands for it); the timeline then
+    keeps a visually hidden h2 (theme label timeline.label), so the item h3s follow an h2.
+</f:comment>
+<f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="named" value="{f:if(condition: '{data.layout} == 120', then: 1, else: 0)}" />
+<quell:layout.section class="work{f:if(condition: named, then: ' work--named')}" tone="{data.frame_class}" id="c{data.uid}" anchor="work" labelledby="c{data.uid}-h">
+    <f:if condition="{visible}">
+        <f:then>
+            <div class="work-head">
+                <quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" reveal="{true}" words="{true}"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></quell:atom.heading>
+                <f:if condition="{data.lead}"><p class="small" data-tpl-reveal data-tpl-lines>{data -> f:render.text(field: 'lead')}</p></f:if>
+            </div>
+        </f:then>
+        <f:else><h2 class="sr" id="c{data.uid}-h">{f:translate(key: 'timeline.label', domain: 'webcon_templates.themes.quell')}</h2></f:else>
+    </f:if>
+    <f:if condition="{data.webcon_items}">
+        <div class="tl">
+            <div class="tl-line" aria-hidden="true"></div>
+            <div class="tl-prog" aria-hidden="true"></div>
+            <f:for each="{data.webcon_items}" as="item" iteration="i">
+                <f:variable name="slot" value="{i.index % 8}" />
+                <f:variable name="left" value="{f:if(condition: '{slot} == 2 || {slot} == 4 || {slot} == 7', then: 1, else: 0)}" />
+                <f:variable name="place"><f:switch expression="{item.placement}"><f:case value="start">start</f:case><f:case value="center">center</f:case><f:case value="end">end</f:case><f:case value="wide">wide</f:case><f:defaultCase></f:defaultCase></f:switch></f:variable>
+                <f:if condition="{place}"><f:variable name="left" value="0" /></f:if>
+                <f:if condition="{place} == 'end'"><f:variable name="left" value="1" /></f:if>
+                <f:comment>The width the collage gives the photo from 861 px (upstream's spans of 3, 5 or 6 of 12 columns), else the phone width.</f:comment>
+                <f:variable name="sizes"><f:switch expression="{slot}"><f:case value="1">(min-width: 861px) 50vw, 88vw</f:case><f:case value="4">(min-width: 861px) 42vw, 88vw</f:case><f:case value="6">(min-width: 861px) 50vw, 88vw</f:case><f:case value="7">(min-width: 861px) 42vw, 88vw</f:case><f:defaultCase>(min-width: 861px) 25vw, 88vw</f:defaultCase></f:switch></f:variable>
+                <f:if condition="{place}"><f:variable name="sizes"><f:if condition="{place} == 'wide'"><f:then>(min-width: 861px) 67vw, 88vw</f:then><f:else>(min-width: 861px) 33vw, 88vw</f:else></f:if></f:variable></f:if>
+                <article class="item{f:if(condition: left, then: ' l')}"{f:if(condition: place, then: ' data-place="{place}"') -> f:format.raw()}>
+                    <f:if condition="{item.kicker}"><p class="year">{item -> f:render.text(field: 'kicker')}</p></f:if>
+                    <figure>
+                        <f:if condition="{item.link.url}">
+                            <f:then><a class="item-link" href="{f:uri.typolink(parameter: item.link)}" aria-labelledby="c{data.uid}-i{i.cycle}"><f:render section="Body" arguments="{item: item, data: data, i: i, sizes: sizes}" /></a></f:then>
+                            <f:else><f:render section="Body" arguments="{item: item, data: data, i: i, sizes: sizes}" /></f:else>
+                        </f:if>
+                    </figure>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+</quell:layout.section>
+
+<f:section name="Body"><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><quell:atom.photo image="{file}" tag="div" reveal="{true}" maxWidth="1200" sizes="{sizes -> f:format.trim()}" /></f:if></f:for><h3 id="c{data.uid}-i{i.cycle}">{item -> f:render.text(field: 'title')}<f:if condition="{item.text}"> <small>{item -> f:render.text(field: 'text')}</small></f:if></h3></f:section>
+</html>

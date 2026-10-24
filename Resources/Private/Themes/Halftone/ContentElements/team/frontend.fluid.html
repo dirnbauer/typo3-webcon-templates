@@ -1,0 +1,45 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Contributors (team).
+      12 Masthead (the colophon): grouped by title — each person's Role reads "Title, qualifier"
+         ("Correspondent, Ports"); people of one title in a row share a line, and only the
+         qualifier prints beside the name (upstream colophon.astro). No links: Contact is the page's list.
+      14 Byline card (the data folder; every article shows the card of its author through a
+         shortcut in its foot): portrait, name · role, bio, links, at the article's measure.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14">
+        <div id="c{data.uid}" class="ht-shell ht-byline mx-auto px-4">
+            <div class="max-w-content">
+                <div class="mt-7 space-y-6"><f:for each="{data.webcon_items}" as="person"><halftone:molecule.author item="{person}" role="{person.accent}" /></f:for></div>
+            </div>
+        </div>
+    </f:case>
+    <f:defaultCase>
+        <section id="c{data.uid}" class="mt-14 sm:mt-20"{f:if(condition: '{data.header} && {data.header_layout} != 100', then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+            <f:if condition="{data.header} && {data.header_layout} != 100">
+                <halftone:atom.heading level="{f:if(condition: '{data.header_layout} > 1', then: data.header_layout, else: 2)}" id="c{data.uid}-h" class="font-ui border-b-2 border-current pb-2 text-base font-extrabold uppercase">{data -> f:render.text(field: 'header')}</halftone:atom.heading>
+            </f:if>
+            <f:if condition="{data.lead}"><p class="mt-5 text-[1.0625rem] leading-relaxed">{data -> f:render.text(field: 'lead')}</p></f:if>
+            <dl>
+                <f:variable name="previous" value="" />
+                <f:for each="{data.webcon_items}" as="person">
+                    <f:variable name="group" value="{person.accent -> f:split(separator: ', ') -> f:first()}" />
+                    <f:if condition="{group} != {previous}">
+                        <div class="border-border grid gap-x-8 gap-y-4 border-b py-7 sm:grid-cols-[8rem_1fr]">
+                            <dt class="font-mono text-xs font-semibold uppercase">{group}</dt>
+                            <dd class="space-y-6">
+                                <f:for each="{data.webcon_items}" as="member">
+                                    <f:variable name="parts" value="{member.accent -> f:split(separator: ', ')}" />
+                                    <f:if condition="{parts.0} == {group}"><halftone:molecule.author item="{member}" role="{parts.1}" links="{false}" /></f:if>
+                                </f:for>
+                            </dd>
+                        </div>
+                    </f:if>
+                    <f:variable name="previous" value="{group}" />
+                </f:for>
+            </dl>
+        </section>
+    </f:defaultCase>
+</f:switch>
+</html>

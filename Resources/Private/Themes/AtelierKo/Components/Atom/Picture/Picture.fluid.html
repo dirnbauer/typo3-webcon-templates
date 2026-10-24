@@ -1,0 +1,34 @@
+<f:comment>
+    A responsive img of a FAL image with upstream's image classes (class): src at maxWidth (never
+    wider than the original), srcset with 480 / 800 / 1200 / 1600 px candidates below that, and
+    sizes = the width the layout gives it (phones load a 480 or 800 px file). alt overrides the
+    file reference's alternative text (e.g. "Arvid Chair — Curved Ash" on a catalogue card);
+    decorative writes alt="" (its own branch: an empty variable would fall back to the reference). priority = the first screen's photo: eager with fetchpriority high;
+    everything else is lazy. Every attribute value is escaped by f:image.
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="maxWidth" type="int" optional="{true}" default="1600" />
+<f:argument name="sizes" type="string" optional="{true}" default="100vw" />
+<f:argument name="alt" type="string" optional="{true}" default="" />
+<f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:variable name="original" value="{image.properties.width}" />
+<f:variable name="largest" value="{f:if(condition: '{original} > 0 && {original} < {maxWidth}', then: original, else: maxWidth)}" />
+<f:variable name="srcset"><f:for each="{0: 480, 1: 800, 2: 1200, 3: 1600}" as="candidate"><f:if condition="{candidate} < {largest}">{f:uri.image(image: image, maxWidth: candidate)} {candidate}w, </f:if></f:for>{f:uri.image(image: image, maxWidth: largest)} {largest}w</f:variable>
+<f:comment>A decorative image needs a literal alt="": an empty f:variable arrives as null, and f:image then falls back to the reference's alternative text.</f:comment>
+<f:if condition="{decorative}">
+    <f:then>
+        <f:if condition="{priority}">
+            <f:then><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" class="{class}" alt="" fetchpriority="high" decoding="async" /></f:then>
+            <f:else><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" class="{class}" alt="" loading="lazy" decoding="async" /></f:else>
+        </f:if>
+    </f:then>
+    <f:else>
+        <f:variable name="text"><f:if condition="{alt}"><f:then>{alt -> f:format.raw()}</f:then><f:else>{image.alternative -> f:format.raw()}</f:else></f:if></f:variable>
+        <f:if condition="{priority}">
+            <f:then><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" class="{class}" alt="{text}" fetchpriority="high" decoding="async" /></f:then>
+            <f:else><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" class="{class}" alt="{text}" loading="lazy" decoding="async" /></f:else>
+        </f:if>
+    </f:else>
+</f:if>

@@ -1,0 +1,2120 @@
+{
+  "slug": "halftone",
+  "theme": "Halftone",
+  "set": "webconsulting/webcon-templates-halftone",
+  "rootUid": 7070,
+  "locale": "en-GB",
+  "websiteTitle": "Halftone",
+  "pages": [
+    {
+      "key": "home",
+      "title": "Cover",
+      "slug": "/",
+      "backendLayout": "WebconHalftoneCover",
+      "backendLayoutNextLevel": "WebconHalftoneDesk",
+      "navTitle": "Cover",
+      "description": "A newsmagazine where the picture leads: cover plates, section desks, and reporting with room to breathe.",
+      "content": [
+        {
+          "key": "cover",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "fields": {
+            "header": "Halftone",
+            "cta_link": "{{page:home}}",
+            "pages": "{{pageuid:the-cranes-at-kieldrecht}},{{pageuid:lightning-over-the-mole}},{{pageuid:the-spiral-at-brusio}},{{pageuid:seven-hundred-and-fifty-kilovolts}}"
+          },
+          "layout": 10,
+          "header_layout": 1
+        },
+        {
+          "key": "desk-ports",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "fields": {
+            "header": "Ports",
+            "cta_link": "{{page:ports}}",
+            "pages": "{{pageuid:a-ship-that-unloads-itself}},{{pageuid:the-platform-built-at-home}},{{pageuid:the-lion-and-the-lighthouse}}"
+          },
+          "layout": 12,
+          "header_layout": 2
+        },
+        {
+          "key": "desk-transit",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "fields": {
+            "header": "Transit",
+            "cta_link": "{{page:transit}}",
+            "pages": "{{pageuid:kreiensen-1963}},{{pageuid:flinders-street-1927}},{{pageuid:the-catamaran-at-panormitis}},{{pageuid:one-island-two-directions}}"
+          },
+          "layout": 12,
+          "header_layout": 2
+        },
+        {
+          "key": "desk-power",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "fields": {
+            "header": "Power",
+            "cta_link": "{{page:power}}",
+            "pages": "{{pageuid:the-line-past-doel}},{{pageuid:the-water-that-cools-it}},{{pageuid:the-turbine-hall-at-kachlet}},{{pageuid:the-windmill-and-the-tower}}"
+          },
+          "layout": 12,
+          "header_layout": 2
+        },
+        {
+          "key": "desk-land",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "fields": {
+            "header": "Land",
+            "cta_link": "{{page:land}}",
+            "pages": "{{pageuid:stratford-1935}},{{pageuid:the-roots-of-a-coast}},{{pageuid:the-ridge-at-khongoryn-els}},{{pageuid:bois-raquet-in-december}}"
+          },
+          "layout": 12,
+          "header_layout": 2
+        },
+        {
+          "key": "desks",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "fields": {
+            "header": "The desks",
+            "pages": "{{pageuid:ports}},{{pageuid:transit}},{{pageuid:power}},{{pageuid:land}},{{pageuid:colophon}}"
+          },
+          "layout": 180,
+          "header_layout": 2
+        }
+      ],
+      "children": [
+        {
+          "key": "ports",
+          "uid": 7073,
+          "title": "Ports",
+          "slug": "/ports",
+          "backendLayout": "WebconHalftoneDesk",
+          "backendLayoutNextLevel": "WebconHalftoneReport",
+          "description": "The edge where a country meets its freight: quays, cranes, and the weather that stops them.",
+          "content": [
+            {
+              "key": "front",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Ports",
+                "lead": "The edge where a country meets its freight: quays, cranes, and the weather that stops them.",
+                "pages": "{{pageuid:ports}}",
+                "cta_link": "{{page:lightning-over-the-mole}}"
+              },
+              "layout": 15,
+              "header_layout": 1
+            },
+            {
+              "key": "essay",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Photo essay",
+                "pages": "{{pageuid:flinders-street-1927}}"
+              },
+              "layout": 13,
+              "header_layout": 2
+            }
+          ],
+          "children": [
+            {
+              "key": "the-cranes-at-kieldrecht",
+              "title": "The cranes at Kieldrecht",
+              "slug": "/ports/the-cranes-at-kieldrecht",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "The MSC PSA European Terminal is the newest edge of the Port of Antwerp, built where the river meets reclaimed ground. Photographed at dusk in February, the cranes read less as machinery than as a skyline the water put there.",
+              "subtitle": "Dispatch",
+              "abstract": "A row of ship-to-shore gantries stands on the left bank of the Scheldt, above a polder that was farmland within living memory.",
+              "author": "Linnea Holm",
+              "fields": {
+                "starttime": 1789732800,
+                "layout": 0,
+                "keywords": "ports, shipping, infrastructure"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-cranes-at-kieldrecht-6c8cb3a1.webp",
+                    "alt": "A long row of container gantry cranes silhouetted above flat ground at dusk",
+                    "title": "Trougnouf (Benoit Brummer) / CC BY 4.0",
+                    "description": "Container cranes at the MSC PSA European Terminal, Kieldrecht, on the left bank of the Scheldt."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The cranes at Kieldrecht: text",
+                    "bodytext": "<p>From the landward side the terminal announces itself before the water does. The ground here is flat enough that nothing interrupts the view, and the first thing to rise out of it is a line of ship-to-shore gantries, legs apart, booms up, standing in the same posture at the same interval for as far as the bank runs.</p> <p>They are working cranes, not a monument, and they are arranged the way work arranges things: by the length of a ship. A container vessel comes alongside and the row is long enough that several gantries reach it at once, each one taking boxes off a different bay. The spacing in the photograph is not composition. It is the distance between hatches.</p> <h2>What the ground was</h2> <p>Kieldrecht sits in Beveren, on the left bank, which is the newer half of the Port of Antwerp. The right bank is the old port, grown out from the city itself over centuries. The left bank is polder — land held below the level of the river and kept dry, farmed for generations, and then, in stages, dug into docks.</p> <p>That history is visible in the foreground of the picture and nowhere else in it. The rough grass in front of the cranes is not landscaping. It is what the ground does when it is no longer farmed and not yet paved.</p> <h2>The hour</h2> <p>The photograph was made in February, in the last of the light, which is the only hour when a terminal like this photographs as a shape rather than as a list of equipment. Under working light the frame would fill with detail: reach stackers, chassis, stacks sorted by line and by destination, the yellow and blue of one operator against the red of another.</p> <p>At dusk the detail drops out and the row reads as a single object with a repeating element, which is closer to what it is. A container terminal is not a collection of machines that happen to stand together. It is one machine, sized to a ship, and the cranes are the part of it that shows above the horizon.</p> <p>Nothing in the frame is moving. That is also true to the subject: a terminal spends a good part of its day waiting for the next vessel, and the cranes park in the same attitude, booms raised, while it waits.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "2018",
+                          "label": "year the photograph was made",
+                          "detail": "Wikimedia Commons"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "value": "CC BY 4.0",
+                          "label": "licence on the picture above",
+                          "detail": "Trougnouf (Benoit Brummer)"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Ports",
+                    "pages": "{{pageuid:ports}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Linnea Holm",
+                    "records": "{{record:data/author-linnea-holm}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:the-spiral-at-brusio}},{{pageuid:the-line-past-doel}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "a-ship-that-unloads-itself",
+              "title": "A ship that unloads itself",
+              "slug": "/ports/a-ship-that-unloads-itself",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "Photographed at Port Angeles in September, the Happiness Bulker carries its own booms and conveyors. It is the arrangement that lets bulk cargo reach ports too small to justify shore equipment.",
+              "subtitle": "Field Note",
+              "abstract": "The gear stacked along the deck of a self-discharging bulk carrier is there so the vessel can work a berth that has no cranes of its own.",
+              "author": "Rafael Viana",
+              "fields": {
+                "starttime": 1789214400,
+                "layout": 0,
+                "keywords": "ports, shipping"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-a-ship-that-unloads-itself-bd70911c.webp",
+                    "alt": "A bulk carrier alongside a quay with deck cranes and booms raised",
+                    "title": "Gordon Leggett / CC BY 4.0",
+                    "description": "A self-loading and discharging bulk carrier alongside at Port Angeles, Washington."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "A ship that unloads itself: text",
+                    "bodytext": "<p>Most cargo ships arrive expecting the shore to do the lifting. A container terminal supplies gantries; a grain terminal supplies elevators and spouts. The ship brings the cargo and a place to put it, and nothing else.</p> <p>A self-discharging bulk carrier brings the machinery too. The booms folded along the deck in this photograph are not lifeboat davits or spare gear. They are the discharge arrangement: conveyors running under the holds, a boom that swings out over the quay, and a rate of flow that does not depend on what the port owns.</p> <h2>Why it matters where there is nothing</h2> <p>The arrangement costs cargo capacity. Everything the ship carries to unload itself is weight and volume that could have been cargo, and it has to be maintained by the crew rather than by a terminal’s engineers.</p> <p>What it buys is a much longer list of places the ship can call. A berth with a bollard, enough water and a road behind it becomes a working port. For aggregates, coal, cement and woodchip — cargoes that move in large quantities to places that handle them a few times a year — that is the whole business case.</p> <h2>The picture</h2> <p>The vessel sits high in the water, which is the ordinary look of a bulk carrier that has discharged or has not yet loaded. The booms are stowed rather than working, so the frame shows the equipment at rest, which is when it is easiest to read.</p> <p>Behind it the quay is bare. That is the point of the ship.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "2024",
+                          "label": "year the photograph was made",
+                          "detail": "Wikimedia Commons"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Ports",
+                    "pages": "{{pageuid:ports}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Rafael Viana",
+                    "records": "{{record:data/author-rafael-viana}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:the-catamaran-at-panormitis}},{{pageuid:the-line-past-doel}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "lightning-over-the-mole",
+              "title": "Lightning over the mole",
+              "slug": "/ports/lightning-over-the-mole",
+              "backendLayout": "WebconHalftoneBrief",
+              "description": "Ports are built to be dull in bad weather. The breakwater at Port-la-Nouvelle is a straight line of concrete with a light at the end of it, and on this night it was the only fixed thing in the frame.",
+              "subtitle": "Dispatch",
+              "abstract": "A November storm crossed the harbour at Port-la-Nouvelle while the lighthouse kept working, and a long exposure caught what the eye could not hold still.",
+              "author": "Mira Halvorsen",
+              "fields": {
+                "starttime": 1788955200,
+                "layout": 0,
+                "keywords": "ports, weather"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-lightning-over-the-mole-1f0f3d29.webp",
+                    "alt": "Lightning over a harbour breakwater with a lighthouse at its end",
+                    "title": "Maxime Raynal / CC BY 2.0",
+                    "description": "An overnight storm at the harbour and lighthouse of Port-la-Nouvelle."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Lightning over the mole: text",
+                    "bodytext": "<p>The breakwater does one job: it makes the water behind it flat enough to work in. Everything about it is shaped by the sea it is meant to break — the mass of it, the slope on the seaward face, the fact that it runs out from the shore rather than standing offshore on its own.</p> <p>In this photograph none of that is visible. The storm is.</p> <p>A long exposure collects every stroke that falls during the time the shutter is open, which is why the sky in the frame carries more lightning at once than anyone standing on the mole would have seen. The picture is accurate about the night and inaccurate about the instant, and photographers have been making that trade since the shutter was invented.</p> <p>What the exposure also does is turn moving water into a flat grey surface. The sea in the frame looks calmer than the sky, which is the opposite of what it was.</p> <p>The light at the end of the mole is the fixed point. It is on a timed character, flashing at an interval a navigator can count, and it was flashing through all of this.</p>"
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Ports",
+                    "pages": "{{pageuid:ports}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Mira Halvorsen",
+                    "records": "{{record:data/author-mira-halvorsen}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:stratford-1935}},{{pageuid:the-catamaran-at-panormitis}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-platform-built-at-home",
+              "title": "The platform built at home",
+              "slug": "/ports/the-platform-built-at-home",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "Semi-submersible production platforms are usually built across several countries and towed to the field. P-51 was announced as the first built entirely in Brazil, which made it a statement about yards and welders as well as about a reservoir.",
+              "subtitle": "Analysis",
+              "abstract": "P-51 was assembled in Brazil from end to end, a decision about industrial policy as much as about oil.",
+              "author": "Dessie Okonkwo",
+              "fields": {
+                "starttime": 1787918400,
+                "layout": 0,
+                "keywords": "energy, shipping, industry"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-platform-built-at-home-0996346d.webp",
+                    "alt": "An offshore production platform under tow with support vessels alongside",
+                    "title": "Agência Brasil / CC BY 3.0 BR",
+                    "description": "The P-51 semi-submersible production platform, described by its operator as the first built entirely in Brazil."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The platform built at home: text",
+                    "bodytext": "<p>A production platform is a factory that floats. It separates oil, gas and water, treats each one, and sends the product away by pipeline or by shuttle tanker. The hull underneath is there to keep the factory at a workable attitude in a sea that does not cooperate.</p> <p>Building one is usually an international exercise. Hulls are fabricated in one country, topside modules in another, and the pieces meet at an integration yard for a few months of very expensive lifting.</p> <h2>The claim in the name</h2> <p>What made P-51 notable was not its size but its address. Its operator presented it as the first such platform built entirely in Brazil — hull, modules and integration — which turns a procurement decision into industrial policy.</p> <p>That claim is worth reading carefully. “Built entirely in” a country almost never means every component was made there; it means the fabrication and integration work, and the wages that go with them, stayed inside the border.</p> <h2>What the photograph shows</h2> <p>The platform is under tow, surrounded by support vessels, at the stage between the yard and the field. Nothing on board is producing anything yet.</p> <p>It is the only moment in a platform’s life when it is photographed whole from the outside. Once it is on station, it is a structure people arrive at by helicopter, and the pictures are all of details.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "180,000",
+                          "label": "barrels a day, as announced",
+                          "detail": "Agência Brasil"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "value": "2009",
+                          "label": "year the photograph was made",
+                          "detail": "Wikimedia Commons"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Ports",
+                    "pages": "{{pageuid:ports}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Dessie Okonkwo",
+                    "records": "{{record:data/author-dessie-okonkwo}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:the-turbine-hall-at-kachlet}},{{pageuid:seven-hundred-and-fifty-kilovolts}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-lion-and-the-lighthouse",
+              "title": "The lion and the lighthouse",
+              "slug": "/ports/the-lion-and-the-lighthouse",
+              "backendLayout": "WebconHalftoneBrief",
+              "description": "Harbour entrances are usually marked with the cheapest thing that works. Lindau, on Lake Constance, marks its with sculpture — and still runs a timetable through the gap.",
+              "subtitle": "Field Note",
+              "abstract": "Lindau marks its harbour entrance with a stone lion on one side and a lighthouse on the other, and a scheduled boat passes between them all day.",
+              "author": "Soo-jin Pae",
+              "fields": {
+                "starttime": 1786708800,
+                "layout": 0,
+                "keywords": "transit, ports"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-lion-and-the-lighthouse-81f65075.webp",
+                    "alt": "A harbour entrance with a stone lion on one pier and a lighthouse on the other, a passenger boat between them",
+                    "title": "Julian Herzog / CC BY 4.0",
+                    "description": "The harbour entrance at Lindau on Lake Constance, with the Bavarian Lion, the New Lighthouse and a passenger vessel."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The lion and the lighthouse: text",
+                    "bodytext": "<p>Every harbour entrance is a decision about width. Too narrow and a boat cannot be handled in a crosswind; too wide and the swell follows it in and the harbour stops being a harbour.</p> <p>Lindau’s entrance is narrow, and both sides of it are marked. On one pier head stands a seated lion cut from stone; on the other, a round lighthouse. A vessel coming in lines up between them.</p> <p>The pairing looks ceremonial and is also practical. Two marks at a known separation give a helmsman the alignment he needs at the moment he can least afford to guess, and a tall pale tower is visible against a dark shore in a way that a pole is not.</p> <p>The boat in the frame is a scheduled passenger vessel. On a lake with shoreline in three countries, that service is a bus route that happens to float, and the timetable is the reason the entrance has to work in weather that would keep a pleasure boat at home.</p>"
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Ports",
+                    "pages": "{{pageuid:ports}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Soo-jin Pae",
+                    "records": "{{record:data/author-soo-jin-pae}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-catamaran-at-panormitis}},{{pageuid:kreiensen-1963}},{{pageuid:the-spiral-at-brusio}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "transit",
+          "uid": 7074,
+          "title": "Transit",
+          "slug": "/transit",
+          "backendLayout": "WebconHalftoneDesk",
+          "backendLayoutNextLevel": "WebconHalftoneReport",
+          "description": "Rails, platforms and boats, and the timetables that hold them to the minute.",
+          "content": [
+            {
+              "key": "front",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Transit",
+                "lead": "Rails, platforms and boats, and the timetables that hold them to the minute.",
+                "pages": "{{pageuid:transit}}"
+              },
+              "layout": 15,
+              "header_layout": 1
+            },
+            {
+              "key": "essay",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Photo essay",
+                "pages": "{{pageuid:the-windmill-and-the-tower}}"
+              },
+              "layout": 13,
+              "header_layout": 2
+            }
+          ],
+          "children": [
+            {
+              "key": "kreiensen-1963",
+              "title": "Kreiensen, 1963",
+              "slug": "/transit/kreiensen-1963",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "Kreiensen was a place people changed trains rather than a place they were going. The picture catches it doing the one thing junctions do: holding passengers for a few minutes between two timetables.",
+              "subtitle": "Archive",
+              "abstract": "A junction station in Lower Saxony, photographed on a January morning, with the platform furniture of a railway that expected to be used.",
+              "author": "Linnea Holm",
+              "fields": {
+                "starttime": 1789473600,
+                "layout": 0,
+                "keywords": "transit, rail, archive"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-kreiensen-1963-2d34a9dd.webp",
+                    "alt": "Passengers waiting under a platform canopy in snow, with a sign reading Bahnsteig 2 u 1",
+                    "title": "Michael Gäbler / CC BY 3.0",
+                    "description": "The station at Kreiensen, Northeim district, Lower Saxony, in January 1963."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Kreiensen, 1963: text",
+                    "bodytext": "<p>The sign says <em>Bahnsteig 2 u. 1</em> — platforms 2 and 1 — and points to the stairs. It is the most ordinary object in the frame and the one that dates it most precisely: hand-set lettering on an enamelled plate, hung where a passenger coming up from the subway would meet it at eye height.</p> <blockquote> <p>A junction is measured not by how many people it serves but by how long it holds them.</p> </blockquote> <p>Everything else in the picture is snow, canopy and waiting. The passengers stand in the middle of the platform rather than at either end, which is where people stand when they do not yet know which part of the train will be theirs.</p> <h2>What a junction is for</h2> <p>A junction station exists because two lines meet, not because a town needs a station. Its traffic is largely people who arrive and leave on rails without ever walking out of the front door, and its facilities reflect that: shelter, a clock, a subway between platforms, and not much else.</p> <p>That makes junctions unusually honest buildings. Nothing about them is trying to attract anyone. They are sized to the interval between two connecting services, which is why the canopy is long and the building behind it is small.</p> <p>The photograph is dated January 1963 and is published under a Creative Commons licence by the photographer. The caption above repeats what the archive record states and nothing more.</p> <h2>The cold</h2> <p>Snow lies on the platform edge but not on the walking line, which means it had been swept, probably more than once that morning. Someone employed at this station had already been out with a shovel before any of these passengers arrived.</p> <p>That detail is the one most likely to be invisible to the people in the picture, and it is the reason they are standing where they are.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "1963",
+                          "label": "January, when this was made",
+                          "detail": "Wikimedia Commons"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Transit",
+                    "pages": "{{pageuid:transit}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Linnea Holm",
+                    "records": "{{record:data/author-linnea-holm}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:one-island-two-directions}},{{pageuid:the-line-past-doel}},{{pageuid:stratford-1935}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-spiral-at-brusio",
+              "title": "The spiral at Brusio",
+              "slug": "/transit/the-spiral-at-brusio",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "Most railways solve a steep descent with a tunnel and take the problem out of sight. At Brusio the Rhaetian Railway solved it in public, and the solution became the most photographed structure on the line.",
+              "subtitle": "Report",
+              "abstract": "To lose height without losing grip, the Bernina line turns a full circle in the open air on a stone viaduct.",
+              "author": "Mira Halvorsen",
+              "fields": {
+                "starttime": 1788696000,
+                "layout": 0,
+                "keywords": "transit, rail, infrastructure"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-spiral-at-brusio-2223d5d1.webp",
+                    "alt": "A train crossing a curved stone viaduct that turns through a full circle on a hillside",
+                    "title": "David Gubler / CC BY 3.0",
+                    "description": "A local train on the circular viaduct at Brusio, on the Rhaetian Railway."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The spiral at Brusio: text",
+                    "bodytext": "<p>A railway can climb about as steeply as its wheels can hold, and steel on steel holds badly. Where a road would simply tilt upward, a railway has to buy height by buying distance.</p> <p>The usual way to buy it is a spiral inside a mountain: the line enters a tunnel, turns through a circle in the rock, and comes out above or below where it went in. The passenger sees darkness and then a different view, and the geometry stays private.</p> <h2>Doing it outside</h2> <p>At Brusio the circle is on the surface. The line comes down the hillside, crosses a curved stone viaduct, passes under itself, and continues at a level it could not otherwise have reached without a much longer detour.</p> <p>The reason is topography rather than showmanship. There was open ground with the right radius available, and a masonry viaduct on that ground was cheaper and simpler to maintain than boring a helix through the hill behind it.</p> <h2>Why it photographs well</h2> <p>A structure is easy to photograph when the eye can see the whole of its logic at once. The spiral at Brusio is legible from a single vantage: you can see the line arrive high, the circle, and the line leave low, in one frame.</p> <p>That is rare. Most railway engineering is either buried or so long that no viewpoint contains it. A viaduct that explains itself is a gift to a photographer, which is why the same curve appears in so many pictures taken from so many angles.</p> <h2>The train is the scale</h2> <p>Without a train on it the viaduct reads as an oddly shaped garden wall. With one, the radius becomes obvious, and so does the gradient: the leading cars are visibly lower than the ones still on the approach.</p> <p>This is the ordinary function of rolling stock in an engineering photograph. It is not the subject. It is the ruler.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "2012",
+                          "label": "year the photograph was made",
+                          "detail": "Wikimedia Commons"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Transit",
+                    "pages": "{{pageuid:transit}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Mira Halvorsen",
+                    "records": "{{record:data/author-mira-halvorsen}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:one-island-two-directions}},{{pageuid:the-line-past-doel}},{{pageuid:the-cranes-at-kieldrecht}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "flinders-street-1927",
+              "title": "Flinders Street, 1927",
+              "slug": "/transit/flinders-street-1927",
+              "backendLayout": "WebconHalftoneEssay",
+              "description": "The crossing outside Flinders Street Station has been Melbourne meeting itself for a century. This plate, made in 1927, shows the traffic that arrangement produced before the signals arrived to sort it.",
+              "subtitle": "Photo Essay",
+              "abstract": "A city photographed at the hour when its station is doing all the work at once.",
+              "author": "Linnea Holm",
+              "fields": {
+                "starttime": 1787400000,
+                "layout": 1,
+                "keywords": "transit, rail, archive"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-flinders-street-1927-5935e5fb.webp",
+                    "alt": "A domed railway station above a crowded street intersection of trams, cars and pedestrians",
+                    "title": "Victoria State Transport Authority / public domain",
+                    "description": "Flinders Street Station, Melbourne, at the intersection with Swanston Street, 1927."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Flinders Street, 1927: text",
+                    "bodytext": "<p>The building is doing two things at once and the photograph catches both. Above the street it is a terminus, with a dome over the entrance and a clock face that a whole city set its watch by. At street level it is a wall with doors in it, and the doors are the reason the intersection looks like this.</p> <p>Trams, motor traffic, horse-drawn vehicles and pedestrians share the same surface without lane markings. Everyone is negotiating. The photograph was made before traffic signals took that negotiation away, and the result is a crossing with no visible rules and, evidently, a working order.</p> <p>That order was produced by the timetable behind the wall. A suburban railway discharges its passengers in pulses rather than in a steady stream, and the crowd on the crossing is the shape of a train that has just arrived.</p> <p>Look at the distribution of people rather than the vehicles. They are not spread evenly across the intersection. They are moving as a front, away from one set of doors, which is what a platform empties like.</p> <p>The dome is the part everyone remembers and the least important part of the picture. What the building is actually for is under it, out of frame, where several platforms are filling again for the next pulse.</p>"
+                  }
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Linnea Holm",
+                    "records": "{{record:data/author-linnea-holm}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:kreiensen-1963}},{{pageuid:the-spiral-at-brusio}},{{pageuid:one-island-two-directions}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-catamaran-at-panormitis",
+              "title": "The catamaran at Panormitis",
+              "slug": "/transit/the-catamaran-at-panormitis",
+              "backendLayout": "WebconHalftoneBrief",
+              "description": "Panormitis is a monastery, a jetty and very little else. The Dodekanisos Express calls there because a fast catamaran can make the stop and still keep its schedule across the islands.",
+              "subtitle": "Field Note",
+              "abstract": "A fast ferry in a bay with one building on it, on a route where speed is the whole product.",
+              "author": "Rafael Viana",
+              "fields": {
+                "starttime": 1785931200,
+                "layout": 0,
+                "keywords": "transit, ports"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-catamaran-at-panormitis-9803d7db.webp",
+                    "alt": "A high-speed catamaran ferry moored in a bay below bare hills",
+                    "title": "Jebulon / CC0",
+                    "description": "The Dodekanisos Express in the harbour of Panormitis, Symi."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The catamaran at Panormitis: text",
+                    "bodytext": "<p>A conventional island ferry is a lorry park with a passenger deck on top. It is slow, it is cheap to run, and it exists to move vehicles and freight; the passengers are along for the ride.</p> <p>A high-speed catamaran is the opposite trade. Two slender hulls reduce wave-making resistance enough to roughly double the speed, and the price is fuel, a limited sea state and almost no capacity for vehicles.</p> <p>That trade only pays where the value being sold is time. In an archipelago where a chain of islands would otherwise be a full day apart, it pays: a route becomes a day trip, a hospital appointment becomes possible and back, a delivery arrives the same morning.</p> <p>The cost of it shows in the picture. The vessel is moored at a jetty in a bay with a monastery and a hillside and nothing resembling a terminal. There is no marshalling yard because there are no vehicles. Everything that comes ashore here is carried.</p>"
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Transit",
+                    "pages": "{{pageuid:transit}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Rafael Viana",
+                    "records": "{{record:data/author-rafael-viana}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:one-island-two-directions}},{{pageuid:the-cranes-at-kieldrecht}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "one-island-two-directions",
+              "title": "One island, two directions",
+              "slug": "/transit/one-island-two-directions",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "Most deep tube stations give each direction its own tunnel and its own platform. A handful were built with one island between the tracks, and the crowding that results is the reason the design was abandoned.",
+              "subtitle": "Dispatch",
+              "abstract": "Clapham Common has a single narrow platform with trains on both sides of it, an arrangement the Underground stopped building for good reason.",
+              "author": "Soo-jin Pae",
+              "fields": {
+                "starttime": 1784894400,
+                "layout": 0,
+                "keywords": "transit, rail"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-one-island-two-directions-2dd35f48.webp",
+                    "alt": "A narrow curved underground platform with tracks on both sides",
+                    "title": "Diliff / CC BY 3.0",
+                    "description": "The northbound and southbound platforms at Clapham Common on the Northern line."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "One island, two directions: text",
+                    "bodytext": "<p>The standard deep tube station is two tubes side by side, each with a platform along one wall. Passengers for one direction never share space with passengers for the other, and each platform can be widened, in principle, without touching the other.</p> <p>Clapham Common is not that. It has a single island platform in one wide tunnel, with tracks on both sides, which means everyone waiting for either direction stands on the same strip of floor.</p> <h2>Why it was built that way</h2> <p>Building one large tunnel instead of two smaller ones can be cheaper where the ground allows it, and it puts the stairs and lifts in one place rather than two. On paper it is an efficient arrangement.</p> <p>What the paper does not show is what happens when both platforms are busy at once. The island has to hold two crowds, and they face in opposite directions, and the space between them is the space people walk through.</p> <h2>What it looks like now</h2> <p>The arch in the photograph is the giveaway: a single vault rather than two, with the platform running down the middle of it and the tracks tucked under the curve on either side.</p> <p>Stations built later went back to two tunnels. The ones built this way are still in service, and at the busiest hours staff manage the platform rather than the trains.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "2007",
+                          "label": "year the photograph was made",
+                          "detail": "Wikimedia Commons"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Transit",
+                    "pages": "{{pageuid:transit}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Soo-jin Pae",
+                    "records": "{{record:data/author-soo-jin-pae}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-catamaran-at-panormitis}},{{pageuid:the-line-past-doel}},{{pageuid:the-lion-and-the-lighthouse}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "power",
+          "uid": 7075,
+          "title": "Power",
+          "slug": "/power",
+          "backendLayout": "WebconHalftoneDesk",
+          "backendLayoutNextLevel": "WebconHalftoneReport",
+          "description": "Where electricity is made and what it is made beside: turbines, transformers, cooling towers.",
+          "content": [
+            {
+              "key": "front",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Power",
+                "lead": "Where electricity is made and what it is made beside: turbines, transformers, cooling towers.",
+                "pages": "{{pageuid:power}}"
+              },
+              "layout": 15,
+              "header_layout": 1
+            },
+            {
+              "key": "essay",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Photo essay",
+                "pages": "{{pageuid:the-ridge-at-khongoryn-els}}"
+              },
+              "layout": 13,
+              "header_layout": 2
+            }
+          ],
+          "children": [
+            {
+              "key": "the-line-past-doel",
+              "title": "The line past Doel",
+              "slug": "/power/the-line-past-doel",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "The left bank of the Scheldt carries a nuclear station, a container port and the rails that serve neither of them exclusively. Photographed at dusk, they stack into one picture.",
+              "subtitle": "Dispatch",
+              "abstract": "A freight railway runs under a cooling tower at twilight, two pieces of infrastructure sharing a horizon and nothing else.",
+              "author": "Linnea Holm",
+              "fields": {
+                "starttime": 1788523200,
+                "layout": 0,
+                "keywords": "power, rail, infrastructure"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-line-past-doel-81db939e.webp",
+                    "alt": "A railway line running towards a distant cooling tower at twilight",
+                    "title": "Trougnouf (Benoit Brummer) / CC BY 4.0",
+                    "description": "Railway and the Doel nuclear power station cooling tower during civil twilight."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The line past Doel: text",
+                    "bodytext": "<p>The two structures in this frame have no operational relationship. The railway serves the port; the cooling tower serves a reactor. They share a horizon because the left bank is flat and there is nothing between them to interrupt the view.</p> <p>That is worth stating because a photograph puts things in a relationship whether or not one exists. Stacked in a single frame, a line of rails leading toward a tower reads as cause and effect.</p> <h2>What a cooling tower actually does</h2> <p>A hyperbolic tower is not a chimney. Nothing burned passes through it. It is a heat exchanger with no moving parts: warm water is sprayed in near the bottom, some of it evaporates, and the shape of the shell produces enough draught to pull air up through the falling water.</p> <p>The plume is condensed vapour. On a cold evening it is dense and visible for kilometres; on a warm dry one the same tower looks switched off.</p> <h2>Twilight</h2> <p>Civil twilight is the half hour when the sky still carries colour but artificial light already reads. For flat industrial ground it is the only hour with modelling in it — at noon this landscape is a grey line under a grey sky.</p> <p>The photographer made three pictures on this bank on the same February afternoon. This is the one with the rails in it.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "2018",
+                          "label": "February, when this was made",
+                          "detail": "Wikimedia Commons"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Power",
+                    "pages": "{{pageuid:power}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Linnea Holm",
+                    "records": "{{record:data/author-linnea-holm}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-spiral-at-brusio}},{{pageuid:the-windmill-and-the-tower}},{{pageuid:the-cranes-at-kieldrecht}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "seven-hundred-and-fifty-kilovolts",
+              "title": "Seven hundred and fifty kilovolts",
+              "slug": "/power/seven-hundred-and-fifty-kilovolts",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "At extra-high voltage the engineering problem stops being the current and becomes the air. The porcelain stacks on this transformer are sized for what the surrounding atmosphere will not tolerate.",
+              "subtitle": "Report",
+              "abstract": "A transformer at the top of the transmission range, standing in grass, with the insulators doing the visible work.",
+              "author": "Dessie Okonkwo",
+              "fields": {
+                "starttime": 1788350400,
+                "layout": 0,
+                "keywords": "power, grid, infrastructure"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-seven-hundred-and-fifty-kilovolts-c1e1ea32.webp",
+                    "alt": "A large high-voltage transformer with tall porcelain bushings in a switchyard",
+                    "title": "Novoklimov / CC0",
+                    "description": "A 750 kV transformer within an electrical substation."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Seven hundred and fifty kilovolts: text",
+                    "bodytext": "<p>Electricity is moved at high voltage because the losses in a line fall as the voltage rises. That is the entire reason transmission looks the way it does: the pylons, the spacing, the ceramics.</p> <p>The limit is not the conductor. It is the air around it. Above a certain field strength the air itself starts to conduct, and the design problem becomes how to keep energised metal far enough from everything else — including from other parts of the same machine.</p> <h2>Reading the bushings</h2> <p>The tall porcelain stacks rising from the tank are bushings: the points where the conductor passes out of the oil-filled body into open air. Their height and the number of sheds along them are set by the voltage and by the local weather, because rain, salt and industrial dust all shorten the effective path.</p> <p>Count the sheds and you are reading a rating. At 750 kV the stacks are tall enough to dominate the machine underneath them, which is why an extra-high-voltage transformer photographs as a forest of porcelain rather than as a box.</p> <h2>The grass</h2> <p>Nothing is paved. Switchyards are usually surfaced with crushed stone rather than concrete, because stone drains, does not crack, and keeps step potential down if a fault puts current into the ground.</p> <p>Here the equipment sits in open grass, which reads as neglect and is not. A substation is mostly empty space by design, and the emptiness is part of the insulation.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "750 kV",
+                          "label": "rating, as recorded",
+                          "detail": "Wikimedia Commons"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Power",
+                    "pages": "{{pageuid:power}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Dessie Okonkwo",
+                    "records": "{{record:data/author-dessie-okonkwo}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-windmill-and-the-tower}},{{pageuid:the-cranes-at-kieldrecht}},{{pageuid:the-spiral-at-brusio}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-water-that-cools-it",
+              "title": "The water that cools it",
+              "slug": "/power/the-water-that-cools-it",
+              "backendLayout": "WebconHalftoneBrief",
+              "description": "Every thermal plant needs somewhere to put the heat it cannot sell. At Reftinsky the answer is a reservoir, and the plant and the water are a single piece of engineering.",
+              "subtitle": "Field Note",
+              "abstract": "A thermal power station and the reservoir it was built for, photographed as one object because that is what they are.",
+              "author": "Mira Halvorsen",
+              "fields": {
+                "starttime": 1787140800,
+                "layout": 0,
+                "keywords": "power, water"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-water-that-cools-it-fbd2bca3.webp",
+                    "alt": "A power station on a still reservoir at sunset with plumes reflected in the water",
+                    "title": "Vasily Iakovlev / CC BY 4.0",
+                    "description": "A thermal power station on the Reftinsky reservoir, Sverdlovsk region."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The water that cools it: text",
+                    "bodytext": "<p>A thermal power station turns roughly a third of its fuel into electricity. The rest is heat, and the heat has to go somewhere that is not the inside of the plant.</p> <p>Where a cooling tower is not used, the somewhere is a body of water. The plant draws cold water in at one end, runs it through the condensers, and returns it warmer at the other, and the water body has to be large enough to shed that heat before it comes round again.</p> <p>Reservoirs built for this are not incidental scenery. Their size, depth and shape are part of the plant’s specification, and the distance between the intake and the outfall is set so the warm return does not short-circuit back to the inlet.</p> <p>The reflection in the photograph is doing something useful. A still surface means little wind, and little wind means slower heat transfer from water to air — the condition under which a cooling reservoir is closest to its limit.</p> <p>The plumes are condensed water vapour, not smoke, and they are vertical for the same reason the reflection is sharp.</p>"
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Power",
+                    "pages": "{{pageuid:power}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Mira Halvorsen",
+                    "records": "{{record:data/author-mira-halvorsen}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-windmill-and-the-tower}},{{pageuid:the-roots-of-a-coast}},{{pageuid:lightning-over-the-mole}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-turbine-hall-at-kachlet",
+              "title": "The turbine hall at Kachlet",
+              "slug": "/power/the-turbine-hall-at-kachlet",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "Run-of-river hydro takes what the river is already doing. The plant at Kachlet, above Passau, holds its generators in a hall the length of the weir, and the architecture follows the water rather than the other way round.",
+              "subtitle": "Report",
+              "abstract": "A run-of-river plant on the Danube keeps its machinery in a long low building that looks more like a warehouse than a power station.",
+              "author": "Rafael Viana",
+              "fields": {
+                "starttime": 1785412800,
+                "layout": 0,
+                "keywords": "power, water, infrastructure"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-turbine-hall-at-kachlet-a2a3d247.webp",
+                    "alt": "A long brick powerhouse on a river with arched windows along its length",
+                    "title": "High Contrast / CC BY 3.0 DE",
+                    "description": "The powerhouse of the Kachlet run-of-river hydroelectric plant, Passau."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The turbine hall at Kachlet: text",
+                    "bodytext": "<p>A storage hydro scheme holds water back behind a dam and releases it when electricity is wanted. A run-of-river scheme does almost the opposite: it takes the flow as it arrives, raises it by a few metres, and generates whatever that flow and that head will give.</p> <p>The consequence is architectural. Storage plants are tall, because the head is tall. Run-of-river plants are long, because the head is small and the only way to make power out of a small head is to put a great deal of water through a great many machines.</p> <h2>Why the building is a line</h2> <p>Each generating unit needs its own passage for water — intake, turbine, draft tube — and those passages sit side by side across the river. The hall above them is simply a roof over the row.</p> <p>That is why the powerhouse reads as a repeated bay rather than as a building with a front door. The rhythm of the windows is the rhythm of the machines.</p> <h2>The weir is the other half</h2> <p>Out of frame, the same structure continues as a weir. The two are one object: the weir makes the head, the powerhouse uses it, and in flood the weir gates open and the plant gives the river its channel back.</p> <p>A photograph of the powerhouse alone always leaves out the reason it works.</p>"
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Power",
+                    "pages": "{{pageuid:power}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Rafael Viana",
+                    "records": "{{record:data/author-rafael-viana}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-windmill-and-the-tower}},{{pageuid:the-cranes-at-kieldrecht}},{{pageuid:the-spiral-at-brusio}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-windmill-and-the-tower",
+              "title": "The windmill and the tower",
+              "slug": "/power/the-windmill-and-the-tower",
+              "backendLayout": "WebconHalftoneEssay",
+              "description": "De Molen still stands at Doel, and so does the cooling tower behind it. Photographed together they make an argument neither of them was built to make.",
+              "subtitle": "Photo Essay",
+              "abstract": "Two ways of taking power from a landscape, four centuries apart, standing within sight of each other on the same flat ground.",
+              "author": "Soo-jin Pae",
+              "fields": {
+                "starttime": 1784203200,
+                "layout": 1,
+                "keywords": "power, landscape"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-windmill-and-the-tower-00ac2231.webp",
+                    "alt": "A brick windmill in the foreground with a nuclear cooling tower steaming behind it",
+                    "title": "Trougnouf (Benoit Brummer) / CC BY 4.0",
+                    "description": "De Molen and the cooling tower of the Doel nuclear power station, Belgium."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The windmill and the tower: text",
+                    "bodytext": "<p>The juxtaposition is obvious enough that it has been photographed many times, which is usually a reason to leave a subject alone. It survives the repetition because the two objects are not making the contrast the caption expects.</p> <p>A windmill is a machine for a particular wind and a particular job: grinding, sawing, or lifting water off polder. It works when the weather agrees and stops when it does not, and the landscape around it was organised on that assumption.</p> <p>A cooling tower is not a power source at all. It is the part of a thermal station that gets rid of what cannot be used. Put beside a windmill it looks like the modern equivalent, and it is nothing of the kind — the comparable object is buried in a containment building out of frame.</p> <p>What the two actually share is the flat ground. Both stand on polder, and both are visible from a long way off because there is nothing here tall enough to hide them.</p> <p>The village of Doel is in between. It is the part of the picture that photographs least well and explains the most.</p> <p>This is the third picture made on this bank on one February afternoon. The others are a container terminal and a railway.</p>"
+                  }
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Soo-jin Pae",
+                    "records": "{{record:data/author-soo-jin-pae}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-line-past-doel}},{{pageuid:seven-hundred-and-fifty-kilovolts}},{{pageuid:the-water-that-cools-it}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "land",
+          "uid": 7076,
+          "title": "Land",
+          "slug": "/land",
+          "backendLayout": "WebconHalftoneDesk",
+          "backendLayoutNextLevel": "WebconHalftoneReport",
+          "description": "Ground, water and weather, photographed from close up and from orbit.",
+          "content": [
+            {
+              "key": "front",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Land",
+                "lead": "Ground, water and weather, photographed from close up and from orbit.",
+                "pages": "{{pageuid:land}}"
+              },
+              "layout": 15,
+              "header_layout": 1
+            },
+            {
+              "key": "essay",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Report",
+                "pages": "{{pageuid:the-spiral-at-brusio}}"
+              },
+              "layout": 13,
+              "header_layout": 2
+            }
+          ],
+          "children": [
+            {
+              "key": "stratford-1935",
+              "title": "Stratford, 1935",
+              "slug": "/land/stratford-1935",
+              "backendLayout": "WebconHalftoneReport",
+              "description": "The frame contains a house, some outbuildings, and weather that has the shape of a coastline. It was made in April 1935, and the storm in it is soil.",
+              "subtitle": "Archive",
+              "abstract": "A wall of dust approaches a farmhouse on the Texas panhandle, and the photograph became one of the images that fixed a decade.",
+              "author": "Dessie Okonkwo",
+              "fields": {
+                "starttime": 1787745600,
+                "layout": 1,
+                "keywords": "land, weather, archive"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-stratford-1935-110ef889.webp",
+                    "alt": "A towering wall of dust rolling towards a small farmhouse on flat land",
+                    "title": "George Everett Marsh Jr. / public domain",
+                    "description": "Dust storm approaching Stratford, Texas, April 1935."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Stratford, 1935: text",
+                    "bodytext": "<p>The first thing to understand about the photograph is that the dark mass is not cloud. It is topsoil, lifted off ploughed ground by wind and carried at the height of weather.</p> <p>The second is the scale. The farmhouse at the right gives it: the front of the storm is several times the height of the building and still some distance away.</p> <h2>Why the front has that shape</h2> <p>A dust front behaves like a density current. Air carrying suspended soil is heavier than the air ahead of it, so it advances along the ground, rolls forward at its leading edge and lifts into a curved face.</p> <p>The same physics produces the leading edge of a thunderstorm outflow. What is unusual here is the material: not water droplets but the ground itself, and the reason the ground was available to lift was that it had been broken and left bare.</p> <h2>What the picture did</h2> <p>Photographs of this kind travelled. They were reproduced in newspapers far from the plains and gave a distant public a single image to attach to a set of policies, migrations and failures that were otherwise statistical.</p> <p>A picture cannot make an argument on its own. What it can do is make an argument unavoidable, and this one did that for a landscape most of its viewers would never see.</p> <p>It remains in the public domain, which is why it is still doing the work.</p>"
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "By the numbers"
+                  },
+                  "layout": 12,
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "1935",
+                          "label": "14 April, when this was made",
+                          "detail": "Wikimedia Commons"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Land",
+                    "pages": "{{pageuid:land}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Dessie Okonkwo",
+                    "records": "{{record:data/author-dessie-okonkwo}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:kreiensen-1963}},{{pageuid:lightning-over-the-mole}},{{pageuid:flinders-street-1927}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-roots-of-a-coast",
+              "title": "The roots of a coast",
+              "slug": "/land/the-roots-of-a-coast",
+              "backendLayout": "WebconHalftoneBrief",
+              "description": "A satellite image is a photograph with the horizon removed. What is left is pattern, and on this coast the pattern is drawn by water moving both ways twice a day.",
+              "subtitle": "Field Note",
+              "abstract": "Seen from orbit, the estuaries of Guinea-Bissau branch like a root system, because the process that made them is the same one.",
+              "author": "Mira Halvorsen",
+              "fields": {
+                "starttime": 1783598400,
+                "layout": 1,
+                "keywords": "land, water"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-roots-of-a-coast-2d0146d4.webp",
+                    "alt": "Satellite view of a coastline with branching estuaries in blue and green",
+                    "title": "NASA Earth Observatory / public domain",
+                    "description": "Estuaries near the coast of Guinea-Bissau, imaged from orbit in 2018."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The roots of a coast: text",
+                    "bodytext": "<p>Branching appears wherever a flow has to distribute itself over an area with a limited amount of energy: in river deltas, in lightning, in leaf veins, in blood vessels. The geometry is not a coincidence or a metaphor. It is the cheapest way to get from one channel to many.</p> <p>On this coast the branching runs the other way as well. These are tidal estuaries, and twice a day the water reverses. The channels are cut by flow in both directions, which keeps them open further inland than a river alone would manage.</p> <p>The colour is sediment and vegetation. The pale blue-green is suspended material in suspension, densest where the channels meet the sea; the darker green between the channels is mangrove, which holds the sediment in place and is the reason the pattern is as sharp as it is.</p> <p>From the ground none of this is visible. A person standing on one of those banks sees a river, a mud flat and a wall of trees. The shape only exists at an altitude from which no one lives.</p>"
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Land",
+                    "pages": "{{pageuid:land}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Mira Halvorsen",
+                    "records": "{{record:data/author-mira-halvorsen}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-water-that-cools-it}},{{pageuid:the-turbine-hall-at-kachlet}},{{pageuid:the-catamaran-at-panormitis}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "the-ridge-at-khongoryn-els",
+              "title": "The ridge at Khongoryn Els",
+              "slug": "/land/the-ridge-at-khongoryn-els",
+              "backendLayout": "WebconHalftoneEssay",
+              "description": "Sand arrives, is sorted by wind speed, and piles up where the wind can no longer carry it. The crest in this photograph is the record of that process, not a shape imposed on it.",
+              "subtitle": "Photo Essay",
+              "abstract": "A dune field in the Gobi, where the only straight line in the landscape is the one the wind makes.",
+              "author": "Soo-jin Pae",
+              "fields": {
+                "starttime": 1782648000,
+                "layout": 0,
+                "keywords": "land, landscape"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-the-ridge-at-khongoryn-els-168c184b.webp",
+                    "alt": "A long sand dune ridge under a clear sky",
+                    "title": "Bernard Gagnon / CC0",
+                    "description": "Sand dunes of Khongoryn Els, Gobi Desert, Mongolia."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "The ridge at Khongoryn Els: text",
+                    "bodytext": "<p>A dune is not a pile. It is a machine that moves grains uphill on its windward side and drops them down the steeper face behind, and in doing so it travels — slowly, but in a direction, and at a rate that can be measured.</p> <p>The crest is where the two faces meet. On one side the slope is long and shallow, because that is the angle at which wind can push grains up. On the other it is short and steep, at the angle at which dry sand stops sliding.</p> <p>That angle is a property of the material rather than of the place. It is close to the same in the Gobi, in the Sahara and in a sandpit.</p> <p>What differs between dune fields is supply and wind. Where sand is plentiful and the wind blows mostly one way, dunes form long parallel ridges. Where the wind turns with the season, they form stars with several arms.</p> <p>The photograph is taken along the crest rather than across it, which is the only viewpoint from which the ridge reads as a line instead of a lump. From any other angle this is a hill.</p> <p>There is no scale in the frame. That is a fair representation of the experience: in a dune field, with no vegetation and no structures, a person cannot tell a two-metre ridge from a two-hundred-metre one until they start walking.</p>"
+                  }
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Soo-jin Pae",
+                    "records": "{{record:data/author-soo-jin-pae}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:bois-raquet-in-december}},{{pageuid:stratford-1935}},{{pageuid:the-roots-of-a-coast}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "bois-raquet-in-december",
+              "title": "Bois Raquet in December",
+              "slug": "/land/bois-raquet-in-december",
+              "backendLayout": "WebconHalftoneBrief",
+              "description": "A plantation is not a forest that grew. The spacing in this picture was decided once, at planting, and everything visible in it follows from that decision.",
+              "subtitle": "Field Note",
+              "abstract": "A planted conifer stand in the High Fens, photographed in the week of the year when it admits the most light.",
+              "author": "Linnea Holm",
+              "fields": {
+                "starttime": 1781265600,
+                "layout": 0,
+                "keywords": "land, landscape"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-bois-raquet-in-december-544b3483.webp",
+                    "alt": "Sunlight entering a stand of tall straight conifers",
+                    "title": "Trougnouf (Benoit Brummer) / CC BY 4.0",
+                    "description": "Bois Raquet, in the High Fens – Eifel Nature Park, Wallonia."
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Bois Raquet in December: text",
+                    "bodytext": "<p>The trunks are evenly spaced, of similar diameter, and clear of branches for most of their height. None of that happens on its own.</p> <p>Even spacing means the stand was planted rather than seeded. Similar diameter means it was planted at one time, so the trees are the same age and have competed with each other on equal terms. The absence of low branches means the canopy closed early and the lower limbs died from shade, which is exactly what a forester plants densely to achieve: a long clean stem with no knots in the useful part of it.</p> <p>The light in the frame is a December effect. With the sun low, beams enter a stand from the side rather than from overhead, and they pick out the columns instead of the floor.</p> <p>What the picture does not show is the ground layer, because there is barely one. A closed conifer plantation is dark at the floor for most of the year, and the litter is slow to break down. Nature parks that contain plantations of this kind usually manage them toward something more mixed, which is a decision measured in decades.</p>"
+                  }
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "More from Land",
+                    "pages": "{{pageuid:land}}"
+                  },
+                  "layout": 11,
+                  "header_layout": 2
+                },
+                {
+                  "key": "byline",
+                  "ctype": "shortcut",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Byline: Linnea Holm",
+                    "records": "{{record:data/author-linnea-holm}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 2,
+                  "fields": {
+                    "header": "Related reading",
+                    "pages": "{{pageuid:the-windmill-and-the-tower}},{{pageuid:kreiensen-1963}},{{pageuid:the-spiral-at-brusio}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "colophon",
+          "uid": 7077,
+          "title": "Colophon",
+          "slug": "/colophon",
+          "backendLayout": "WebconHalftonePage",
+          "description": "Who makes Halftone, how it is reported, and where to write to it.",
+          "content": [
+            {
+              "key": "head",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "About",
+                "header": "Colophon",
+                "lead": "Halftone is a magazine about how things are actually run: the budget line, the water truck, the piece of software nobody chose. Every piece is reported in the place it happens and photographed there too.",
+                "note": "19 stories · 4 desks · published since June 12, 2026"
+              },
+              "layout": 14,
+              "header_layout": 1
+            },
+            {
+              "key": "masthead",
+              "ctype": "webcon_templates_team",
+              "colPos": 0,
+              "fields": {
+                "header": "Masthead"
+              },
+              "layout": 12,
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Linnea Holm",
+                      "accent": "Editor",
+                      "text": "Linnea Holm edits Halftone. She spent eleven years as a picture editor before taking the masthead."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-linnea-holm-c2e75239.webp",
+                          "alt": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Mira Halvorsen",
+                      "accent": "Editor, Power",
+                      "text": "Mira Halvorsen writes about infrastructure, from the transmission grid to the water that cools it."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-mira-halvorsen-922066ef.webp",
+                          "alt": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Dessie Okonkwo",
+                      "accent": "Correspondent, Ports",
+                      "text": "Dessie Okonkwo reports on freight and the coastline it arrives on. She has filed from fourteen countries for Halftone."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-dessie-okonkwo-503fa3c7.webp",
+                          "alt": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Rafael Viana",
+                      "accent": "Correspondent, Transit",
+                      "text": "Rafael Viana covers railways, ferries and the timetables that hold them together."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-rafael-viana-225c0b35.webp",
+                          "alt": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Soo-jin Pae",
+                      "accent": "Correspondent, Land",
+                      "text": "Soo-jin Pae reports on ground, water and the way both are photographed."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-soo-jin-pae-bf543add.webp",
+                          "alt": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Arun Pelletier",
+                      "accent": "Picture editor",
+                      "text": "Arun Pelletier selects and edits the photography in Halftone. The pictures themselves are credited to their makers on the plate."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-arun-pelletier-7b3c6527.webp",
+                          "alt": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "how",
+              "ctype": "text",
+              "colPos": 0,
+              "header_layout": 2,
+              "fields": {
+                "header": "How we work",
+                "bodytext": "<p>A story is assigned when a reporter can get to where it happens and stay long enough to watch the thing work or fail. We do not run pieces written off a press release, and we do not run pieces without pictures.</p><p>Figures printed in the rail beside an article carry their source on the line below them. Where a figure comes from a body that has an interest in it, the line says so. Where we could not confirm a number, it is not in the rail.</p><p>Corrections are made on the page itself, dated, with the original wording kept in the note. A correction that changes what a piece concluded is also printed at the head of the desk it was filed to.</p>"
+              }
+            },
+            {
+              "key": "pictures",
+              "ctype": "text",
+              "colPos": 0,
+              "fields": {
+                "header": "Pictures",
+                "bodytext": "<p>Every photograph on this site is credited beside it. Nothing is staged and nothing is composited; adjustments are limited to exposure, contrast and cropping.</p><p>The photographs are real, freely licensed pictures from Wikimedia Commons, credited on the plate and in full below: cropped to 3:2 and converted for the web, otherwise unaltered. The contributor portraits are drawings that come with the Halftone theme by ondelva, under the MIT licence.</p><table><thead><tr><th scope=\"col\">Picture</th><th scope=\"col\">Photographer</th><th scope=\"col\">Licence</th><th scope=\"col\">Source</th></tr></thead><tbody><tr><td><a href=\"{{page:a-ship-that-unloads-itself}}\">A ship that unloads itself</a></td><td>Gordon Leggett</td><td><a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:2024-09-11_HAPPINESS_BULKER_-_IMO_9919515_%E2%80%93_Port_Angeles_WA_USA.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:bois-raquet-in-december}}\">Bois Raquet in December</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Bois_Raquet,_in_the_High_Fens_%E2%80%93_Eifel_Nature_Park_(DSCF6655).jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:flinders-street-1927}}\">Flinders Street, 1927</a></td><td>Victoria State Transport Authority, restored by Adam Cuerden</td><td><a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">public domain</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Flinders_Street_Station,_Melbourne,_at_the_intersection_of_Swanston_Street_and_Flinders_Street,_1927_-_Glass_plate.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:kreiensen-1963}}\">Kreiensen, 1963</a></td><td>Michael Gäbler</td><td><a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Railway_station_Kreiensen_1963.JPG\">Commons</a></td></tr><tr><td><a href=\"{{page:lightning-over-the-mole}}\">Lightning over the mole</a></td><td>Maxime Raynal from France</td><td><a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:one-island-two-directions}}\">One island, two directions</a></td><td>Diliff</td><td><a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Clapham_Common_Tube_Station_Platforms_-_Oct_2007.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:seven-hundred-and-fifty-kilovolts}}\">Seven hundred and fifty kilovolts</a></td><td>Novoklimov</td><td><a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:stratford-1935}}\">Stratford, 1935</a></td><td>George Everett Marsh Jr.</td><td><a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">public domain</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Dust_storm_approaching_Stratford,_Texas.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-catamaran-at-panormitis}}\">The catamaran at Panormitis</a></td><td>Jebulon</td><td><a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Dodekanisos_express_Panormitis.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-cranes-at-kieldrecht}}\">The cranes at Kieldrecht</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Container_cranes_at_the_MPET-_MSC_PSA_European_Terminal_in_Port_of_Antwerp_(Kieldrecht,_Belgium)_during_the_sunset_civil_twilight_(DSCF3901).jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-line-past-doel}}\">The line past Doel</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Railway_and_the_Doel_nuclear_power_station_cooling_tower_during_sunset_civil_twilight_in_Kieldrecht,_Belgium_(DSCF3913).jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-lion-and-the-lighthouse}}\">The lion and the lighthouse</a></td><td>Julian Herzog</td><td><a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Lindau_Harbor_Lake_Constance_MS_Schwaben_01.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-platform-built-at-home}}\">The platform built at home</a></td><td>Divulgação Petrobras / ABr</td><td><a href=\"https://creativecommons.org/licenses/by/3.0/br/deed.en\">CC BY 3.0 BR</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil).jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-ridge-at-khongoryn-els}}\">The ridge at Khongoryn Els</a></td><td>Bernard Gagnon</td><td><a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Khongoryn_Els_14.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-roots-of-a-coast}}\">The roots of a coast</a></td><td>NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey. Story by Kasha Patel.</td><td><a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">public domain</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Guineabissau_oli_2018137_lrg.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-spiral-at-brusio}}\">The spiral at Brusio</a></td><td>Kabelleger / David Gubler</td><td><a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:RhB_ABe_4-4_III_Kreisviadukt_Brusio.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-turbine-hall-at-kachlet}}\">The turbine hall at Kachlet</a></td><td>High Contrast</td><td><a href=\"https://creativecommons.org/licenses/by/3.0/de/deed.en\">CC BY 3.0 DE</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Turbinenhaus,_Laufwasserkraftwerk_Kachlet.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-water-that-cools-it}}\">The water that cools it</a></td><td>Vasily Iakovlev</td><td><a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:Reftinsky_reservoir_of_Sverdlovsk_region.jpg\">Commons</a></td></tr><tr><td><a href=\"{{page:the-windmill-and-the-tower}}\">The windmill and the tower</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></td><td><a href=\"https://commons.wikimedia.org/wiki/File:De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3859).jpg\">Commons</a></td></tr></tbody></table>"
+              },
+              "header_layout": 2
+            },
+            {
+              "key": "contact",
+              "ctype": "text",
+              "colPos": 0,
+              "fields": {
+                "header": "Contact",
+                "bodytext": "<p>Pitches, corrections and rights enquiries go to the editor, Linnea Holm. Letters about a piece should name it.</p><ul><li><a href=\"mailto:editor@example.com\">Email</a></li><li><a href=\"https://github.com/ondelva/astro-theme-halftone\">GitHub</a></li></ul>"
+              },
+              "header_layout": 2
+            }
+          ]
+        },
+        {
+          "key": "credits-link",
+          "uid": 7078,
+          "title": "Picture credits",
+          "slug": "/picture-credits",
+          "doktype": 3,
+          "navHide": true,
+          "fields": {
+            "link": "{{page:colophon}}#c{{record:colophon/pictures}}"
+          },
+          "content": []
+        }
+      ]
+    },
+    {
+      "key": "404",
+      "uid": 7071,
+      "title": "Page not found",
+      "slug": "/404",
+      "backendLayout": "WebconHalftonePage",
+      "navHide": true,
+      "content": [
+        {
+          "key": "not-found",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "fields": {
+            "eyebrow": "Error 404",
+            "header": "Page not found",
+            "lead": "The page you asked for is not here.",
+            "cta_label": "Back to the home page",
+            "cta_link": "{{page:home}}",
+            "secondary_label": "Read the colophon",
+            "secondary_link": "{{page:colophon}}"
+          },
+          "layout": 14,
+          "header_layout": 1
+        },
+        {
+          "key": "latest",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "fields": {
+            "header": "Latest stories",
+            "pages": "{{pageuid:the-cranes-at-kieldrecht}},{{pageuid:kreiensen-1963}},{{pageuid:a-ship-that-unloads-itself}}"
+          },
+          "layout": 16,
+          "header_layout": 2
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "uid": 7072,
+      "title": "Data",
+      "slug": "/data",
+      "doktype": 254,
+      "navHide": true,
+      "content": [
+        {
+          "key": "author-linnea-holm",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 100,
+          "fields": {
+            "header": "Linnea Holm"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Linnea Holm",
+                  "accent": "Editor",
+                  "text": "Linnea Holm edits Halftone. She spent eleven years as a picture editor before taking the masthead."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-linnea-holm-c2e75239.webp",
+                      "alt": ""
+                    }
+                  ]
+                },
+                "collections": {
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Email",
+                        "link": "mailto:editor@example.com"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "author-mira-halvorsen",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 100,
+          "fields": {
+            "header": "Mira Halvorsen"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Mira Halvorsen",
+                  "accent": "Editor, Power",
+                  "text": "Mira Halvorsen writes about infrastructure, from the transmission grid to the water that cools it."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-mira-halvorsen-922066ef.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "author-dessie-okonkwo",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 100,
+          "fields": {
+            "header": "Dessie Okonkwo"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Dessie Okonkwo",
+                  "accent": "Correspondent, Ports",
+                  "text": "Dessie Okonkwo reports on freight and the coastline it arrives on. She has filed from fourteen countries for Halftone."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-dessie-okonkwo-503fa3c7.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "author-rafael-viana",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 100,
+          "fields": {
+            "header": "Rafael Viana"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Rafael Viana",
+                  "accent": "Correspondent, Transit",
+                  "text": "Rafael Viana covers railways, ferries and the timetables that hold them together."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-rafael-viana-225c0b35.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "author-soo-jin-pae",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 100,
+          "fields": {
+            "header": "Soo-jin Pae"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Soo-jin Pae",
+                  "accent": "Correspondent, Land",
+                  "text": "Soo-jin Pae reports on ground, water and the way both are photographed."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-soo-jin-pae-bf543add.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "author-arun-pelletier",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 100,
+          "fields": {
+            "header": "Arun Pelletier"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Arun Pelletier",
+                  "accent": "Picture editor",
+                  "text": "Arun Pelletier selects and edits the photography in Halftone. The pictures themselves are credited to their makers on the plate."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-arun-pelletier-7b3c6527.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+# Ocra's gift card form (beyond the one-pager; built like upstream's order form: chips, a text line
+# with a counter, two fields side by side). The card's value preselects from the fragment
+# (#card=85, JS module topic: the plans on the gift card page link there). Honeypot on, one
+# Confirmation finisher, nothing mailed, stored or charged.
+identifier: ocraGiftcard
+label: 'Ocra: gift card'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Ask for the card'
+  ocraVariant: fgk-order
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thank you, {name}.|We will write back with a payment link and post the card within two working days.|Send another card'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: gift
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: card
+        type: RadioButton
+        label: 'Which card?'
+        properties:
+          ocraStyle: chips
+          options:
+            '40': '€40'
+            '85': '€85, a Saturday class'
+            '150': '€150'
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: recipient
+        type: Text
+        label: 'Who is it for?'
+        properties:
+          fluidAdditionalAttributes:
+            placeholder: 'Marta Ferri'
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: line
+        type: Textarea
+        label: 'A line for the card (optional)'
+        properties:
+          ocraCounter: true
+          fluidAdditionalAttributes:
+            placeholder: 'For your first bowl…'
+            maxlength: 140
+            rows: 2
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 140
+      -
+        identifier: delivery
+        type: RadioButton
+        label: 'How should it reach them?'
+        properties:
+          ocraStyle: chips
+          options:
+            Post: 'By post'
+            Collect: 'Collected at the studio'
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: you
+        type: GridRow
+        label: ''
+        renderables:
+          -
+            identifier: name
+            type: Text
+            label: 'Your name'
+            properties:
+              fluidAdditionalAttributes:
+                autocomplete: name
+                placeholder: 'Giulia Neri'
+                required: required
+                maxlength: 100
+            validators:
+              -
+                identifier: NotEmpty
+              -
+                identifier: StringLength
+                options:
+                  minimum: 1
+                  maximum: 100
+          -
+            identifier: email
+            type: Email
+            label: Email
+            properties:
+              fluidAdditionalAttributes:
+                autocomplete: email
+                placeholder: 'giulia@example.com'
+                required: required
+                maxlength: 160
+            validators:
+              -
+                identifier: NotEmpty
+              -
+                identifier: EmailAddress
+              -
+                identifier: StringLength
+                options:
+                  minimum: 3
+                  maximum: 160
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          ocraStyle: sr
+          text: 'Demo form: nothing you enter here is sent or stored.'

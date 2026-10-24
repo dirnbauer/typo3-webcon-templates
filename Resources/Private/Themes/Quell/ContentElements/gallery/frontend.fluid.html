@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "gallery" archetype, variant 10 grid (a project page's photos, a part the
+    one-pager never had, built from its own pieces): the hairline head (Molecule/SubHead), then the
+    photos in Quell's slate boxes with their descriptions as the muted corner captions. Three photos
+    make a collage on the 12-column grid (one large on the left, two stacked on the right), two or
+    four sit two by two, more run in rows of three; phones stack them. The caption field closes the
+    section as a small dim line.
+</f:comment>
+<f:variable name="count" value="{data.images -> f:count()}" />
+<f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="shape"><f:if condition="{count} == 3"><f:then>three</f:then><f:else if="{count} == 2 || {count} == 4">pairs</f:else><f:else>rows</f:else></f:if></f:variable>
+<quell:layout.section class="gal gal--{shape}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: visible, then: 'c{data.uid}-h')}" label="{data.header}">
+    <f:if condition="{visible} || {data.eyebrow} || {data.lead}"><quell:molecule.subHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" /></f:if>
+    <f:if condition="{data.images}">
+        <div class="gal-grid">
+            <f:for each="{data.images}" as="file" iteration="i">
+                <quell:atom.photo image="{file}" class="ph gal-ph" reveal="{true}" maxWidth="1600" sizes="{f:if(condition: '{count} == 3 && {i.isFirst}', then: '(min-width: 861px) 58vw, 92vw', else: '(min-width: 861px) 40vw, 92vw')}" />
+            </f:for>
+        </div>
+    </f:if>
+    <f:if condition="{data.caption}"><p class="small dim gal-note">{data -> f:render.text(field: 'caption')}</p></f:if>
+</quell:layout.section>
+</html>

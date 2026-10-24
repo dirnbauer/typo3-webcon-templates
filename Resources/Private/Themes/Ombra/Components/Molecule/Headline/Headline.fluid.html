@@ -1,0 +1,20 @@
+<html xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A record's marker headline (contract §4: editors type *accent* and | line breaks) in Ombra's
+    shape: Cormorant display text, the accent as upstream's italic span.display-italic (ember in
+    h1/h2, overrides.css), one block span.ln per line (upstream writes <br>; a block per line lets
+    each line balance on its own, so no line ends in one orphan word). level is the record's
+    header_layout (100 = hidden, nothing rendered). In the Visual Editor the raw field stays
+    editable (f:editMode).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="field" type="string" optional="{true}" default="header" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<f:variable name="text" value="{record.{field}}" />
+<f:if condition="{text}">
+<ombra:atom.heading level="{level}" id="{id}" class="{class}" reveal="{reveal}"><f:editMode><f:then>{record -> f:render.text(field: field)}</f:then><f:else>{text -> tpl:format.accent(tag: 'span', class: 'display-italic') -> tpl:format.lines(wrap: 'span', class: 'ln')}</f:else></f:editMode></ombra:atom.heading>
+</f:if>
+</html>

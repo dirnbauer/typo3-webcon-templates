@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.quell">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="menu.open">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.close">
+      <segment>
+        <source>Close</source>
+      </segment>
+    </unit>
+    <unit id="menu.navigation">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="nav.sections">
+      <segment>
+        <source>Sections</source>
+      </segment>
+    </unit>
+    <unit id="nav.index">
+      <segment>
+        <source>Index</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="footer.navigation">
+      <segment>
+        <source>Site</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: siteName and year are named arguments (upstream: &quot;Mara Quell is a fictional studio. … All rights reserved ©2026&quot;).</note>
+      </notes>
+      <segment>
+        <source>{siteName} is a fictional studio. All rights reserved ©{year}</source>
+      </segment>
+    </unit>
+    <unit id="form.send">
+      <segment>
+        <source>Send</source>
+      </segment>
+    </unit>
+    <unit id="form.thanks">
+      <notes>
+        <note>First line of the confirmation that replaces the project form.</note>
+      </notes>
+      <segment>
+        <source>Thank you.</source>
+      </segment>
+    </unit>
+    <unit id="form.again">
+      <segment>
+        <source>Send another</source>
+      </segment>
+    </unit>
+    <unit id="timeline.label">
+      <notes>
+        <note>Visually hidden h2 of the timeline when the section heading is hidden (the Work page).</note>
+      </notes>
+      <segment>
+        <source>Timeline of the work, oldest first</source>
+      </segment>
+    </unit>
+    <unit id="error.code">
+      <notes>
+        <note>Giant numeral on the error page (decorative, aria-hidden).</note>
+      </notes>
+      <segment>
+        <source>404</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Quell</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening (the name over a photo, or a page title)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.statement">
+      <segment>
+        <source>Statement</source>
+      </segment>
+    </unit>
+    <unit id="ctype.split">
+      <segment>
+        <source>Practice or project text with photo</source>
+      </segment>
+    </unit>
+    <unit id="ctype.itemlist">
+      <segment>
+        <source>Work timeline</source>
+      </segment>
+    </unit>
+    <unit id="ctype.testimonials">
+      <segment>
+        <source>Quote</source>
+      </segment>
+    </unit>
+    <unit id="ctype.banner">
+      <segment>
+        <source>Wide photo</source>
+      </segment>
+    </unit>
+    <unit id="ctype.facts">
+      <segment>
+        <source>Index table</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Start a project</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.12">
+      <segment>
+        <source>The name split over a full-bleed photo, with the intro and three photos</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title band with facts</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.13">
+      <segment>
+        <source>One large heading</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.14">
+      <segment>
+        <source>Two columns, with a photo or numbered stages</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.10">
+      <segment>
+        <source>Project: statement and photo, facts and text beside</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.12">
+      <segment>
+        <source>Practice: facts, statement, photo and short bio</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.13">
+      <segment>
+        <source>Timeline: year, photo, building and structure</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.13">
+      <segment>
+        <source>Pull quote with its source</source>
+      </segment>
+    </unit>
+    <unit id="variant.banner.12">
+      <segment>
+        <source>Wide photo with a caption</source>
+      </segment>
+    </unit>
+    <unit id="variant.facts.11">
+      <segment>
+        <source>Index table: year, name, structure, place</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.12">
+      <segment>
+        <source>Enquiry: details beside the form, or a large link</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Night</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Slate</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-inverse">
+      <segment>
+        <source>Paper</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-accent">
+      <segment>
+        <source>Sage</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Quell: home (one-pager)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Quell: inner page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Quell: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+    <unit id="ctype.gallery">
+      <segment>
+        <source>Photos</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Pages as cards (notes, projects)</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.120">
+      <segment>
+        <source>Timeline with the names under the photos</source>
+      </segment>
+    </unit>
+    <unit id="variant.gallery.10">
+      <segment>
+        <source>Photos: three as a collage, more in rows</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.12">
+      <segment>
+        <source>Cards: the subpages of a page (the notes)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Cards: more work or read next</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

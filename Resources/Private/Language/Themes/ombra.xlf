@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.ombra">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.home">
+      <segment>
+        <source>Ombra home</source>
+      </segment>
+    </unit>
+    <unit id="header.navigation">
+      <segment>
+        <source>Primary navigation</source>
+      </segment>
+    </unit>
+    <unit id="header.reserve">
+      <segment>
+        <source>Reserve</source>
+      </segment>
+    </unit>
+    <unit id="menu.toggle">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.navigation">
+      <segment>
+        <source>Mobile navigation</source>
+      </segment>
+    </unit>
+    <unit id="menu.notes">
+      <segment>
+        <source>Menu notes</source>
+      </segment>
+    </unit>
+    <unit id="menu.pairing">
+      <notes>
+        <note>Visually hidden prefix of a course&apos;s pairing (the ember line on the right).</note>
+      </notes>
+      <segment>
+        <source>Pairing</source>
+      </segment>
+    </unit>
+    <unit id="form.title">
+      <notes>
+        <note>Eyebrow over the reservation form (upstream form &gt; p.label-eyebrow).</note>
+      </notes>
+      <segment>
+        <source>Request a table</source>
+      </segment>
+    </unit>
+    <unit id="form.confirm">
+      <notes>
+        <note>Muted line under the request button (upstream form &gt; p:last-child): explains the required mark and keeps upstream&apos;s promise as what a real counter would do (the form&apos;s StaticText is the one demo notice).</note>
+      </notes>
+      <segment>
+        <source>Fields marked * are required. At a real counter every request is confirmed personally within 24 hours.</source>
+      </segment>
+    </unit>
+    <unit id="form.thanks">
+      <notes>
+        <note>Headline of the confirmation that replaces the reservation form.</note>
+      </notes>
+      <segment>
+        <source>Thank you.</source>
+      </segment>
+    </unit>
+    <unit id="form.again">
+      <segment>
+        <source>Request another table</source>
+      </segment>
+    </unit>
+    <unit id="footer.visit">
+      <segment>
+        <source>Visit</source>
+      </segment>
+    </unit>
+    <unit id="footer.hours">
+      <segment>
+        <source>Hours</source>
+      </segment>
+    </unit>
+    <unit id="footer.elsewhere">
+      <segment>
+        <source>Elsewhere</source>
+      </segment>
+    </unit>
+    <unit id="footer.instagram">
+      <segment>
+        <source>Instagram</source>
+      </segment>
+    </unit>
+    <unit id="footer.journal">
+      <segment>
+        <source>Journal</source>
+      </segment>
+    </unit>
+    <unit id="footer.spotify">
+      <segment>
+        <source>Spotify</source>
+      </segment>
+    </unit>
+    <unit id="footer.signal">
+      <segment>
+        <source>The fire is lit.</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments.</note>
+      </notes>
+      <segment>
+        <source>© {year} {siteName}. All rights reserved.</source>
+      </segment>
+    </unit>
+    <unit id="footer.navigation">
+      <segment>
+        <source>Site</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <segment>
+        <source>A fictional restaurant: names, menus and prices are examples.</source>
+      </segment>
+    </unit>
+    <unit id="error.code">
+      <notes>
+        <note>Oversized numeral on the error page (decorative, aria-hidden).</note>
+      </notes>
+      <segment>
+        <source>404</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Ombra</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening (photo or page title)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.marquee">
+      <segment>
+        <source>Ingredient ticker</source>
+      </segment>
+    </unit>
+    <unit id="ctype.split">
+      <segment>
+        <source>Story with photographs</source>
+      </segment>
+    </unit>
+    <unit id="ctype.itemlist">
+      <segment>
+        <source>Tasting menu</source>
+      </segment>
+    </unit>
+    <unit id="ctype.banner">
+      <segment>
+        <source>Room photograph with notes</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Reservation</source>
+      </segment>
+    </unit>
+    <unit id="ctype.faq">
+      <segment>
+        <source>Questions</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.11">
+      <segment>
+        <source>Full-bleed photograph, headline at the foot</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title band</source>
+      </segment>
+    </unit>
+    <unit id="variant.marquee.10">
+      <segment>
+        <source>Ingredient ticker</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.10">
+      <segment>
+        <source>Concept: text, framed photograph, fire and quote</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.11">
+      <segment>
+        <source>Chef: portrait, quote and timeline</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.10">
+      <segment>
+        <source>Six movements with pairings</source>
+      </segment>
+    </unit>
+    <unit id="variant.banner.11">
+      <segment>
+        <source>Sala: headline over the room, notes below</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.10">
+      <segment>
+        <source>Reserve: details and request form</source>
+      </segment>
+    </unit>
+    <unit id="variant.faq.10">
+      <segment>
+        <source>Question list</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Night</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Ember-lit surface</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Ombra: home (one-pager)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Ombra: inner page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Ombra: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

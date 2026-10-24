@@ -1,0 +1,7 @@
+<f:comment>
+    Upstream's section kicker: a filled label box (.kicker; on a plate it comes off the plate
+    palette), spot = the red box of a standing rubric ("Photo essay"). Prints nothing when empty.
+</f:comment>
+<f:argument name="text" type="string" optional="{true}" default="" />
+<f:argument name="spot" type="bool" optional="{true}" default="{false}" />
+<f:if condition="{text}"><span class="kicker{f:if(condition: spot, then: ' kicker--spot')}">{text}</span></f:if>

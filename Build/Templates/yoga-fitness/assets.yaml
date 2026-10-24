@@ -1,0 +1,432 @@
+# Yoga Fitness — licence manifest (contract §2/§6). Every shipped file has a row; the importer's
+# assets filter fails on an unknown licence, a sha256 mismatch or a denylisted file.
+# Photos: CC0 1.0 from pxhere.com (README "Images": every source page checked, see origin), as
+# cropped, resized and converted to WebP by Scintillaweb for the template (yoga-hero darkened at
+# the top). The five identifiable-face photos (coach-01, coach-03, avatar-01..03: no model
+# releases, used as named fictional coaches and member social proof) are replaced by generated
+# portraits of fictional people (image-prompts.json); their originals are denylisted
+# (Build/Data/banned.json yoga-fitness-faces). story-02/03 are only referenced from upstream's
+# JSON slider data, so they (and story-01, focus-seated, which the TYPO3 build places in literal
+# items) ship as derived copies of the same CC0 files.
+defaults:
+  author: CC0-Photographers via pxhere.com
+  licence: CC0-1.0
+  licenceUrl: https://creativecommons.org/publicdomain/zero/1.0/
+  origin: Scintillaweb/Yoga-Fitness@e390960 public/images
+  aiGenerated: false
+  generator: ''
+  modifications: cropped, resized and converted to WebP by Scintillaweb for the template
+assets:
+  - source: assets/images/yoga-hero.webp
+    sha256: 2b0bbcd5e7eeb0a84f0af7831e18ab23cf87e97015665ad8f868277cbe9db2f2
+    kind: 'content'
+    role: 'yoga-hero'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1175713 via Scintillaweb/Yoga-Fitness@e390960'
+    modifications: 'cropped, darkened at the top, resized and converted to WebP by Scintillaweb for the template'
+    alt: 'A woman meditating cross-legged in tall grass, backlit by the setting sun'
+  - source: assets/images/yoga-meditation.webp
+    sha256: 1dd2278e738fec91887e2c1bec6b0a801d64eee42db2d8ba1b675c659e55cd0d
+    kind: 'content'
+    role: 'yoga-meditation'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/820708 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Two smooth stones balanced on a mossy ledge in warm evening light'
+  - source: assets/images/class-vinyasa.webp
+    sha256: 406bb2faa6f56809b5021721ae31b45e84d1a1e5c2ec2cb045096c5cac2b04ed
+    kind: 'content'
+    role: 'class-vinyasa'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1344475 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Students holding downward-facing dog on mats in a bright studio'
+  - source: assets/images/class-hatha.webp
+    sha256: 9e9abb7871fe58ea43f7dbd8e677a0f2a7e34d7bde49a78ce3f8d04f7addfab1
+    kind: 'content'
+    role: 'class-hatha'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1067181 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Woman reaching into an extended side-angle pose on a blue mat in a studio'
+  - source: assets/images/class-yin.webp
+    sha256: da7dfa96fbb9f47db23158c1441e9505acee3acc27a2b346214660aed1943269
+    kind: 'content'
+    role: 'class-yin'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/661341 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Person folding forward over their legs in a seated stretch on a mat'
+  - source: assets/images/class-prenatal.webp
+    sha256: 3955cc97c855c84df68ae366ad90da2e413242cd1b71c0b45479cae250e182d7
+    kind: 'content'
+    role: 'class-prenatal'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/711905 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Pregnant woman sitting cross-legged in tall golden grass'
+  - source: assets/images/class-breathwork.webp
+    sha256: 93843f1561d08f2c175a5d5e363ef8c71b676d901269b5af8b632e216606187d
+    kind: 'content'
+    role: 'class-breathwork'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1058656 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Group meditating on colorful blankets on a beach at dusk'
+  - source: assets/images/class-power.webp
+    sha256: b00c515aae4b17e51324bcaad938ce35a8de1a662808e55bab4c0cb833d66d4e
+    kind: 'content'
+    role: 'class-power'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1622675 via Scintillaweb/Yoga-Fitness@e390960'
+    author: 'Q000024 via pxhere.com'
+    alt: 'Woman balancing in boat pose on a seaside deck at sunrise'
+  - source: assets/images/coach-02.webp
+    sha256: 3c55ed91696b686279bf41409812cbfcb535c0ad4dbcf5cc2cdc8418ec5548f3
+    kind: 'content'
+    role: 'coach-02'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1391675 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Arjun Mehta balancing in crow pose on a sandy beach'
+  - source: assets/images/coach-04.webp
+    sha256: b32c6d7f14a6814bba79b1b0a9ff671f29f786d57f5fd1e69fb7748d07892f83
+    kind: 'content'
+    role: 'coach-04'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1094338 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Walter Greene meditating on a red rock ledge above a canyon'
+  - source: assets/images/gallery-01.webp
+    sha256: 624e87c27b5bcbf22b82ead567f4b1d537d5595835521c8fc9a71da9e8c65558
+    kind: 'content'
+    role: 'gallery-01'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1338804 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Silhouette meditating on a jetty post at sunset, mirrored in the water'
+    title: 'Harbor sunset'
+  - source: assets/images/gallery-02.webp
+    sha256: 50d1bed183cf5b396c62173152baa30d8be210bf3f7774e175d6975cf2562873
+    kind: 'content'
+    role: 'gallery-02'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1002100 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Woman in dancer pose on red rocks in a desert canyon'
+    title: 'Canyon session'
+  - source: assets/images/gallery-03.webp
+    sha256: fccc557024fbb3c5cc5277fa5b0a968535d98519c2e8a793b112230a9385e7ff
+    kind: 'content'
+    role: 'gallery-03'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/493352 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Silhouette in dancer pose on a wet beach at sunset'
+    title: 'Sunset flow'
+  - source: assets/images/gallery-04.webp
+    sha256: 8d5373de01c75524f4b0126d2502dcdd6b8b6ce240c91940b7ace8daca5e8688
+    kind: 'content'
+    role: 'gallery-04'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/949488 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Woman in tree pose on a granite boulder beside a calm bay'
+    title: 'Coastal balance'
+  - source: assets/images/retreat-01.webp
+    sha256: 633f634f1352d8777ee7adb8ea669292156ba99a0feb52461e34d9f1c7f37bf7
+    kind: 'content'
+    role: 'retreat-01'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1179715 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Woman in a seated backbend on a mat at the edge of a sea cliff'
+  - source: assets/images/retreat-02.webp
+    sha256: f014c3481a797be4c94b09d3f84665e4798955e579fa38380ef1f9bb93384811
+    kind: 'content'
+    role: 'retreat-02'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1349125 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Silhouette in tree pose with arms raised against an orange sunset'
+  - source: assets/images/retreat-03.webp
+    sha256: ad323685b2200367d000a536a8fb78d3973fede96c25ac5c102829e124915ffc
+    kind: 'content'
+    role: 'retreat-03'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/6169 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Person sitting on a rocky summit above a sea of clouds'
+  - source: assets/images/blog-01.webp
+    sha256: 294b9a45ab46304a31163f5f53f1b384b585b5a6f2f64523e1429399abec2687
+    kind: 'content'
+    role: 'blog-01'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/660599 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Seen from above, a person lowers into a stretch on a red mat on a wooden floor'
+  - source: assets/images/blog-02.webp
+    sha256: ffca95c7f207f1917391e3c5059c62806a26bf225865d1544c60a70f0b2be673
+    kind: 'content'
+    role: 'blog-02'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1127997 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Smooth black stones stacked beside calm water under a soft pink sky'
+  - source: assets/images/blog-03.webp
+    sha256: f3d6b26fe323c1122ae1591a9a1b5681d9ed841d66805393dcbed6da9c324b60
+    kind: 'content'
+    role: 'blog-03'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1223742 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'A smiling woman in tabletop position on an orange mat in a bright room'
+  - source: assets/images/blog-04.webp
+    sha256: c31f7f3d955cffa7b07774f48735472dfe724af3b0607af97f3f88c8c6c8f5c2
+    kind: 'content'
+    role: 'blog-04'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1223745 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'A woman resting on her back with knees bent on an orange mat'
+  - source: assets/images/blog-05.webp
+    sha256: 762442f3aa5dd86cc915bc27dac8264babe1230ba55660dc53226f7757463d9e
+    kind: 'content'
+    role: 'blog-05'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/956878 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'A steaming cup of tea beside a soft flower and an open book on a white bed'
+  - source: assets/images/blog-06.webp
+    sha256: 414160bc25d9cbc158e9a43710d44eed41ace536e05c79125b1e6b4a45b73d32
+    kind: 'content'
+    role: 'blog-06'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/780205 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'A woman in triangle pose on a sandy beach with the sea behind her'
+  - source: assets/images/cta-coast.webp
+    sha256: ab79ed5f91986fdadd4e0118eae055ab169be0a151f00e8e170b0adbb1deb077
+    kind: 'content'
+    role: 'cta-coast'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/7904 via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'A person in tree pose on a rock ledge high above a fjord'
+  - source: assets/images/page-contact.webp
+    sha256: f6915081f412931d131c0e303ff9fa3ab884a4d213f03cb6994fcc3a82f3b532
+    kind: 'content'
+    role: 'page-contact'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1058656 (crop of class-breathwork) via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'A group meditating on blankets on the beach at dusk'
+  - source: assets/images/page-blog.webp
+    sha256: bd96a6ec491a3c54f6ca2bf4805d814a42bc2398ea1899754927028da7b4d91a
+    kind: 'content'
+    role: 'page-blog'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/820708 (crop of yoga-meditation) via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'Two smooth stones balanced on a mossy ledge in warm light'
+  - source: assets/images/page-404.webp
+    sha256: 2e685bfe9014baa259e42b38e8d6cc716fb720015cece3a0384b9a204a1c05fb
+    kind: 'content'
+    role: 'page-404'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/6169 (crop of retreat-03) via Scintillaweb/Yoga-Fitness@e390960'
+    alt: 'A man sitting on a rocky summit above a sea of clouds at sunrise'
+  - source: assets/images/coach-01.webp
+    sha256: 87dd6989f7b87e5131c6d3755d510cbfa1afa813ab02585828ec6198e47a9f4f
+    kind: 'content'
+    role: 'coach-maya'
+    decision: 'replace'
+    replacement: 'images/coach-maya.webp'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (coach-maya)'
+    modifications: 'PNG 1024 × 1536 cropped to 900 × 1200 and converted to WebP (cwebp -q 82, metadata stripped)'
+    alt: 'Maya Collins in a gentle seated twist on a mat on a seaside deck'
+    notes: 'Upstream coach-01 (pxhere 1622676) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
+  - source: assets/images/coach-03.webp
+    sha256: 9f9ba6a83a6cf53d96c5bd8a151b60a7e87913249d1dd3fa480b100cef9981f5
+    kind: 'content'
+    role: 'coach-sofia'
+    decision: 'replace'
+    replacement: 'images/coach-sofia.webp'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (coach-sofia)'
+    modifications: 'PNG 1024 × 1536 cropped to 900 × 1200 and converted to WebP (cwebp -q 82, metadata stripped)'
+    alt: 'Sofia Lindqvist meditating cross-legged with eyes closed in a sunlit studio'
+    notes: 'Upstream coach-03 (pxhere 1064613) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
+  - source: assets/images/avatar-01.webp
+    sha256: 37d187a1feaab4943eb3d15b052351e566f50a24909f65b2d8d3b2b53dc74553
+    kind: 'content'
+    role: 'avatar-1'
+    decision: 'replace'
+    replacement: 'images/avatar-1.webp'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (avatar-1)'
+    modifications: 'PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)'
+    alt: 'Portrait of a smiling member with curly hair by the sea'
+    notes: 'Upstream avatar-01 (pxhere 1338081) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
+  - source: assets/images/avatar-02.webp
+    sha256: ffdaba21a0e6cf48c56f57621731c265933e451e7d57a130c47a5de6b24fc15f
+    kind: 'content'
+    role: 'avatar-2'
+    decision: 'replace'
+    replacement: 'images/avatar-2.webp'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (avatar-2)'
+    modifications: 'PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)'
+    alt: 'Portrait of a smiling bearded member in the studio'
+    notes: 'Upstream avatar-02 (pxhere 868153) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
+  - source: assets/images/avatar-03.webp
+    sha256: 0628f405426229a33a1068028fd93cd851a7c743b2949c7322094418d7297109
+    kind: 'content'
+    role: 'avatar-3'
+    decision: 'replace'
+    replacement: 'images/avatar-3.webp'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (avatar-3)'
+    modifications: 'PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)'
+    alt: 'Portrait of a smiling member with a silver bob in the dunes'
+    notes: 'Upstream avatar-03 (pxhere 761298) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
+  - source: derived/focus-seated.webp
+    sha256: 20af621defa25304e11d6a2e9c3cd38bc2c2778984582054d00f02ba53d7ffde
+    kind: 'content'
+    role: 'focus-seated'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1084638 via Scintillaweb/Yoga-Fitness@e390960 public/images/focus-seated.webp (copied unchanged)'
+    alt: 'Woman seated cross-legged on a mat in the dunes, facing the sea with her back to the camera'
+  - source: derived/story-01.webp
+    sha256: d19ef2305093ab02c15373d3b5ebe84db9ffb86fc217bc2d3392145af950265e
+    kind: 'content'
+    role: 'story-01'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1344434 via Scintillaweb/Yoga-Fitness@e390960 public/images/story-01.webp (copied unchanged)'
+    alt: 'Woman balancing in tree pose on a mat in a softly lit room'
+  - source: derived/story-02.webp
+    sha256: ce0eeab198fdbf996f41e2146bc8ea6e4087e82ee63799192d363d91df9b8161
+    kind: 'content'
+    role: 'story-02'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/1199720 via Scintillaweb/Yoga-Fitness@e390960 public/images/story-02.webp (copied unchanged)'
+    alt: 'Students leaning into a side stretch during a busy studio class'
+  - source: derived/story-03.webp
+    sha256: 43cb224f704e66ce1f5f5a5cd792b0b146b958a527fb758d599afac588f17142
+    kind: 'content'
+    role: 'story-03'
+    decision: 'keep'
+    origin: 'pxhere.com/en/photo/915196 via Scintillaweb/Yoga-Fitness@e390960 public/images/story-03.webp (copied unchanged)'
+    alt: 'Silhouette of a runner against a golden sunrise'
+  - source: derived/band-classes.webp
+    sha256: 38451240d3c2400b8b8ee5514e44678d4476c6bb0985db03c3744616d219e2ab
+    kind: 'content'
+    role: 'band-classes'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-classes)'
+    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    alt: 'Rolled-out mats, cork blocks and folded blankets in a sunlit wooden studio before class'
+  - source: derived/band-coaches.webp
+    sha256: 03c6979e741725d2fa1f06df7f75c1c13629a415f181558555f12657dc1d1e10
+    kind: 'content'
+    role: 'band-coaches'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-coaches)'
+    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    alt: 'A coach kneels beside a student in a seated forward fold and steadies her lower back'
+  - source: derived/band-memberships.webp
+    sha256: 17df81c6e3c3bc8ca44006d350c8e7551544d703a576b39affaf0434e1ae931c
+    kind: 'content'
+    role: 'band-memberships'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-memberships)'
+    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    alt: 'Rolled mats, cork blocks, straps and bolsters stacked on low wooden shelves in afternoon sun'
+  - source: derived/band-retreats.webp
+    sha256: 9f426665e819d34c91d9c0bf847c60e0bc7f5854f4c651476cf67de3c900fd4c
+    kind: 'content'
+    role: 'band-retreats'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-retreats)'
+    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    alt: 'Yoga mats laid out on a timber deck above the sea at sunrise'
+  - source: derived/band-credits.webp
+    sha256: 6e17cd1cf122690c51d0f166becd0daad1b9ad83ab4f7282380c2f794c086f3d
+    kind: 'content'
+    role: 'band-credits'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'gpt-image-2.5 by OpenAI via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-credits)'
+    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    alt: 'Printed photos of yoga by the sea spread on an oak table beside a film camera, a notebook and a cup of tea'
+  - source: assets/_astro/fonts/160bc54d9b8fd94c.woff2
+    sha256: 77fefe8ca19b9f69b5284832c519e0493127c1f091f0a8936884be7721c4e618
+    kind: 'font'
+    author: 'The Inter Project Authors'
+    origin: 'Scintillaweb/Yoga-Fitness@e390960 src/assets/fonts (Inter Tight variable)'
+    licence: 'OFL-1.1'
+    licenceUrl: 'https://openfontlicense.org'
+    aiGenerated: false
+    generator: ''
+    modifications: 'none (as built by Astro 7 from src/assets/fonts)'
+  - source: assets/_astro/fonts/d0af4a32285ac127.woff2
+    sha256: 5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31
+    kind: 'font'
+    author: 'The Instrument Serif Project Authors'
+    origin: 'Scintillaweb/Yoga-Fitness@e390960 src/assets/fonts (Instrument Serif regular)'
+    licence: 'OFL-1.1'
+    licenceUrl: 'https://openfontlicense.org'
+    aiGenerated: false
+    generator: ''
+    modifications: 'none (as built by Astro 7 from src/assets/fonts)'
+  - source: assets/_astro/fonts/43d7d59c8ae4be2c.woff2
+    sha256: 5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7
+    kind: 'font'
+    author: 'The Instrument Serif Project Authors'
+    origin: 'Scintillaweb/Yoga-Fitness@e390960 src/assets/fonts (Instrument Serif italic)'
+    licence: 'OFL-1.1'
+    licenceUrl: 'https://openfontlicense.org'
+    aiGenerated: false
+    generator: ''
+    modifications: 'none (as built by Astro 7 from src/assets/fonts)'
+  - source: licences/src/assets/fonts/OFL-InterTight.txt
+    sha256: 1e1c8b3dc6dfcbd5498a33f17fcc68ff2d39c599f6e8195fbf14601261dbef6a
+    kind: 'licence'
+    author: 'The Inter Project Authors'
+    origin: 'Scintillaweb/Yoga-Fitness@e390960 src/assets/fonts'
+    licence: 'OFL-1.1'
+    licenceUrl: 'https://openfontlicense.org'
+    aiGenerated: false
+    generator: ''
+    modifications: 'none'
+  - source: licences/src/assets/fonts/OFL-InstrumentSerif.txt
+    sha256: b6106a757902d2d412e09d94dc4a226fe3da80485208a98003969f1b8b6b1d74
+    kind: 'licence'
+    author: 'The Instrument Serif Project Authors'
+    origin: 'Scintillaweb/Yoga-Fitness@e390960 src/assets/fonts'
+    licence: 'OFL-1.1'
+    licenceUrl: 'https://openfontlicense.org'
+    aiGenerated: false
+    generator: ''
+    modifications: 'none'

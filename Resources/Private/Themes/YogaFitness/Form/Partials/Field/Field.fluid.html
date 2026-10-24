@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Field frame of the Yoga Fitness forms (core Partials/Field/Field with upstream's markup): the
+    element's containerClassAttribute (.field, .field--full), the label with " *" for required
+    fields and upstream's quiet "(optional)" for the others (not for a select, which always holds a
+    value, and not in the one-field subscribe row, where the label is for screen readers only), the control, errors as .field__error and the
+    description.
+</f:comment>
+<f:variable name="subscribe" value="0" />
+<f:if condition="{element.rootForm.renderingOptions.formLayout} == 'subscribe'"><f:variable name="subscribe" value="1" /></f:if>
+<f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+    <div class="{element.properties.containerClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}">
+        <label for="{element.uniqueIdentifier}"{f:if(condition: '{subscribe} == 1', then: ' class="sr-only"') -> f:format.raw()}>{formvh:translateElementProperty(element: element, property: 'label')}<f:if condition="{element.required}"><f:then> *</f:then><f:else if="{subscribe} == 0 && {element.type} != 'SingleSelect'"> <span class="field__optional">{f:translate(key: 'contact.optional', domain: 'webcon_templates.themes.yoga_fitness')}</span></f:else></f:if></label>
+        <f:format.raw>{elementContent}</f:format.raw>
+        <f:if condition="{validationResults.flattenedErrors}">
+            <p id="{element.uniqueIdentifier}-errors" class="field__error" role="alert"><f:for each="{validationResults.errors}" as="error" iteration="e">{formvh:translateElementError(element: element, error: error)}<f:if condition="{e.isLast}"><f:else> </f:else></f:if></f:for></p>
+        </f:if>
+        <f:if condition="{element.properties.elementDescription}">
+            <p id="{element.uniqueIdentifier}-desc" class="form-note">{formvh:translateElementProperty(element: element, property: 'elementDescription')}</p>
+        </f:if>
+    </div>
+</f:form.validationResults>
+</html>

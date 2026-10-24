@@ -1,0 +1,16 @@
+<f:comment>
+    Upstream's opening hours (ul.hours, dashed rows): one line of the site setting
+    webconTemplates.brand.hours per row, "Days: hours" (the first ": " separates them, so times
+    like 6:00 stay whole). A line without ": " fills the row alone.
+</f:comment>
+<f:argument name="hours" type="string" optional="{true}" default="" />
+<f:variable name="nl">
+</f:variable>
+<f:if condition="{hours}">
+    <ul class="hours">
+        <f:for each="{hours -> f:split(separator: nl)}" as="line">
+            <f:variable name="row" value="{line -> f:split(separator: ': ', limit: 2)}" />
+            <f:if condition="{line -> f:format.trim()}"><li><span>{row.0 -> f:format.trim()}</span><f:if condition="{row.1}"><span>{row.1 -> f:format.trim()}</span></f:if></li></f:if>
+        </f:for>
+    </ul>
+</f:if>

@@ -1,0 +1,19 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    One line of a rundown (upstream Rundown.astro): a thumbnail and the headline, with the desk
+    and the date in the folio — the related reading at the foot of an article, where a reader is
+    scanning headlines, not being sold cards.
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="showDesk" type="bool" optional="{true}" default="{true}" />
+<f:variable name="href" value="{f:uri.page(pageUid: record.uid)}" />
+<li class="border-border grid grid-cols-[4.5rem_1fr] gap-4 border-b py-5 sm:grid-cols-[7rem_1fr]">
+    <a class="block no-underline" href="{href}" tabindex="-1" aria-hidden="true">
+        <f:for each="{record.media}" as="file" iteration="i"><f:if condition="{i.isFirst}"><halftone:atom.picture image="{file}" decorative="{true}" focus="{record.layout}" maxWidth="448" sizes="(min-width: 640px) 7rem, 4.5rem" class="aspect-[3/2] w-full object-cover" /></f:if></f:for>
+    </a>
+    <div class="min-w-0">
+        <a class="font-ui hover:text-primary leading-tight font-bold no-underline" href="{href}">{record.title}</a>
+        <p class="text-muted mt-1 font-mono text-[0.625rem] uppercase"><f:if condition="{showDesk}">{ht:pageTitle(uid: record.pid)} · </f:if><f:if condition="{record.systemProperties.publishAt}">{record.systemProperties.publishAt -> f:format.date(format: 'F j, Y')}</f:if></p>
+    </div>
+</li>
+</html>

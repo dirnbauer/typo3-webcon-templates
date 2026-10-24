@@ -1,0 +1,26 @@
+<html xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra's footer (upstream footer.foot): the edge-to-edge wordmark, then one hairline row: the
+    site's pages (navigation.footerPages: the header's four and the pages the header leaves out,
+    where upstream credited its form service), the fictional-studio note, and the "About this site"
+    row: the image credits (creditsMenu, setup.typoscript) and the lab operator's real legal pages
+    (cross-site, contract §2) with the copyright. Six pages sit two by two on phones, so no link
+    stands alone.
+</f:comment>
+<f:argument name="brand" type="array" />
+<f:argument name="footerMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="legalMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="creditsMenu" type="array" optional="{true}" default="{}" />
+<f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+<footer class="foot">
+    <ocra:atom.wordmark name="{brand.name}" class="wordmark" />
+    <div class="row-end">
+        <f:if condition="{footerMenu}"><nav class="foot-nav" aria-label="{f:translate(key: 'footer.navigation', domain: 'webcon_templates.themes.ocra')}"><f:for each="{footerMenu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for></nav></f:if>
+        <p class="foot-note">{f:translate(key: 'footer.disclaimer', domain: 'webcon_templates.themes.ocra')}</p>
+        <div class="foot-end">
+            <f:if condition="{legalMenu}"><nav class="foot-legal" aria-label="{f:translate(key: 'footer.legal', domain: 'webcon_templates.themes.ocra')}"><f:for each="{creditsMenu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for><f:for each="{legalMenu}" as="item"><a href="{item.link}">{item.title}</a></f:for></nav></f:if>
+            <p>{f:translate(key: 'footer.copyright', domain: 'webcon_templates.themes.ocra', arguments: {year: year, siteName: brand.name})}</p>
+        </div>
+    </div>
+</footer>
+</html>

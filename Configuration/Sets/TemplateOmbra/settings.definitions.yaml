@@ -1,0 +1,11 @@
+# Two links of Ombra's footer column "Elsewhere" that the base set has no setting for (upstream:
+# Instagram, Journal, Spotify). Instagram is the base set's webconTemplates.social.instagram.
+settings:
+  webconTemplates.social.journal:
+    type: url
+    default: ''
+    category: webconTemplates.social
+  webconTemplates.social.spotify:
+    type: url
+    default: ''
+    category: webconTemplates.social

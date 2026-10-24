@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "team" archetype (Standard): the blog's authors. In the data folder the
+    elements are the source of the portrait and role under a post's title (looked up by name);
+    placed on a page they render as a row of author bylines in the style of the article head.
+</f:comment>
+<parley:layout.section class="authors" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+    <f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" /></f:if>
+    <f:if condition="{data.lead}"><p class="authors__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <ul class="authors__list" role="list">
+        <f:for each="{data.webcon_items}" as="person">
+            <li class="article__author">
+                <f:for each="{person.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:image image="{file}" maxWidth="80" class="article__avatar" alt="" width="40" height="40" /></f:if></f:for>
+                <p class="article__name">{person -> f:render.text(field: 'title')}</p>
+                <p class="article__role">{person.kicker}<f:if condition="{person.kicker} && {person.accent}"> <span aria-hidden="true">•</span> </f:if>{person.accent}</p>
+            </li>
+        </f:for>
+    </ul>
+</parley:layout.section>
+</html>

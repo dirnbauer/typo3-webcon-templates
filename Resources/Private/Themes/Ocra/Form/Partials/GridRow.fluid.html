@@ -1,0 +1,6 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Two fields side by side (upstream .fgk-row: name and e-mail; one column on phones). No grid column wrappers.</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <div class="fgk-row"><f:for each="{element.elements}" as="child"><f:if condition="{child.enabled}"><f:render partial="{child.templateName}" arguments="{element: child}" /></f:if></f:for></div>
+</formvh:renderRenderable>
+</html>

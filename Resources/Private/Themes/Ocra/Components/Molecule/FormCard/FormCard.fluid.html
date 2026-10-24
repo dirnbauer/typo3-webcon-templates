@@ -1,0 +1,15 @@
+<f:comment>
+    The rounded card that holds a form (upstream .card, .card.dark): sand by default, ink for tone
+    "tone-inverse" (the "Write to us" card), orange for "tone-accent". form is the Form element
+    (form_formframework) a row points to (records): its raw row goes to lib.webconTemplatesForm
+    (EXTBASEPLUGIN Form/Formframework, first step cached, the submit uncached). The Record API's
+    pi_flexform of a form element cannot be instantiated in the frontend (#1725892139), so it is
+    never touched here. topic names the field the JS module "topic" preselects from #<topic>=…
+    (the order form's piece).
+</f:comment>
+<f:argument name="form" type="object" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="topic" type="string" optional="{true}" default="" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{true}" />
+<f:variable name="toneClass"><f:switch expression="{tone}"><f:case value="tone-inverse"> dark</f:case><f:case value="tone-accent"> orange</f:case><f:defaultCase></f:defaultCase></f:switch></f:variable>
+<div class="card{toneClass}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><f:if condition="{form.recordType} == 'form_formframework'"><div class="fgk-host"{f:if(condition: topic, then: ' data-tpl-topic="{topic -> f:format.htmlspecialchars()}"') -> f:format.raw()}><f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" /></div></f:if></div>

@@ -1,0 +1,11 @@
+<f:comment>
+    A contributor's round portrait (upstream's 24/40/44/64/72/128 px avatars): the file reference is
+    cropped square at twice the CSS size (sharp on high-density screens); class carries the CSS size
+    (size-6, size-10 …). Decorative by default, because the name is always printed beside it.
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="size" type="int" optional="{true}" default="24" />
+<f:argument name="class" type="string" optional="{true}" default="size-6" />
+<f:argument name="alt" type="string" optional="{true}" default="" />
+<f:variable name="px" value="{size * 2}" />
+<f:image image="{image}" width="{px}c" height="{px}c" alt="{alt}" class="shrink-0 rounded-full bg-sunken object-cover {class}" loading="lazy" decoding="async" />

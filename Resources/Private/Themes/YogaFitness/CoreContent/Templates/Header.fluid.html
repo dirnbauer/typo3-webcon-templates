@@ -1,0 +1,6 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>A header element: upstream's .section-head on its own (heading, subheader as lead).</f:comment>
+<yogafitness:layout.section class="section section--header" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <f:render partial="Header" arguments="{record: record}" />
+</yogafitness:layout.section>
+</html>

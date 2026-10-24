@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    A text area that grows with its text (CSS field-sizing, upstream's autosize). With
+    properties.ocraCounter and a maxlength it shows upstream's "0 / 800" line under it, filled and
+    revealed by the theme module Ocra/form (hidden without JS).
+</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+        <f:variable name="aria" value="{}" />
+        <f:if condition="{validationResults.errors}"><f:variable name="aria" value="{invalid: 'true', describedby: '{element.uniqueIdentifier}-errors'}" /></f:if>
+        <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+            <f:form.textarea property="{element.identifier}" id="{element.uniqueIdentifier}" errorClass="is-invalid" additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}" aria="{aria}" />
+        </f:render>
+        <f:if condition="{element.properties.ocraCounter} && {element.properties.fluidAdditionalAttributes.maxlength}"><div class="fgk-meta" hidden><span data-ocra-count="{element.uniqueIdentifier}">0 / {element.properties.fluidAdditionalAttributes.maxlength}</span></div></f:if>
+    </f:form.validationResults>
+</formvh:renderRenderable>
+</html>

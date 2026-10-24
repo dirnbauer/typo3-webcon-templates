@@ -1,0 +1,52 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A journal note as a teaser, in the product card's language (the photo that slowly scales on
+    hover, the mono meta line, the walnut hover): entry is a menu entry of a note page ({entry.link},
+    {entry.title}, {entry.record} = the page as a record: media, abstract, subtitle, author,
+    lastUpdated). size: lead = the latest note, photo in seven columns beside the text; card = a
+    column with the photo above; row = a line of the "more from the journal" list (small photo,
+    title and subtitle, meta on the right). The title is the link; its ::after stretches over the
+    whole teaser, the photo is decorative (the title names the link). level = the title's heading
+    level.
+</f:comment>
+<f:argument name="entry" type="array" />
+<f:argument name="size" type="string" optional="{true}" default="card" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<f:variable name="note" value="{entry.record}" />
+<f:variable name="cover" value="" />
+<f:for each="{note.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<f:variable name="meta"><f:if condition="{note.lastUpdated}"><f:format.date format="j M Y">{note.lastUpdated}</f:format.date></f:if><f:if condition="{note.lastUpdated} && {note.author}"> · </f:if>{note.author}</f:variable>
+<f:switch expression="{size}">
+    <f:case value="lead">
+        <article class="ak-post group grid gap-8 md:grid-cols-12 md:items-end md:gap-12" data-tpl-reveal>
+            <f:if condition="{cover}"><div class="overflow-hidden bg-surface md:col-span-7"><atelierko:atom.picture image="{cover}" class="aspect-[16/11] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]" maxWidth="1600" sizes="(min-width: 768px) 56vw, 92vw" decorative="{true}" priority="{true}" /></div></f:if>
+            <div class="md:col-span-5">
+                <f:if condition="{meta -> f:format.trim()}"><p class="label">{meta -> f:format.trim()}</p></f:if>
+                <atelierko:atom.heading level="{level}" class="type-h2 mt-5 max-w-[14ch]"><a href="{entry.link}" class="ak-post-link">{entry.title}</a></atelierko:atom.heading>
+                <f:if condition="{note.abstract}"><p class="type-body mt-6 max-w-[44ch]">{note.abstract}</p></f:if>
+                <p class="mt-8" aria-hidden="true"><span class="ak-post-more link-mono text-muted">{f:translate(key: 'journal.read', domain: 'webcon_templates.themes.atelier_ko')}</span></p>
+            </div>
+        </article>
+    </f:case>
+    <f:case value="row">
+        <article class="ak-post group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-5 gap-y-2 border-b border-line py-5 md:grid-cols-12 md:gap-x-8">
+            <div class="row-span-2 overflow-hidden bg-surface md:col-span-2 md:row-span-1"><f:if condition="{cover}"><atelierko:atom.picture image="{cover}" class="aspect-[4/3] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]" maxWidth="480" sizes="(min-width: 768px) 14vw, 88px" decorative="{true}" /></f:if></div>
+            <div class="min-w-0 md:col-span-7">
+                <atelierko:atom.heading level="{level}" class="type-h3"><a href="{entry.link}" class="ak-post-link">{entry.title}</a></atelierko:atom.heading>
+                <f:if condition="{note.subtitle}"><p class="mt-2 hidden text-[0.9375rem] text-muted md:block">{note.subtitle}</p></f:if>
+            </div>
+            <f:if condition="{meta -> f:format.trim()}"><p class="label md:col-span-3 md:justify-self-end">{meta -> f:format.trim()}</p></f:if>
+        </article>
+    </f:case>
+    <f:defaultCase>
+        <article class="ak-post group" data-tpl-reveal>
+            <f:if condition="{cover}"><div class="overflow-hidden bg-surface"><atelierko:atom.picture image="{cover}" class="aspect-[4/3] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]" maxWidth="1200" sizes="(min-width: 768px) 46vw, 80vw" decorative="{true}" /></div></f:if>
+            <div class="mt-4 border-t border-line pt-4 transition-colors duration-[400ms] group-hover:border-accent">
+                <f:if condition="{meta -> f:format.trim()}"><p class="label">{meta -> f:format.trim()}</p></f:if>
+                <atelierko:atom.heading level="{level}" class="type-h3 mt-4"><a href="{entry.link}" class="ak-post-link">{entry.title}</a></atelierko:atom.heading>
+                <f:if condition="{note.abstract}"><p class="type-body mt-4 max-w-[48ch] text-[0.9375rem]">{note.abstract}</p></f:if>
+            </div>
+        </article>
+    </f:defaultCase>
+</f:switch>
+</html>

@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "banner" archetype, variant 12 wide-caption (upstream section.wide): one
+    16:9 photo across the page with the caption field (else the image's description) in its
+    corner. The header names the section for screen readers (visually hidden h2; 100 = aria-label
+    only). With cta_link the photo links there (cta_label is the link's name).
+</f:comment>
+<f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<quell:layout.section class="wide" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: visible, then: 'c{data.uid}-h')}" label="{data.header}">
+    <f:if condition="{visible}"><quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="sr">{data -> f:render.text(field: 'header')}</quell:atom.heading></f:if>
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}">
+        <f:variable name="caption" value="{f:if(condition: data.caption, then: data.caption, else: file.description)}" />
+        <f:if condition="{data.cta_link.url}">
+            <f:then><a class="wide-link" href="{f:uri.typolink(parameter: data.cta_link)}"{f:if(condition: data.cta_label, then: ' aria-label="{data.cta_label -> f:format.htmlspecialchars()}"') -> f:format.raw()}><quell:atom.photo image="{file}" caption="{caption}" reveal="{true}" maxWidth="2400" sizes="100vw" /></a></f:then>
+            <f:else><quell:atom.photo image="{file}" caption="{caption}" reveal="{true}" maxWidth="2400" sizes="100vw" /></f:else>
+        </f:if>
+    </f:if></f:for>
+</quell:layout.section>
+</html>

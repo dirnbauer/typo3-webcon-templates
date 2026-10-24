@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "testimonials" archetype, variant 13 pull quote (the studio page): the
+    portrait-format photo (unmasks upward as it enters) beside the first quote in the type-h3
+    scale, its mono signature ("Erik Lindgren — founder": name and role, a figcaption outside the
+    blockquote, so it is not read as part of the quotation) and the lead below a
+    hairline. The header is the section's accessible name when it is hidden (100).
+</f:comment>
+<f:variable name="hasHeader" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<atelierko:layout.section class="ak-quote shell mt-24 grid items-center gap-10 md:mt-36 md:grid-cols-12 md:gap-12" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
+    <f:if condition="{data.image}">
+        <div class="md:col-span-5">
+            <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[3/4] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 38vw, 92vw" /></f:if></f:for></div></div>
+        </div>
+    </f:if>
+    <div class="md:col-span-6 md:col-start-7" data-tpl-reveal>
+        <f:if condition="{hasHeader}"><atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="label mb-8" /></f:if>
+        <f:for each="{data.webcon_items}" as="item" iteration="i"><f:if condition="{i.isFirst}">
+            <figure>
+                <blockquote><p class="type-h3 max-w-[26ch] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.15]">{item -> f:render.text(field: 'text')}</p></blockquote>
+                <f:if condition="{item.title}"><figcaption class="label mt-6">{item -> f:render.text(field: 'title')}<f:if condition="{item.accent}"> — {item -> f:render.text(field: 'accent')}</f:if></figcaption></f:if>
+            </figure>
+        </f:if></f:for>
+        <f:if condition="{data.lead}"><p class="type-body mt-8 max-w-[48ch] border-t border-line pt-6 text-[0.9375rem]">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </div>
+</atelierko:layout.section>
+</html>

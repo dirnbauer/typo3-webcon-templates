@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    An editor's own "Form" element (form_formframework: templateName Generic, plugin at .20) in the
+    journal's contact card style, with the theme's EXT:form markup (site settings form.templates.*).
+</f:comment>
+<section class="shell mt-16 sm:mt-20" id="c{record.uid}"{f:if(condition: '{record.header} && {record.header_layout} != 100', then: ' aria-labelledby="c{record.uid}-h"') -> f:format.raw()}>
+    <f:render partial="Heading" arguments="{record: record, essay: 0}" />
+    <div class="qp-contact mt-8 max-w-3xl">
+        <f:if condition="{content}">
+            <f:then>{content -> f:format.raw()}</f:then>
+            <f:else><f:cObject typoscriptObjectPath="{record.fullType}.20" data="{record}" table="{record.mainType}" /></f:else>
+        </f:if>
+    </div>
+</section>
+</html>

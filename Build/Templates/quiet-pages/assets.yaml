@@ -1,0 +1,337 @@
+# Quiet Pages — licence manifest (contract §2/§6). Every shipped file has a row; the importer's
+# assets filter fails on an unknown licence, a sha256 mismatch or a denylisted file.
+#
+# Code, markup and CSS: MIT (xocothemes/quietpages v3.0.1, Copyright (c) 2026 Andrei Alba). The
+# upstream LICENSE expressly EXCLUDES the photos (Build/Research/selected-templates.json):
+# - the 8 article covers are Unsplash photos (Unsplash License, none is Unsplash+), credited per
+#   image as upstream does in each post's frontmatter; about.jpg is byte-identical to the Trnava
+#   University cover, printed-page.jpg is a crop of Brett Jordan's cover (upstream credits it in
+#   the Figure), binding-thread.jpg is an uncredited crop of Dane Deaner's bookbinder cover — the
+#   credit is added here (contract §2);
+# - hero-mist.jpg (no stated source anywhere) and the three Pexels portraits (real, identifiable
+#   people under fictional names) are REPLACED by images generated for this site
+#   (image-prompts.json, one shoot); the originals are never shipped.
+# Fonts: Newsreader (OFL-1.1) and Geist / Geist Mono (OFL-1.1), self-hosted with their licence
+# texts. Icons: Lucide (ISC) and Bootstrap Icons (MIT), inlined in Components/Atom/Icon.
+defaults:
+  author: Andrei Alba
+  licence: MIT
+  licenceUrl: https://github.com/xocothemes/quietpages/blob/dfaf8e31cd1755fcb9b54fab6f96173d92c710c1/LICENSE
+  origin: xocothemes/quietpages@dfaf8e3
+  aiGenerated: false
+  generator: ''
+  modifications: none (as published)
+assets:
+  # ------------------------------------------------------------------ article covers (Unsplash)
+  - source: assets/_astro/cover.D3ncYwyv_WwvBk.webp
+    sha256: 032a68a3defb1b3d8ead07e22428ef30796a92bf0636209871f5fd744a59c020
+    kind: content
+    role: cover-pen
+    decision: keep
+    author: Aaron Burden
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/y02jEX_B0O0
+    alt: 'A fountain pen moving across a handwritten page.'
+  - source: assets/_astro/cover.C_NuESTM_qlwzd.webp
+    sha256: ea52641c065270fb46d268825348d29643a2f4dd41f22a8dee68870c6eb07ea1
+    kind: content
+    role: cover-column
+    decision: keep
+    author: Brett Jordan
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/LtDiekEGH0Y
+    alt: 'Close-set columns of printed text on an open page.'
+  - source: assets/_astro/cover.CMwM0q0m_Z1tHSM6.webp
+    sha256: 72df4b03fc82c997d6b676cd86ed06a0f335a3c5fba56dd14c2f9c3a2011647d
+    kind: content
+    role: cover-harbour
+    decision: keep
+    author: Philippe BONTEMPS
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/j9sWBE4jeWQ
+    alt: 'Fishing boats gathered in a harbour at sunrise.'
+  - source: assets/_astro/cover.DO-sRHQV_Zy5Q2O.webp
+    sha256: 7ee0ae9ab821d73b052d93343037c038d903bcd10053c69ca61426d17926b9dd
+    kind: content
+    role: cover-desk
+    decision: keep
+    author: Daniil Komov
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/kGckUUhBJC8
+    alt: 'A quiet desk setup with code, a plant, and a cup within reach.'
+  - source: assets/_astro/cover.a2uDgr_Q_Hgrvj.webp
+    sha256: 279673b07fc7ab641d3192cf2862758e1b944b100fcdaeb32022dfcb96f97397
+    kind: content
+    role: cover-bindery
+    decision: keep
+    author: Dane Deaner
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/JNpmCYZID68
+    alt: 'Bookbinding tools arranged on a warm work surface.'
+  - source: assets/_astro/about.CzfB2WbA_Z1c8pcO.webp
+    sha256: adc691a7afa4550e476e5150c49b09b00c30329f4931c4f7ac6627147b8505fd
+    kind: content
+    role: cover-library
+    decision: keep
+    author: Trnava University
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/sd8uJsf4XM4
+    alt: 'Library shelves and reading tables in soft afternoon light.'
+    notes: 'Upstream ships the same file twice (about.jpg and the cover of "Writing against the algorithm", same md5); one fixture serves both.'
+  - source: assets/_astro/cover.D3rL5dqR_Z14efCY.webp
+    sha256: 69319e686f39a385c79fb7d792a2091e8322f5e41eed8afffadeee6f75a3742d
+    kind: content
+    role: cover-screens
+    # A large third-party logo sat mid-frame on the cup at the left (no trademark rights come with the
+    # Unsplash licence): the shipped file is the same photo with the logo retouched off the cup (the
+    # cup's surface interpolated per column from just above and below the logo, film grain added).
+    decision: replace
+    replacement: derived/cover-screens.webp
+    author: Azwedo L.LC
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/Q7gIMX0Uf3Y
+    modifications: 'logo on the cup retouched out (third-party trademark), re-encoded as WebP'
+    alt: 'Interface work spread across a laptop, phone, and display.'
+  - source: assets/_astro/cover.Cm5PxJC__1AohWa.webp
+    sha256: 7876beb335166146744f1467ad616aa79d7dfdc9cd746a9f51196a220352b420
+    kind: content
+    role: cover-walk
+    decision: keep
+    author: Jon Flobrant
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/_r19nfvS3wY
+    alt: 'A walker balancing along a fallen log in the forest.'
+  # ------------------------------------------------------------------ figures in the lead essay
+  - source: assets/_astro/binding-thread.xqNxOmhq_28vdxg.webp
+    sha256: 2a922bb3b11433c571faedabe046df704090ef9d809004652b80a29052291372
+    kind: content
+    role: thread
+    decision: keep
+    author: Dane Deaner
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/JNpmCYZID68
+    modifications: 'cropped by the template author'
+    alt: 'A spool of waxed linen thread beside a steel ruler on a sheet of leather.'
+    notes: 'Upstream uses this crop of the bookbinder cover without a credit; the Dane Deaner credit is added here (contract §2).'
+  - source: assets/_astro/printed-page.Bnx4Gam-_1wneAk.webp
+    sha256: 07bd80554afeb0b3e0f3ad437334a66cca70c4f78f8c20a4be098e7a5df994a2
+    kind: content
+    role: printed-page
+    decision: keep
+    author: Brett Jordan
+    licence: Unsplash
+    licenceUrl: https://unsplash.com/license
+    origin: https://unsplash.com/photos/LtDiekEGH0Y
+    modifications: 'cropped by the template author'
+    alt: 'Close-set lines of printed text on the page of an open book.'
+  # ------------------------------------------------------------------ replaced (generated)
+  - source: assets/_astro/hero-mist.cj0qzTaS_ZAw9q5.webp
+    sha256: 967c56b126023a572213b0a4effb2dc290820ea15cf99d1a646878cb9052ab60
+    kind: content
+    role: opening-hills
+    decision: replace
+    replacement: images/opening-hills.webp
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (opening-hills)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'Forested hills fading into the morning mist'
+    notes: 'The opening shows it decoratively (alt "" in mapping.yaml). Upstream homepage photograph has no stated source (no credit, EXIF without author); replaced.'
+  - source: assets/_astro/elena-march.CIdtdOlG_Z222ITP.webp
+    sha256: e1f07936f23eadf4c2c008ac4f231468a64c722a85a888330605f310937a0399
+    kind: content
+    role: portrait-elena
+    decision: replace
+    replacement: images/elena-march.webp
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (elena-march)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'Portrait of Elena March'
+    notes: 'Upstream portrait is a Pexels photo of a real person under a fictional name; replaced.'
+  - source: assets/_astro/samuel-okafor.BBOIWS0a_Z2pVE42.webp
+    sha256: 410381e23181ef2e13dfe77ecca39aeac3082e4d648780ce85231e828c472cd4
+    kind: content
+    role: portrait-samuel
+    decision: replace
+    replacement: images/samuel-okafor.webp
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (samuel-okafor)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'Portrait of Samuel Okafor'
+    notes: 'Upstream portrait is a Pexels photo of a real person under a fictional name; replaced.'
+  - source: assets/_astro/mira-iwasaki.CCQEjttq_ZxzRLv.webp
+    sha256: fc5792a7c6b8b799bd5e945930928a7dc09b60762058565f712683f11f23f5bf
+    kind: content
+    role: portrait-mira
+    decision: replace
+    replacement: images/mira-iwasaki.webp
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (mira-iwasaki)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'Portrait of Mira Iwasaki'
+    notes: 'Upstream portrait is a Pexels photo of a real person under a fictional name; replaced.'
+  # ------------------------------------------------------------------ added (generated)
+  # Upstream repeats one placeholder body under all eight essays; the rewritten essays get one
+  # picture each where the text describes a place or a thing (image-prompts.json, same shoot),
+  # shipped as derived files and referenced by their fixture path in mapping.yaml.
+  - source: derived/figure-quay.webp
+    sha256: 10a6b127fa96a8331719115613d9c622ca8bb7f8dfd287c52d4138329b64d862
+    kind: content
+    role: figure-quay
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (figure-quay)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'A coil of wet rope around an iron bollard on a stone quay, fishing boats moored in the still harbour at first light'
+  - source: derived/figure-towpath.webp
+    sha256: 58b7ce8811bf732b80d47aabe9da476fc26c4f9baafc4957483356889414a2bb
+    kind: content
+    role: figure-towpath
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (figure-towpath)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'A frosted towpath along a misty river leading to an old stone arch bridge'
+  - source: derived/figure-sewing-frame.webp
+    sha256: bba317746cfe8b5eb0e1b2bd6982480ea46d2fb9c5e0eb90d4f117d079dc10e3
+    kind: content
+    role: figure-sewing-frame
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (figure-sewing-frame)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'A wooden sewing frame holding folded signatures on linen tapes, a bone folder and a bowl of paste beside it'
+  - source: derived/figure-chair.webp
+    sha256: ab9331fc9abb9e270201408761f2a117040bfd77df570e3f274fcd7f9abfe572
+    kind: content
+    role: figure-chair
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (figure-chair)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'A plain wooden chair at an oak desk by a tall window, one closed notebook and a pencil on the desk'
+  # ------------------------------------------------------------------ fonts + licence texts
+  - source: assets/fonts/newsreader/newsreader-latin.woff2
+    sha256: 6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Newsreader Project Authors
+    origin: xocothemes/quietpages@dfaf8e3 public/fonts/newsreader
+    modifications: none
+  - source: assets/fonts/newsreader/newsreader-latin-ext.woff2
+    sha256: 45683de03de37187604102316c0b42c0cb2d8dc9c4140a20ad471c3148cc1278
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Newsreader Project Authors
+    origin: xocothemes/quietpages@dfaf8e3 public/fonts/newsreader
+    modifications: none
+  - source: assets/fonts/newsreader/newsreader-latin-italic.woff2
+    sha256: 5dfcd10d24af8c82927ba57f7983dd997f7b200594c09c35a1b1ed9fc4597506
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Newsreader Project Authors
+    origin: xocothemes/quietpages@dfaf8e3 public/fonts/newsreader
+    modifications: none
+  - source: assets/fonts/newsreader/newsreader-latin-ext-italic.woff2
+    sha256: bb24f6648f75d909eb74535916015c97ef72a1344e532ec7bbaf3f80eb6f389f
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Newsreader Project Authors
+    origin: xocothemes/quietpages@dfaf8e3 public/fonts/newsreader
+    modifications: none
+  - source: assets/fonts/geist/Geist-Variable.woff2
+    sha256: a369fcf5628ea2aa4e1b9e2ec6a5b3624e365bda588e1f0f2f12b564f728fbb8
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: Vercel, in collaboration with basement.studio
+    origin: xocothemes/quietpages@dfaf8e3 public/fonts/geist
+    modifications: none
+  - source: assets/fonts/geist/GeistMono-Variable.woff2
+    sha256: fba8f577f38a2bbcbe818efa6348dd58f36303a10b8737c42fefad275be563ab
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: Vercel, in collaboration with basement.studio
+    origin: xocothemes/quietpages@dfaf8e3 public/fonts/geist
+    modifications: none
+  - source: licences/public/fonts/newsreader/OFL.txt
+    sha256: 3d853e5ede9a450a7a59e002777f523c1b7c544eab7899fb847c89d1fb617ed6
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Newsreader Project Authors
+    origin: xocothemes/quietpages@dfaf8e3 public/fonts/newsreader/OFL.txt
+    modifications: none
+    target: Resources/Public/Themes/QuietPages/Fonts/OFL-Newsreader.txt
+  - source: licences/public/fonts/geist/LICENSE.txt
+    sha256: 930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: Vercel, in collaboration with basement.studio
+    origin: xocothemes/quietpages@dfaf8e3 public/fonts/geist/LICENSE.txt
+    modifications: none
+    target: Resources/Public/Themes/QuietPages/Fonts/OFL-Geist.txt
+  - source: licences/src/icons/lucide/LICENSE
+    sha256: 1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc
+    kind: licence
+    licence: ISC
+    licenceUrl: https://lucide.dev/license
+    author: Lucide Contributors (portions Cole Bemis, Feather)
+    origin: xocothemes/quietpages@dfaf8e3 src/icons/lucide/LICENSE (icons inlined in Components/Atom/Icon)
+    modifications: none
+    target: Resources/Public/Themes/QuietPages/Icons/LICENSE-Lucide.txt
+  - source: licences/src/icons/bootstrap/LICENSE.md
+    sha256: 0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969
+    kind: licence
+    licence: MIT
+    licenceUrl: https://github.com/twbs/icons/blob/main/LICENSE
+    author: The Bootstrap Authors
+    origin: xocothemes/quietpages@dfaf8e3 src/icons/bootstrap/LICENSE.md (icons inlined in Components/Atom/Icon)
+    modifications: none
+    target: Resources/Public/Themes/QuietPages/Icons/LICENSE-Bootstrap-Icons.txt

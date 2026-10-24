@@ -1,0 +1,7 @@
+<f:comment>
+    "How to reach us" lines under the booking intro (upstream ul.reach): label, the linked value
+    (tel: / mailto:) in berry, then the detail after a comma ("Call (503) 555-0147, Mon–Fri
+    9:00–17:00").
+</f:comment>
+<f:argument name="facts" type="iterable" />
+<ul class="reach"><f:for each="{facts}" as="fact"><li>{fact -> f:render.text(field: 'label')} <f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}">{fact -> f:render.text(field: 'value')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'value')}</f:else></f:if><f:if condition="{fact.detail}">, {fact -> f:render.text(field: 'detail')}</f:if></li></f:for></ul>

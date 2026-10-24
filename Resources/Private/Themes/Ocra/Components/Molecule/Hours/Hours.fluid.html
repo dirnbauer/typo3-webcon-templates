@@ -1,0 +1,13 @@
+<f:comment>
+    The visit list (upstream .visit dl: muted label, value; <dt>/<dd> pairs without row wrappers).
+    A fact with a link (mailto:, tel:, a page) wraps its value in it; line breaks stay. class lets
+    the page band reuse the list as its sand fact tiles (with a <div> per row).
+</f:comment>
+<f:argument name="facts" type="iterable" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="rows" type="bool" optional="{true}" default="{false}" />
+<f:if condition="{rows}">
+    <f:then><dl class="{class}"><f:for each="{facts}" as="fact"><div><dt>{fact -> f:render.text(field: 'label')}</dt><dd><f:render section="Value" arguments="{fact: fact}" /></dd></div></f:for></dl></f:then>
+    <f:else><dl{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"') -> f:format.raw()}><f:for each="{facts}" as="fact"><dt>{fact -> f:render.text(field: 'label')}</dt><dd><f:render section="Value" arguments="{fact: fact}" /></dd></f:for></dl></f:else>
+</f:if>
+<f:section name="Value"><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}">{fact -> f:render.text(field: 'value')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'value')}</f:else></f:if></f:section>

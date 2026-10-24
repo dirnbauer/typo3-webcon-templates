@@ -1,0 +1,60 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's search dialog (the header's Search pill, "/" and Ctrl/Cmd+K): a modal <dialog> over
+    the dimmed, blurred page with the search field, "Recent" essays (the five newest), live matches
+    with their excerpt while typing, "Search the archive for …" as the last option, and the key
+    hints. The options are every essay of the articles menu (title, section · date; the text the
+    search matches is title, section, tags, contributor and abstract). The theme part
+    QuietPages/palette (loaded by QuietPages/header on first use) runs it; without JS the Search
+    pill is a link to the archive and its search field, and this dialog never opens. Each option is
+    the link itself (a[role=option] in li[role=none]: no control nested in another); the list body
+    is a tab stop because it scrolls.
+</f:comment>
+<f:argument name="articles" type="array" optional="{true}" default="{}" />
+<f:argument name="sections" type="array" optional="{true}" default="{}" />
+<f:argument name="archiveLink" type="string" optional="{true}" default="" />
+<f:variable name="domain" value="webcon_templates.themes.quiet_pages" />
+<dialog id="qp-search" class="search-dialog rounded-card border border-line bg-surface p-0 text-ink" aria-label="{f:translate(key: 'search.label', domain: domain)}" data-tpl-search data-qp-palette>
+    <div class="search-head flex items-center gap-3 border-b border-line pl-5 pr-3" data-tpl-search>
+        <quietpages:atom.icon name="search" class="search-icon size-5 text-muted" />
+        <label for="qp-search-input" class="sr-only">{f:translate(key: 'search.input', domain: domain)}</label>
+        <input id="qp-search-input" class="search-input" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{f:translate(key: 'search.placeholder', domain: domain)}" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="qp-search-list" data-tpl-search>
+        <button type="button" class="search-close" aria-label="{f:translate(key: 'search.close', domain: domain)}" data-tpl-search data-qp-palette-close><kbd class="search-kbd hidden sm:inline-grid" data-tpl-search>Esc</kbd><quietpages:atom.icon name="x" class="size-5 sm:hidden" /></button>
+    </div>
+    <div class="search-body" tabindex="0" data-tpl-search>
+        <p id="qp-search-label" class="search-label" data-tpl-search data-qp-recent="{f:translate(key: 'search.recent', domain: domain)}" data-qp-results="{f:translate(key: 'search.results', domain: domain)}">{f:translate(key: 'search.recent', domain: domain)}</p>
+        <p class="search-message" data-tpl-search data-qp-palette-empty hidden>{f:translate(key: 'search.empty', domain: domain)}</p>
+        <ul id="qp-search-list" role="listbox" aria-labelledby="qp-search-label" data-tpl-search>
+            <f:for each="{articles}" as="entry" iteration="i">
+                <f:variable name="record" value="{entry.record}" />
+                <f:variable name="section"><quietpages:molecule.sectionLink record="{record}" sections="{sections}" as="title" /></f:variable>
+                <f:variable name="words"><f:for each="{record.categories}" as="category"> {category.title}</f:for></f:variable>
+                <li class="search-option" role="none" data-qp-option data-qp-text="{entry.title}{words} {record.author} {record.abstract}"{f:if(condition: '{i.index} > 4', then: ' hidden') -> f:format.raw()}>
+                    <a href="{entry.link}" id="qp-search-option-{i.index}" class="search-link" role="option" aria-selected="false" tabindex="-1">
+                        <span class="search-text">
+                            <span class="search-title">{entry.title}</span>
+                            <span class="search-meta meta"><f:if condition="{section -> f:format.trim()}"><span>{section -> f:format.trim()}</span></f:if><quietpages:atom.date date="{record.lastUpdated}" /></span>
+                            <f:if condition="{record.abstract}"><span class="search-excerpt">{record.abstract}</span></f:if>
+                        </span>
+                        <span class="search-enter"><quietpages:atom.icon name="enter" class="size-4" /></span>
+                    </a>
+                </li>
+            </f:for>
+            <f:if condition="{archiveLink}">
+                <li class="search-option search-option-archive" role="none" data-qp-option data-qp-palette-archive hidden>
+                    <a href="{archiveLink}" id="qp-search-option-archive" class="search-link" role="option" aria-selected="false" tabindex="-1">
+                        <span class="search-archive">{f:translate(key: 'search.archive', domain: domain)} <span class="search-query" data-qp-palette-query></span></span>
+                        <span class="search-enter"><quietpages:atom.icon name="enter" class="size-4" /></span>
+                    </a>
+                </li>
+            </f:if>
+        </ul>
+    </div>
+    <div class="hidden items-center gap-5 border-t border-line px-5 py-3 text-xs text-muted sm:flex" data-tpl-search>
+        <span class="flex items-center gap-1.5" data-tpl-search><kbd class="search-kbd" data-tpl-search>&uarr;</kbd><kbd class="search-kbd" data-tpl-search>&darr;</kbd> {f:translate(key: 'search.move', domain: domain)}</span>
+        <span class="flex items-center gap-1.5" data-tpl-search><kbd class="search-kbd" data-tpl-search>&crarr;</kbd> {f:translate(key: 'search.open', domain: domain)}</span>
+        <span class="flex items-center gap-1.5" data-tpl-search><kbd class="search-kbd" data-tpl-search>esc</kbd> {f:translate(key: 'search.dismiss', domain: domain)}</span>
+    </div>
+    <p class="sr-only" aria-live="polite" data-tpl-search data-qp-palette-status data-qp-pattern="{f:translate(key: 'archive.count', domain: domain)}"></p>
+</dialog>
+</html>

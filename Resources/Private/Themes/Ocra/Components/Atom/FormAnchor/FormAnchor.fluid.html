@@ -1,0 +1,8 @@
+<f:comment>
+    The in-page anchor of a form row: the first word of the Form element's name, lower case
+    ("Order form" → order, "Write to us form" → write). Upstream's ids (#order, #workshop,
+    #commission, #wholesale, #feedback, #write, #letter) thus follow the form an editor picks; the
+    layout uses the same rule to point the header's Order button at #order. Prints the bare word.
+</f:comment>
+<f:argument name="form" type="object" />
+{form.header -> f:format.trim() -> f:split(separator: ' ') -> f:first() -> f:format.case(mode: 'lower')}

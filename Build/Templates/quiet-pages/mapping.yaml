@@ -1,0 +1,790 @@
+# Quiet Pages — mapping for `ddev typo3 webcon-templates:import quiet-pages`.
+# Schema: Documentation/Developer/Importer.md. Source: snapshot/pages/** (xocothemes/quietpages
+# v3.0.1 @dfaf8e3, Astro 7 + Tailwind 4, 32 routes).
+#
+# The journal is a real page tree, not a one-pager:
+#   Home (7080)               opening over the mist, lead essay, latest writing, section tiles
+#   ├ Writing (7083)          the archive: every piece, newest first, search + section filter
+#   │ └ 8 essays              articles = pages (backend layout WebconQuietPagesArticle): cover,
+#   │                         byline, section and tags (sys_category), body as text elements
+#   │                         (each heading feeds "On this page"), share sheet, author note,
+#   │                         previous/next, keep reading — all from page properties
+#   ├ Sections (7084)         the five sections as rows
+#   │ └ 5 section pages       WebconQuietPagesCollection: lists the essays of the section by
+#   │                         their category (automatic), cover = the section's newest essay
+#   ├ Contributors (7085)     contributor cards
+#   │ └ 3 contributor pages   WebconQuietPagesCollection: portrait, role, long bio, their essays
+#   ├ About (7086)            photo + story, how we work, who we are
+#   ├ Contact (7087)          the contact form with notes (footer only)
+#   └ Image credits (7088)    every photo with its credit (footer only)
+# The subscribe box sits in the "Closing" column of the home page and slides down to every page
+# (backend layout column slideMode slide), like upstream's SubscribePanel in the layout.
+# Upstream's tag pages and RSS feed are not rebuilt: an essay's tag chips open the archive filtered by
+# that tag (#tag=…, the archive's tag filter). The search dialog ("/", Ctrl/Cmd+K) is rebuilt from the
+# articles menu (Organism/SearchDialog); without JS the Search pill opens the archive's search field.
+# Article bodies: upstream repeats one placeholder body under all eight essays. The lead essay
+# keeps it verbatim (it is about writing on the web); the other seven get their own text in the
+# journal's voice, so inner pages go deeper instead of repeating (review lesson, Odera pilot).
+schema: 1
+template: quiet-pages
+route: /
+rootUid: 7080
+locale: en-GB
+websiteTitle: Quiet Pages
+
+links:
+  routes:
+    # Tag pages are not rebuilt (tags stay as chips on the essays): their links open the archive.
+    '/tags/': '{{page:writing}}'
+    '/tags/writing/': '{{page:writing}}'
+    '/tags/typography/': '{{page:writing}}'
+    '/tags/minimalism/': '{{page:writing}}'
+    '/tags/tools/': '{{page:writing}}'
+    '/tags/travel/': '{{page:writing}}'
+    '/tags/process/': '{{page:writing}}'
+    '/tags/web/': '{{page:writing}}'
+    '/tags/books/': '{{page:writing}}'
+    '/rss.xml': '{{page:writing}}'
+
+text:
+  curlyQuotes: true
+
+scope:
+  names:
+    kbzixps5: header
+    3a5wmu7c: footer
+    i3irphx7: hero
+    6afya6o5: sections
+    x255k2k2: archive
+    vgemtmis: sheet
+    y2enqxn2: toc
+    zg7dkzxc: adjacent
+    eg6iub3i: search
+
+css:
+  mode: tailwind
+  # The bundle (theme/base/components layers + scoped component CSS) and the inline <style>s of
+  # the home page, the archive and an article (hero shade, section tiles, archive search, share
+  # sheet, toc, adjacent links). Utilities are recompiled from the TYPO3 templates.
+  routes: ['/', '/blog/', '/blog/field-notes-from-a-small-harbour/']
+  tailwindEntry: content/src/styles/global.css
+  replace:
+    # The noscript rule hides upstream's JS-only controls; TYPO3 hides them with [hidden] instead
+    # and the shared modules reveal them, so the rule is renamed out of the way.
+    - {from: '[data-needs-js]', to: '[data-tpl-needs-js]'}
+
+# Theme chrome → Resources/Private/Language/Themes/quiet_pages.xlf
+# (domain webcon_templates.themes.quiet_pages), then the backend wording of the theme set.
+labels:
+  skip.link: 'a.skip-link'
+  header.home: {source: 'Quiet Pages, home page', note: 'aria-label of the wordmark link.'}
+  header.navigation: {select: 'header nav[aria-label]', attr: aria-label}
+  header.search: {select: 'header a.search-trigger', attr: aria-label}
+  header.searchHint: {source: 'Search the magazine (press /)', note: 'title of the header Search pill (it opens the search dialog; without JavaScript the archive).'}
+  header.theme: {select: 'header button[data-theme-toggle]', attr: aria-label}
+  header.subscribe: 'header a.btn-primary'
+  menu.open: {select: 'header button[data-menu-toggle]', attr: aria-label}
+  menu.close: {source: 'Close menu'}
+  menu.navigation: {source: 'Site menu'}
+  breadcrumb.label: {source: 'Breadcrumb'}
+  breadcrumb.home: {source: 'Home'}
+  card.readTime: {source: '{minutes} min read', note: 'ICU: minutes is a named argument (estimated at 220 words a minute).'}
+  card.pieces: {source: '{count, plural, one {# piece} other {# pieces}}', note: 'ICU plural: essays in a section or by a contributor.'}
+  card.readEssay: {source: 'Read the essay'}
+  latest.filter: {select: '[data-latest] .segmented', attr: aria-label}
+  latest.all: '[data-latest] .segmented button:first-child'
+  tiles.region: {source: 'Sections, scroll sideways for more', note: 'aria-label of the tile row (a scrolling region on phones); differs from the heading.'}
+  archive.searchLabel: {select: '[data-archive-search] label', route: /blog/}
+  archive.placeholder: {select: '[data-archive-query]', attr: placeholder, route: /blog/}
+  archive.sectionLabel: {source: 'Section', note: 'Label of the section filter pill.'}
+  archive.sectionNav: {source: 'Filter by section'}
+  archive.allSections: {source: 'All sections'}
+  archive.tagLabel: {source: 'Tag', note: 'Label of the tag filter pill (shown when JavaScript runs).'}
+  archive.anyTag: {select: '[data-filter-label="tag"]', route: /blog/, note: 'Value of the tag pill while no tag is chosen.'}
+  archive.tagNav: {source: 'Filter by tag'}
+  archive.allTags: {source: 'Any tag'}
+  archive.count: {source: '{count, plural, one {# result} other {# results}}', note: 'ICU plural, live while searching.'}
+  archive.empty: {source: 'Nothing in the archive matches that search.'}
+  archive.clear: {select: '[data-filter-reset]', route: /blog/, note: 'Clears the search and the tag (shown while either is set).'}
+  archive.soFar: {source: '{count, plural, one {# piece so far.} other {# pieces so far.}}', note: 'ICU plural, appended to the lead of the page that holds the essays (upstream: "8 pieces so far."); a no-break space keeps the number with its word.'}
+  search.label: {select: 'dialog[data-search-dialog]', attr: aria-label}
+  search.input: {select: 'dialog[data-search-dialog] label'}
+  search.placeholder: {select: 'dialog[data-search-dialog] input', attr: placeholder}
+  search.close: {select: 'dialog[data-search-dialog] .search-close', attr: aria-label}
+  search.recent: {select: 'dialog[data-search-dialog] .search-label'}
+  search.results: {source: 'Essays', note: 'Heading of the matches while the visitor types.'}
+  search.empty: {source: 'No essay matches that. Try the archive.'}
+  search.archive: {source: 'Search the archive for', note: 'Followed by the typed words in quotes (the last option of the search dialog).'}
+  search.move: {source: 'to move', note: 'Key hint after the arrow keys.'}
+  search.open: {source: 'to open', note: 'Key hint after the Enter key.'}
+  search.dismiss: {source: 'to close', note: 'Key hint after Esc.'}
+  article.share: {source: 'Share'}
+  article.shareEssay: {source: 'Share this essay'}
+  article.shareAsk: {source: 'Know someone who would enjoy this?'}
+  article.tags: {source: 'Tags'}
+  article.toc: {source: 'On this page'}
+  article.aboutAuthor: {source: 'About the author'}
+  article.moreFrom: {source: 'More from {name}', note: 'ICU: name is the first name of the contributor.'}
+  article.more: {source: 'More writing'}
+  article.previous: {source: 'Previous'}
+  article.next: {source: 'Next'}
+  article.keepReading: {source: 'Keep reading'}
+  article.updated: {source: 'Updated {date}', note: 'ICU: date is the formatted update date.'}
+  share.close: {source: 'Close sharing options'}
+  share.link: {source: 'Page link'}
+  share.copy: {source: 'Copy'}
+  share.copied: {source: 'Copied'}
+  share.more: {source: 'More'}
+  share.email: {source: 'Email'}
+  lightbox.label: {source: 'Image viewer'}
+  lightbox.close: {source: 'Close'}
+  lightbox.previous: {source: 'Previous image'}
+  lightbox.next: {source: 'Next image'}
+  lightbox.count: {source: '{current} of {total}', note: 'Filled in by the lightbox module (not ICU-formatted by TYPO3).'}
+  lightbox.enlarge: {source: 'Enlarge image: {alt}', note: 'ICU: alt is the image description.'}
+  footer.sections: 'footer #footer-sections'
+  footer.magazine: 'footer #footer-magazine'
+  footer.social: {source: 'Quiet Pages elsewhere'}
+  footer.x: {source: 'Quiet Pages on X'}
+  footer.bluesky: {source: 'Quiet Pages on Bluesky'}
+  footer.github: {source: 'Quiet Pages on GitHub'}
+  footer.email: {select: 'footer a[href^="mailto:"]', attr: aria-label}
+  footer.copyright: {source: '© {year} {siteName}. Independent and reader-supported.', note: 'ICU: year and siteName are named arguments.'}
+  footer.colophon: {source: 'Set in Newsreader and Geist.'}
+  footer.legal: {source: 'Legal'}
+  footer.disclaimer: {source: 'A fictional magazine: the contributors and their essays are examples.'}
+  form.thanks: {source: 'Thank you.'}
+  form.again: {source: 'Send another note'}
+  # Backend wording (theme set page.tsconfig and backend layouts).
+  wizard.group: {source: 'Quiet Pages'}
+  ctype.hero: {source: 'Opening or page title'}
+  ctype.posts: {source: 'Essays and sections'}
+  ctype.cta: {source: 'Subscribe box or message'}
+  ctype.split: {source: 'Photo beside a story'}
+  ctype.itemlist: {source: 'Numbered principles'}
+  ctype.contact: {source: 'Contact form with notes'}
+  variant.hero.11: {source: 'Opening: headline over the misty landscape'}
+  variant.hero.14: {source: 'Page title with lead'}
+  variant.posts.12: {source: 'Grid of essays (chosen pages, or this section’s or contributor’s essays)'}
+  variant.posts.13: {source: 'Lead essay (the newest)'}
+  variant.posts.14: {source: 'Section tiles'}
+  variant.posts.180: {source: 'Section index: rows with description and count'}
+  variant.posts.181: {source: 'Contributor cards'}
+  variant.posts.182: {source: 'Contributor list (who we are)'}
+  variant.posts.183: {source: 'Latest writing: six after the lead essay, with section filter'}
+  variant.posts.184: {source: 'Archive: every essay with search and section filter'}
+  variant.cta.10: {source: 'Message with two buttons (error page)'}
+  variant.cta.13: {source: 'Subscribe box with the newsletter form'}
+  variant.split.14: {source: 'About: photo beside the story'}
+  variant.itemlist.14: {source: 'Numbered principles in three columns'}
+  variant.contact.12: {source: 'Contact form beside notes'}
+  tone.default: {source: 'Paper'}
+  backendLayout.home: {source: 'Quiet Pages: front page'}
+  backendLayout.page: {source: 'Quiet Pages: inner page'}
+  backendLayout.article: {source: 'Quiet Pages: essay (header, cover and byline from the page properties)'}
+  backendLayout.collection: {source: 'Quiet Pages: section or contributor (lists their essays)'}
+  backendLayout.error: {source: 'Quiet Pages: error page'}
+  backendLayout.main: {source: 'Main content'}
+  backendLayout.closing: {source: 'Closing (subscribe box, shown on every page below)'}
+
+sections:
+  hero:
+    select: 'main > section:first-child'
+    archetype: hero
+    variant: fullbleed
+    header_layout: 1
+    fields:
+      header: {select: 'h1', accent: true}
+      lead: '.shell > p'
+      cta_label: '.shell a.btn-primary'
+      cta_link: {select: '.shell a.btn-primary', attr: href}
+      secondary_label: '.shell a.btn-quiet'
+      secondary_link: {select: '.shell a.btn-quiet', attr: href}
+    files:
+      image: {select: 'img.hero-image', alt: ''}
+
+  lead:
+    select: 'section[aria-label="Lead essay"]'
+    archetype: posts
+    variant: lead
+    header_layout: 100
+    drop: ['img']
+    fields:
+      header: {select: ':scope', attr: aria-label}
+      cta_label: {value: 'Read the essay'}
+      pages: {value: '7083', raw: true}
+
+  latest:
+    select: 'section[data-latest]'
+    archetype: posts
+    variant: latest
+    header_layout: 2
+    drop: ['img']
+    fields:
+      header: 'h2'
+      cta_label: ':scope > div > a'
+      cta_link: {select: ':scope > div > a', attr: href}
+      pages: {value: '7083', raw: true}
+
+  tiles:
+    select: 'section[aria-labelledby="sections-title"]'
+    archetype: posts
+    variant: tiles
+    header_layout: 2
+    drop: ['img']
+    fields:
+      header: 'h2'
+      lead: 'h2 + p'
+      cta_label: ':scope > div > a'
+      cta_link: {select: ':scope > div > a', attr: href}
+      pages: {value: '7084', raw: true}
+
+  subscribe:
+    select: 'section#subscribe'
+    archetype: cta
+    variant: subscribe
+    colPos: 1
+    header_layout: 2
+    drop: ['form']
+    fields:
+      header: 'h2'
+      lead: 'p'
+      # The newsletter form is an EXT:form element in the data folder (Forms/QuietPages/newsletter.form.yaml).
+      records: {value: '{{record:data/newsletter-form}}', raw: true}
+
+  archive-head:
+    route: /blog/
+    select: 'main > header'
+    archetype: hero
+    variant: page
+    header_layout: 1
+    fields:
+      header: 'h1'
+      lead: {select: 'p.text-lead', replace: [{from: ' 8 pieces so far.', to: ''}]}
+
+  sections-head:
+    route: /categories/
+    select: 'main > header'
+    archetype: hero
+    variant: page
+    header_layout: 1
+    fields:
+      header: 'h1'
+      lead: 'p.text-lead'
+
+  contributors-head:
+    route: /authors/
+    select: 'main > header'
+    archetype: hero
+    variant: page
+    header_layout: 1
+    fields:
+      header: 'h1'
+      lead: 'p.text-lead'
+
+  about:
+    route: /about/
+    select: 'main > div.shell'
+    archetype: split
+    variant: about
+    header_layout: 1
+    imageorient: 26
+    fields:
+      header: {value: 'A quiet magazine for the open web.'}
+      bodytext: {select: '.prose-article', html: true}
+    files:
+      image: '.media img'
+
+  principles:
+    route: /about/
+    select: 'section[aria-labelledby="principles-title"]'
+    archetype: itemlist
+    variant: numbered
+    header_layout: 2
+    fields:
+      header: 'h2'
+    items:
+      select: 'ol > li'
+      fields:
+        kicker: 'span'
+        title: 'h3'
+        text: 'p'
+
+  team:
+    route: /about/
+    select: 'section[aria-labelledby="team-title"]'
+    archetype: posts
+    variant: contributor-list
+    header_layout: 2
+    drop: ['img']
+    fields:
+      header: 'h2'
+      pages: {value: '7085', raw: true}
+
+  contact:
+    route: /contact/
+    select: 'main'
+    archetype: contact
+    variant: enquiry
+    header_layout: 1
+    drop: ['form', 'aside ul li:nth-child(4)']   # the RSS chip (no feed here); nth-child is stable when the drop runs again
+    fields:
+      header: 'h1'
+      lead: 'header p.text-lead'
+      # Upstream's mail link stands on its own beside the paragraphs; the RTE transformation drops a
+      # link outside a block (it printed the bare address), so it gets a paragraph of its own.
+      bodytext:
+        select: 'aside'
+        html: true
+        replace: [{from: '<a href="mailto:hello@example.com"> hello@example.com</a>', to: '<p><a href="mailto:hello@example.com">hello@example.com</a></p>'}]
+      records: {value: '{{record:data/contact-form}}', raw: true}
+
+  not-found:
+    route: /404
+    select: 'main section'
+    archetype: cta
+    variant: band
+    header_layout: 1
+    fields:
+      eyebrow: 'p.font-mono'
+      header: 'h1'
+      lead: 'h1 + p'
+      cta_label: 'a.btn-primary'
+      cta_link: {select: 'a.btn-primary', attr: href}
+      secondary_label: 'a.btn-quiet'
+      secondary_link: {select: 'a.btn-quiet', attr: href}
+
+  # Figures of the lead essay (core image elements inside the essay body).
+  fig-thread:
+    route: /blog/the-quiet-craft-of-writing-on-the-web/
+    select: '.prose-article > p > img'
+    archetype: core
+    ctype: image
+    header_layout: 100
+    fields:
+      header: {value: 'Waxed linen thread'}
+    files:
+      image: {select: ':scope', description: 'Photo by Dane Deaner on Unsplash', link: 'https://unsplash.com/photos/JNpmCYZID68'}
+
+  fig-page:
+    route: /blog/the-quiet-craft-of-writing-on-the-web/
+    select: '.prose-article figure'
+    archetype: core
+    ctype: image
+    header_layout: 100
+    fields:
+      header: {value: 'A narrow measure'}
+    files:
+      image: {select: 'img', description: 'A narrow measure, set close and read slowly. Photo by Brett Jordan on Unsplash', link: 'https://unsplash.com/photos/LtDiekEGH0Y'}
+
+pages:
+  - key: home
+    route: /
+    title: An independent magazine on writing, design, and the slow web
+    navTitle: Home
+    slug: /
+    backendLayout: WebconQuietPagesHome
+    backendLayoutNextLevel: WebconQuietPagesPage
+    description: {select: 'meta[name="description"]', attr: content}
+    content: [hero, lead, latest, tiles, subscribe]
+    children:
+      # ------------------------------------------------------------------ Writing + the essays
+      - key: writing
+        route: /blog/
+        uid: 7083
+        title: The archive
+        navTitle: Writing
+        slug: /writing
+        backendLayoutNextLevel: WebconQuietPagesArticle
+        description: Every essay, field note, and interview Quiet Pages has published, newest first.
+        content:
+          - {section: archive-head, key: page-hero}
+          - key: archive
+            ctype: webcon_templates_posts
+            layout: 184
+            header_layout: 100
+            fields:
+              header: Every piece
+              pages: '7083'
+        children:
+          - key: quiet-craft
+            route: /blog/the-quiet-craft-of-writing-on-the-web/
+            title: {select: 'article h1'}
+            slug: /writing/the-quiet-craft-of-writing-on-the-web
+            description: {select: 'article > header p.text-lead'}
+            abstract: {select: 'article > header p.text-lead'}
+            author: Elena March
+            fields:
+              lastUpdated: 1780563600
+              categories: '{{record:data/cat-essays}},{{record:data/tag-writing}},{{record:data/tag-web}},{{record:data/tag-process}}'
+            files:
+              media: {select: 'article > figure img', description: 'A fountain pen moving across a handwritten page. Photo by Aaron Burden on Unsplash', link: 'https://unsplash.com/photos/y02jEX_B0O0'}
+            content:
+              - {key: intro, ctype: text, fields: {bodytext: '<p>There is a kind of writing on the web that resists the pull of the timeline. It is older than the social feeds, slower than the news cycle, and quietly persistent.</p>'}}
+              - {key: s1, ctype: text, header_layout: 2, fields: {header: 'The quiet shape of an idea', bodytext: '<p>There is a particular kind of pleasure in returning to a piece of writing after it has had time to settle. The sentences look at you differently. Some have grown weightier. Others, weightless, ask to be removed entirely.</p><p>Most of what I write begins as a small observation — a single image, an overheard phrase, a question that refuses to leave. I keep these in a plain text file and let them sit for as long as they need.</p>'}}
+              - {section: fig-thread, key: thread}
+              - {key: s1-quote, ctype: text, fields: {bodytext: '<blockquote><p>The best ideas are patient. They do not announce themselves; they accumulate.</p></blockquote>'}}
+              - {key: s2, ctype: text, header_layout: 2, fields: {header: 'Working in the open', bodytext: '<p>Working in public is a deliberate constraint. It changes the kinds of decisions you make and the speed at which you make them. It is not, as is sometimes claimed, simply a marketing tactic.</p>'}}
+              - {key: s3, ctype: text, header_layout: 3, fields: {header: 'A shorter feedback loop', bodytext: '<p>The most useful effect is the shorter loop between intention and response. A piece published this morning may be read by a hundred people before lunch, and a thoughtful reply will arrive that reshapes the next draft.</p><ul><li>Write first, edit later — but never publish without editing.</li><li>Trust the reader''s intelligence. Cut anything that explains too much.</li><li>Prefer the concrete to the abstract.</li></ul>'}}
+              - {key: s4, ctype: text, header_layout: 2, fields: {header: 'A note on tools', bodytext: '<p>The tools matter less than people imagine, but they matter. A good editor disappears. A bad one inserts itself between you and the thought you were chasing.</p>'}}
+              - {section: fig-page, key: figure}
+              - key: s4-code
+                ctype: text
+                fields:
+                  # Upstream's Shiki colours as spans (overrides.css .tok-*): comment, keyword, function,
+                  # parameter, property/constant, string/pattern.
+                  bodytext: |-
+                    <pre><code><span class="tok-c">// a small helper I keep returning to</span>
+                    <span class="tok-k">const</span> <span class="tok-f">words</span> <span class="tok-k">=</span> (<span class="tok-p">text</span>) <span class="tok-k">=&gt;</span> text.<span class="tok-f">trim</span>().<span class="tok-f">split</span>(<span class="tok-s">/</span><span class="tok-v">\s</span><span class="tok-k">+</span><span class="tok-s">/</span>).<span class="tok-f">filter</span>(Boolean).<span class="tok-v">length</span>;</code></pre>
+              - {key: s5, ctype: text, header_layout: 3, fields: {header: 'Closing', bodytext: '<p>If there is a single thread running through these notes, it is this: do the work, do it slowly, and let it be plain. Readers will meet you the rest of the way.</p>'}}
+          - key: narrow-column
+            route: /blog/in-praise-of-the-narrow-column/
+            title: {select: 'article h1'}
+            slug: /writing/in-praise-of-the-narrow-column
+            description: {select: 'article > header p.text-lead'}
+            abstract: {select: 'article > header p.text-lead'}
+            author: Samuel Okafor
+            fields:
+              lastUpdated: 1779440400
+              categories: '{{record:data/cat-design}},{{record:data/tag-typography}},{{record:data/tag-minimalism}}'
+            files:
+              media: {select: 'article > figure img', description: 'Close-set columns of printed text on an open page. Photo by Brett Jordan on Unsplash', link: 'https://unsplash.com/photos/LtDiekEGH0Y'}
+            content:
+              - {key: intro, ctype: text, fields: {bodytext: '<p>A column wants to be the width of a comfortable sentence. Anything wider and the eye loses its place; anything narrower and the rhythm collapses.</p>'}}
+              - {key: s1, ctype: text, header_layout: 2, fields: {header: 'Measure is a promise', bodytext: '<p>Typographers call the length of a line its measure, and they have argued about it for five hundred years with remarkable agreement: somewhere between forty-five and seventy-five characters, with sixty-six as the number people quote when they want to sound certain. The range matters less than the reason behind it.</p><p>A reader''s eye travels to the end of a line and then has to find the start of the next one. Make that journey too long and it misses; make it too short and it never settles into a pace. On the web we inherited a page with no edges, and the window was rarely chosen with reading in mind.</p><blockquote><p>A narrow column is not a lack of space. It is space given back to the reader.</p></blockquote>'}}
+              - {key: s2, ctype: text, header_layout: 2, fields: {header: 'Setting the column', bodytext: '<p>The practical rule is short. Set the measure in characters, not pixels, so it follows the type when the reader enlarges it. Let the line height grow a little as the column widens. Give the margins enough room that the text does not feel pressed against the glass.</p>'}}
+              - {key: s3, ctype: text, header_layout: 3, fields: {header: 'Three numbers worth keeping', bodytext: '<ul><li>About sixty-six characters for body text, and only a little more for captions that stay short.</li><li>A line height between 1.5 and 1.75, a touch more for serif faces at small sizes.</li><li>Headings set tighter than the text, so each one reads as a single thought.</li></ul>'}}
+              - {key: s4, ctype: text, header_layout: 2, fields: {header: 'What the column gives back', bodytext: '<p>A narrow column is quieter in a way that is hard to name until you notice it. Paragraphs become shapes you can see at a glance. Quotations have somewhere to stand. Images can break the column on purpose, which only works because the column is there to break.</p><p>This magazine is set at forty-two rems, which comes out at roughly seventy characters of Newsreader. It is not the only right answer. It is the one we kept coming back to.</p>'}}
+          - key: harbour
+            route: /blog/field-notes-from-a-small-harbour/
+            title: {select: 'article h1'}
+            slug: /writing/field-notes-from-a-small-harbour
+            description: {select: 'article > header p.text-lead'}
+            abstract: {select: 'article > header p.text-lead'}
+            author: Mira Iwasaki
+            fields:
+              lastUpdated: 1778749200
+              categories: '{{record:data/cat-field-notes}},{{record:data/tag-travel}},{{record:data/tag-writing}}'
+            files:
+              media: {select: 'article > figure img', description: 'Fishing boats gathered in a harbour at sunrise. Photo by Philippe BONTEMPS on Unsplash', link: 'https://unsplash.com/photos/j9sWBE4jeWQ'}
+            content:
+              - {key: intro, ctype: text, fields: {bodytext: '<p>The harbour is at its best in the hour before sunrise, when the fishermen come back and the gulls have not yet found them.</p>'}}
+              - {key: s1, ctype: text, header_layout: 2, fields: {header: 'Monday: the tide table', bodytext: '<p>The first thing I bought was a tide table, folded into quarters and sold at the bakery next to the bread. It turned out to be the only schedule anyone here keeps. The boats leave on the ebb and return on the flood, and the rest of the day arranges itself around them.</p><p>I had brought three books and a notebook. By the second morning the books were still in the bag.</p>'}}
+              - {key: s2, ctype: text, header_layout: 2, fields: {header: 'Wednesday: learning to wait', bodytext: '<p>Watching is a skill with very few tools. You sit on the same bollard at the same hour and let the scene repeat until you can see what changes. The net mender works from left to right. The harbourmaster''s dog arrives before the harbourmaster does. The light reaches the far wall at a quarter to seven and the whole quay turns the colour of tea.</p><blockquote><p>Attention is not something you pay. It is something you practise, like scales.</p></blockquote>'}}
+              - {key: figure, ctype: image, header_layout: 100, fields: {header: 'The quay at dawn'}, files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-quay-10a6b127.webp', alt: 'A coil of wet rope around an iron bollard on a stone quay, fishing boats moored in the still harbour at first light', description: 'The quay before the boats come in. Picture generated for this demo.'}]}}
+              - {key: s3, ctype: text, header_layout: 3, fields: {header: 'What I wrote down', bodytext: '<ul><li>The sound of rope on a wet capstan, which is closer to a voice than you would think.</li><li>Eleven boats on Monday, nine on Thursday; nobody would tell me where the other two had gone.</li><li>A sign on the chandlery door: back after the tide.</li></ul>'}}
+              - {key: s4, ctype: text, header_layout: 2, fields: {header: 'Saturday: leaving', bodytext: '<p>Slow places do not teach patience so much as proportion. A week is long enough to stop noticing your phone and short enough to want to come back. On the last morning I finally opened one of the books, read four pages, and then watched the boats come in instead.</p>'}}
+          - key: tools
+            route: /blog/building-tools-that-disappear/
+            title: {select: 'article h1'}
+            slug: /writing/building-tools-that-disappear
+            description: {select: 'article > header p.text-lead'}
+            abstract: {select: 'article > header p.text-lead'}
+            author: Samuel Okafor
+            fields:
+              lastUpdated: 1777539600
+              categories: '{{record:data/cat-engineering}},{{record:data/tag-tools}},{{record:data/tag-minimalism}},{{record:data/tag-web}}'
+            files:
+              media: {select: 'article > figure img', description: 'A quiet desk setup with code, a plant, and a cup within reach. Photo by Daniil Komov on Unsplash', link: 'https://unsplash.com/photos/kGckUUhBJC8'}
+            content:
+              - {key: intro, ctype: text, fields: {bodytext: '<p>Every interface is an opinion about what matters. The most generous opinion is often the smallest one.</p>'}}
+              - {key: s1, ctype: text, header_layout: 2, fields: {header: 'The tool is not the work', bodytext: '<p>The best writing tool I ever used was a text editor with one font, one size and no toolbar. It did almost nothing, and that was the point: every time I opened it, the only thing on the screen was the sentence I had not finished yet.</p><p>Most software for thinking fails in the opposite direction. It asks to be configured, organised, synced and admired. Each feature is reasonable on its own, and together they stand between the writer and the page.</p><blockquote><p>A good tool is noticed the way a good chair is noticed: only when you stand up and realise you have been working for three hours.</p></blockquote>'}}
+              - {key: figure, ctype: image, header_layout: 100, fields: {header: 'A good chair'}, files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-chair-ab9331fc.webp', alt: 'A plain wooden chair at an oak desk by a tall window, one closed notebook and a pencil on the desk', description: 'A desk with nothing on it but the work. Picture generated for this demo.'}]}}
+              - {key: s2, ctype: text, header_layout: 2, fields: {header: 'Restraint as a feature', bodytext: '<p>Restraint is hard to put on a roadmap because it looks like doing nothing. In practice it is a series of decisions with a cost: the setting you do not add, the notification you do not send, the shortcut you keep even though the new one is cleverer.</p>'}}
+              - {key: s3, ctype: text, header_layout: 3, fields: {header: 'Questions to ask before adding anything', bodytext: '<ul><li>Does it help someone finish, or only help them start?</li><li>Will it still be useful when the person using it is tired?</li><li>Could a sensible default replace the option?</li></ul>'}}
+              - key: s4
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: 'Small and dependable'
+                  bodytext: |-
+                    <p>The tools that last are usually small enough to understand in an afternoon. They keep their data in plain files, they start quickly, and they fail in ways you can predict. That is not nostalgia. It is a description of software you can trust with your work.</p><pre><code><span class="tok-c">// the whole settings screen of the editor I still use</span>
+                    <span class="tok-k">const</span> <span class="tok-v">settings</span> <span class="tok-k">=</span> { font: <span class="tok-s">'serif'</span>, width: <span class="tok-s">'42rem'</span> };</code></pre>
+          - key: bookbinder
+            route: /blog/a-conversation-with-a-bookbinder/
+            title: {select: 'article h1'}
+            slug: /writing/a-conversation-with-a-bookbinder
+            description: {select: 'article > header p.text-lead'}
+            abstract: {select: 'article > header p.text-lead'}
+            author: Mira Iwasaki
+            fields:
+              lastUpdated: 1775984400
+              categories: '{{record:data/cat-interviews}},{{record:data/tag-books}},{{record:data/tag-process}}'
+            files:
+              media: {select: 'article > figure img', description: 'Bookbinding tools arranged on a warm work surface. Photo by Dane Deaner on Unsplash', link: 'https://unsplash.com/photos/JNpmCYZID68'}
+            content:
+              - {key: intro, ctype: text, fields: {bodytext: '<p>Her workshop is the size of a small kitchen and contains, by my count, four lifetimes of work.</p>'}}
+              - {key: s1, ctype: text, header_layout: 2, fields: {header: 'The first book', bodytext: '<p><strong>How did you start?</strong> With a broken one. A cookbook of my grandmother''s had come apart at the spine, and the shop that could have repaired it wanted more than the book had cost new. I borrowed a manual from the library, bought a bone folder and a spool of linen thread, and spent a winter getting it wrong.</p><p><strong>And now?</strong> Now I mostly get it wrong more slowly. Every binding still teaches me something about the paper.</p>'}}
+              - {key: s2, ctype: text, header_layout: 2, fields: {header: 'Thread, paste and patience', bodytext: '<p><strong>What does a day look like?</strong> Folding in the morning, while my hands are fresh. Sewing after lunch. Paste work at the end of the day, because it needs the night to dry under weights. A plain book takes me about a week from sheets to shelf.</p><blockquote><p>The thread does not hold the book together. It holds the pages close enough for the book to hold itself.</p></blockquote>'}}
+              - {key: figure, ctype: image, header_layout: 100, fields: {header: 'The sewing frame'}, files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-sewing-frame-bba31774.webp', alt: 'A wooden sewing frame holding folded signatures on linen tapes, a bone folder and a bowl of paste beside it', description: 'Signatures on the sewing frame, the paste within reach. Picture generated for this demo.'}]}}
+              - {key: s3, ctype: text, header_layout: 3, fields: {header: 'Her short list of tools', bodytext: '<ul><li>A bone folder that belonged to her teacher.</li><li>A sewing frame made from the offcuts of a church pew.</li><li>Linen thread, waxed by hand, the smell of which she says is the best part of the job.</li></ul>'}}
+              - {key: s4, ctype: text, header_layout: 2, fields: {header: 'What the craft keeps teaching', bodytext: '<p><strong>Is there anything bookbinding could teach people who make things for screens?</strong> That a structure should be visible if you look for it and invisible if you don''t. When a book opens flat and stays open, nobody thinks about the stitching. When it fights you, everybody does.</p>'}}
+          - key: algorithm
+            route: /blog/writing-against-the-algorithm/
+            title: {select: 'article h1'}
+            slug: /writing/writing-against-the-algorithm
+            description: {select: 'article > header p.text-lead'}
+            abstract: {select: 'article > header p.text-lead'}
+            author: Elena March
+            fields:
+              lastUpdated: 1774688400
+              categories: '{{record:data/cat-essays}},{{record:data/tag-writing}},{{record:data/tag-web}}'
+            files:
+              media: {select: 'article > figure img', description: 'Library shelves and reading tables in soft afternoon light. Photo by Trnava University on Unsplash', link: 'https://unsplash.com/photos/sd8uJsf4XM4'}
+            content:
+              - {key: intro, ctype: text, fields: {bodytext: '<p>There is a difference between being read and being recommended. It is worth taking the time to know which one you want.</p>'}}
+              - {key: s1, ctype: text, header_layout: 2, fields: {header: 'Two kinds of audience', bodytext: '<p>A recommended piece reaches people who did not ask for it. Some stay; most do not, and the numbers that measure their passing are the only numbers most platforms offer. A read piece reaches fewer people, more slowly, and they arrive because someone they trust sent them or because they came looking.</p><p>Both are legitimate. The trouble begins when the first one quietly rewrites how we write the second.</p><blockquote><p>If you write for the feed, the feed becomes your editor. It is not a kind one.</p></blockquote>'}}
+              - {key: s2, ctype: text, header_layout: 2, fields: {header: 'What changes when you stop optimising', bodytext: '<p>Headlines get plainer. Introductions get shorter, because nobody has to be hooked. Pieces end when they are finished instead of when the metrics say attention has run out. And the writer gets back the most useful question in the craft: what does this need to say?</p>'}}
+              - {key: s3, ctype: text, header_layout: 3, fields: {header: 'Habits worth keeping', bodytext: '<ul><li>Publish on your own address, and let other places link to it.</li><li>Keep an archive people can browse without an account.</li><li>Offer a letter by email to readers who would like to be told.</li></ul>'}}
+              - {key: s4, ctype: text, header_layout: 2, fields: {header: 'Readers who arrive on purpose', bodytext: '<p>A small audience that chose you is not a consolation prize. It is the readership most writers have always had, and it is enough to sustain good work for a very long time.</p>'}}
+          - key: buttons
+            route: /blog/the-grammar-of-good-buttons/
+            title: {select: 'article h1'}
+            slug: /writing/the-grammar-of-good-buttons
+            description: {select: 'article > header p.text-lead'}
+            abstract: {select: 'article > header p.text-lead'}
+            author: Samuel Okafor
+            fields:
+              lastUpdated: 1773133200
+              categories: '{{record:data/cat-design}},{{record:data/tag-typography}},{{record:data/tag-tools}}'
+            files:
+              media: {select: 'article > figure img', description: 'Interface work spread across a laptop, phone, and display. Photo by Azwedo L.LC on Unsplash', link: 'https://unsplash.com/photos/Q7gIMX0Uf3Y'}
+            content:
+              - {key: intro, ctype: text, fields: {bodytext: '<p>Good buttons do one thing and announce it clearly. Bad buttons hedge.</p>'}}
+              - {key: s1, ctype: text, header_layout: 2, fields: {header: 'A button is a verb', bodytext: '<p>Every button finishes a sentence the interface has started. The page says what is about to happen; the button says who does it. That is why the best labels are verbs in the imperative: save, send, subscribe, delete this draft.</p><p>Labels such as OK or Submit leave the reader to work out what will happen. They are grammatically complete and say almost nothing.</p><blockquote><p>If you cannot say what a button does in two words, the button is doing too much.</p></blockquote>'}}
+              - {key: s2, ctype: text, header_layout: 2, fields: {header: 'Saying no clearly', bodytext: '<p>A dialog with two buttons is a question with two answers, and both answers deserve the same care. Cancel is fine when nothing is lost. When something is, say so: keep editing, or discard the changes.</p>'}}
+              - {key: s3, ctype: text, header_layout: 3, fields: {header: 'Rules we use in this magazine', bodytext: '<ul><li>Start with a verb and keep the noun when it helps: read the essay, not read more.</li><li>Use the same words for the same action everywhere.</li><li>Let the quiet option be quiet, but never hidden.</li></ul>'}}
+              - {key: states, ctype: text, header_layout: 2, fields: {header: 'While it works, and after', bodytext: '<p>A button that has been pressed should say so at once. Change the label while the work runs, saving or sending, and keep the button where it was, so the hand does not have to find it again. When the work is done, say what happened in the words the button used: saved, sent, subscribed. A spinner without a word tells the reader that something is happening, not whether it is the thing they asked for.</p><p>Disabled buttons deserve the same care. Grey one out only when the reader can see why, and put the reason beside it rather than in a tooltip nobody finds. A button that cannot be pressed is still a sentence, and it should still make sense.</p>'}}
+              - {key: s4, ctype: text, header_layout: 2, fields: {header: 'Small words, large effects', bodytext: '<p>Most interfaces are read in fragments, and buttons are the fragments people read most. A few minutes spent on their grammar repay themselves every time someone presses one without having to think twice.</p>'}}
+          - key: walking
+            route: /blog/what-i-learned-from-a-year-of-walking/
+            title: {select: 'article h1'}
+            slug: /writing/what-i-learned-from-a-year-of-walking
+            description: {select: 'article > header p.text-lead'}
+            abstract: {select: 'article > header p.text-lead'}
+            author: Mira Iwasaki
+            fields:
+              lastUpdated: 1771491600
+              categories: '{{record:data/cat-field-notes}},{{record:data/tag-travel}},{{record:data/tag-process}}'
+            files:
+              media: {select: 'article > figure img', description: 'A walker balancing along a fallen log in the forest. Photo by Jon Flobrant on Unsplash', link: 'https://unsplash.com/photos/_r19nfvS3wY'}
+            content:
+              - {key: intro, ctype: text, fields: {bodytext: '<p>Walking is the cheapest form of research and the most reliable. It rearranges the furniture of the mind.</p>'}}
+              - {key: s1, ctype: text, header_layout: 2, fields: {header: 'One route, every day', bodytext: '<p>For a year I walked the same route most mornings: down to the river, along the towpath to the second bridge, back through the market. Forty minutes if I did not stop, which was rarely. I carried a small notebook and a pencil and wrote down one thing each day.</p><p>By March the notes were about weather. By June they were about people. By September they had become about the route itself, which turned out to change more than I did.</p><blockquote><p>You do not see a place by visiting it. You see it by returning.</p></blockquote>'}}
+              - {key: figure, ctype: image, header_layout: 100, fields: {header: 'The second bridge'}, files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-towpath-58b7ce88.webp', alt: 'A frosted towpath along a misty river leading to an old stone arch bridge', description: 'The towpath to the second bridge on a January morning. Picture generated for this demo.'}]}}
+              - {key: s2, ctype: text, header_layout: 3, fields: {header: 'From the notebook', bodytext: '<ul><li>9 January: frost on one side of the bridge only.</li><li>22 April: the bakery changed its paper bags, and the whole street smelled different.</li><li>3 October: the heron is back, standing exactly where the heron stood last year.</li></ul>'}}
+              - {key: s3, ctype: text, header_layout: 2, fields: {header: 'What walking is good for', bodytext: '<p>Walking does not produce ideas so much as clear the ground for them. Problems that refused to move at the desk would loosen somewhere along the towpath and be waiting, half solved, by the time I reached the market. By the end of the year I had stopped trusting any decision I had not walked on.</p>'}}
+      # ------------------------------------------------------------------ Sections
+      - key: sections
+        route: /categories/
+        uid: 7084
+        title: Sections
+        slug: /sections
+        backendLayoutNextLevel: WebconQuietPagesCollection
+        description: The magazine is organised into a handful of sections, each with its own pace and voice.
+        content:
+          - {section: sections-head, key: page-hero}
+          - key: index
+            ctype: webcon_templates_posts
+            layout: 180
+            header_layout: 100
+            fields:
+              header: Sections
+              pages: '7084'
+        children:
+          - key: essays
+            route: /categories/essays/
+            title: Essays
+            slug: /sections/essays
+            description: Long-form arguments about writing, reading, and making things for the web.
+            abstract: Long-form arguments about writing, reading, and making things for the web.
+            files:
+              media: {select: 'main article img', limit: 1}
+            content:
+              - {key: list, ctype: webcon_templates_posts, layout: 12, header_layout: 100, fields: {header: Essays}}
+              - {key: more, ctype: webcon_templates_posts, layout: 180, header_layout: 2, fields: {header: Other sections, pages: '7084'}}
+          - key: design
+            route: /categories/design/
+            title: Design
+            slug: /sections/design
+            description: Typography, interfaces, and the small decisions that make a page feel calm.
+            abstract: Typography, interfaces, and the small decisions that make a page feel calm.
+            files:
+              media: {select: 'main article img', limit: 1}
+            content:
+              - {key: list, ctype: webcon_templates_posts, layout: 12, header_layout: 100, fields: {header: Design}}
+              - {key: more, ctype: webcon_templates_posts, layout: 180, header_layout: 2, fields: {header: Other sections, pages: '7084'}}
+          - key: engineering
+            route: /categories/engineering/
+            title: Engineering
+            slug: /sections/engineering
+            description: Building tools that get out of the way, written for people who ship.
+            abstract: Building tools that get out of the way, written for people who ship.
+            files:
+              media: {select: 'main article img', limit: 1}
+            content:
+              - {key: list, ctype: webcon_templates_posts, layout: 12, header_layout: 100, fields: {header: Engineering}}
+              - {key: more, ctype: webcon_templates_posts, layout: 180, header_layout: 2, fields: {header: Other sections, pages: '7084'}}
+          - key: field-notes
+            route: /categories/field-notes/
+            title: Field Notes
+            slug: /sections/field-notes
+            description: Dispatches from walks, harbours, and the places where ideas start.
+            abstract: Dispatches from walks, harbours, and the places where ideas start.
+            files:
+              media: {select: 'main article img', limit: 1}
+            content:
+              - {key: list, ctype: webcon_templates_posts, layout: 12, header_layout: 100, fields: {header: Field Notes}}
+              - {key: more, ctype: webcon_templates_posts, layout: 180, header_layout: 2, fields: {header: Other sections, pages: '7084'}}
+          - key: interviews
+            route: /categories/interviews/
+            title: Interviews
+            slug: /sections/interviews
+            description: Conversations with people who make things slowly and with their hands.
+            abstract: Conversations with people who make things slowly and with their hands.
+            files:
+              media: {select: 'main article img', limit: 1}
+            content:
+              - {key: list, ctype: webcon_templates_posts, layout: 12, header_layout: 100, fields: {header: Interviews}}
+              - {key: more, ctype: webcon_templates_posts, layout: 180, header_layout: 2, fields: {header: Other sections, pages: '7084'}}
+      # ------------------------------------------------------------------ Contributors
+      - key: contributors
+        route: /authors/
+        uid: 7085
+        title: Contributors
+        slug: /contributors
+        backendLayoutNextLevel: WebconQuietPagesCollection
+        description: A small group of writers, editors, and photographers, scattered across three time zones.
+        content:
+          - {section: contributors-head, key: page-hero}
+          - key: cards
+            ctype: webcon_templates_posts
+            layout: 181
+            header_layout: 100
+            fields:
+              header: Contributors
+              pages: '7085'
+        children:
+          - key: elena-march
+            route: /authors/elena-march/
+            title: Elena March
+            slug: /contributors/elena-march
+            subtitle: Editor
+            description: Writer and editor covering design, craft, and slow technology.
+            abstract: {select: 'main > header p.text-lead'}
+            files:
+              media: 'main > header img'
+            content:
+              - {key: list, ctype: webcon_templates_posts, layout: 12, header_layout: 100, fields: {header: Essays by Elena March}}
+              - {key: more, ctype: webcon_templates_posts, layout: 182, header_layout: 2, fields: {header: Other contributors, pages: '7085'}}
+          - key: samuel-okafor
+            route: /authors/samuel-okafor/
+            title: Samuel Okafor
+            slug: /contributors/samuel-okafor
+            subtitle: Contributing writer
+            description: Software engineer with a soft spot for typography and the open web.
+            abstract: {select: 'main > header p.text-lead'}
+            files:
+              media: 'main > header img'
+            content:
+              - {key: list, ctype: webcon_templates_posts, layout: 12, header_layout: 100, fields: {header: Essays by Samuel Okafor}}
+              - {key: more, ctype: webcon_templates_posts, layout: 182, header_layout: 2, fields: {header: Other contributors, pages: '7085'}}
+          - key: mira-iwasaki
+            route: /authors/mira-iwasaki/
+            title: Mira Iwasaki
+            slug: /contributors/mira-iwasaki
+            subtitle: Contributing photographer
+            description: Photographer and essayist based between Kyoto and Lisbon.
+            abstract: {select: 'main > header p.text-lead'}
+            files:
+              media: 'main > header img'
+            content:
+              - {key: list, ctype: webcon_templates_posts, layout: 12, header_layout: 100, fields: {header: Essays by Mira Iwasaki}}
+              - {key: more, ctype: webcon_templates_posts, layout: 182, header_layout: 2, fields: {header: Other contributors, pages: '7085'}}
+      # ------------------------------------------------------------------ About, Contact, credits
+      - key: about
+        route: /about/
+        uid: 7086
+        title: About
+        slug: /about
+        description: Quiet Pages is an independent, occasional and unsponsored magazine on writing, design, and the slow web.
+        content: [about, principles, team]
+      - key: contact
+        route: /contact/
+        uid: 7087
+        title: Contact
+        slug: /contact
+        navHide: true
+        description: Notes, corrections, pitches, or just a thought. Write to the editors of Quiet Pages.
+        content: [contact]
+      - key: credits
+        uid: 7088
+        title: Image credits
+        slug: /image-credits
+        navHide: true
+        description: Who made the photographs on this site and under which licence.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            fields:
+              eyebrow: About this site
+              header: Image credits
+              lead: The essays' covers are photographs from Unsplash, credited to their photographers. The misty landscape, the contributors' portraits and the pictures inside four essays were generated for this demo; the people are fictional.
+          - key: credits
+            ctype: textmedia
+            header_layout: 100
+            generate: imageCredits
+            fields:
+              header: Photo credits
+              imagecols: 3
+  - key: '404'
+    route: /404
+    uid: 7081
+    title: Page not found
+    slug: /404
+    navHide: true
+    backendLayout: WebconQuietPagesError
+    content: [not-found]
+  - key: data
+    uid: 7082
+    title: Data
+    slug: /data
+    doktype: 254
+    navHide: true
+    content:
+      # Never rendered on its own: the subscribe box and the contact page point at these forms.
+      - key: newsletter-form
+        ctype: form_formframework
+        header_layout: 100
+        fields:
+          header: Quiet Pages newsletter
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/QuietPages/newsletter.form.yaml'
+      - key: contact-form
+        ctype: form_formframework
+        header_layout: 100
+        fields:
+          header: Quiet Pages contact form
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/QuietPages/contact.form.yaml'
+      # Sections and tags of the essays (sys_category). A section page lists the essays whose
+      # category has the section page's title; the remaining categories are shown as tags.
+      - {key: cat-sections, table: sys_category, fields: {title: Sections, description: 'The five sections of the magazine. A category here must have the same title as its page under Sections.'}}
+      - {key: cat-essays, table: sys_category, fields: {title: Essays, parent: '{{record:data/cat-sections}}', description: 'Long-form arguments about writing, reading, and making things for the web.'}}
+      - {key: cat-design, table: sys_category, fields: {title: Design, parent: '{{record:data/cat-sections}}', description: 'Typography, interfaces, and the small decisions that make a page feel calm.'}}
+      - {key: cat-engineering, table: sys_category, fields: {title: Engineering, parent: '{{record:data/cat-sections}}', description: 'Building tools that get out of the way, written for people who ship.'}}
+      - {key: cat-field-notes, table: sys_category, fields: {title: Field Notes, parent: '{{record:data/cat-sections}}', description: 'Dispatches from walks, harbours, and the places where ideas start.'}}
+      - {key: cat-interviews, table: sys_category, fields: {title: Interviews, parent: '{{record:data/cat-sections}}', description: 'Conversations with people who make things slowly and with their hands.'}}
+      - {key: cat-tags, table: sys_category, fields: {title: Tags, description: 'Threads that run across sections.'}}
+      - {key: tag-writing, table: sys_category, fields: {title: Writing, parent: '{{record:data/cat-tags}}'}}
+      - {key: tag-typography, table: sys_category, fields: {title: Typography, parent: '{{record:data/cat-tags}}'}}
+      - {key: tag-minimalism, table: sys_category, fields: {title: Minimalism, parent: '{{record:data/cat-tags}}'}}
+      - {key: tag-tools, table: sys_category, fields: {title: Tools, parent: '{{record:data/cat-tags}}'}}
+      - {key: tag-travel, table: sys_category, fields: {title: Travel, parent: '{{record:data/cat-tags}}'}}
+      - {key: tag-process, table: sys_category, fields: {title: Process, parent: '{{record:data/cat-tags}}'}}
+      - {key: tag-web, table: sys_category, fields: {title: Web, parent: '{{record:data/cat-tags}}'}}
+      - {key: tag-books, table: sys_category, fields: {title: Books, parent: '{{record:data/cat-tags}}'}}

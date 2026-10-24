@@ -1,0 +1,40 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Title band of Fernlow's inner pages (the one-pager has none upstream; built from its own parts):
+    a paper sheet with a floating sun, the dotted label, a heavy display headline like "How it
+    works" with the hand-drawn underline, the lead in the statement face and the berry button; on
+    the right a photo in the arched frame of upstream's door picture with a butter tape caption,
+    or, without a photo, one of the four step-card drawings on its tilted card (art 1 – 4: the
+    speech bubble on berry, the two chairs on cream, the plant on fern, the path on butter);
+    below, a row of figures like the practice section's. Slots: eyebrow, heading (inline-editable headline), lead, actions, facts. The hero
+    archetype's "page" variant and the page templates (page title fallback) both use it.
+</f:comment>
+<f:argument name="id" type="string" />
+<f:argument name="sectionId" type="string" optional="{true}" default="" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="image" type="object" optional="{true}" />
+<f:argument name="caption" type="string" optional="{true}" default="" />
+<f:argument name="art" type="int" optional="{true}" default="1" />
+<f:variable name="eyebrowContent"><f:slot name="eyebrow" /></f:variable>
+<f:variable name="headingContent"><f:slot name="heading" /></f:variable>
+<f:variable name="leadContent"><f:slot name="lead" /></f:variable>
+<f:variable name="actionsContent"><f:slot name="actions" /></f:variable>
+<f:variable name="factsContent"><f:slot name="facts" /></f:variable>
+<fernlow:layout.sheet class="pg sheet{f:if(condition: image, then: ' pg--media', else: ' pg--art')}" tone="{tone}" id="{sectionId}" labelledby="{f:if(condition: '{level} == 100', then: '', else: id)}">
+    <fernlow:atom.shape name="s-sun" symbol="sun" />
+    <div class="pg-grid">
+        <div class="pg-text">
+            <f:if condition="{eyebrowContent -> f:format.trim()}"><p class="label">{eyebrowContent -> f:format.raw()}</p></f:if>
+            <fernlow:atom.heading level="{level}" id="{id}" class="pg-h">{headingContent -> f:format.raw()}</fernlow:atom.heading>
+            <f:if condition="{leadContent -> f:format.trim()}"><p class="pg-lead">{leadContent -> f:format.raw()}</p></f:if>
+            <f:if condition="{actionsContent -> f:format.trim()}"><div class="hero-btns">{actionsContent -> f:format.raw()}</div></f:if>
+        </div>
+        <f:if condition="{image}">
+            <f:then><fernlow:atom.photo image="{image}" class="ph pg-arch" priority="{true}" maxWidth="1200" sizes="(min-width: 961px) 32vw, 80vw"><f:if condition="{caption}"><figcaption class="pic-note">{caption}</figcaption></f:if></fernlow:atom.photo></f:then>
+            <f:else><div class="pg-art card c{art}" aria-hidden="true"><fernlow:atom.art name="step{art}" /></div></f:else>
+        </f:if>
+    </div>
+    <f:if condition="{factsContent -> f:format.trim()}">{factsContent -> f:format.raw()}</f:if>
+</fernlow:layout.sheet>
+</html>

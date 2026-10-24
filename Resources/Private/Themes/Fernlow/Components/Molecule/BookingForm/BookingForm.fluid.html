@@ -1,0 +1,17 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The booking form in its envelope (upstream div.envelope: a fern-green card tilted behind the
+    form, the butter stamp in the corner). form is the Form element (form_formframework) the
+    booking section points to (records); its raw row goes to lib.webconTemplatesForm, which reads
+    the definition from the row's FlexForm XML itself (Architecture.md §3: the Record API's
+    pi_flexform of a form element throws in the frontend, so it is never touched here). The
+    envelope preselects a topic from #topic=… (JS module "topic").
+</f:comment>
+<f:argument name="form" type="object" />
+<f:if condition="{form.recordType} == 'form_formframework'">
+<div class="envelope" data-tpl-topic="topic">
+    <span class="stamp" aria-hidden="true"><fernlow:atom.art name="stamp" /></span>
+    <f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" />
+</div>
+</f:if>
+</html>

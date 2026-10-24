@@ -1,0 +1,22 @@
+<f:comment>
+    Section wrapper of every Atelier Kō skin: upstream's section element with its own utility
+    classes (class), the element's tone (frame_class: tone-muted = the stone surface, the default
+    is the gallery-grey canvas), an id (TYPO3's c<uid>) or upstream's anchor (TYPO3's own #c<uid>
+    then sits on an empty .tpl-anchor inside), and an accessible name (labelledby = the heading's
+    id, or label for a section without a visible heading). tag = section | div. Every attribute
+    value is escaped (a component is public API).
+</f:comment>
+<f:argument name="class" type="string" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="anchor" type="string" optional="{true}" default="" />
+<f:argument name="labelledby" type="string" optional="{true}" default="" />
+<f:argument name="label" type="string" optional="{true}" default="" />
+<f:argument name="tag" type="string" optional="{true}" default="section" />
+<f:variable name="toneClass"><f:switch expression="{tone}"><f:case value="tone-muted"> ak-tone-muted</f:case><f:defaultCase></f:defaultCase></f:switch></f:variable>
+<f:variable name="sectionId" value="{f:if(condition: anchor, then: anchor, else: id)}" />
+<f:variable name="attributes">{f:if(condition: sectionId, then: ' id="{sectionId -> f:format.htmlspecialchars()}"')}{f:if(condition: labelledby, then: ' aria-labelledby="{labelledby -> f:format.htmlspecialchars()}"')}{f:if(condition: '!{labelledby} && {label}', then: ' aria-label="{label -> f:format.htmlspecialchars()}"')}</f:variable>
+<f:if condition="{tag} == 'div'">
+    <f:then><div class="{class}{toneClass}"{attributes -> f:format.raw()}><f:if condition="{anchor} && {id}"><span class="tpl-anchor" id="{id}"></span></f:if><f:slot /></div></f:then>
+    <f:else><section class="{class}{toneClass}"{attributes -> f:format.raw()}><f:if condition="{anchor} && {id}"><span class="tpl-anchor" id="{id}"></span></f:if><f:slot /></section></f:else>
+</f:if>

@@ -1,0 +1,41 @@
+<html xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Title band of Ombra's inner pages (the one-pager has none upstream; built from its own parts:
+    the 12-column section grid, the mono eyebrow in the kicker column, a display headline in the
+    hero's size with the ember accent, the lead in the offset text column and a hairline row of
+    facts like the reservation's service hours, under a faint ember glow at the top). An image,
+    when the band has one, stands framed on the right like the concept's raku bowl.
+    Slots: eyebrow, heading (inline-editable headline text), lead, actions, facts. The hero
+    archetype's "page" variant and the page templates (page title fallback) both use it.
+</f:comment>
+<f:argument name="id" type="string" />
+<f:argument name="sectionId" type="string" optional="{true}" default="" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="image" type="object" optional="{true}" />
+<f:argument name="caption" type="string" optional="{true}" default="" />
+<f:variable name="eyebrowContent"><f:slot name="eyebrow" /></f:variable>
+<f:variable name="headingContent"><f:slot name="heading" /></f:variable>
+<f:variable name="leadContent"><f:slot name="lead" /></f:variable>
+<f:variable name="actionsContent"><f:slot name="actions" /></f:variable>
+<f:variable name="factsContent"><f:slot name="facts" /></f:variable>
+<ombra:layout.section class="section page-band{f:if(condition: image, then: ' page-band--media')}" tone="{tone}" id="{sectionId}" labelledby="{f:if(condition: '{level} == 100', then: '', else: id)}">
+    <div class="container section-grid">
+        <div class="section-kicker"><f:if condition="{eyebrowContent -> f:format.trim()}"><ombra:atom.eyebrow reveal="{true}">{eyebrowContent -> f:format.raw()}</ombra:atom.eyebrow></f:if></div>
+        <ombra:atom.heading level="{level}" id="{id}" class="section-heading display page-title" reveal="{true}">{headingContent -> f:format.raw()}</ombra:atom.heading>
+        <f:if condition="{leadContent -> f:format.trim()} || {actionsContent -> f:format.trim()}">
+            <div class="text-block page-lead reveal reveal-delay-1" data-tpl-reveal>
+                <f:if condition="{leadContent -> f:format.trim()}"><p>{leadContent -> f:format.raw()}</p></f:if>
+                <f:if condition="{actionsContent -> f:format.trim()}"><div class="hero-actions">{actionsContent -> f:format.raw()}</div></f:if>
+            </div>
+        </f:if>
+        <f:if condition="{image}">
+            <figure class="figure-detail page-figure reveal" data-tpl-reveal>
+                <ombra:atom.frame image="{image}" aspect="aspect-4-5" maxWidth="1200" sizes="(min-width: 900px) 30vw, 92vw" />
+                <f:if condition="{caption}"><figcaption class="label-eyebrow">{caption}</figcaption></f:if>
+            </figure>
+        </f:if>
+        <f:if condition="{factsContent -> f:format.trim()}">{factsContent -> f:format.raw()}</f:if>
+    </div>
+</ombra:layout.section>
+</html>

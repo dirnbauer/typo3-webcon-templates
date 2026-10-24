@@ -1,0 +1,111 @@
+# ---------------------------------------------------------------------------
+# Template: Atelier Kō — TypoScript on top of the base set (webconsulting/webcon-templates).
+#
+# The base set derives every path from webconTemplates.theme.name (settings.yaml); the keys below
+# repeat those values for the parts Atelier Kō ships, so the theme reads on its own. Body tag
+# (data-tpl-template, data-tpl-modules) and robots come from the base set.
+#
+# Product data lives once, on each piece's page: its "product" hero (hero layout 13) holds the
+# name, price, category, photos and spec rows. The catalogue, the home page's chosen pieces, the
+# related pieces and the phone menu read it from there (`product` below).
+# ---------------------------------------------------------------------------
+
+page.10.paths.10 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/Templates/
+
+lib.contentElement {
+  templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/CoreContent/Templates/
+  partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/CoreContent/Partials/
+  layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/CoreContent/Layouts/
+}
+
+tt_content.webcon_templates_hero.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/hero/
+tt_content.webcon_templates_facts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/facts/
+tt_content.webcon_templates_posts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/posts/
+tt_content.webcon_templates_split.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/split/
+tt_content.webcon_templates_cards.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/cards/
+tt_content.webcon_templates_itemlist.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/itemlist/
+tt_content.webcon_templates_testimonials.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/testimonials/
+tt_content.webcon_templates_cta.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/cta/
+tt_content.webcon_templates_contact.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/contact/
+tt_content.webcon_templates_faq.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/faq/
+tt_content.webcon_templates_team.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/AtelierKo/ContentElements/team/
+
+# Titles as upstream writes them: "Arvid Chair — Atelier Kō".
+config.pageTitleFirst = 1
+config.pageTitleSeparator = —
+config.pageTitleSeparator.noTrimWrap = | | |
+
+# Favicon: upstream's "A" mark, as upstream ships it (an SVG that turns light in dark mode), inlined
+# as a data URI (no file, no asset row). Archivo's latin file is preloaded like upstream.
+page.headerData.7040 = TEXT
+page.headerData.7040.value = <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bfill:%23101010%7D@media (prefers-color-scheme:dark)%7Bpath%7Bfill:%23f4f4f2%7D%7D%3C/style%3E%3Cpath fill-rule='evenodd' d='M26.2 7H37.8L60 57H50.2L45.32 46H18.68L13.8 57H4L26.2 7ZM32 16L41.76 38H22.24L32 16Z'/%3E%3C/svg%3E">
+page.headerData.7041 = TEXT
+page.headerData.7041 {
+  data = path:EXT:webcon_templates/Resources/Public/Themes/AtelierKo/Fonts/archivo-latin-wght-normal.woff2
+  wrap = <link rel="preload" href="|" as="font" type="font/woff2" crossorigin>
+}
+
+# The footer lists the site's pages including "Image credits" (hidden from the header menu, shown
+# in the footer's bottom line) with their subpages: the catalogue's pieces (each with its product
+# element, for the category links), the studio's and the commissions page's own pages
+# (Organism/SiteFooter builds one column per footer page that has subpages).
+page.10.dataProcessing.20.includeNotInMenu = 1
+page.10.dataProcessing.20.levels = 2
+page.10.dataProcessing.20.expandAll = 1
+
+# A piece's "product" element: the page's first hero in the product variant (layout 13).
+lib.atelierkoProduct = database-query
+lib.atelierkoProduct {
+  table = tt_content
+  pidInList.field = uid
+  where = {#CType} = 'webcon_templates_hero' AND {#layout} = 13
+  orderBy = sorting
+  max = 1
+  as = product
+  dataProcessing.10 = record-transformation
+  dataProcessing.10.table = tt_content
+}
+
+# The footer's pieces carry their product element too (category links of the Catalogue column).
+page.10.dataProcessing.20.dataProcessing.20 < lib.atelierkoProduct
+
+# posts: every catalogue entry ({directory}: the subpages of the chosen page) carries its piece …
+tt_content.webcon_templates_posts.dataProcessing.20.dataProcessing.20 < lib.atelierkoProduct
+# … and so do the chosen pages themselves, in the editor's order ({picked}: home's three pieces).
+tt_content.webcon_templates_posts.dataProcessing.30 = menu
+tt_content.webcon_templates_posts.dataProcessing.30 {
+  if.isTrue.field = pages
+  special = list
+  special.value.field = pages
+  as = picked
+  titleField = nav_title // title
+  dataProcessing.10 = record-transformation
+  dataProcessing.10.table = pages
+  dataProcessing.20 < lib.atelierkoProduct
+}
+
+# The phone menu ends with the first piece of the catalogue (7043): "In the workshop — Oken Stool".
+page.10.dataProcessing.70 = menu
+page.10.dataProcessing.70 {
+  special = directory
+  special.value = 7043
+  maxItems = 1
+  as = menuPiece
+  titleField = nav_title // title
+  dataProcessing.10 = record-transformation
+  dataProcessing.10.table = pages
+  dataProcessing.20 < lib.atelierkoProduct
+}
+
+# The newsletter band above every footer: the newsletter element (cta, layout 12) of the data
+# folder (7042), so editors keep it in one place. Its skin renders the Form element it points to.
+lib.atelierkoNewsletter = CONTENT
+lib.atelierkoNewsletter {
+  table = tt_content
+  select {
+    pidInList = 7042
+    where = {#CType} = 'webcon_templates_cta' AND {#layout} = 12
+    orderBy = sorting
+    max = 1
+  }
+}

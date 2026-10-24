@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Text with its pictures set in the column like an article's figures: the picture at the text measure, the caption and credit in the mono line under it (media before the text when imageorient is "above").</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.imageorient} == 8 || {record.imageorient} == 9 || {record.imageorient} == 10">
+        <f:then>{record -> f:render.text(field: 'bodytext')}<f:render section="Figures" arguments="{record: record}" /></f:then>
+        <f:else><f:render section="Figures" arguments="{record: record}" />{record -> f:render.text(field: 'bodytext')}</f:else>
+    </f:if>
+</f:section>
+<f:section name="Figures">
+    <f:for each="{record.assets}" as="file">
+        <figure>
+            <halftone:atom.picture image="{file}" maxWidth="1400" sizes="(min-width: 768px) 42rem, 100vw" class="aspect-[3/2] w-full object-cover" />
+            <f:if condition="{file.description} || {file.title}"><figcaption><f:if condition="{file.description}"><span>{file.description} </span></f:if><f:if condition="{file.title}"><span class="opacity-80">{file.title}</span></f:if></figcaption></f:if>
+        </figure>
+    </f:for>
+</f:section>
+</html>

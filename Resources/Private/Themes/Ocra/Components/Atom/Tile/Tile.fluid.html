@@ -1,0 +1,9 @@
+<f:comment>
+    The big sand call-to-action tile of the hero (upstream a.big): the label rolls up on hover and
+    a copy rolls in from below (.roll; the copy is aria-hidden). In the Visual Editor only the
+    editable label is printed. The default slot is the label.
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="class" type="string" optional="{true}" default="big" />
+<f:variable name="label"><f:slot /></f:variable>
+<a class="{class}" href="{href}"><span class="roll"><span>{label -> f:format.raw()}</span><f:editMode><f:else><span aria-hidden="true">{label -> f:format.raw()}</span></f:else></f:editMode></span></a>

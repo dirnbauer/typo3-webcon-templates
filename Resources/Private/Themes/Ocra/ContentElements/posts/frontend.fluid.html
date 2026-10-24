@@ -1,0 +1,44 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "posts" archetype (upstream is a one-pager; built from its pieces). The pages
+    come from the element's "pages" field: their subpages ({directory}: the journal's articles, in
+    page order) or, when the chosen pages have none, the chosen pages themselves ({data.pages}: the
+    shop's shelves, related reading). Every entry is a Molecule/PageCard: the page's media, its
+    subtitle as the orange tag, author and date for articles, the title, the abstract and a quiet cue.
+    Variants (layout):
+    12 grid = the shop's shelves: upstream's centred section head ("The kiln" in size), then the
+       cards in a landscape frame, three a row (columns follow the number of pages, so no card
+       stands alone; a scroll-snap track on phones).
+    15 featured = the journal: the compact head, the newest article large (photo beside a sand box),
+       the others below in a row.
+    16 related = "Read next" and any other value: the compact head and a row of two or three cards.
+</f:comment>
+<f:variable name="entries" value="{f:if(condition: directory, then: directory, else: data.pages)}" />
+<f:variable name="count" value="{entries -> f:count()}" />
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="featured" value="{f:if(condition: '{data.layout} == 15', then: 1, else: 0)}" />
+<f:variable name="rest" value="{f:if(condition: featured, then: '{count - 1}', else: '{count}')}" />
+<f:variable name="cols"><f:switch expression="{rest}"><f:case value="1">1</f:case><f:case value="2">2</f:case><f:case value="4">2</f:case><f:case value="7">4</f:case><f:case value="8">4</f:case><f:defaultCase>3</f:defaultCase></f:switch></f:variable>
+<f:variable name="track" value="{f:if(condition: '{rest} > 2', then: 1, else: 0)}" />
+<f:variable name="regionAttributes"><f:if condition="{track}"> role="region" tabindex="0" aria-label="{f:translate(key: 'shop.track', domain: 'webcon_templates.themes.ocra', arguments: {title: '{data.header -> tpl:format.plain()}'}) -> f:format.htmlspecialchars()}"</f:if></f:variable>
+<f:variable name="cue"><f:if condition="{data.layout} == 12"><f:then>{f:translate(key: 'posts.more', domain: 'webcon_templates.themes.ocra')}</f:then><f:else>{f:translate(key: 'posts.read', domain: 'webcon_templates.themes.ocra')}</f:else></f:if></f:variable>
+<ocra:layout.section class="kiln tiles-wrap{f:if(condition: featured, then: ' tiles-wrap--journal')}" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}">
+    <f:if condition="{shown} || {data.lead}"><ocra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="{f:if(condition: '{data.layout} == 12', else: 'is-compact')}" /></f:if>
+    <f:if condition="{count}">
+        <f:if condition="{featured}">
+            <f:for each="{entries}" as="entry" iteration="i"><f:if condition="{i.isFirst}"><f:render section="Card" arguments="{entry: entry, data: data, i: i, lead: 1, cue: cue, fromDirectory: '{f:if(condition: directory, then: 1, else: 0)}'}" /></f:if></f:for>
+        </f:if>
+        <f:if condition="{rest} > 0">
+            <div class="shop tiles tiles--c{cols -> f:format.trim()} tiles--n{rest}{f:if(condition: track, then: ' tiles--track')}"{regionAttributes -> f:format.raw()}>
+                <f:for each="{entries}" as="entry" iteration="i"><f:if condition="!{featured} || !{i.isFirst}"><f:render section="Card" arguments="{entry: entry, data: data, i: i, lead: 0, cue: cue, fromDirectory: '{f:if(condition: directory, then: 1, else: 0)}'}" /></f:if></f:for>
+            </div>
+        </f:if>
+    </f:if>
+    <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="tiles-act"><ocra:atom.pill href="{f:uri.typolink(parameter: data.cta_link)}" class="pill--sand">{data -> f:render.text(field: 'cta_label')}</ocra:atom.pill></p></f:if>
+</ocra:layout.section>
+
+<f:section name="Card"><f:if condition="{fromDirectory} == 1">
+    <f:then><f:if condition="{entry.record}"><ocra:molecule.pageCard page="{entry.record}" href="{entry.link}" id="c{data.uid}-p{i.cycle}" lead="{lead}" level="{f:if(condition: '{data.header_layout} == 100', then: 2, else: 3)}" cue="{cue -> f:format.trim()}" /></f:if></f:then>
+    <f:else><ocra:molecule.pageCard page="{entry}" href="{f:uri.page(pageUid: entry.uid)}" id="c{data.uid}-p{i.cycle}" lead="{lead}" level="{f:if(condition: '{data.header_layout} == 100', then: 2, else: 3)}" cue="{cue -> f:format.trim()}" /></f:else>
+</f:if></f:section>
+</html>

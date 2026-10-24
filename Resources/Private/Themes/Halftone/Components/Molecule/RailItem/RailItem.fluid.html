@@ -1,0 +1,6 @@
+<f:comment>One headline with its date in the article rail's "More from <desk>" list (upstream Rail.astro).</f:comment>
+<f:argument name="record" type="object" />
+<li class="mt-4 first:mt-0">
+    <a class="font-ui hover:text-primary text-[0.9375rem] leading-tight font-bold no-underline" href="{f:uri.page(pageUid: record.uid)}">{record.title}</a>
+    <f:if condition="{record.systemProperties.publishAt}"><p class="text-muted mt-1 font-mono text-[0.625rem] uppercase">{record.systemProperties.publishAt -> f:format.date(format: 'F j, Y')}</p></f:if>
+</li>

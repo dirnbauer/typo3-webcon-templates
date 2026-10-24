@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "statement" archetype, variant 15 pillars (upstream section#approach):
+    the section head, then the numbered pillars (items: title in Instrument Serif, text) in two
+    columns around the square photo — the first half (rounded down) on the left above the dark
+    button, the rest on the right, counted on (start = half + 1; the counter is set in overrides.css, no inline
+    style).
+</f:comment>
+<f:variable name="count" value="{data.webcon_items -> f:count()}" />
+<f:variable name="left" value="0" />
+<f:for each="{data.webcon_items}" as="item" iteration="i"><f:if condition="{i.cycle} <= {count / 2}"><f:variable name="left" value="{i.cycle}" /></f:if></f:for>
+<f:variable name="image" value="" />
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="image" value="{file}" /></f:if></f:for>
+<yogafitness:layout.section class="section approach" tone="{data.frame_class}" id="c{data.uid}" anchor="approach" labelledby="c{data.uid}-h">
+    <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h" />
+    <div class="approach__grid">
+        <div>
+            <ol class="pillars">
+                <f:for each="{data.webcon_items}" as="item" iteration="i"><f:if condition="{i.cycle} <= {left}"><f:render section="Pillar" arguments="{item: item}" /></f:if></f:for>
+            </ol>
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--dark approach__cta" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if>
+        </div>
+        <div class="approach__media"><f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="900" sizes="(min-width: 980px) 38vw, (min-width: 720px) 46vw, 92vw" /></f:if></div>
+        <f:if condition="{count} > {left}">
+            <ol class="pillars pillars--right" start="{left + 1}">
+                <f:for each="{data.webcon_items}" as="item" iteration="i"><f:if condition="{i.cycle} > {left}"><f:render section="Pillar" arguments="{item: item}" /></f:if></f:for>
+            </ol>
+        </f:if>
+    </div>
+</yogafitness:layout.section>
+<f:section name="Pillar"><li><h3>{item -> f:render.text(field: 'title')}</h3><f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if></li></f:section>
+</html>

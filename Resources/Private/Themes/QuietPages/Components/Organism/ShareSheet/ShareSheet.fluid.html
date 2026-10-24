@@ -1,0 +1,38 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's share sheet (dialog.sheet): seven share links in their brand colours, "More" (the
+    device's own share sheet, JS module "share", hidden where it does not exist) and the page link
+    with a copy button (JS module "copy"). The essay's Share buttons open it through the shared
+    "menu" module (data-tpl-menu-open="share-sheet"); a click on a link or the backdrop closes it.
+    url is the absolute page URL, title the essay title; the links carry nothing else.
+</f:comment>
+<f:argument name="url" type="string" />
+<f:argument name="title" type="string" />
+<f:variable name="u" value="{url -> f:format.urlencode()}" />
+<f:variable name="t" value="{title -> f:format.urlencode()}" />
+<dialog class="sheet" id="share-sheet" aria-labelledby="share-title" data-tpl-sheet>
+    <div class="sheet-panel" data-tpl-sheet>
+        <div class="flex items-center justify-between gap-4">
+            <h2 id="share-title" class="serif text-2xl">{f:translate(key: 'article.shareEssay', domain: 'webcon_templates.themes.quiet_pages')}</h2>
+            <button type="button" class="icon-btn bg-sunken" aria-label="{f:translate(key: 'share.close', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-menu-close data-tpl-sheet><quietpages:atom.icon name="x" class="size-4" /></button>
+        </div>
+        <ul class="sheet-targets mt-7" data-tpl-sheet>
+            <li data-tpl-sheet><a class="sheet-target sheet-target--x" href="https://x.com/intent/post?text={t}&amp;url={u}" target="_blank" rel="noopener noreferrer" data-tpl-sheet><span class="sheet-icon" data-tpl-sheet><quietpages:atom.icon name="twitter-x" class="size-5" /></span><span class="text-sm">X</span></a></li>
+            <li data-tpl-sheet><a class="sheet-target sheet-target--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener noreferrer" data-tpl-sheet><span class="sheet-icon" data-tpl-sheet><quietpages:atom.icon name="linkedin" class="size-5" /></span><span class="text-sm">LinkedIn</span></a></li>
+            <li data-tpl-sheet><a class="sheet-target sheet-target--facebook" href="https://www.facebook.com/sharer/sharer.php?u={u}" target="_blank" rel="noopener noreferrer" data-tpl-sheet><span class="sheet-icon" data-tpl-sheet><quietpages:atom.icon name="facebook" class="size-5" /></span><span class="text-sm">Facebook</span></a></li>
+            <li data-tpl-sheet><a class="sheet-target sheet-target--email" href="mailto:?subject={t}&amp;body={u}" data-tpl-sheet><span class="sheet-icon" data-tpl-sheet><quietpages:atom.icon name="envelope" class="size-5" /></span><span class="text-sm">{f:translate(key: 'share.email', domain: 'webcon_templates.themes.quiet_pages')}</span></a></li>
+            <li data-tpl-sheet><a class="sheet-target sheet-target--whatsapp" href="https://api.whatsapp.com/send?text={t}%20{u}" target="_blank" rel="noopener noreferrer" data-tpl-sheet><span class="sheet-icon" data-tpl-sheet><quietpages:atom.icon name="whatsapp" class="size-5" /></span><span class="text-sm">WhatsApp</span></a></li>
+            <li data-tpl-sheet><a class="sheet-target sheet-target--telegram" href="https://t.me/share/url?url={u}&amp;text={t}" target="_blank" rel="noopener noreferrer" data-tpl-sheet><span class="sheet-icon" data-tpl-sheet><quietpages:atom.icon name="telegram" class="size-5" /></span><span class="text-sm">Telegram</span></a></li>
+            <li data-tpl-sheet><a class="sheet-target sheet-target--threads" href="https://www.threads.net/intent/post?text={t}%20{u}" target="_blank" rel="noopener noreferrer" data-tpl-sheet><span class="sheet-icon" data-tpl-sheet><quietpages:atom.icon name="threads" class="size-5" /></span><span class="text-sm">Threads</span></a></li>
+            <li data-tpl-sheet><button type="button" class="sheet-target sheet-target-quiet" data-tpl-share data-tpl-share-title="{title}" data-tpl-share-url="{url}" data-tpl-copy-done="{f:translate(key: 'share.copied', domain: 'webcon_templates.themes.quiet_pages')}" hidden data-tpl-sheet><span class="sheet-icon" data-tpl-sheet><quietpages:atom.icon name="three-dots" class="size-5" /></span><span class="text-sm">{f:translate(key: 'share.more', domain: 'webcon_templates.themes.quiet_pages')}</span></button></li>
+        </ul>
+        <div class="mt-8">
+            <label for="share-url" class="text-sm text-muted">{f:translate(key: 'share.link', domain: 'webcon_templates.themes.quiet_pages')}</label>
+            <div class="mt-2 flex items-center gap-2 rounded-full bg-sunken p-1.5 pl-4">
+                <input id="share-url" class="min-w-0 flex-1 bg-transparent font-mono text-[0.8rem] text-muted outline-none" type="text" readonly value="{url}">
+                <button type="button" class="btn btn-primary btn-sm" data-tpl-copy="{url}" data-tpl-copy-done="{f:translate(key: 'share.copied', domain: 'webcon_templates.themes.quiet_pages')}" hidden><quietpages:atom.icon name="copy" class="size-4" /><span data-tpl-copy-label aria-live="polite">{f:translate(key: 'share.copy', domain: 'webcon_templates.themes.quiet_pages')}</span></button>
+            </div>
+        </div>
+    </div>
+</dialog>
+</html>

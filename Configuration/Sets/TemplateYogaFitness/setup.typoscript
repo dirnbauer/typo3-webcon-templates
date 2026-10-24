@@ -1,0 +1,87 @@
+# ---------------------------------------------------------------------------
+# Template: Yoga Fitness — TypoScript on top of the base set (webconsulting/webcon-templates).
+#
+# The base set derives every path from webconTemplates.theme.name (settings.yaml); the keys
+# below repeat those values for the parts Yoga Fitness ships, so the theme reads on its own:
+#   PAGEVIEW paths.10                     Resources/Private/Themes/YogaFitness/Templates/
+#   lib.contentElement .30                Resources/Private/Themes/YogaFitness/CoreContent/
+#   tt_content.webcon_templates_<x> .30   Resources/Private/Themes/YogaFitness/ContentElements/<x>/
+# Body tag (data-tpl-template, data-tpl-modules) and robots come from the base set.
+# ---------------------------------------------------------------------------
+
+page.10.paths.10 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/Templates/
+
+lib.contentElement {
+  templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/CoreContent/Templates/
+  partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/CoreContent/Partials/
+  layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/CoreContent/Layouts/
+}
+
+tt_content.webcon_templates_hero.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/hero/
+tt_content.webcon_templates_statement.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/statement/
+tt_content.webcon_templates_cards.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/cards/
+tt_content.webcon_templates_tabs.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/tabs/
+tt_content.webcon_templates_team.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/team/
+tt_content.webcon_templates_pricing.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/pricing/
+tt_content.webcon_templates_testimonials.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/testimonials/
+tt_content.webcon_templates_gallery.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/gallery/
+tt_content.webcon_templates_faq.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/faq/
+tt_content.webcon_templates_posts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/posts/
+tt_content.webcon_templates_cta.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/cta/
+tt_content.webcon_templates_contact.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/YogaFitness/ContentElements/contact/
+
+# Upstream's theme colour (the warm mist of the page bands).
+page.meta.theme-color = #F5F4F1
+
+# Favicon: upstream's six-petal flower (favicon.svg, ink on light, mist on dark), inlined as an
+# SVG data URI as upstream ships it once (no file, no asset row).
+page.headerData.7090 = TEXT
+page.headerData.7090.value = <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cstyle%3Eg%7Bfill:%231C1B19%7D@media (prefers-color-scheme:dark)%7Bg%7Bfill:%23F5F4F1%7D%7D%3C/style%3E%3Cg%3E%3Cellipse cx='20' cy='9.5' rx='3.6' ry='9.5'/%3E%3Cellipse cx='20' cy='9.5' rx='3.6' ry='9.5' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='9.5' rx='3.6' ry='9.5' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='9.5' rx='3.6' ry='9.5' transform='rotate(180 20 20)'/%3E%3Cellipse cx='20' cy='9.5' rx='3.6' ry='9.5' transform='rotate(240 20 20)'/%3E%3Cellipse cx='20' cy='9.5' rx='3.6' ry='9.5' transform='rotate(300 20 20)'/%3E%3C/g%3E%3C/svg%3E">
+
+# The footer's Studio column (navigation.footerPages) lists About and FAQ, two link pages hidden
+# from the header menu (they point at home's #approach and #faq, as upstream's footer does).
+page.10.dataProcessing.20.includeNotInMenu = 1
+
+page.10.dataProcessing {
+  # Footer "Classes" column: the first five class cards of the home page (the cards element with
+  # the classes variant on the root page), each to its link, as upstream lists five of its six
+  # classes. Editors change the column by editing the class cards.
+  7090 = database-query
+  7090 {
+    table = webcon_templates_item
+    pidInList = 7090
+    where = tablenames = 'tt_content' AND fieldname = 'webcon_items' AND foreign_table_parent_uid IN (SELECT c.uid FROM tt_content c WHERE c.pid = 7090 AND c.CType = 'webcon_templates_cards' AND c.layout = 16 AND c.deleted = 0 AND c.hidden = 0)
+    orderBy = sorting
+    max = 5
+    as = yogaClasses
+  }
+
+  # Footer bottom row: the site's pages hidden from the menu that are real pages (Image credits);
+  # the 404 page and the data folder stay out, link pages (About, FAQ) are filtered in the footer.
+  7091 = menu
+  7091 {
+    special = directory
+    special.value = 7090
+    includeNotInMenu = 1
+    excludeUidList = 7091,7092
+    as = rootPages
+    titleField = nav_title // title
+  }
+}
+
+# Data the skins need besides the record: the page band prints the breadcrumbs (rootline), the
+# closing band, the contact section and the gallery read the studio's contact details, opening
+# hours and social links from the site settings.
+tt_content.webcon_templates_hero.dataProcessing.7090 = menu
+tt_content.webcon_templates_hero.dataProcessing.7090 {
+  special = rootline
+  special.range = 0|-1
+  as = breadcrumb
+  titleField = nav_title // title
+}
+tt_content.webcon_templates_cta.dataProcessing.7090 = site
+tt_content.webcon_templates_cta.dataProcessing.7090.as = site
+tt_content.webcon_templates_contact.dataProcessing.7090 = site
+tt_content.webcon_templates_contact.dataProcessing.7090.as = site
+tt_content.webcon_templates_gallery.dataProcessing.7090 = site
+tt_content.webcon_templates_gallery.dataProcessing.7090.as = site

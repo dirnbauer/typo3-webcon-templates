@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Images as Parley shows screens: the wide rounded screen under a page title (upstream .wfhero /
+    .wdshot), an inline picture inside a blog post (.article__inline), muted captions.
+</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:for each="{record.image}" as="file">
+        <figure class="pimage">
+            <parley:atom.picture image="{file}" maxWidth="2400" sizes="(min-width: 1280px) 1240px, 96vw" />
+            <f:if condition="{file.description}"><figcaption class="pimage__caption">{file.description}</figcaption></f:if>
+        </figure>
+    </f:for>
+</f:section>
+</html>

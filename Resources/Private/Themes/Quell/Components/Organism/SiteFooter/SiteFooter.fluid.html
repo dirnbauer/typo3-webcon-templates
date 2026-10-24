@@ -1,0 +1,28 @@
+<f:comment>
+    Quell's footer (upstream footer.foot): the studio's motto as a large line (site setting
+    brand.description), the credits row (fictional-studio note with the year, the site's footer
+    pages, the lab operator's real legal pages, cross-site, contract §2) and the name once more
+    across the whole width, filled with a photo (background-clip: text; the photo drifts as the
+    footer scrolls in, CSS scroll-driven). The giant name is decoration (aria-hidden).
+    On home the footer is a full screen tall, as upstream. inner = an inner page, which already
+    ends with its own closing band: the motto is left out and the footer is only as tall as the
+    credits and the name (no screen of empty night after the last word).
+</f:comment>
+<f:argument name="brand" type="array" />
+<f:argument name="footerMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="legalMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="inner" type="bool" optional="{true}" default="{false}" />
+<f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+<footer class="foot{f:if(condition: inner, then: ' foot--inner')}">
+    <f:if condition="{brand.description} && !{inner}"><p class="big" data-tpl-reveal data-tpl-lines>{brand.description}</p></f:if>
+    <div class="foot-end">
+        <div class="credits">
+            <p>{f:translate(key: 'footer.copyright', domain: 'webcon_templates.themes.quell', arguments: {siteName: brand.name, year: year})}</p>
+            <f:if condition="{footerMenu}"><nav aria-label="{f:translate(key: 'footer.navigation', domain: 'webcon_templates.themes.quell')}"><f:for each="{footerMenu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a>
+            </f:for></nav></f:if>
+            <f:if condition="{legalMenu}"><nav aria-label="{f:translate(key: 'footer.legal', domain: 'webcon_templates.themes.quell')}"><f:for each="{legalMenu}" as="item"><a href="{item.link}">{item.title}</a>
+            </f:for></nav></f:if>
+        </div>
+        <p class="giant" aria-hidden="true"><span>{brand.name}</span></p>
+    </div>
+</footer>

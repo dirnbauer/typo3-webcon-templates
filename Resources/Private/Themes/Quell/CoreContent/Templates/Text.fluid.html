@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Rich text in the wide column; h3 + paragraphs become ruled notes (a small title beside a large paragraph, overrides.css).</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.bodytext}"><div class="essay-body">{record -> f:render.text(field: 'bodytext')}</div></f:if>
+</f:section>
+</html>

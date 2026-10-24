@@ -1,0 +1,10 @@
+<f:comment>
+    The section an essay belongs to: of the essay's categories, the one whose title is the title of
+    a page below Sections (the sections menu). as = "link" prints upstream's meta link (class),
+    "title" the plain title, "slug" the filter key ("Field Notes" → field-notes).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="sections" type="array" optional="{true}" default="{}" />
+<f:argument name="as" type="string" optional="{true}" default="link" />
+<f:argument name="class" type="string" optional="{true}" default="relative z-10" />
+<f:for each="{record.categories}" as="category"><f:for each="{sections}" as="section"><f:if condition="{section.data.title} == {category.title}"><f:switch expression="{as}"><f:case value="title">{section.data.title}</f:case><f:case value="slug">{section.data.title -> f:format.case(mode: 'lower') -> f:replace(search: ' ', replace: '-')}</f:case><f:defaultCase><a href="{section.link}" class="{class}">{section.title}</a></f:defaultCase></f:switch></f:if></f:for></f:for>

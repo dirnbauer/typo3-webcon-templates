@@ -1,0 +1,8 @@
+<f:comment>
+    The pause switch of a moving row (WCAG 2.2.2, Pause, Stop, Hide): a checkbox drawn as a small round
+    pause / play button. CSS does the pausing (the section pauses its animation with :has(:checked)),
+    so it works without JS; hidden under reduced motion, where nothing moves. label names what it
+    pauses (theme XLIFF), read with the checkbox state ("Pause the reviews, checkbox, checked").
+</f:comment>
+<f:argument name="label" type="string" />
+<label class="mpause"><input class="mpause__input visually-hidden" type="checkbox"><span class="mpause__icon" aria-hidden="true"></span><span class="visually-hidden">{label}</span></label>

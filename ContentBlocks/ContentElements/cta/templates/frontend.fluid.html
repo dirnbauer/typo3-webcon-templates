@@ -18,6 +18,10 @@
             <f:image image="{file}" maxWidth="1600" loading="lazy" class="tpl-ce__image"/>
         </figure>
     </f:for>
+    <f:if condition="{data.images}">
+        <p class="tpl-ce__faces"><f:for each="{data.images}" as="file"><f:image image="{file}" maxWidth="160" loading="lazy" class="tpl-ce__face"/></f:for></p>
+    </f:if>
+    <f:if condition="{data.note}"><p class="tpl-ce__note">{data -> f:render.text(field: 'note')}</p></f:if>
     <f:if condition="{data.webcon_items}">
         <ul class="tpl-ce__items" role="list">
             <f:for each="{data.webcon_items}" as="item">

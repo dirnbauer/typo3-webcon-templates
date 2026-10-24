@@ -1,0 +1,22 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The quiet last cell of a desk block on the cover: the way on to the whole desk ("All 5 Ports
+    stories"), set like a story card so the row stays even, with a paper-grey panel carrying the
+    desk's name where a card has its photograph, and the desk's standing line (its description) as
+    the deck. The panel is decorative and its link hidden: the headline link carries the desk.
+</f:comment>
+<f:argument name="title" type="string" />
+<f:argument name="href" type="string" />
+<f:argument name="count" type="int" optional="{true}" default="0" />
+<f:argument name="line" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<article class="ht-desktile">
+    <a class="ht-desktile__panel bg-surface flex aspect-[3/2] w-full items-end p-5 no-underline" href="{href}" tabindex="-1" aria-hidden="true">
+        <span class="ht-desktile__name font-ui leading-[0.8] font-black tracking-[-0.045em]">{title}</span>
+    </a>
+    <div class="mt-3">
+        <halftone:atom.heading level="{level}" class="font-ui text-xl leading-tight font-bold tracking-tight"><a class="hover:text-primary no-underline" href="{href}">{f:translate(key: 'posts.allStories', domain: 'webcon_templates.themes.halftone', arguments: {count: count, desk: title})}<span class="text-primary" aria-hidden="true"> →</span></a></halftone:atom.heading>
+        <f:if condition="{line}"><p class="mt-2 max-w-[52ch] text-[0.9375rem] leading-relaxed">{line}</p></f:if>
+    </div>
+</article>
+</html>

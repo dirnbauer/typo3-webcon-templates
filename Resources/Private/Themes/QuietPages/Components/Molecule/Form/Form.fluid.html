@@ -1,0 +1,12 @@
+<f:comment>
+    Renders an EXT:form element inside a (cached) skin through lib.webconTemplatesForm
+    (Architecture.md §3, forms decision: never formvh:render in a skin). form is the Form element
+    (form_formframework) the subscribe box or the contact section points to (records); its raw row
+    goes to the plugin, which reads the definition from the row's FlexForm XML itself (the Record
+    API's resolved pi_flexform of a form element cannot be instantiated in the frontend).
+</f:comment>
+<f:argument name="form" type="object" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:if condition="{form.recordType} == 'form_formframework'">
+<div{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"') -> f:format.raw()}><f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" /></div>
+</f:if>

@@ -2,17 +2,38 @@
 <f:comment>
     Odera skin of the "faq" archetype, variant 10 list (upstream section.faq): heading column and
     the list of native details elements with the plus/minus mark. Answers read without JS.
+    Questions with a group (item "category", in order) get a small topic heading (h3) wherever the
+    group changes, and the heading column lists the topics as in-page links and stays in view while
+    the list scrolls (the full FAQ page). Without groups it is upstream's plain list.
 </f:comment>
-<odera:layout.section class="faq" tone="{data.frame_class}" id="c{data.uid}" anchor="faq" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
-    <div>
+<f:variable name="grouped" value="0" />
+<f:for each="{data.webcon_items}" as="question"><f:if condition="{question.category}"><f:variable name="grouped" value="1" /></f:if></f:for>
+<odera:layout.section class="faq{f:if(condition: '{grouped} == 1', then: ' faq--groups')}" tone="{data.frame_class}" id="c{data.uid}" anchor="faq" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div class="faq-side">
         <f:if condition="{data.eyebrow}"><odera:atom.dot>{data -> f:render.text(field: 'eyebrow')}</odera:atom.dot></f:if>
         <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" mode="lines" class="h2 lines" reveal="{true}" />
         <f:if condition="{data.lead}"><p class="faq-lead muted">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{grouped} == 1">
+            <nav class="faq-idx" aria-labelledby="c{data.uid}-idx">
+                <p class="lbl muted" id="c{data.uid}-idx">{f:translate(key: 'faq.topics', domain: 'webcon_templates.themes.odera')}</p>
+                <ul>
+                    <f:variable name="previous" value="" />
+                    <f:variable name="group" value="0" />
+                    <f:for each="{data.webcon_items}" as="question"><f:if condition="{question.category} && {question.category} != {previous}"><f:variable name="group" value="{group + 1}" /><li><a href="#c{data.uid}-g{group}">{question.category}</a></li></f:if><f:variable name="previous" value="{question.category}" /></f:for>
+                </ul>
+            </nav>
+        </f:if>
         <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="faq-act"><odera:atom.slant href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</odera:atom.slant></p></f:if>
     </div>
     <f:if condition="{data.webcon_items}">
         <div class="faq-list">
-            <f:for each="{data.webcon_items}" as="question"><details><summary>{question -> f:render.text(field: 'title')}<i aria-hidden="true"></i></summary>{question -> f:render.text(field: 'content')}</details></f:for>
+            <f:variable name="previous" value="" />
+            <f:variable name="group" value="0" />
+            <f:for each="{data.webcon_items}" as="question">
+                <f:if condition="{question.category} && {question.category} != {previous}"><f:variable name="group" value="{group + 1}" /><h3 class="faq-grp lbl" id="c{data.uid}-g{group}">{question -> f:render.text(field: 'category')}</h3></f:if>
+                <f:variable name="previous" value="{question.category}" />
+                <details><summary>{question -> f:render.text(field: 'title')}<i aria-hidden="true"></i></summary>{question -> f:render.text(field: 'content')}</details>
+            </f:for>
         </div>
     </f:if>
 </odera:layout.section>

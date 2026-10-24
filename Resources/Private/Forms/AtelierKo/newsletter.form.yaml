@@ -1,0 +1,57 @@
+# Atelier Kō's newsletter band (upstream: footer section "New pieces, one email at a time", a
+# JS-only form). The band is a "cta" element (newsletter) in the site's data folder that points at
+# this form's Form element; the theme layout prints it above every footer. Core honeypot on, one
+# Confirmation finisher, nothing mailed or stored (Resources/Private/Forms/_shared/README.md).
+identifier: atelierkoNewsletter
+label: 'Atelier Kō: newsletter'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Notify me'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'We will write when a new piece leaves the workshop. This is a demo site, so your address was not stored.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/AtelierKo/Form/Templates/Finishers/NewsletterConfirmation/'
+renderables:
+  -
+    identifier: subscribe
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: email
+        type: Email
+        label: 'Email address'
+        properties:
+          containerClassAttribute: 'newsletter-field'
+          # Visible above the field (a placeholder is no label: it vanishes as the visitor types).
+          labelClassAttribute: 'field-label ak-newsletter-label'
+          elementClassAttribute: ''
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            maxlength: 160
+            placeholder: 'email@example.com'
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: 'ak-note'
+          text: 'A demo: nothing is sent or stored.'

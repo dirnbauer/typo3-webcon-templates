@@ -1,0 +1,153 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "posts" archetype: pieces of the catalogue as upstream's product cards
+    (Molecule/ProductCard). Every card reads the piece from its page's "product" hero (theme
+    TypoScript: {directory} = the subpages of the chosen page, {picked} = the chosen pages
+    themselves, each entry with {entry.product}). Variants (layout):
+    12 grid     = home's "A few pieces, close to ready": the chosen pages (pages), numbered 01–03,
+                  under a self-drawing rule, with the "All six pieces" link (cta);
+    16 related  = a piece's "Pieces that sit well together": pages = the catalogue page; its other
+                  pieces, the same category (caption) first, three at most — upstream's rule;
+    17 listings = the catalogue: every piece of the chosen page with category and material chips
+                  (from the pieces themselves: caption, first spec row), the price sort, a live count
+                  and an empty state (theme module AtelierKo/catalogue + shared "sort"; #category=…
+                  / #material=… preselect a chip). Without JS the controls stay hidden and every
+                  piece is listed.
+    15 journal  = the journal page: its notes (pages = the journal; Molecule/JournalCard from each
+                  page's properties), the latest one large beside its text, the others below in two
+                  columns (three when they divide by three);
+    11 more     = "More from the journal" at the end of a note: the journal's other notes as rows
+                  (pages = the journal; the note the element sits on is left out, three at most).
+    Below 768 px the picks, the related pieces and the journal's columns are a scroll-snap track
+    (cards at 80 % with a peek of the next one, a focusable region with its own name); the
+    catalogue and the rows stay lists.
+</f:comment>
+<f:variable name="hasHeader" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:switch expression="{data.layout}">
+    <f:case value="16"><f:render section="Related" arguments="{data: data, directory: directory, picked: picked, hasHeader: hasHeader}" /></f:case>
+    <f:case value="17"><f:render section="Listing" arguments="{data: data, directory: directory, hasHeader: hasHeader}" /></f:case>
+    <f:case value="15"><f:render section="Journal" arguments="{data: data, directory: directory, picked: picked, hasHeader: hasHeader}" /></f:case>
+    <f:case value="11"><f:render section="More" arguments="{data: data, directory: directory, picked: picked, hasHeader: hasHeader}" /></f:case>
+    <f:defaultCase><f:render section="Grid" arguments="{data: data, directory: directory, picked: picked, hasHeader: hasHeader}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Grid">
+<f:variable name="entries" value="{f:if(condition: picked, then: picked, else: directory)}" />
+<atelierko:layout.section class="ak-posts shell mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
+    <div class="rule" data-tpl-reveal="line"></div>
+    <div class="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4" data-tpl-reveal>
+        <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 max-w-[14ch]" />
+        <f:render section="MoreLink" arguments="{data: data}" />
+    </div>
+    <div class="ak-cards ak-track mt-12 md:mt-14 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-14" tabindex="0" role="region" aria-label="{f:translate(key: 'track.pieces', domain: 'webcon_templates.themes.atelier_ko')}">
+        <f:for each="{entries}" as="entry" iteration="i"><atelierko:molecule.productCard entry="{entry}" index="{i.cycle}" level="{f:if(condition: hasHeader, then: 3, else: 2)}" /></f:for>
+    </div>
+</atelierko:layout.section>
+</f:section>
+
+<f:section name="Related">
+<f:variable name="current" value="" />
+<f:for each="{directory}" as="entry"><f:if condition="{entry.data.uid} == {data.pid}"><f:variable name="current" value="{entry.product.0.record.caption}" /></f:if></f:for>
+<atelierko:layout.section class="ak-posts shell mt-32 md:mt-44" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-line pt-8" data-tpl-reveal>
+        <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 max-w-[16ch]" />
+        <f:render section="MoreLink" arguments="{data: data}" />
+    </div>
+    <div class="ak-cards ak-track mt-12 md:mt-14 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-14" tabindex="0" role="region" aria-label="{f:translate(key: 'track.pieces', domain: 'webcon_templates.themes.atelier_ko')}">
+        <f:if condition="{directory}">
+            <f:then>
+                <f:variable name="shown" value="0" />
+                <f:for each="{directory}" as="entry"><f:if condition="{shown} < 3 && {entry.data.uid} != {data.pid} && {entry.product.0.record.caption} == {current}"><f:variable name="shown" value="{shown + 1}" /><atelierko:molecule.productCard entry="{entry}" level="{f:if(condition: hasHeader, then: 3, else: 2)}" /></f:if></f:for>
+                <f:for each="{directory}" as="entry"><f:if condition="{shown} < 3 && {entry.data.uid} != {data.pid} && {entry.product.0.record.caption} != {current}"><f:variable name="shown" value="{shown + 1}" /><atelierko:molecule.productCard entry="{entry}" level="{f:if(condition: hasHeader, then: 3, else: 2)}" /></f:if></f:for>
+            </f:then>
+            <f:else>
+                <f:for each="{picked}" as="entry"><f:if condition="{entry.data.uid} != {data.pid}"><atelierko:molecule.productCard entry="{entry}" level="{f:if(condition: hasHeader, then: 3, else: 2)}" /></f:if></f:for>
+            </f:else>
+        </f:if>
+    </div>
+</atelierko:layout.section>
+</f:section>
+
+<f:section name="Listing">
+<f:variable name="domain" value="webcon_templates.themes.atelier_ko" />
+<f:variable name="total" value="{directory -> f:count()}" />
+<f:variable name="padded" value="{f:format.printf(value: '%02d', arguments: {0: total})}" />
+<atelierko:layout.section tag="div" class="ak-listing shell pb-32" tone="{data.frame_class}" id="c{data.uid}">
+    <f:if condition="{hasHeader}"><atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 mb-10" /></f:if>
+    <div data-tpl-filter data-tpl-catalogue>
+        <section class="border-t border-line pb-10 pt-7" aria-label="{f:translate(key: 'catalogue.filters', domain: domain)}" data-tpl-filter-controls hidden>
+            <div class="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
+                <div class="space-y-5">
+                    <div data-tpl-catalogue-group="category">
+                        <p class="label mb-2.5" id="c{data.uid}-category">{f:translate(key: 'catalogue.category', domain: domain)}</p>
+                        <div class="flex flex-wrap items-center gap-2" role="group" aria-labelledby="c{data.uid}-category">
+                            <button class="chip" type="button" data-tpl-catalogue-chip="" aria-pressed="true">{f:translate(key: 'catalogue.allCategories', domain: domain)}</button>
+                            <f:groupedFor each="{directory}" as="pieces" groupBy="product.0.record.caption" groupKey="value"><f:if condition="{value}"><button class="chip" type="button" data-tpl-catalogue-chip="{value}" aria-pressed="false">{value}</button></f:if></f:groupedFor>
+                        </div>
+                    </div>
+                    <div data-tpl-catalogue-group="material">
+                        <p class="label mb-2.5" id="c{data.uid}-material">{f:translate(key: 'catalogue.material', domain: domain)}</p>
+                        <div class="flex flex-wrap items-center gap-2" role="group" aria-labelledby="c{data.uid}-material">
+                            <button class="chip" type="button" data-tpl-catalogue-chip="" aria-pressed="true">{f:translate(key: 'catalogue.allMaterials', domain: domain)}</button>
+                            <f:groupedFor each="{directory}" as="pieces" groupBy="product.0.record.webcon_facts.0.value" groupKey="value"><f:if condition="{value}"><button class="chip" type="button" data-tpl-catalogue-chip="{value}" aria-pressed="false">{value}</button></f:if></f:groupedFor>
+                        </div>
+                    </div>
+                </div>
+                <div class="shrink-0">
+                    <label class="label mb-2.5 block" for="c{data.uid}-sort">{f:translate(key: 'catalogue.sort', domain: domain)}</label>
+                    <select id="c{data.uid}-sort" class="field mono w-full text-[0.8125rem] lg:w-52" data-tpl-sort>
+                        <option value="">{f:translate(key: 'catalogue.sortFeatured', domain: domain)}</option>
+                        <option value="price">{f:translate(key: 'catalogue.sortAsc', domain: domain)}</option>
+                        <option value="-price">{f:translate(key: 'catalogue.sortDesc', domain: domain)}</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+        <p class="mono border-t border-line py-4 text-[0.6875rem] uppercase tracking-[0.05em] text-muted" aria-live="polite" data-tpl-filter-count data-tpl-filter-pattern="{f:translate(key: 'catalogue.count', domain: domain)}">{f:translate(key: 'catalogue.count', domain: domain, arguments: {shown: padded, count: total})}</p>
+        <p class="type-h3 py-32 text-center text-muted" data-tpl-filter-empty hidden>{f:translate(key: 'catalogue.empty', domain: domain)}</p>
+        <ul class="ak-cards grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3" role="list">
+            <f:for each="{directory}" as="entry" iteration="i">
+                <f:variable name="product" value="{entry.product.0.record}" />
+                <f:variable name="price" value="{product.badge_text -> f:replace(search: {0: '$', 1: ',', 2: '€', 3: ' '}, replace: {0: '', 1: '', 2: '', 3: ''})}" />
+                <li data-tpl-filter-item data-tpl-catalogue-category="{product.caption}" data-tpl-catalogue-material="{product.webcon_facts.0.value}" data-tpl-filter-price="{price}"><atelierko:molecule.productCard entry="{entry}" index="{i.cycle}" level="{f:if(condition: hasHeader, then: 3, else: 2)}" /></li>
+            </f:for>
+        </ul>
+    </div>
+</atelierko:layout.section>
+</f:section>
+
+<f:section name="Journal">
+<f:variable name="entries" value="{f:if(condition: directory, then: directory, else: picked)}" />
+<f:variable name="total" value="{entries -> f:count()}" />
+<f:variable name="rest" value="{total - 1}" />
+<f:variable name="level" value="{f:if(condition: hasHeader, then: 3, else: 2)}" />
+<atelierko:layout.section class="ak-journal shell" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
+    <div class="rule" data-tpl-reveal="line"></div>
+    <f:if condition="{hasHeader}"><div class="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4" data-tpl-reveal><atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 max-w-[16ch]" /><f:render section="MoreLink" arguments="{data: data}" /></div></f:if>
+    <f:for each="{entries}" as="entry" iteration="i"><f:if condition="{i.isFirst}"><div class="mt-10 md:mt-12"><atelierko:molecule.journalCard entry="{entry}" size="lead" level="{level}" /></div></f:if></f:for>
+    <f:if condition="{rest} > 0">
+        <div class="ak-track mt-16 md:mt-24 md:grid md:gap-x-8 md:gap-y-16 {f:if(condition: '{rest} % 3 == 0', then: 'md:grid-cols-3', else: 'md:grid-cols-2')}" tabindex="0" role="region" aria-label="{f:translate(key: 'journal.label', domain: 'webcon_templates.themes.atelier_ko')}">
+            <f:for each="{entries}" as="entry" iteration="i"><f:if condition="{i.isFirst}"><f:else><atelierko:molecule.journalCard entry="{entry}" level="{level}" /></f:else></f:if></f:for>
+        </div>
+    </f:if>
+</atelierko:layout.section>
+</f:section>
+
+<f:section name="More">
+<f:variable name="entries" value="{f:if(condition: directory, then: directory, else: picked)}" />
+<f:variable name="level" value="{f:if(condition: hasHeader, then: 3, else: 2)}" />
+<atelierko:layout.section class="ak-more shell mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
+    <div class="rule" data-tpl-reveal="line"></div>
+    <div class="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4" data-tpl-reveal>
+        <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 max-w-[16ch]" />
+        <f:render section="MoreLink" arguments="{data: data}" />
+    </div>
+    <ul class="mt-10 border-t border-line md:mt-12" role="list">
+        <f:variable name="shown" value="0" />
+        <f:for each="{entries}" as="entry"><f:if condition="{shown} < 3 && {entry.data.uid} != {data.pid}"><f:variable name="shown" value="{shown + 1}" /><li data-tpl-reveal><atelierko:molecule.journalCard entry="{entry}" size="row" level="{level}" /></li></f:if></f:for>
+    </ul>
+</atelierko:layout.section>
+</f:section>
+
+<f:section name="MoreLink"><f:if condition="{data.cta_link.url} && {data.cta_label}"><f:link.typolink parameter="{data.cta_link}" class="link link-mono pb-1.5 text-muted">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></f:if></f:section>
+</html>

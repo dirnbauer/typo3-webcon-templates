@@ -1,0 +1,8 @@
+<f:comment>
+    Fernlow's figures row (upstream ul.facts): a heavy rule over each figure, the value large in
+    the display face (the first in berry, the third in fern), the label below it. Each figure
+    rises into view in turn (reveal, delays in overrides.css). A fact with a link wraps its label.
+</f:comment>
+<f:argument name="facts" type="iterable" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<ul class="facts{f:if(condition: class, then: ' {class}')}"><f:for each="{facts}" as="fact"><li class="rv" data-tpl-reveal><f:if condition="{fact.value}"><strong>{fact -> f:render.text(field: 'value')}</strong></f:if><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}">{fact -> f:render.text(field: 'label')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'label')}</f:else></f:if></li></f:for></ul>

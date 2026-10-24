@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>A page without a backend layout: rendered like WebconAtelierKoPage.</f:comment>
+<f:layout name="AtelierKo" />
+<f:section name="Main">
+    <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

@@ -1,0 +1,13 @@
+<f:comment>
+    The giant hero wordmark (upstream span.word: one span per letter, so the letters rise one after
+    the other; a final full stop is the berry dot). The letters are cut with crop + replace: each
+    letter is the n-character head minus the (n-1)-character head. f:replace removes every
+    occurrence, so both heads get a leading "§" and only the prefix is removed once ("llama." keeps
+    both l). The length class (len-8 …)
+    lets overrides.css size the word to the full width with container units (upstream fitted it
+    with a script). Decorative: the h1's real text is beside it in a visually hidden span.
+</f:comment>
+<f:argument name="text" type="string" />
+<f:variable name="length" value="{text -> f:length()}" />
+<f:variable name="previous" value="" />
+<span class="word len-{length}" aria-hidden="true"><f:for each="{f:range(start: 1, end: length)}" as="n"><f:variable name="head" value="{text -> f:format.crop(maxCharacters: n, append: '', respectWordBoundaries: false, respectHtml: false)}" /><f:if condition="{n} == 1"><f:then><f:variable name="char" value="{head}" /></f:then><f:else><f:variable name="char" value="{f:replace(value: '§{head}', search: '§{previous}', replace: '')}" /></f:else></f:if><f:variable name="previous" value="{head}" /><f:if condition="{n} == {length} && {char} == '.'"><f:then><span class="dot">{char}</span></f:then><f:else><span>{char}</span></f:else></f:if></f:for></span>

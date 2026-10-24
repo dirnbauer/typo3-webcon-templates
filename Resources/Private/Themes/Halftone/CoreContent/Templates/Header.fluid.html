@@ -1,0 +1,4 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>A header element: Halftone's section rule on its own.</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100"><section id="c{record.uid}" class="ht-section mt-14 sm:mt-20"><f:render partial="Header" arguments="{record: record}" /></section></f:if>
+</html>

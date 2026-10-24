@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" xmlns:yf="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Backend layout WebconYogaFitnessArticle: a journal article as upstream's BlogPostLayout. The
+    head comes from the page properties (the page as a record, which the base set's breadcrumb
+    carries for every rootline entry): the cover (media), breadcrumbs, the title, the abstract and
+    the meta row (topic = first category, last updated, reading time, author). The column
+    "Article text" (colPos 1) is the reading column (.article .prose), followed by the tags (the
+    page's keywords) and the way back to the journal; the column "Below the article" (colPos 0)
+    holds related reading and the closing box at full width.
+</f:comment>
+<f:layout name="YogaFitness" />
+<f:section name="Main">
+    <f:variable name="current" value="" />
+    <f:variable name="parent" value="" />
+    <f:variable name="previous" value="" />
+    <f:for each="{breadcrumb}" as="crumb"><f:if condition="{crumb.data.uid} == {page.id}"><f:variable name="current" value="{crumb}" /><f:variable name="parent" value="{previous}" /></f:if><f:variable name="previous" value="{crumb}" /></f:for>
+    <f:variable name="record" value="{current.record}" />
+    <f:variable name="cover" value="" />
+    <f:for each="{record.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+    <f:variable name="topic" value="" />
+    <f:for each="{record.categories}" as="category" iteration="c"><f:if condition="{c.isFirst}"><f:variable name="topic" value="{category.title}" /></f:if></f:for>
+    <f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+    <f:variable name="minutes" value="{yf:readingTime(page: page.id)}" />
+    <article>
+        <yogafitness:organism.pageHero image="{cover}" breadcrumb="{breadcrumb}" plain="{true}" lead="{record.abstract}">
+            <f:fragment name="title">{page -> f:render.text(field: 'title')}</f:fragment>
+            <f:fragment name="meta">
+                <f:if condition="{topic}"><span class="tag tag--glass">{topic}</span></f:if>
+                <f:if condition="{record.lastUpdated}"><span><yogafitness:atom.icon name="calendar" size="14" /><time datetime="{f:format.date(date: record.lastUpdated, format: 'Y-m-d')}">{f:format.date(date: record.lastUpdated, format: 'F j, Y')}</time></span></f:if>
+                <span><yogafitness:atom.icon name="clock" size="14" />{f:translate(key: 'journal.minutes', domain: domain, arguments: {minutes: minutes})}</span>
+                <f:if condition="{record.author}"><span>{f:translate(key: 'article.by', domain: domain, arguments: {author: record.author})}</span></f:if>
+            </f:fragment>
+        </yogafitness:organism.pageHero>
+        <div class="article container">
+            <f:render.contentArea contentArea="{content.article}" />
+            <footer class="article__footer">
+                <f:if condition="{record.keywords}">
+                    <ul class="article__tags" aria-label="{f:translate(key: 'article.tags', domain: domain)}">
+                        <f:for each="{record.keywords -> f:split(separator: ',')}" as="tag"><f:if condition="{tag -> f:format.trim()}"><li><span class="tag">#{tag -> f:format.trim()}</span></li></f:if></f:for>
+                    </ul>
+                </f:if>
+                <f:if condition="{parent}"><a class="link-arrow" href="{parent.link}">{f:translate(key: 'article.all', domain: domain)} <yogafitness:atom.icon name="arrow-up" size="14" /></a></f:if>
+            </footer>
+        </div>
+    </article>
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

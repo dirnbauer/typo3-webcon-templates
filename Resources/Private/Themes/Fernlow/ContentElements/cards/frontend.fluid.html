@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "cards" archetype, variant 11 steps (upstream section.how#how, "How it
+    works"): the pink sheet with the label, the heavy headline and the lead, then the tilted step
+    cards, each with its tab (badge), a flat illustration (the four upstream drawings in turn; an
+    item image replaces it), title and text. The card colour is the item's tone: accent = berry,
+    default = cream, inverse = fern, muted = butter. With motion the JS module Fernlow/stack
+    (loaded by Fernlow/motion) pins the section and the cards lift off the stack one after the
+    other while the background changes tone, as upstream; otherwise the cards stand in a row.
+</f:comment>
+<fernlow:layout.sheet class="how sheet" tone="{data.frame_class}" id="c{data.uid}" anchor="how" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}" attributes="{data-fernlow-stack: ''}">
+    <div class="how-pin">
+        <div class="how-head">
+            <f:if condition="{data.eyebrow}"><p class="label">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+            <f:if condition="{data.header}"><fernlow:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="h2"><fernlow:molecule.marked record="{data}" field="header" /></fernlow:atom.heading></f:if>
+            <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.webcon_items}"><ol class="dots" aria-hidden="true"><f:for each="{data.webcon_items}" as="item" iteration="i"><li{f:if(condition: i.isFirst, then: ' class="on"') -> f:format.raw()}></li></f:for></ol></f:if>
+        </div>
+        <f:if condition="{data.webcon_items}">
+            <ol class="stack">
+                <f:for each="{data.webcon_items}" as="item" iteration="i">
+                    <f:variable name="colour"><f:switch expression="{item.tone}"><f:case value="accent">c1</f:case><f:case value="inverse">c3</f:case><f:case value="muted">c4</f:case><f:defaultCase>c2</f:defaultCase></f:switch></f:variable>
+                    <li class="card {colour}">
+                        <f:if condition="{item.badge}"><span class="tab">{item -> f:render.text(field: 'badge')}</span></f:if>
+                        <f:if condition="{item.image}">
+                            <f:then><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.photo image="{file}" class="ph card-ph" maxWidth="800" sizes="(min-width: 961px) 24vw, 84vw" /></f:if></f:for></f:then>
+                            <f:else><f:switch expression="{i.index % 4}"><f:case value="1"><fernlow:atom.art name="step2" /></f:case><f:case value="2"><fernlow:atom.art name="step3" /></f:case><f:case value="3"><fernlow:atom.art name="step4" /></f:case><f:defaultCase><fernlow:atom.art name="step1" /></f:defaultCase></f:switch></f:else>
+                        </f:if>
+                        <h3>{item -> f:render.text(field: 'title')}</h3>
+                        <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
+                    </li>
+                </f:for>
+            </ol>
+        </f:if>
+    </div>
+</fernlow:layout.sheet>
+</html>

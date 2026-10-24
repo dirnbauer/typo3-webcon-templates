@@ -1,0 +1,41 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    One story with its photograph (upstream Card.astro): picture, label, headline, deck, folio, in
+    the order a reader scans them. layout "row" sets the picture beside the type (a desk front reads
+    down the page), "stack" over it (the cover's desk blocks read across). size "lead" weights the
+    headline and loads the picture for two thirds of the shell, "half" for half of it (a desk block's
+    last row of two), default for a third. A label equal to omitKicker (the desk heading above) is
+    left out. The picture is decorative and its link hidden: the headline link carries the story.
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="layout" type="string" optional="{true}" default="stack" />
+<f:argument name="size" type="string" optional="{true}" default="default" />
+<f:argument name="showKicker" type="bool" optional="{true}" default="{true}" />
+<f:argument name="omitKicker" type="string" optional="{true}" default="" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:variable name="href" value="{f:uri.page(pageUid: record.uid)}" />
+<f:variable name="row"><f:if condition="{layout} == 'row'">1</f:if></f:variable>
+<f:variable name="lead"><f:if condition="{size} == 'lead'">1</f:if></f:variable>
+<f:variable name="half"><f:if condition="{size} == 'half'">1</f:if></f:variable>
+<f:variable name="kicker" value="{f:if(condition: record.subtitle, then: record.subtitle, else: '{ht:pageTitle(uid: record.pid)}')}" />
+<f:variable name="labelled"><f:if condition="{showKicker} && {kicker} != {omitKicker}">1</f:if></f:variable>
+<f:variable name="articleClass"><f:if condition="{row}">grid grid-cols-[7rem_1fr] gap-4 sm:grid-cols-[16rem_1fr] sm:gap-7</f:if><f:if condition="{class}"><f:if condition="{row}"> </f:if>{class}</f:if></f:variable>
+<article{f:if(condition: articleClass, then: ' class="{articleClass -> f:format.htmlspecialchars()}"') -> f:format.raw()}>
+    <a class="block no-underline" href="{href}" tabindex="-1" aria-hidden="true">
+        <f:for each="{record.media}" as="file" iteration="i"><f:if condition="{i.isFirst}">
+            <f:if condition="{row}">
+                <f:then><halftone:atom.picture image="{file}" decorative="{true}" focus="{record.layout}" maxWidth="512" sizes="(min-width: 640px) 16rem, 7rem" class="aspect-[3/2] w-full object-cover" /></f:then>
+                <f:else if="{lead}"><halftone:atom.picture image="{file}" decorative="{true}" focus="{record.layout}" maxWidth="1600" sizes="(min-width: 1024px) 47rem, (min-width: 640px) 50vw, 100vw" class="aspect-[3/2] w-full object-cover" /></f:else>
+                <f:else if="{half}"><halftone:atom.picture image="{file}" decorative="{true}" focus="{record.layout}" maxWidth="1200" sizes="(min-width: 1024px) 35rem, (min-width: 640px) 50vw, 100vw" class="aspect-[3/2] w-full object-cover" /></f:else>
+                <f:else><halftone:atom.picture image="{file}" decorative="{true}" focus="{record.layout}" maxWidth="1200" sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw" class="aspect-[3/2] w-full object-cover" /></f:else>
+            </f:if>
+        </f:if></f:for>
+    </a>
+    <div class="{f:if(condition: row, then: 'min-w-0', else: 'mt-3')}">
+        <f:if condition="{labelled}"><span class="kicker">{kicker}</span></f:if>
+        <h3 class="font-ui leading-tight tracking-tight{f:if(condition: labelled, then: ' mt-2')} {f:if(condition: lead, then: 'text-[clamp(1.6rem,3.4vw,2.25rem)] font-extrabold', else: 'text-xl font-bold')}"><a class="hover:text-primary no-underline" href="{href}">{record.title}</a></h3>
+        <f:if condition="{record.abstract}"><p class="mt-2 max-w-[52ch] text-[0.9375rem] leading-relaxed">{record.abstract}</p></f:if>
+        <halftone:molecule.byline record="{record}" />
+    </div>
+</article>
+</html>

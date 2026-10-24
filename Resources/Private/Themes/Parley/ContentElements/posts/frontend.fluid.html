@@ -1,0 +1,87 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "posts" archetype. Posts are pages: title, abstract (excerpt), media (cover),
+    the first category and lastUpdated (date) come from each page. Variants (layout):
+      15 featured "The Parley Blog" (upstream section.blog): the subpages of the chosen page
+                  ({directory}, in page tree order): the first as the large featured post, the next
+                  three as the side list with date, the rest as the card grid. Every post is
+                  listed (upstream's "Load more" button is not needed).
+      16 related  "Related posts" (upstream section.related, below a post): the chosen pages
+                  ({data.pages}) as cards.
+    Post titles are headings one level below the element's own header (h2 when it has none).
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="16"><f:render section="Related" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Featured" arguments="{data: data, directory: directory}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Featured">
+<f:variable name="level" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 3, else: 2)}" />
+<parley:layout.section class="blog" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" /></f:if>
+    <f:if condition="{directory}">
+        <div class="blog__top">
+            <f:for each="{directory}" as="entry" iteration="i">
+                <f:if condition="{i.isFirst}">
+                    <article class="bfeat">
+                        <a class="bfeat__media" href="{entry.link}" tabindex="-1" aria-hidden="true"><f:render section="Cover" arguments="{post: entry.record, sizes: '(min-width: 1201px) 760px, 92vw', priority: 1}" /></a>
+                        <div class="bfeat__foot">
+                            <parley:atom.heading level="{level}" class="bfeat__title"><a href="{entry.link}">{entry.title}</a></parley:atom.heading>
+                            <div class="bfeat__meta">
+                                <f:render section="Category" arguments="{post: entry.record, tag: 'p'}" />
+                                <f:if condition="{entry.record.abstract}"><p class="bcard__excerpt">{entry.record.abstract}</p></f:if>
+                            </div>
+                        </div>
+                    </article>
+                </f:if>
+            </f:for>
+            <f:if condition="{directory -> f:count()} > 1">
+                <ul class="bside" role="list">
+                    <f:for each="{directory}" as="entry" iteration="i">
+                        <f:if condition="{i.index} >= 1 && {i.index} <= 3">
+                            <li class="bside__item">
+                                <f:render section="Category" arguments="{post: entry.record, tag: 'p'}" />
+                                <parley:atom.heading level="{level}" class="bside__title"><a href="{entry.link}">{entry.title}</a></parley:atom.heading>
+                                <f:if condition="{entry.record.abstract}"><p class="bcard__excerpt">{entry.record.abstract}</p></f:if>
+                                <f:if condition="{entry.record.lastUpdated}"><p class="bcard__date"><time datetime="{entry.record.lastUpdated -> f:format.date(format: 'Y-m-d')}">{entry.record.lastUpdated -> f:format.date(format: 'M j, Y')}</time></p></f:if>
+                            </li>
+                        </f:if>
+                    </f:for>
+                </ul>
+            </f:if>
+        </div>
+        <f:if condition="{directory -> f:count()} > 4">
+            <ul class="bgrid" role="list">
+                <f:for each="{directory}" as="entry" iteration="i"><f:if condition="{i.index} >= 4"><f:render section="Card" arguments="{post: entry.record, link: entry.link, title: entry.title, level: level}" /></f:if></f:for>
+            </ul>
+        </f:if>
+    </f:if>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Related">
+<f:variable name="level" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 3, else: 2)}" />
+<parley:layout.section class="related" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="related__title" /></f:if>
+    <f:if condition="{data.pages}">
+        <ul class="bgrid" role="list">
+            <f:for each="{data.pages}" as="post"><f:render section="Card" arguments="{post: post, link: '{f:uri.page(pageUid: post.uid)}', title: '{f:if(condition: post.nav_title, then: post.nav_title, else: post.title)}', level: level}" /></f:for>
+        </ul>
+    </f:if>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Card">
+<li class="bcard">
+    <a class="bcard__link" href="{link}">
+        <span class="bcard__media"><f:render section="Cover" arguments="{post: post, sizes: '(min-width: 1201px) 386px, (min-width: 811px) 46vw, 92vw', priority: 0}" /></span>
+        <f:render section="Category" arguments="{post: post, tag: 'span'}" />
+        <parley:atom.heading level="{level}" class="bcard__title">{title}</parley:atom.heading>
+    </a>
+</li>
+</f:section>
+
+<f:section name="Cover"><f:for each="{post.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><parley:atom.picture image="{file}" maxWidth="1600" sizes="{sizes}" decorative="{true}" priority="{priority}" /></f:if></f:for></f:section>
+
+<f:section name="Category"><f:for each="{post.categories}" as="category" iteration="c"><f:if condition="{c.isFirst}"><f:if condition="{tag} == 'span'"><f:then><span class="bcard__cat">{category.title}</span></f:then><f:else><p class="bcard__cat">{category.title}</p></f:else></f:if></f:if></f:for></f:section>
+</html>

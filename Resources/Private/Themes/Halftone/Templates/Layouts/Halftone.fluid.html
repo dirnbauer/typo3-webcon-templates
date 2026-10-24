@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page shell of the Halftone theme (PAGEVIEW paths.10, contract §11): theme CSS, the colour-scheme
+    boot script in the head (the stored choice applies before the first paint; key per site), the
+    shared JS loader, skip link, the sticky header, one main landmark, the footer. A page template
+    may define the section "HeaderMode" with the word "cover": the header then leaves the nameplate
+    out, because on the cover the wordmark is set across the photograph (upstream nameplate=false).
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-halftone" href="EXT:webcon_templates/Resources/Public/Themes/Halftone/Css/theme.css" />
+<f:asset.script identifier="webcon-templates-theme-boot" priority="1" src="EXT:webcon_templates/Resources/Public/Js/theme-boot.js" data-tpl-theme-key="tpl-theme-halftone" />
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+<f:comment>{settings} of PAGEVIEW are TypoScript constants (first line of a multi-line value only): brand and social data come from the site object.</f:comment>
+<f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+<f:variable name="homeLink"><f:uri.page pageUid="{site.rootPageId}" /></f:variable>
+<f:variable name="headerMode"><f:render section="HeaderMode" optional="true" /></f:variable>
+<f:variable name="nameplate"><f:if condition="{headerMode -> f:format.trim()} == 'cover'"><f:then>0</f:then><f:else>1</f:else></f:if></f:variable>
+<a href="#main-content" class="bg-foreground text-background font-ui sr-only z-50 text-sm no-underline focus:fixed focus:top-4 focus:left-4 focus:not-sr-only focus:px-4 focus:py-2">{f:translate(key: 'skip.link', domain: 'webcon_templates.themes.halftone')}</a>
+<halftone:organism.siteHeader menu="{mainMenu}" homeLink="{homeLink}" siteName="{brand.name}" nameplate="{nameplate}" />
+<main id="main-content" tabindex="-1" class="flex-1 outline-none">
+    <f:render section="Main" />
+</main>
+<halftone:organism.siteFooter brand="{brand}" social="{site.settings.all.webconTemplates.social}" footerMenu="{footerMenu}" legalMenu="{legalMenu}" />
+</html>

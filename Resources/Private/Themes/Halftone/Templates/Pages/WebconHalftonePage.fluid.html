@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconHalftonePage: a back-of-book page (colophon, 404) set to the text measure, opened by a page head.</f:comment>
+<f:layout name="Halftone" />
+<f:section name="Main">
+    <div class="ht-page max-w-content mx-auto px-4 pt-10 sm:pt-16">
+        <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+        <f:render.contentArea contentArea="{content.main}" />
+    </div>
+</f:section>
+</html>

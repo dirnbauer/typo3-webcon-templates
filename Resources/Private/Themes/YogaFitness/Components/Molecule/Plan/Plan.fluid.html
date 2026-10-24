@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    One membership as upstream's article.plan (featured = the ink card with the light button):
+    name and badge, description, the price per period (value = monthly; with switch, price = the
+    yearly price per month, shown when the section's Yearly radio is checked: shared JS module
+    "toggle", CSS :has()), the feature list with check marks and the choose button.
+</f:comment>
+<f:argument name="item" type="object" />
+<f:argument name="switch" type="bool" optional="{true}" default="{false}" />
+<f:argument name="yearlyPer" type="string" optional="{true}" default="" />
+<article class="plan{f:if(condition: item.featured, then: ' plan--featured')}">
+    <div class="plan__top">
+        <h3>{item -> f:render.text(field: 'title')}</h3>
+        <f:if condition="{item.badge}"><span class="tag">{item -> f:render.text(field: 'badge')}</span></f:if>
+    </div>
+    <f:if condition="{item.text}"><p class="plan__desc">{item -> f:render.text(field: 'text')}</p></f:if>
+    <div class="plan__price">
+        <f:if condition="{switch} && {item.price}">
+            <f:then>
+                <span class="plan__amount" data-tpl-toggle-show="monthly">{item.unit}{item.value}</span>
+                <span class="plan__amount" data-tpl-toggle-show="yearly">{item.unit}{item.price}</span>
+                <span class="plan__per" data-tpl-toggle-show="monthly">{item.period}</span>
+                <span class="plan__per" data-tpl-toggle-show="yearly">{yearlyPer}</span>
+            </f:then>
+            <f:else>
+                <span class="plan__amount">{item.unit}{item.value}</span>
+                <f:if condition="{item.period}"><span class="plan__per">{item -> f:render.text(field: 'period')}</span></f:if>
+            </f:else>
+        </f:if>
+    </div>
+    <f:if condition="{item.features}">
+        <ul class="plan__list">
+            <f:for each="{item.features}" as="feature"><li><yogafitness:atom.icon name="check" />{feature.label}</li></f:for>
+        </ul>
+    </f:if>
+    <f:if condition="{item.link.url} && {item.link_label}"><a class="btn {f:if(condition: item.featured, then: 'btn--light', else: 'btn--line')}" href="{f:uri.typolink(parameter: item.link)}">{item -> f:render.text(field: 'link_label')}</a></f:if>
+</article>
+</html>

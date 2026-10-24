@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconAtelierKoError: upstream's 404 — the page head centred in a tall band, in the smaller hero type ("This page isn't in the catalogue").</f:comment>
+<f:layout name="AtelierKo" />
+<f:section name="Main">
+    <div class="ak-error flex min-h-[70vh] flex-col justify-center py-24">
+        <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+        <f:render.contentArea contentArea="{content.main}" />
+    </div>
+</f:section>
+</html>

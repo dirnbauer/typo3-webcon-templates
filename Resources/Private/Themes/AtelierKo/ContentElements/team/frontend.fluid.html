@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "team" archetype, variant 14 profiles (the makers page), in the pull
+    quote's proportions: per maker the 4:5 portrait (unmasks upward as it enters) in five columns
+    beside the text from column seven, alternating sides — the role as the mono label (kicker),
+    the name in the h2 scale (title), the years at the bench in walnut mono (accent), the biography
+    (text) and a quiet link (link_label + link) — each profile under a self-drawing rule. The
+    optional heading opens the section; hidden (100) it is the section's accessible name.
+</f:comment>
+<f:variable name="hasHeader" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="level" value="{f:if(condition: hasHeader, then: 3, else: 2)}" />
+<atelierko:layout.section class="ak-team shell mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
+    <f:if condition="{hasHeader}">
+        <div class="rule" data-tpl-reveal="line"></div>
+        <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 mt-8 max-w-[16ch]" reveal="{true}" />
+        <f:if condition="{data.lead}"><p class="type-body mt-6 max-w-[52ch]" data-tpl-reveal>{data -> f:render.text(field: 'lead')}</p></f:if>
+    </f:if>
+    <f:for each="{data.webcon_items}" as="item" iteration="i">
+        <article class="ak-maker grid items-center gap-10 md:grid-cols-12 md:gap-12{f:if(condition: i.isFirst, else: ' mt-24 md:mt-36')}">
+            <f:if condition="{item.image}">
+                <div class="md:col-span-5{f:if(condition: i.isEven, then: ' md:order-last md:col-start-8')}">
+                    <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 38vw, 92vw" priority="{i.isFirst}" /></f:if></f:for></div></div>
+                </div>
+            </f:if>
+            <div class="{f:if(condition: i.isEven, then: 'md:col-span-6', else: 'md:col-span-6 md:col-start-7')}" data-tpl-reveal>
+                <f:if condition="{item.kicker}"><p class="label">{item -> f:render.text(field: 'kicker')}</p></f:if>
+                <atelierko:atom.heading level="{level}" class="type-h2 mt-5">{item -> f:render.text(field: 'title')}</atelierko:atom.heading>
+                <f:if condition="{item.accent}"><p class="mono mt-5 text-[0.6875rem] uppercase tracking-[0.05em] text-accent">{item -> f:render.text(field: 'accent')}</p></f:if>
+                <f:if condition="{item.text}"><p class="type-body mt-8 max-w-[48ch] border-t border-line pt-6">{item -> f:render.text(field: 'text')}</p></f:if>
+                <f:if condition="{item.link.url} && {item.link_label}"><p class="mt-8"><f:link.typolink parameter="{item.link}" class="link link-mono text-muted">{item -> f:render.text(field: 'link_label')}</f:link.typolink></p></f:if>
+            </div>
+        </article>
+    </f:for>
+</atelierko:layout.section>
+</html>

@@ -1,0 +1,65 @@
+<html xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley's footer (upstream footer.footer): wordmark and social buttons over a hairline, the
+    tagline (brand description) beside three link columns with orange squares — Workflows (the
+    subpages of the menu entry that has them), Company (navigation.footerPages) and Legal (the
+    site's terms and image credits, then the lab operator's real imprint and privacy pages,
+    cross-site, contract §2) — and the giant "Parley" watermark with its pixel mosaic, the
+    copyright and the terms link at the foot.
+</f:comment>
+<f:argument name="brand" type="array" />
+<f:argument name="social" type="array" optional="{true}" default="{}" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="footerMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="siteLegalMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="legalMenu" type="array" optional="{true}" default="{}" />
+<f:variable name="domain" value="webcon_templates.themes.parley" />
+<f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+<f:variable name="workflows" value="" />
+<f:for each="{menu}" as="item"><f:if condition="!{workflows} && {item.children}"><f:variable name="workflows" value="{item}" /></f:if></f:for>
+<footer class="footer" id="footer">
+    <div class="footer__inner">
+        <div class="footer__top">
+            <parley:atom.logo name="{brand.name}" class="footer__logo" />
+            <f:if condition="{social.x} || {social.linkedin}">
+                <div class="footer__social">
+                    <span class="footer__social-label">{f:translate(key: 'footer.social', domain: domain)}</span>
+                    <parley:molecule.social social="{social}" />
+                </div>
+            </f:if>
+        </div>
+        <div class="footer__mid">
+            <p class="footer__tagline">{brand.description}</p>
+            <nav class="footer__cols" aria-label="{f:translate(key: 'footer.navigation', domain: domain)}">
+                <f:if condition="{workflows}">
+                    <div class="footer__col">
+                        <p class="footer__col-title"><span class="footer__square"></span><a href="{workflows.link}"{f:if(condition: workflows.current, then: ' aria-current="page"') -> f:format.raw()}>{workflows.title}</a></p>
+                        <f:for each="{workflows.children}" as="child"><a href="{child.link}"{f:if(condition: child.current, then: ' aria-current="page"') -> f:format.raw()}>{child.title}</a></f:for>
+                    </div>
+                </f:if>
+                <f:if condition="{footerMenu}">
+                    <div class="footer__col">
+                        <p class="footer__col-title"><span class="footer__square"></span>{f:translate(key: 'footer.company', domain: domain)}</p>
+                        <f:for each="{footerMenu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for>
+                    </div>
+                </f:if>
+                <f:if condition="{siteLegalMenu} || {legalMenu}">
+                    <div class="footer__col">
+                        <p class="footer__col-title"><span class="footer__square"></span>{f:translate(key: 'footer.legal', domain: domain)}</p>
+                        <f:for each="{siteLegalMenu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for>
+                        <f:for each="{legalMenu}" as="item"><a href="{item.link}">{item.title}</a></f:for>
+                    </div>
+                </f:if>
+            </nav>
+        </div>
+        <div class="footer__mark">
+            <img class="footer__watermark" src="{f:uri.resource(path: 'EXT:webcon_templates/Resources/Public/Themes/Parley/Images/watermark.webp')}" alt="" loading="lazy" width="2048" height="752">
+            <img class="footer__mosaic" src="{f:uri.resource(path: 'EXT:webcon_templates/Resources/Public/Themes/Parley/Images/footer-mosaic.webp')}" alt="" width="1248" height="196" loading="lazy" decoding="async">
+            <div class="footer__bottom">
+                <p>{f:translate(key: 'footer.copyright', domain: domain, arguments: {year: year, siteName: brand.name})} <span class="footer__note">{f:translate(key: 'footer.disclaimer', domain: domain)}</span></p>
+                <f:for each="{siteLegalMenu}" as="item" iteration="i"><f:if condition="{i.isFirst}"><a href="{item.link}">{item.title}</a></f:if></f:for>
+            </div>
+        </div>
+    </div>
+</footer>
+</html>

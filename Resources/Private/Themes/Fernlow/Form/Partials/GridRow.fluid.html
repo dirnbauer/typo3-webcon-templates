@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>A group of fields in upstream's two-column grid (div.fields): the children render straight into it, without core's column wrappers.</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <div class="{element.properties.elementClassAttribute}">
+        <f:for each="{element.elements}" as="child">
+            <f:if condition="{child.enabled}"><f:render partial="{child.templateName}" arguments="{element: child}" /></f:if>
+        </f:for>
+    </div>
+</formvh:renderRenderable>
+</html>

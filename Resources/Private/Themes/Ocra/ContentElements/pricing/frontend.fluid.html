@@ -1,0 +1,70 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "pricing" archetype (upstream has no prices section; built from its sand tiles,
+    price tags and pills). Variants (layout):
+    11 plans = ways to book (a Saturday seat, a private group, a voucher): the compact centred head,
+       then one rounded sand card per plan, in as many columns as there are plans (up to three; four
+       sit two by two): the title, the price large (unit + value, the period muted), the muted text,
+       the features between hairlines and the quiet button. featured = the orange card.
+    10 notes = the price guide: the sand box with the heading and lead on the left, the prices as
+       rows between hairlines on the right (title and muted text, kicker + unit + value on the
+       right), the note muted under the list.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="10"><f:render section="Notes" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Plans" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Plans">
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="count" value="{data.webcon_items -> f:count()}" />
+<ocra:layout.section class="plans-wrap" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}">
+    <f:if condition="{shown} || {data.lead}"><ocra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="is-compact" /></f:if>
+    <f:if condition="{count}">
+        <div class="plans plans--{f:if(condition: '{count} == 4 || {count} > 5', then: 'pairs', else: count)}">
+            <f:for each="{data.webcon_items}" as="item">
+                <article class="plan{f:if(condition: item.featured, then: ' is-featured')}" data-tpl-reveal>
+                    <div class="plan-top">
+                        <f:if condition="{item.kicker}"><p class="plan-kicker">{item -> f:render.text(field: 'kicker')}</p></f:if>
+                        <h3 class="plan-title">{item -> f:render.text(field: 'title')}</h3>
+                        <f:if condition="{item.value}"><p class="plan-price"><span>{item -> f:render.text(field: 'unit')}{item -> f:render.text(field: 'value')}</span><f:if condition="{item.period}"> <small>{item -> f:render.text(field: 'period')}</small></f:if></p></f:if>
+                        <f:if condition="{item.text}"><p class="plan-text">{item -> f:render.text(field: 'text')}</p></f:if>
+                    </div>
+                    <f:if condition="{item.features}"><ul class="plan-features" role="list"><f:for each="{item.features}" as="feature"><li>{feature -> f:render.text(field: 'label')}</li></f:for></ul></f:if>
+                    <f:if condition="{item.link.url} && {item.link_label}"><a class="ask" href="{f:uri.typolink(parameter: item.link)}">{item -> f:render.text(field: 'link_label')}<span class="sr">: {item.title}</span></a></f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+</ocra:layout.section>
+</f:section>
+
+<f:section name="Notes">
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<ocra:layout.section class="pg-text prices-wrap" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}">
+    <div class="pg-split pg-split--solo">
+        <div class="pg-words" data-tpl-reveal>
+            <f:if condition="{shown} || {data.lead}">
+                <div class="pg-head-in">
+                    <ocra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="pg-h" />
+                    <f:if condition="{data.lead}"><p class="pg-sub">{data -> f:render.text(field: 'lead')}</p></f:if>
+                </div>
+            </f:if>
+            <div class="pg-copy">
+                <f:if condition="{data.webcon_items}">
+                    <ul class="prices" role="list">
+                        <f:for each="{data.webcon_items}" as="item">
+                            <li>
+                                <div class="prices-what"><strong>{item -> f:render.text(field: 'title')}</strong><f:if condition="{item.text}"><span>{item -> f:render.text(field: 'text')}</span></f:if></div>
+                                <p class="prices-value"><f:if condition="{item.kicker}"><small>{item -> f:render.text(field: 'kicker')}</small> </f:if>{item -> f:render.text(field: 'unit')}{item -> f:render.text(field: 'value')}<f:if condition="{item.period}"> <small>{item -> f:render.text(field: 'period')}</small></f:if></p>
+                            </li>
+                        </f:for>
+                    </ul>
+                </f:if>
+                <f:if condition="{data.note}"><p class="prices-note">{data -> f:render.text(field: 'note')}</p></f:if>
+            </div>
+        </div>
+    </div>
+</ocra:layout.section>
+</f:section>
+</html>

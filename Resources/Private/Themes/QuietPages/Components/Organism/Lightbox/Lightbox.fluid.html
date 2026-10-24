@@ -1,0 +1,16 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's image viewer (dialog.lightbox) for the shared JS module "lightbox": it lives inside
+    the [data-tpl-lightbox] root of the essay; the essay's figures are its items. Arrow keys page,
+    Escape and a click beside the image close it; the counter pattern comes from the theme XLIFF.
+</f:comment>
+<dialog class="lightbox" aria-label="{f:translate(key: 'lightbox.label', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-lightbox-dialog>
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="{f:translate(key: 'lightbox.close', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-lightbox-close><quietpages:atom.icon name="x" class="size-6" /></button>
+    <button type="button" class="lightbox-btn lightbox-nav lightbox-prev" aria-label="{f:translate(key: 'lightbox.previous', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-lightbox-prev><quietpages:atom.icon name="arrow-left" class="size-6" /></button>
+    <figure class="lightbox-figure">
+        <img alt="" data-tpl-lightbox-image>
+        <figcaption class="lightbox-caption"><span data-tpl-lightbox-text></span><span class="lightbox-count" data-tpl-lightbox-counter data-tpl-lightbox-format="{f:translate(key: 'lightbox.count', domain: 'webcon_templates.themes.quiet_pages')}"></span></figcaption>
+    </figure>
+    <button type="button" class="lightbox-btn lightbox-nav lightbox-next" aria-label="{f:translate(key: 'lightbox.next', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-lightbox-next><quietpages:atom.icon name="arrow-right" class="size-6" /></button>
+</dialog>
+</html>

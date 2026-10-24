@@ -1,0 +1,94 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "tabs" archetype.
+    11 hotspots (upstream section#focus, the ink band): heading and lead, the focus areas (items:
+       title, text) as a list beside the portrait photo (the first item image) with its white
+       frame, one hotspot per area (kicker = short name, category = position "58% 37%") and the
+       glass label. The theme module YogaFitness/focus makes the list a tablist (arrows, Home/End)
+       and syncs hotspots, label and counter; YogaFitness/spots places the hotspots (shipped
+       hidden) on the photo. The area that carries the photo starts selected. Without JavaScript
+       every text is shown and the hotspots stay hidden.
+    12 schedule (upstream section#schedule): the day pills (shared module "tabs", anchor
+       baseline: without JavaScript they jump to the day) and one timetable per day (items: title
+       = day, kicker = short day; rows = facts: label "06:30 am", value = class, detail = coach,
+       duration and an optional level as lines, link = Reserve). The lead's first paragraph sits
+       under the heading, a second one under the timetable (upstream's note).
+</f:comment>
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:variable name="nl">
+</f:variable>
+<f:switch expression="{data.layout}">
+    <f:case value="11">
+        <f:variable name="image" value="" />
+        <f:variable name="selected" value="0" />
+        <f:for each="{data.webcon_items}" as="item" iteration="i"><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst} && !{image}"><f:variable name="image" value="{file}" /><f:variable name="selected" value="{i.index}" /></f:if></f:for></f:for>
+        <f:variable name="total" value="{data.webcon_items -> f:count()}" />
+        <f:variable name="totalLabel">{f:if(condition: '{total} < 10', then: '0')}{total}</f:variable>
+        <yogafitness:layout.section class="section focus" tone="{data.frame_class}" id="c{data.uid}" anchor="focus" labelledby="c{data.uid}-h" container="focus__grid" attributes="{data-tpl-focus: selected}">
+            <div class="focus__head">
+                <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:render section="Header" arguments="{data: data}" /></yogafitness:atom.heading>
+                <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+                <div class="focus__tabs" data-tpl-focus-list="{f:translate(key: 'focus.tabs', domain: domain)}">
+                    <f:for each="{data.webcon_items}" as="item" iteration="i">
+                        <div class="focus__tab" id="c{data.uid}-t{i.index}" data-tpl-focus-tab="{i.index}">
+                            <span class="focus__tab-icon" aria-hidden="true"><yogafitness:atom.icon name="focus" size="18" /></span>
+                            <span>
+                                <span class="focus__tab-title">{item -> f:render.text(field: 'title')}</span>
+                                <f:if condition="{item.text}"><span class="focus__tab-text"><span>{item -> f:render.text(field: 'text')}</span></span></f:if>
+                            </span>
+                        </div>
+                    </f:for>
+                </div>
+            </div>
+            <div class="focus__media" id="c{data.uid}-panel" data-tpl-focus-panel>
+                <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="960" sizes="(min-width: 980px) 46vw, 92vw" /></f:if>
+                <div class="focus__frame" aria-hidden="true"></div>
+                <f:for each="{data.webcon_items}" as="item" iteration="i">
+                    <f:variable name="spot" value="{f:if(condition: item.kicker, then: item.kicker, else: item.title)}" />
+                    <f:if condition="{item.category}"><button class="hotspot" type="button" hidden aria-pressed="{f:if(condition: '{i.index} == {selected}', then: 'true', else: 'false')}" aria-label="{f:translate(key: 'focus.show', domain: domain, arguments: {name: spot})}" data-tpl-focus-at="{item.category}" data-tpl-focus-hotspot="{i.index}"><yogafitness:atom.icon name="focus" size="18" /></button></f:if>
+                </f:for>
+                <f:for each="{data.webcon_items}" as="item" iteration="i"><f:if condition="{i.index} == {selected}">
+                    <f:variable name="currentLabel">{f:if(condition: '{i.cycle} < 10', then: '0')}{i.cycle}</f:variable>
+                    <div class="focus__label" aria-live="polite"><strong data-tpl-focus-label>{item.title}</strong><span data-tpl-focus-count data-tpl-focus-format="{f:translate(key: 'focus.count', domain: domain)}">{f:translate(key: 'focus.count', domain: domain, arguments: {current: currentLabel, total: totalLabel})}</span></div>
+                </f:if></f:for>
+            </div>
+        </yogafitness:layout.section>
+    </f:case>
+    <f:defaultCase>
+        <f:variable name="leadParts" value="{data.lead -> f:split(separator: '{nl}{nl}', limit: 2)}" />
+        <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="schedule" labelledby="c{data.uid}-h" attributes="{data-tpl-tabs: ''}">
+            <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h" lead="{false}" leadText="{leadParts.0}">
+                <div class="days" data-tpl-tablist aria-label="{f:translate(key: 'schedule.days', domain: domain)}">
+                    <f:for each="{data.webcon_items}" as="day" iteration="i"><a href="#c{data.uid}-d{i.index}" data-tpl-tab{f:if(condition: i.isFirst, then: ' aria-selected="true"') -> f:format.raw()}><span aria-hidden="true">{f:if(condition: day.kicker, then: day.kicker, else: day.title)}</span><span class="sr-only">{day.title}</span></a></f:for>
+                </div>
+            </yogafitness:molecule.sectionHead>
+            <div class="schedule__wrap">
+                <f:for each="{data.webcon_items}" as="day" iteration="i">
+                    <div class="schedule__panel" id="c{data.uid}-d{i.index}">
+                        <h3 class="schedule__day">{day -> f:render.text(field: 'title')}</h3>
+                        <table class="schedule__table">
+                            <caption class="sr-only">{f:translate(key: 'schedule.caption', domain: domain, arguments: {day: day.title})}</caption>
+                            <thead class="sr-only"><tr><th scope="col">{f:translate(key: 'schedule.time', domain: domain)}</th><th scope="col">{f:translate(key: 'schedule.class', domain: domain)}</th><th scope="col">{f:translate(key: 'schedule.coach', domain: domain)}</th><th scope="col">{f:translate(key: 'schedule.duration', domain: domain)}</th><th scope="col">{f:translate(key: 'schedule.booking', domain: domain)}</th></tr></thead>
+                            <tbody>
+                                <f:for each="{day.facts}" as="row">
+                                    <f:variable name="time" value="{row.label -> f:split(separator: ' ', limit: 2)}" />
+                                    <f:variable name="lines" value="{row.detail -> f:split(separator: nl)}" />
+                                    <tr>
+                                        <td><div class="schedule__time">{time.0}<f:if condition="{time.1}"><small>{time.1}</small></f:if></div></td>
+                                        <td><div class="schedule__class">{row.value}</div><f:if condition="{lines.2}"><span class="schedule__level">{lines.2}</span></f:if></td>
+                                        <td class="schedule__coach">{lines.0}</td>
+                                        <td class="schedule__coach">{lines.1}</td>
+                                        <td><f:if condition="{row.link.url}"><a class="btn btn--line" href="{f:uri.typolink(parameter: row.link)}">{f:translate(key: 'schedule.reserve', domain: domain)}<span class="sr-only"> {f:translate(key: 'schedule.reserveFor', domain: domain, arguments: {name: row.value, day: day.title, time: row.label})}</span></a></f:if></td>
+                                    </tr>
+                                </f:for>
+                            </tbody>
+                        </table>
+                    </div>
+                </f:for>
+            </div>
+            <f:if condition="{leadParts.1}"><p class="schedule__note">{leadParts.1 -> f:format.trim()}</p></f:if>
+        </yogafitness:layout.section>
+    </f:defaultCase>
+</f:switch>
+<f:section name="Header"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:section>
+</html>

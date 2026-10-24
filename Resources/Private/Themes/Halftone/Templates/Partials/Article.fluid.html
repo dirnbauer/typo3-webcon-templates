@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    An article (upstream [desk]/[slug].astro). The layout branches on the format, and only on that:
+    a report runs a wide picture with the rail beside the text (from 64rem), a brief opens at the
+    text measure and drops its rail under the body, a photo essay puts the headline on the picture
+    and gives the page over to it (no rail). Columns: main (the text), rail (figures, more from the
+    desk), foot (byline cards, related reading). "Filed to <desk>" comes from the rootline.
+</f:comment>
+<f:variable name="desk" value="{breadcrumb.1}" />
+<f:variable name="shell"><f:if condition="{format} == 'report'"><f:then>max-w-article</f:then><f:else>max-w-content</f:else></f:if></f:variable>
+<halftone:organism.articleHead article="{article}" format="{format}" desk="{desk.title}" />
+<f:if condition="{format} == 'report'">
+    <f:then><f:variable name="grid">max-w-article mx-auto grid gap-x-10 px-4 pt-10 lg:grid-cols-[minmax(0,var(--content-width))_var(--rail-width)]</f:variable></f:then>
+    <f:else><f:variable name="grid">max-w-content mx-auto grid gap-x-10 px-4 pt-10</f:variable></f:else>
+</f:if>
+<div class="{grid}">
+    <div class="ht-body max-w-content min-w-0"><f:render.contentArea contentArea="{content.main}" /></div>
+    <f:if condition="{format} != 'essay' && {content.rail.records}">
+        <f:variable name="railClass"><f:if condition="{format} == 'report'"><f:then>ht-rail border-border mt-12 border-t pt-6 lg:sticky lg:top-20 lg:mt-0 lg:self-start lg:border-0 lg:pt-0</f:then><f:else>ht-rail border-border mt-12 border-t pt-6</f:else></f:if></f:variable>
+        <aside class="{railClass}">
+            <div class="space-y-10"><f:render.contentArea contentArea="{content.rail}" /></div>
+        </aside>
+    </f:if>
+</div>
+<f:if condition="{desk}">
+    <div class="{shell} mx-auto px-4">
+        <div class="max-w-content">
+            <p class="border-foreground text-muted mt-12 border-t-2 pt-3 font-mono text-[0.6875rem] uppercase">{f:translate(key: 'article.filedTo', domain: 'webcon_templates.themes.halftone')} <a href="{desk.link}">{desk.title}</a></p>
+        </div>
+    </div>
+</f:if>
+<div class="ht-foot ht-foot--{format}"><f:render.contentArea contentArea="{content.foot}" /></div>
+</html>

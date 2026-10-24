@@ -169,7 +169,8 @@ An empty element between words (`<b></b>`) becomes a space, so
 targets that are http(s), mailto:, tel:, relative, a fragment or a `{{…}}` placeholder; any other
 scheme unwraps the link to its words.
 
-File rules: `image: '.hero img'` or `{select, all, limit, optional, alt, title, description}`.
+File rules: `image: '.hero img'` or `{select, all, limit, optional, alt, title, description, link}`
+(`link` → `sys_file_reference.link`, e.g. the Unsplash page behind a caption's credit).
 The element may be an `<img>`, `<picture>`, `<source>`, an SVG `<image>`, anything with a
 `style="background-image:url()"`, or a wrapper containing an `<img>`. Alt text: the rule's
 `alt`, else (for replaced images) the assets.yaml `alt`, else the upstream `alt`
@@ -217,11 +218,15 @@ list goes into the text.
 
 Page properties: `uid` (reserved uids only), `title`, `slug`, `doktype`, `hidden`,
 `backendLayout`, `backendLayoutNextLevel`, `navTitle`, `navHide`, `description`, `subtitle`,
-`abstract`, `author`. Content keys must be unique on a page. `as:` / literal keys override
+`abstract`, `author`, `fields` (column names, core's camelCase ones such as `lastUpdated`
+included), `files` (a file rule read from the page's own route, or a literal list
+`[{src: 'EXT:…/Fixtures/…', alt, title, description}]`, e.g. an article's `media`). A literal
+content entry may be a record of another table (`table: sys_category`, no CType). Content keys must be unique on a page. `as:` / literal keys override
 the extracted entry (`fields`, `files`, `collections`, `flexform` merge per key; `null`
 removes one). `generate: imageCredits` fills `bodytext` with a credit list of every content
 image the site uses (from assets.yaml). Placeholders: `{{page:<key>}}`, `{{uid:<n>}}`,
-`{{site:<identifier>}}`, `{{record:<pageKey>/<recordKey>}}` (seeder, `_schema.json`).
+`{{site:<identifier>}}`, `{{record:<pageKey>/<recordKey>}}`, `{{pageuid:<key>}}` (a bare page
+uid for page relations such as posts `pages`; seeder, `_schema.json`).
 
 ## 3. `assets.yaml` (licence gate)
 
@@ -245,7 +250,10 @@ denylist:
 
 Every file the import ships needs a row: images of `files:` rules (→ fixtures), url()s of the
 theme CSS and images inside the layout chrome (→ `Resources/Public/Themes/<Theme>/Images|Fonts`),
-rows of kind `licence` (OFL texts → `…/Fonts/`). The import fails on a missing row, a sha256
+rows of kind `licence` (OFL texts → `…/Fonts/`), and rows whose `source` is `derived/<file>`
+(a file below `Build/Templates/<slug>/derived/` that replaces nothing: generated pictures for inner
+pages, a hand-written `fonts.css`, static frames; they ship without a File rule, the mapping names
+the fixture by path, and content ones are credited). The import fails on a missing row, a sha256
 mismatch, a licence outside `MIT, ISC, OFL-1.1, CC0-1.0, PDM-1.0, CC-BY-2.0/2.5/3.0/3.0-DE/3.0-BR/4.0,
 Unsplash, Pexels, generated`, a `drop` decision on a used file, a missing replacement, a
 denylisted sha256, or a missing author. `--propose-assets` writes

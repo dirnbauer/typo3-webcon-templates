@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "faq" archetype, variant 10 list (upstream has no questions block; built from its
+    rounded sand box and the visit list's hairlines): the heading and the muted lead on the left, the
+    questions on the right as native details rows between hairlines, each with a plus that turns
+    into a minus (answers read without JS). Questions with a group (item "category", in order) get an
+    orange group heading (h3) wherever the group changes, and the left column lists the groups as
+    in-page links and stays in view while the list scrolls (the questions page). The CTA (cta_label /
+    cta_link) is the quiet sand pill under the lead. tone-muted leaves the box off (on the paper).
+</f:comment>
+<f:variable name="grouped" value="0" />
+<f:for each="{data.webcon_items}" as="question"><f:if condition="{question.category}"><f:variable name="grouped" value="1" /></f:if></f:for>
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<ocra:layout.section class="pg-text faq{f:if(condition: '{grouped} == 1', then: ' faq--groups')}{f:if(condition: '{data.frame_class} == \'tone-muted\'', then: ' is-open')}" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}">
+    <div class="pg-split pg-split--solo">
+        <div class="pg-words faq-box" data-tpl-reveal>
+            <div class="faq-side">
+                <f:if condition="{data.eyebrow}"><p class="pg-kicker">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+                <ocra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="pg-h" />
+                <f:if condition="{data.lead}"><p class="pg-sub">{data -> f:render.text(field: 'lead')}</p></f:if>
+                <f:if condition="{grouped} == 1">
+                    <nav class="faq-idx" aria-labelledby="c{data.uid}-idx">
+                        <p class="faq-idx-h" id="c{data.uid}-idx">{f:translate(key: 'faq.topics', domain: 'webcon_templates.themes.ocra')}</p>
+                        <ul role="list">
+                            <f:variable name="previous" value="" />
+                            <f:variable name="group" value="0" />
+                            <f:for each="{data.webcon_items}" as="question"><f:if condition="{question.category} && {question.category} != {previous}"><f:variable name="group" value="{group + 1}" /><li><a href="#c{data.uid}-g{group}">{question.category}</a></li></f:if><f:variable name="previous" value="{question.category}" /></f:for>
+                        </ul>
+                    </nav>
+                </f:if>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><ocra:atom.pill href="{f:uri.typolink(parameter: data.cta_link)}" class="pill--sand faq-act">{data -> f:render.text(field: 'cta_label')}</ocra:atom.pill></f:if>
+            </div>
+            <f:if condition="{data.webcon_items}">
+                <div class="faq-list">
+                    <f:variable name="previous" value="" />
+                    <f:variable name="group" value="0" />
+                    <f:for each="{data.webcon_items}" as="question">
+                        <f:if condition="{question.category} && {question.category} != {previous}"><f:variable name="group" value="{group + 1}" /><h3 class="faq-grp" id="c{data.uid}-g{group}">{question -> f:render.text(field: 'category')}</h3></f:if>
+                        <f:variable name="previous" value="{question.category}" />
+                        <details class="faq-q"><summary>{question -> f:render.text(field: 'title')}<i aria-hidden="true"></i></summary><div class="faq-a">{question -> f:render.text(field: 'content')}</div></details>
+                    </f:for>
+                </div>
+            </f:if>
+        </div>
+    </div>
+</ocra:layout.section>
+</html>

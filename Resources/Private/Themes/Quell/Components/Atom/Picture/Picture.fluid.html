@@ -1,0 +1,22 @@
+<f:comment>
+    A responsive img of a FAL image: src at maxWidth (never wider than the original), srcset with
+    480 / 800 / 1200 / 1600 px candidates below that, and sizes = the width the layout gives it, so
+    phones load a 480 or 800 px file instead of the original. decorative writes alt="" (the
+    full-bleed photo behind the giant name); otherwise the file reference's alternative text is
+    used. priority = the first screen's photo: eager with fetchpriority high; the rest is lazy.
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="maxWidth" type="int" optional="{true}" default="1600" />
+<f:argument name="sizes" type="string" optional="{true}" default="100vw" />
+<f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:variable name="original" value="{image.properties.width}" />
+<f:variable name="largest" value="{f:if(condition: '{original} > 0 && {original} < {maxWidth}', then: original, else: maxWidth)}" />
+<f:comment>A candidate within 15 % of the largest file saves little and may weigh more than the original (a 1600 px rendition of a 1672 px WebP): only candidates below 85 % of it are offered.</f:comment>
+<f:variable name="ceiling" value="{largest * 0.85}" />
+<f:variable name="srcset"><f:for each="{0: 480, 1: 800, 2: 1200, 3: 1600}" as="candidate"><f:if condition="{candidate} < {ceiling}">{f:uri.image(image: image, maxWidth: candidate)} {candidate}w, </f:if></f:for>{f:uri.image(image: image, maxWidth: largest)} {largest}w</f:variable>
+<f:if condition="{priority}">
+    <f:then><f:if condition="{decorative}"><f:then><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" alt="" fetchpriority="high" /></f:then><f:else><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" fetchpriority="high" /></f:else></f:if></f:then>
+    <f:else if="{decorative}"><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" alt="" loading="lazy" decoding="async" /></f:else>
+    <f:else><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" loading="lazy" decoding="async" /></f:else>
+</f:if>

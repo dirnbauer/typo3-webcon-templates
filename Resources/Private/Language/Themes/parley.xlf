@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.parley">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.home">
+      <segment>
+        <source>Parley</source>
+      </segment>
+    </unit>
+    <unit id="header.navigation">
+      <segment>
+        <source>Main</source>
+      </segment>
+    </unit>
+    <unit id="header.dropdown">
+      <notes>
+        <note>aria-label of a dropdown group; title = the menu entry.</note>
+      </notes>
+      <segment>
+        <source>{title} links</source>
+      </segment>
+    </unit>
+    <unit id="header.cta">
+      <segment>
+        <source>Hire Parley</source>
+      </segment>
+    </unit>
+    <unit id="menu.open">
+      <segment>
+        <source>Open menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.close">
+      <segment>
+        <source>Close menu</source>
+      </segment>
+    </unit>
+    <unit id="footer.social">
+      <segment>
+        <source>Social media</source>
+      </segment>
+    </unit>
+    <unit id="footer.navigation">
+      <segment>
+        <source>Footer</source>
+      </segment>
+    </unit>
+    <unit id="footer.workflows">
+      <segment>
+        <source>Workflows</source>
+      </segment>
+    </unit>
+    <unit id="footer.company">
+      <segment>
+        <source>Company</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments.</note>
+      </notes>
+      <segment>
+        <source>© {year} {siteName}. All rights reserved.</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <segment>
+        <source>A fictional product: names, numbers and reviews are examples.</source>
+      </segment>
+    </unit>
+    <unit id="social.x">
+      <segment>
+        <source>X</source>
+      </segment>
+    </unit>
+    <unit id="social.linkedin">
+      <segment>
+        <source>LinkedIn</source>
+      </segment>
+    </unit>
+    <unit id="logos.ticker">
+      <notes>
+        <note>Not read out: the moving copy repeats the static list.</note>
+      </notes>
+      <segment>
+        <source>Client logos, moving</source>
+      </segment>
+    </unit>
+    <unit id="testimonials.track">
+      <notes>
+        <note>aria-label of the review row (a region).</note>
+      </notes>
+      <segment>
+        <source>Reviews, moving across</source>
+      </segment>
+    </unit>
+    <unit id="delegation.tabs">
+      <segment>
+        <source>Delegation features</source>
+      </segment>
+    </unit>
+    <unit id="hiw.tabs">
+      <segment>
+        <source>How it works, step by step</source>
+      </segment>
+    </unit>
+    <unit id="integrations.list">
+      <segment>
+        <source>Integrations</source>
+      </segment>
+    </unit>
+    <unit id="pricing.billing">
+      <segment>
+        <source>Billing period</source>
+      </segment>
+    </unit>
+    <unit id="pricing.monthly">
+      <segment>
+        <source>Monthly</source>
+      </segment>
+    </unit>
+    <unit id="pricing.annual">
+      <segment>
+        <source>Annual</source>
+      </segment>
+    </unit>
+    <unit id="compare.feature">
+      <segment>
+        <source>Feature</source>
+      </segment>
+    </unit>
+    <unit id="compare.included">
+      <segment>
+        <source>Included</source>
+      </segment>
+    </unit>
+    <unit id="compare.excluded">
+      <segment>
+        <source>Not included</source>
+      </segment>
+    </unit>
+    <unit id="compare.plan">
+      <segment>
+        <source>Plan to compare</source>
+      </segment>
+    </unit>
+    <unit id="workflow.by">
+      <notes>
+        <note>Before the Parley wordmark chip and the author (note field) of a workflow page.</note>
+      </notes>
+      <segment>
+        <source>Created by</source>
+      </segment>
+    </unit>
+    <unit id="workflow.view">
+      <segment>
+        <source>View workflow</source>
+      </segment>
+    </unit>
+    <unit id="article.back">
+      <segment>
+        <source>Blog</source>
+      </segment>
+    </unit>
+    <unit id="article.posted">
+      <notes>
+        <note>ICU: date is a formatted date string.</note>
+      </notes>
+      <segment>
+        <source>Posted {date}</source>
+      </segment>
+    </unit>
+    <unit id="waitlist.terms">
+      <segment>
+        <source>Terms&amp;Conditions</source>
+      </segment>
+    </unit>
+    <unit id="waitlist.byline">
+      <segment>
+        <source>For teams who delegate the busywork</source>
+      </segment>
+    </unit>
+    <unit id="error.code">
+      <segment>
+        <source>404</source>
+      </segment>
+    </unit>
+    <unit id="error.home">
+      <segment>
+        <source>Go to Home page</source>
+      </segment>
+    </unit>
+    <unit id="form.send">
+      <segment>
+        <source>Send your message</source>
+      </segment>
+    </unit>
+    <unit id="form.join">
+      <segment>
+        <source>Join waitlist</source>
+      </segment>
+    </unit>
+    <unit id="form.thanks">
+      <segment>
+        <source>Thank you so much!</source>
+      </segment>
+    </unit>
+    <unit id="form.thanksLead">
+      <segment>
+        <source>You’re now on the waitlist! Stay tuned for updates.</source>
+      </segment>
+    </unit>
+    <unit id="form.again">
+      <segment>
+        <source>Send another message</source>
+      </segment>
+    </unit>
+    <unit id="form.demo">
+      <segment>
+        <source>This is a demo site: the form checks what you type, but nothing is sent or stored.</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Parley</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening and page titles</source>
+      </segment>
+    </unit>
+    <unit id="ctype.logos">
+      <segment>
+        <source>Logos and integrations</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cards">
+      <segment>
+        <source>Feature and workflow cards</source>
+      </segment>
+    </unit>
+    <unit id="ctype.tabs">
+      <segment>
+        <source>Tabs with screens</source>
+      </segment>
+    </unit>
+    <unit id="ctype.testimonials">
+      <segment>
+        <source>What people say</source>
+      </segment>
+    </unit>
+    <unit id="ctype.pricing">
+      <segment>
+        <source>Pricing and comparison</source>
+      </segment>
+    </unit>
+    <unit id="ctype.faq">
+      <segment>
+        <source>Questions answered</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cta">
+      <segment>
+        <source>Call to action and sign-up</source>
+      </segment>
+    </unit>
+    <unit id="ctype.split">
+      <segment>
+        <source>Text with image or before and after</source>
+      </segment>
+    </unit>
+    <unit id="ctype.statement">
+      <segment>
+        <source>Proof quote with a figure</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Contact methods and form</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Blog posts</source>
+      </segment>
+    </unit>
+    <unit id="ctype.itemlist">
+      <segment>
+        <source>Numbered sections</source>
+      </segment>
+    </unit>
+    <unit id="ctype.team">
+      <segment>
+        <source>Authors and people</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title: headline, lede and stats</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.15">
+      <segment>
+        <source>Painted opening: headline over the artwork</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.150">
+      <segment>
+        <source>Centred page title with button and screen</source>
+      </segment>
+    </unit>
+    <unit id="variant.logos.10">
+      <segment>
+        <source>Client strip</source>
+      </segment>
+    </unit>
+    <unit id="variant.logos.11">
+      <segment>
+        <source>Integrations, two moving rows</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.13">
+      <segment>
+        <source>Why Parley: numbered cards that open</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.15">
+      <segment>
+        <source>Workflow tiles</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.152">
+      <segment>
+        <source>Product features: one wide, three small</source>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.10">
+      <segment>
+        <source>Delegation: list beside a screen</source>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.151">
+      <segment>
+        <source>How it works: pills over a painted panel</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.12">
+      <segment>
+        <source>Moving review cards</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.12">
+      <segment>
+        <source>Plans with monthly and annual prices</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.153">
+      <segment>
+        <source>Comparison table</source>
+      </segment>
+    </unit>
+    <unit id="variant.faq.10">
+      <segment>
+        <source>Questions beside the heading</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.10">
+      <segment>
+        <source>Centred band (error page)</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.11">
+      <segment>
+        <source>Sunset band over the artwork</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.12">
+      <segment>
+        <source>Sign-up beside a screen (waitlist)</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.10">
+      <segment>
+        <source>Text beside an image</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.15">
+      <segment>
+        <source>Before and after</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.154">
+      <segment>
+        <source>Quote with a key figure</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.15">
+      <segment>
+        <source>Contact methods with the form</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.15">
+      <segment>
+        <source>Featured post, list and grid</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Related posts</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.14">
+      <segment>
+        <source>Numbered sections (terms)</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Paper</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Sand</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Parley: home</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Parley: page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.article">
+      <segment>
+        <source>Parley: blog post</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.bare">
+      <segment>
+        <source>Parley: sign-up, no header (waitlist)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Parley: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.related">
+      <segment>
+        <source>Related posts</source>
+      </segment>
+    </unit>
+    <unit id="menu.jump">
+      <notes>
+        <note>Phones without JavaScript: the burger is a link to the page list in the footer.</note>
+      </notes>
+      <segment>
+        <source>All pages</source>
+      </segment>
+    </unit>
+    <unit id="form.againInline">
+      <notes>
+        <note>Waitlist confirmation: back to the empty e-mail field.</note>
+      </notes>
+      <segment>
+        <source>Add another address</source>
+      </segment>
+    </unit>
+    <unit id="pause.logos">
+      <notes>
+        <note>Pause switch (checkbox) of the moving logo row on narrow screens (WCAG 2.2.2).</note>
+      </notes>
+      <segment>
+        <source>Pause the client logos</source>
+      </segment>
+    </unit>
+    <unit id="pause.reviews">
+      <notes>
+        <note>Pause switch (checkbox) of the moving review row.</note>
+      </notes>
+      <segment>
+        <source>Pause the reviews</source>
+      </segment>
+    </unit>
+    <unit id="pause.integrations">
+      <notes>
+        <note>Pause switch (checkbox) of the two moving rows of tools.</note>
+      </notes>
+      <segment>
+        <source>Pause the integrations</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

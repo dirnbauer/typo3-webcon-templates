@@ -1,0 +1,66 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "cta" archetype. Variants (layout):
+      11 image-band "Meet your AI partner" (upstream section.cta): the painted sunset in a rounded
+                    panel, the headline with its italic second line, the lede and the button
+      10 band       the centred band of the error page (upstream section.nf): the faint ring mosaic
+                    (image; without one the skin draws the pixel mosaic),
+                    the oversized code (eyebrow, decorative), the headline and the way home
+      12 newsletter the sign-up of the waitlist (upstream .wl__main, Bare layout): launch date
+                    (eyebrow), headline, lede, the Form element (records, Parley's inline e-mail
+                    form) and the faces (images) with their line (note); without a form (the
+                    thank-you page) the social buttons and the button take its place
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="10"><f:render section="Band" arguments="{data: data}" /></f:case>
+    <f:case value="12"><f:render section="Signup" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Image" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Image">
+<parley:layout.section class="cta" id="c{data.uid}" anchor="cta" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div class="cta__panel">
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><parley:atom.picture image="{file}" maxWidth="2048" sizes="(min-width: 1280px) 1240px, 1729px" decorative="{true}" class="cta__bg" /></f:if></f:for>
+        <div class="cta__overlay"></div>
+        <div class="cta__content">
+            <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="cta__title" />
+            <f:if condition="{data.lead}"><p class="cta__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></f:if>
+        </div>
+    </div>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Band">
+<parley:layout.section class="nf" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <f:if condition="{data.image}"><f:then><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><parley:atom.picture image="{file}" maxWidth="2400" sizes="100vw" decorative="{true}" class="nf__mosaic" /></f:if></f:for></f:then><f:else><parley:atom.mosaic name="wide" class="nf__mosaic" /></f:else></f:if>
+    <f:if condition="{data.eyebrow}"><p class="nf__code" aria-hidden="true">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+    <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="nf__title" />
+    <f:if condition="{data.lead}"><p class="nf__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <f:if condition="{data.cta_link.url} && {data.cta_label}"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></f:if>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Signup">
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<parley:layout.section tag="div" class="wl__main" id="c{data.uid}" tone="{data.frame_class}">
+    <f:if condition="{data.eyebrow}"><p class="wl__launch">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+    <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="wl__title" />
+    <f:if condition="{data.lead}"><p class="wl__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <f:if condition="{form}">
+        <f:then><parley:molecule.form form="{form}" /></f:then>
+        <f:else>
+            <f:cObject typoscriptObjectPath="lib.parleySocial" />
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="wl__back"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" variant="secondary">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></p></f:if>
+        </f:else>
+    </f:if>
+    <f:if condition="{data.images} || {data.note}">
+        <div class="wl__social">
+            <f:if condition="{data.images}"><div class="wl__avatars" aria-hidden="true"><f:for each="{data.images}" as="face"><f:image image="{face}" maxWidth="72" alt="" width="36" height="36" /></f:for></div></f:if>
+            <f:if condition="{data.note}"><p class="wl__count">{data -> f:render.text(field: 'note')}</p></f:if>
+        </div>
+    </f:if>
+</parley:layout.section>
+</f:section>
+</html>

@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quiet Pages skin of the "itemlist" archetype, variant 14 numbered (upstream "How we work" on
+    /about/): the section heading and three columns, each with its mono number (the entry's kicker,
+    else its position: 01, 02 …), a serif title and a short text.
+</f:comment>
+<section class="shell mt-24" id="c{data.uid}"{f:if(condition: '{data.header} && {data.header_layout} != 100', then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <quietpages:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="serif text-section font-normal"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: 'italic') -> tpl:format.lines()}</f:else></f:editMode></quietpages:atom.heading>
+    <f:if condition="{data.lead}"><p class="mt-3 max-w-xl text-body">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <ol class="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+        <f:for each="{data.webcon_items}" as="item" iteration="i"><li>
+            <span class="font-mono text-sm text-muted"><f:if condition="{item.kicker}"><f:then>{item -> f:render.text(field: 'kicker')}</f:then><f:else><f:if condition="{i.cycle} < 10">0</f:if>{i.cycle}</f:else></f:if></span>
+            <h3 class="serif mt-3 text-title font-medium">{item -> f:render.text(field: 'title')}</h3>
+            <f:if condition="{item.text}"><p class="mt-3 leading-relaxed text-body">{item -> f:render.text(field: 'text')}</p></f:if>
+        </li></f:for>
+    </ol>
+</section>
+</html>

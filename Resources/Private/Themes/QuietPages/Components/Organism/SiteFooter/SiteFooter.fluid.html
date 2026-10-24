@@ -1,0 +1,49 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's footer: the wordmark, the magazine's description and its profiles (X, Bluesky,
+    GitHub, e-mail; from the site settings), "Sections" (the pages below Sections) and "The
+    magazine" (the footer pages of the site settings), then the bottom line: copyright, the
+    fictional-site note, the lab operator's real legal pages (cross-site, contract §2) and the
+    colophon "Set in Newsreader and Geist."
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="social" type="array" optional="{true}" default="{}" />
+<f:argument name="bluesky" type="string" optional="{true}" default="" />
+<f:argument name="sections" type="array" optional="{true}" default="{}" />
+<f:argument name="footerMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="legalMenu" type="array" optional="{true}" default="{}" />
+<f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+<footer class="mt-24 border-t border-line sm:mt-32">
+    <div class="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div class="max-w-sm">
+            <a href="{homeLink}" class="serif rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]">{brand.name}</a>
+            <f:if condition="{brand.description}"><p class="mt-4 text-[0.9375rem] leading-relaxed text-muted">{brand.description}</p></f:if>
+            <ul class="mt-6 flex items-center gap-1" aria-label="{f:translate(key: 'footer.social', domain: 'webcon_templates.themes.quiet_pages')}">
+                <f:if condition="{social.x}"><li><a href="{social.x}" class="icon-btn" aria-label="{f:translate(key: 'footer.x', domain: 'webcon_templates.themes.quiet_pages')}"><quietpages:atom.icon name="twitter-x" class="size-[1.05rem]" /></a></li></f:if>
+                <f:if condition="{bluesky}"><li><a href="{bluesky}" class="icon-btn" aria-label="{f:translate(key: 'footer.bluesky', domain: 'webcon_templates.themes.quiet_pages')}"><quietpages:atom.icon name="bluesky" class="size-[1.05rem]" /></a></li></f:if>
+                <f:if condition="{social.github}"><li><a href="{social.github}" class="icon-btn" aria-label="{f:translate(key: 'footer.github', domain: 'webcon_templates.themes.quiet_pages')}"><quietpages:atom.icon name="github" class="size-[1.05rem]" /></a></li></f:if>
+                <f:if condition="{brand.email}"><li><a href="mailto:{brand.email}" class="icon-btn" aria-label="{f:translate(key: 'footer.email', domain: 'webcon_templates.themes.quiet_pages')}"><quietpages:atom.icon name="mail" class="size-[1.05rem]" /></a></li></f:if>
+            </ul>
+        </div>
+        <f:if condition="{sections}">
+            <nav aria-labelledby="footer-sections">
+                <h2 id="footer-sections" class="text-sm font-medium">{f:translate(key: 'footer.sections', domain: 'webcon_templates.themes.quiet_pages')}</h2>
+                <ul class="mt-4 space-y-2.5"><f:for each="{sections}" as="item"><li><a href="{item.link}" class="footer-link" data-tpl-footer{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></li></f:for></ul>
+            </nav>
+        </f:if>
+        <f:if condition="{footerMenu}">
+            <nav aria-labelledby="footer-magazine">
+                <h2 id="footer-magazine" class="text-sm font-medium">{f:translate(key: 'footer.magazine', domain: 'webcon_templates.themes.quiet_pages')}</h2>
+                <ul class="mt-4 space-y-2.5"><f:for each="{footerMenu}" as="item"><li><a href="{item.link}" class="footer-link" data-tpl-footer{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></li></f:for></ul>
+            </nav>
+        </f:if>
+    </div>
+    <div class="shell">
+        <div class="qp-foot flex flex-col gap-2 border-t border-line py-7 text-sm text-muted sm:flex-row sm:items-start sm:justify-between">
+            <p>{f:translate(key: 'footer.copyright', domain: 'webcon_templates.themes.quiet_pages', arguments: {year: year, siteName: brand.name})} <span class="qp-foot-note">{f:translate(key: 'footer.disclaimer', domain: 'webcon_templates.themes.quiet_pages')}</span></p>
+            <div class="qp-foot-end"><f:if condition="{legalMenu}"><nav class="qp-legal" aria-label="{f:translate(key: 'footer.legal', domain: 'webcon_templates.themes.quiet_pages')}"><f:for each="{legalMenu}" as="item"><a href="{item.link}" class="footer-link" data-tpl-footer>{item.title}</a></f:for></nav></f:if><span>{f:translate(key: 'footer.colophon', domain: 'webcon_templates.themes.quiet_pages')}</span></div>
+        </div>
+    </div>
+</footer>
+</html>

@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Field frame of Fernlow's form (core Partials/Field/Field with upstream's markup): the element's
+    containerClassAttribute (.f, .f.full), the label with a muted "(optional)" for fields that are
+    not required, the control (a dashed underline), errors as .status.err and the description as
+    the .hint with the berry dot.
+</f:comment>
+<f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+    <f:if condition="{renderFieldset} == 1">
+        <f:then>
+            <fieldset class="{element.properties.fieldsetClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}">
+                <legend>{formvh:translateElementProperty(element: element, property: 'label')}<f:render section="Optional" arguments="{element: element}" /></legend>
+                <f:render section="Element" arguments="{_all}" />
+            </fieldset>
+        </f:then>
+        <f:else>
+            <div class="{element.properties.containerClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}">
+                <label{f:if(condition: '{doNotShowLabel} == 1', then: ' class="sr"') -> f:format.raw()} for="{element.uniqueIdentifier}">{formvh:translateElementProperty(element: element, property: 'label')}<f:render section="Optional" arguments="{element: element}" /></label>
+                <f:render section="Element" arguments="{_all}" />
+            </div>
+        </f:else>
+    </f:if>
+</f:form.validationResults>
+
+<f:section name="Optional"><f:if condition="{element.required}"><f:else> <span class="opt">{f:translate(key: 'form.optional', domain: 'webcon_templates.themes.fernlow')}</span></f:else></f:if></f:section>
+
+<f:section name="Element">
+    <f:format.raw>{elementContent}</f:format.raw>
+    <f:if condition="{validationResults.flattenedErrors} && {renderFieldset} != 1">
+        <p id="{element.uniqueIdentifier}-errors" class="status err" role="alert"><f:for each="{validationResults.errors}" as="error" iteration="e">{formvh:translateElementError(element: element, error: error)}<f:if condition="{e.isLast}"><f:else> </f:else></f:if></f:for></p>
+    </f:if>
+    <f:if condition="{element.properties.elementDescription}">
+        <p id="{element.uniqueIdentifier}-desc" class="hint">{formvh:translateElementProperty(element: element, property: 'elementDescription')}</p>
+    </f:if>
+</f:section>
+</html>

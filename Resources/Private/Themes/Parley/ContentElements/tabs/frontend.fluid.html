@@ -1,0 +1,69 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "tabs" archetype. Both variants are radio tabs (JavaScript.md, "tabs", radio
+    baseline): the visually hidden radios switch the screens with CSS :has() even without JS; the
+    shared module "tabs" adds the ARIA tab pattern, arrow keys and focus handling on top and keeps
+    the radios in step. Without JS the lists are radio groups (role radiogroup; the module turns them
+    into tablists). Inactive screens are hidden from focus and assistive technology (overrides.css,
+    visibility). Variants (layout):
+      10 tabs   "Tell Parley once" (upstream section.delegation): the vertical feature list with the
+                orange pixel chevron and the open description, beside the stage with the screen
+      151 pills "From ask to done" (upstream section.hiw): white pills over the painted panel and
+                the screen below them (upstream's Lottie animations, here their end frames)
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="151"><f:render section="Pills" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Delegation" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Delegation">
+<parley:layout.section class="delegation" id="c{data.uid}" anchor="delegation" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <header class="delegation__header">
+        <div class="delegation__heading">
+            <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+            <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" />
+        </div>
+        <f:if condition="{data.lead}"><p class="delegation__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </header>
+    <f:if condition="{data.webcon_items}">
+        <div class="delegation__inner" data-tpl-tabs>
+            <ol class="features" data-tpl-tablist role="radiogroup" aria-orientation="vertical" aria-label="{f:translate(key: 'delegation.tabs', domain: 'webcon_templates.themes.parley')}">
+                <f:for each="{data.webcon_items}" as="tab" iteration="i">
+                    <li class="feature" role="presentation">
+                        <input class="feature__radio visually-hidden" type="radio" name="c{data.uid}-tab" id="c{data.uid}-t{i.cycle}" value="{i.cycle}"{f:if(condition: i.isFirst, then: ' checked')}>
+                        <label class="feature__btn" for="c{data.uid}-t{i.cycle}" data-tpl-tab="c{data.uid}-p{i.cycle}"><parley:atom.icon name="pixel" /><span class="feature__head"><span class="feature__label">{tab -> f:render.text(field: 'title')}</span><f:if condition="{tab.text}"><span class="feature__desc">{tab -> f:render.text(field: 'text')}</span></f:if></span></label>
+                    </li>
+                </f:for>
+            </ol>
+            <div class="stage">
+                <f:for each="{data.webcon_items}" as="tab" iteration="i">
+                    <div class="mock" id="c{data.uid}-p{i.cycle}"><f:for each="{tab.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><parley:atom.picture image="{file}" maxWidth="1708" sizes="860px" class="mock__img" /></f:if></f:for></div>
+                </f:for>
+            </div>
+        </div>
+    </f:if>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Pills">
+<parley:layout.section class="hiw" id="c{data.uid}" anchor="how-it-works" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <header class="hiw__header">
+        <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+        <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2 h2--center" />
+        <f:if condition="{data.lead}"><p class="hiw__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </header>
+    <f:if condition="{data.webcon_items}">
+        <div class="hiw__panel" data-tpl-tabs>
+            <div class="hiw__pills" data-tpl-tablist role="radiogroup" aria-label="{f:translate(key: 'hiw.tabs', domain: 'webcon_templates.themes.parley')}">
+                <f:for each="{data.webcon_items}" as="tab" iteration="i"><label class="hiw__pill" for="c{data.uid}-t{i.cycle}" data-tpl-tab="c{data.uid}-p{i.cycle}"><input class="hiw__radio visually-hidden" type="radio" name="c{data.uid}-tab" id="c{data.uid}-t{i.cycle}" value="{i.cycle}"{f:if(condition: i.isFirst, then: ' checked')}>{tab -> f:render.text(field: 'title')}</label></f:for>
+            </div>
+            <div class="hiw__stage">
+                <f:for each="{data.webcon_items}" as="tab" iteration="i">
+                    <div class="hiw__lottie" id="c{data.uid}-p{i.cycle}"><f:for each="{tab.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><parley:atom.picture image="{file}" maxWidth="1920" sizes="(min-width: 1280px) 1200px, 92vw" class="hiw__frame" /></f:if></f:for></div>
+                </f:for>
+            </div>
+        </div>
+    </f:if>
+</parley:layout.section>
+</f:section>
+</html>

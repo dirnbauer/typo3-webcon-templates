@@ -1,0 +1,33 @@
+<html xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's product card (a.product-card): the 4:5 photo that slowly scales on hover, a hairline
+    that turns walnut, the name, the short description and the price in mono. entry is a menu
+    entry of a product page (theme TypoScript, setup.typoscript): {entry.link}, {entry.title} and
+    {entry.product}, the page's "product" hero (layout 13) — header = name, subheader = short
+    description, badge_text = price, images.0 = the card photo. index > 0 prints upstream's
+    zero-padded number (home: 01, 02, 03); level is the heading level of the name. The photo is
+    decorative: the name, the short description and the price already name the link.
+</f:comment>
+<f:argument name="entry" type="array" />
+<f:argument name="index" type="int" optional="{true}" default="0" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<f:argument name="sizes" type="string" optional="{true}" default="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw" />
+<f:variable name="product" value="{entry.product.0.record}" />
+<f:variable name="name" value="{f:if(condition: product.header, then: product.header, else: entry.title)}" />
+<f:variable name="detail" value="{product.subheader}" />
+<a href="{entry.link}" class="product-card group block" data-tpl-card data-tpl-reveal>
+    <div class="overflow-hidden bg-surface">
+        <f:for each="{product.images}" as="file" iteration="f"><f:if condition="{f.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]" maxWidth="1200" sizes="{sizes}" decorative="{true}" /></f:if></f:for>
+    </div>
+    <div class="product-card-meta mt-4 flex items-baseline justify-between gap-4 pt-3" data-tpl-card>
+        <div class="flex min-w-0 items-baseline gap-3">
+            <f:if condition="{index}"><span class="mono shrink-0 text-[0.6875rem] text-muted">{f:format.printf(value: '%02d', arguments: {0: index})}</span></f:if>
+            <div class="min-w-0">
+                <atelierko:atom.heading level="{level}" class="truncate text-[0.9375rem] font-medium tracking-[-0.015em]">{name}</atelierko:atom.heading>
+                <f:if condition="{detail}"><p class="mt-1 truncate text-[0.8125rem] text-muted">{detail}</p></f:if>
+            </div>
+        </div>
+        <f:if condition="{product.badge_text}"><span class="mono shrink-0 text-[0.8125rem]">{product.badge_text}</span></f:if>
+    </div>
+</a>
+</html>

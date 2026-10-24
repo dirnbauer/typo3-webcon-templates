@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ombra skin of the "banner" archetype, variant 11 interior (upstream section#interior): the room
+    photographed edge to edge under the veil, the eyebrow and headline over its foot, then the
+    notes on the room in three columns (items: title as the mono label, text). lead and the button
+    (cta_label / cta_link), when set, follow the headline.
+</f:comment>
+<ombra:layout.section class="interior-section" tone="{data.frame_class}" id="c{data.uid}" anchor="interior" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="interior-hero">
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.picture image="{file}" maxWidth="2400" sizes="100vw" /></f:if></f:for>
+        <div class="overlay overlay--veil"></div>
+        <div class="interior-caption">
+            <f:if condition="{data.eyebrow}"><p class="label-eyebrow">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+            <ombra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="display" />
+            <f:if condition="{data.lead}"><p class="interior-lead">{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="interior-action"><ombra:atom.buttonLink href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</ombra:atom.buttonLink></p></f:if>
+        </div>
+    </div>
+    <f:if condition="{data.webcon_items}">
+        <div class="container section">
+            <div class="feature-grid">
+                <f:for each="{data.webcon_items}" as="item">
+                    <section>
+                        <p class="label-eyebrow">{item -> f:render.text(field: 'title')}</p>
+                        <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
+                    </section>
+                </f:for>
+            </div>
+        </div>
+    </f:if>
+</ombra:layout.section>
+</html>

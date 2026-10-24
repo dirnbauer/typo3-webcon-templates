@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ombra skin of the "faq" archetype, variant 10 list (the one-pager has no questions; built from
+    its own parts): the numbered-eyebrow head, then each question as a native <details> row ruled
+    like the courses of the tasting menu, the question in Cormorant with an ember plus that turns,
+    the answer in the muted body text. The button (cta_label / cta_link) closes the list.
+</f:comment>
+<ombra:layout.section class="section faq-section" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="container section-grid">
+        <ombra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+        <f:if condition="{data.lead}"><div class="text-block faq-lead reveal" data-tpl-reveal><p>{data -> f:render.text(field: 'lead')}</p></div></f:if>
+        <div class="faq-list">
+            <f:for each="{data.webcon_items}" as="item">
+                <details class="faq-item reveal" data-tpl-reveal>
+                    <summary><span class="faq-q">{item -> f:render.text(field: 'title')}</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                    <div class="faq-a">{item -> f:render.text(field: 'content')}</div>
+                </details>
+            </f:for>
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="faq-action"><ombra:atom.buttonLink href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</ombra:atom.buttonLink></p></f:if>
+        </div>
+    </div>
+</ombra:layout.section>
+</html>

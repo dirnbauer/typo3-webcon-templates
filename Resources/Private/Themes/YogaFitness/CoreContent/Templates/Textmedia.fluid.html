@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Text with media in upstream's first-visit rhythm (.visit): the heading and the subheader on
+    the left, the text on the right. A list of the form <li><strong>Title</strong>Text</li> is set
+    as upstream's bordered two-column steps (.notes, without the "Step n" counter). With 3 or more
+    image columns (imagecols) the text comes first and the media become a grid of captioned
+    thumbnails (the image credits page); otherwise up to two images sit below the text.
+</f:comment>
+<yogafitness:layout.section class="section section--textmedia" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}" container="{f:if(condition: '{record.imagecols} >= 3', then: 'credits', else: 'visit notes')}">
+    <f:if condition="{record.imagecols} >= 3">
+        <f:then>
+            <f:render partial="Header" arguments="{record: record}" />
+            <f:if condition="{record.bodytext}"><div class="credits__text">{record -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="{record.assets}"><ul class="credits__grid"><f:for each="{record.assets}" as="file"><li><figure><div class="credits__media"><yogafitness:atom.picture image="{file}" maxWidth="640" sizes="(min-width: 1100px) 22vw, (min-width: 720px) 30vw, 46vw" /></div><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></li></f:for></ul></f:if>
+        </f:then>
+        <f:else>
+            <div class="visit__intro">
+                <f:if condition="{record.header} && {record.header_layout} != 100"><yogafitness:atom.heading level="{f:if(condition: record.header_layout, then: record.header_layout, else: 2)}" id="c{record.uid}-h"><f:editMode><f:then>{record -> f:render.text(field: 'header')}</f:then><f:else>{record.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></yogafitness:atom.heading></f:if>
+                <f:if condition="{record.subheader}"><p>{record -> f:render.text(field: 'subheader')}</p></f:if>
+            </div>
+            <div class="notes__body">
+                <f:if condition="{record.bodytext}">{record -> f:render.text(field: 'bodytext')}</f:if>
+                <f:if condition="{record.assets}"><div class="notes__media"><f:for each="{record.assets}" as="file" iteration="i"><f:if condition="{i.index} < 2"><figure><yogafitness:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 980px) 40vw, 92vw" /><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></f:if></f:for></div></f:if>
+            </div>
+        </f:else>
+    </f:if>
+</yogafitness:layout.section>
+</html>

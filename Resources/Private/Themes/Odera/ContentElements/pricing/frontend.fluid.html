@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "pricing" archetype, variant 10 notes, drawn as Odera's fee table (beyond the
+    one-pager, in the treatment section's language: dot eyebrow, the .lines headline, the muted side
+    text, spec-style facts). The validity line (period_label) sits under the head; then one group per
+    entry under a hairline — on the left the short label (kicker), the two-part title, a sentence,
+    the starting price with its unit, the time (period) and a quiet link to the treatment's page; on
+    the right the price rows (features: label, value, detail) as a definition list, figures in
+    Bodoni. The note closes the table. One entry makes the compact fee box of a treatment page.
+</f:comment>
+<odera:layout.section class="fee" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <odera:molecule.sectionHead record="{data}" class="fee-head" id="c{data.uid}-h" level="{data.header_layout}" />
+    <f:if condition="{data.period_label}"><p class="fee-valid lbl muted">{data -> f:render.text(field: 'period_label')}</p></f:if>
+    <f:if condition="{data.webcon_items}">
+        <div class="fee-groups">
+            <f:for each="{data.webcon_items}" as="item" iteration="i">
+                <article class="fee-grp" aria-labelledby="c{data.uid}-g{i.cycle}">
+                    <div class="fee-side">
+                        <f:if condition="{item.kicker}"><p class="fee-kicker lbl muted">{item -> f:render.text(field: 'kicker')}</p></f:if>
+                        <odera:molecule.headline record="{item}" field="title" id="c{data.uid}-g{i.cycle}" level="3" class="fee-title" />
+                        <f:if condition="{item.text}"><p class="fee-text muted">{item -> f:render.text(field: 'text')}</p></f:if>
+                        <f:if condition="{item.value} || {item.period}">
+                            <p class="fee-from"><f:if condition="{item.value}"><span class="fee-v">{item -> f:render.text(field: 'value')}</span></f:if><f:if condition="{item.unit}"> <span class="fee-u">{item -> f:render.text(field: 'unit')}</span></f:if><f:if condition="{item.period}"><span class="fee-p lbl muted">{item -> f:render.text(field: 'period')}</span></f:if></p>
+                        </f:if>
+                        <f:if condition="{item.link.url}"><p class="fee-more"><a href="{f:uri.typolink(parameter: item.link)}"><f:if condition="{item.link_label}"><f:then>{item -> f:render.text(field: 'link_label')}</f:then><f:else>{f:translate(key: 'treatments.more', domain: 'webcon_templates.themes.odera')}</f:else></f:if><odera:atom.icon name="arrow" /></a></p></f:if>
+                    </div>
+                    <f:if condition="{item.features}">
+                        <dl class="fee-rows">
+                            <f:for each="{item.features}" as="row"><div><dt>{row -> f:render.text(field: 'label')}<f:if condition="{row.detail}"><small>{row -> f:render.text(field: 'detail')}</small></f:if></dt><dd>{row -> f:render.text(field: 'value')}</dd></div></f:for>
+                        </dl>
+                    </f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+    <f:if condition="{data.note}"><p class="fee-note muted">{data -> f:render.text(field: 'note')}</p></f:if>
+</odera:layout.section>
+</html>

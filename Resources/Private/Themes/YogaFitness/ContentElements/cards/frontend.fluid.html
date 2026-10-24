@@ -1,0 +1,44 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "cards" archetype.
+    16 classes (upstream section#classes): section head with the quiet timetable button, then the
+       class cards in rows of three (Molecule/ClassCard).
+    11 steps (upstream section#visit): heading, lead and the dark button on the left, the four
+       bordered "Step n" cells (title in Instrument Serif, text) on the right.
+    17 events (upstream section#retreats): section head with the quiet button, then the photo
+       cards with the date badge (Molecule/Retreat).
+    Section ids are upstream's (#classes, #visit, #retreats); the button is the element's CTA.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="11">
+        <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="visit" labelledby="c{data.uid}-h" container="visit">
+            <div class="visit__intro">
+                <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:render section="Header" arguments="{data: data}" /></yogafitness:atom.heading>
+                <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--dark" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if>
+            </div>
+            <ol class="steps">
+                <f:for each="{data.webcon_items}" as="item"><li><h3>{item -> f:render.text(field: 'title')}</h3><f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if></li></f:for>
+            </ol>
+        </yogafitness:layout.section>
+    </f:case>
+    <f:case value="17">
+        <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="retreats" labelledby="c{data.uid}-h">
+            <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h"><f:render section="Action" arguments="{data: data}" /></yogafitness:molecule.sectionHead>
+            <div class="retreats">
+                <f:for each="{data.webcon_items}" as="item"><yogafitness:molecule.retreat item="{item}" /></f:for>
+            </div>
+        </yogafitness:layout.section>
+    </f:case>
+    <f:defaultCase>
+        <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="classes" labelledby="c{data.uid}-h">
+            <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h"><f:render section="Action" arguments="{data: data}" /></yogafitness:molecule.sectionHead>
+            <div class="classes__grid">
+                <f:for each="{data.webcon_items}" as="item"><yogafitness:molecule.classCard item="{item}" /></f:for>
+            </div>
+        </yogafitness:layout.section>
+    </f:defaultCase>
+</f:switch>
+<f:section name="Header"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:section>
+<f:section name="Action"><f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--line" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if></f:section>
+</html>

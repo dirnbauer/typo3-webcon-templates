@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "faq" archetype, variant 10 list (upstream section#faq): heading,
+    lead and the dark button on the left, the questions on the right as native details with the
+    round plus that turns into a dark cross (the first one open, as upstream). Answers read
+    without JavaScript; browsers with interpolate-size animate the opening.
+</f:comment>
+<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="faq" labelledby="c{data.uid}-h" container="faq">
+    <div class="faq__intro">
+        <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></yogafitness:atom.heading>
+        <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--dark" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if>
+    </div>
+    <f:if condition="{data.webcon_items}">
+        <div class="faq__list">
+            <f:for each="{data.webcon_items}" as="question" iteration="i">
+                <details{f:if(condition: i.isFirst, then: ' open')}><summary>{question -> f:render.text(field: 'title')}<span class="faq__icon" aria-hidden="true"><yogafitness:atom.icon name="plus" size="14" /></span></summary>{question -> f:render.text(field: 'content')}</details>
+            </f:for>
+        </div>
+    </f:if>
+</yogafitness:layout.section>
+</html>

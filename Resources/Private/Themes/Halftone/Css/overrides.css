@@ -1,0 +1,301 @@
+/*
+  Halftone — hand fixes on top of the upstream bundle (unlayered, appended last). Upstream's static
+  state is the design: these rules only carry what the Astro markup carried inline or on <body>, and
+  fix what breaks in the TYPO3 composition (several content elements where upstream had one block).
+*/
+
+/* <body class="bg-background text-foreground flex min-h-screen flex-col"> upstream; the base set
+   writes the body tag (data-tpl-template), so the theme sets it here. */
+body[data-tpl-template='halftone'] {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* An article body made of several text elements reads as one column (upstream: one .article-body). */
+.ht-body > .article-body + .article-body,
+.ht-body > * + .article-body {
+  margin-block-start: 1.1em;
+}
+.ht-body > .ht-section:first-child {
+  margin-block-start: 0;
+}
+
+/* Byline cards (shortcuts to the data folder) sit at the measure of the article they close: a
+   report's head runs to body + rail, a brief's and an essay's to the text measure. */
+.ht-shell {
+  max-inline-size: var(--content-width);
+}
+.ht-foot--report .ht-shell {
+  max-inline-size: var(--article-width);
+}
+.ht-byline + .ht-byline > div > div {
+  margin-block-start: 1.5rem;
+}
+
+/* The rail's blocks are separate elements: keep upstream's 2.5rem between them (space-y-10). */
+.ht-rail > div > * + * {
+  margin-block-start: 2.5rem;
+}
+
+/* Back-of-book pages: a section right under the page head keeps upstream's rhythm. */
+.ht-page > .ht-head + * {
+  margin-block-start: 3.5rem;
+}
+@media (min-width: 40rem) {
+  .ht-page > .ht-head + * {
+    margin-block-start: 5rem;
+  }
+}
+
+/* The colophon's picture credits: a table in the text column, read as a list at every width — the
+   picture in bold on its own line, then photographer, licence and source — so no title breaks
+   twice in a squeezed first column (and nothing scrolls sideways on phones). */
+.article-body table a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.article-body table td:first-child {
+  font-weight: 700;
+}
+.article-body table,
+.article-body tbody,
+.article-body tr,
+.article-body td {
+  display: block;
+}
+.article-body thead {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.article-body tr {
+  padding-block: 0.6em;
+  border-block-end: 1px solid var(--border);
+}
+.article-body td {
+  display: inline;
+  padding: 0;
+  border: 0;
+}
+.article-body td:first-child {
+  display: block;
+}
+.article-body td:nth-child(2)::after,
+.article-body td:nth-child(3)::after {
+  content: ' · ';
+  color: var(--muted);
+}
+
+/* Phones: the desks and the scheme switch share one line (upstream wraps "System" alone onto a
+   second line — an orphan); the gap tightens instead. */
+@media (max-width: 39.99rem) {
+  .ht-bar,
+  .ht-desks {
+    column-gap: 0.85rem;
+  }
+}
+
+/* A back-of-book list of single links (the colophon's contact addresses) is upstream's mono list:
+   upper case, the spot-red square markers of .article-body, each row padded to a thumb-sized target. */
+.ht-section .article-body ul:has(> li > a:only-child) {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+.ht-section .article-body ul:has(> li > a:only-child) a {
+  display: inline-block;
+  padding-block: 0.375rem;
+}
+
+/* A rundown on a back-of-book page (the 404's latest stories) already sits in the page's column. */
+.ht-page > section.max-w-content {
+  padding-inline: 0;
+}
+
+/*
+  Phones and tablets: below 64rem upstream's scrim runs the 0.92 floor up the whole plate, because
+  the cover lines fill it top to bottom — and the photograph is lost (research note: "the heavy
+  scrim hides the photo, which is lost entirely on mobile"; on a tablet the cover opens on a flat
+  dark slab). Below 64rem the cover and a desk front give the picture a band of its own under the
+  wordmark (or the desk's name): the image covers only the head of the plate, the scrim keeps the
+  floors where type sits (0.85 behind the wordmark, as upstream; >= 0.92 from where the lead story
+  starts) and opens over the band between them. From 40rem the type is larger and the plate's
+  padding deeper, so the opening starts lower and the band is taller.
+  The essay strip, whose type sits at the foot, is a .plate--bottom (upstream's essay head).
+*/
+@media (max-width: 63.99rem) {
+  .plate.ht-band {
+    --ht-open: 5rem;
+    --ht-band: 21rem;
+    display: grid;
+    grid-template-rows: minmax(calc(var(--ht-band) - 2rem), auto) auto;
+    align-content: start;
+    row-gap: 2.5rem;
+  }
+  .plate.ht-band--desk {
+    --ht-open: 10.5rem;
+    --ht-band: 26rem;
+  }
+  .plate.ht-band > img,
+  .plate.ht-band > picture {
+    block-size: calc(var(--ht-band) + 2.5rem);
+  }
+  .plate.ht-band::after {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--plate) 85%, transparent) 0,
+      color-mix(in srgb, var(--plate) 85%, transparent) var(--ht-open),
+      color-mix(in srgb, var(--plate) 20%, transparent) calc(var(--ht-open) + 3.5rem),
+      color-mix(in srgb, var(--plate) 25%, transparent) calc(var(--ht-band) - 2.5rem),
+      color-mix(in srgb, var(--plate) 92%, transparent) calc(var(--ht-band) + 1rem),
+      var(--plate) calc(var(--ht-band) + 2.5rem)
+    );
+  }
+  .plate.ht-band > p.absolute {
+    inset-block: calc(var(--ht-band) - 2.25rem) auto;
+  }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .plate.ht-band {
+    --ht-open: 9.5rem;
+    --ht-band: 32rem;
+  }
+  .plate.ht-band--desk {
+    --ht-open: 13rem;
+    --ht-band: 36rem;
+  }
+}
+
+/*
+  The cover's desk blocks: upstream's three columns leave the second row short (Ports: one story
+  beside two empty cells; the other desks: an empty third cell). Six columns from 64rem: the lead
+  takes four, the story beside it two; later rows go in thirds, a last row of two splits in halves
+  and a lone last item takes the whole row, set as a row (picture over four columns, type beside).
+  Two columns from 40rem: an odd last item takes the row the same way. The desk tile (the way on to
+  the whole desk) is the last item, so a row always closes.
+*/
+.ht-deskgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 1.75rem;
+  row-gap: 2.5rem;
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .ht-deskgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ht-deskgrid > :nth-child(odd):last-child:not(:first-child) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
+  }
+  .ht-deskgrid > :nth-child(odd):last-child:not(:first-child) > :last-child {
+    margin-block-start: 0;
+  }
+}
+@media (min-width: 64rem) {
+  .ht-deskgrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ht-deskgrid > * {
+    grid-column: span 2;
+  }
+  .ht-deskgrid > :first-child {
+    grid-column: span 4;
+  }
+  .ht-deskgrid > :first-child:last-child {
+    grid-column: 1 / -1;
+  }
+  .ht-deskgrid > :nth-child(3n + 3):nth-last-child(2),
+  .ht-deskgrid > :nth-child(3n + 4):last-child {
+    grid-column: span 3;
+  }
+  /* An item across the row reads as a row: picture (or the desk tile's panel) beside the type. */
+  .ht-deskgrid > :nth-child(3n + 3):last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
+  }
+  .ht-deskgrid > :nth-child(3n + 3):last-child > :first-child {
+    grid-column: span 4;
+  }
+  .ht-deskgrid > :nth-child(3n + 3):last-child > :last-child {
+    grid-column: span 2;
+    margin-block-start: 0;
+  }
+}
+/* The desk tile's panel sets the desk's name to the panel's width (a third, a half or a row), on a
+   fine dot screen that fades out towards the name: the magazine's own halftone, in paper grey. */
+.ht-desktile__panel {
+  position: relative;
+  container-type: inline-size;
+  color: var(--foreground);
+}
+.ht-desktile__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--foreground) 16%, transparent) 1.1px, transparent 1.6px);
+  background-size: 7px 7px;
+  -webkit-mask-image: linear-gradient(to bottom left, #000 0, transparent 75%);
+  mask-image: linear-gradient(to bottom left, #000 0, transparent 75%);
+  pointer-events: none;
+}
+.ht-desktile__name {
+  position: relative;
+}
+.ht-desktile__name {
+  font-size: clamp(2.25rem, 19cqi, 7rem);
+  overflow-wrap: anywhere;
+}
+/* Phones stack every card: the tile's panel becomes a band, so the desk ends on a bar, not a box. */
+@media (max-width: 39.99rem) {
+  .ht-desktile__panel {
+    aspect-ratio: 3 / 1;
+  }
+}
+.ht-desktile__panel:hover {
+  color: var(--primary);
+}
+
+/* The desk index that closes the cover: one row per desk — name, standing line, folio. */
+@media (min-width: 40rem) {
+  .ht-index {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+  .ht-index > :nth-child(3) {
+    grid-column: 2;
+  }
+}
+@media (min-width: 64rem) {
+  .ht-index {
+    grid-template-columns: 14rem minmax(0, 1fr) 16rem;
+  }
+  .ht-index > :nth-child(3) {
+    grid-column: 3;
+    text-align: end;
+  }
+}
+
+/* The plate credit sits on the photograph wherever it falls: a soft shadow keeps it legible over
+   pale stone or sky. */
+.ht-credit {
+  text-shadow:
+    0 0 4px rgb(0 0 0 / 0.6),
+    0 0 1px rgb(0 0 0 / 0.8);
+}
+
+/* The credit beside a caption is set back with opacity upstream (0.8), which takes the muted grey
+   under AA on the paper (3.9:1); 0.9 keeps the step and reads 4.8:1. */
+figcaption .opacity-80 {
+  opacity: 0.9;
+}

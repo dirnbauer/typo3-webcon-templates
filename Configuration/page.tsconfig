@@ -38,4 +38,23 @@ TCEFORM.tt_content {
 # fails when a definition under Resources/Private/Forms/<Theme>/ is missing here.
 TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
   settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/AtelierKo/enquiry.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/AtelierKo/newsletter.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Fernlow/booking.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ombra/reservation.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Quell/project.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/QuietPages/newsletter.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/QuietPages/contact.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/order.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/workshop.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/commission.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/wholesale.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/feedback.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/write.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/letter.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/giftcard.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/YogaFitness/contact.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/YogaFitness/newsletter.form.yaml)
 }

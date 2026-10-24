@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Head of a journal article, built from the page properties (record = the page as a record; the
+    slot "title" is the page title, inline-editable):
+    the parent page as the dot eyebrow (a link back to the journal), the title as the page's h1 in
+    Bodoni, the subtitle as an italic dek beside the facts (author, date), the cover (media) as a
+    wide framed photo with its description as a muted caption, and the abstract as the standfirst
+    that opens the text column. Built from Odera's own parts (dot, .pg-h type, .pg-facts, .ph).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="parentTitle" type="string" optional="{true}" default="" />
+<f:argument name="parentLink" type="string" optional="{true}" default="" />
+<f:variable name="titleContent"><f:slot name="title" /></f:variable>
+<f:variable name="cover" value="" />
+<f:for each="{record.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<header class="ar-head">
+    <f:if condition="{parentTitle}"><p class="dot"><f:if condition="{parentLink}"><f:then><a href="{parentLink}">{parentTitle}</a></f:then><f:else>{parentTitle}</f:else></f:if></p></f:if>
+    <h1 class="ar-h" id="page-title">{titleContent -> f:format.raw()}</h1>
+    <div class="ar-row">
+        <dl class="pg-facts ar-facts">
+            <f:if condition="{record.author}"><div><dt class="lbl">{f:translate(key: 'journal.author', domain: 'webcon_templates.themes.odera')}</dt><dd>{record.author}</dd></div></f:if>
+            <f:if condition="{record.lastUpdated}"><div><dt class="lbl">{f:translate(key: 'journal.published', domain: 'webcon_templates.themes.odera')}</dt><dd><f:format.date format="j F Y">{record.lastUpdated}</f:format.date></dd></div></f:if>
+        </dl>
+        <f:if condition="{record.subtitle}"><p class="ar-dek">{record.subtitle}</p></f:if>
+    </div>
+    <f:if condition="{cover}">
+        <figure class="ar-cover">
+            <odera:atom.photo image="{cover}" class="ar-media ph" maxWidth="2400" sizes="100vw" priority="{true}" />
+            <f:if condition="{cover.description}"><figcaption class="pg-caption">{cover.description}</figcaption></f:if>
+        </figure>
+    </f:if>
+    <f:if condition="{record.abstract}"><div class="ar-lede"><p>{record.abstract}</p></div></f:if>
+</header>
+</html>

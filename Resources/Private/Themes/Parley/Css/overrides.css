@@ -1,0 +1,451 @@
+/* Parley — hand fixes on top of upstream's CSS (appended last, unlayered; Architecture.md §9).
+   Upstream's static state is the design: these rules only connect upstream's classes to the TYPO3
+   markup (radio tabs instead of scripted is-active, inline SVG mosaics instead of images, EXT:form
+   markup, core content elements) and rebuild the motion upstream's scripts drew, in CSS. */
+
+/* ------------------------------------------------------------------ shell */
+
+/* TYPO3's own content anchor sits on an empty marker inside a section that keeps upstream's id. */
+.tpl-anchor { position: absolute; }
+section[id], header[id], article[id] { scroll-margin-top: 96px; }
+
+/* The burger ships hidden (JS module Parley/nav reveals it); without JS its twin, a link of the same
+   shape, jumps to the footer, which lists every page (the Workflows title links the overview). */
+.nav__toggle[hidden] { display: none !important; }
+.nav__jump { text-decoration: none; }
+.tpl-js .nav-bar .nav__jump { display: none; }
+.footer__col .footer__col-title a { padding: 0; font: inherit; color: inherit; }
+.nav__brand img { width: auto; height: 18px; display: block; }
+.nav-bar .nav__links a[aria-current="page"] { opacity: .65; }
+/* Phones: the open menu never runs past the screen (it scrolls), and long drop entries wrap. */
+@media (width <= 810px) {
+    .nav-bar.is-open .nav__right { max-height: calc(100dvh - 72px); }
+    .nav-bar .nav__dropitem { white-space: normal; }
+}
+
+/* Footer links on phones: two columns for the site's pages, the legal links on their own row. */
+@media (width <= 810px) {
+    .footer .footer__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; width: 100%; }
+    .footer .footer__col { width: auto; }
+    .footer .footer__col:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+    .footer .footer__col:nth-child(3) .footer__col-title { grid-column: 1 / -1; }
+    /* The copyright carries the demo note (two lines): the mark grows so the mosaic stays above it. */
+    .footer .footer__mark { height: 248px; }
+    .footer .footer__bottom { bottom: 24px; }
+}
+
+/* The main landmark is upstream's .container; the footer is its sibling inside .page. */
+main.container { flex: 1 0 auto; }
+/* The skip link's target takes focus (tabindex -1) without drawing a ring around the whole page. */
+#main-content:focus { outline: none; }
+.footer__note { color: var(--x-grey-500); }
+.footer__col a[aria-current="page"] { color: var(--grey-900); }
+.footer__col a { white-space: nowrap; }
+/* "Terms & Conditions" (upstream wrote "Terms&Conditions") is wider than upstream's 133 px column. */
+@media (width > 810px) { .footer .footer__col { width: auto; min-width: 133px; } }
+/* Integration glyphs: upstream's tile images carry their own padding; the neutral glyphs do not. */
+.int-tile img { width: 40px; height: 40px; }
+/* Upstream's rows are colourful app tiles; the neutral glyphs get the painted palette instead (sand,
+   sky, sage, plum, apricot tiles with the glyph tuned to each), so the rows read as different tools. */
+.int-marquee__set > .int-tile:nth-child(8n + 1) { background: #f5e9d8; }
+.int-marquee__set > .int-tile:nth-child(8n + 2), .int-marquee__set > .int-tile:nth-child(8n + 7) { background: #e1e9f0; }
+.int-marquee__set > .int-tile:nth-child(8n + 2) img, .int-marquee__set > .int-tile:nth-child(8n + 7) img { filter: hue-rotate(190deg) saturate(.85) brightness(1.02); }
+.int-marquee__set > .int-tile:nth-child(8n + 3), .int-marquee__set > .int-tile:nth-child(8n + 8) { background: #e4eadd; }
+.int-marquee__set > .int-tile:nth-child(8n + 3) img, .int-marquee__set > .int-tile:nth-child(8n + 8) img { filter: hue-rotate(68deg) saturate(.55) brightness(.75); }
+.int-marquee__set > .int-tile:nth-child(8n + 4) { background: #eee2e9; }
+.int-marquee__set > .int-tile:nth-child(8n + 4) img { filter: hue-rotate(295deg) saturate(.6) brightness(.98); }
+.int-marquee__set > .int-tile:nth-child(8n + 6) { background: #fbe6d1; }
+@media (width <= 810px) { .int-tile img { width: 32px; height: 32px; } }
+
+/* ------------------------------------------------------------------ contrast (WCAG 2.2 AA) */
+/* Upstream's orange as a text colour (2.3:1 on the paper) and its muted grey (3.3:1) miss AA for
+   their 12-14 px. Orange text is a burnt orange of the same hue (5:1 on paper, 4.6:1 on sand); the
+   muted grey a shade darker (5.2:1 / 4.7:1); the unselected delegation steps take that grey. The
+   orange surfaces (buttons, chips, squares, check marks) stay upstream's. */
+:root { --x-grey-500: #6f675e; --x-brand-ink: #a65500; --x-brand-ink-lg: #c46a00; --x-error-ink: #c8102e; --x-placeholder: #716a60; }
+/* Large figures (24 px and up need 3:1) keep more of upstream's bright orange: 3.6:1 on paper. */
+.wdquote__value, h3.wdquote__value { color: var(--x-brand-ink-lg); }
+/* Placeholders read as hints (lighter than typed text, still 4.5:1 on the field). */
+.cform__input::placeholder, .wl__input::placeholder { color: var(--x-placeholder); }
+/* Focus indicators need 3:1 against the paper and the white panels (WCAG 1.4.11): upstream's orange
+   rings (2.3:1) are drawn in the burnt orange instead; the orange fills stay. */
+.skip-link:focus-visible, .tcard__source:focus-visible { outline-color: var(--x-brand-ink); }
+.wcard:focus-visible { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--x-brand-ink); }
+.cform__input:focus-visible { border-color: var(--x-brand-ink); box-shadow: 0 0 0 1px var(--x-brand-ink); }
+.badge, .ts-badge, .wl__launch, .ctable__group, .ctable__grouprow th, .fcol--parley .fcol__title,
+.bfeat__title a:hover, .bside__title a:hover, a.bcard__link:hover .bcard__title { color: var(--x-brand-ink); }
+.delegation .feature:not(:has(.feature__radio:checked)) .feature__label { color: var(--x-grey-500); }
+/* White type sits on the painted panels; their dark tone painted behind the image lets contrast
+   checkers measure against what the reader sees. */
+.cta__panel { background-color: #6b3a24; }
+.wcard__number[data-number]::before { content: attr(data-number); }
+
+/* Display headings never leave an orphan word. */
+.h2, .phero__title, .wdhero__title, .hero__headline, .cta__title, .nf__title, .legal__title, .article__title, .wcard__title { text-wrap: balance; }
+/* balance stops at a <br>: on narrow phones the 44 px display lines ("nobody wants to do")
+   shrink with the viewport instead of dropping their last word. */
+@media (width <= 810px) { .phero__title.ts-display, .wdhero__title { font-size: min(var(--h1-size), 10.8vw); } }
+
+/* Sand band (frame_class tone-muted): upstream's footer colour behind a section. */
+.tpl-tone-muted { background: var(--footer); border-radius: var(--radius-xl); padding-inline: 40px; }
+
+/* ------------------------------------------------------------------ hero: the panel opens to full width */
+
+/* Upstream scripted this (hero.js: 500 px of scroll, smoothstep, the image growing 0.023 % per px).
+   Here it is a scroll-driven animation of the same properties; without support, with reduced
+   motion or with JS off the panel stays in its resting place, as upstream's static state. */
+@property --img-scale { syntax: '<number>'; inherits: false; initial-value: 1; }
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .hero__panel {
+            animation: parley-hero-open linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0 500px;
+        }
+        .hero__img {
+            animation: parley-hero-image linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0 957px;
+        }
+    }
+}
+@keyframes parley-hero-open {
+    0% { width: min(100%, 1240px); height: var(--hero-rest-h); translate: -50% 0; border-radius: 24px; animation-timing-function: ease-in-out; }
+    100% { width: 100vw; max-width: none; height: 100%; translate: -50% calc(-1 * var(--hero-top)); border-radius: 0; }
+}
+@keyframes parley-hero-image {
+    0% { --img-scale: 1; }
+    100% { --img-scale: 1.22; }
+}
+body { overflow-x: clip; }
+
+/* ------------------------------------------------------------------ client strip */
+
+.logo { gap: 0; }
+.logo__img {
+    display: block;
+    /* the width/height attributes carry upstream's --logo-scale (1.15) */
+    max-width: none;
+    /* the grey state of upstream's two-file logos, drawn from the colour file */
+    filter: brightness(0) invert(.57) sepia(.18);
+    transition: filter .2s var(--e-tween-out);
+}
+.logo:hover .logo__img { filter: none; }
+.logo__link { display: block; }
+@media (prefers-reduced-motion: reduce) { .logo__img { transition: none; } }
+
+/* ------------------------------------------------------------------ why cards */
+
+.wcard__mosaic svg { width: 100%; height: 100%; animation: 9s ease-in-out infinite drift; }
+.wcard[data-index="02"] .wcard__mosaic svg { animation-delay: -2s; }
+.wcard[data-index="03"] .wcard__mosaic svg { animation-delay: -4s; }
+.wcard[data-index="04"] .wcard__mosaic svg { animation-delay: -6s; }
+@media (prefers-reduced-motion: reduce) { .wcard__mosaic svg { animation: none; } }
+/* Without JS (Parley/cards) hover and keyboard focus open a card with CSS. */
+@media (width >= 1201px) {
+    .why-cards:not(.tpl-sticky):has(.wcard:hover, .wcard:focus-within) .wcard.is-active:not(:hover, :focus-within) { background: var(--footer); height: 420px; box-shadow: none; border-radius: 12px; flex: 1 1 0; }
+    .why-cards:not(.tpl-sticky):has(.wcard:hover, .wcard:focus-within) .wcard.is-active:not(:hover, :focus-within) .wcard__closed { opacity: 1; pointer-events: auto; }
+    .why-cards:not(.tpl-sticky):has(.wcard:hover, .wcard:focus-within) .wcard.is-active:not(:hover, :focus-within) .wcard__open { opacity: 0; pointer-events: none; }
+    .why-cards:not(.tpl-sticky) .wcard:is(:hover, :focus-within) { background: var(--white); height: 440px; box-shadow: 0 12px 16px 0 var(--grey-100); z-index: 1; border-radius: 20px; flex: 0 0 352px; }
+    .why-cards:not(.tpl-sticky) .wcard:is(:hover, :focus-within) .wcard__closed { opacity: 0; pointer-events: none; }
+    .why-cards:not(.tpl-sticky) .wcard:is(:hover, :focus-within) .wcard__open { opacity: 1; pointer-events: auto; }
+}
+
+/* ------------------------------------------------------------------ radio tabs (delegation, how it works) */
+
+/* The visually hidden radios keep the state (CSS :has(), with or without the tabs module). */
+.feature__radio, .hiw__radio, .toggle__radio, .ctable__radio { appearance: none; }
+.feature__btn { display: block; }
+.feature:has(.feature__radio:focus-visible) .feature__btn,
+.feature__btn:focus-visible { outline: 2px solid var(--x-brand-ink); outline-offset: 4px; border-radius: 8px; }
+.feature__label { display: block; }
+.delegation__inner:has(.feature:nth-child(1) .feature__radio:checked) .mock:nth-child(1),
+.delegation__inner:has(.feature:nth-child(2) .feature__radio:checked) .mock:nth-child(2),
+.delegation__inner:has(.feature:nth-child(3) .feature__radio:checked) .mock:nth-child(3),
+.delegation__inner:has(.feature:nth-child(4) .feature__radio:checked) .mock:nth-child(4),
+.delegation__inner:has(.feature:nth-child(5) .feature__radio:checked) .mock:nth-child(5),
+.delegation__inner:has(.feature:nth-child(6) .feature__radio:checked) .mock:nth-child(6) {
+    opacity: 1; pointer-events: auto; transform: translateY(0) scale(1);
+}
+@media (width <= 1200px) {
+    .delegation__inner:not(:has(.feature:nth-child(1) .feature__radio:checked)) .mock:nth-child(1),
+    .delegation__inner:not(:has(.feature:nth-child(2) .feature__radio:checked)) .mock:nth-child(2),
+    .delegation__inner:not(:has(.feature:nth-child(3) .feature__radio:checked)) .mock:nth-child(3),
+    .delegation__inner:not(:has(.feature:nth-child(4) .feature__radio:checked)) .mock:nth-child(4),
+    .delegation__inner:not(:has(.feature:nth-child(5) .feature__radio:checked)) .mock:nth-child(5),
+    .delegation__inner:not(:has(.feature:nth-child(6) .feature__radio:checked)) .mock:nth-child(6) { display: none; }
+    /* Upstream's --i / --stage-order (set by its script): the stage sits right beneath the
+       checked feature. Features take the even places, the stage the odd one after the checked. */
+    .delegation .feature:nth-child(1) { order: 0; }
+    .delegation .feature:nth-child(2) { order: 2; }
+    .delegation .feature:nth-child(3) { order: 4; }
+    .delegation .feature:nth-child(4) { order: 6; }
+    .delegation .feature:nth-child(5) { order: 8; }
+    .delegation .feature:nth-child(6) { order: 10; }
+    .delegation__inner:has(.feature:nth-child(2) .feature__radio:checked) .stage { order: 3; }
+    .delegation__inner:has(.feature:nth-child(3) .feature__radio:checked) .stage { order: 5; }
+    .delegation__inner:has(.feature:nth-child(4) .feature__radio:checked) .stage { order: 7; }
+    .delegation__inner:has(.feature:nth-child(5) .feature__radio:checked) .stage { order: 9; }
+    .delegation__inner:has(.feature:nth-child(6) .feature__radio:checked) .stage { order: 11; }
+}
+.hiw__pill { display: inline-flex; align-items: center; }
+.hiw__pill:has(.hiw__radio:focus-visible), .hiw__pill:focus-visible { outline: 2px solid var(--x-brand-ink); outline-offset: 2px; }
+.hiw__panel:has(.hiw__pill:nth-child(1) .hiw__radio:checked) .hiw__lottie:nth-child(1),
+.hiw__panel:has(.hiw__pill:nth-child(2) .hiw__radio:checked) .hiw__lottie:nth-child(2),
+.hiw__panel:has(.hiw__pill:nth-child(3) .hiw__radio:checked) .hiw__lottie:nth-child(3),
+.hiw__panel:has(.hiw__pill:nth-child(4) .hiw__radio:checked) .hiw__lottie:nth-child(4),
+.hiw__panel:has(.hiw__pill:nth-child(5) .hiw__radio:checked) .hiw__lottie:nth-child(5) { opacity: 1; }
+.hiw__frame { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+/* Upstream keeps every screen display:block (opacity crossfade, [hidden] overridden), so a hidden
+   panel stayed focusable and was read out. visibility takes the unchecked screens out of the tab
+   order and the accessibility tree; it switches after the fade, so the crossfade stays. */
+.delegation .mock, .hiw__lottie { visibility: hidden; transition: opacity var(--d-spring) var(--e-tween-out), transform var(--d-spring) var(--e-spring), visibility 0s linear var(--d-spring); }
+.delegation__inner:has(.feature:nth-child(1) .feature__radio:checked) .mock:nth-child(1),
+.delegation__inner:has(.feature:nth-child(2) .feature__radio:checked) .mock:nth-child(2),
+.delegation__inner:has(.feature:nth-child(3) .feature__radio:checked) .mock:nth-child(3),
+.delegation__inner:has(.feature:nth-child(4) .feature__radio:checked) .mock:nth-child(4),
+.delegation__inner:has(.feature:nth-child(5) .feature__radio:checked) .mock:nth-child(5),
+.delegation__inner:has(.feature:nth-child(6) .feature__radio:checked) .mock:nth-child(6),
+.hiw__panel:has(.hiw__pill:nth-child(1) .hiw__radio:checked) .hiw__lottie:nth-child(1),
+.hiw__panel:has(.hiw__pill:nth-child(2) .hiw__radio:checked) .hiw__lottie:nth-child(2),
+.hiw__panel:has(.hiw__pill:nth-child(3) .hiw__radio:checked) .hiw__lottie:nth-child(3),
+.hiw__panel:has(.hiw__pill:nth-child(4) .hiw__radio:checked) .hiw__lottie:nth-child(4),
+.hiw__panel:has(.hiw__pill:nth-child(5) .hiw__radio:checked) .hiw__lottie:nth-child(5) { visibility: visible; transition-delay: 0s; }
+.delegation .mock[hidden], .hiw__lottie[hidden] { visibility: hidden; }
+.hiw__lede { max-width: 480px; margin: 0; text-align: center; color: var(--grey-800); font-size: var(--l-size); line-height: var(--body-line); }
+
+/* ------------------------------------------------------------------ moving rows: pause switch (WCAG 2.2.2) */
+
+/* A checkbox drawn as a small round pause / play button under each moving row; checked pauses the
+   row with CSS, so it works without JS. Under reduced motion nothing moves and it is not shown. */
+.mpause { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 1px var(--grey-200); color: var(--grey-800); cursor: pointer; transition: color .2s var(--e-tween-out), box-shadow .2s var(--e-tween-out); }
+.mpause:hover { color: var(--grey-900); box-shadow: inset 0 0 0 1px var(--grey-400); }
+.mpause:has(.mpause__input:focus-visible) { outline: 2px solid var(--x-brand-ink); outline-offset: 2px; }
+.mpause__icon { width: 10px; height: 11px; border-inline: 3px solid currentColor; }
+.mpause:has(.mpause__input:checked) .mpause__icon { width: 0; height: 0; margin-left: 3px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.testimonials__pause, .integrations__pause { display: flex; justify-content: center; }
+.testimonials__pause { margin-top: -16px; }
+.integrations__pause { margin-top: -32px; }
+.testimonials:has(.mpause__input:checked) .marquee__track,
+.integrations:has(.mpause__input:checked) .int-marquee__row,
+.logos:has(.mpause__input:checked) .logos__track { animation-play-state: paused; }
+/* The client row moves only below 1201 px: its switch sits at the faded right end of the ticker. */
+.logos__pause { display: none; }
+@media (width <= 1200px) {
+    .logos__pause { display: block; position: absolute; right: 8px; bottom: 40px; z-index: 1; }
+    .wdproof + .logos .logos__pause { bottom: 140px; }
+    /* The static list stays readable for assistive technology (the moving copies are hidden). */
+    .logos .logos__list { display: flex; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .logos__pause, .testimonials__pause, .integrations__pause { display: none; }
+    /* Upstream's global .01ms rule kept "infinite" here, so the rows jumped from frame to frame. Now
+       they stand still: both rows centred under the fading mask, the second offset by half a tile. */
+    .int-marquee { align-items: center; }
+    .int-marquee__row[data-dir] { animation: none; }
+    .int-marquee__row[data-dir="right"] { translate: 48px 0; }
+}
+
+/* ------------------------------------------------------------------ reviews */
+
+.marquee { outline: none; }
+.marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+.marquee:focus-visible { outline: 2px solid var(--x-brand-ink); outline-offset: 4px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; scroll-snap-type: x mandatory; }
+    .marquee__track { animation: none; }
+    .marquee__track .tcard { scroll-snap-align: start; }
+    .marquee__track .tcard[aria-hidden="true"] { display: none; }
+}
+
+/* ------------------------------------------------------------------ pricing */
+
+.toggle { border: 0; margin: 0; min-inline-size: 0; }
+.toggle__btn { cursor: pointer; }
+.toggle__btn:has(.toggle__radio:focus-visible) { outline: 2px solid var(--x-brand-ink); outline-offset: 2px; }
+.pricing__body { display: flex; flex-direction: column; gap: inherit; }
+[data-tpl-toggle] [data-tpl-toggle-show="annual"] { display: none; }
+[data-tpl-toggle]:has(.toggle__radio[value="annual"]:checked) [data-tpl-toggle-show="annual"] { display: revert; }
+[data-tpl-toggle]:has(.toggle__radio[value="annual"]:checked) [data-tpl-toggle-show="monthly"] { display: none; }
+span.plan__amount[data-tpl-toggle-show] { display: inline; }
+[data-tpl-toggle]:not(:has(.toggle__radio[value="annual"]:checked)) span.plan__amount[data-tpl-toggle-show="annual"],
+[data-tpl-toggle]:has(.toggle__radio[value="annual"]:checked) span.plan__amount[data-tpl-toggle-show="monthly"] { display: none; }
+.pricing .ts-display { margin: 0; }
+
+/* Comparison table: the phone picker is a native details menu with radios (upstream: a scripted
+   button menu); the chosen radio shows its plan's column. */
+.ctable__picker > summary { list-style: none; }
+.ctable__picker > summary::-webkit-details-marker { display: none; }
+.ctable__current { display: none; }
+.ctable:has(.ctable__radio[value="0"]:checked) .ctable__current[data-plan="0"],
+.ctable:has(.ctable__radio[value="1"]:checked) .ctable__current[data-plan="1"],
+.ctable:has(.ctable__radio[value="2"]:checked) .ctable__current[data-plan="2"],
+.ctable:has(.ctable__radio[value="3"]:checked) .ctable__current[data-plan="3"] { display: inline; }
+.ctable__option { display: block; }
+.ctable__option:has(.ctable__radio:focus-visible) { outline: 2px solid var(--x-brand-ink); outline-offset: -2px; }
+@media (width <= 810px) {
+    .ctable:has(.ctable__radio[value="0"]:checked) tbody td:nth-of-type(1),
+    .ctable:has(.ctable__radio[value="1"]:checked) tbody td:nth-of-type(2),
+    .ctable:has(.ctable__radio[value="2"]:checked) tbody td:nth-of-type(3),
+    .ctable:has(.ctable__radio[value="3"]:checked) tbody td:nth-of-type(4) { display: table-cell; }
+}
+
+/* ------------------------------------------------------------------ mosaics (inline SVG) */
+
+.faq__mosaic, .fcomp__mosaic, .nf__mosaic { display: block; }
+/* 404: the band shows upstream's own 404-mosaic.webp (faint rings and squares, the element's image,
+   as upstream at half opacity). Without an image the skin draws the wide mosaic: then a gradient ring
+   and the squares in the page's ink at a whisper stand in for it. */
+.nf { isolation: isolate; }
+.nf:has(svg.nf__mosaic)::before { content: ""; position: absolute; inset: 6% 4%; z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, transparent 58%, rgb(37 31 25 / .012) 70%, rgb(37 31 25 / .022) 80%, rgb(37 31 25 / .01) 90%, transparent 100%); }
+svg.nf__mosaic { z-index: -1; opacity: 1; }
+svg.nf__mosaic rect { fill: #251f19; fill-opacity: .018; }
+/* Upstream places the FAQ mosaic absolutely below the button and lets five questions make the section
+   tall enough to hold it; with fewer questions (contact: four) it ran into the next band. The left
+   column is at least as tall as the mosaic's bottom minus the section's bottom padding. */
+@media (width > 1200px) { .faq__left { min-height: 349px; } }
+@media (811px <= width <= 1200px) { .faq__left { min-height: 371px; } }
+/* Phones: upstream's absolutely placed mosaic lands on the first question; it follows the button. */
+@media (width <= 810px) { .page .faq__mosaic { position: static; width: 320px; margin-top: 24px; } }
+
+/* ------------------------------------------------------------------ split: build your own, before and after */
+
+.byo__lede p { margin: 0; }
+.byo__lede p + p { margin-top: 12px; }
+.byo--left .byo__media { order: -1; }
+.fcomp:not(:has(.fcomp__mosaic)) { padding-bottom: 80px; }
+/* The cover keeps upstream's 16:10 crop: the img's height attribute would win over aspect-ratio. */
+.article__cover { height: auto; }
+
+/* Values are plain text now (upstream marked them up as h5): the h5's look, at every width. */
+.fcol__row dd { line-height: var(--h5-line); font-size: var(--h5-size); }
+
+/* ------------------------------------------------------------------ proof quote */
+
+.wdquote__logo { display: block; width: auto; height: 32px; filter: brightness(0) invert(.57) sepia(.18); transition: filter .2s var(--e-tween-out); }
+.wdquote:hover .wdquote__logo { filter: none; }
+.wdquote__author img { object-fit: cover; }
+.wdquote__name { margin: 0; }
+/* Figures, prices and names are no headings (upstream: h3 / h5); they keep the headings' look. */
+.wdquote__value { line-height: var(--h2-line); font-weight: var(--h2-weight); }
+p.plan__price { margin: 0; font-size: 1.17em; font-weight: var(--h3-weight); line-height: var(--h3-line); }
+.wdquote__name, .wfcard__title, .cmethod__title { line-height: var(--h5-line); }
+.ctable__group { display: block; }
+.faq__item summary h3 { font-family: inherit; font-weight: inherit; font-size: inherit; line-height: inherit; color: inherit; margin: 0; }
+.bcard__link .bcard__title { margin-top: 9px; padding-bottom: 49px; }
+/* The client strip under the quote is the shared logos element (a shortcut): upstream's .wdlogos
+   spacing, and the strip's label only for screen readers (upstream shows the logos bare here). */
+.wdproof + .logos { padding: 40px 0 140px; }
+.wdproof + .logos .logos__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ------------------------------------------------------------------ forms (EXT:form markup) */
+
+.tpl-hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.cform__panel > div:has(> input[type="hidden"]), .wl__form > div:has(> input[type="hidden"]) { display: none; }
+.cform__panel, .cform__done { min-height: 0; }
+.cform__field.is-invalid .cform__input { border-color: var(--x-error-ink); }
+/* Upstream's pink-red (#fb3858) is 3.4-3.6:1 for 12 px text; the message takes a deeper red (5.5:1+). */
+.cform__error { margin: 6px 0 0; font-size: var(--s-size); color: var(--x-error-ink); }
+.cform__hint, .cform__note { margin: 0; font-size: var(--s-size); line-height: var(--body-line); color: var(--x-grey-500); }
+/* The demo note sits right of the send button, so the form card ends level with the contact cards. */
+@media (width > 600px) {
+    .cform__panel:has(> .cform__note) { display: grid; grid-template-columns: auto 1fr; grid-auto-flow: row dense; }
+    .cform__panel:has(> .cform__note) > * { grid-column: 1 / -1; }
+    .cform__panel > .cform__note { grid-column: 2; align-self: center; text-align: right; }
+    .cform__panel:has(> .cform__note) > .cform__submit { grid-column: 1; }
+}
+.cform__submit .fbtn__label span { white-space: nowrap; }
+.cform__done { gap: 12px; }
+.cform__thanks { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--h4-size); line-height: var(--h4-line); color: var(--grey-900); }
+.cform__message { margin: 0; font-size: var(--m-size); line-height: var(--body-line); color: var(--grey-800); }
+.cform__again { font-size: var(--s-size); color: var(--grey-800); }
+.cform__again:hover { color: var(--grey-900); }
+.contact--info { grid-template-columns: 1fr; }
+.contact__title { grid-column: 1 / -1; }
+.contact--form .cform { padding-block: 1px; }
+
+/* Waitlist: the field and its button share upstream's sand pill; the demo note and an error sit
+   under it. The confirmation replaces the line in place. */
+.wl__form { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 4px; background: none; padding: 0; position: relative; }
+.wl__form::before { content: ""; grid-area: 1 / 1 / 2 / -1; background: var(--footer); border-radius: var(--radius-sm); align-self: stretch; }
+.wl__field { grid-area: 1 / 1; padding: 4px 0 4px 4px; position: relative; }
+.wl__form .wl__submit { grid-area: 1 / 2; margin: 4px 4px 4px 0; position: relative; }
+.wl__form .wl__note, .wl__form .cform__error { grid-column: 1 / -1; }
+.wl__form .wl__note { margin: 0; position: absolute; top: calc(100% + 6px); left: 0; white-space: nowrap; font-size: var(--s-size); color: var(--x-grey-500); }
+.wl__main:has(.wl__note) .wl__social { margin-top: 20px; }
+.wl__input { width: 100%; }
+.wl__input:focus-visible { outline: 2px solid var(--x-brand-ink); outline-offset: 2px; border-radius: 6px; }
+.wl__main .wl__form { width: min(100%, 420px); }
+.wl__done { border-radius: var(--radius-sm); background: var(--footer); padding: 16px; display: flex; flex-direction: column; gap: 6px; max-width: 420px; }
+.wl__done .cform__thanks { font-size: var(--h5-size); line-height: var(--h5-line); }
+/* The confirmation is the target of the form's fragment (tabindex -1): it takes focus for screen
+   readers without a ring around a note that is not a control. */
+.cform__done:focus, .wl__done:focus { outline: none; }
+.wl__back { margin: 12px 0 0; }
+.ty__socials { display: flex; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+
+/* ------------------------------------------------------------------ blog */
+
+/* Every post is listed server-side (upstream hid cards behind "Load more" on phones). */
+@media (width <= 810px) { .bgrid .bcard:nth-child(n+4) { display: block; } }
+.bcard__media img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform var(--d-spring) var(--e-tween-expo); }
+.bcard__media { overflow: hidden; }
+a.bcard__link:hover .bcard__media img { transform: scale(1.03); }
+.bfeat__media img { aspect-ratio: auto; }
+.article__body > .pcore { padding: 0; }
+.article__body h2 { font-family: var(--font-display); font-weight: var(--h4-weight); font-size: var(--h4-size); line-height: var(--h4-line); color: var(--grey-900); margin: 36px 0 12px; }
+/* Upstream's h3 subheads (unstyled there: the UA's 1.17em in the UI face) keep their size as h2. */
+.article__body h2.article__minor { font-family: var(--font-ui); font-weight: 500; font-size: 1.17rem; line-height: 1.1; margin: 1.17rem 0; }
+.article__body .pimage { margin: 8px 0 28px; }
+.article__body .pimage img { border-radius: var(--radius-md); }
+.article__author { width: 100%; }
+.related { width: 100%; }
+
+/* ------------------------------------------------------------------ terms */
+
+.legal__body ul { display: flex; flex-direction: column; gap: 0; margin: 0; padding-left: 18px; }
+.legal__body li { font-size: var(--l-size); line-height: var(--body-line); color: var(--grey-800); margin: 0; }
+.legal__act { margin: 20px 0 0; }
+
+/* ------------------------------------------------------------------ core content elements */
+
+.pcore { padding: 40px 0; }
+.pcore__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 32px; }
+.pcore__lede { max-width: 420px; margin: 0; font-size: var(--l-size); line-height: var(--body-line); color: var(--grey-800); }
+.pcore__copy { max-width: 640px; font-size: var(--l-size); line-height: var(--body-line); color: var(--grey-800); }
+.pcore__copy > :first-child { margin-top: 0; }
+.pcore__copy a { color: var(--grey-900); }
+.pcore__copy strong { color: var(--grey-900); font-weight: 500; }
+.article__body .pcore__copy { max-width: none; font-size: inherit; }
+/* The wide screen under a page title (upstream .wdshot / .wfhero). */
+.pimage { margin: 0; }
+.pimage img { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); background: var(--footer); }
+.pimage__caption { margin-top: 8px; font-size: var(--s-size); color: var(--x-grey-500); }
+.pcore--image { padding: 0 0 80px; }
+.phero + .pcore--image, .blog__header + .pcore--image { padding-top: 40px; }
+.psplit { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.psplit--left .psplit__media { order: -1; }
+/* Image credits: captioned thumbnails in the blog card style. */
+.pthumbs { --cols: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 20px; margin: 32px 0 0; padding: 0; list-style: none; }
+/* A short last row is centred instead of leaving a hole at its end. */
+.pthumbs > li { flex: 0 0 calc((100% - (var(--cols) - 1) * 20px) / var(--cols)); min-width: 0; }
+.pthumbs figure { margin: 0; }
+.pthumbs__media { display: block; border-radius: var(--radius-md); overflow: hidden; background: var(--footer); }
+.pthumbs__media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+/* Wordmarks and glyphs sit whole on the sand tile instead of being cropped. */
+.pthumbs__media img[src$=".svg"] { object-fit: contain; padding: 14% 16%; }
+.pthumbs__caption { margin-top: 10px; font-size: var(--s-size); line-height: var(--body-line); color: var(--x-grey-500); }
+@media (width <= 1200px) { .pthumbs { --cols: 3; } }
+@media (width <= 810px) {
+    .pcore__head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .psplit { grid-template-columns: 1fr; }
+    .pthumbs { --cols: 2; }
+    .pcore--image { padding-bottom: 40px; }
+    .tpl-tone-muted { padding-inline: 20px; }
+}
+
+/* ------------------------------------------------------------------ authors (people element) */
+
+.authors { padding: 40px 0; display: flex; flex-direction: column; gap: 16px; }
+.authors__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+@media (width <= 810px) { .authors__list { grid-template-columns: 1fr; } }

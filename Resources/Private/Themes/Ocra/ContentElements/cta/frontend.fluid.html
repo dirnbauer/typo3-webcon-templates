@@ -1,0 +1,44 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "cta" archetype. Variants (layout):
+    12 newsletter (upstream section.letter): the orange block with the large headline ("One
+       letter|per firing.") and the sign-up form in its white pill with the consent box (records:
+       the site's Form element, rendered through lib.webconTemplatesForm). The section takes
+       upstream's id from the form's name ("Letter form" → #letter). Without a Form element the
+       button (cta_label / cta_link) stands in its place. Inner pages end with it through a shortcut
+       to the home page's element.
+    10 band = a short closing row on the paper: the headline in the size of upstream's "Visit the
+       studio", an optional muted lead and up to two pills, the ink one (cta) and the quiet sand one
+       (secondary). For pages whose next step is another page.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="10"><f:render section="Band" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Letter" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Letter">
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<f:variable name="anchor"><f:if condition="{form}">{ocra:atom.formAnchor(form: form)}</f:if></f:variable>
+<ocra:layout.section class="letter" id="c{data.uid}" anchor="{anchor -> f:format.trim()}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}" reveal="{true}">
+    <ocra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+    <f:if condition="{form}">
+        <f:then><div class="fgk-host"><f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" /></div></f:then>
+        <f:else><f:if condition="{data.cta_link.url} && {data.cta_label}"><div class="fgk-host"><ocra:atom.pill href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</ocra:atom.pill></div></f:if></f:else>
+    </f:if>
+</ocra:layout.section>
+</f:section>
+
+<f:section name="Band">
+<ocra:layout.section class="next" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}" reveal="{true}">
+    <ocra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="next-h" />
+    <f:if condition="{data.lead}"><p class="next-lead">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <f:if condition="({data.cta_link.url} && {data.cta_label}) || ({data.secondary_link.url} && {data.secondary_label})">
+        <div class="next-actions">
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><ocra:atom.pill href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</ocra:atom.pill></f:if>
+            <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><ocra:atom.pill href="{f:uri.typolink(parameter: data.secondary_link)}" class="pill--sand">{data -> f:render.text(field: 'secondary_label')}</ocra:atom.pill></f:if>
+        </div>
+    </f:if>
+</ocra:layout.section>
+</f:section>
+</html>

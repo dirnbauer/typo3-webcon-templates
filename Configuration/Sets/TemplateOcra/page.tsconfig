@@ -1,0 +1,115 @@
+# ---------------------------------------------------------------------------
+# Template: Ocra — page TSconfig (Architecture.md §5, AddingATemplate.md step 9).
+# ---------------------------------------------------------------------------
+
+@import 'EXT:webcon_templates/Configuration/BackendLayouts/Ocra/*.tsconfig'
+
+TCEFORM.tt_content {
+  # 1. Undo the global leak guard for exactly the nine archetypes Ocra skins …
+  CType.removeItems := removeFromList(webcon_templates_hero, webcon_templates_marquee, webcon_templates_cards, webcon_templates_statement, webcon_templates_contact, webcon_templates_cta, webcon_templates_pricing, webcon_templates_posts, webcon_templates_faq)
+  # 2. … and offer nothing else but the six core types.
+  CType.keepItems = webcon_templates_hero, webcon_templates_marquee, webcon_templates_cards, webcon_templates_statement, webcon_templates_contact, webcon_templates_cta, webcon_templates_pricing, webcon_templates_posts, webcon_templates_faq, text, textmedia, image, header, form_formframework, shortcut
+
+  # Ocra's names for them.
+  CType.altLabels {
+    webcon_templates_hero = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.hero
+    webcon_templates_marquee = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.marquee
+    webcon_templates_cards = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.cards
+    webcon_templates_statement = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.statement
+    webcon_templates_contact = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.contact
+    webcon_templates_cta = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.cta
+    webcon_templates_pricing = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.pricing
+    webcon_templates_posts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.posts
+    webcon_templates_faq = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.faq
+  }
+
+  # 3. Variants (core layout): the base set keeps only 0; add exactly the ints Ocra's skins handle.
+  layout.types.webcon_templates_hero.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.hero.10
+  layout.types.webcon_templates_hero.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.hero.12
+  layout.types.webcon_templates_hero.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.hero.14
+  layout.types.webcon_templates_marquee.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.marquee.11
+  layout.types.webcon_templates_cards.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.cards.14
+  layout.types.webcon_templates_cards.addItems.16 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.cards.16
+  layout.types.webcon_templates_cards.addItems.17 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.cards.17
+  layout.types.webcon_templates_statement.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.statement.12
+  layout.types.webcon_templates_contact.addItems.13 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.contact.13
+  layout.types.webcon_templates_contact.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.contact.14
+  layout.types.webcon_templates_cta.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.cta.10
+  layout.types.webcon_templates_cta.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.cta.12
+  layout.types.webcon_templates_pricing.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.pricing.10
+  layout.types.webcon_templates_pricing.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.pricing.11
+  layout.types.webcon_templates_posts.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.posts.12
+  layout.types.webcon_templates_posts.addItems.15 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.posts.15
+  layout.types.webcon_templates_posts.addItems.16 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.posts.16
+  layout.types.webcon_templates_faq.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:variant.faq.10
+
+  # 4. Tones (core frame_class) in Ocra's colours. The sections sit on paper; only the form rows
+  #    and the visit box (sand / ink / orange) change colour, and core text sits in a sand box or
+  #    on the paper, so every other type offers "Paper" alone.
+  frame_class.types.webcon_templates_hero.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.webcon_templates_hero.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_marquee.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.webcon_templates_marquee.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_cards.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.webcon_templates_cards.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_statement.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.webcon_templates_statement.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_contact.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.webcon_templates_contact.altLabels.tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.tone-inverse
+  frame_class.types.webcon_templates_contact.altLabels.tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.tone-accent
+  frame_class.types.webcon_templates_contact.removeItems = tone-muted
+  frame_class.types.webcon_templates_cta.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.webcon_templates_cta.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_pricing.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.webcon_templates_pricing.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_posts.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.webcon_templates_posts.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_faq.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.box
+  frame_class.types.webcon_templates_faq.altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.open
+  frame_class.types.webcon_templates_faq.removeItems = tone-inverse, tone-accent
+  frame_class.types.text.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.box
+  frame_class.types.text.altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.open
+  frame_class.types.text.removeItems = tone-inverse, tone-accent
+  frame_class.types.textmedia.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.box
+  frame_class.types.textmedia.altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.open
+  frame_class.types.textmedia.removeItems = tone-inverse, tone-accent
+  frame_class.types.image.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.image.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.header.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.header.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.shortcut.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.shortcut.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.form_formframework.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:tone.default
+  frame_class.types.form_formframework.removeItems = tone-muted, tone-inverse, tone-accent
+
+  # The wordmark opening draws its giant word from the Badge field (empty = the site's brand name).
+  badge_text.types.webcon_templates_hero.label = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:field.wordmark
+}
+
+# The form element offers exactly Ocra's definitions: undo the global form guard
+# (Configuration/page.tsconfig) for them and keep nothing else (other extensions' demo forms).
+TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
+  settings\.persistenceIdentifier.removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/Ocra/order.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/workshop.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/commission.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/wholesale.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/feedback.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/write.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/letter.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/giftcard.form.yaml)
+  settings\.persistenceIdentifier.keepItems = EXT:webcon_templates/Resources/Private/Forms/Ocra/order.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/workshop.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/commission.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/wholesale.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/feedback.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/write.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/letter.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/giftcard.form.yaml
+}
+
+# The rows' and the letter's "Form" field opens the record browser in the data folder, where the
+# site's Form elements live (Content Blocks cannot narrow the shared records field to tt_content
+# per type; the skins render only a Form element). A row takes its in-page anchor from the first
+# word of the Form element's name ("Order form" → #order).
+TCEFORM.tt_content.records.types.webcon_templates_contact.config.elementBrowserEntryPoints._default = 7062
+TCEFORM.tt_content.records.types.webcon_templates_cta.config.elementBrowserEntryPoints._default = 7062
+
+# The new content element wizard: one "Ocra" group with the template's own names.
+mod.wizards.newContentElement.wizardItems.webcon_templates {
+  header = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:wizard.group
+  elements.webcon_templates_hero.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.hero
+  elements.webcon_templates_marquee.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.marquee
+  elements.webcon_templates_cards.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.cards
+  elements.webcon_templates_statement.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.statement
+  elements.webcon_templates_contact.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.contact
+  elements.webcon_templates_cta.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.cta
+  elements.webcon_templates_pricing.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.pricing
+  elements.webcon_templates_posts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.posts
+  elements.webcon_templates_faq.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:ctype.faq
+}

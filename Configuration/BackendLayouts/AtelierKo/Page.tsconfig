@@ -1,0 +1,16 @@
+# Backend layout WebconAtelierKoPage (Architecture.md §11): catalogue, studio, commissions and the other inner pages. One column "main"
+# (colPos 0), rendered by Resources/Private/Themes/AtelierKo/Templates/Pages/WebconAtelierKoPage.fluid.html.
+# Imported only by the "Template: Atelier Kō" set (Configuration/Sets/TemplateAtelierKo/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconAtelierKoPage {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/atelier_ko.xlf:backendLayout.page
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/atelier_ko.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

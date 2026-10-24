@@ -1,0 +1,25 @@
+<html xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The head of Quell's secondary sections (gallery, page lists, the index), built like upstream's
+    work head on the practice grid: a hairline, then one third for the bracketed label and two
+    thirds for the heading and the short text. record is the content element ({data}); with an
+    eyebrow the eyebrow is the label and the header a large heading, without one the header itself
+    is the bracketed label (header_layout 100: no heading, the section keeps its aria-label).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="id" type="string" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:variable name="hasHeading" value="{f:if(condition: '{record.header} && {level} != 100', then: 1, else: 0)}" />
+<div class="ix-head{f:if(condition: record.eyebrow, else: ' ix-head--label')}">
+    <f:if condition="{record.eyebrow}">
+        <f:then>
+            <p class="label">{record -> f:render.text(field: 'eyebrow')}</p>
+            <f:if condition="{hasHeading}"><quell:atom.heading level="{level}" id="{id}" class="big" reveal="{true}" words="{true}"><f:editMode><f:then>{record -> f:render.text(field: 'header')}</f:then><f:else>{record.header -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></quell:atom.heading></f:if>
+        </f:then>
+        <f:else>
+            <f:if condition="{hasHeading}"><quell:atom.heading level="{level}" id="{id}" class="label">{record -> f:render.text(field: 'header')}</quell:atom.heading></f:if>
+        </f:else>
+    </f:if>
+    <f:if condition="{record.lead}"><p class="small">{record -> f:render.text(field: 'lead')}</p></f:if>
+</div>
+</html>

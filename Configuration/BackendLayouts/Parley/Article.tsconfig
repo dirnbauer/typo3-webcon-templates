@@ -1,0 +1,21 @@
+# Backend layout WebconParleyArticle (Architecture.md §11), rendered by
+# Resources/Private/Themes/Parley/Templates/Pages/WebconParleyArticle.fluid.html. Imported only by the
+# "Template: Parley" set (Configuration/Sets/TemplateParley/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconParleyArticle {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:backendLayout.article
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 2
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+    rows.2.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:backendLayout.related
+      colPos = 1
+      identifier = related
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Backend layout WebconParleyArticle: a blog post (upstream article.article). The head comes from
+    the page itself, so the blog list and the post never disagree: the first category as the
+    badge, the title as the h1, the abstract as the lede, the author (name from the page, portrait
+    and role from the "Authors" people element in the data folder, Parley's setup.typoscript) and
+    the first media file as the cover. Column "main" is the article text; column "related" the
+    related posts below it.
+</f:comment>
+<f:layout name="Parley" />
+<f:section name="Main">
+    <f:variable name="post" value="{pageRecords.0.record}" />
+    <f:variable name="blog" value="" />
+    <f:for each="{breadcrumb}" as="crumb" iteration="i"><f:if condition="{i.cycle} == {i.total - 1}"><f:variable name="blog" value="{crumb}" /></f:if></f:for>
+    <article class="article">
+        <f:if condition="{blog}"><a class="article__back" href="{blog.link}"><parley:atom.icon name="back" />{blog.title}</a></f:if>
+        <header class="article__head">
+            <f:for each="{post.categories}" as="category" iteration="c"><f:if condition="{c.isFirst}"><p class="badge">{category.title}</p></f:if></f:for>
+            <h1 class="article__title">{page -> f:render.text(field: 'title')}</h1>
+            <f:if condition="{post.abstract}"><p class="article__lede">{post.abstract}</p></f:if>
+            <f:if condition="{post.author}">
+                <div class="article__author">
+                    <f:for each="{postAuthor}" as="person" iteration="p"><f:if condition="{p.isFirst}"><f:for each="{person.record.image}" as="portrait" iteration="q"><f:if condition="{q.isFirst}"><f:image image="{portrait}" maxWidth="80" class="article__avatar" alt="" width="40" height="40" /></f:if></f:for></f:if></f:for>
+                    <p class="article__name">{post.author}</p>
+                    <f:for each="{postAuthor}" as="person" iteration="p"><f:if condition="{p.isFirst} && {person.record.accent}"><p class="article__role">{person.record.kicker}<f:if condition="{person.record.kicker}"> <span aria-hidden="true">•</span> </f:if>{person.record.accent}</p></f:if></f:for>
+                </div>
+            </f:if>
+        </header>
+        <f:for each="{post.media}" as="cover" iteration="m"><f:if condition="{m.isFirst}"><parley:atom.picture image="{cover}" maxWidth="1600" sizes="(min-width: 810px) 760px, 92vw" priority="{true}" class="article__cover" decorative="{true}" /></f:if></f:for>
+        <div class="article__body">
+            <f:render.contentArea contentArea="{content.main}" />
+        </div>
+    </article>
+    <f:if condition="{content.related}"><f:render.contentArea contentArea="{content.related}" /></f:if>
+</f:section>
+</html>

@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "itemlist" archetype, variant 14 numbered (upstream article.legal, the terms
+    page): the date badge (eyebrow), the headline, the intro (lead) and the numbered sections, each
+    with its number (kicker, decorative), title and text (content).
+</f:comment>
+<parley:layout.section tag="article" class="legal" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <f:if condition="{data.eyebrow}"><parley:atom.badge class="legal__updated">{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+    <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="legal__title" />
+    <f:if condition="{data.lead}"><p class="legal__intro">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <f:for each="{data.webcon_items}" as="part" iteration="i">
+        <section class="legal__section" aria-labelledby="c{data.uid}-s{i.cycle}">
+            <p class="legal__num" aria-hidden="true"><f:if condition="{part.kicker}"><f:then>{part -> f:render.text(field: 'kicker')}</f:then><f:else>{i.cycle}</f:else></f:if></p>
+            <div class="legal__body">
+                <parley:atom.heading level="{f:if(condition: '{data.header_layout} == 1', then: 2, else: 3)}" class="legal__h" id="c{data.uid}-s{i.cycle}">{part -> f:render.text(field: 'title')}</parley:atom.heading>
+                <f:if condition="{part.content}">{part -> f:render.text(field: 'content')}</f:if>
+                <f:if condition="{part.text}"><p>{part -> f:render.text(field: 'text')}</p></f:if>
+            </div>
+        </section>
+    </f:for>
+    <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="legal__act"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></p></f:if>
+</parley:layout.section>
+</html>

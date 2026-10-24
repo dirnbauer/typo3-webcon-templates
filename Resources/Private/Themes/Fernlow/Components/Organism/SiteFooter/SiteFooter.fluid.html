@@ -1,0 +1,53 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow's footer (upstream footer.foot): a fern-green sheet with a sun, two ferns, a cloud and
+    a leaf along its top edge and a cream card holding the practice (logo, description), Visit,
+    Hours and Contact from the site settings, the emergency line, and the bottom row: copyright
+    with the fictional-practice note, the site's pages and the lab operator's real legal pages
+    (cross-site, contract §2). A phone number without a country code is dialled as +1 (the
+    template's numbers are North American drama numbers).
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="ctaLink" type="string" optional="{true}" default="" />
+<f:argument name="footerMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="legalMenu" type="array" optional="{true}" default="{}" />
+<f:variable name="word" value="{brand.name -> f:split(separator: ' ') -> f:first() -> f:format.case(mode: 'lower')}" />
+<f:variable name="digits" value="{brand.phone -> f:replace(search: {0: ' ', 1: '(', 2: ')', 3: '-', 4: '.'}, replace: {0: '', 1: '', 2: '', 3: '', 4: ''})}" />
+<f:variable name="tel"><f:startsWith subject="{digits}" search="+"><f:then>{digits}</f:then><f:else>+1{digits}</f:else></f:startsWith></f:variable>
+<f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+<footer class="foot" aria-labelledby="foot-h">
+    <h2 class="sr" id="foot-h">{f:translate(key: 'footer.heading', domain: 'webcon_templates.themes.fernlow')}</h2>
+    <div class="foot-art" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="shape-sun fa-sun" fill="#FFA51F" focusable="false"><use href="#i-sun"/></svg>
+        <svg viewBox="0 0 110 200" class="fa-fern" focusable="false"><use href="#i-fern"/></svg>
+        <svg viewBox="0 0 110 200" class="fa-fern2" focusable="false"><use href="#i-fern"/></svg>
+        <svg viewBox="0 0 160 120" class="fa-blob" fill="#FFC2D1" focusable="false"><use href="#i-blob"/></svg>
+        <svg viewBox="0 0 80 120" class="fa-leaf" fill="#D2295F" focusable="false"><use href="#i-leaf"/></svg>
+    </div>
+    <div class="foot-card">
+        <div class="foot-grid">
+            <div>
+                <a class="logo" href="{homeLink}" aria-label="{f:translate(key: 'header.home', domain: 'webcon_templates.themes.fernlow', arguments: {siteName: brand.name})}"><fernlow:atom.icon name="koru" /><span>{word}</span></a>
+                <f:if condition="{brand.description}"><p>{brand.description}</p></f:if>
+            </div>
+            <f:if condition="{brand.address}"><div><h3 class="fh">{f:translate(key: 'footer.visit', domain: 'webcon_templates.themes.fernlow')}</h3><p>{brand.address -> f:format.nl2br()}</p></div></f:if>
+            <f:if condition="{brand.hours}"><div><h3 class="fh">{f:translate(key: 'footer.hours', domain: 'webcon_templates.themes.fernlow')}</h3><p>{brand.hours -> f:format.nl2br()}</p></div></f:if>
+            <div>
+                <h3 class="fh">{f:translate(key: 'footer.contact', domain: 'webcon_templates.themes.fernlow')}</h3>
+                <p><f:if condition="{brand.phone}"><a href="tel:{tel}">{brand.phone}</a><br></f:if><f:if condition="{brand.email}"><a href="mailto:{brand.email}">{brand.email}</a><br></f:if><f:if condition="{ctaLink}"><a href="{ctaLink}">{f:translate(key: 'footer.book', domain: 'webcon_templates.themes.fernlow')}</a></f:if></p>
+            </div>
+        </div>
+        <p class="emergency"><svg viewBox="0 0 40 36" aria-hidden="true" fill="#D2295F" focusable="false"><use href="#i-heart"/></svg>{f:translate(key: 'footer.emergency', domain: 'webcon_templates.themes.fernlow')}</p>
+        <div class="foot-bottom">
+            <p>{f:translate(key: 'footer.copyright', domain: 'webcon_templates.themes.fernlow', arguments: {year: year, siteName: brand.name})}. {f:translate(key: 'footer.disclaimer', domain: 'webcon_templates.themes.fernlow')}</p>
+            <f:if condition="{footerMenu} || {legalMenu}">
+                <div class="foot-links">
+                    <f:if condition="{footerMenu}"><nav aria-label="{f:translate(key: 'footer.navigation', domain: 'webcon_templates.themes.fernlow')}"><f:for each="{footerMenu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for></nav></f:if>
+                    <f:if condition="{legalMenu}"><nav aria-label="{f:translate(key: 'footer.legal', domain: 'webcon_templates.themes.fernlow')}"><f:for each="{legalMenu}" as="item"><a href="{item.link}">{item.title}</a></f:for></nav></f:if>
+                </div>
+            </f:if>
+        </div>
+    </div>
+</footer>
+</html>

@@ -1,0 +1,45 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "cta" archetype. Variants (layout):
+    10 band       = upstream's closing band ("Visit the workshop, or begin with a piece"): the
+                    headline in seven columns, the primary and the outline button on the right;
+    12 newsletter = the centred newsletter band above every footer ("New pieces, one email at a
+                    time"): the headline and the Form element it points to (records; an EXT:form
+                    definition with an underlined e-mail field, honeypot and a confirmation that
+                    says nothing was stored). The layout prints the newsletter element of the
+                    data folder (lib.atelierkoNewsletter), so it is edited in one place.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="12"><f:render section="Newsletter" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Band" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Band">
+<atelierko:layout.section class="ak-closing shell mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="grid items-end gap-8 md:grid-cols-12" data-tpl-reveal>
+        <div class="md:col-span-7">
+            <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 max-w-[16ch]" />
+            <f:if condition="{data.lead}"><p class="type-body mt-6 max-w-[48ch]">{data -> f:render.text(field: 'lead')}</p></f:if>
+        </div>
+        <f:if condition="{data.cta_link.url} || {data.secondary_link.url}">
+            <div class="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><atelierko:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</atelierko:atom.button></f:if>
+                <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><atelierko:atom.button href="{f:uri.typolink(parameter: data.secondary_link)}" variant="outline">{data -> f:render.text(field: 'secondary_label')}</atelierko:atom.button></f:if>
+            </div>
+        </f:if>
+    </div>
+</atelierko:layout.section>
+</f:section>
+
+<f:section name="Newsletter">
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<atelierko:layout.section class="ak-newsletter-band shell border-b border-line py-16 md:py-24" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="mx-auto max-w-[34rem] text-center" data-tpl-reveal>
+        <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2" />
+        <f:if condition="{data.lead}"><p class="type-body mx-auto mt-6 max-w-[40ch]">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{form}"><atelierko:molecule.form form="{form}" class="ak-newsletter mx-auto mt-9 max-w-[24rem]" /></f:if>
+    </div>
+</atelierko:layout.section>
+</f:section>
+</html>

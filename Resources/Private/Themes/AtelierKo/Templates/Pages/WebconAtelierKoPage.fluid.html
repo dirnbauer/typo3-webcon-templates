@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Backend layout WebconAtelierKoPage: one column "main"; the page head comes from the content
+    (opening, page title band) or the page title. A page below a section page (the studio's makers,
+    materials, visit and journal, the commissions page's delivery, care and questions) opens with
+    upstream's mono breadcrumb, as a piece does ("Studio / Materials").
+</f:comment>
+<f:layout name="AtelierKo" />
+<f:section name="Main">
+    <f:if condition="{breadcrumb -> f:count()} > 2"><div class="shell ak-crumbs"><atelierko:molecule.breadcrumb items="{breadcrumb}" label="{f:translate(key: 'breadcrumb.label', domain: 'webcon_templates.themes.atelier_ko')}" /></div></f:if>
+    <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

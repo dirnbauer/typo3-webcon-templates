@@ -1,0 +1,211 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quiet Pages skin of the "posts" archetype: every list of the journal. Which pages it shows:
+    - "Pages" holds a parent page (Writing, Sections, Contributors): its subpages ({directory},
+      page order = newest first for the essays);
+    - "Pages" holds essays: those essays, in the chosen order;
+    - "Pages" is empty (grid only): the essays of the page the element sits on, when that is a
+      section page (essays with the category of the section's title) or a contributor page
+      (essays with that author).
+    Variants (layout): 12 grid (upstream's card grid; one essay spans the row, two sit side by side,
+    three or more in thirds), 13 lead (the newest essay, large), 183 latest (six after the lead,
+    section chips; JS module "filter"), 184 archive (every essay with search, the section menu and
+    the tag filter; "filter" + QuietPages/archive keep search and tag in the #fragment), 14 tiles
+    (section tiles, scroll-snap row on phones), 180 section rows (with the section's cover), 181
+    contributor cards, 182 contributor list ("Who we are"). Rows and the contributor list leave out
+    the page they sit on ("Other sections" on a section page, "Other contributors").
+    The theme's menus articles / sections / contributors / here and the data folder's categories
+    (archive only) come from setup.typoscript.
+</f:comment>
+<f:variable name="headerText" value="{data.header -> tpl:format.plain()}" />
+<f:variable name="ctaHref"><f:if condition="{data.cta_link.url}"><f:uri.typolink parameter="{data.cta_link}" /></f:if></f:variable>
+<f:switch expression="{data.layout}">
+    <f:case value="13"><f:render section="Lead" arguments="{_all}" /></f:case>
+    <f:case value="183"><f:render section="Latest" arguments="{_all}" /></f:case>
+    <f:case value="184"><f:render section="Archive" arguments="{_all}" /></f:case>
+    <f:case value="14"><f:render section="Tiles" arguments="{_all}" /></f:case>
+    <f:case value="180"><f:render section="Rows" arguments="{_all}" /></f:case>
+    <f:case value="181"><f:render section="People" arguments="{_all}" /></f:case>
+    <f:case value="182"><f:render section="Team" arguments="{_all}" /></f:case>
+    <f:defaultCase><f:render section="Grid" arguments="{_all}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: 'italic') -> tpl:format.lines()}</f:else></f:editMode></f:section>
+
+<f:section name="Cards"><f:comment>The essays this element shows, as cards (see the comment at the top). size: PostCard size; wideFirst: the cards of a directory list before this index are "half" (the archive's first row).</f:comment><f:if condition="{directory}"><f:then><f:for each="{directory}" as="entry" iteration="i"><f:if condition="{i.index} >= {skip} && {i.index} < {limit}"><quietpages:molecule.postCard entry="{entry}" sections="{sections}" contributors="{contributors}" level="{level}" size="{f:if(condition: '{i.index} < {wideFirst}', then: 'half', else: size)}" /></f:if></f:for></f:then><f:else if="{data.pages}"><f:for each="{data.pages}" as="chosen"><f:for each="{articles}" as="entry"><f:if condition="{entry.data.uid} == {chosen.uid}"><quietpages:molecule.postCard entry="{entry}" sections="{sections}" contributors="{contributors}" level="{level}" size="{size}" /></f:if></f:for></f:for></f:else><f:else><f:for each="{here}" as="place"><f:variable name="placeTitle" value="{place.data.title}" /><f:variable name="byAuthor" value="0" /><f:for each="{contributors}" as="person"><f:if condition="{person.data.uid} == {place.data.uid}"><f:variable name="byAuthor" value="1" /></f:if></f:for><f:for each="{articles}" as="entry"><f:if condition="{byAuthor} == 1"><f:then><f:if condition="{entry.record.author} == {placeTitle}"><quietpages:molecule.postCard entry="{entry}" sections="{sections}" contributors="{contributors}" level="{level}" size="{size}" /></f:if></f:then><f:else><f:for each="{entry.record.categories}" as="category"><f:if condition="{category.title} == {placeTitle}"><quietpages:molecule.postCard entry="{entry}" sections="{sections}" contributors="{contributors}" level="{level}" size="{size}" /></f:if></f:for></f:else></f:if></f:for></f:for></f:else></f:if></f:section>
+
+<f:comment>---------------------------------------------------------------- 12 grid</f:comment>
+<f:section name="Grid">
+<f:variable name="hasHeading" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="cardLevel" value="{f:if(condition: '{hasHeading} == 1', then: 3, else: 2)}" />
+<section class="shell" id="c{data.uid}"{f:if(condition: '{hasHeading} == 1', then: ' aria-labelledby="c{data.uid}-h"', else: ' aria-label="{headerText -> f:format.htmlspecialchars()}"') -> f:format.raw()}>
+    <f:if condition="{hasHeading} == 1"><quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" lead="{data.lead}" href="{ctaHref}" label="{data.cta_label}" class="mb-12 flex flex-wrap items-end justify-between gap-6"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment></quietpages:molecule.headRow></f:if>
+    <f:variable name="cards"><f:render section="Cards" arguments="{data: data, directory: directory, articles: articles, sections: sections, contributors: contributors, here: here, skip: 0, limit: 999, wideFirst: 0, level: cardLevel, size: 'card'}" /></f:variable>
+    <f:comment>The columns follow the number of essays: one essay across the row, two side by side, three or more in thirds (no lone card beside empty space).</f:comment>
+    <f:variable name="count" value="{cards -> f:split(separator: 'data-tpl-filter-item') -> f:count()}" />
+    <f:switch expression="{count}">
+        <f:case value="2"><f:render section="Cards" arguments="{data: data, directory: directory, articles: articles, sections: sections, contributors: contributors, here: here, skip: 0, limit: 999, wideFirst: 0, level: cardLevel, size: 'wide'}" /></f:case>
+        <f:case value="3"><div class="grid gap-x-8 gap-y-14 sm:grid-cols-2"><f:render section="Cards" arguments="{data: data, directory: directory, articles: articles, sections: sections, contributors: contributors, here: here, skip: 0, limit: 999, wideFirst: 0, level: cardLevel, size: 'half'}" /></div></f:case>
+        <f:defaultCase><div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">{cards -> f:format.raw()}</div></f:defaultCase>
+    </f:switch>
+</section>
+</f:section>
+
+<f:comment>---------------------------------------------------------------- 13 lead</f:comment>
+<f:section name="Lead">
+<f:for each="{directory}" as="entry" iteration="i"><f:if condition="{i.isFirst}">
+<f:variable name="record" value="{entry.record}" />
+<section class="shell mt-20 sm:mt-28" id="c{data.uid}" aria-label="{headerText}">
+    <article class="group relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <f:for each="{record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><div class="media aspect-[4/3] shadow-[var(--shadow-card)]"><quietpages:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 64rem) 40rem, 92vw" decorative="{true}" /></div></f:if></f:for>
+        <div>
+            <div class="meta"><quietpages:molecule.sectionLink record="{record}" sections="{sections}" /><quietpages:atom.date date="{record.lastUpdated}" long="{true}" /></div>
+            <h2 class="serif mt-4 text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.06] font-normal tracking-[-0.02em]"><a href="{entry.link}" class="card-title after:absolute after:inset-0 after:content-['']">{entry.title}</a></h2>
+            <f:if condition="{record.abstract}"><p class="mt-5 text-lead text-body">{record.abstract}</p></f:if>
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" size="40" class="size-10" />
+                    <div class="text-sm leading-snug"><div class="font-medium">{record.author}</div><div class="text-muted"><quietpages:atom.readingTime page="{entry.data}" /></div></div>
+                </div>
+                <f:if condition="{data.cta_label}"><span class="inline-flex items-center gap-2 text-sm font-medium" aria-hidden="true">{data -> f:render.text(field: 'cta_label')}<span class="grid size-9 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-canvas"><quietpages:atom.icon name="arrow-right" class="size-4" /></span></span></f:if>
+            </div>
+        </div>
+    </article>
+</section>
+</f:if></f:for>
+</f:section>
+
+<f:comment>---------------------------------------------------------------- 183 latest</f:comment>
+<f:section name="Latest">
+<section class="shell mt-28 sm:mt-36" id="c{data.uid}" aria-labelledby="c{data.uid}-h" data-tpl-filter>
+    <quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" href="{ctaHref}" label="{data.cta_label}"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment></quietpages:molecule.headRow>
+    <div class="segmented mt-8" role="group" aria-label="{f:translate(key: 'latest.filter', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-filter-controls hidden>
+        <button type="button" aria-pressed="true" data-tpl-filter-chip="">{f:translate(key: 'latest.all', domain: 'webcon_templates.themes.quiet_pages')}</button>
+        <f:for each="{sections}" as="section"><button type="button" aria-pressed="false" data-tpl-filter-chip="{section.data.title -> f:format.case(mode: 'lower') -> f:replace(search: ' ', replace: '-')}">{section.title}</button></f:for>
+    </div>
+    <div class="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"><f:render section="Cards" arguments="{data: data, directory: directory, articles: articles, sections: sections, contributors: contributors, here: here, skip: 1, limit: 7, wideFirst: 0, level: 3, size: 'card'}" /></div>
+</section>
+</f:section>
+
+<f:comment>---------------------------------------------------------------- 184 archive</f:comment>
+<f:section name="Archive">
+<f:variable name="total" value="{directory -> f:count()}" />
+<f:if condition="{total} == 0"><f:variable name="total" value="{data.pages -> f:count()}" /></f:if>
+<f:comment>A row of three that ends short: the first row holds two (or two rows of two) wider cards instead (overrides.css .qp-grid), so the last row is full.</f:comment>
+<f:variable name="rest" value="{total % 3}" />
+<f:variable name="wideFirst" value="0" />
+<f:if condition="{rest} == 2"><f:variable name="wideFirst" value="2" /></f:if>
+<f:if condition="{rest} == 1 && {total} > 3"><f:variable name="wideFirst" value="4" /></f:if>
+<f:comment>Tags: the categories that are neither a section nor a parent (the data folder's sys_category rows, {categories}), with the number of essays carrying each.</f:comment>
+<f:variable name="sectionParent" value="-1" />
+<f:for each="{categories}" as="category"><f:for each="{sections}" as="section"><f:if condition="{category.data.title} == {section.data.title}"><f:variable name="sectionParent" value="{category.data.parent}" /></f:if></f:for></f:for>
+<f:variable name="tagFacets"><f:for each="{categories}" as="tag"><f:if condition="{tag.data.parent} && {tag.data.parent} != {sectionParent}"><f:variable name="tagCount" value="0" /><f:for each="{articles}" as="entry"><f:for each="{entry.record.categories}" as="category"><f:if condition="{category.uid} == {tag.data.uid}"><f:variable name="tagCount" value="{tagCount + 1}" /></f:if></f:for></f:for><f:if condition="{tagCount} > 0"><button type="button" class="facet" aria-pressed="false" data-tpl-filter-chip="{tag.data.title -> f:format.case(mode: 'lower') -> f:replace(search: ' ', replace: '-')}"><span class="facet-label">{tag.data.title}</span><span class="facet-count">{tagCount}</span></button></f:if></f:if></f:for></f:variable>
+<div class="shell" id="c{data.uid}" data-tpl-filter data-qp-archive>
+    <div class="flex flex-col gap-3 border-y border-line py-4 lg:flex-row lg:items-center">
+        <form role="search" class="relative lg:w-[26rem]" id="archive-search" data-tpl-filter-controls hidden>
+            <label for="archive-query-{data.uid}" class="sr-only">{f:translate(key: 'archive.searchLabel', domain: 'webcon_templates.themes.quiet_pages')}</label>
+            <quietpages:atom.icon name="search" class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+            <input id="archive-query-{data.uid}" name="q" type="search" placeholder="{f:translate(key: 'archive.placeholder', domain: 'webcon_templates.themes.quiet_pages')}" class="archive-search" autocomplete="off" enterkeyhint="search" data-tpl-archive data-tpl-filter-search>
+        </form>
+        <div class="relative flex flex-wrap items-center gap-2 lg:flex-1">
+            <details class="group relative" data-filter-menu>
+                <summary class="filter-pill"><span class="filter-pill-label">{f:translate(key: 'archive.sectionLabel', domain: 'webcon_templates.themes.quiet_pages')}</span><span class="filter-pill-value">{f:translate(key: 'latest.all', domain: 'webcon_templates.themes.quiet_pages')}</span><quietpages:atom.icon name="chevron-down" class="size-3.5 text-muted transition-transform group-open:rotate-180" /></summary>
+                <nav class="filter-popover" aria-label="{f:translate(key: 'archive.sectionNav', domain: 'webcon_templates.themes.quiet_pages')}">
+                    <a href="#c{data.uid}" class="facet" aria-current="true"><span class="facet-label">{f:translate(key: 'archive.allSections', domain: 'webcon_templates.themes.quiet_pages')}</span><span class="facet-count">{total}</span></a>
+                    <f:for each="{sections}" as="section"><f:variable name="sectionCount" value="0" /><f:for each="{articles}" as="entry"><f:for each="{entry.record.categories}" as="category"><f:if condition="{category.title} == {section.data.title}"><f:variable name="sectionCount" value="{sectionCount + 1}" /></f:if></f:for></f:for><a href="{section.link}" class="facet"><span class="facet-label">{section.title}</span><span class="facet-count">{sectionCount}</span></a></f:for>
+                </nav>
+            </details>
+            <f:if condition="{tagFacets -> f:format.trim()}">
+                <details class="group relative" data-filter-menu data-tpl-filter-controls hidden>
+                    <summary class="filter-pill"><span class="filter-pill-label">{f:translate(key: 'archive.tagLabel', domain: 'webcon_templates.themes.quiet_pages')}</span><span class="filter-pill-value" data-qp-tag-value="{f:translate(key: 'archive.anyTag', domain: 'webcon_templates.themes.quiet_pages')}">{f:translate(key: 'archive.anyTag', domain: 'webcon_templates.themes.quiet_pages')}</span><quietpages:atom.icon name="chevron-down" class="size-3.5 text-muted transition-transform group-open:rotate-180" /></summary>
+                    <div class="filter-popover" role="group" aria-label="{f:translate(key: 'archive.tagNav', domain: 'webcon_templates.themes.quiet_pages')}">
+                        <button type="button" class="facet" aria-pressed="true" data-tpl-filter-chip=""><span class="facet-label">{f:translate(key: 'archive.allTags', domain: 'webcon_templates.themes.quiet_pages')}</span><span class="facet-count">{total}</span></button>
+                        {tagFacets -> f:format.raw()}
+                    </div>
+                </details>
+            </f:if>
+            <button type="button" class="filter-reset" data-qp-archive-reset hidden>{f:translate(key: 'archive.clear', domain: 'webcon_templates.themes.quiet_pages')}</button>
+            <p class="ml-auto text-sm text-muted tabular-nums" aria-live="polite" data-tpl-filter-count data-tpl-filter-pattern="{f:translate(key: 'archive.count', domain: 'webcon_templates.themes.quiet_pages')}">{f:translate(key: 'archive.count', domain: 'webcon_templates.themes.quiet_pages', arguments: {count: total})}</p>
+        </div>
+    </div>
+    <div class="qp-grid mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3" data-qp-rest="{rest}"><f:render section="Cards" arguments="{data: data, directory: directory, articles: articles, sections: sections, contributors: contributors, here: here, skip: 0, limit: 999, wideFirst: wideFirst, level: 2, size: 'card'}" /></div>
+    <p class="mt-12 text-center text-muted" data-tpl-filter-empty hidden>{f:translate(key: 'archive.empty', domain: 'webcon_templates.themes.quiet_pages')}</p>
+</div>
+</f:section>
+
+<f:comment>---------------------------------------------------------------- 14 tiles</f:comment>
+<f:section name="Tiles">
+<section class="mt-28 sm:mt-36" id="c{data.uid}" aria-labelledby="c{data.uid}-h" data-tpl-sections>
+    <quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" lead="{data.lead}" href="{ctaHref}" label="{data.cta_label}" class="shell flex flex-wrap items-end justify-between gap-6"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment></quietpages:molecule.headRow>
+    <ul class="section-tiles mt-10" tabindex="0" aria-label="{f:translate(key: 'tiles.region', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-sections>
+        <f:for each="{directory}" as="entry"><li data-tpl-sections>
+            <a href="{entry.link}" class="group block" data-tpl-sections>
+                <div class="media relative aspect-[3/4]" data-tpl-sections>
+                    <f:for each="{entry.record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><quietpages:atom.picture image="{file}" maxWidth="800" sizes="(min-width: 64rem) 15rem, 70vw" decorative="{true}" /></f:if></f:for>
+                    <div class="tile-shade absolute inset-0" aria-hidden="true" data-tpl-sections></div>
+                    <div class="absolute inset-x-0 bottom-0 p-5 text-white" data-tpl-sections>
+                        <span class="serif block text-[1.625rem] leading-tight" data-tpl-sections>{entry.title}</span>
+                        <span class="mt-1 block text-sm text-white/80" data-tpl-sections><quietpages:atom.count articles="{articles}" title="{entry.data.title}" /></span>
+                    </div>
+                </div>
+            </a>
+        </li></f:for>
+    </ul>
+</section>
+</f:section>
+
+<f:comment>---------------------------------------------------------------- 180 section rows</f:comment>
+<f:section name="Rows">
+<f:comment>On a section page ("Other sections") the page itself is left out.</f:comment>
+<f:variable name="hasHeading" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<section class="shell{f:if(condition: '{hasHeading} == 1', then: ' mt-28 sm:mt-36')}" id="c{data.uid}"{f:if(condition: '{hasHeading} == 1', then: ' aria-labelledby="c{data.uid}-h"', else: ' aria-label="{headerText -> f:format.htmlspecialchars()}"') -> f:format.raw()}>
+    <f:if condition="{hasHeading} == 1"><quietpages:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="serif mb-10 text-section font-normal"><f:render section="Heading" arguments="{data: data}" /></quietpages:atom.heading></f:if>
+    <ul class="border-b border-line">
+        <f:for each="{directory}" as="entry"><f:if condition="{entry.data.uid} != {data.pid}"><li class="border-t border-line">
+            <a href="{entry.link}" class="group flex items-center gap-5 py-6 sm:gap-6 sm:py-7">
+                <f:for each="{entry.record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><span class="media size-16 shrink-0 rounded-[0.875rem] sm:size-20"><quietpages:atom.picture image="{file}" maxWidth="320" sizes="5rem" decorative="{true}" /></span></f:if></f:for>
+                <span class="min-w-0 flex-1">
+                    <span class="serif block text-[1.75rem] leading-tight tracking-[-0.012em] transition-colors group-hover:text-accent">{entry.title}</span>
+                    <f:if condition="{entry.record.abstract}"><span class="mt-1.5 block text-muted">{entry.record.abstract}</span></f:if>
+                </span>
+                <span class="hidden shrink-0 text-sm text-muted sm:block"><quietpages:atom.count articles="{articles}" title="{entry.data.title}" /></span>
+                <span class="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-canvas"><quietpages:atom.icon name="arrow-right" class="size-4" /></span>
+            </a>
+        </li></f:if></f:for>
+    </ul>
+</section>
+</f:section>
+
+<f:comment>---------------------------------------------------------------- 181 contributor cards</f:comment>
+<f:section name="People">
+<ul class="shell grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="c{data.uid}" aria-label="{headerText}">
+    <f:for each="{directory}" as="entry"><li>
+        <a href="{entry.link}" class="group flex h-full flex-col rounded-card border border-line bg-surface p-7 transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[var(--shadow-card)]">
+            <f:for each="{entry.record.media}" as="portrait" iteration="p"><f:if condition="{p.isFirst}"><quietpages:atom.avatar image="{portrait}" size="72" class="size-[72px]" /></f:if></f:for>
+            <h2 class="serif mt-6 text-title font-medium"><span class="card-title">{entry.title}</span></h2>
+            <f:if condition="{entry.record.subtitle}"><p class="mt-1 text-sm text-muted">{entry.record.subtitle}</p></f:if>
+            <f:if condition="{entry.data.description}"><p class="mt-4 flex-1 leading-relaxed text-body">{entry.data.description}</p></f:if>
+            <p class="mt-6 text-sm text-muted"><quietpages:atom.count articles="{articles}" title="{entry.data.title}" by="author" /></p>
+        </a>
+    </li></f:for>
+</ul>
+</f:section>
+
+<f:comment>---------------------------------------------------------------- 182 contributor list</f:comment>
+<f:section name="Team">
+<div class="shell mt-20" aria-hidden="true"><hr class="border-line"></div>
+<section class="shell mt-20" id="c{data.uid}" aria-labelledby="c{data.uid}-h">
+    <quietpages:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="serif text-section font-normal"><f:render section="Heading" arguments="{data: data}" /></quietpages:atom.heading>
+    <f:variable name="others" value="0" />
+    <f:for each="{directory}" as="entry"><f:if condition="{entry.data.uid} != {data.pid}"><f:variable name="others" value="{others + 1}" /></f:if></f:for>
+    <ul class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2{f:if(condition: '{others} > 2', then: ' lg:grid-cols-3')}">
+        <f:for each="{directory}" as="entry"><f:if condition="{entry.data.uid} != {data.pid}"><li>
+            <a href="{entry.link}" class="group flex items-center gap-4">
+                <f:for each="{entry.record.media}" as="portrait" iteration="p"><f:if condition="{p.isFirst}"><quietpages:atom.avatar image="{portrait}" size="64" class="size-16" /></f:if></f:for>
+                <span><span class="serif block text-xl"><span class="card-title">{entry.title}</span></span><f:if condition="{entry.record.subtitle}"><span class="mt-0.5 block text-sm text-muted">{entry.record.subtitle}</span></f:if></span>
+            </a>
+        </li></f:if></f:for>
+    </ul>
+</section>
+</f:section>
+</html>

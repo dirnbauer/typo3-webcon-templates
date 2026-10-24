@@ -362,5 +362,88 @@
         <source>slide</source>
       </segment>
     </unit>
+    <unit id="treatments.more">
+      <notes>
+        <note>Link to a treatment&apos;s own page when the item has a link but no link label.</note>
+      </notes>
+      <segment>
+        <source>In detail</source>
+      </segment>
+    </unit>
+    <unit id="journal.by">
+      <notes>
+        <note>ICU: author is a named argument (meta line of a journal card).</note>
+      </notes>
+      <segment>
+        <source>By {author}</source>
+      </segment>
+    </unit>
+    <unit id="journal.author">
+      <notes>
+        <note>Fact label in the head of a journal article.</note>
+      </notes>
+      <segment>
+        <source>Written by</source>
+      </segment>
+    </unit>
+    <unit id="journal.published">
+      <notes>
+        <note>Fact label before the date of a journal article.</note>
+      </notes>
+      <segment>
+        <source>Published</source>
+      </segment>
+    </unit>
+    <unit id="journal.read">
+      <notes>
+        <note>Link text under the newest article of the journal listing.</note>
+      </notes>
+      <segment>
+        <source>Read the article</source>
+      </segment>
+    </unit>
+    <unit id="faq.topics">
+      <notes>
+        <note>Label of the topic index beside a grouped question list.</note>
+      </notes>
+      <segment>
+        <source>Topics</source>
+      </segment>
+    </unit>
+    <unit id="ctype.pricing">
+      <segment>
+        <source>Fee table</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Journal and related pages</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.11">
+      <segment>
+        <source>Numbered steps in a row</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.10">
+      <segment>
+        <source>Fee table: groups with price rows</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.15">
+      <segment>
+        <source>Journal: the newest article large, then the rest</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Related pages: a row of cards</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.article">
+      <segment>
+        <source>Odera: journal article</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

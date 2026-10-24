@@ -1,0 +1,159 @@
+# Ocra's "Order a piece" form (upstream: the Formgong form in article.row#order), rebuilt as an
+# EXT:form definition per Resources/Private/Forms/_shared/README.md: prototype "standard", Ocra
+# markup from the theme set's form.templates.* settings (Resources/Private/Themes/Ocra/Form/), the
+# upstream class names come from the theme partials (.fgk, .fgk-field, .fgk-qty, .fgk-row);
+# honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded. The piece options
+# are the pieces of the kiln section and of the shop's six shelves, in shelf order (vases, bowls,
+# plates, cups, pitchers and jars, seconds): "Order this" links preselect them (#piece=Dune%20vase,
+# JS module topic). Confirmation message: headline|line|link back to the form (theme template).
+identifier: ocraOrder
+label: 'Ocra: order a piece'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Request this order'
+  ocraVariant: fgk-order
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thank you, {name}.|We will check the shelf and write back with shipping within a working day.|Order something else'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: order
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: piece
+        type: SingleSelect
+        label: Piece
+        properties:
+          prependOptionLabel: 'Select…'
+          prependOptionValue: ''
+          options:
+            'Dune vase': 'Dune vase'
+            'Molo bottle': 'Molo bottle'
+            'Scoglio vase': 'Scoglio vase'
+            'Onda bud vase': 'Onda bud vase'
+            'Citrus bowl': 'Citrus bowl'
+            'Mare serving bowl': 'Mare serving bowl'
+            'Pane bowl': 'Pane bowl'
+            'Olive dish': 'Olive dish'
+            'Faro platter': 'Faro platter'
+            'Dune dinner plate': 'Dune dinner plate'
+            'Speckle side plate': 'Speckle side plate'
+            'Terra oven dish': 'Terra oven dish'
+            'Trio cups': 'Trio cups'
+            'Riva mug': 'Riva mug'
+            'Lido espresso cup': 'Lido espresso cup'
+            'Sera beaker': 'Sera beaker'
+            'Fornace pitcher': 'Fornace pitcher'
+            'Terra jar': 'Terra jar'
+            'Latte jug': 'Latte jug'
+            'Olio bottle': 'Olio bottle'
+            'Alba vase': 'Alba vase'
+            'Porto mug': 'Porto mug'
+            'Brace bowl': 'Brace bowl'
+            'Piano plate': 'Piano plate'
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: quantity
+        type: Number
+        label: 'How many'
+        defaultValue: '1'
+        properties:
+          ocraStepper: true
+          fluidAdditionalAttributes:
+            min: 1
+            max: 6
+            step: 1
+            inputmode: numeric
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: Integer
+          -
+            identifier: NumberRange
+            options:
+              minimum: 1
+              maximum: 6
+      -
+        identifier: you
+        type: GridRow
+        label: ''
+        renderables:
+          -
+            identifier: name
+            type: Text
+            label: Name
+            properties:
+              fluidAdditionalAttributes:
+                autocomplete: name
+                placeholder: 'Giulia Neri'
+                required: required
+                maxlength: 100
+            validators:
+              -
+                identifier: NotEmpty
+              -
+                identifier: StringLength
+                options:
+                  minimum: 1
+                  maximum: 100
+          -
+            identifier: email
+            type: Email
+            label: Email
+            properties:
+              fluidAdditionalAttributes:
+                autocomplete: email
+                placeholder: 'giulia@example.com'
+                required: required
+                maxlength: 160
+            validators:
+              -
+                identifier: NotEmpty
+              -
+                identifier: EmailAddress
+              -
+                identifier: StringLength
+                options:
+                  minimum: 3
+                  maximum: 160
+      -
+        identifier: country
+        type: Text
+        label: 'Ship to (country)'
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: country-name
+            placeholder: Italy
+            required: required
+            maxlength: 80
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 2
+              maximum: 80
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          ocraStyle: sr
+          text: 'Demo form: nothing you enter here is sent or stored.'

@@ -1,0 +1,4 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Renders the referenced elements in place, without a wrapper or header of its own (the byline cards at the foot of an article come from the data folder this way).</f:comment>
+<f:for each="{record.records}" as="referenced"><f:render.record record="{referenced}" /></f:for>
+</html>

@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "split" archetype on upstream's practice grid (one third / two thirds):
+    12 practice = upstream section.practice#practice: the meta column (facts as "→ Since 2009",
+       "Porto, Portugal" and the bracketed eyebrow), the subheader as the large statement, the
+       wide photo with its caption and the bodytext as the short bio at the foot of the first
+       column. header_layout 100 only names the section (aria-label, as upstream).
+    10 editorial = a project's story, read top-down in the wide column: the header as the large
+       statement (upstream's .big), the subheader as the standfirst, the photo, then the text in
+       two columns at reading size; the first column holds the bracketed eyebrow and the facts as
+       ruled label/value rows.
+    Any other value renders the practice layout.
+</f:comment>
+<f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="project" value="{f:if(condition: '{data.layout} == 10', then: 1, else: 0)}" />
+<quell:layout.section class="practice{f:if(condition: project, then: ' project')}" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: project, then: '', else: 'practice')}" labelledby="{f:if(condition: visible, then: 'c{data.uid}-h')}" label="{data.header}">
+    <f:if condition="{project}">
+        <f:then>
+            <div class="meta">
+                <f:if condition="{data.eyebrow}"><p class="label">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+                <f:if condition="{data.webcon_facts}"><quell:molecule.facts facts="{data.webcon_facts}" class="p-facts small" /></f:if>
+            </div>
+            <f:if condition="{visible}"><quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="big p-h" reveal="{true}" words="{true}"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></quell:atom.heading></f:if>
+            <f:if condition="{data.subheader}"><p class="p-stand" data-tpl-reveal data-tpl-lines>{data -> f:render.text(field: 'subheader')}</p></f:if>
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><quell:atom.photo image="{file}" reveal="{true}" maxWidth="2000" sizes="(min-width: 861px) 64vw, 92vw" /></f:if></f:for>
+            <f:if condition="{data.bodytext}"><div class="p-body">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+        </f:then>
+        <f:else>
+            <f:if condition="{visible}"><quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="sr">{data -> f:render.text(field: 'header')}</quell:atom.heading></f:if>
+            <p class="meta label"><f:for each="{data.webcon_facts}" as="fact"><span>{fact -> f:render.text(field: 'label')}<f:if condition="{fact.value}"> {fact -> f:render.text(field: 'value')}</f:if></span></f:for><f:if condition="{data.eyebrow}"><span>{data -> f:render.text(field: 'eyebrow')}</span></f:if></p>
+            <f:if condition="{data.subheader}"><p class="big" data-tpl-reveal data-tpl-lines>{data -> f:render.text(field: 'subheader')}</p></f:if>
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><quell:atom.photo image="{file}" reveal="{true}" maxWidth="2000" sizes="(min-width: 861px) 64vw, 92vw" /></f:if></f:for>
+            <f:if condition="{data.bodytext}"><div class="side small" data-tpl-reveal data-tpl-lines>{data -> f:render.text(field: 'bodytext')}</div></f:if>
+        </f:else>
+    </f:if>
+</quell:layout.section>
+</html>

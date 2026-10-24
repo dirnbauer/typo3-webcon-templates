@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Text beside its media in the rhythm of the tasting menu: the photo framed in the first three
+    columns with a mono caption (like the mise photo), the copy across the other nine (imageorient
+    17/25 = media right; anything else puts the photo on the left).
+    With 3 or more columns (imagecols) the text comes first and the media become a grid of small
+    captioned thumbnails (the image credits page).
+</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.imagecols} >= 3">
+        <f:then>
+            <f:if condition="{record.bodytext}"><div class="core-copy core-copy--credits reveal" data-tpl-reveal>{record -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="{record.assets}"><ul class="core-thumbs" role="list"><f:for each="{record.assets}" as="file"><li><figure><ombra:atom.frame image="{file}" aspect="aspect-4-5" maxWidth="640" sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw" /><f:if condition="{file.description}"><figcaption class="core-caption">{file.description}</figcaption></f:if></figure></li></f:for></ul></f:if>
+        </f:then>
+        <f:else>
+            <f:variable name="right" value="{f:if(condition: '{record.imageorient} == 25 || {record.imageorient} == 17', then: 1, else: 0)}" />
+            <f:if condition="{record.assets}"><figure class="core-figure{f:if(condition: right, then: ' core-figure--right')} reveal" data-tpl-reveal><f:for each="{record.assets}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.frame image="{file}" aspect="aspect-3-4" maxWidth="800" sizes="(min-width: 900px) 22vw, 92vw" /><f:if condition="{file.description}"><figcaption class="label-eyebrow">{file.description}</figcaption></f:if></f:if></f:for></figure></f:if>
+            <f:if condition="{record.bodytext}"><div class="core-copy reveal" data-tpl-reveal>{record -> f:render.text(field: 'bodytext')}</div></f:if>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow's choice groups: a fieldset with its legend and a row of options, each a label around
+    the native radio (kept in the DOM for the keyboard and the #topic= module) and a span that is
+    drawn as upstream draws it — tilted sticky notes for the topics (rowClassAttribute
+    "topics-grid", optionClassAttribute "topic") or round outlined chips for the meeting place
+    ("chips-row", "chip"). containerClassAttribute is the fieldset's class.
+</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+        <fieldset class="{element.properties.containerClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}" id="{element.uniqueIdentifier}">
+            <legend>{formvh:translateElementProperty(element: element, property: 'label')}</legend>
+            <div class="{element.properties.rowClassAttribute}">
+                <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
+                    <label class="{element.properties.optionClassAttribute}" for="{element.uniqueIdentifier}-{idIterator.index}"><f:form.radio
+                        property="{element.identifier}"
+                        id="{element.uniqueIdentifier}-{idIterator.index}"
+                        value="{value}"
+                        errorClass="is-invalid"
+                        additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                    /><span>{formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}</span></label>
+                </f:for>
+            </div>
+            <f:if condition="{validationResults.flattenedErrors}">
+                <p id="{element.uniqueIdentifier}-errors" class="status err" role="alert"><f:for each="{validationResults.errors}" as="error">{formvh:translateElementError(element: element, error: error)} </f:for></p>
+            </f:if>
+        </fieldset>
+    </f:form.validationResults>
+</formvh:renderRenderable>
+</html>

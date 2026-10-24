@@ -1,0 +1,3414 @@
+{
+  "slug": "yoga-fitness",
+  "theme": "YogaFitness",
+  "set": "webconsulting/webcon-templates-yoga-fitness",
+  "rootUid": 7090,
+  "locale": "en-US",
+  "websiteTitle": "Yoga Fitness",
+  "pages": [
+    {
+      "key": "home",
+      "title": "Yoga classes, breathwork & mindful movement",
+      "slug": "/",
+      "backendLayout": "WebconYogaFitnessHome",
+      "backendLayoutNextLevel": "WebconYogaFitnessPage",
+      "navTitle": "Home",
+      "description": "Yoga Fitness offers guided yoga classes, breathwork, retreats and mobility sessions for every level.",
+      "content": [
+        {
+          "key": "hero",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "layout": 16,
+          "frame_class": "default",
+          "header_layout": 1,
+          "fields": {
+            "header": "Ground|*Soften*|Rise",
+            "lead": "Guided classes, breathwork and gentle routines for every body, whether you are unrolling a mat for the first time or returning to a practice you have missed.",
+            "cta_label": "Book a Free Class",
+            "cta_link": "{{page:home}}#pricing"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-yoga-hero-2b0bbcd5.webp",
+                "alt": "A woman meditating cross-legged in tall grass, backlit by the setting sun"
+              }
+            ],
+            "images": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-avatar-1-36023a85.webp",
+                "alt": "Portrait of a smiling member with curly hair by the sea"
+              },
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-avatar-2-c5d89724.webp",
+                "alt": "Portrait of a smiling bearded member in the studio"
+              },
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-avatar-3-e1e57e67.webp",
+                "alt": "Portrait of a smiling member with a silver bob in the dunes"
+              }
+            ]
+          },
+          "collections": {
+            "webcon_facts": [
+              {
+                "fields": {
+                  "label": "Practicing with us",
+                  "value": "30,000+ Members"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "approach",
+          "ctype": "webcon_templates_statement",
+          "colPos": 0,
+          "layout": 15,
+          "header_layout": 2,
+          "fields": {
+            "header": "Practice With Purpose",
+            "lead": "Every class is built to strengthen the body, quiet the mind and send you home steadier than when you walked in.",
+            "cta_label": "Plan Your First Visit",
+            "cta_link": "{{page:home}}#visit"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-yoga-meditation-1dd2278e.webp",
+                "alt": "Two smooth stones balanced on a mossy ledge in warm evening light"
+              }
+            ]
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Rooted Strength",
+                  "text": "Build stable joints and a stronger core through slow, deliberate flows."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Steady Breath",
+                  "text": "Learn simple pranayama techniques that lower stress and sharpen focus."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Shared Space",
+                  "text": "Practice beside a warm, welcoming group that shows up for each other."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Mindful Mobility",
+                  "text": "Move joints through their full range with control, so everyday movement feels easier."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Deep Rest",
+                  "text": "Restorative shapes and quiet pauses that help the body recover and the mind settle."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Lasting Habits",
+                  "text": "Simple routines you can carry home, so your practice keeps going between classes."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "classes",
+          "ctype": "webcon_templates_cards",
+          "colPos": 0,
+          "layout": 16,
+          "frame_class": "tone-muted",
+          "header_layout": 2,
+          "fields": {
+            "header": "Find Your Class",
+            "lead": "Six styles, one studio. Start gentle, build heat or slow everything down. Each class lists its pace and length so you know what to expect.",
+            "cta_label": "See Full Timetable",
+            "cta_link": "{{page:home}}#schedule"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Vinyasa Flow",
+                  "text": "Breath-linked sequences that build heat, strength and rhythm.",
+                  "badge": "All levels",
+                  "link": "{{page:classes}}#schedule"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-vinyasa-406bb2fa.webp",
+                      "alt": "Students holding downward-facing dog on mats in a bright studio"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Duration",
+                        "value": "60 min"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Intensity",
+                        "value": "Moderate"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Hatha Foundations",
+                  "text": "Held postures and clear cues to learn alignment from the ground up.",
+                  "badge": "Beginner",
+                  "link": "{{page:classes}}#schedule"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-hatha-9e9abb78.webp",
+                      "alt": "Woman reaching into an extended side-angle pose on a blue mat in a studio"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Duration",
+                        "value": "75 min"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Intensity",
+                        "value": "Gentle"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Yin & Restore",
+                  "text": "Long, supported holds that release deep tissue and settle the nervous system.",
+                  "badge": "All levels",
+                  "link": "{{page:classes}}#schedule"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-yin-da7dfa96.webp",
+                      "alt": "Person folding forward over their legs in a seated stretch on a mat"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Duration",
+                        "value": "60 min"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Intensity",
+                        "value": "Gentle"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Prenatal Care",
+                  "text": "Safe, trimester-aware movement to ease aches and prepare for birth.",
+                  "badge": "Prenatal",
+                  "link": "{{page:classes}}#schedule"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-prenatal-3955cc97.webp",
+                      "alt": "Pregnant woman sitting cross-legged in tall golden grass"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Duration",
+                        "value": "50 min"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Intensity",
+                        "value": "Gentle"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Breathwork Lab",
+                  "text": "Guided pranayama and short meditations you can take into any busy day.",
+                  "badge": "All levels",
+                  "link": "{{page:classes}}#schedule"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-breathwork-93843f15.webp",
+                      "alt": "Group meditating on colorful blankets on a beach at dusk"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Duration",
+                        "value": "45 min"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Intensity",
+                        "value": "Calm"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Power & Balance",
+                  "text": "Strong standing work, arm balances and inversions with plenty of support.",
+                  "badge": "Intermediate",
+                  "link": "{{page:classes}}#schedule"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-power-b00c515a.webp",
+                      "alt": "Woman balancing in boat pose on a seaside deck at sunrise"
+                    }
+                  ]
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "Duration",
+                        "value": "60 min"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Intensity",
+                        "value": "Strong"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "focus",
+          "ctype": "webcon_templates_tabs",
+          "colPos": 0,
+          "layout": 11,
+          "frame_class": "tone-inverse",
+          "header_layout": 2,
+          "fields": {
+            "header": "Poses Shaped Around You",
+            "lead": "Our coaches bring years of teaching to every session, adjusting each pose to your comfort, mobility and pace."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Release Your Neck",
+                  "kicker": "Neck",
+                  "category": "58% 37%",
+                  "text": "Slow neck rolls and gentle side stretches melt the tension that builds up after long hours at a screen."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Open Your Shoulders",
+                  "kicker": "Shoulders",
+                  "category": "72% 46%",
+                  "text": "Heart-opening poses counter hunched posture, widen the chest and make every breath feel fuller."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-focus-seated-20af621d.webp",
+                      "alt": "Woman seated cross-legged on a mat in the dunes, facing the sea with her back to the camera"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Lengthen Your Spine",
+                  "kicker": "Spine",
+                  "category": "57% 66%",
+                  "text": "Seated twists and folds create space between the vertebrae, easing lower back pain and improving mobility."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "schedule",
+          "ctype": "webcon_templates_tabs",
+          "colPos": 0,
+          "layout": 12,
+          "header_layout": 2,
+          "fields": {
+            "header": "This Week at the Studio",
+            "lead": "Pick a day to see every class, who is teaching and how long it runs. Spots open seven days ahead.\n\nArrive ten minutes early. Mats, blocks and bolsters are provided."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Monday",
+                  "kicker": "Mon"
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "06:30 am",
+                        "value": "Sunrise Vinyasa",
+                        "detail": "Arjun Mehta\n60 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "09:30 am",
+                        "value": "Hatha Foundations",
+                        "detail": "Maya Collins\n75 min\nBeginner",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "12:15 pm",
+                        "value": "Lunchtime Breathwork",
+                        "detail": "Sofia Lindqvist\n45 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "18:30 pm",
+                        "value": "Yin & Restore",
+                        "detail": "Walter Greene\n60 min",
+                        "link": "{{page:contact}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Tuesday",
+                  "kicker": "Tue"
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "07:00 am",
+                        "value": "Power & Balance",
+                        "detail": "Arjun Mehta\n60 min\nIntermediate",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "10:00 am",
+                        "value": "Prenatal Care",
+                        "detail": "Maya Collins\n50 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "19:00 pm",
+                        "value": "Vinyasa Flow",
+                        "detail": "Arjun Mehta\n60 min",
+                        "link": "{{page:contact}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Wednesday",
+                  "kicker": "Wed"
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "06:30 am",
+                        "value": "Sunrise Vinyasa",
+                        "detail": "Arjun Mehta\n60 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "12:15 pm",
+                        "value": "Lunchtime Breathwork",
+                        "detail": "Sofia Lindqvist\n45 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "17:30 pm",
+                        "value": "Hatha Foundations",
+                        "detail": "Maya Collins\n75 min\nBeginner",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "19:30 pm",
+                        "value": "Yin & Restore",
+                        "detail": "Walter Greene\n60 min",
+                        "link": "{{page:contact}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Thursday",
+                  "kicker": "Thu"
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "07:00 am",
+                        "value": "Hatha Foundations",
+                        "detail": "Maya Collins\n75 min\nBeginner",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "10:00 am",
+                        "value": "Prenatal Care",
+                        "detail": "Maya Collins\n50 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "18:30 pm",
+                        "value": "Power & Balance",
+                        "detail": "Arjun Mehta\n60 min\nIntermediate",
+                        "link": "{{page:contact}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Friday",
+                  "kicker": "Fri"
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "06:30 am",
+                        "value": "Sunrise Vinyasa",
+                        "detail": "Arjun Mehta\n60 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "12:15 pm",
+                        "value": "Lunchtime Breathwork",
+                        "detail": "Sofia Lindqvist\n45 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "18:00 pm",
+                        "value": "Candlelit Yin",
+                        "detail": "Walter Greene\n75 min",
+                        "link": "{{page:contact}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Saturday",
+                  "kicker": "Sat"
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "08:00 am",
+                        "value": "Vinyasa Flow",
+                        "detail": "Arjun Mehta\n60 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "10:00 am",
+                        "value": "Beginner Series",
+                        "detail": "Maya Collins\n75 min\nBeginner",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "16:00 pm",
+                        "value": "Sound & Stillness",
+                        "detail": "Sofia Lindqvist\n60 min",
+                        "link": "{{page:contact}}"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Sunday",
+                  "kicker": "Sun"
+                },
+                "collections": {
+                  "facts": [
+                    {
+                      "fields": {
+                        "label": "09:00 am",
+                        "value": "Slow Sunday Flow",
+                        "detail": "Walter Greene\n75 min",
+                        "link": "{{page:contact}}"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "11:30 am",
+                        "value": "Breath & Meditation",
+                        "detail": "Sofia Lindqvist\n45 min",
+                        "link": "{{page:contact}}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "coaches",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 14,
+          "frame_class": "tone-muted",
+          "header_layout": 2,
+          "fields": {
+            "header": "Meet Your Coaches",
+            "lead": "Experienced teachers with thousands of hours on the mat and a shared belief that yoga should fit the person, not the other way round.",
+            "cta_label": "Book a Private Session",
+            "cta_link": "{{page:contact}}#topic=Private%20sessions"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Maya Collins",
+                  "accent": "Prenatal & Hatha"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-maya-cbbfb103.webp",
+                      "alt": "Maya Collins in a gentle seated twist on a mat on a seaside deck"
+                    }
+                  ]
+                },
+                "collections": {
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Maya on Instagram",
+                        "value": "Instagram",
+                        "link": "https://www.instagram.com/"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Maya on YouTube",
+                        "value": "YouTube",
+                        "link": "https://www.youtube.com/"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Arjun Mehta",
+                  "accent": "Power & Vinyasa"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-02-3c55ed91.webp",
+                      "alt": "Arjun Mehta balancing in crow pose on a sandy beach"
+                    }
+                  ]
+                },
+                "collections": {
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Arjun on Instagram",
+                        "value": "Instagram",
+                        "link": "https://www.instagram.com/"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Arjun on YouTube",
+                        "value": "YouTube",
+                        "link": "https://www.youtube.com/"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Sofia Lindqvist",
+                  "accent": "Meditation & Breathwork"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-sofia-84ef5349.webp",
+                      "alt": "Sofia Lindqvist meditating cross-legged with eyes closed in a sunlit studio"
+                    }
+                  ]
+                },
+                "collections": {
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Sofia on Instagram",
+                        "value": "Instagram",
+                        "link": "https://www.instagram.com/"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Sofia on YouTube",
+                        "value": "YouTube",
+                        "link": "https://www.youtube.com/"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Walter Greene",
+                  "accent": "Yin & Restorative"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-04-b32c6d7f.webp",
+                      "alt": "Walter Greene meditating on a red rock ledge above a canyon"
+                    }
+                  ]
+                },
+                "collections": {
+                  "links": [
+                    {
+                      "fields": {
+                        "label": "Walter on Instagram",
+                        "value": "Instagram",
+                        "link": "https://www.instagram.com/"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Walter on YouTube",
+                        "value": "YouTube",
+                        "link": "https://www.youtube.com/"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "visit",
+          "ctype": "webcon_templates_cards",
+          "colPos": 0,
+          "layout": 11,
+          "header_layout": 2,
+          "fields": {
+            "header": "Your First Visit, Made Simple",
+            "lead": "New to yoga or new to us? Here is exactly what happens from the moment you book to the moment you roll up your mat.",
+            "cta_label": "Claim Your Free Class",
+            "cta_link": "{{page:home}}#pricing"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Book online",
+                  "text": "Choose any beginner-friendly class from the timetable and reserve your spot in under a minute."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Meet your coach",
+                  "text": "Arrive a little early. Your coach will ask about injuries, goals and anything you want to avoid."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Practice at your pace",
+                  "text": "Follow along with options for every pose. Resting whenever you need to is always encouraged."
+                }
+              },
+              {
+                "fields": {
+                  "title": "Find your rhythm",
+                  "text": "After class we suggest a weekly plan and a membership that fits your schedule and budget."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "pricing",
+          "ctype": "webcon_templates_pricing",
+          "colPos": 0,
+          "layout": 12,
+          "frame_class": "tone-muted",
+          "header_layout": 2,
+          "fields": {
+            "header": "Memberships That Fit",
+            "lead": "No joining fees and no long contracts. Pause or cancel anytime from your account.",
+            "period_label": "save 15%"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Essentials",
+                  "text": "For a steady, twice-a-week practice.",
+                  "value": "89",
+                  "price": "76",
+                  "unit": "$",
+                  "period": "/ month",
+                  "featured": "0",
+                  "link_label": "Choose Essentials",
+                  "link": "{{page:contact}}#topic=Memberships"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "8 studio classes per month"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Full on-demand video library"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Book 7 days ahead"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Free mat and towel rental"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Unlimited",
+                  "text": "For daily movers and busy minds.",
+                  "value": "139",
+                  "price": "118",
+                  "unit": "$",
+                  "period": "/ month",
+                  "badge": "Most chosen",
+                  "featured": "1",
+                  "link_label": "Choose Unlimited",
+                  "link": "{{page:contact}}#topic=Memberships"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "Unlimited studio classes"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Full on-demand video library"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Book 14 days ahead"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "2 guest passes every month"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "10% off workshops and retreats"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Private",
+                  "text": "One-to-one coaching built around you.",
+                  "value": "249",
+                  "price": "212",
+                  "unit": "$",
+                  "period": "/ month",
+                  "featured": "0",
+                  "link_label": "Choose Private",
+                  "link": "{{page:contact}}#topic=Memberships"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "4 private 60-minute sessions"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Personal home practice plan"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Unlimited group classes"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Direct message with your coach"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "stories",
+          "ctype": "webcon_templates_testimonials",
+          "colPos": 0,
+          "layout": 11,
+          "header_layout": 2,
+          "fields": {
+            "header": "Real People,|Real Change",
+            "lead": "How a regular practice has reshaped the bodies, moods and routines of our members."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "text": "Years at a desk left my shoulders locked tight. Six weeks of evening classes and I finally sleep without waking up stiff. The coaches notice every small detail.",
+                  "title": "Priya Nair",
+                  "accent": "Product Designer"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-01-d19ef230.webp",
+                      "alt": "Woman balancing in tree pose on a mat in a softly lit room"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "text": "I came for the stretching and stayed for the breathwork. My anxiety is quieter now, and I have tools I actually use on the hard days.",
+                  "title": "Daniel Brooks",
+                  "accent": "Nurse Practitioner"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-02-ce0eeab1.webp",
+                      "alt": "Students leaning into a side stretch during a busy studio class"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "text": "As a runner I was always nursing an injury. The mobility sessions rebuilt my hips and I just finished my first half marathon without pain.",
+                  "title": "Elena Ruiz",
+                  "accent": "Marathon Runner"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-03-43cb224f.webp",
+                      "alt": "Silhouette of a runner against a golden sunrise"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "gallery",
+          "ctype": "webcon_templates_gallery",
+          "colPos": 0,
+          "layout": 12,
+          "frame_class": "tone-muted",
+          "header_layout": 2,
+          "fields": {
+            "header": "Moments on the Mat",
+            "lead": "Inside the studio, on the coast and up in the hills. A few snapshots from our community.",
+            "caption": "Share your practice and tag us to be featured here."
+          },
+          "files": {
+            "images": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-gallery-01-624e87c2.webp",
+                "alt": "Silhouette meditating on a jetty post at sunset, mirrored in the water",
+                "title": "Harbor sunset"
+              },
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-gallery-02-50d1bed1.webp",
+                "alt": "Woman in dancer pose on red rocks in a desert canyon",
+                "title": "Canyon session"
+              },
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-gallery-03-fccc5570.webp",
+                "alt": "Silhouette in dancer pose on a wet beach at sunset",
+                "title": "Sunset flow"
+              },
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-gallery-04-8d5373de.webp",
+                "alt": "Woman in tree pose on a granite boulder beside a calm bay",
+                "title": "Coastal balance"
+              }
+            ]
+          }
+        },
+        {
+          "key": "retreats",
+          "ctype": "webcon_templates_cards",
+          "colPos": 0,
+          "layout": 17,
+          "header_layout": 2,
+          "fields": {
+            "header": "Retreats & Workshops",
+            "lead": "Step away from routine with small-group weekends and deep-dive workshops led by our senior coaches.",
+            "cta_label": "Ask About Retreats",
+            "cta_link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Coastal Reset Weekend",
+                  "text": "Three days of sunrise flows, cliff walks and slow, seasonal meals.",
+                  "kicker": "Coastal retreat house",
+                  "value": "2026-11-14",
+                  "price": "From $620",
+                  "link_label": "Reserve",
+                  "link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-01-633f634f.webp",
+                      "alt": "Woman in a seated backbend on a mat at the edge of a sea cliff"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Breath & Stillness Workshop",
+                  "text": "A half-day intensive on pranayama, nervous system care and sleep.",
+                  "kicker": "Main studio",
+                  "value": "2026-12-05",
+                  "price": "$85",
+                  "link_label": "Reserve",
+                  "link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-02-f014c348.webp",
+                      "alt": "Silhouette in tree pose with arms raised against an orange sunset"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "New Year Mountain Retreat",
+                  "text": "Five days of practice, journaling and quiet mornings above the clouds.",
+                  "kicker": "Mountain lodge",
+                  "value": "2027-01-22",
+                  "price": "From $1,180",
+                  "link_label": "Reserve",
+                  "link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-03-ad323685.webp",
+                      "alt": "Person sitting on a rocky summit above a sea of clouds"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "faq",
+          "ctype": "webcon_templates_faq",
+          "colPos": 0,
+          "layout": 10,
+          "frame_class": "tone-muted",
+          "header_layout": 2,
+          "fields": {
+            "header": "Questions, Answered",
+            "lead": "Still unsure about something? Our front desk team replies to every message within one working day.",
+            "cta_label": "Ask Us Anything",
+            "cta_link": "{{page:contact}}"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "I have never done yoga. Which class should I start with?",
+                  "content": "<p>Hatha Foundations and Yin &amp; Restore are ideal first classes. Both move slowly, explain every pose and offer easier options throughout.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "What should I bring and wear?",
+                  "content": "<p>Wear comfortable clothes you can stretch in and bring a water bottle. Mats, blocks, straps, bolsters and towels are all provided free of charge.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Can I practice with an injury or health condition?",
+                  "content": "<p>Often, yes. Let your coach know before class so they can adapt poses for you. For recent surgery or serious conditions, please check with your doctor first.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "How do I cancel or reschedule a booking?",
+                  "content": "<p>Cancel from your account up to four hours before class and the credit returns to you automatically. Late cancellations count as a used class.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Can I pause my membership while traveling?",
+                  "content": "<p>Yes. Pause for up to eight weeks per year at no cost, and your on-demand library access continues while you are away.</p>"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "journal",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "layout": 12,
+          "header_layout": 2,
+          "fields": {
+            "header": "From the Journal",
+            "lead": "Practical notes from our coaches on movement, breath and building habits that last.",
+            "cta_label": "Read All Articles",
+            "cta_link": "{{page:blog}}",
+            "pages": "{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-beginner}}"
+          }
+        },
+        {
+          "key": "newsletter",
+          "ctype": "webcon_templates_cta",
+          "colPos": 0,
+          "layout": 12,
+          "header_layout": 2,
+          "fields": {
+            "header": "A Calmer Inbox, Once a Week",
+            "lead": "One short practice, one breathing tip and first access to retreat spots every Sunday morning. Unsubscribe anytime.",
+            "records": "{{record:data/newsletter-form}}"
+          }
+        },
+        {
+          "key": "get-started",
+          "ctype": "webcon_templates_cta",
+          "colPos": 0,
+          "layout": 11,
+          "header_layout": 2,
+          "fields": {
+            "header": "The Mat Is Where|*Change* Begins",
+            "lead": "Join thousands who have made room for calm in their week. Your first class is on us.",
+            "cta_label": "Book a Free Class",
+            "cta_link": "{{page:home}}#pricing",
+            "note": "Get in touch with us"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-cta-coast-ab79ed5f.webp",
+                "alt": ""
+              }
+            ]
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Begin Your",
+                  "accent": "Practice"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "children": [
+        {
+          "key": "classes",
+          "title": "Classes",
+          "slug": "/classes",
+          "description": "Six yoga classes at Yoga Fitness, from gentle Hatha and Yin to Vinyasa and Power, how to choose your first one and the full weekly timetable.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "header": "Six|*Styles*",
+                "lead": "From slow, supported holds to strong standing work. Every class lists its pace and length, and every coach offers an easier and a stronger option for each pose."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-classes-38451240.webp",
+                    "alt": "Rolled-out mats, cork blocks and folded blankets in a sunlit wooden studio before class"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Classes a week",
+                      "value": "22"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Length",
+                      "value": "45 to 75 min"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Mats and props",
+                      "value": "Provided"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "classes",
+              "ctype": "webcon_templates_cards",
+              "colPos": 0,
+              "layout": 16,
+              "frame_class": "default",
+              "header_layout": 2,
+              "fields": {
+                "header": "Find Your Class",
+                "lead": "Six styles, one studio. Start gentle, build heat or slow everything down. Each class lists its pace and length so you know what to expect.",
+                "cta_label": "See Full Timetable",
+                "cta_link": "{{page:classes}}#schedule"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Vinyasa Flow",
+                      "text": "Breath-linked sequences that build heat, strength and rhythm.",
+                      "badge": "All levels",
+                      "link": "{{page:classes}}#schedule"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-vinyasa-406bb2fa.webp",
+                          "alt": "Students holding downward-facing dog on mats in a bright studio"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Duration",
+                            "value": "60 min"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Intensity",
+                            "value": "Moderate"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Hatha Foundations",
+                      "text": "Held postures and clear cues to learn alignment from the ground up.",
+                      "badge": "Beginner",
+                      "link": "{{page:classes}}#schedule"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-hatha-9e9abb78.webp",
+                          "alt": "Woman reaching into an extended side-angle pose on a blue mat in a studio"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Duration",
+                            "value": "75 min"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Intensity",
+                            "value": "Gentle"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Yin & Restore",
+                      "text": "Long, supported holds that release deep tissue and settle the nervous system.",
+                      "badge": "All levels",
+                      "link": "{{page:classes}}#schedule"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-yin-da7dfa96.webp",
+                          "alt": "Person folding forward over their legs in a seated stretch on a mat"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Duration",
+                            "value": "60 min"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Intensity",
+                            "value": "Gentle"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Prenatal Care",
+                      "text": "Safe, trimester-aware movement to ease aches and prepare for birth.",
+                      "badge": "Prenatal",
+                      "link": "{{page:classes}}#schedule"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-prenatal-3955cc97.webp",
+                          "alt": "Pregnant woman sitting cross-legged in tall golden grass"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Duration",
+                            "value": "50 min"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Intensity",
+                            "value": "Gentle"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Breathwork Lab",
+                      "text": "Guided pranayama and short meditations you can take into any busy day.",
+                      "badge": "All levels",
+                      "link": "{{page:classes}}#schedule"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-breathwork-93843f15.webp",
+                          "alt": "Group meditating on colorful blankets on a beach at dusk"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Duration",
+                            "value": "45 min"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Intensity",
+                            "value": "Calm"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Power & Balance",
+                      "text": "Strong standing work, arm balances and inversions with plenty of support.",
+                      "badge": "Intermediate",
+                      "link": "{{page:classes}}#schedule"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-power-b00c515a.webp",
+                          "alt": "Woman balancing in boat pose on a seaside deck at sunrise"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "Duration",
+                            "value": "60 min"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Intensity",
+                            "value": "Strong"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "choose",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Which Class Is Right for You?",
+                "subheader": "Start from how you feel today, not from how flexible you are. If you are unsure, any coach will happily suggest a place to begin.",
+                "bodytext": "<ul><li><strong>New to yoga</strong> Hatha Foundations moves slowly and names every pose. Come twice before you try anything faster.</li><li><strong>Stiff from a desk</strong> Yin &amp; Restore holds each shape for a few minutes, long enough for hips and shoulders to let go.</li><li><strong>Looking for a workout</strong> Vinyasa Flow and Power &amp; Balance build heat and strength, and both keep a resting option in every sequence.</li><li><strong>Busy or anxious</strong> Breathwork Lab is forty-five minutes of guided breathing you can repeat at home, on the train or before a meeting.</li><li><strong>Expecting</strong> Prenatal Care is planned around each trimester. Tell your coach how far along you are when you arrive.</li><li><strong>Coming back after a break</strong> Start one level gentler than before and build up over a few weeks; your coach will tell you when.</li></ul>"
+              },
+              "frame_class": "tone-muted",
+              "header_layout": 2
+            },
+            {
+              "key": "schedule",
+              "ctype": "webcon_templates_tabs",
+              "colPos": 0,
+              "layout": 12,
+              "header_layout": 2,
+              "fields": {
+                "header": "This Week at the Studio",
+                "lead": "Pick a day to see every class, who is teaching and how long it runs. Spots open seven days ahead.\n\nArrive ten minutes early. Mats, blocks and bolsters are provided."
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Monday",
+                      "kicker": "Mon"
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "06:30 am",
+                            "value": "Sunrise Vinyasa",
+                            "detail": "Arjun Mehta\n60 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "09:30 am",
+                            "value": "Hatha Foundations",
+                            "detail": "Maya Collins\n75 min\nBeginner",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "12:15 pm",
+                            "value": "Lunchtime Breathwork",
+                            "detail": "Sofia Lindqvist\n45 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "18:30 pm",
+                            "value": "Yin & Restore",
+                            "detail": "Walter Greene\n60 min",
+                            "link": "{{page:contact}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Tuesday",
+                      "kicker": "Tue"
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "07:00 am",
+                            "value": "Power & Balance",
+                            "detail": "Arjun Mehta\n60 min\nIntermediate",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "10:00 am",
+                            "value": "Prenatal Care",
+                            "detail": "Maya Collins\n50 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "19:00 pm",
+                            "value": "Vinyasa Flow",
+                            "detail": "Arjun Mehta\n60 min",
+                            "link": "{{page:contact}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Wednesday",
+                      "kicker": "Wed"
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "06:30 am",
+                            "value": "Sunrise Vinyasa",
+                            "detail": "Arjun Mehta\n60 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "12:15 pm",
+                            "value": "Lunchtime Breathwork",
+                            "detail": "Sofia Lindqvist\n45 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "17:30 pm",
+                            "value": "Hatha Foundations",
+                            "detail": "Maya Collins\n75 min\nBeginner",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "19:30 pm",
+                            "value": "Yin & Restore",
+                            "detail": "Walter Greene\n60 min",
+                            "link": "{{page:contact}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Thursday",
+                      "kicker": "Thu"
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "07:00 am",
+                            "value": "Hatha Foundations",
+                            "detail": "Maya Collins\n75 min\nBeginner",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "10:00 am",
+                            "value": "Prenatal Care",
+                            "detail": "Maya Collins\n50 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "18:30 pm",
+                            "value": "Power & Balance",
+                            "detail": "Arjun Mehta\n60 min\nIntermediate",
+                            "link": "{{page:contact}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Friday",
+                      "kicker": "Fri"
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "06:30 am",
+                            "value": "Sunrise Vinyasa",
+                            "detail": "Arjun Mehta\n60 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "12:15 pm",
+                            "value": "Lunchtime Breathwork",
+                            "detail": "Sofia Lindqvist\n45 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "18:00 pm",
+                            "value": "Candlelit Yin",
+                            "detail": "Walter Greene\n75 min",
+                            "link": "{{page:contact}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Saturday",
+                      "kicker": "Sat"
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "08:00 am",
+                            "value": "Vinyasa Flow",
+                            "detail": "Arjun Mehta\n60 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "10:00 am",
+                            "value": "Beginner Series",
+                            "detail": "Maya Collins\n75 min\nBeginner",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "16:00 pm",
+                            "value": "Sound & Stillness",
+                            "detail": "Sofia Lindqvist\n60 min",
+                            "link": "{{page:contact}}"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Sunday",
+                      "kicker": "Sun"
+                    },
+                    "collections": {
+                      "facts": [
+                        {
+                          "fields": {
+                            "label": "09:00 am",
+                            "value": "Slow Sunday Flow",
+                            "detail": "Walter Greene\n75 min",
+                            "link": "{{page:contact}}"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "11:30 am",
+                            "value": "Breath & Meditation",
+                            "detail": "Sofia Lindqvist\n45 min",
+                            "link": "{{page:contact}}"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "next",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "layout": 12,
+              "header_layout": 2,
+              "fields": {
+                "header": "Ready to Roll Out Your Mat?",
+                "lead": "Try any beginner-friendly class free, or tell us what you are looking for and we will suggest the right place to start.",
+                "cta_label": "Book a Free Class",
+                "cta_link": "{{page:pricing}}",
+                "secondary_label": "Contact the Studio",
+                "secondary_link": "{{page:contact}}"
+              }
+            }
+          ]
+        },
+        {
+          "key": "schedule-link",
+          "title": "Schedule",
+          "slug": "/schedule",
+          "doktype": 3,
+          "fields": {
+            "link": "{{page:home}}#schedule"
+          },
+          "content": []
+        },
+        {
+          "key": "coaches",
+          "uid": 7093,
+          "title": "Coaches",
+          "slug": "/coaches",
+          "description": "Meet the four coaches of Yoga Fitness, their specialities and training, and book a private session with one of them.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "header": "Meet the|*Coaches*",
+                "lead": "Four teachers, four specialities and one way of teaching: small cues, honest options and time to rest. Each of them also takes private sessions."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-coaches-03c6979e.webp",
+                    "alt": "A coach kneels beside a student in a seated forward fold and steadies her lower back"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Hours on the mat",
+                      "value": "6,000+"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Private sessions",
+                      "value": "60 minutes"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Languages",
+                      "value": "English, Swedish, Hindi"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "team",
+              "ctype": "webcon_templates_team",
+              "colPos": 0,
+              "fields": {
+                "header": "Who You Will Practice With",
+                "lead": "Every coach teaches at least four classes a week, so you will see the same faces often. Choose by speciality, or simply by the time that suits you."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Maya Collins",
+                      "accent": "Prenatal & Hatha",
+                      "kicker": "500-hour teacher training · Prenatal certified",
+                      "text": "Maya found yoga while recovering from a running injury and never went back to the track. She teaches Hatha Foundations and Prenatal Care, and is the coach most beginners meet first."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-maya-cbbfb103.webp",
+                          "alt": "Maya Collins in a gentle seated twist on a mat on a seaside deck"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Maya on Instagram",
+                            "value": "Instagram",
+                            "link": "https://www.instagram.com/"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Maya on YouTube",
+                            "value": "YouTube",
+                            "link": "https://www.youtube.com/"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Arjun Mehta",
+                      "accent": "Power & Vinyasa",
+                      "kicker": "500-hour teacher training · Mobility coach",
+                      "text": "Arjun taught dance for ten years before he found Vinyasa. His classes are strong and quick, yet he spends as long on landing a pose safely as on getting into it."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-02-3c55ed91.webp",
+                          "alt": "Arjun Mehta balancing in crow pose on a sandy beach"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Arjun on Instagram",
+                            "value": "Instagram",
+                            "link": "https://www.instagram.com/"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Arjun on YouTube",
+                            "value": "YouTube",
+                            "link": "https://www.youtube.com/"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Sofia Lindqvist",
+                      "accent": "Meditation & Breathwork",
+                      "kicker": "Breathwork facilitator · Meditation teacher",
+                      "text": "Sofia trained as a nurse in Gothenburg before she taught breathing for a living. She leads Breathwork Lab, the Saturday sound session and the studio's workshops on sleep."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-sofia-84ef5349.webp",
+                          "alt": "Sofia Lindqvist meditating cross-legged with eyes closed in a sunlit studio"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Sofia on Instagram",
+                            "value": "Instagram",
+                            "link": "https://www.instagram.com/"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Sofia on YouTube",
+                            "value": "YouTube",
+                            "link": "https://www.youtube.com/"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Walter Greene",
+                      "accent": "Yin & Restorative",
+                      "kicker": "Yin and restorative specialist",
+                      "text": "Walter came to the mat in his fifties, after a back injury. He teaches the slow end of the timetable: Yin & Restore, Candlelit Yin on Friday evenings and Slow Sunday Flow."
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-04-b32c6d7f.webp",
+                          "alt": "Walter Greene meditating on a red rock ledge above a canyon"
+                        }
+                      ]
+                    },
+                    "collections": {
+                      "links": [
+                        {
+                          "fields": {
+                            "label": "Walter on Instagram",
+                            "value": "Instagram",
+                            "link": "https://www.instagram.com/"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Walter on YouTube",
+                            "value": "YouTube",
+                            "link": "https://www.youtube.com/"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "private",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Private Sessions",
+                "subheader": "One hour with one coach, built around what you want to work on: a first introduction, an old injury, a goal, or simply a practice you can keep up at home.",
+                "bodytext": "<ul><li><strong>Before the first session</strong> A short call about your body, your week and what you would like to change.</li><li><strong>In the studio or online</strong> Meet in our quiet back room, or practice at home with your coach on video.</li><li><strong>A plan to take home</strong> Every session ends with a short sequence written down for you to repeat on your own.</li><li><strong>Included in Private</strong> The Private membership covers four sessions a month; members of other plans book single sessions at the front desk.</li></ul>"
+              },
+              "frame_class": "tone-muted",
+              "header_layout": 2
+            },
+            {
+              "key": "next",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "fields": {
+                "header": "Find Your Coach",
+                "lead": "Tell us what you would like to work on and we will suggest the coach and the time that suit you best.",
+                "cta_label": "Book a Private Session",
+                "cta_link": "{{page:contact}}#topic=Private%20sessions",
+                "secondary_label": "See the Timetable",
+                "secondary_link": "{{page:classes}}#schedule"
+              },
+              "layout": 12,
+              "frame_class": "default",
+              "header_layout": 2
+            }
+          ]
+        },
+        {
+          "key": "pricing",
+          "uid": 7094,
+          "title": "Memberships",
+          "slug": "/pricing",
+          "navTitle": "Pricing",
+          "description": "Yoga Fitness memberships: Essentials, Unlimited and Private, monthly or yearly, what every plan includes and answers to common membership questions.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "header": "Simple|*Pricing*",
+                "lead": "Your first class is free. After that, choose the rhythm that suits your week; you can switch plans at the end of any month and take a break when you travel."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-memberships-17df81c6.webp",
+                    "alt": "Rolled mats, cork blocks, straps and bolsters stacked on low wooden shelves in afternoon sun"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "First class",
+                      "value": "Free"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Joining fee",
+                      "value": "None"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Yearly billing",
+                      "value": "Save 15%"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "pricing",
+              "ctype": "webcon_templates_pricing",
+              "colPos": 0,
+              "layout": 12,
+              "frame_class": "default",
+              "header_layout": 2,
+              "fields": {
+                "header": "Memberships That Fit",
+                "lead": "No joining fees and no long contracts. Pause or cancel anytime from your account.",
+                "period_label": "save 15%"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Essentials",
+                      "text": "For a steady, twice-a-week practice.",
+                      "value": "89",
+                      "price": "76",
+                      "unit": "$",
+                      "period": "/ month",
+                      "featured": "0",
+                      "link_label": "Choose Essentials",
+                      "link": "{{page:contact}}#topic=Memberships"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "8 studio classes per month"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Full on-demand video library"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Book 7 days ahead"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Free mat and towel rental"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Unlimited",
+                      "text": "For daily movers and busy minds.",
+                      "value": "139",
+                      "price": "118",
+                      "unit": "$",
+                      "period": "/ month",
+                      "badge": "Most chosen",
+                      "featured": "1",
+                      "link_label": "Choose Unlimited",
+                      "link": "{{page:contact}}#topic=Memberships"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "Unlimited studio classes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Full on-demand video library"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Book 14 days ahead"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "2 guest passes every month"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "10% off workshops and retreats"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Private",
+                      "text": "One-to-one coaching built around you.",
+                      "value": "249",
+                      "price": "212",
+                      "unit": "$",
+                      "period": "/ month",
+                      "featured": "0",
+                      "link_label": "Choose Private",
+                      "link": "{{page:contact}}#topic=Memberships"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "4 private 60-minute sessions"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Personal home practice plan"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Unlimited group classes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Direct message with your coach"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "included",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "In Every Membership",
+                "subheader": "Whichever plan you choose, these come with it from the first day.",
+                "bodytext": "<ul><li><strong>Leave your gear at home</strong> Every prop you need is in the studio, laundered and laid out before each class.</li><li><strong>A coach who knows your name</strong> Your coach checks in on injuries and goals every few weeks, not only on your first day.</li><li><strong>Book from your phone</strong> Reserve, move or cancel a class in your account. Essentials books seven days ahead, Unlimited fourteen.</li><li><strong>No contract</strong> Pay monthly, or yearly and save 15%. Change plans at the end of any month.</li></ul>"
+              },
+              "frame_class": "tone-muted",
+              "header_layout": 2
+            },
+            {
+              "key": "questions",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "fields": {
+                "header": "Membership Questions",
+                "lead": "Plans, passes and billing in plain words. Anything else, the front desk answers within one working day.",
+                "cta_label": "Ask Us Anything",
+                "cta_link": "{{page:contact}}#topic=Memberships"
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Can I try a class before I choose a plan?",
+                      "content": "<p>Yes. Your first class is free, whichever style you pick. Book it from the timetable and decide on a plan afterwards, or not at all.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "How does yearly billing work?",
+                      "content": "<p>You pay for twelve months at once and save 15% compared with paying monthly. The yearly price shown on each plan is what that works out to per month.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I change my plan later?",
+                      "content": "<p>Move up or down at the end of any month from your account. Moving up mid-month works too; we charge only the difference.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I bring a friend?",
+                      "content": "<p>Unlimited members get two guest passes every month. Your friend can join any class that still has space.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Is there a student or senior rate?",
+                      "content": "<p>Students and anyone over 65 pay 20% less on Essentials and Unlimited. Show a valid card at the front desk on your first visit.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "next",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "fields": {
+                "header": "Not Sure Which Plan?",
+                "lead": "Start with a free class and talk to your coach afterwards. Most people know within a week which rhythm suits them.",
+                "cta_label": "Claim Your Free Class",
+                "cta_link": "{{page:contact}}#topic=A%20free%20trial%20class",
+                "secondary_label": "Contact the Studio",
+                "secondary_link": "{{page:contact}}"
+              },
+              "layout": 12,
+              "frame_class": "default",
+              "header_layout": 2
+            }
+          ]
+        },
+        {
+          "key": "retreats",
+          "title": "Retreats & Workshops",
+          "slug": "/retreats",
+          "navTitle": "Retreats",
+          "description": "Small-group yoga retreats and workshops by Yoga Fitness: dates, what every retreat includes and answers before you book.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "header": "Step|*Away*",
+                "lead": "Groups of twelve at most, led by our senior coaches, with the mats, meals and quiet mornings taken care of. Members hear about new dates first."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-retreats-9f426665.webp",
+                    "alt": "Yoga mats laid out on a timber deck above the sea at sunrise"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Group size",
+                      "value": "Up to 12"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Next date",
+                      "value": "14 Nov 2026"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Booking",
+                      "value": "Members first"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "retreats",
+              "ctype": "webcon_templates_cards",
+              "colPos": 0,
+              "layout": 17,
+              "header_layout": 2,
+              "fields": {
+                "header": "Retreats & Workshops",
+                "lead": "Step away from routine with small-group weekends and deep-dive workshops led by our senior coaches.",
+                "cta_label": "Ask About Retreats",
+                "cta_link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Coastal Reset Weekend",
+                      "text": "Three days of sunrise flows, cliff walks and slow, seasonal meals.",
+                      "kicker": "Coastal retreat house",
+                      "value": "2026-11-14",
+                      "price": "From $620",
+                      "link_label": "Reserve",
+                      "link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-01-633f634f.webp",
+                          "alt": "Woman in a seated backbend on a mat at the edge of a sea cliff"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Breath & Stillness Workshop",
+                      "text": "A half-day intensive on pranayama, nervous system care and sleep.",
+                      "kicker": "Main studio",
+                      "value": "2026-12-05",
+                      "price": "$85",
+                      "link_label": "Reserve",
+                      "link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-02-f014c348.webp",
+                          "alt": "Silhouette in tree pose with arms raised against an orange sunset"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "New Year Mountain Retreat",
+                      "text": "Five days of practice, journaling and quiet mornings above the clouds.",
+                      "kicker": "Mountain lodge",
+                      "value": "2027-01-22",
+                      "price": "From $1,180",
+                      "link_label": "Reserve",
+                      "link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-03-ad323685.webp",
+                          "alt": "Person sitting on a rocky summit above a sea of clouds"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "included",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "What a Retreat Includes",
+                "subheader": "Weekend and mountain retreats include everything below; you only arrange your own journey. Workshops take place at the studio.",
+                "bodytext": "<ul><li><strong>Two practices a day</strong> A morning flow before breakfast and a slow evening session, with free time in between.</li><li><strong>Seasonal meals</strong> Vegetarian breakfasts, lunches and dinners cooked on site, with every allergy taken into account.</li><li><strong>A quiet room</strong> Shared or single rooms close to the practice space, with linen and towels.</li><li><strong>Time for yourself</strong> Walks, journaling and long silences are part of the plan, never an extra.</li></ul>"
+              },
+              "frame_class": "tone-muted",
+              "header_layout": 2
+            },
+            {
+              "key": "questions",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "fields": {
+                "header": "Before You Book",
+                "lead": "The questions guests ask us most. Write to the front desk if yours is not here.",
+                "cta_label": "Ask About Retreats",
+                "cta_link": "{{page:contact}}#topic=Retreats%20%26%20workshops"
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Do I need yoga experience to join a retreat?",
+                      "content": "<p>No. Every practice offers easier and stronger options, and our coaches plan for mixed groups. If you have come to a few classes, you are ready.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I come on my own?",
+                      "content": "<p>Most guests do. Shared rooms are paired on request, and meals are taken together at one long table.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "What happens if I need to cancel?",
+                      "content": "<p>Cancel up to thirty days before and we refund everything except a $100 deposit. After that, you may pass your place on to a friend.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "What should I pack?",
+                      "content": "<p>Comfortable layers, a warm jumper for the early mornings, walking shoes and a water bottle. Mats, blocks and blankets are there for you.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "newsletter",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "layout": 12,
+              "header_layout": 2,
+              "fields": {
+                "header": "A Calmer Inbox, Once a Week",
+                "lead": "One short practice, one breathing tip and first access to retreat spots every Sunday morning. Unsubscribe anytime.",
+                "records": "{{record:data/newsletter-form}}"
+              }
+            }
+          ]
+        },
+        {
+          "key": "blog",
+          "uid": 7095,
+          "title": "Journal",
+          "slug": "/blog",
+          "backendLayoutNextLevel": "WebconYogaFitnessArticle",
+          "navTitle": "Blog",
+          "description": "Practical notes from our coaches on yoga, breathwork, mobility and building habits that last.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "header": "The|*Journal*",
+                "lead": "Practical notes from our coaches on movement, breath and building habits that last."
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-page-blog-bd96a6ec.webp",
+                    "alt": ""
+                  }
+                ]
+              }
+            },
+            {
+              "key": "articles",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "layout": 15,
+              "frame_class": "tone-muted",
+              "header_layout": 2,
+              "fields": {
+                "header": "All Articles",
+                "lead": "Short, practical reads you can put to use on the mat or off it.",
+                "pages": "{{pageuid:blog}}"
+              }
+            },
+            {
+              "key": "newsletter",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "layout": 12,
+              "header_layout": 2,
+              "fields": {
+                "header": "A Calmer Inbox, Once a Week",
+                "lead": "One short practice, one breathing tip and first access to retreat spots every Sunday morning. Unsubscribe anytime.",
+                "records": "{{record:data/newsletter-form}}"
+              }
+            }
+          ],
+          "children": [
+            {
+              "key": "post-consistent",
+              "title": "Building a Consistent Yoga Practice That Actually Lasts",
+              "slug": "/blog/building-a-consistent-yoga-practice",
+              "description": "Consistency beats intensity. Here is a simple, realistic way to make yoga a regular part of your week — even when life gets busy.",
+              "abstract": "Consistency beats intensity. Here is a simple, realistic way to make yoga a regular part of your week — even when life gets busy.",
+              "author": "Maya Collins",
+              "fields": {
+                "lastUpdated": 1790071200,
+                "categories": "{{record:data/topic-habits}}",
+                "keywords": "habits, beginners, routine"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-01-294b9a45.webp",
+                    "alt": "Seen from above, a person lowers into a stretch on a red mat on a wooden floor"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 1,
+                  "header_layout": 100,
+                  "fields": {
+                    "bodytext": "<p>Most people do not stop practicing yoga because they dislike it. They stop because the plan they made was built for a perfect week, and perfect weeks are rare. A practice that lasts is one designed for the week you actually have.</p> <h2>Start smaller than you think you should</h2> <p>It is tempting to begin with a big promise: five classes a week, every week. Two weeks later a deadline arrives, a child gets sick or the weather turns, and the whole plan collapses.</p> <p>Instead, choose a commitment that feels almost too easy:</p> <ul> <li><strong>Two studio classes a week</strong>, booked in advance on the same days.</li> <li><strong>Ten minutes at home</strong> on one other day — a few sun salutations and a short rest.</li> </ul> <p>When that feels automatic, add one more session. Growth that comes from a stable base tends to stick.</p> <h2>Anchor your practice to something you already do</h2> <p>Habits form faster when they are attached to an existing routine. A few anchors our members use:</p> <ol> <li>Rolling out the mat straight after the morning coffee.</li> <li>Booking the class that starts twenty minutes after work ends, so there is no time to talk yourself out of it.</li> <li>Practicing a short wind-down sequence right after brushing your teeth.</li> </ol> <p>The anchor matters more than the time of day. Pick the one that is most reliable in your life right now.</p> <h2>Track showing up, not performance</h2> <p>Progress in yoga is real but slow, and it rarely shows up as a straight line. Some days your hamstrings feel looser; other days everything feels stiff. If you only measure flexibility or strength, it is easy to feel discouraged.</p> <p>Try tracking attendance instead. A simple calendar with a mark for every session gives you an honest picture of your consistency — and a streak you will not want to break.</p> <blockquote> <p>The best session is the one you actually start. Everything else is a bonus.</p> </blockquote> <h2>Plan for the off weeks</h2> <p>Travel, illness and busy seasons will interrupt your practice. That is normal. Decide in advance what your <em>minimum</em> looks like:</p> <ul> <li>One short home session per week.</li> <li>A few minutes of breathing before bed.</li> <li>A walk where you pay attention to your posture and breath.</li> </ul> <p>Having a fallback means an off week is just an off week, not the end of your practice.</p> <h2>Make it social</h2> <p>Practicing alongside the same faces each week builds gentle accountability. Say hello to the person on the next mat, learn your coach’s name and let them know your goals. When people expect to see you, it is easier to show up.</p> <h2>The takeaway</h2> <p>A lasting practice is not built on willpower. It is built on small commitments, reliable anchors and a little kindness toward yourself on the weeks that do not go to plan. Start small, show up often and let the results arrive in their own time.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Keep Reading",
+                    "pages": "{{pageuid:post-breathwork}},{{pageuid:post-beginner}},{{pageuid:post-morning}}"
+                  },
+                  "layout": 16,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "next",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "layout": 12,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Ready to Roll Out Your Mat?",
+                    "lead": "Try any beginner-friendly class free, or tell us what you are looking for and we will suggest the right place to start.",
+                    "cta_label": "Book a Free Class",
+                    "cta_link": "{{page:home}}#pricing",
+                    "secondary_label": "Contact the Studio",
+                    "secondary_link": "{{page:contact}}"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "post-breathwork",
+              "title": "How Breathwork Can Support Your Daily Routine",
+              "slug": "/blog/breathwork-for-your-daily-routine",
+              "description": "You breathe around twenty thousand times a day. A few of those breaths, taken with intention, can change how the rest of the day feels.",
+              "abstract": "You breathe around twenty thousand times a day. A few of those breaths, taken with intention, can change how the rest of the day feels.",
+              "author": "Sofia Lindqvist",
+              "fields": {
+                "lastUpdated": 1788861600,
+                "categories": "{{record:data/topic-breathwork}}",
+                "keywords": "breathwork, stress, routine"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-02-ffca95c7.webp",
+                    "alt": "Smooth black stones stacked beside calm water under a soft pink sky"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 1,
+                  "header_layout": 100,
+                  "fields": {
+                    "bodytext": "<p>Breathwork is one of the simplest tools in yoga. It needs no mat, no special clothes and no free hour. You can practice at your desk, on a train or in the minute before an important conversation.</p> <p>This article shares a few gentle techniques we teach in our Breathwork Lab, along with ideas for fitting them into an ordinary day.</p> <h2>Why the breath matters</h2> <p>The breath is one of the few body rhythms you can influence directly. Slowing it down and lengthening the exhale is a common way to help the body settle, which is why so many relaxation practices begin with the breath.</p> <p>You do not need to understand the science to feel the effect. Most people notice a difference within a minute or two.</p> <h2>Three techniques to try</h2> <h3>Extended exhale</h3> <p>Breathe in through the nose for a count of four, then breathe out slowly for a count of six. Keep it comfortable — if the counts feel strained, shorten them. Repeat for six to ten rounds.</p> <h3>Box breathing</h3> <p>Inhale for four counts, hold gently for four, exhale for four and pause for four. Picture tracing the sides of a square. This steady rhythm can be helpful when your thoughts feel scattered.</p> <h3>Three-part breath</h3> <p>Lie on your back and place one hand on your belly and one on your chest. As you inhale, let the belly rise first, then the ribs, then the upper chest. Exhale in reverse. This is a lovely way to finish a practice or to prepare for sleep.</p> <h2>Fitting breathwork into your day</h2> <p>The best technique is the one you remember to use. A few prompts that work well:</p> <ul> <li><strong>Morning:</strong> two minutes of extended exhales before checking your phone.</li> <li><strong>Transitions:</strong> three slow breaths before you start the car or open your laptop.</li> <li><strong>Afternoon slump:</strong> one round of box breathing instead of another coffee.</li> <li><strong>Evening:</strong> three-part breath in bed with the lights off.</li> </ul> <h2>A note on comfort</h2> <p>Breathwork should feel calming, not forced. If you feel light-headed, return to natural breathing. If you are pregnant or living with a heart or respiratory condition, speak to your doctor and let your coach know so they can suggest gentler options.</p> <h2>Keep it simple</h2> <p>You do not need to master every technique. Choose one, practice it daily for a week and notice what changes. Small, regular moments of attention tend to add up to something meaningful.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Keep Reading",
+                    "pages": "{{pageuid:post-consistent}},{{pageuid:post-morning}},{{pageuid:post-beginner}}"
+                  },
+                  "layout": 16,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "next",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "layout": 12,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Ready to Roll Out Your Mat?",
+                    "lead": "Try any beginner-friendly class free, or tell us what you are looking for and we will suggest the right place to start.",
+                    "cta_label": "Book a Free Class",
+                    "cta_link": "{{page:home}}#pricing",
+                    "secondary_label": "Contact the Studio",
+                    "secondary_link": "{{page:contact}}"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "post-beginner",
+              "title": "Beginner Yoga: What to Expect From Your First Class",
+              "slug": "/blog/beginner-yoga-what-to-expect",
+              "description": "Nervous about your first class? Here is exactly what happens from the moment you arrive, plus a few tips to help you feel at home.",
+              "abstract": "Nervous about your first class? Here is exactly what happens from the moment you arrive, plus a few tips to help you feel at home.",
+              "author": "Maya Collins",
+              "fields": {
+                "lastUpdated": 1787652000,
+                "categories": "{{record:data/topic-beginners}}",
+                "keywords": "beginners, first class, studio"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-03-f3d6b26f.webp",
+                    "alt": "A smiling woman in tabletop position on an orange mat in a bright room"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 1,
+                  "header_layout": 100,
+                  "fields": {
+                    "bodytext": "<p>Walking into a yoga studio for the first time can feel intimidating. Everyone else seems to know where to put their mat, what the props are for and when to bow their head. The good news: almost everyone in the room once felt exactly the same way.</p> <p>Here is what you can expect, step by step.</p> <h2>Before you arrive</h2> <p>Choose a class labelled <em>beginner</em> or <em>all levels</em>. Our Hatha Foundations and Yin &amp; Restore classes are both great starting points because they move slowly and explain each pose.</p> <p>Wear clothes you can move and stretch in. Leggings or shorts with a fitted top work well — loose shirts tend to slide over your head in some poses. Bring a water bottle. We provide mats, blocks, straps, bolsters and towels.</p> <h2>When you get to the studio</h2> <p>Aim to arrive ten minutes early. That gives you time to:</p> <ol> <li>Check in at the front desk and fill in a short health form.</li> <li>Find a spot and set up your mat. The back corner is fine — you will still see and hear your coach.</li> <li>Introduce yourself to your coach and mention any injuries, pregnancy or areas you would like to avoid.</li> </ol> <h2>During class</h2> <p>Most beginner classes follow a similar arc:</p> <ul> <li><strong>Arriving:</strong> a few minutes of sitting or lying down while you settle your breath.</li> <li><strong>Warming up:</strong> gentle movements for the spine, hips and shoulders.</li> <li><strong>Main sequence:</strong> standing and seated poses, with options to make each one easier or stronger.</li> <li><strong>Cooling down:</strong> slower stretches on the floor.</li> <li><strong>Rest:</strong> a few quiet minutes lying down at the end.</li> </ul> <p>You will hear Sanskrit names alongside English ones. Do not worry about remembering them — just follow along visually.</p> <h2>You are allowed to rest</h2> <p>Resting is never a failure. If a pose feels like too much, come to child’s pose or simply sit and breathe. Your coach will not be offended; they will be glad you are listening to your body.</p> <blockquote> <p>There is no such thing as being “bad at yoga”. There is only practicing where you are today.</p> </blockquote> <h2>After class</h2> <p>You might feel relaxed, energized or a little sore the next day. All of that is normal. Drink some water, notice how you feel and consider booking your next class while the experience is fresh.</p> <h2>Questions?</h2> <p>If something felt confusing, ask your coach after class. That is what they are there for, and your question will probably help the next new student too.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Keep Reading",
+                    "pages": "{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-rest}}"
+                  },
+                  "layout": 16,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "next",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "layout": 12,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Ready to Roll Out Your Mat?",
+                    "lead": "Try any beginner-friendly class free, or tell us what you are looking for and we will suggest the right place to start.",
+                    "cta_label": "Book a Free Class",
+                    "cta_link": "{{page:home}}#pricing",
+                    "secondary_label": "Contact the Studio",
+                    "secondary_link": "{{page:contact}}"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "post-rest",
+              "title": "Rest Days and Recovery Are Part of the Practice",
+              "slug": "/blog/rest-days-and-recovery",
+              "description": "Progress happens between sessions, not just during them. Here is how to plan rest days that leave you stronger and more motivated.",
+              "abstract": "Progress happens between sessions, not just during them. Here is how to plan rest days that leave you stronger and more motivated.",
+              "author": "Walter Greene",
+              "fields": {
+                "lastUpdated": 1786442400,
+                "categories": "{{record:data/topic-recovery}}",
+                "keywords": "recovery, rest, restorative"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-04-c31f7f3d.webp",
+                    "alt": "A woman resting on her back with knees bent on an orange mat"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 1,
+                  "header_layout": 100,
+                  "fields": {
+                    "bodytext": "<p>When you find a practice you love, it is natural to want more of it. But more is not always better. Your body adapts and gets stronger while it recovers, which means rest days are not a break from your practice — they are part of it.</p> <h2>Signs you might need more rest</h2> <p>Every body is different, but a few common signals suggest it is time to ease off:</p> <ul> <li>Poses that normally feel easy suddenly feel heavy.</li> <li>Soreness that lingers for several days.</li> <li>Restless sleep or low motivation to practice.</li> <li>Small aches that keep returning in the same place.</li> </ul> <p>None of these are reasons to worry. They are simply information. Listening to them early helps you avoid bigger setbacks later.</p> <h2>What a good rest day looks like</h2> <p>Rest does not have to mean doing nothing. Many people feel best with <em>active recovery</em> — gentle movement that keeps blood flowing without adding stress.</p> <p>Some ideas:</p> <ol> <li>A relaxed walk outdoors.</li> <li>Ten minutes of slow stretching or a supported Yin pose or two.</li> <li>A restorative class, where props hold you in comfortable shapes for several minutes.</li> <li>A breathing practice before bed.</li> </ol> <h2>Balancing strong and soft classes</h2> <p>If you practice several times a week, try mixing intensities. For example:</p> <ul> <li><strong>Two stronger sessions</strong>, such as Vinyasa Flow or Power &amp; Balance.</li> <li><strong>One or two softer sessions</strong>, such as Yin &amp; Restore or Breathwork Lab.</li> <li><strong>At least one full rest day.</strong></li> </ul> <p>This rhythm lets you build strength and stamina while giving your joints and nervous system time to settle.</p> <h2>Sleep: the overlooked recovery tool</h2> <p>Quality sleep supports almost every aspect of recovery. A short evening routine — dimming the lights, putting your phone away and a few minutes of slow breathing — can make it easier to wind down.</p> <h2>Rest without guilt</h2> <p>It can be hard to rest when you are motivated. Try reframing it: a rest day is a deliberate choice that helps you keep practicing for years, not weeks.</p> <p>If you are unsure how to balance your week, ask your coach. They can help you build a schedule that matches your goals, your energy and your life.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Keep Reading",
+                    "pages": "{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-beginner}}"
+                  },
+                  "layout": 16,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "next",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "layout": 12,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Ready to Roll Out Your Mat?",
+                    "lead": "Try any beginner-friendly class free, or tell us what you are looking for and we will suggest the right place to start.",
+                    "cta_label": "Book a Free Class",
+                    "cta_link": "{{page:home}}#pricing",
+                    "secondary_label": "Contact the Studio",
+                    "secondary_link": "{{page:contact}}"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "post-morning",
+              "title": "Creating a Calmer Morning Routine",
+              "slug": "/blog/creating-a-calmer-morning-routine",
+              "description": "The first half hour of the day sets the tone for the rest. A few simple, unhurried rituals can help you start with more ease and focus.",
+              "abstract": "The first half hour of the day sets the tone for the rest. A few simple, unhurried rituals can help you start with more ease and focus.",
+              "author": "Sofia Lindqvist",
+              "fields": {
+                "lastUpdated": 1785232800,
+                "categories": "{{record:data/topic-lifestyle}}",
+                "keywords": "morning, mindfulness, routine"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-05-762442f3.webp",
+                    "alt": "A steaming cup of tea beside a soft flower and an open book on a white bed"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 1,
+                  "header_layout": 100,
+                  "fields": {
+                    "bodytext": "<p>Many mornings start in a rush: an alarm, a phone full of notifications and a race to get out the door. It does not have to be that way. You do not need an hour-long ritual to start the day calmly — just a few intentional minutes.</p> <h2>Delay the scroll</h2> <p>Try leaving your phone alone for the first fifteen minutes after you wake. Messages and news will still be there. Giving your mind a quiet start makes it easier to choose how you respond to the day, rather than reacting to it.</p> <p>A practical tip: charge your phone outside the bedroom and use a simple alarm clock.</p> <h2>Move for five minutes</h2> <p>A short sequence wakes up the body without feeling like a workout. Try this:</p> <ol> <li><strong>Child’s pose</strong> — five slow breaths.</li> <li><strong>Cat and cow</strong> — eight rounds, moving with the breath.</li> <li><strong>Downward-facing dog</strong> — pedal the feet gently for five breaths.</li> <li><strong>Standing forward fold</strong> — let the head hang heavy.</li> <li><strong>Roll up to standing</strong> and reach the arms overhead.</li> </ol> <p>That is it. Five minutes, no mat required if you have a soft rug.</p> <h2>Pair it with something warm</h2> <p>A cup of tea, warm water with lemon or your usual coffee can become a small anchor for your routine. Drink it slowly, ideally without a screen in front of you. Notice the temperature, the smell and the first light of the day.</p> <h2>Set one intention</h2> <p>Before you leave the house, choose a single word or phrase for the day. <em>Patience. Steady. Kind.</em> Return to it when things get busy. It is a small, portable reminder of how you want to feel.</p> <blockquote> <p>You cannot control everything that happens today, but you can choose how you begin it.</p> </blockquote> <h2>Make it yours</h2> <p>The best morning routine is one you enjoy and can repeat. Some people prefer journaling, others a short walk or a few minutes of breathwork. Start with one element, keep it for a week and build from there.</p> <h2>On busy mornings</h2> <p>Some days there is no time for any of it. On those mornings, take three slow breaths before you open the front door. Even a tiny pause counts.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Keep Reading",
+                    "pages": "{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-beginner}}"
+                  },
+                  "layout": 16,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "next",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "layout": 12,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Ready to Roll Out Your Mat?",
+                    "lead": "Try any beginner-friendly class free, or tell us what you are looking for and we will suggest the right place to start.",
+                    "cta_label": "Book a Free Class",
+                    "cta_link": "{{page:home}}#pricing",
+                    "secondary_label": "Contact the Studio",
+                    "secondary_link": "{{page:contact}}"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "post-mobility",
+              "title": "Mobility, Strength and Mindful Movement",
+              "slug": "/blog/mobility-strength-and-mindful-movement",
+              "description": "Flexibility gets the attention, but strength and control are what keep you moving well. Here is how yoga brings the three together.",
+              "abstract": "Flexibility gets the attention, but strength and control are what keep you moving well. Here is how yoga brings the three together.",
+              "author": "Arjun Mehta",
+              "fields": {
+                "lastUpdated": 1784023200,
+                "categories": "{{record:data/topic-mobility}}",
+                "keywords": "mobility, strength, alignment"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-06-414160bc.webp",
+                    "alt": "A woman in triangle pose on a sandy beach with the sea behind her"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 1,
+                  "header_layout": 100,
+                  "fields": {
+                    "bodytext": "<p>Yoga is often associated with flexibility, and it certainly helps with that. But the practice offers something more useful for everyday life: the combination of mobility, strength and attention that helps you move with confidence.</p> <h2>Flexibility versus mobility</h2> <p><strong>Flexibility</strong> is how far a muscle can lengthen. <strong>Mobility</strong> is how well you can actively move a joint through its range, with control. You might be able to pull your leg high with a strap, yet struggle to lift it without help. That gap is where mobility work lives.</p> <p>In practice, mobility tends to be what makes daily movements feel easier — reaching overhead, squatting down or turning to look behind you.</p> <h2>Where strength comes in</h2> <p>Every standing pose asks your muscles to support you. Holding warrior two, balancing in tree pose or lowering slowly from plank all build strength in a way that is closely tied to real-world movement.</p> <p>A few cues we use to turn stretches into strength work:</p> <ul> <li><strong>Press actively</strong> into the floor instead of sinking into a pose.</li> <li><strong>Slow down</strong> transitions — lowering for a count of four is harder than dropping quickly.</li> <li><strong>Hold</strong> a little longer, keeping the breath smooth.</li> </ul> <h2>The role of attention</h2> <p>The “mindful” part of mindful movement is not a slogan. Paying attention to how a pose feels helps you notice small habits — locking the knees, holding the breath, collapsing through the lower back — and gently adjust them.</p> <p>Over time that awareness carries off the mat. You might notice your posture at your desk or how you lift a heavy bag.</p> <h2>A simple mobility sequence</h2> <p>Try this a few times a week:</p> <ol> <li><strong>Cat and cow</strong> — eight slow rounds.</li> <li><strong>Low lunge with reach</strong> — five breaths each side.</li> <li><strong>Supported squat</strong> — sit on a block, heels down, for one minute.</li> <li><strong>Thread the needle</strong> — five breaths each side.</li> <li><strong>Bridge lifts</strong> — ten slow repetitions.</li> </ol> <p>Move within a comfortable range and stop if anything feels sharp or painful.</p> <h2>Bringing it together</h2> <p>Strength without mobility can feel stiff. Mobility without strength can feel unstable. Add attention to both and you get movement that feels capable, steady and your own. That is what we aim for in every class, whatever the style.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Keep Reading",
+                    "pages": "{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-beginner}}"
+                  },
+                  "layout": 16,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "next",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "layout": 12,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Ready to Roll Out Your Mat?",
+                    "lead": "Try any beginner-friendly class free, or tell us what you are looking for and we will suggest the right place to start.",
+                    "cta_label": "Book a Free Class",
+                    "cta_link": "{{page:home}}#pricing",
+                    "secondary_label": "Contact the Studio",
+                    "secondary_link": "{{page:contact}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "contact",
+          "uid": 7096,
+          "title": "Contact",
+          "slug": "/contact",
+          "description": "Get in touch with Yoga Fitness: book a free class, ask about memberships or plan a private session.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "header": "Say|*Hello*",
+                "lead": "Questions about classes, memberships or private sessions? Send a note or drop by the studio — we reply within one working day."
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-page-contact-f6915081.webp",
+                    "alt": ""
+                  }
+                ]
+              }
+            },
+            {
+              "key": "contact",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "layout": 16,
+              "header_layout": 2,
+              "fields": {
+                "header": "Visit the Studio",
+                "lead": "Come early for your first class and we will show you around, set you up with a mat and introduce you to your coach.",
+                "address": "123 Maplewood Lane, Suite 4B, Springfield, IL 62704, USA",
+                "cta_label": "Open in OpenStreetMap",
+                "cta_link": "https://www.openstreetmap.org/search?query=123%20Maplewood%20Lane%2C%20Suite%204B%2C%20Springfield%2C%20IL%2062704%2C%20USA",
+                "records": "{{record:data/contact-form}}"
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "contact@example.com",
+                      "link": "mailto:contact@example.com"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Phone",
+                      "value": "+1 (000) 555‑0100",
+                      "link": "tel:+10005550100"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Studio",
+                      "value": "123 Maplewood Lane, Suite 4B\nSpringfield, IL 62704, USA"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "layout": 11,
+              "header_layout": 2,
+              "fields": {
+                "header": "The Mat Is Where|*Change* Begins",
+                "lead": "Join thousands who have made room for calm in their week. Your first class is on us.",
+                "cta_label": "Book a Free Class",
+                "cta_link": "{{page:home}}#pricing"
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-cta-coast-ab79ed5f.webp",
+                    "alt": ""
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Begin Your",
+                      "accent": "Practice"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "about-link",
+          "uid": 7097,
+          "title": "About",
+          "slug": "/about",
+          "doktype": 3,
+          "navHide": true,
+          "fields": {
+            "link": "{{page:home}}#approach"
+          },
+          "content": []
+        },
+        {
+          "key": "faq-link",
+          "uid": 7098,
+          "title": "FAQ",
+          "slug": "/faq",
+          "doktype": 3,
+          "navHide": true,
+          "fields": {
+            "link": "{{page:home}}#faq"
+          },
+          "content": []
+        },
+        {
+          "key": "credits",
+          "title": "Image credits",
+          "slug": "/image-credits",
+          "navHide": true,
+          "description": "Where the photos on this site come from and under which licence.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "header": "Image|*Credits*",
+                "lead": "The photos of the original template come from pxhere.com and are in the public domain (CC0 1.0). The coach portraits of Maya and Sofia, the member avatars and the photos of the classes, coaches, pricing, retreats and image credits pages were generated for this demo. Every person named on this site is fictional."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-credits-6e17cd1c.webp",
+                    "alt": ""
+                  }
+                ]
+              }
+            },
+            {
+              "key": "credits",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Photo credits",
+                "imagecols": 4,
+                "bodytext": "<p>Unless a caption says otherwise (29 of 41 images): <strong>CC0-Photographers via pxhere.com</strong>, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0-1.0</a>, cropped, resized and converted to WebP by Scintillaweb for the template.</p>"
+              },
+              "header_layout": 100,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-yoga-hero-2b0bbcd5.webp",
+                    "alt": "",
+                    "description": "A woman meditating cross-legged in tall grass, backlit by the setting sun — CC0-Photographers via pxhere.com, CC0-1.0, cropped, darkened at the top, resized and converted to WebP by Scintillaweb for the template"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-avatar-1-36023a85.webp",
+                    "alt": "",
+                    "description": "Portrait of a smiling member with curly hair by the sea — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-avatar-2-c5d89724.webp",
+                    "alt": "",
+                    "description": "Portrait of a smiling bearded member in the studio — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-avatar-3-e1e57e67.webp",
+                    "alt": "",
+                    "description": "Portrait of a smiling member with a silver bob in the dunes — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-yoga-meditation-1dd2278e.webp",
+                    "alt": "",
+                    "description": "Two smooth stones balanced on a mossy ledge in warm evening light"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-vinyasa-406bb2fa.webp",
+                    "alt": "",
+                    "description": "Students holding downward-facing dog on mats in a bright studio"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-hatha-9e9abb78.webp",
+                    "alt": "",
+                    "description": "Woman reaching into an extended side-angle pose on a blue mat in a studio"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-yin-da7dfa96.webp",
+                    "alt": "",
+                    "description": "Person folding forward over their legs in a seated stretch on a mat"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-prenatal-3955cc97.webp",
+                    "alt": "",
+                    "description": "Pregnant woman sitting cross-legged in tall golden grass"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-breathwork-93843f15.webp",
+                    "alt": "",
+                    "description": "Group meditating on colorful blankets on a beach at dusk"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-power-b00c515a.webp",
+                    "alt": "",
+                    "description": "Woman balancing in boat pose on a seaside deck at sunrise — Q000024 via pxhere.com, CC0-1.0, cropped, resized and converted to WebP by Scintillaweb for the template"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-maya-cbbfb103.webp",
+                    "alt": "",
+                    "description": "Maya Collins in a gentle seated twist on a mat on a seaside deck — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1024 × 1536 cropped to 900 × 1200 and converted to WebP (cwebp -q 82, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-02-3c55ed91.webp",
+                    "alt": "",
+                    "description": "Arjun Mehta balancing in crow pose on a sandy beach"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-sofia-84ef5349.webp",
+                    "alt": "",
+                    "description": "Sofia Lindqvist meditating cross-legged with eyes closed in a sunlit studio — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1024 × 1536 cropped to 900 × 1200 and converted to WebP (cwebp -q 82, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-04-b32c6d7f.webp",
+                    "alt": "",
+                    "description": "Walter Greene meditating on a red rock ledge above a canyon"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-gallery-01-624e87c2.webp",
+                    "alt": "",
+                    "description": "Silhouette meditating on a jetty post at sunset, mirrored in the water"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-gallery-02-50d1bed1.webp",
+                    "alt": "",
+                    "description": "Woman in dancer pose on red rocks in a desert canyon"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-gallery-03-fccc5570.webp",
+                    "alt": "",
+                    "description": "Silhouette in dancer pose on a wet beach at sunset"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-gallery-04-8d5373de.webp",
+                    "alt": "",
+                    "description": "Woman in tree pose on a granite boulder beside a calm bay"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-01-633f634f.webp",
+                    "alt": "",
+                    "description": "Woman in a seated backbend on a mat at the edge of a sea cliff"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-02-f014c348.webp",
+                    "alt": "",
+                    "description": "Silhouette in tree pose with arms raised against an orange sunset"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-03-ad323685.webp",
+                    "alt": "",
+                    "description": "Person sitting on a rocky summit above a sea of clouds"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-cta-coast-ab79ed5f.webp",
+                    "alt": "",
+                    "description": "A person in tree pose on a rock ledge high above a fjord"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-page-blog-bd96a6ec.webp",
+                    "alt": "",
+                    "description": "Two smooth stones balanced on a mossy ledge in warm light"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-01-294b9a45.webp",
+                    "alt": "",
+                    "description": "Seen from above, a person lowers into a stretch on a red mat on a wooden floor"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-02-ffca95c7.webp",
+                    "alt": "",
+                    "description": "Smooth black stones stacked beside calm water under a soft pink sky"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-03-f3d6b26f.webp",
+                    "alt": "",
+                    "description": "A smiling woman in tabletop position on an orange mat in a bright room"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-04-c31f7f3d.webp",
+                    "alt": "",
+                    "description": "A woman resting on her back with knees bent on an orange mat"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-05-762442f3.webp",
+                    "alt": "",
+                    "description": "A steaming cup of tea beside a soft flower and an open book on a white bed"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-blog-06-414160bc.webp",
+                    "alt": "",
+                    "description": "A woman in triangle pose on a sandy beach with the sea behind her"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-page-contact-f6915081.webp",
+                    "alt": "",
+                    "description": "A group meditating on blankets on the beach at dusk"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-page-404-2e685bfe.webp",
+                    "alt": "",
+                    "description": "A man sitting on a rocky summit above a sea of clouds at sunrise"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-focus-seated-20af621d.webp",
+                    "alt": "",
+                    "description": "Woman seated cross-legged on a mat in the dunes, facing the sea with her back to the camera"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-01-d19ef230.webp",
+                    "alt": "",
+                    "description": "Woman balancing in tree pose on a mat in a softly lit room"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-02-ce0eeab1.webp",
+                    "alt": "",
+                    "description": "Students leaning into a side stretch during a busy studio class"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-03-43cb224f.webp",
+                    "alt": "",
+                    "description": "Silhouette of a runner against a golden sunrise"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-classes-38451240.webp",
+                    "alt": "",
+                    "description": "Rolled-out mats, cork blocks and folded blankets in a sunlit wooden studio before class — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-coaches-03c6979e.webp",
+                    "alt": "",
+                    "description": "A coach kneels beside a student in a seated forward fold and steadies her lower back — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-memberships-17df81c6.webp",
+                    "alt": "",
+                    "description": "Rolled mats, cork blocks, straps and bolsters stacked on low wooden shelves in afternoon sun — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-retreats-9f426665.webp",
+                    "alt": "",
+                    "description": "Yoga mats laid out on a timber deck above the sea at sunrise — webconsulting, generated, AI-generated (GPT Image 2 by OpenAI via nr-llm), PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-credits-6e17cd1c.webp",
+                    "alt": "",
+                    "description": "Printed photos of yoga by the sea spread on an oak table beside a film camera, a notebook and a cup of tea — webconsulting, generated, AI-generated (gpt-image-2.5 by OpenAI via nr-llm), PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "next",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "layout": 12,
+              "header_layout": 2,
+              "fields": {
+                "header": "Ready to Roll Out Your Mat?",
+                "lead": "Try any beginner-friendly class free, or tell us what you are looking for and we will suggest the right place to start.",
+                "cta_label": "Book a Free Class",
+                "cta_link": "{{page:home}}#pricing",
+                "secondary_label": "Contact the Studio",
+                "secondary_link": "{{page:contact}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "404",
+      "uid": 7091,
+      "title": "Page not found",
+      "slug": "/404",
+      "backendLayout": "WebconYogaFitnessError",
+      "navHide": true,
+      "content": [
+        {
+          "key": "not-found",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 1,
+          "fields": {
+            "eyebrow": "404",
+            "header": "Off the|*Mat*",
+            "lead": "Take a breath. This page wandered off the mat — it may have moved, or the link might be mistyped.",
+            "cta_label": "Back to Home",
+            "cta_link": "{{page:home}}",
+            "secondary_label": "Contact the Studio",
+            "secondary_link": "{{page:contact}}"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-page-404-2e685bfe.webp",
+                "alt": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "uid": 7092,
+      "title": "Data",
+      "slug": "/data",
+      "doktype": 254,
+      "navHide": true,
+      "content": [
+        {
+          "key": "newsletter-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Yoga Fitness newsletter form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/YogaFitness/newsletter.form.yaml"
+            }
+          }
+        },
+        {
+          "key": "contact-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Yoga Fitness message form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/YogaFitness/contact.form.yaml"
+            }
+          }
+        },
+        {
+          "key": "topics",
+          "fields": {
+            "title": "Journal topics",
+            "description": "The topic of a journal article: shown on its card, in its head and as the topic list of the journal."
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "topic-habits",
+          "fields": {
+            "title": "Habits",
+            "parent": "{{record:data/topics}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "topic-breathwork",
+          "fields": {
+            "title": "Breathwork",
+            "parent": "{{record:data/topics}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "topic-beginners",
+          "fields": {
+            "title": "Beginners",
+            "parent": "{{record:data/topics}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "topic-recovery",
+          "fields": {
+            "title": "Recovery",
+            "parent": "{{record:data/topics}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "topic-lifestyle",
+          "fields": {
+            "title": "Lifestyle",
+            "parent": "{{record:data/topics}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "topic-mobility",
+          "fields": {
+            "title": "Mobility",
+            "parent": "{{record:data/topics}}"
+          },
+          "table": "sys_category"
+        }
+      ]
+    }
+  ]
+}

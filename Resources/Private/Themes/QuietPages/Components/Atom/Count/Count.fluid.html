@@ -1,0 +1,11 @@
+<f:comment>
+    How many essays belong to a section or a contributor, as "2 pieces" (ICU plural from the theme
+    XLIFF): by = "section" counts the essays carrying a category with this title, by = "author"
+    the essays whose author is this name. articles is the theme's articles menu (setup.typoscript).
+</f:comment>
+<f:argument name="articles" type="array" />
+<f:argument name="title" type="string" />
+<f:argument name="by" type="string" optional="{true}" default="section" />
+<f:variable name="count" value="0" />
+<f:for each="{articles}" as="entry"><f:if condition="{by} == 'author'"><f:then><f:if condition="{entry.record.author} == {title}"><f:variable name="count" value="{count + 1}" /></f:if></f:then><f:else><f:for each="{entry.record.categories}" as="category"><f:if condition="{category.title} == {title}"><f:variable name="count" value="{count + 1}" /></f:if></f:for></f:else></f:if></f:for>
+{f:translate(key: 'card.pieces', domain: 'webcon_templates.themes.quiet_pages', arguments: {count: count})}

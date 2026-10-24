@@ -1,0 +1,12 @@
+<f:comment>
+    Renders an EXT:form element inside a (cached) skin through lib.webconTemplatesForm
+    (Architecture.md §3, forms decision: never formvh:render in a skin). form is the form element
+    (form_formframework) a contact section points to (records); its raw row goes to the plugin,
+    which reads the definition from the row's FlexForm XML itself (the Record API's pi_flexform of
+    a form element cannot be instantiated in the frontend, #1725892139). The wrapper preselects
+    the "What are you building?" chip from a #project=… fragment (JS module "topic").
+</f:comment>
+<f:argument name="form" type="object" />
+<f:if condition="{form.recordType} == 'form_formframework'">
+<div class="c-form" data-tpl-topic="project"><f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" /></div>
+</f:if>

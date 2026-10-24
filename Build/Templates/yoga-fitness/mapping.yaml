@@ -1,0 +1,1057 @@
+# Yoga Fitness — mapping for `ddev typo3 webcon-templates:import yoga-fitness`.
+# Schema: Documentation/Developer/Importer.md. Source: snapshot/pages/*.html
+# (Scintillaweb/Yoga-Fitness @e390960, MIT; photos CC0 from pxhere). Every section of the home
+# page is mapped in source order onto the shared archetypes of Build/Data/archetypes.json; the
+# blog index, the six articles, the contact page and the 404 page keep upstream's own text.
+# Beyond upstream (Odera lesson: inner pages go deeper, they never repeat home), the header's
+# one-pager anchors Classes, Coaches, Pricing and Retreats open pages of their own: each opens
+# with a page band whose facts are new, shows the home section it is about, adds what home does
+# not have (how to choose a class, longer coach bios, what every membership and retreat
+# includes, their own questions) and ends with a next step. Schedule stays upstream's in-page
+# anchor (a link page), and the footer's About and FAQ entries are link pages to home's
+# sections. Fixed uids (theme set settings.yaml): 7093 Coaches, 7094 Pricing, 7095 Blog,
+# 7096 Contact, 7097 About (link), 7098 FAQ (link); 7099 is the reservation sentinel.
+schema: 1
+template: yoga-fitness
+route: /
+rootUid: 7090
+locale: en-US
+websiteTitle: Yoga Fitness
+
+strip:
+  drop:
+    - 'a.skip-link'                   # the layout renders its own skip link
+    - '.hp-field'                     # upstream honeypot (EXT:form brings its own)
+    - '.form-status'
+    - '.subscribe__msg'
+
+# Upstream's in-page anchors stay in-page on home (TYPO3 prints #pricing on home itself and
+# …/yoga-fitness/#pricing elsewhere).
+links:
+  anchors:
+    '#top': '{{page:home}}'
+    '#main': '{{page:home}}'
+
+text:
+  curlyQuotes: true
+  # The schedule's times read "06:30 am" (upstream sets the meridiem in a <small>).
+  regex:
+    - {pattern: '/\b(\d\d:\d\d)(am|pm)\b/', to: '$1 $2'}
+  deny: ['vercel.app', 'scintillaweb.com', 'formspree', 'web3forms']
+
+layout:
+  header: 'body > header.site-header'
+  footer: 'body > footer.site-footer'
+
+css:
+  mode: plain
+  routes: ['/', '/contact/', '/blog/', '/blog/beginner-yoga-what-to-expect/', '/404']
+  # Upstream's inline scripts set html.js, aria-selected/aria-pressed and .is-open; the TYPO3
+  # build uses the shared runtime (html.tpl-js, tabs for the day list, radios + :has() for the
+  # billing switch) and three small theme modules (YogaFitness/nav, focus, stories). Specific
+  # rules first. The billing switch works without JavaScript here, so it is not hidden.
+  replace:
+    - {from: 'html:not(.js) .billing{display:none}', to: ''}
+    - {from: '.billing button[aria-pressed=true]', to: '.billing label:has(:checked)'}
+    - {from: '.billing button', to: '.billing label'}
+    - {from: '.days button', to: '.days [data-tpl-tab]'}
+    - {from: 'html:not(.js)', to: 'html:not(.tpl-js)'}
+    - {from: '.js .', to: '.tpl-js .'}
+    # Upstream bug: the article's padding shorthand zeroed the .container gutter, so the text
+    # ran edge to edge on phones (contract: fix the mobile article gutter).
+    - {from: '.article{padding:clamp(56px,7vw,96px) 0 0}', to: '.article{padding-top:clamp(56px,7vw,96px);padding-bottom:0}'}
+
+# Theme chrome → Resources/Private/Language/Themes/yoga_fitness.xlf (domain
+# webcon_templates.themes.yoga_fitness). The importer owns the whole file: frontend chrome first,
+# then the backend wording of the theme set (CType titles, variants, tones, backend layouts).
+labels:
+  skip.link: {source: 'Skip to content'}
+  header.home: {select: 'header .logo', attr: aria-label}
+  header.navigation: {select: 'nav#primary-nav', attr: aria-label}
+  header.homeItem: {select: 'nav#primary-nav a[aria-current]', note: 'First header entry, the root page.'}
+  header.schedule: 'header .header-actions a.btn--glass span'
+  header.scheduleLabel: {select: 'header .header-actions a.btn--glass', attr: aria-label}
+  header.passes: {select: 'header .header-actions a.icon-btn', attr: aria-label}
+  menu.toggle: {select: 'header .menu-toggle', attr: aria-label}
+  breadcrumb.label: {select: 'nav.breadcrumbs', attr: aria-label, route: /contact/}
+  hero.members: {source: 'Members practicing with us', note: 'alt-free avatar row: the list of portraits is decorative, the fact beside it says it.'}
+  focus.tabs: {select: '.focus__tabs', attr: aria-label}
+  focus.show: {source: 'Show focus: {name}', note: 'ICU: name is the short name of a focus area (aria-label of a hotspot).'}
+  focus.count: {source: 'Focus {current} / {total}', note: 'ICU: current and total are two-digit numbers (01 / 03).'}
+  schedule.days: {select: '#schedule .days', attr: aria-label}
+  schedule.caption: {source: '{day} class timetable', note: 'ICU: day is the weekday (sr-only table caption).'}
+  schedule.time: '#schedule .schedule__panel:first-child thead th:nth-child(1)'
+  schedule.class: '#schedule .schedule__panel:first-child thead th:nth-child(2)'
+  schedule.coach: '#schedule .schedule__panel:first-child thead th:nth-child(3)'
+  schedule.duration: '#schedule .schedule__panel:first-child thead th:nth-child(4)'
+  schedule.booking: '#schedule .schedule__panel:first-child thead th:nth-child(5)'
+  schedule.reserve: {source: 'Reserve'}
+  schedule.reserveFor: {source: '{name}, {day} {time}', note: 'ICU: sr-only rest of the Reserve link of one class.'}
+  pricing.billing: {select: '#pricing .billing', attr: aria-label}
+  pricing.monthly: {source: 'Monthly'}
+  pricing.yearly: {source: 'Yearly'}
+  pricing.perYearly: {select: '#pricing', attr: data-yearly-label}
+  pricing.showing: {source: 'Prices per month, billed monthly or yearly', note: 'sr-only hint after the plans.'}
+  stories.region: {source: 'Member stories', note: 'aria-label of the story carousel (differs from the section heading).'}
+  stories.carousel: {source: 'carousel'}
+  stories.slide: {source: 'slide'}
+  stories.slideLabel: {source: 'Story {current} of {total}: {name}', note: 'ICU: aria-label of one story.'}
+  stories.previous: {select: '#stories .slider-nav .prev', attr: aria-label}
+  stories.next: {select: '#stories .slider-nav .next', attr: aria-label}
+  gallery.follow: {select: '#gallery .gallery__note a'}
+  retreats.location: {source: 'Location', note: 'sr-only before the retreat location.'}
+  journal.minutes: {source: '{minutes, plural, one {# min read} other {# min read}}', note: 'ICU plural: reading time of an article (220 words a minute, as upstream).'}
+  journal.latest: {select: '.post-feature .post__meta span:first-child', route: /blog/}
+  journal.latestTitle: {select: '#featured-title', route: /blog/}
+  journal.readArticle: {select: '.post-feature .link-arrow', route: /blog/}
+  journal.topics: {select: 'ul.topics', attr: aria-label, route: /blog/}
+  article.tags: {select: 'ul.article__tags', attr: aria-label, route: /blog/beginner-yoga-what-to-expect/}
+  article.all: {select: '.article__footer .link-arrow', route: /blog/beginner-yoga-what-to-expect/}
+  article.by: {source: 'By {author}', note: 'ICU: author of an article (meta row of the article head).'}
+  contact.hours: {select: '.contact-block:nth-of-type(1) .contact-block__title', route: /contact/}
+  contact.follow: {select: '.contact-block:nth-of-type(2) .contact-block__title', route: /contact/}
+  contact.formIntro: {select: '.form-card__intro', route: /contact/}
+  contact.optional: {select: '.field__optional', route: /contact/}
+  footer.studio: 'footer nav:nth-of-type(1) .footer__title'
+  footer.classes: 'footer nav:nth-of-type(2) .footer__title'
+  footer.hours: 'footer .footer__grid > div:last-child .footer__title'
+  footer.social: {select: 'footer .footer__social', attr: aria-label}
+  footer.instagram: {select: 'footer .footer__social li:nth-child(1) a', attr: aria-label}
+  footer.youtube: {select: 'footer .footer__social li:nth-child(2) a', attr: aria-label}
+  footer.whatsapp: {select: 'footer .footer__social li:nth-child(3) a', attr: aria-label}
+  footer.website: {select: 'footer .footer__social li:nth-child(4) a', attr: aria-label}
+  footer.copyright: {source: 'Copyright © {year} {siteName}. All rights reserved.', note: 'ICU: year and siteName are named arguments.'}
+  footer.legal: {source: 'Legal and credits'}
+  footer.top: 'footer .back-to-top'
+  footer.disclaimer: {source: 'A fictional studio: names, members and prices are examples.'}
+  # Backend wording (theme set page.tsconfig and backend layouts).
+  wizard.group: {source: 'Yoga Fitness'}
+  ctype.hero: {source: 'Opening photo or page band'}
+  ctype.statement: {source: 'Practice pillars'}
+  ctype.cards: {source: 'Classes, steps and retreats'}
+  ctype.tabs: {source: 'Focus areas or weekly schedule'}
+  ctype.team: {source: 'Coaches'}
+  ctype.pricing: {source: 'Memberships'}
+  ctype.testimonials: {source: 'Member stories'}
+  ctype.gallery: {source: 'Moments on the mat'}
+  ctype.faq: {source: 'Questions'}
+  ctype.posts: {source: 'Journal articles'}
+  ctype.cta: {source: 'Newsletter, studio box or closing band'}
+  ctype.contact: {source: 'Visit the studio'}
+  variant.hero.16: {source: 'Home opening: rounded photo card with the big title'}
+  variant.hero.14: {source: 'Page band: photo, breadcrumbs and title (an eyebrow makes it the full-screen, centred 404 band)'}
+  variant.statement.15: {source: 'Six pillars around a square photo'}
+  variant.cards.16: {source: 'Class cards: photo, level, duration and intensity'}
+  variant.cards.11: {source: 'First visit: four steps beside the heading'}
+  variant.cards.17: {source: 'Retreats: photo cards with a date badge'}
+  variant.tabs.11: {source: 'Focus areas: tabs beside a photo with hotspots (Kicker = short name, Group = hotspot position "58% 37%")'}
+  variant.tabs.12: {source: 'Weekly schedule: one tab per day (rows: time, class, then coach, duration and level as lines); a second lead paragraph is printed under the timetable'}
+  variant.team.14: {source: 'Coach cards with role, credentials and bio'}
+  variant.pricing.12: {source: 'Plans with a monthly / yearly switch (Price = monthly, second price = yearly per month)'}
+  variant.testimonials.11: {source: 'One story at a time, with photo and arrows'}
+  variant.gallery.12: {source: 'Photo wall with captions and a note'}
+  variant.faq.10: {source: 'Question list beside the heading'}
+  variant.posts.12: {source: 'Journal cards in a row of three'}
+  variant.posts.15: {source: 'Journal: the newest article large, then all articles with topics'}
+  variant.posts.16: {source: 'Keep reading: a row of three cards'}
+  variant.cta.11: {source: 'Closing photo band with scrolling words (a Note shows the studio''s contact details)'}
+  variant.cta.12: {source: 'Rounded box: newsletter form, or up to two buttons'}
+  variant.contact.16: {source: 'Contact details, hours, map card and the message form'}
+  tone.default: {source: 'White'}
+  tone.tone-muted: {source: 'Mist'}
+  tone.tone-inverse: {source: 'Ink'}
+  backendLayout.home: {source: 'Yoga Fitness: home'}
+  backendLayout.page: {source: 'Yoga Fitness: inner page'}
+  backendLayout.article: {source: 'Yoga Fitness: journal article'}
+  backendLayout.error: {source: 'Yoga Fitness: error page'}
+  backendLayout.main: {source: 'Main content'}
+  backendLayout.articleText: {source: 'Article text'}
+  backendLayout.below: {source: 'Below the article'}
+
+sections:
+  hero:
+    select: 'section.hero'
+    archetype: hero
+    variant: inset
+    header_layout: 1
+    frame_class: default
+    fields:
+      # Upstream: Ground <slash> <serif>Soften</serif> <slash> Rise; the skin draws the slashes
+      # between the lines and sets the *accent* in Instrument Serif.
+      header: {value: 'Ground|*Soften*|Rise'}
+      lead: '.hero__foot p'
+      cta_label: '.hero__foot a'
+      cta_link: {select: '.hero__foot a', attr: href}
+    files:
+      image: '.hero__bg'
+      images: {select: '.avatars img', all: true}
+    facts:
+      values:
+        - {label: 'Practicing with us', value: '30,000+ Members'}
+
+  approach:
+    select: 'section#approach'
+    archetype: statement
+    variant: pillars
+    header_layout: 2
+    fields:
+      header: '.section-head h2'
+      lead: '.section-head p'
+      cta_label: 'a.approach__cta'
+      cta_link: {select: 'a.approach__cta', attr: href}
+    files:
+      image: '.approach__media img'
+    items:
+      select: '.pillars li'
+      fields:
+        title: 'h3'
+        text: 'p'
+
+  classes:
+    select: 'section#classes'
+    archetype: cards
+    variant: classes
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      header: '.section-head h2'
+      lead: '.section-head p'
+      cta_label: '.section-head a.btn'
+      cta_link: {select: '.section-head a.btn', attr: href}
+    items:
+      select: 'a.class-card'
+      fields:
+        title: 'h3'
+        text: '.class-card__body p'
+        badge: '.tag'
+        # Upstream's cards scroll to the home timetable; here they open the Classes page at its
+        # timetable, below the notes on choosing a class.
+        link: {value: '{{page:classes}}#schedule'}
+      files:
+        image: '.class-card__media img'
+      facts:
+        select: '.class-card__meta > span'
+        fields:
+          label: {select: '.sr-only', replace: [{from: ':', to: ''}]}
+          value: {select: ':scope', replace: [{from: 'Duration:', to: ''}, {from: 'Intensity:', to: ''}]}
+
+  focus:
+    select: 'section#focus'
+    archetype: tabs
+    variant: hotspots
+    header_layout: 2
+    frame_class: tone-inverse
+    # The photo is shared by the three tabs: it is the first tab's image (literal items on the
+    # page entry, with the fixture shipped as a derived file).
+    drop: ['.focus__media']
+    fields:
+      header: 'h2'
+      lead: '.focus__head > p'
+
+  schedule:
+    select: 'section#schedule'
+    archetype: tabs
+    variant: schedule
+    header_layout: 2
+    # The day panels are literal items on the page entry (rows: time, class, then coach,
+    # duration and level as lines of the detail); the lead's second paragraph is the note
+    # upstream prints under the timetable.
+    drop: ['.days', '.schedule__wrap']
+    fields:
+      header: 'h2'
+      lead: {select: '.section-head p', replace: [{from: 'Spots open seven days ahead.', to: "Spots open seven days ahead.\n\nArrive ten minutes early. Mats, blocks and bolsters are provided."}]}
+
+  coaches:
+    select: 'section#coaches'
+    archetype: team
+    variant: profiles
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      header: '.section-head h2'
+      lead: '.section-head p'
+      cta_label: '.section-head a.btn'
+      cta_link: {value: '{{page:contact}}#topic=Private%20sessions'}
+    items:
+      select: 'article.coach'
+      fields:
+        title: 'h3'
+        accent: '.coach > p'
+      files:
+        image: '.coach__media img'
+      links:
+        select: '.coach__social a'
+        fields:
+          label: {select: ':scope', attr: aria-label}
+          value: {select: ':scope', attr: href, map: {'https://www.instagram.com/': Instagram, 'https://www.youtube.com/': YouTube}}
+          link: {select: ':scope', attr: href}
+
+  visit:
+    select: 'section#visit'
+    archetype: cards
+    variant: steps
+    header_layout: 2
+    fields:
+      header: 'h2'
+      lead: '.visit__intro p'
+      cta_label: '.visit__intro a'
+      cta_link: {select: '.visit__intro a', attr: href}
+    items:
+      select: '.steps li'
+      fields:
+        title: 'h3'
+        text: 'p'
+
+  pricing:
+    select: 'section#pricing'
+    archetype: pricing
+    variant: toggle
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      header: '.section-head h2'
+      lead: '.section-head p'
+      period_label: {value: 'save 15%'}           # upstream's Yearly button note (buttons are not read)
+    items:
+      select: 'article.plan'
+      fields:
+        title: 'h3'
+        text: '.plan__desc'
+        value: {select: '.plan__amount', attr: data-monthly}
+        price: {select: '.plan__amount', attr: data-yearly}
+        unit: {value: '$'}
+        period: '.plan__per'
+        badge: {select: '.tag', optional: true}
+        featured: {select: ':scope', attr: class, map: {'plan--featured': '1'}, default: '0'}   # class token → value (the ink card)
+        link_label: 'a.btn'
+        link: {value: '{{page:contact}}#topic=Memberships'}
+      features:
+        select: '.plan__list li'
+        fields:
+          label: ':scope'
+
+  stories:
+    select: 'section#stories'
+    archetype: testimonials
+    variant: slider
+    header_layout: 2
+    # Upstream renders one story and swaps the others in from a JSON attribute; the stories are
+    # literal items on the page entry (all three in the HTML, photos shipped as derived files).
+    drop: ['.story']
+    fields:
+      header: {select: 'h2', lines: true}
+      lead: '.section-head p'
+
+  gallery:
+    select: 'section#gallery'
+    archetype: gallery
+    variant: masonry
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      header: '.section-head h2'
+      lead: '.section-head p'
+      caption: '.gallery__note p'
+    files:
+      images: {select: '.gallery figure img', all: true}
+
+  retreats:
+    select: 'section#retreats'
+    archetype: cards
+    variant: events
+    header_layout: 2
+    fields:
+      header: '.section-head h2'
+      lead: '.section-head p'
+      cta_label: '.section-head a.btn'
+      cta_link: {value: '{{page:contact}}#topic=Retreats%20%26%20workshops'}
+    items:
+      select: 'article.retreat'
+      fields:
+        title: 'h3'
+        text: '.retreat p'
+        kicker: '.retreat__location'
+        value: {select: 'time', attr: datetime}
+        price: '.retreat__row > span'
+        link_label: {value: 'Reserve'}
+        link: {value: '{{page:contact}}#topic=Retreats%20%26%20workshops'}
+      files:
+        image: ':scope > img'
+
+  faq:
+    select: 'section#faq'
+    archetype: faq
+    variant: list
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      header: '.faq__intro h2'
+      lead: '.faq__intro p'
+      cta_label: '.faq__intro a'
+      cta_link: {select: '.faq__intro a', attr: href}
+    items:
+      select: '.faq__list details'
+      fields:
+        title: 'summary'
+        content: {select: 'p', html: true}
+
+  journal:
+    select: 'section#journal'
+    archetype: posts
+    variant: grid
+    header_layout: 2
+    drop: ['.journal']
+    fields:
+      header: '.section-head h2'
+      lead: '.section-head p'
+      cta_label: '.section-head a.btn'
+      cta_link: {select: '.section-head a.btn', attr: href}
+      pages: {value: '{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-beginner}}', raw: true}
+
+  newsletter:
+    select: 'section[aria-labelledby="news-title"]'
+    archetype: cta
+    variant: newsletter
+    header_layout: 2
+    drop: ['form']
+    fields:
+      header: 'h2'
+      lead: '.newsletter p'
+      # The subscribe form is an EXT:form element in the data folder (Forms/YogaFitness/newsletter).
+      records: {value: '{{record:data/newsletter-form}}', raw: true}
+
+  get-started:
+    select: 'section#get-started'
+    archetype: cta
+    variant: image-band
+    header_layout: 2
+    drop: ['.contact', '.marquee']
+    fields:
+      # "The Mat Is Where / Change (lotus) Begins": the skin draws the lotus chip after the
+      # *accented* word.
+      header: {value: 'The Mat Is Where|*Change* Begins'}
+      lead: '.cta__head p'
+      cta_label: '.cta__head a'
+      cta_link: {select: '.cta__head a', attr: href}
+      # A note turns on the studio's contact details above the scrolling words (site settings).
+      note: {value: 'Get in touch with us'}
+    files:
+      image: {select: 'img.cta__bg', alt: ''}
+    items:
+      values:
+        - {title: 'Begin Your', accent: 'Practice'}
+
+  # Inner pages (upstream routes).
+  page-contact:
+    select: 'header.page-hero'
+    route: /contact/
+    archetype: hero
+    variant: page
+    header_layout: 1
+    fields:
+      header: {value: 'Say|*Hello*'}
+      lead: '.page-hero__lead'
+    files:
+      image: {select: '.page-hero__bg', alt: ''}
+
+  contact:
+    select: 'section[aria-labelledby="contact-details-title"]'
+    route: /contact/
+    archetype: contact
+    variant: info
+    header_layout: 2
+    drop: ['.form-card', '.contact-block']
+    fields:
+      header: 'h2#contact-details-title'
+      lead: '.contact-page__intro'
+      address: '.map-card p'
+      cta_label: {select: '.map-card a'}
+      cta_link: {select: '.map-card a', attr: href}
+      records: {value: '{{record:data/contact-form}}', raw: true}
+    facts:
+      select: '.contact-list > li'
+      fields:
+        label: '.contact-list__label'
+        value: {select: '.contact-list__value', multiline: true}
+        link: {select: 'a.contact-list__value', attr: href, optional: true}
+
+  page-blog:
+    select: 'header.page-hero'
+    route: /blog/
+    archetype: hero
+    variant: page
+    header_layout: 1
+    fields:
+      header: {value: 'The|*Journal*'}
+      lead: '.page-hero__lead'
+    files:
+      image: {select: '.page-hero__bg', alt: ''}
+
+  articles:
+    select: 'section[aria-labelledby="all-posts-title"]'
+    route: /blog/
+    archetype: posts
+    variant: featured
+    header_layout: 2
+    frame_class: tone-muted
+    drop: ['.journal', '.topics']
+    fields:
+      header: 'h2'
+      lead: '.section-head p'
+      pages: {value: '{{pageuid:blog}}', raw: true}
+
+  page-404:
+    select: 'header.page-hero'
+    route: /404
+    archetype: hero
+    variant: page
+    header_layout: 1
+    fields:
+      eyebrow: '.page-hero__eyebrow'
+      header: {value: 'Off the|*Mat*'}
+      lead: '.page-hero__lead'
+      cta_label: '.page-hero__actions a:first-child'
+      cta_link: {select: '.page-hero__actions a:first-child', attr: href}
+      secondary_label: '.page-hero__actions a:last-child'
+      secondary_link: {select: '.page-hero__actions a:last-child', attr: href}
+    files:
+      image: {select: '.page-hero__bg', alt: ''}
+
+  # Article bodies (core text in the "Article text" column) and the closing studio box.
+  body-consistent: {select: '.prose', route: /blog/building-a-consistent-yoga-practice/, archetype: text, ctype: text, colPos: 1, header_layout: 100, fields: {bodytext: {select: ':scope', html: true}}}
+  body-breathwork: {select: '.prose', route: /blog/breathwork-for-your-daily-routine/, archetype: text, ctype: text, colPos: 1, header_layout: 100, fields: {bodytext: {select: ':scope', html: true}}}
+  body-beginner: {select: '.prose', route: /blog/beginner-yoga-what-to-expect/, archetype: text, ctype: text, colPos: 1, header_layout: 100, fields: {bodytext: {select: ':scope', html: true}}}
+  body-rest: {select: '.prose', route: /blog/rest-days-and-recovery/, archetype: text, ctype: text, colPos: 1, header_layout: 100, fields: {bodytext: {select: ':scope', html: true}}}
+  body-morning: {select: '.prose', route: /blog/creating-a-calmer-morning-routine/, archetype: text, ctype: text, colPos: 1, header_layout: 100, fields: {bodytext: {select: ':scope', html: true}}}
+  body-mobility: {select: '.prose', route: /blog/mobility-strength-and-mindful-movement/, archetype: text, ctype: text, colPos: 1, header_layout: 100, fields: {bodytext: {select: ':scope', html: true}}}
+
+  studio-cta:
+    select: 'section[aria-labelledby="studio-cta-title"]'
+    route: /blog/beginner-yoga-what-to-expect/
+    archetype: cta
+    variant: newsletter
+    header_layout: 2
+    fields:
+      header: 'h2'
+      lead: '.newsletter p'
+      cta_label: '.newsletter__actions a:first-child'
+      cta_link: {select: '.newsletter__actions a:first-child', attr: href}
+      secondary_label: '.newsletter__actions a:last-child'
+      secondary_link: {select: '.newsletter__actions a:last-child', attr: href}
+
+# Page tree. Home keeps every upstream section in source order. The header lists Home (printed
+# by the header organism, the root's nav title) and the root's visible children: Classes,
+# Schedule (link to home's timetable), Coaches, Pricing, Retreats, Blog, Contact = upstream's
+# eight entries. About and FAQ are hidden link pages for the footer's Studio column
+# (navigation.footerPages); Image credits is hidden and listed in the footer's bottom row.
+pages:
+  - key: home
+    route: /
+    title: 'Yoga classes, breathwork & mindful movement'
+    navTitle: Home
+    slug: /
+    backendLayout: WebconYogaFitnessHome
+    backendLayoutNextLevel: WebconYogaFitnessPage
+    description: {select: 'meta[name="description"]', attr: content}
+    content:
+      - hero
+      - approach
+      - classes
+      - section: focus
+        key: focus
+        as:
+          collections:
+            webcon_items: &focus
+              # The tab that carries the photo starts selected (upstream opens on the shoulders).
+              - {fields: {title: 'Release Your Neck', kicker: Neck, category: '58% 37%', text: 'Slow neck rolls and gentle side stretches melt the tension that builds up after long hours at a screen.'}}
+              - fields: {title: 'Open Your Shoulders', kicker: Shoulders, category: '72% 46%', text: 'Heart-opening poses counter hunched posture, widen the chest and make every breath feel fuller.'}
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-focus-seated-20af621d.webp', alt: 'Woman seated cross-legged on a mat in the dunes, facing the sea with her back to the camera'}
+              - {fields: {title: 'Lengthen Your Spine', kicker: Spine, category: '57% 66%', text: 'Seated twists and folds create space between the vertebrae, easing lower back pain and improving mobility.'}}
+      - section: schedule
+        key: schedule
+        as:
+          collections:
+            webcon_items: &days
+              - fields: {title: Monday, kicker: Mon}
+                collections:
+                  facts:
+                    - {fields: {label: '06:30 am', value: 'Sunrise Vinyasa', detail: "Arjun Mehta\n60 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '09:30 am', value: 'Hatha Foundations', detail: "Maya Collins\n75 min\nBeginner", link: '{{page:contact}}'}}
+                    - {fields: {label: '12:15 pm', value: 'Lunchtime Breathwork', detail: "Sofia Lindqvist\n45 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '18:30 pm', value: 'Yin & Restore', detail: "Walter Greene\n60 min", link: '{{page:contact}}'}}
+              - fields: {title: Tuesday, kicker: Tue}
+                collections:
+                  facts:
+                    - {fields: {label: '07:00 am', value: 'Power & Balance', detail: "Arjun Mehta\n60 min\nIntermediate", link: '{{page:contact}}'}}
+                    - {fields: {label: '10:00 am', value: 'Prenatal Care', detail: "Maya Collins\n50 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '19:00 pm', value: 'Vinyasa Flow', detail: "Arjun Mehta\n60 min", link: '{{page:contact}}'}}
+              - fields: {title: Wednesday, kicker: Wed}
+                collections:
+                  facts:
+                    - {fields: {label: '06:30 am', value: 'Sunrise Vinyasa', detail: "Arjun Mehta\n60 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '12:15 pm', value: 'Lunchtime Breathwork', detail: "Sofia Lindqvist\n45 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '17:30 pm', value: 'Hatha Foundations', detail: "Maya Collins\n75 min\nBeginner", link: '{{page:contact}}'}}
+                    - {fields: {label: '19:30 pm', value: 'Yin & Restore', detail: "Walter Greene\n60 min", link: '{{page:contact}}'}}
+              - fields: {title: Thursday, kicker: Thu}
+                collections:
+                  facts:
+                    - {fields: {label: '07:00 am', value: 'Hatha Foundations', detail: "Maya Collins\n75 min\nBeginner", link: '{{page:contact}}'}}
+                    - {fields: {label: '10:00 am', value: 'Prenatal Care', detail: "Maya Collins\n50 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '18:30 pm', value: 'Power & Balance', detail: "Arjun Mehta\n60 min\nIntermediate", link: '{{page:contact}}'}}
+              - fields: {title: Friday, kicker: Fri}
+                collections:
+                  facts:
+                    - {fields: {label: '06:30 am', value: 'Sunrise Vinyasa', detail: "Arjun Mehta\n60 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '12:15 pm', value: 'Lunchtime Breathwork', detail: "Sofia Lindqvist\n45 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '18:00 pm', value: 'Candlelit Yin', detail: "Walter Greene\n75 min", link: '{{page:contact}}'}}
+              - fields: {title: Saturday, kicker: Sat}
+                collections:
+                  facts:
+                    - {fields: {label: '08:00 am', value: 'Vinyasa Flow', detail: "Arjun Mehta\n60 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '10:00 am', value: 'Beginner Series', detail: "Maya Collins\n75 min\nBeginner", link: '{{page:contact}}'}}
+                    - {fields: {label: '16:00 pm', value: 'Sound & Stillness', detail: "Sofia Lindqvist\n60 min", link: '{{page:contact}}'}}
+              - fields: {title: Sunday, kicker: Sun}
+                collections:
+                  facts:
+                    - {fields: {label: '09:00 am', value: 'Slow Sunday Flow', detail: "Walter Greene\n75 min", link: '{{page:contact}}'}}
+                    - {fields: {label: '11:30 am', value: 'Breath & Meditation', detail: "Sofia Lindqvist\n45 min", link: '{{page:contact}}'}}
+      - coaches
+      - visit
+      - pricing
+      - section: stories
+        key: stories
+        as:
+          collections:
+            webcon_items:
+              - fields: {text: 'Years at a desk left my shoulders locked tight. Six weeks of evening classes and I finally sleep without waking up stiff. The coaches notice every small detail.', title: 'Priya Nair', accent: 'Product Designer'}
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-01-d19ef230.webp', alt: 'Woman balancing in tree pose on a mat in a softly lit room'}
+              - fields: {text: 'I came for the stretching and stayed for the breathwork. My anxiety is quieter now, and I have tools I actually use on the hard days.', title: 'Daniel Brooks', accent: 'Nurse Practitioner'}
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-02-ce0eeab1.webp', alt: 'Students leaning into a side stretch during a busy studio class'}
+              - fields: {text: 'As a runner I was always nursing an injury. The mobility sessions rebuilt my hips and I just finished my first half marathon without pain.', title: 'Elena Ruiz', accent: 'Marathon Runner'}
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-story-03-43cb224f.webp', alt: 'Silhouette of a runner against a golden sunrise'}
+      - gallery
+      - retreats
+      - faq
+      - journal
+      - newsletter
+      - get-started
+    children:
+      - key: classes
+        title: Classes
+        slug: /classes
+        description: 'Six yoga classes at Yoga Fitness, from gentle Hatha and Yin to Vinyasa and Power, how to choose your first one and the full weekly timetable.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              header: 'Six|*Styles*'
+              lead: 'From slow, supported holds to strong standing work. Every class lists its pace and length, and every coach offers an easier and a stronger option for each pose.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-classes-38451240.webp', alt: 'Rolled-out mats, cork blocks and folded blankets in a sunlit wooden studio before class'}
+            collections:
+              webcon_facts:
+                - {fields: {label: 'Classes a week', value: '22'}}
+                - {fields: {label: 'Length', value: '45 to 75 min'}}
+                - {fields: {label: 'Mats and props', value: 'Provided'}}
+          - {section: classes, key: classes, frame_class: default, as: {fields: {cta_link: '{{page:classes}}#schedule'}}}
+          - key: choose
+            ctype: textmedia
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              header: 'Which Class Is Right for You?'
+              subheader: 'Start from how you feel today, not from how flexible you are. If you are unsure, any coach will happily suggest a place to begin.'
+              bodytext: '<ul><li><strong>New to yoga</strong> Hatha Foundations moves slowly and names every pose. Come twice before you try anything faster.</li><li><strong>Stiff from a desk</strong> Yin &amp; Restore holds each shape for a few minutes, long enough for hips and shoulders to let go.</li><li><strong>Looking for a workout</strong> Vinyasa Flow and Power &amp; Balance build heat and strength, and both keep a resting option in every sequence.</li><li><strong>Busy or anxious</strong> Breathwork Lab is forty-five minutes of guided breathing you can repeat at home, on the train or before a meeting.</li><li><strong>Expecting</strong> Prenatal Care is planned around each trimester. Tell your coach how far along you are when you arrive.</li><li><strong>Coming back after a break</strong> Start one level gentler than before and build up over a few weeks; your coach will tell you when.</li></ul>'
+          - section: schedule
+            key: schedule
+            as:
+              collections:
+                webcon_items: *days
+          - {section: studio-cta, key: next, as: {fields: {cta_link: '{{page:pricing}}'}}}
+      - key: schedule-link
+        title: Schedule
+        slug: /schedule
+        doktype: 3
+        fields: {link: '{{page:home}}#schedule'}
+        content: []
+      - key: coaches
+        uid: 7093
+        title: Coaches
+        slug: /coaches
+        description: 'Meet the four coaches of Yoga Fitness, their specialities and training, and book a private session with one of them.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              header: 'Meet the|*Coaches*'
+              lead: 'Four teachers, four specialities and one way of teaching: small cues, honest options and time to rest. Each of them also takes private sessions.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-coaches-03c6979e.webp', alt: 'A coach kneels beside a student in a seated forward fold and steadies her lower back'}
+            collections:
+              webcon_facts:
+                - {fields: {label: 'Hours on the mat', value: '6,000+'}}
+                - {fields: {label: 'Private sessions', value: '60 minutes'}}
+                - {fields: {label: 'Languages', value: 'English, Swedish, Hindi'}}
+          - key: team
+            ctype: webcon_templates_team
+            layout: 14
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: 'Who You Will Practice With'
+              lead: 'Every coach teaches at least four classes a week, so you will see the same faces often. Choose by speciality, or simply by the time that suits you.'
+            collections:
+              webcon_items:
+                - fields: {title: 'Maya Collins', accent: 'Prenatal & Hatha', kicker: '500-hour teacher training · Prenatal certified', text: 'Maya found yoga while recovering from a running injury and never went back to the track. She teaches Hatha Foundations and Prenatal Care, and is the coach most beginners meet first.'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-maya-cbbfb103.webp', alt: 'Maya Collins in a gentle seated twist on a mat on a seaside deck'}]}
+                  collections: {links: [{fields: {label: 'Maya on Instagram', value: Instagram, link: 'https://www.instagram.com/'}}, {fields: {label: 'Maya on YouTube', value: YouTube, link: 'https://www.youtube.com/'}}]}
+                - fields: {title: 'Arjun Mehta', accent: 'Power & Vinyasa', kicker: '500-hour teacher training · Mobility coach', text: 'Arjun taught dance for ten years before he found Vinyasa. His classes are strong and quick, yet he spends as long on landing a pose safely as on getting into it.'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-02-3c55ed91.webp', alt: 'Arjun Mehta balancing in crow pose on a sandy beach'}]}
+                  collections: {links: [{fields: {label: 'Arjun on Instagram', value: Instagram, link: 'https://www.instagram.com/'}}, {fields: {label: 'Arjun on YouTube', value: YouTube, link: 'https://www.youtube.com/'}}]}
+                - fields: {title: 'Sofia Lindqvist', accent: 'Meditation & Breathwork', kicker: 'Breathwork facilitator · Meditation teacher', text: 'Sofia trained as a nurse in Gothenburg before she taught breathing for a living. She leads Breathwork Lab, the Saturday sound session and the studio''s workshops on sleep.'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-sofia-84ef5349.webp', alt: 'Sofia Lindqvist meditating cross-legged with eyes closed in a sunlit studio'}]}
+                  collections: {links: [{fields: {label: 'Sofia on Instagram', value: Instagram, link: 'https://www.instagram.com/'}}, {fields: {label: 'Sofia on YouTube', value: YouTube, link: 'https://www.youtube.com/'}}]}
+                - fields: {title: 'Walter Greene', accent: 'Yin & Restorative', kicker: 'Yin and restorative specialist', text: 'Walter came to the mat in his fifties, after a back injury. He teaches the slow end of the timetable: Yin & Restore, Candlelit Yin on Friday evenings and Slow Sunday Flow.'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-04-b32c6d7f.webp', alt: 'Walter Greene meditating on a red rock ledge above a canyon'}]}
+                  collections: {links: [{fields: {label: 'Walter on Instagram', value: Instagram, link: 'https://www.instagram.com/'}}, {fields: {label: 'Walter on YouTube', value: YouTube, link: 'https://www.youtube.com/'}}]}
+          - key: private
+            ctype: textmedia
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              header: 'Private Sessions'
+              subheader: 'One hour with one coach, built around what you want to work on: a first introduction, an old injury, a goal, or simply a practice you can keep up at home.'
+              bodytext: '<ul><li><strong>Before the first session</strong> A short call about your body, your week and what you would like to change.</li><li><strong>In the studio or online</strong> Meet in our quiet back room, or practice at home with your coach on video.</li><li><strong>A plan to take home</strong> Every session ends with a short sequence written down for you to repeat on your own.</li><li><strong>Included in Private</strong> The Private membership covers four sessions a month; members of other plans book single sessions at the front desk.</li></ul>'
+          - key: next
+            ctype: webcon_templates_cta
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: 'Find Your Coach'
+              lead: 'Tell us what you would like to work on and we will suggest the coach and the time that suit you best.'
+              cta_label: 'Book a Private Session'
+              cta_link: '{{page:contact}}#topic=Private%20sessions'
+              secondary_label: 'See the Timetable'
+              secondary_link: '{{page:classes}}#schedule'
+      - key: pricing
+        uid: 7094
+        title: Memberships
+        navTitle: Pricing
+        slug: /pricing
+        description: 'Yoga Fitness memberships: Essentials, Unlimited and Private, monthly or yearly, what every plan includes and answers to common membership questions.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              header: 'Simple|*Pricing*'
+              lead: 'Your first class is free. After that, choose the rhythm that suits your week; you can switch plans at the end of any month and take a break when you travel.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-memberships-17df81c6.webp', alt: 'Rolled mats, cork blocks, straps and bolsters stacked on low wooden shelves in afternoon sun'}
+            collections:
+              webcon_facts:
+                - {fields: {label: 'First class', value: 'Free'}}
+                - {fields: {label: 'Joining fee', value: 'None'}}
+                - {fields: {label: 'Yearly billing', value: 'Save 15%'}}
+          - {section: pricing, key: pricing, frame_class: default}
+          - key: included
+            ctype: textmedia
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              header: 'In Every Membership'
+              subheader: 'Whichever plan you choose, these come with it from the first day.'
+              bodytext: '<ul><li><strong>Leave your gear at home</strong> Every prop you need is in the studio, laundered and laid out before each class.</li><li><strong>A coach who knows your name</strong> Your coach checks in on injuries and goals every few weeks, not only on your first day.</li><li><strong>Book from your phone</strong> Reserve, move or cancel a class in your account. Essentials books seven days ahead, Unlimited fourteen.</li><li><strong>No contract</strong> Pay monthly, or yearly and save 15%. Change plans at the end of any month.</li></ul>'
+          - key: questions
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: 'Membership Questions'
+              lead: 'Plans, passes and billing in plain words. Anything else, the front desk answers within one working day.'
+              cta_label: 'Ask Us Anything'
+              cta_link: '{{page:contact}}#topic=Memberships'
+            collections:
+              webcon_items:
+                - {fields: {title: 'Can I try a class before I choose a plan?', content: '<p>Yes. Your first class is free, whichever style you pick. Book it from the timetable and decide on a plan afterwards, or not at all.</p>'}}
+                - {fields: {title: 'How does yearly billing work?', content: '<p>You pay for twelve months at once and save 15% compared with paying monthly. The yearly price shown on each plan is what that works out to per month.</p>'}}
+                - {fields: {title: 'Can I change my plan later?', content: '<p>Move up or down at the end of any month from your account. Moving up mid-month works too; we charge only the difference.</p>'}}
+                - {fields: {title: 'Can I bring a friend?', content: '<p>Unlimited members get two guest passes every month. Your friend can join any class that still has space.</p>'}}
+                - {fields: {title: 'Is there a student or senior rate?', content: '<p>Students and anyone over 65 pay 20% less on Essentials and Unlimited. Show a valid card at the front desk on your first visit.</p>'}}
+          - key: next
+            ctype: webcon_templates_cta
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: 'Not Sure Which Plan?'
+              lead: 'Start with a free class and talk to your coach afterwards. Most people know within a week which rhythm suits them.'
+              cta_label: 'Claim Your Free Class'
+              cta_link: '{{page:contact}}#topic=A%20free%20trial%20class'
+              secondary_label: 'Contact the Studio'
+              secondary_link: '{{page:contact}}'
+      - key: retreats
+        title: 'Retreats & Workshops'
+        navTitle: Retreats
+        slug: /retreats
+        description: 'Small-group yoga retreats and workshops by Yoga Fitness: dates, what every retreat includes and answers before you book.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              header: 'Step|*Away*'
+              lead: 'Groups of twelve at most, led by our senior coaches, with the mats, meals and quiet mornings taken care of. Members hear about new dates first.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-retreats-9f426665.webp', alt: 'Yoga mats laid out on a timber deck above the sea at sunrise'}
+            collections:
+              webcon_facts:
+                - {fields: {label: 'Group size', value: 'Up to 12'}}
+                - {fields: {label: 'Next date', value: '14 Nov 2026'}}
+                - {fields: {label: 'Booking', value: 'Members first'}}
+          - retreats
+          - key: included
+            ctype: textmedia
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              header: 'What a Retreat Includes'
+              subheader: 'Weekend and mountain retreats include everything below; you only arrange your own journey. Workshops take place at the studio.'
+              bodytext: '<ul><li><strong>Two practices a day</strong> A morning flow before breakfast and a slow evening session, with free time in between.</li><li><strong>Seasonal meals</strong> Vegetarian breakfasts, lunches and dinners cooked on site, with every allergy taken into account.</li><li><strong>A quiet room</strong> Shared or single rooms close to the practice space, with linen and towels.</li><li><strong>Time for yourself</strong> Walks, journaling and long silences are part of the plan, never an extra.</li></ul>'
+          - key: questions
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: 'Before You Book'
+              lead: 'The questions guests ask us most. Write to the front desk if yours is not here.'
+              cta_label: 'Ask About Retreats'
+              cta_link: '{{page:contact}}#topic=Retreats%20%26%20workshops'
+            collections:
+              webcon_items:
+                - {fields: {title: 'Do I need yoga experience to join a retreat?', content: '<p>No. Every practice offers easier and stronger options, and our coaches plan for mixed groups. If you have come to a few classes, you are ready.</p>'}}
+                - {fields: {title: 'Can I come on my own?', content: '<p>Most guests do. Shared rooms are paired on request, and meals are taken together at one long table.</p>'}}
+                - {fields: {title: 'What happens if I need to cancel?', content: '<p>Cancel up to thirty days before and we refund everything except a $100 deposit. After that, you may pass your place on to a friend.</p>'}}
+                - {fields: {title: 'What should I pack?', content: '<p>Comfortable layers, a warm jumper for the early mornings, walking shoes and a water bottle. Mats, blocks and blankets are there for you.</p>'}}
+          - {section: newsletter, key: newsletter}
+      - key: blog
+        uid: 7095
+        route: /blog/
+        title: Journal
+        navTitle: Blog
+        slug: /blog
+        backendLayoutNextLevel: WebconYogaFitnessArticle
+        description: {select: 'meta[name="description"]', attr: content}
+        content:
+          - {section: page-blog, key: page-hero}
+          - articles
+          - {section: newsletter, key: newsletter}
+        children:
+          - key: post-consistent
+            route: /blog/building-a-consistent-yoga-practice/
+            title: {select: 'h1'}
+            slug: /blog/building-a-consistent-yoga-practice
+            description: {select: 'meta[name="description"]', attr: content}
+            abstract: {select: '.page-hero__lead'}
+            author: Maya Collins
+            fields: {lastUpdated: 1790071200, categories: '{{record:data/topic-habits}}', keywords: 'habits, beginners, routine'}
+            files:
+              media: {select: '.page-hero__bg'}
+            content:
+              - {section: body-consistent, key: body}
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: 'Keep Reading'
+                  pages: '{{pageuid:post-breathwork}},{{pageuid:post-beginner}},{{pageuid:post-morning}}'
+              - &next {section: studio-cta, key: next}
+          - key: post-breathwork
+            route: /blog/breathwork-for-your-daily-routine/
+            title: {select: 'h1'}
+            slug: /blog/breathwork-for-your-daily-routine
+            description: {select: 'meta[name="description"]', attr: content}
+            abstract: {select: '.page-hero__lead'}
+            author: Sofia Lindqvist
+            fields: {lastUpdated: 1788861600, categories: '{{record:data/topic-breathwork}}', keywords: 'breathwork, stress, routine'}
+            files:
+              media: {select: '.page-hero__bg'}
+            content:
+              - {section: body-breathwork, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, frame_class: default, fields: {header: 'Keep Reading', pages: '{{pageuid:post-consistent}},{{pageuid:post-morning}},{{pageuid:post-beginner}}'}}
+              - *next
+          - key: post-beginner
+            route: /blog/beginner-yoga-what-to-expect/
+            title: {select: 'h1'}
+            slug: /blog/beginner-yoga-what-to-expect
+            description: {select: 'meta[name="description"]', attr: content}
+            abstract: {select: '.page-hero__lead'}
+            author: Maya Collins
+            fields: {lastUpdated: 1787652000, categories: '{{record:data/topic-beginners}}', keywords: 'beginners, first class, studio'}
+            files:
+              media: {select: '.page-hero__bg'}
+            content:
+              - {section: body-beginner, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, frame_class: default, fields: {header: 'Keep Reading', pages: '{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-rest}}'}}
+              - *next
+          - key: post-rest
+            route: /blog/rest-days-and-recovery/
+            title: {select: 'h1'}
+            slug: /blog/rest-days-and-recovery
+            description: {select: 'meta[name="description"]', attr: content}
+            abstract: {select: '.page-hero__lead'}
+            author: Walter Greene
+            fields: {lastUpdated: 1786442400, categories: '{{record:data/topic-recovery}}', keywords: 'recovery, rest, restorative'}
+            files:
+              media: {select: '.page-hero__bg'}
+            content:
+              - {section: body-rest, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, frame_class: default, fields: {header: 'Keep Reading', pages: '{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-beginner}}'}}
+              - *next
+          - key: post-morning
+            route: /blog/creating-a-calmer-morning-routine/
+            title: {select: 'h1'}
+            slug: /blog/creating-a-calmer-morning-routine
+            description: {select: 'meta[name="description"]', attr: content}
+            abstract: {select: '.page-hero__lead'}
+            author: Sofia Lindqvist
+            fields: {lastUpdated: 1785232800, categories: '{{record:data/topic-lifestyle}}', keywords: 'morning, mindfulness, routine'}
+            files:
+              media: {select: '.page-hero__bg'}
+            content:
+              - {section: body-morning, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, frame_class: default, fields: {header: 'Keep Reading', pages: '{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-beginner}}'}}
+              - *next
+          - key: post-mobility
+            route: /blog/mobility-strength-and-mindful-movement/
+            title: {select: 'h1'}
+            slug: /blog/mobility-strength-and-mindful-movement
+            description: {select: 'meta[name="description"]', attr: content}
+            abstract: {select: '.page-hero__lead'}
+            author: Arjun Mehta
+            fields: {lastUpdated: 1784023200, categories: '{{record:data/topic-mobility}}', keywords: 'mobility, strength, alignment'}
+            files:
+              media: {select: '.page-hero__bg'}
+            content:
+              - {section: body-mobility, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, frame_class: default, fields: {header: 'Keep Reading', pages: '{{pageuid:post-consistent}},{{pageuid:post-breathwork}},{{pageuid:post-beginner}}'}}
+              - *next
+      - key: contact
+        uid: 7096
+        route: /contact/
+        title: Contact
+        slug: /contact
+        description: {select: 'meta[name="description"]', attr: content}
+        content:
+          - {section: page-contact, key: page-hero}
+          - contact
+          # The closing band without the contact details (they are on this page already).
+          - {section: get-started, key: closing, as: {fields: {note: null}}}
+      - key: about-link
+        uid: 7097
+        title: About
+        slug: /about
+        doktype: 3
+        navHide: true
+        fields: {link: '{{page:home}}#approach'}
+        content: []
+      - key: faq-link
+        uid: 7098
+        title: FAQ
+        slug: /faq
+        doktype: 3
+        navHide: true
+        fields: {link: '{{page:home}}#faq'}
+        content: []
+      - key: credits
+        title: 'Image credits'
+        slug: /image-credits
+        navHide: true
+        description: 'Where the photos on this site come from and under which licence.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              header: 'Image|*Credits*'
+              lead: 'The photos of the original template come from pxhere.com and are in the public domain (CC0 1.0). The coach portraits of Maya and Sofia, the member avatars and the photos of the classes, coaches, pricing, retreats and image credits pages were generated for this demo. Every person named on this site is fictional.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-credits-6e17cd1c.webp', alt: ''}
+          - key: credits
+            ctype: textmedia
+            header_layout: 100
+            generate: imageCredits
+            fields:
+              header: 'Photo credits'
+              imagecols: 4
+          # Every page ends with a next step: the studio box of the articles (free class, contact).
+          - *next
+  - key: '404'
+    uid: 7091
+    route: /404
+    title: 'Page not found'
+    slug: /404
+    navHide: true
+    backendLayout: WebconYogaFitnessError
+    content:
+      - {section: page-404, key: not-found}
+  - key: data
+    uid: 7092
+    title: Data
+    slug: /data
+    doktype: 254
+    navHide: true
+    content:
+      # Never rendered on their own: the newsletter boxes and the contact section point at them.
+      - key: newsletter-form
+        ctype: form_formframework
+        header_layout: 100
+        fields: {header: 'Yoga Fitness newsletter form'}
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/YogaFitness/newsletter.form.yaml'
+      - key: contact-form
+        ctype: form_formframework
+        header_layout: 100
+        fields: {header: 'Yoga Fitness message form'}
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/YogaFitness/contact.form.yaml'
+      # Journal topics (the article's category; its tags are the page keywords).
+      - {key: topics, table: sys_category, fields: {title: 'Journal topics', description: 'The topic of a journal article: shown on its card, in its head and as the topic list of the journal.'}}
+      - {key: topic-habits, table: sys_category, fields: {title: Habits, parent: '{{record:data/topics}}'}}
+      - {key: topic-breathwork, table: sys_category, fields: {title: Breathwork, parent: '{{record:data/topics}}'}}
+      - {key: topic-beginners, table: sys_category, fields: {title: Beginners, parent: '{{record:data/topics}}'}}
+      - {key: topic-recovery, table: sys_category, fields: {title: Recovery, parent: '{{record:data/topics}}'}}
+      - {key: topic-lifestyle, table: sys_category, fields: {title: Lifestyle, parent: '{{record:data/topics}}'}}
+      - {key: topic-mobility, table: sys_category, fields: {title: Mobility, parent: '{{record:data/topics}}'}}

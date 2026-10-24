@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Upstream's actions row (.field--full.form-actions: the dark button and the quiet note, renderingOptions.formNote); in the subscribe row only the dark button. Back/next for multi-step forms.</f:comment>
+<f:if condition="{form.renderingOptions.formLayout} == 'subscribe'">
+    <f:then>
+        <f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="btn btn--dark">{formvh:translateElementProperty(element: form, renderingOptionProperty: 'submitButtonLabel')}</f:form.button>
+    </f:then>
+    <f:else>
+        <div class="field--full form-actions">
+            <f:if condition="{form.previousEnabledPage}">
+                <f:form.button property="__currentPage" value="{form.previousEnabledPage.index}" formnovalidate="formnovalidate" class="btn btn--line">{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'previousButtonLabel')}</f:form.button>
+            </f:if>
+            <f:if condition="{form.nextEnabledPage}">
+                <f:then>
+                    <f:form.button property="__currentPage" value="{form.nextEnabledPage.index}" class="btn btn--dark">{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'nextButtonLabel')}</f:form.button>
+                </f:then>
+                <f:else>
+                    <f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="btn btn--dark">{formvh:translateElementProperty(element: form, renderingOptionProperty: 'submitButtonLabel')}</f:form.button>
+                </f:else>
+            </f:if>
+            <f:if condition="{form.renderingOptions.formNote}"><p class="form-note">{form.renderingOptions.formNote}</p></f:if>
+        </div>
+    </f:else>
+</f:if>
+</html>

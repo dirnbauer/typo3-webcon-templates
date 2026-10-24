@@ -1,0 +1,39 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's page band (.page-hero-wrap > header.page-hero): the rounded photo card every inner
+    page opens with, the header's white text sitting on its darkened top. Breadcrumbs, then the
+    title (slot "title", an h1 or the level given), the lead (argument, or slot "lead" for inline editing), the meta row (slot "meta": facts, or
+    an article's topic, date, reading time and author) and the actions (slot "actions").
+    full = the full-screen, centred band of the 404 page with its big serif eyebrow and no
+    breadcrumbs; plain = an article's long title in sentence case. Without an image the band keeps
+    upstream's warm grey.
+</f:comment>
+<f:argument name="image" type="object" optional="{true}" />
+<f:argument name="breadcrumb" type="array" optional="{true}" default="{}" />
+<f:argument name="full" type="bool" optional="{true}" default="{false}" />
+<f:argument name="plain" type="bool" optional="{true}" default="{false}" />
+<f:argument name="eyebrow" type="string" optional="{true}" default="" />
+<f:argument name="lead" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="titleId" type="string" optional="{true}" default="" />
+<f:variable name="meta"><f:slot name="meta" /></f:variable>
+<f:variable name="leadSlot"><f:slot name="lead" /></f:variable>
+<f:variable name="actions"><f:slot name="actions" /></f:variable>
+<div class="page-hero-wrap"{f:if(condition: id, then: ' id="{id -> f:format.htmlspecialchars()}"') -> f:format.raw()}>
+    <header class="page-hero{f:if(condition: full, then: ' page-hero--full')}">
+        <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2200" sizes="100vw" decorative="{true}" priority="{true}" class="page-hero__bg" /></f:if>
+        <div class="container page-hero__inner">
+            <f:if condition="{full}"><f:else><yogafitness:molecule.breadcrumbs items="{breadcrumb}" /></f:else></f:if>
+            <f:if condition="{eyebrow}"><p class="page-hero__eyebrow">{eyebrow}</p></f:if>
+            <yogafitness:atom.heading level="{level}" id="{titleId}" class="page-hero__title{f:if(condition: plain, then: ' page-hero__title--plain')}"><f:slot name="title" /></yogafitness:atom.heading>
+            <f:if condition="{lead}">
+                <f:then><p class="page-hero__lead">{lead}</p></f:then>
+                <f:else if="{leadSlot -> f:format.trim()}"><p class="page-hero__lead">{leadSlot -> f:format.raw()}</p></f:else>
+            </f:if>
+            <f:if condition="{meta -> f:format.trim()}"><div class="page-hero__meta">{meta -> f:format.raw()}</div></f:if>
+            <f:if condition="{actions -> f:format.trim()}"><div class="page-hero__actions">{actions -> f:format.raw()}</div></f:if>
+        </div>
+    </header>
+</div>
+</html>

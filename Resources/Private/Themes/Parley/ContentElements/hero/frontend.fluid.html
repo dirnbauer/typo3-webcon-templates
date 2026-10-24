@@ -1,0 +1,84 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "hero" archetype. Variants (layout):
+      15 painted  the home opening (upstream section.hero): the painted artwork in a rounded panel
+                  that opens to the full width as the page scrolls (CSS scroll-driven animation,
+                  overrides.css; static without support or with reduced motion), the h1 with a
+                  grey italic accent, the lede and one button
+      14 page     a page title (upstream header.phero: badge and h1 on the left, the lede and the
+                  stat chips (facts) on the right; with neither, the plain .blog__header)
+      150 centred a centred page title (upstream header.wdhero with a button and "Created by"
+                  chip; without them the centred .phero--center of the contact page)
+    A page title is the page's h1 whatever header_layout says (except 100 = hidden).
+</f:comment>
+<f:variable name="level" value="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" />
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Page" arguments="{data: data, level: level}" /></f:case>
+    <f:case value="150"><f:render section="Centred" arguments="{data: data, level: level}" /></f:case>
+    <f:defaultCase><f:render section="Painted" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Painted">
+<parley:layout.section class="hero" id="c{data.uid}" anchor="hero" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div class="hero__panel" id="hero-media">
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><parley:atom.picture image="{file}" maxWidth="2400" sizes="(max-width: 1200px) 148vw, 123vw" priority="{true}" decorative="{true}" class="hero__img" /></f:if></f:for>
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+            <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="hero__headline" />
+            <f:if condition="{data.lead}"><p class="hero__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></f:if>
+        </div>
+    </div>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Page">
+<f:variable name="side" value="{f:if(condition: '{data.lead} || {data.webcon_facts}', then: 1, else: 0)}" />
+<parley:layout.section tag="header" class="{f:if(condition: side, then: 'phero', else: 'blog__header')}" id="c{data.uid}" labelledby="{f:if(condition: '{level} == 100', then: '', else: 'c{data.uid}-h')}">
+    <f:if condition="{side}">
+        <f:then>
+            <div class="phero__main">
+                <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+                <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{level}" class="phero__title" />
+            </div>
+            <div class="phero__side">
+                <f:if condition="{data.lead}"><p class="phero__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+                <f:if condition="{data.webcon_facts}"><ul class="phero__stats" role="list"><f:for each="{data.webcon_facts}" as="fact"><li class="phero__stat"><strong>{fact -> f:render.text(field: 'value')}</strong> <span>{fact -> f:render.text(field: 'label')}</span></li></f:for></ul></f:if>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></f:if>
+            </div>
+        </f:then>
+        <f:else>
+            <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+            <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{level}" class="phero__title" />
+        </f:else>
+    </f:if>
+</parley:layout.section>
+<f:if condition="{data.image}"><div class="wfhero"><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><parley:atom.picture image="{file}" maxWidth="2400" sizes="(min-width: 1280px) 1240px, 96vw" /></f:if></f:for></div></f:if>
+</f:section>
+
+<f:section name="Centred">
+<f:variable name="actions" value="{f:if(condition: '{data.cta_label} || {data.note}', then: 1, else: 0)}" />
+<f:if condition="{actions}">
+    <f:then>
+        <parley:layout.section tag="header" class="wdhero" id="c{data.uid}" labelledby="{f:if(condition: '{level} == 100', then: '', else: 'c{data.uid}-h')}">
+            <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+            <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{level}" class="wdhero__title" />
+            <f:if condition="{data.lead}"><p class="wdhero__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+            <div class="wdhero__actions">
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></f:if>
+                <f:if condition="{data.note}"><p class="wdhero__by">{f:translate(key: 'workflow.by', domain: 'webcon_templates.themes.parley')}<span class="wdhero__chip"><parley:atom.logo name="Parley" decorative="{true}" /></span>{data -> f:render.text(field: 'note')}</p></f:if>
+            </div>
+        </parley:layout.section>
+    </f:then>
+    <f:else>
+        <parley:layout.section tag="header" class="phero phero--center" id="c{data.uid}" labelledby="{f:if(condition: '{level} == 100', then: '', else: 'c{data.uid}-h')}">
+            <div class="phero__main">
+                <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+                <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{level}" class="phero__title ts-display" />
+            </div>
+            <f:if condition="{data.lead}"><div class="phero__side"><p class="phero__lede">{data -> f:render.text(field: 'lead')}</p></div></f:if>
+        </parley:layout.section>
+    </f:else>
+</f:if>
+</f:section>
+</html>

@@ -1,0 +1,24 @@
+# "Template: Ocra" — the ceramics studio one-pager with shop and workshops (formgong/ocra-template
+# v1.0.0, MIT), rebuilt on the shared archetypes (Architecture.md §2, §5, §11). Paths, menus, robots
+# and core content rendering come from the base set; this set names the theme, its brand defaults,
+# its form markup, its backend layouts and the content elements editors may use here.
+# The EXT:form folder Resources/Private/Forms/Ocra/ is registered by the EXT:form set
+# Configuration/Form/TemplateOcra/config.yaml (auto-discovered, not a site set).
+name: webconsulting/webcon-templates-ocra
+label: 'Template: Ocra'
+dependencies:
+  - webconsulting/webcon-templates
+  # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
+  # nine archetypes Ocra skins, plus the child records. Listing them hides every other Content
+  # Block (Desiderio, Astryx …) from this site's wizard and record forms.
+  - webcon-templates/hero
+  - webcon-templates/marquee
+  - webcon-templates/cards
+  - webcon-templates/statement
+  - webcon-templates/contact
+  - webcon-templates/cta
+  - webcon-templates/pricing
+  - webcon-templates/posts
+  - webcon-templates/faq
+  - webcon-templates/item
+  - webcon-templates/fact

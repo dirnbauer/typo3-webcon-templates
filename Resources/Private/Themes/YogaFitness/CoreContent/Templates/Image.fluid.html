@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Images in upstream's rounded photo boxes (.gallery figures), up to three in a row, captions as glass tags.</f:comment>
+<yogafitness:layout.section class="section section--image" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <f:render partial="Header" arguments="{record: record}" />
+    <f:if condition="{record.image}">
+        <div class="images">
+            <f:for each="{record.image}" as="file"><figure><yogafitness:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 980px) 30vw, 92vw" /><f:if condition="{file.description}"><figcaption class="tag tag--glass">{file.description}</figcaption></f:if></figure></f:for>
+        </div>
+    </f:if>
+</yogafitness:layout.section>
+</html>

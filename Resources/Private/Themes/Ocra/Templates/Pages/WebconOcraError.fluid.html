@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconOcraError: the 404 page. The oversized "404" borrows the wordmark (the citrus slice is the zero) and is decoration; the content carries the h1 and the reason; the two pills under it are the way back (the ink one to the shop, navigation.ctaPage; the sand one to the studio, the home page).</f:comment>
+<f:layout name="Ocra" />
+<f:section name="Main">
+    <div class="err">
+        <p class="word err-code" aria-hidden="true"><span class="ch">4</span><ocra:atom.slice class="ch" /><span class="ch">4</span></p>
+        <div class="err-body">
+            <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+            <f:render.contentArea contentArea="{content.main}" />
+            <f:variable name="shopUid" value="{site.settings.all.webconTemplates.navigation.ctaPage}" />
+            <div class="err-actions">
+                <f:if condition="{shopUid}"><ocra:atom.pill href="{f:uri.page(pageUid: shopUid)}">{f:translate(key: 'error.shop', domain: 'webcon_templates.themes.ocra')}</ocra:atom.pill></f:if>
+                <ocra:atom.pill href="{f:uri.page(pageUid: site.rootPageId)}" class="pill--sand">{f:translate(key: 'error.home', domain: 'webcon_templates.themes.ocra')}</ocra:atom.pill>
+            </div>
+        </div>
+    </div>
+</f:section>
+</html>

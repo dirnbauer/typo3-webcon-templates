@@ -1,0 +1,14 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow's pill button (upstream a.btn): variant "berry" (filled) or "ghost" (outlined, on the
+    hero photo); arrow adds the trailing → that slides on hover. The default slot is the label;
+    class adds classes, attributes adds data-* / aria-* (keys written by templates, values
+    escaped).
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="variant" type="string" optional="{true}" default="berry" />
+<f:argument name="arrow" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+<a class="btn {variant}{f:if(condition: class, then: ' {class}')}" href="{href}"<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>><f:slot /><f:if condition="{arrow}"> <fernlow:atom.icon name="arrow" class="arr" size="20" /></f:if></a>
+</html>

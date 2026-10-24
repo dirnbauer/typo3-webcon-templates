@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley wrapper of the core content elements (lib.contentElement .30; the template variable is
+    {record}): a section in the column of the page (inside a blog post it is part of the article
+    text, .article__body styles it), toned like the archetype skins through frame_class.
+</f:comment>
+<parley:layout.section class="pcore pcore--{record.recordType}" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <f:render section="Header" optional="true"><f:render partial="Header" arguments="{record: record}" /></f:render>
+    <f:render section="Main" optional="true" />
+</parley:layout.section>
+</html>

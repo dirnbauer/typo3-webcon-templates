@@ -1,0 +1,19 @@
+<html xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A record's headline in upstream's type classes (class: type-hero, type-h1, type-h2, type-h3).
+    Editors may type *word* (accent) and | (line break) in plain header fields (contract §4); the
+    Atelier Kō scale carries emphasis by size, so an accent renders as a plain em without colour.
+    level is the record's header_layout (100 = hidden, nothing rendered). In the Visual Editor the
+    raw field stays editable (f:editMode).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="field" type="string" optional="{true}" default="header" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<f:variable name="text" value="{record.{field}}" />
+<f:if condition="{text}">
+<atelierko:atom.heading level="{level}" id="{id}" class="{class}" reveal="{reveal}"><f:editMode><f:then>{record -> f:render.text(field: field)}</f:then><f:else>{text -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></atelierko:atom.heading>
+</f:if>
+</html>

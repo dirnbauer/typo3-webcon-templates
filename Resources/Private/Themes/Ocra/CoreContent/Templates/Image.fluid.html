@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Images as rounded square tiles in a grid with muted captions under them (as many columns as images, up to four; three a row for more), the header as in the text box. On phones three or more images become a sideways scroll-snap track (a labelled, focusable region), so no tile stands alone on a row.</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:render partial="Header" arguments="{record: record}" />
+    <f:if condition="{record.image}">
+        <f:variable name="count" value="{record.image -> f:count()}" />
+        <f:variable name="regionAttributes"><f:if condition="{count} > 2"> tabindex="0" aria-label="{f:translate(key: 'shop.track', domain: 'webcon_templates.themes.ocra', arguments: {title: '{record.header -> tpl:format.plain()}'}) -> f:format.htmlspecialchars()}"</f:if></f:variable>
+        <ul class="pg-thumbs pg-thumbs--large pg-thumbs--n{f:if(condition: '{count} > 4', then: 3, else: count)}{f:if(condition: '{count} > 2', then: ' pg-thumbs--track')}" role="list"{regionAttributes -> f:format.raw()}><f:for each="{record.image}" as="file"><li><figure data-tpl-reveal><div class="pg-thumb"><ocra:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 1001px) 32vw, (min-width: 761px) 46vw, 72vw" /></div><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></li></f:for></ul>
+    </f:if>
+</f:section>
+</html>

@@ -49,6 +49,30 @@
         <target>Bild</target>
       </segment>
     </unit>
+    <unit id="images.label">
+      <segment state="final">
+        <source>Images</source>
+        <target>Bilder</target>
+      </segment>
+    </unit>
+    <unit id="images.description">
+      <segment state="final">
+        <source>Small pictures beside the call to action, e.g. the faces of people who already signed up.</source>
+        <target>Kleine Bilder neben dem Handlungsaufruf, z. B. die Gesichter von Menschen, die sich schon angemeldet haben.</target>
+      </segment>
+    </unit>
+    <unit id="note.label">
+      <segment state="final">
+        <source>Note</source>
+        <target>Notiz</target>
+      </segment>
+    </unit>
+    <unit id="note.description">
+      <segment state="final">
+        <source>A short line beside the pictures, e.g. "Join 3000+ others".</source>
+        <target>Eine kurze Zeile neben den Bildern, z. B. „Schon über 3000 dabei“.</target>
+      </segment>
+    </unit>
     <unit id="palettes.cta_actions.label">
       <segment state="final">
         <source>Buttons</source>

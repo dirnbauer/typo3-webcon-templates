@@ -1,0 +1,168 @@
+# ---------------------------------------------------------------------------
+# Template: Quell — page TSconfig (Architecture.md §5, AddingATemplate.md step 9).
+# ---------------------------------------------------------------------------
+
+@import 'EXT:webcon_templates/Configuration/BackendLayouts/Quell/*.tsconfig'
+
+TCEFORM.tt_content {
+  # 1. Undo the global leak guard for exactly the ten archetypes Quell skins …
+  CType.removeItems := removeFromList(webcon_templates_hero, webcon_templates_statement, webcon_templates_split, webcon_templates_itemlist, webcon_templates_testimonials, webcon_templates_banner, webcon_templates_facts, webcon_templates_contact, webcon_templates_gallery, webcon_templates_posts)
+  # 2. … and offer nothing else but the six core types.
+  CType.keepItems = webcon_templates_hero, webcon_templates_statement, webcon_templates_split, webcon_templates_itemlist, webcon_templates_testimonials, webcon_templates_banner, webcon_templates_facts, webcon_templates_contact, webcon_templates_gallery, webcon_templates_posts, text, textmedia, image, header, form_formframework, shortcut
+
+  # Quell's names for them.
+  CType.altLabels {
+    webcon_templates_hero = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.hero
+    webcon_templates_statement = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.statement
+    webcon_templates_split = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.split
+    webcon_templates_itemlist = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.itemlist
+    webcon_templates_testimonials = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.testimonials
+    webcon_templates_banner = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.banner
+    webcon_templates_facts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.facts
+    webcon_templates_contact = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.contact
+    webcon_templates_gallery = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.gallery
+    webcon_templates_posts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.posts
+  }
+
+  # 3. Variants (core layout): the base set keeps only 0; add exactly the ints Quell's skins handle.
+  layout.types.webcon_templates_hero.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.hero.12
+  layout.types.webcon_templates_hero.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.hero.14
+  layout.types.webcon_templates_statement.addItems.13 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.statement.13
+  layout.types.webcon_templates_statement.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.statement.14
+  layout.types.webcon_templates_split.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.split.10
+  layout.types.webcon_templates_split.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.split.12
+  layout.types.webcon_templates_itemlist.addItems.13 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.itemlist.13
+  layout.types.webcon_templates_itemlist.addItems.120 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.itemlist.120
+  layout.types.webcon_templates_testimonials.addItems.13 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.testimonials.13
+  layout.types.webcon_templates_banner.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.banner.12
+  layout.types.webcon_templates_facts.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.facts.11
+  layout.types.webcon_templates_contact.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.contact.12
+  layout.types.webcon_templates_gallery.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.gallery.10
+  layout.types.webcon_templates_posts.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.posts.12
+  layout.types.webcon_templates_posts.addItems.16 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:variant.posts.16
+
+  # 4. Tones (core frame_class) in Quell's colours: night (the page), slate, paper, sage.
+  frame_class.types.webcon_templates_hero.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_statement.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_split.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_itemlist.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_testimonials.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_banner.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_facts.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_contact.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_gallery.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.webcon_templates_posts.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.text.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.textmedia.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.image.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.header.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.shortcut.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+  frame_class.types.form_formframework.altLabels {
+    default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.default
+    tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-muted
+    tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-inverse
+    tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:tone.tone-accent
+  }
+}
+
+# The form element offers exactly Quell's definitions: undo the global form guard
+# (Configuration/page.tsconfig) for them and keep nothing else (other extensions' demo forms).
+TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
+  settings\.persistenceIdentifier.removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/Quell/project.form.yaml)
+  settings\.persistenceIdentifier.keepItems = EXT:webcon_templates/Resources/Private/Forms/Quell/project.form.yaml
+}
+
+# The enquiry section's "Form" field opens the record browser in the data folder, where the
+# site's Form element lives (Content Blocks cannot narrow the shared records field to tt_content
+# per type; the skin renders only a Form element and becomes a closing band otherwise).
+TCEFORM.tt_content.records.types.webcon_templates_contact.config.elementBrowserEntryPoints._default = 7022
+
+# The new content element wizard: one "Quell" group with the template's own names.
+mod.wizards.newContentElement.wizardItems.webcon_templates {
+  header = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:wizard.group
+  elements.webcon_templates_hero.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.hero
+  elements.webcon_templates_statement.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.statement
+  elements.webcon_templates_split.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.split
+  elements.webcon_templates_itemlist.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.itemlist
+  elements.webcon_templates_testimonials.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.testimonials
+  elements.webcon_templates_banner.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.banner
+  elements.webcon_templates_facts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.facts
+  elements.webcon_templates_contact.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.contact
+  elements.webcon_templates_gallery.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.gallery
+  elements.webcon_templates_posts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf:ctype.posts
+}

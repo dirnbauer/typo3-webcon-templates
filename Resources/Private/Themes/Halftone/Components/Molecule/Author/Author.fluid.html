@@ -1,0 +1,21 @@
+<f:comment>
+    A contributor (upstream Author.astro): portrait beside name, role and bio. item is a team item
+    record (title = name, accent = role, text = bio, image = portrait, links = profiles). role is
+    passed in, never defaulted: the masthead already prints the title beside and gives only the
+    qualifier ("Power"). links off down the masthead, where Contact is the page's one address list.
+</f:comment>
+<f:argument name="item" type="object" />
+<f:argument name="role" type="string" optional="{true}" default="" />
+<f:argument name="links" type="bool" optional="{true}" default="{true}" />
+<div class="flex gap-4">
+    <f:for each="{item.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:image image="{file}" width="128c" height="128c" class="size-14 shrink-0 object-cover sm:size-16" alt="" title="" loading="lazy" decoding="async" /></f:if></f:for>
+    <div class="min-w-0">
+        <p class="font-ui text-sm font-bold">{item -> f:render.text(field: 'title')}<f:if condition="{role}"><span class="text-muted font-normal"> · {role}</span></f:if></p>
+        <f:if condition="{item.text}"><p class="mt-1 max-w-[56ch] text-sm leading-relaxed">{item -> f:render.text(field: 'text')}</p></f:if>
+        <f:if condition="{links} && {item.links}">
+            <ul class="text-muted mt-2 flex flex-wrap gap-x-4 font-mono text-[0.625rem] uppercase">
+                <f:for each="{item.links}" as="profile"><f:if condition="{profile.link.url}"><li><f:link.typolink parameter="{profile.link}" class="hover:text-primary">{profile.label}</f:link.typolink></li></f:if></f:for>
+            </ul>
+        </f:if>
+    </div>
+</div>

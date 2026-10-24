@@ -1,0 +1,33 @@
+# Brand defaults of the fictional product (contract §2: fictional names, @example.com, the invented
+# street of the upstream template). Editors may change them in the site settings; content text
+# lives in the database.
+webconTemplates:
+  theme:
+    name: Parley
+    slug: parley
+  # boot.js modules (Documentation/Developer/JavaScript.md): tabs (delegation screens, how it
+  # works), toggle (monthly / annual prices), Parley/nav (burger, header hide on scroll, blur over
+  # the hero), Parley/cards (the "Why Parley" card that opens stays open, as upstream).
+  jsModules: 'tabs toggle Parley/nav Parley/cards'
+  brand:
+    name: Parley
+    tagline: 'The AI agent that works with you'
+    description: 'Your AI partner for email, calendar, research, and everything in between. Built for people who want to do their best work.'
+    email: hello@example.com
+    address: "100 Example Street, Suite 200\nSan Francisco, CA, United States"
+    founded: '2026'
+  social:
+    x: 'https://x.com'
+    linkedin: 'https://www.linkedin.com'
+  navigation:
+    # Spare uids of the Parley block (Resources/Private/Data/Sites/parley.json): 7053 Workflows,
+    # 7054 Pricing, 7055 Contact, 7056 Blog, 7057 Waitlist, 7058 Terms, 7059 Image credits.
+    # The Legal column (terms, image credits) is set in setup.typoscript.
+    ctaPage: 7054
+    footerPages: '7054,7056,7055,7057'
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Parley/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Parley/Form/Partials/'
+  translation:
+    translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf'

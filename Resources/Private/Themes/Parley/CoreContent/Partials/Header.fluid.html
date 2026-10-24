@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Header of a core element: an h1 in the page-title size (header_layout 1), else Parley's .h2; the subheader as the lede beside it.</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <header class="pcore__head">
+        <parley:molecule.headline record="{record}" id="c{record.uid}-h" level="{record.header_layout}" class="{f:if(condition: '{record.header_layout} == 1', then: 'phero__title', else: 'h2')}" />
+        <f:if condition="{record.subheader}"><p class="pcore__lede">{record -> f:render.text(field: 'subheader')}</p></f:if>
+    </header>
+</f:if>
+</html>

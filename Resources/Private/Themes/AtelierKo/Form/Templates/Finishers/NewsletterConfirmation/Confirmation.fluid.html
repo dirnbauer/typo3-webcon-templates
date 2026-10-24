@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The newsletter band's confirmation (upstream's mono walnut status line under the button):
+    "You are on the list." and the finisher's message, escaped. Nothing was stored.
+</f:comment>
+<div class="ak-thanks" id="{form.identifier}">
+    <p class="mono text-[0.6875rem] uppercase tracking-[0.05em] text-accent" role="status">{f:translate(key: 'form.newsletterThanks', domain: 'webcon_templates.themes.atelier_ko')}</p>
+    <p class="type-body mt-3 text-[0.9375rem]">{message}</p>
+</div>
+</html>

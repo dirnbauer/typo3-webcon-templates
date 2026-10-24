@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow wrapper of the core content elements (lib.contentElement .30; the template variable is
+    {record}): a paper sheet in the rhythm of the one-pager's sections (label and statement in the
+    four-column grid, the content under the statement), toned through frame_class like the
+    archetype skins (tone-muted sun, tone-inverse fern, tone-accent berry).
+</f:comment>
+<fernlow:layout.sheet class="txt sheet txt--{record.recordType}" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <f:render section="Header" optional="true"><f:render partial="Header" arguments="{record: record}" /></f:render>
+    <f:render section="Main" optional="true" />
+</fernlow:layout.sheet>
+</html>

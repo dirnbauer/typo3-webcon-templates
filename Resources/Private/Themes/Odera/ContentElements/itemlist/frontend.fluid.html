@@ -8,6 +8,8 @@
     stays on the page when the page has the booking form. From 1024 px with motion the rows pin
     into upstream's photo track (Odera/motion): the counter, the index (each entry's kicker, else
     its title) and the CTA appear over it. Without that the rows stack and the CTA closes the list.
+    An entry's own link (link, link_label) leads to the treatment's page, as a quiet arrow link under
+    the booking links (beyond upstream's one-pager).
 </f:comment>
 <f:variable name="total" value="{data.webcon_items -> f:count()}" />
 <odera:layout.section class="tx" tone="{data.frame_class}" id="c{data.uid}" anchor="treatments" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
@@ -31,6 +33,7 @@
                                     </f:then><f:else><li><span>{link -> f:render.text(field: 'label')}</span></li></f:else></f:if></f:for>
                                 </ul>
                             </f:if>
+                            <f:if condition="{item.link.url}"><p class="tx-more"><a href="{f:uri.typolink(parameter: item.link)}"><f:if condition="{item.link_label}"><f:then>{item -> f:render.text(field: 'link_label')}</f:then><f:else>{f:translate(key: 'treatments.more', domain: 'webcon_templates.themes.odera')}</f:else></f:if><odera:atom.icon name="arrow" /></a></p></f:if>
                         </div>
                     </article>
                 </f:for>

@@ -1,0 +1,51 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "hero" archetype. Variants (layout):
+    12 wordmark = the one-pager's opening (upstream section.hero#top): the full-bleed photo stays
+       (sticky stage) while the intro panel rises over it; the name is split into two giant words
+       (badge "Mara|Quell", aria-hidden) in the top left and bottom right corners, the header is
+       the screen-reader h1, the caption the small "© 2026". With motion the two words slide
+       apart and the photo settles as the page scrolls (CSS scroll-driven, overrides.css). The
+       intro: the lead as a large paragraph and the note beside three captioned photos (images).
+    14 page = the title band of the inner pages (Organism/PageHead), the page's h1 whatever
+       header_layout says (except 100 = hidden).
+    Any other value renders the wordmark opening.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Page" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Wordmark" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Wordmark">
+<quell:layout.section class="hero" tone="{data.frame_class}" id="c{data.uid}" anchor="top" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}" label="{data.badge_text}">
+    <div class="stage">
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><quell:atom.picture image="{file}" maxWidth="2400" sizes="100vw" decorative="{true}" priority="{true}" /></f:if></f:for>
+        <f:if condition="{data.badge_text}"><f:for each="{data.badge_text -> f:split(separator: '|')}" as="word" iteration="w"><f:if condition="{w.index} < 2"><p class="word w{w.cycle}" aria-hidden="true">{word -> f:format.trim()}</p></f:if></f:for></f:if>
+        <quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="sr"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.plain()}</f:else></f:editMode></quell:atom.heading>
+        <f:if condition="{data.caption}"><p class="copy">{data -> f:render.text(field: 'caption')}</p></f:if>
+    </div>
+    <f:if condition="{data.lead} || {data.note} || {data.images}">
+        <div class="intro">
+            <f:if condition="{data.lead}"><p class="big" data-tpl-reveal data-tpl-lines>{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.note} || {data.images}">
+                <div class="cols">
+                    <f:if condition="{data.note}"><p class="note small" data-tpl-reveal data-tpl-lines>{data -> f:render.text(field: 'note')}</p></f:if>
+                    <f:for each="{data.images}" as="file"><quell:atom.photo image="{file}" reveal="{true}" maxWidth="1200" sizes="(min-width: 861px) 32vw, 92vw" /></f:for>
+                </div>
+            </f:if>
+        </div>
+    </f:if>
+</quell:layout.section>
+</f:section>
+
+<f:section name="Page">
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
+<quell:organism.pageHead id="c{data.uid}-h" sectionId="c{data.uid}" tone="{data.frame_class}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}">
+    <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
+    <f:fragment name="heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></f:fragment>
+    <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>
+    <f:fragment name="facts"><f:if condition="{data.webcon_facts}"><quell:molecule.facts facts="{data.webcon_facts}" class="pg-facts" /></f:if></f:fragment>
+    <f:fragment name="action"><f:if condition="{data.cta_link.url} && {data.cta_label}"><quell:molecule.send href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</quell:molecule.send></f:if></f:fragment>
+</quell:organism.pageHead>
+</f:section>
+</html>

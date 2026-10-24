@@ -1,0 +1,33 @@
+{
+  "$comment": "Fernlow: images generated for the inner pages, so no inner page repeats a photo home already shows (fix round 3). The twelve upstream WebP stay as they are (contract §2: keep the MIT images). One art-direction preamble so the five read as one shoot with upstream's photos: low golden-hour sun, apricot plaster, old brick, ferns in terracotta pots, marigolds, teal velvet, berry pink and mustard. Still lifes and rooms only: no people (the therapists' faces are the upstream portraits). Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/fernlow/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none; credited as \"converted from PNG to WebP\") into Build/Templates/fernlow/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true, listed on the credits page).",
+  "generator": "GPT Image 2.5 (OpenAI) via nr-llm, configuration image-generation",
+  "size": "1536x1024",
+  "preamble": "Photorealistic editorial interior photograph for Fernlow, a small and warm counselling practice in a converted brick print shop with a walled garden. Low golden-hour sunlight streams in at a steep angle with long soft shadows and dappled leaf shadows; warm apricot and peach plaster walls, pale oak, old red brick, lush Boston ferns in terracotta pots and marigold flowers; accent colours deep teal velvet, berry pink and mustard yellow. Saturated warm palette, cosy and calm, shallow depth of field. The main subject sits in the centre third of the frame so the picture also crops to a tall arch. Nobody in the picture: no people, no hands, no faces. No text, no lettering, no numbers, no logos, no screens.",
+  "images": [
+    {
+      "name": "window-seat",
+      "use": "What we help with: page band (arched photo, tape caption)",
+      "prompt": "A deep window seat built into an old brick wall: berry pink and mustard cushions, a folded teal velvet blanket, a glass carafe of water and one glass on the sill, an open window with ferns in terracotta pots outside catching the low sun. Still life, no people."
+    },
+    {
+      "name": "garden",
+      "use": "What we help with: 'Other things people bring' (textmedia arch)",
+      "prompt": "The small walled garden behind the practice: an empty weathered oak bench against old brick, lush ferns and marigolds in terracotta pots around it, ivy on the wall, a teal enamel watering can on a brick path, dappled evening sunlight. Empty garden, no people."
+    },
+    {
+      "name": "first-session",
+      "use": "How it works: page band (arched photo, tape caption)",
+      "prompt": "Close view of a low round oak side table set for a first session: a glass carafe of water with two glasses, a small box of tissues, a closed berry pink notebook with a pencil and a small brass clock; the curved arm of a teal velvet armchair and a mustard cushion soft in the foreground, a fern in a terracotta pot behind. Still life, no people."
+    },
+    {
+      "name": "hallway",
+      "use": "How it works: 'Your first session' (textmedia arch)",
+      "prompt": "Seen from inside a short, quiet hallway with apricot walls: a deep teal wooden garden door stands half open onto a sunlit brick courtyard with ferns and marigolds; oak coat hooks with a mustard scarf, a woven runner rug, a fern on a small oak stool. No reception desk, no people."
+    },
+    {
+      "name": "desk",
+      "use": "Fees: page band (arched photo, tape caption)",
+      "prompt": "A small oak writing desk under a sunny window: a plain kraft paper envelope, a fountain pen, a berry pink ceramic cup holding pencils, a teal mug of tea and a fern in a terracotta pot; the paper is blank. Still life, no people."
+    }
+  ]
+}

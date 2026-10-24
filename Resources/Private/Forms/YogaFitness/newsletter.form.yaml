@@ -1,0 +1,50 @@
+# Yoga Fitness newsletter form (upstream: the demo subscribe form of the "A Calmer Inbox, Once a
+# Week" box, src/components/Newsletter.astro), rebuilt as an EXT:form definition per
+# Resources/Private/Forms/_shared/README.md: prototype "standard", core honeypot on, one
+# Confirmation finisher (upstream's demo message), nothing mailed or stored. The theme option
+# formLayout "subscribe" renders upstream's one-row pill (.subscribe: the e-mail field and the dark
+# Subscribe button), with the label for screen readers only.
+identifier: yogaFitnessNewsletter
+label: 'Newsletter'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Subscribe'
+  formLayout: subscribe
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thanks! This demo form is not connected yet, so nothing was sent or stored.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/YogaFitness/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: subscribe-page
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: email
+        type: Email
+        label: 'Email address'
+        properties:
+          containerClassAttribute: 'field subscribe__field'
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            placeholder: 'Your email address'
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160

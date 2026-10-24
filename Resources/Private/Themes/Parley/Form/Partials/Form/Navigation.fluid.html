@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley's send button: the dark label pill with the orange chip (upstream button.fbtn.formbtn
+    .cform__submit), or the plain dark button of the inline waitlist field (upstream .wl__submit).
+    Back/next for multi-step forms use the secondary pill.
+</f:comment>
+<f:variable name="inline" value="{f:if(condition: '{form.renderingOptions.parleyLayout} == \'inline\'', then: 1, else: 0)}" />
+<f:if condition="{form.previousEnabledPage}">
+    <f:form.button property="__currentPage" value="{form.previousEnabledPage.index}" formnovalidate="formnovalidate" class="fbtn fbtn--secondary"><f:render section="Label" arguments="{label: '{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: \'previousButtonLabel\')}'}" /></f:form.button>
+</f:if>
+<f:if condition="{form.nextEnabledPage}">
+    <f:then>
+        <f:form.button property="__currentPage" value="{form.nextEnabledPage.index}" class="fbtn fbtn--primary formbtn cform__submit"><f:render section="Label" arguments="{label: '{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: \'nextButtonLabel\')}'}" /></f:form.button>
+    </f:then>
+    <f:else>
+        <f:if condition="{inline}">
+            <f:then><f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="wl__submit">{formvh:translateElementProperty(element: form, renderingOptionProperty: 'submitButtonLabel')}</f:form.button></f:then>
+            <f:else><f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="fbtn fbtn--primary formbtn cform__submit"><f:render section="Label" arguments="{label: '{formvh:translateElementProperty(element: form, renderingOptionProperty: \'submitButtonLabel\')}'}" /></f:form.button></f:else>
+        </f:if>
+    </f:else>
+</f:if>
+
+<f:section name="Label"><span class="fbtn__chip"><span class="fbtn__arrows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="fbtn__label"><span>{label}</span><span aria-hidden="true">{label}</span></span></f:section>
+</html>

@@ -406,14 +406,27 @@ final class NoticesBuilder
     }
 
     /**
+     * The licence text next to a font (or in a parent folder). When one folder holds a text per
+     * family (OFL-Archivo.txt, OFL-IBMPlexMono.txt), the one whose family is in the font's file
+     * name wins (ibm-plex-mono-latin-400-normal.woff2 → OFL-IBMPlexMono.txt); otherwise the first
+     * licence-like file, as before.
+     *
      * @param list<string> $candidates licence files relative to the Fonts folder
      */
     private function nearestLicence(string $font, array $candidates): ?string
     {
+        $squash = static fn(string $name): string => (string)preg_replace('/[^a-z0-9]/', '', strtolower($name));
+        $fontName = $squash(basename($font));
         $dir = dirname($font);
         while (true) {
             $here = array_values(array_filter($candidates, static fn(string $c): bool => dirname($c) === $dir));
             sort($here);
+            foreach ($here as $candidate) {
+                $family = $squash((string)preg_replace('/(ofl|licen[cs]e|copying|notice|\.txt|\.md)/i', '', basename($candidate)));
+                if ($family !== '' && str_contains($fontName, $family) && preg_match('/(ofl|licen[cs]e|copying|notice)/i', basename($candidate)) === 1) {
+                    return $candidate;
+                }
+            }
             foreach ($here as $candidate) {
                 if (preg_match('/(ofl|licen[cs]e|copying|notice)/i', basename($candidate)) === 1) {
                     return $candidate;
@@ -453,6 +466,10 @@ final class NoticesBuilder
      */
     private function copyrightLines(string $text): array
     {
+        // Only the header names the rights holders: the OFL body has lines that start with
+        // "copyright statement(s)." or "Copyright Holder. This restriction …", so the text after
+        // "This Font Software is licensed …" is not read.
+        $text = preg_split('/^\s*This Font Software is licensed/im', $text, 2)[0] ?? $text;
         preg_match_all('/^\s*(copyright\b.*)$/im', $text, $matches);
         return array_values(array_unique(array_map('trim', $matches[1])));
     }
@@ -460,7 +477,7 @@ final class NoticesBuilder
     private function isAllowedLicence(string $licence): bool
     {
         $id = strtoupper(str_replace([' ', '_'], '-', trim($licence)));
-        if (in_array($id, ['MIT', 'ISC', 'BSD-2-CLAUSE', 'BSD-3-CLAUSE', 'APACHE-2.0', 'OFL-1.1', 'CC0-1.0', 'CC0', 'PDM-1.0', 'PUBLIC-DOMAIN', 'UNSPLASH', 'PEXELS', 'GPL-2.0-OR-LATER'], true)) {
+        if (in_array($id, ['MIT', 'ISC', 'BSD-2-CLAUSE', 'BSD-3-CLAUSE', 'APACHE-2.0', 'OFL-1.1', 'CC0-1.0', 'CC0', 'PDM-1.0', 'PUBLIC-DOMAIN', 'UNSPLASH', 'PEXELS', 'GPL-2.0-OR-LATER', 'GENERATED'], true)) {
             return true;
         }
         return preg_match('/^CC-BY-(2\.0|2\.5|3\.0|4\.0)(-[A-Z]{2})?$/', $id) === 1;

@@ -45,3 +45,45 @@
   `fields`, credits as thumbnails; seeder resets fields and files dropped from the site JSON;
   fallback layout reads site settings; h1 rule counts page bands and shortcuts; JS per-file
   budget also for theme modules, Odera module tests.
+- Odera expanded to 21 pages: one page per treatment, Prices, New patients, About the studio,
+  a Journal with four articles, the full FAQ; posts and pricing skins, an Article backend layout,
+  12 generated pictures.
+- The other nine templates built end to end, each as a theme set with its components, skins,
+  page templates, backend layouts, forms, theme modules, node tests and a seeded lab site
+  (`/templates/<slug>/`): Ombra (7 pages), Quell (19), Fernlow (8), Atelier Kō (22), Parley (22),
+  Ocra (22), Halftone (26), Quiet Pages (24), Yoga Fitness (15). Per-template notes:
+  `Documentation/Templates.md`.
+- Archetypes: `logos` shows `lead`; `cta` gained `images` and `note` (existing columns, no schema
+  change). New variants, appended from per-template ranges: hero 150, tabs 151, cards 152,
+  pricing 153, statement 154 (Parley), itemlist 120 (Quell), posts 180–184 (Quiet Pages, posts 180
+  also Halftone). `archetypes.json` `templates` lists now name every template that uses a variant.
+- Importer: assets.yaml `derived/…` rows ship (and are credited) without a File rule, so
+  templates can add generated images that replace nothing; page `files:` (rules or literal
+  fixtures, e.g. an article's `media`); literal records of other tables (`table: sys_category`);
+  file rules take `link:` (→ `sys_file_reference.link`); page `fields:` accept camelCase core
+  columns (`lastUpdated`); the credits generator lists a file once and names decorative pictures
+  by their credit.
+- Seeder: placeholder `{{pageuid:<key>}}` (a bare page uid for page relations such as the posts
+  `pages` field; `{{page:}}` yields a typolink that DataHandler drops in group fields).
+- Notices: licence `generated` is allowed; a font cites the OFL file of its own family when a
+  folder holds several; copyright lines are read from the licence header only. All ten templates
+  are in `THIRD_PARTY_NOTICES.md` (MIT texts, fonts, every image with author, licence, source,
+  changes and AI notes).
+- Global form guard lists every template form definition (Fernlow, Atelier Kō, Ombra, Quell,
+  Ocra, Parley, Quiet Pages, Yoga Fitness); Halftone has no forms and offers no Form element.
+- Denylist: the five Yoga Fitness face photos.
+- Base set: the breadcrumb menu includes pages hidden in menus (`includeNotInMenu`), so article
+  heads that read the current page from it keep their h1 when an editor hides the page.
+- Integration (2026-10-24): one full flush, `site:seed --all` (pending seeds of the interrupted
+  agents applied; Ombra and Yoga Fitness needed `--force` for records a killed run had left with
+  a stale hash and duplicate file references), second run 0 changes; 202 template URLs (186 pages,
+  6 link pages, ten not-found probes) answer as expected with one h1 and `noindex, follow`, the
+  other ten lab sites still 200; camino, blog, desiderio and
+  astryx offer no template element or form, each template site only its own; phpunit 152,
+  PHPStan level 8, consistency, denylist, notices, `test:js` 105, `check:css` ten themes,
+  `fluid:analyze` 0 errors in 529 files, `content-blocks:lint` no finding in this package, axe 0
+  serious/critical on all ten homes at 1440 and 390 with reduced motion. Footprint measured
+  (Architecture.md §14).
+- Known open: the review-fix rounds of Ombra, Quell, Fernlow and Parley and the expansion rounds
+  of Halftone and Quiet Pages were cut off by a spend limit on 2026-10-24 21:32–21:38; their
+  edits up to that point are seeded and pass the gates, but nobody re-reviewed them.

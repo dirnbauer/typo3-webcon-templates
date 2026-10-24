@@ -1,0 +1,20 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quiet Pages skin of the "split" archetype, variant 14 about (upstream /about/): the page's
+    headline (an h1 with header_layout 1, below the breadcrumb), then the photo beside the story in
+    the essay's serif (prose). The photo stands left (imageorient 26, upstream) or right (25); on
+    wide screens it fills the height of the text column.
+</f:comment>
+<f:variable name="right" value="{f:if(condition: '{data.imageorient} == 25', then: 1, else: 0)}" />
+<section id="c{data.uid}"{f:if(condition: '{data.header} && {data.header_layout} != 100', then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <f:if condition="{data.header} && {data.header_layout} != 100">
+        <header><div class="shell pb-14 sm:pb-20"><quietpages:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="serif rise rise-1 mt-5 max-w-4xl text-headline font-normal"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: 'italic') -> tpl:format.lines()}</f:else></f:editMode></quietpages:atom.heading></div></header>
+    </f:if>
+    <div class="shell grid grid-cols-[minmax(0,1fr)] gap-12 {f:if(condition: '{right} == 1', then: 'lg:grid-cols-[minmax(0,42rem)_1fr]', else: 'lg:grid-cols-[1fr_minmax(0,42rem)]')} lg:gap-20">
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}">
+            <div class="relative{f:if(condition: '{right} == 1', then: ' lg:order-2')}"><div class="media aspect-[16/10] shadow-[var(--shadow-card)] lg:absolute lg:inset-0 lg:aspect-auto"><quietpages:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 64rem) 30rem, 92vw" class="object-[70%_50%]" /></div></div>
+        </f:if></f:for>
+        <f:if condition="{data.bodytext}"><div class="prose-article">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+    </div>
+</section>
+</html>

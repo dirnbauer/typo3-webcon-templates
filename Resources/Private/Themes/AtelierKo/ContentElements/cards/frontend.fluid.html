@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "cards" archetype, variant 13 feature: upstream's three columns under
+    hairlines (home: "three timbers", studio: "How we work") — a self-drawing rule, the headline,
+    then one column per item: title, the mono label (kicker, "Quiet · structural"), the text and
+    an optional quiet link (link_label + link; home opens the catalogue filtered by the timber).
+    An item's facts become upstream's mono spec rows under its text (the care guide's routines:
+    "Weekly — Dry cloth"). Three items sit in three columns, two or four in two (four from 1024 px).
+</f:comment>
+<f:variable name="count" value="{data.webcon_items -> f:count()}" />
+<f:variable name="columns"><f:switch expression="{count}"><f:case value="2">md:grid-cols-2</f:case><f:case value="4">md:grid-cols-2 lg:grid-cols-4</f:case><f:defaultCase>md:grid-cols-3</f:defaultCase></f:switch></f:variable>
+<atelierko:layout.section class="ak-columns shell mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="rule" data-tpl-reveal="line"></div>
+    <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 mt-8 max-w-[18ch]" reveal="{true}" />
+    <f:if condition="{data.lead}"><p class="type-body mt-6 max-w-[52ch]" data-tpl-reveal>{data -> f:render.text(field: 'lead')}</p></f:if>
+    <f:if condition="{data.webcon_items}">
+        <div class="mt-12 grid gap-x-8 gap-y-12 {columns}">
+            <f:for each="{data.webcon_items}" as="item">
+                <div class="border-t border-line pt-6" data-tpl-reveal>
+                    <h3 class="type-h3">{item -> f:render.text(field: 'title')}</h3>
+                    <f:if condition="{item.kicker}"><p class="label mt-3">{item -> f:render.text(field: 'kicker')}</p></f:if>
+                    <f:if condition="{item.text}"><p class="type-body mt-4 text-[0.9375rem]">{item -> f:render.text(field: 'text')}</p></f:if>
+                    <f:if condition="{item.facts}"><atelierko:molecule.specList facts="{item.facts}" class="mt-6" /></f:if>
+                    <f:if condition="{item.link.url} && {item.link_label}"><p class="mt-5"><f:link.typolink parameter="{item.link}" class="link link-mono text-muted">{item -> f:render.text(field: 'link_label')}</f:link.typolink></p></f:if>
+                </div>
+            </f:for>
+        </div>
+    </f:if>
+</atelierko:layout.section>
+</html>

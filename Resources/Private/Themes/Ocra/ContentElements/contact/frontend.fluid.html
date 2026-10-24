@@ -1,0 +1,53 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "contact" archetype. Variants (layout):
+    13 row = one "Ask us" row (upstream article.row): the text half (optional small photo, the
+       orange number line, heading, muted lead) beside the rounded card with the form (records:
+       the site's Form element, Molecule/FormCard; sand, ink for tone-inverse, orange for
+       tone-accent). The row takes upstream's id from the form's name (Atom/FormAnchor: "Order
+       form" → #order); consecutive rows alternate sides as upstream's list did. Three forms take a
+       preselection from the fragment (JS module topic): the order form's piece (#piece=…), the
+       class form's slot (#slot=…) and the gift card form's card (#card=…). Without a Form
+       element the row is text only, with the CTA pill (cta_label / cta_link).
+    14 visit = the studio block (upstream section.visit#visit): the photo beside the sand box with
+       the large heading and the hours list (facts; a fact with a link, e.g. mailto:, is linked).
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Visit" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Row" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Row">
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<f:variable name="anchor"><f:if condition="{form}">{ocra:atom.formAnchor(form: form)}</f:if></f:variable>
+<f:variable name="anchor" value="{anchor -> f:format.trim()}" />
+<f:variable name="topic"><f:switch expression="{anchor}"><f:case value="order">piece</f:case><f:case value="workshop">slot</f:case><f:case value="gift">card</f:case><f:defaultCase></f:defaultCase></f:switch></f:variable>
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<section class="rows"{f:if(condition: shown, then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <ocra:layout.section tag="article" class="row{f:if(condition: form, else: ' row--solo')}" id="c{data.uid}" anchor="{anchor}">
+        <div class="info" data-tpl-reveal>
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><div class="pic"><ocra:atom.picture image="{file}" maxWidth="800" sizes="300px" /></div></f:if></f:for>
+            <f:if condition="{data.eyebrow}"><div class="num">{data -> f:render.text(field: 'eyebrow')}</div></f:if>
+            <ocra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+            <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.bodytext}"><div class="info-copy">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="!{form} && {data.cta_link.url} && {data.cta_label}"><ocra:atom.pill href="{f:uri.typolink(parameter: data.cta_link)}" class="info-act">{data -> f:render.text(field: 'cta_label')}</ocra:atom.pill></f:if>
+        </div>
+        <f:if condition="{form}"><ocra:molecule.formCard form="{form}" tone="{data.frame_class}" topic="{topic}" /></f:if>
+    </ocra:layout.section>
+</section>
+</f:section>
+
+<f:section name="Visit">
+<f:variable name="toneClass"><f:switch expression="{data.frame_class}"><f:case value="tone-inverse"> is-ink</f:case><f:case value="tone-accent"> is-orange</f:case><f:defaultCase></f:defaultCase></f:switch></f:variable>
+<ocra:layout.section class="visit{toneClass}" id="c{data.uid}" anchor="visit" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><figure data-tpl-reveal><ocra:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 1001px) 54vw, 96vw" /></figure></f:if></f:for>
+    <div class="hours" data-tpl-reveal>
+        <ocra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+        <f:if condition="{data.lead}"><p class="hours-lead">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.webcon_facts}"><ocra:molecule.hours facts="{data.webcon_facts}" /></f:if>
+    </div>
+</ocra:layout.section>
+</f:section>
+</html>

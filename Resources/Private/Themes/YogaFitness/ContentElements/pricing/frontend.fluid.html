@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "pricing" archetype, variant 12 toggle (upstream section#pricing):
+    section head with upstream's pill switch Monthly / Yearly (period_label = the note beside
+    Yearly, "save 15%"), then the three plan cards (Molecule/Plan). The switch is a pair of radios
+    (shared JS module "toggle", CSS :has()), so it works without JavaScript too; it appears only
+    when a plan has a yearly price (second price).
+</f:comment>
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:variable name="switch" value="0" />
+<f:for each="{data.webcon_items}" as="item"><f:if condition="{item.price}"><f:variable name="switch" value="1" /></f:if></f:for>
+<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="pricing" labelledby="c{data.uid}-h" attributes="{data-tpl-toggle: ''}">
+    <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h">
+        <f:if condition="{switch}">
+            <fieldset class="billing">
+                <legend class="sr-only">{f:translate(key: 'pricing.billing', domain: domain)}</legend>
+                <label><input class="sr-only" type="radio" name="billing-c{data.uid}" value="monthly" checked="checked" />{f:translate(key: 'pricing.monthly', domain: domain)}</label>
+                <label><input class="sr-only" type="radio" name="billing-c{data.uid}" value="yearly" />{f:translate(key: 'pricing.yearly', domain: domain)}<f:if condition="{data.period_label}"> <em>{data -> f:render.text(field: 'period_label')}</em></f:if></label>
+            </fieldset>
+        </f:if>
+    </yogafitness:molecule.sectionHead>
+    <div class="plans">
+        <f:for each="{data.webcon_items}" as="item"><yogafitness:molecule.plan item="{item}" switch="{switch}" yearlyPer="{f:translate(key: 'pricing.perYearly', domain: domain)}" /></f:for>
+    </div>
+    <f:if condition="{switch}"><p class="sr-only">{f:translate(key: 'pricing.showing', domain: domain)}</p></f:if>
+</yogafitness:layout.section>
+</html>

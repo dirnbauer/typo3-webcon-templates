@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "faq" archetype, variant 10 list (upstream section.faq#faq, "Questions"):
+    label and statement, then native details elements under them with the round blush plus that
+    turns into a butter cross when open. Answers read without JS.
+</f:comment>
+<fernlow:layout.sheet class="faq sheet" tone="{data.frame_class}" id="c{data.uid}" anchor="faq" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <fernlow:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}">
+        <f:if condition="{data.webcon_items}">
+            <div class="faq-list rv" data-tpl-reveal><f:for each="{data.webcon_items}" as="question"><details><summary>{question -> f:render.text(field: 'title')} <span class="pm" aria-hidden="true"></span></summary>{question -> f:render.text(field: 'content')}</details></f:for></div>
+        </f:if>
+        <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="faq-act"><fernlow:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</fernlow:atom.button></p></f:if>
+    </fernlow:molecule.sectionHead>
+</fernlow:layout.sheet>
+</html>

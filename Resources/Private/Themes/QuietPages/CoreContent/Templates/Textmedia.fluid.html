@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Text with media. With 3 or more columns (imagecols) the text comes first, set as a muted note,
+    and the media become a grid of captioned thumbnails (the image credits page; 4 columns from 64rem
+    only when imagecols asks for 4, so an editor picks the count that leaves no short last row; on
+    phones one column, the caption beside its thumbnail). Otherwise text and figures in the
+    measure (in an essay: part of the prose, figures with the lightbox).
+</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.imagecols} >= 3">
+        <f:then>
+            <f:render partial="Heading" arguments="{record: record, essay: 0}" />
+            <f:if condition="{record.bodytext}"><div class="qp-credits max-w-2xl text-sm leading-relaxed text-muted">{record -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="{record.assets}"><ul class="mt-12 grid gap-x-6 gap-y-7 sm:mt-14 sm:grid-cols-3 sm:gap-y-10{f:if(condition: '{record.imagecols} >= 4', then: ' lg:grid-cols-4')}" role="list"><f:for each="{record.assets}" as="file"><li><figure class="flex items-start gap-4 sm:block"><div class="media aspect-[3/2] w-2/5 shrink-0 sm:w-auto"><quietpages:atom.picture image="{file}" maxWidth="800" sizes="(min-width: 64rem) 17rem, (min-width: 40rem) 30vw, 40vw" /></div><f:if condition="{file.description}"><figcaption class="text-[0.8125rem] leading-relaxed text-muted sm:mt-3 sm:text-sm">{file.description}</figcaption></f:if></figure></li></f:for></ul></f:if>
+        </f:then>
+        <f:else if="{essay}">
+            <f:render partial="Heading" arguments="{record: record, essay: 1}" /><f:if condition="{record.bodytext}">{record -> f:render.text(field: 'bodytext')}</f:if><f:for each="{record.assets}" as="file"><f:render partial="Figure" arguments="{file: file}" /></f:for>
+        </f:else>
+        <f:else>
+            <div class="prose-article max-w-[42rem]" data-tpl-lightbox><f:render partial="Heading" arguments="{record: record, essay: 0}" /><f:if condition="{record.bodytext}">{record -> f:render.text(field: 'bodytext')}</f:if><f:for each="{record.assets}" as="file"><f:render partial="Figure" arguments="{file: file}" /></f:for><f:if condition="{record.assets}"><quietpages:organism.lightbox /></f:if></div>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

@@ -1,0 +1,58 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "statement" archetype. Variants (layout):
+    13 heading = upstream section.statement: one 7rem heading under a hairline ("Where the structure
+       is the architecture"); with motion its words rise one after the other. header_layout 100
+       (hidden) keeps the heading for screen readers only.
+    14 duo = upstream section.duo ("How we work"): under a hairline the lead as a large line and the
+       text beside it, then the square photo (image) on the right; a second photo (images) takes the
+       free first column beside it. With items, the photo makes room for numbered stages in four
+       ruled columns (kicker, an item photo, title, text). A header with header_layout 100 only names
+       the section (aria-label, as upstream); a visible header is a bracketed label.
+    Any other value renders the heading.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Duo" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Heading" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Heading">
+<quell:layout.section class="statement" tone="{data.frame_class}" id="c{data.uid}">
+    <f:if condition="{data.header}">
+        <f:if condition="{data.header_layout} == 100">
+            <f:then><h2 class="sr" id="c{data.uid}-h">{data.header -> tpl:format.plain()}</h2></f:then>
+            <f:else><quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" reveal="{true}" words="{true}"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></quell:atom.heading></f:else>
+        </f:if>
+    </f:if>
+</quell:layout.section>
+</f:section>
+
+<f:section name="Duo">
+<f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<quell:layout.section class="duo{f:if(condition: data.webcon_items, then: ' duo--stages')}{f:if(condition: '{data.images} && !{data.webcon_items}', then: ' duo--pair')}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: visible, then: 'c{data.uid}-h')}" label="{data.header}">
+    <f:if condition="{visible}"><quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="label duo-h">{data -> f:render.text(field: 'header')}</quell:atom.heading></f:if>
+    <div class="lead2">
+        <f:if condition="{data.lead}"><p data-tpl-reveal data-tpl-lines>{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.bodytext}"><div class="small" data-tpl-reveal data-tpl-lines>{data -> f:render.text(field: 'bodytext')}</div></f:if>
+    </div>
+    <f:if condition="{data.webcon_items}">
+        <f:then>
+            <ol class="stages" role="list">
+                <f:for each="{data.webcon_items}" as="item">
+                    <li data-tpl-reveal>
+                        <f:if condition="{item.kicker}"><span class="label">{item -> f:render.text(field: 'kicker')}</span></f:if>
+                        <f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><quell:atom.photo image="{file}" class="ph stage-ph" maxWidth="1200" sizes="(min-width: 1100px) 24vw, (min-width: 561px) 46vw, 92vw" /></f:if></f:for>
+                        <h3>{item -> f:render.text(field: 'title')}</h3>
+                        <f:if condition="{item.text}"><p class="small">{item -> f:render.text(field: 'text')}</p></f:if>
+                    </li>
+                </f:for>
+            </ol>
+        </f:then>
+        <f:else>
+            <f:for each="{data.images}" as="file" iteration="i"><f:if condition="{i.isFirst}"><quell:atom.photo image="{file}" class="ph duo-second" reveal="{true}" maxWidth="1600" sizes="(min-width: 861px) 40vw, 92vw" /></f:if></f:for>
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><quell:atom.photo image="{file}" reveal="{true}" maxWidth="1200" sizes="(min-width: 861px) 33vw, 70vw" /></f:if></f:for>
+        </f:else>
+    </f:if>
+</quell:layout.section>
+</f:section>
+</html>

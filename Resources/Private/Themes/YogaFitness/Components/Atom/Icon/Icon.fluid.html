@@ -1,0 +1,10 @@
+<f:comment>
+    One icon of upstream's SVG sprite (Organism/Sprite, rendered once per page): logo, calendar,
+    bag, menu, close, arrow-left, arrow-right, arrow-up, focus, lotus, clock, level, pin, check,
+    plus, camera, play, chat, globe, mail, phone. Always decorative (aria-hidden); the control
+    around it carries the accessible name. class is printed only when it is set.
+</f:comment>
+<f:argument name="name" type="string" />
+<f:argument name="size" type="int" optional="{true}" default="16" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<svg width="{size}" height="{size}"{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"') -> f:format.raw()} aria-hidden="true" focusable="false"><use href="#i-{name}"></use></svg>

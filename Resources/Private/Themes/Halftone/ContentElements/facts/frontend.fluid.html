@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Rail figures (facts, variant 12; upstream Rail.astro "By the numbers"): each fact is a figure set
+    in tabular black (value), what it counts (label) and, on the line below, its source (detail) —
+    a description list, not a boxed sidebar, because under the body on narrow screens it prints as a list.
+</f:comment>
+<section id="c{data.uid}"{f:if(condition: '{data.header} && {data.header_layout} != 100', then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <f:if condition="{data.header} && {data.header_layout} != 100">
+        <halftone:atom.heading level="{f:if(condition: '{data.header_layout} > 1', then: data.header_layout, else: 2)}" id="c{data.uid}-h" class="border-b-2 border-current pb-2 font-mono text-xs font-semibold uppercase">{data -> f:render.text(field: 'header')}</halftone:atom.heading>
+    </f:if>
+    <f:if condition="{data.lead}"><p class="mt-4 text-sm leading-snug">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <dl class="mt-5">
+        <f:for each="{data.webcon_facts}" as="fact">
+            <div class="mt-5 first:mt-0">
+                <dt class="font-ui text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums">{fact -> f:render.text(field: 'value')}</dt>
+                <f:if condition="{fact.label}"><dd class="mt-1.5 text-sm leading-snug">{fact -> f:render.text(field: 'label')}</dd></f:if>
+                <f:if condition="{fact.detail}"><dd class="text-muted mt-1 font-mono text-[0.625rem] leading-snug">{fact -> f:render.text(field: 'detail')}</dd></f:if>
+            </div>
+        </f:for>
+    </dl>
+</section>
+</html>

@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconHalftoneEssay: an article in the essay format (Partials/Article).</f:comment>
+<f:layout name="Halftone" />
+<f:section name="Main">
+    <f:comment>
+        The page itself as a record (title, subtitle = kicker, description = standfirst, author, publish
+        date, media, layout = picture focus): the last rootline entry of the base set's breadcrumb (the
+        theme set keeps pages hidden in menus in it). Only when that entry is this page: otherwise the
+        page falls back to its own title band, never to another page's head.
+    </f:comment>
+    <f:variable name="crumb" value="{breadcrumb -> f:last()}" />
+    <f:if condition="{crumb.data.uid} == {page.id}">
+        <f:then><f:render partial="Article" arguments="{format: 'essay', article: crumb.record, content: content, breadcrumb: breadcrumb}" /></f:then>
+        <f:else>
+            <div class="ht-page max-w-content mx-auto px-4 pt-10 sm:pt-16">
+                <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+                <f:render.contentArea contentArea="{content.main}" />
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

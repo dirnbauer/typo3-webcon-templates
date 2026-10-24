@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "gallery" archetype, variant 12 masonry (upstream section#gallery):
+    the section head, then the photo wall — the first photo two rows tall, the others in a grid,
+    each with its title as a glass tag — and the mist note (caption) with the link to the studio's
+    Instagram (site setting webconTemplates.social.instagram; the site processor of
+    setup.typoscript hands the skin {site}).
+</f:comment>
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:variable name="instagram" value="{site.settings.all.webconTemplates.social.instagram}" />
+<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="gallery" labelledby="c{data.uid}-h">
+    <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h" />
+    <div class="gallery">
+        <f:for each="{data.images}" as="file" iteration="i">
+            <figure>
+                <yogafitness:atom.picture image="{file}" maxWidth="{f:if(condition: i.isFirst, then: 1200, else: 1000)}" sizes="{f:if(condition: i.isFirst, then: '(min-width: 980px) 38vw, (min-width: 720px) 50vw, 92vw', else: '(min-width: 980px) 30vw, (min-width: 720px) 50vw, 92vw')}" />
+                <f:if condition="{file.title}"><figcaption class="tag tag--glass">{file.title}</figcaption></f:if>
+            </figure>
+        </f:for>
+        <f:if condition="{data.caption} || {instagram}">
+            <div class="gallery__note">
+                <f:if condition="{data.caption}"><p>{data -> f:render.text(field: 'caption')}</p></f:if>
+                <f:if condition="{instagram}"><a class="link-arrow" href="{instagram}">{f:translate(key: 'gallery.follow', domain: domain)}<yogafitness:atom.icon name="arrow-up" size="14" /></a></f:if>
+            </div>
+        </f:if>
+    </div>
+</yogafitness:layout.section>
+</html>

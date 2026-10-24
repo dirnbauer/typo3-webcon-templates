@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.atelier_ko">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.home">
+      <segment>
+        <source>Atelier Kō, home</source>
+      </segment>
+    </unit>
+    <unit id="header.navigation">
+      <segment>
+        <source>Main</source>
+      </segment>
+    </unit>
+    <unit id="header.enquire">
+      <notes>
+        <note>Header link to the Commissions page (upstream: &quot;Cart 00&quot;; the cart is dropped).</note>
+      </notes>
+      <segment>
+        <source>Enquire</source>
+      </segment>
+    </unit>
+    <unit id="menu.open">
+      <segment>
+        <source>Open menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.close">
+      <segment>
+        <source>Close menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.label">
+      <segment>
+        <source>Site menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.title">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.piece">
+      <notes>
+        <note>Caption of the piece at the foot of the phone menu (the first piece of the catalogue). ICU: name.</note>
+      </notes>
+      <segment>
+        <source>In the workshop — {name}</source>
+      </segment>
+    </unit>
+    <unit id="breadcrumb.label">
+      <segment>
+        <source>Breadcrumb</source>
+      </segment>
+    </unit>
+    <unit id="gallery.label">
+      <notes>
+        <note>aria-label of a product gallery. ICU: name.</note>
+      </notes>
+      <segment>
+        <source>{name} images</source>
+      </segment>
+    </unit>
+    <unit id="gallery.choose">
+      <segment>
+        <source>Choose an image</source>
+      </segment>
+    </unit>
+    <unit id="gallery.show">
+      <notes>
+        <note>Accessible name of a gallery thumbnail (a radio). ICU: current.</note>
+      </notes>
+      <segment>
+        <source>Show view {current}</source>
+      </segment>
+    </unit>
+    <unit id="gallery.alt">
+      <notes>
+        <note>Alt text of a gallery photo whose file has none. ICU: name, current, total.</note>
+      </notes>
+      <segment>
+        <source>{name} — view {current} of {total}</source>
+      </segment>
+    </unit>
+    <unit id="track.pieces">
+      <notes>
+        <note>aria-label of a row of product cards (a scroll-snap track on phones); differs from the section heading.</note>
+      </notes>
+      <segment>
+        <source>Pieces, scrollable</source>
+      </segment>
+    </unit>
+    <unit id="track.steps">
+      <notes>
+        <note>aria-label of the numbered steps (a scroll-snap track on phones); differs from the section heading.</note>
+      </notes>
+      <segment>
+        <source>Steps, scrollable</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.filters">
+      <segment>
+        <source>Filter and sort the catalogue</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.category">
+      <segment>
+        <source>Category</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.material">
+      <segment>
+        <source>Material</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.allCategories">
+      <segment>
+        <source>All pieces</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.allMaterials">
+      <segment>
+        <source>All materials</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.sort">
+      <segment>
+        <source>Sort by</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.sortFeatured">
+      <segment>
+        <source>Featured</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.sortAsc">
+      <segment>
+        <source>Price — low to high</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.sortDesc">
+      <segment>
+        <source>Price — high to low</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.count">
+      <notes>
+        <note>Result line of the catalogue. ICU: shown (zero-padded string, &quot;06&quot;), count (number, plural).</note>
+      </notes>
+      <segment>
+        <source>{shown} {count, plural, one {piece} other {pieces}} shown</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.empty">
+      <segment>
+        <source>No pieces match that combination.</source>
+      </segment>
+    </unit>
+    <unit id="footer.catalogue">
+      <segment>
+        <source>Catalogue</source>
+      </segment>
+    </unit>
+    <unit id="footer.enquiries">
+      <segment>
+        <source>Enquiries</source>
+      </segment>
+    </unit>
+    <unit id="footer.elsewhere">
+      <segment>
+        <source>Elsewhere</source>
+      </segment>
+    </unit>
+    <unit id="footer.studio">
+      <notes>
+        <note>Footer column: the Studio page and its pages (makers, materials, visit, journal).</note>
+      </notes>
+      <segment>
+        <source>Studio</source>
+      </segment>
+    </unit>
+    <unit id="footer.allPieces">
+      <notes>
+        <note>First link of the footer&apos;s Catalogue column; the categories of the pieces follow.</note>
+      </notes>
+      <segment>
+        <source>All pieces</source>
+      </segment>
+    </unit>
+    <unit id="footer.trade">
+      <notes>
+        <note>Upstream: &quot;Trade portal&quot;; there is no portal, the link opens the enquiry form with the trade topic.</note>
+      </notes>
+      <segment>
+        <source>Trade enquiries</source>
+      </segment>
+    </unit>
+    <unit id="footer.instagram">
+      <segment>
+        <source>Instagram</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments.</note>
+      </notes>
+      <segment>
+        <source>© {year} {siteName} — all pieces made to order</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <segment>
+        <source>A fictional workshop: names, pieces and prices are examples.</source>
+      </segment>
+    </unit>
+    <unit id="journal.label">
+      <notes>
+        <note>aria-label of the row of journal notes (a scroll-snap track on phones); differs from the section heading.</note>
+      </notes>
+      <segment>
+        <source>Journal notes, scrollable</source>
+      </segment>
+    </unit>
+    <unit id="journal.author">
+      <notes>
+        <note>Label of a journal note&apos;s author (article head).</note>
+      </notes>
+      <segment>
+        <source>Written by</source>
+      </segment>
+    </unit>
+    <unit id="journal.published">
+      <notes>
+        <note>Label of a journal note&apos;s date (article head).</note>
+      </notes>
+      <segment>
+        <source>Published</source>
+      </segment>
+    </unit>
+    <unit id="journal.cover">
+      <notes>
+        <note>Label of the cover photo caption of a journal note.</note>
+      </notes>
+      <segment>
+        <source>Cover</source>
+      </segment>
+    </unit>
+    <unit id="journal.read">
+      <notes>
+        <note>Quiet link under the latest journal note.</note>
+      </notes>
+      <segment>
+        <source>Read the note</source>
+      </segment>
+    </unit>
+    <unit id="form.thanks">
+      <notes>
+        <note>Headline of the confirmation that replaces the enquiry form.</note>
+      </notes>
+      <segment>
+        <source>Thank you.</source>
+      </segment>
+    </unit>
+    <unit id="form.again">
+      <segment>
+        <source>Send another enquiry</source>
+      </segment>
+    </unit>
+    <unit id="form.newsletterThanks">
+      <notes>
+        <note>Confirmation of the newsletter band.</note>
+      </notes>
+      <segment>
+        <source>You are on the list.</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Atelier Kō</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening, page title or product</source>
+      </segment>
+    </unit>
+    <unit id="ctype.facts">
+      <segment>
+        <source>Figures band</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Pieces from the catalogue</source>
+      </segment>
+    </unit>
+    <unit id="ctype.split">
+      <segment>
+        <source>Feature or heading beside text</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cards">
+      <segment>
+        <source>Three columns</source>
+      </segment>
+    </unit>
+    <unit id="ctype.itemlist">
+      <segment>
+        <source>Numbered steps</source>
+      </segment>
+    </unit>
+    <unit id="ctype.testimonials">
+      <segment>
+        <source>Photo with a pull quote</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cta">
+      <segment>
+        <source>Closing band or newsletter</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Enquiry with form</source>
+      </segment>
+    </unit>
+    <unit id="ctype.faq">
+      <segment>
+        <source>Questions grouped by topic</source>
+      </segment>
+    </unit>
+    <unit id="ctype.team">
+      <segment>
+        <source>Makers</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.10">
+      <segment>
+        <source>Opening: headline beside the drifting photo</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.13">
+      <segment>
+        <source>Product: gallery and specification (Badge = price, Caption = category, first spec row = material)</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title (optionally a full-width photo below)</source>
+      </segment>
+    </unit>
+    <unit id="variant.facts.10">
+      <segment>
+        <source>Figures band</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.11">
+      <segment>
+        <source>More from the journal: rows (Pages = the journal; the current note is left out)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.12">
+      <segment>
+        <source>Chosen pieces, numbered</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.15">
+      <segment>
+        <source>Journal: the latest note large, the others below (Pages = the journal)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Related pieces (siblings, same category first)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.17">
+      <segment>
+        <source>Catalogue with category and material filters</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.10">
+      <segment>
+        <source>Heading beside text</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.13">
+      <segment>
+        <source>Feature piece with specification</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.13">
+      <segment>
+        <source>Columns under hairlines (an item&apos;s facts become spec rows)</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.14">
+      <segment>
+        <source>Numbered steps</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.13">
+      <segment>
+        <source>Photo with a pull quote</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.10">
+      <segment>
+        <source>Closing band with buttons</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.12">
+      <segment>
+        <source>Newsletter sign-up (form in Form)</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.12">
+      <segment>
+        <source>Enquiry: details beside the form</source>
+      </segment>
+    </unit>
+    <unit id="variant.faq.10">
+      <segment>
+        <source>Questions beside the heading, grouped by Group</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.14">
+      <segment>
+        <source>Maker profiles: portrait beside the text</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Canvas</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Stone</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Atelier Kō: home</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Atelier Kō: page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.product">
+      <segment>
+        <source>Atelier Kō: product (with breadcrumb)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Atelier Kō: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.article">
+      <segment>
+        <source>Atelier Kō: journal note (head from the page properties)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

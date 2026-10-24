@@ -1,0 +1,530 @@
+/*
+ * Quiet Pages — hand fixes on top of the upstream bundle (appended last, unlayered: they win over
+ * every @layer rule, so they stay few and specific). Upstream's static design is the design; what
+ * follows only covers what the TYPO3 markup does differently (CSP: no inline styles, dialogs instead
+ * of JS panels, EXT:form markup, core content in prose) and the states upstream drew with its scripts.
+ */
+
+/* The page column (upstream <body class="flex min-h-screen flex-col">; the base set owns <body>). */
+body[data-tpl-template="quiet-pages"] {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+/* Upstream's staggered rise used inline style="--rise-order: n" (CSP): classes instead. */
+.rise-1 { --rise-order: 1; }
+.rise-2 { --rise-order: 2; }
+.rise-3 { --rise-order: 3; }
+
+/* A page title band and the first section after it stay one unit: the band's bottom padding is the
+   gap (a core element section would add its own margin and leave an empty band). */
+#main-content > header + section.shell {
+  margin-top: 0;
+}
+
+/* TYPO3's #c<uid> anchor inside a section that keeps upstream's id (#subscribe). */
+.tpl-anchor {
+  position: absolute;
+  top: 0;
+}
+
+/* --------------------------------------------------------------------------------------- header */
+
+/* Without JS the header still turns solid once the page scrolls (upstream's [data-scrolled]). */
+@supports (animation-timeline: scroll()) {
+  html:not(.tpl-js) .site-header[data-tpl-header] {
+    animation: qp-header-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 12px;
+  }
+}
+
+@keyframes qp-header-solid {
+  to {
+    background: var(--canvas);
+    box-shadow: 0 1px 0 var(--line);
+  }
+}
+
+/* The phone menu is a modal dialog in the top layer (upstream: a panel below the header). It repeats
+   the header bar, so it covers the whole screen; undo the UA dialog box. */
+.qp-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.qp-menu::backdrop {
+  background: transparent;
+}
+
+.qp-menu nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .qp-menu[open] {
+    animation: qp-menu-in 260ms var(--ease-out-expo);
+  }
+}
+
+@keyframes qp-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+html.tpl-menu-open {
+  overflow: hidden;
+}
+
+/* The "/" keycap of the header's Search pill is the only Geist Mono glyph on most pages: the system
+   monospace draws it, so Geist Mono (71 KB) loads only where it really sets text. */
+.search-trigger kbd.qp-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* The search dialog (Organism/SearchDialog; upstream's .search-* rules style it). Excerpts show while
+   searching; the list has no bullets. */
+.search-dialog .search-excerpt {
+  display: none;
+}
+
+.search-dialog[data-qp-query] .search-excerpt {
+  display: block;
+}
+
+.search-dialog .search-option[hidden] {
+  display: none;
+}
+
+/* The option is the link itself here (upstream: li[aria-selected] > .search-link). */
+.search-dialog[data-tpl-search] .search-link[aria-selected="true"] {
+  background: var(--sunken);
+}
+
+.search-dialog[data-tpl-search] .search-link[aria-selected="true"] .search-enter {
+  opacity: 1;
+}
+
+/* Upstream blurs the page behind the dialog (its CSS keeps only the -webkit- form). */
+.search-dialog[data-tpl-search]::backdrop {
+  backdrop-filter: blur(6px);
+}
+
+/* ------------------------------------------------------------------------------- essay page */
+
+/* Reading progress (upstream's [data-progress] bar, scaled by a script): a scroll-driven animation. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .qp-progress {
+      animation: qp-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes qp-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Code in an essay's text element (upstream: Shiki blocks on the surface colour). */
+.prose-article pre {
+  margin-block: 1.75em;
+  background: var(--surface);
+  color: var(--ink);
+  /* RTE code cannot carry upstream's tabindex="0": wrap instead of scrolling sideways (axe:
+     scrollable-region-focusable on phones). */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  /* Upstream keeps 3.5rem on the right for its copy button; there is none here, so the line that
+     fits the column on a desktop (as upstream's does) is not wrapped early. */
+  padding-right: 1.25rem;
+}
+
+.prose-article pre code {
+  font-family: var(--font-mono);
+}
+
+/* Syntax colours of upstream's Shiki theme (github-light / github-dark-default), as spans in the
+   essay's code (tok-c comment, tok-k keyword, tok-f function, tok-p parameter, tok-v property or
+   constant, tok-s string or pattern); the parameter orange is darkened for AA on white. */
+.prose-article pre .tok-c { color: #6a737d; }
+.prose-article pre .tok-k { color: #d73a49; }
+.prose-article pre .tok-f { color: #6f42c1; }
+.prose-article pre .tok-p { color: #bc4c00; }
+.prose-article pre .tok-v { color: #005cc5; }
+.prose-article pre .tok-s { color: #032f62; }
+.dark .prose-article pre .tok-c { color: #8b949e; }
+.dark .prose-article pre .tok-k { color: #ff7b72; }
+.dark .prose-article pre .tok-f { color: #d2a8ff; }
+.dark .prose-article pre .tok-p { color: #ffa657; }
+.dark .prose-article pre .tok-v { color: #79c0ff; }
+.dark .prose-article pre .tok-s { color: #a5d6ff; }
+
+/* Figures of the essay (core image elements) keep upstream's framed Figure. */
+.prose-article .figure {
+  margin-block: 2em;
+}
+
+.prose-article .figure-frame img {
+  border-radius: 0;
+}
+
+/* A tag without an archive page to filter is a plain chip: no hover promise. */
+span.chip:hover {
+  background: var(--sunken);
+  color: var(--body);
+}
+
+/* Share sheet brand colours (upstream: inline style="--brand: …"). */
+.sheet-target--x,
+.sheet-target--threads { --brand: #0e0e0c; }
+.sheet-target--linkedin { --brand: #0a66c2; }
+.sheet-target--facebook { --brand: #1877f2; }
+.sheet-target--email { --brand: #c2413f; }
+.sheet-target--whatsapp { --brand: #1eb355; }
+.sheet-target--telegram { --brand: #2596d8; }
+
+.dark .sheet-target--x .sheet-icon,
+.dark .sheet-target--threads .sheet-icon {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* ------------------------------------------------------------------------------ home + lists */
+
+/* The section tiles scroll sideways on phones: keyboard users get a visible focus on the row. */
+.section-tiles:focus-visible {
+  outline-offset: 6px;
+  border-radius: var(--radius-card);
+}
+
+/* The archive's section menu keeps its pill open state like upstream's [data-active]. */
+[data-filter-menu][open] > .filter-pill {
+  border-color: var(--ink);
+}
+
+/* The tag filter's options are buttons (shared "filter" chips) drawn as upstream's facets. */
+button.facet {
+  cursor: pointer;
+  text-align: left;
+}
+
+.facet[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The archive grid ends without a short row: when a row of three would end with one or two cards,
+   the first row holds two wider cards (or the first two rows two each) on a six-column grid. While
+   the filter hides cards the plain three columns return. */
+@media (width >= 64rem) {
+  .qp-grid:is([data-qp-rest="1"], [data-qp-rest="2"]):not(:has(> [hidden])) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .qp-grid:is([data-qp-rest="1"], [data-qp-rest="2"]):not(:has(> [hidden])) > * {
+    grid-column: span 2;
+  }
+
+  .qp-grid[data-qp-rest="2"]:not(:has(> [hidden])) > :nth-child(-n + 2),
+  .qp-grid[data-qp-rest="1"]:not(:has(> [hidden])) > :nth-child(-n + 4) {
+    grid-column: span 3;
+  }
+}
+
+/* The opening: the generated hills are crisper than upstream's soft treeline, so on wider screens the
+   paper-coloured mist reaches further down behind the lead and the buttons. */
+@media (width >= 48rem) {
+  html:not(.dark) .hero-shade[data-tpl-hero] {
+    background: linear-gradient(to bottom, var(--canvas) 0%, color-mix(in oklab, var(--canvas) 94%, transparent) 50%, color-mix(in oklab, var(--canvas) 70%, transparent) 69%, transparent 90%);
+  }
+}
+
+/* The credits page's note (Textmedia with imagecols >= 3): a muted caption, links underlined. */
+.qp-credits > * + * {
+  margin-top: 0.5rem;
+}
+
+.qp-credits strong {
+  font-weight: 500;
+  color: var(--body);
+}
+
+.qp-credits a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.qp-credits a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------------------------ contact */
+
+/* The notes beside the contact form (upstream's aside: three short groups). The element's text is
+   one RTE field: headings start the groups, links become a mail link and chips. */
+.qp-notes > * + * {
+  margin-top: 0.75rem;
+}
+
+.qp-notes h2,
+.qp-notes h3 {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: 1.5rem;
+  line-height: 1.33;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.qp-notes > h2:not(:first-child),
+.qp-notes > h3:not(:first-child) {
+  margin-top: 2.5rem;
+}
+
+.qp-notes p {
+  line-height: 1.625;
+  color: var(--body);
+}
+
+.qp-notes a[href^="mailto:"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.qp-notes a[href^="mailto:"]:hover {
+  text-decoration-color: currentColor;
+}
+
+.qp-notes ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.qp-notes ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  border-radius: 999px;
+  background: var(--sunken);
+  padding: 0 0.85rem;
+  font-size: 0.8125rem;
+  color: var(--body);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.qp-notes ul a:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Upstream draws an icon before the mail link and in each "Elsewhere" chip (Lucide mail, Bootstrap
+   X / Bluesky / GitHub). The notes are one RTE field, so the icons come from the link targets: a
+   mask in the text colour, sized like upstream's size-4 / size-3.5. */
+.qp-notes {
+  --qp-icon-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7' /%3E%3Crect x='2' y='4' width='20' height='16' rx='2' /%3E%3C/svg%3E");
+  --qp-icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z'/%3E%3C/svg%3E");
+  --qp-icon-bluesky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948'/%3E%3C/svg%3E");
+  --qp-icon-github: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8'/%3E%3C/svg%3E");
+}
+
+.qp-notes a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qp-notes ul a {
+  gap: 0.375rem;
+}
+
+.qp-notes a[href^="mailto:"]::before,
+.qp-notes ul a[href*="x.com"]::before,
+.qp-notes ul a[href*="bsky.app"]::before,
+.qp-notes ul a[href*="github.com"]::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: var(--qp-icon) center / contain no-repeat;
+}
+
+.qp-notes ul a[href]::before {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.qp-notes a[href^="mailto:"] { --qp-icon: var(--qp-icon-mail); }
+.qp-notes ul a[href*="x.com"] { --qp-icon: var(--qp-icon-x); }
+.qp-notes ul a[href*="bsky.app"] { --qp-icon: var(--qp-icon-bluesky); }
+.qp-notes ul a[href*="github.com"] { --qp-icon: var(--qp-icon-github); }
+
+/* ---------------------------------------------------------------------------------------- forms */
+
+/* Extbase's hidden state fields come wrapped in a <div>: keep it out of the card grid. */
+.qp-form > div:has(> input[type="hidden"]),
+.qp-form-subscribe > div:has(> input[type="hidden"]) {
+  display: none;
+}
+
+@media (width >= 40rem) {
+  .qp-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.qp-field .label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.qp-select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6d79' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+}
+
+.qp-textarea {
+  min-height: 9.5rem;
+  resize: vertical;
+}
+
+.qp-note,
+.qp-subscribe-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.qp-error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #a12c2a;
+}
+
+.dark .qp-error {
+  color: #f0a3a1;
+}
+
+.qp-field.is-invalid .field {
+  border-color: #a12c2a;
+}
+
+/* Core honeypot, moved off-screen without its inline style (CSP). */
+.qp-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* The subscribe box: the field and the button share one rounded box (upstream's markup), the note
+   sits below; an error message takes the note's place. */
+.qp-form-subscribe {
+  position: relative;
+}
+
+.qp-subscribe-field {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+}
+
+.qp-subscribe-input {
+  min-height: 2.75rem;
+  min-width: 0;
+  flex: 1;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 1rem;
+  font-size: 1rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.qp-subscribe-input::placeholder {
+  color: var(--muted);
+}
+
+.qp-subscribe-note {
+  margin-top: 1rem;
+  min-height: 1.5rem;
+}
+
+.qp-form-subscribe .qp-error {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin: 0;
+  min-height: 1.5rem;
+}
+
+.qp-form-subscribe:has(.is-invalid) .qp-subscribe-note {
+  visibility: hidden;
+}
+
+.qp-thanks--inline {
+  margin-top: 2.25rem;
+}
+
+.qp-thanks:focus {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------------------- footer */
+
+.qp-foot-note {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.qp-foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+}
+
+.qp-legal {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.qp-legal .footer-link {
+  font-size: 0.875rem;
+}
+
+@media (width >= 40rem) {
+  .qp-foot-end {
+    justify-content: flex-end;
+    text-align: right;
+  }
+}

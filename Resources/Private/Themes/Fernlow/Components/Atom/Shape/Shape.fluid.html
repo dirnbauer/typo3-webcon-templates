@@ -1,0 +1,11 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A floating flat shape (upstream div.shape: a sun, fern, cloud or leaf that bobs gently and
+    drifts at its own speed while the page scrolls). name is the position class (s-sun, s-fern,
+    s-blob, s-leaf …, placed by overrides.css instead of upstream's inline styles), symbol the
+    sprite symbol it draws. Decorative.
+</f:comment>
+<f:argument name="name" type="string" />
+<f:argument name="symbol" type="string" />
+<div class="shape {name}" aria-hidden="true"><fernlow:atom.icon name="{symbol}" /></div>
+</html>

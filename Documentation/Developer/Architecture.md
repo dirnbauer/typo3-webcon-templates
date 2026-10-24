@@ -66,6 +66,13 @@ Swissfolio is GPL-3.0-only and lost on beauty).
 - Generate images with `ddev typo3 sitepackage:llm:generate-image` (lab command; keys
   stay in the vault). Prompts go into `Build/Templates/<slug>/image-prompts.json`, one
   art-direction preamble per template so each set reads as one shoot.
+- **Decision (integration, 2026-10-24) — generated additions.** Inner pages may get pictures
+  of their own beyond the replacements: they ship as assets.yaml rows with a
+  `derived/<name>.webp` source (bytes in `Build/Templates/<slug>/derived/`, `licence:
+  generated`, `aiGenerated: true`), referenced from the mapping by fixture path. Result: 170
+  AI-generated content images in nine templates, replacements included (Halftone has none);
+  every one is on its site's credits page and in the notices. No pictured person is real;
+  portraits show fictional people.
 
 **Identity/contact data:** every site is a *fictional* business. Keep the template's
 fictional names; scrub anything real (real restaurants, chefs, brands, real phone
@@ -84,6 +91,7 @@ Classes/
   Command/ImportCommand.php          webcon-templates:import  (mini importer, in ddev)
   Command/SeedSiteCommand.php        webcon-templates:site:seed
   Components/<Theme>/ComponentCollection.php   one Fluid 5.3 collection per theme
+  Components/<Theme>/ViewHelpers/    theme-local ViewHelpers (Halftone, Yoga Fitness: reading time)
   DataProcessing/…                   only if a skin needs data core cannot give
   Importer/…                         filters + emitters (PHP 8.5 Dom\HTMLDocument)
   Seeding/…                          site.json loader, DataHandler map builder, FAL importer, identity map
@@ -145,7 +153,7 @@ Build/
   .cache/                            throwaway scripts and tool caches (git-ignored)
 Tests/{Unit,JavaScript,Functional}/   Unit: plain PHPUnit; JavaScript: node --test; Functional: fixtures only
 phpstan.neon                         level 8, no baseline (standalone and in the lab)
-Documentation/                       Developer/{Architecture,Importer,JavaScript,AddingATemplate}.md
+Documentation/                       Templates.md (one section per template), Developer/{Architecture,Importer,JavaScript,AddingATemplate}.md
 THIRD_PARTY_NOTICES.md               per template: repo@commit + full MIT text; fonts OFL; photo credits
 ```
 
@@ -362,7 +370,28 @@ same type would be a new column and is not allowed.
 **Decision (core) — cost, measured.** TcaSchema `267,011,792 → 288,085,229 B` (+21.1 MB,
 ≈ 1.17 MB per CType: more than the 0.7 MB estimate because each type carries the
 `overrideChildTca` of its item form); `ContentBlocks_Compiled.php` 11,955,260 → 12,459,829 B;
-`tca_base` 5,976,274 → 6,143,578 B.
+`tca_base` 5,976,274 → 6,143,578 B. With all ten templates: see §14 (the ten themes added
++0.2 MB, only through new fields and variants).
+
+**Decision (integration, 2026-10-24) — variants and fields from ten templates.** Reuse an
+existing int with the theme's `altLabels` first (Halftone and Ocra needed no new int). New ints
+were appended from a range per template so parallel work never collides: `100 + 10 × (§2 rank −
+1)` (Quell 120–129, Parley 150–159, Halftone 170–179, Quiet Pages 180–189; Odera's later
+expansion 200–209). In use: hero 150, tabs 151, cards 152, pricing 153, statement 154 (Parley),
+itemlist 120 (Quell), posts 180–184 (Quiet Pages; Halftone reuses 180). A variant's `templates`
+list names every template whose site JSON uses it. Fields added the §5 way (existing columns):
+`logos.lead`, `cta.images`, `cta.note`.
+
+**Decision (integration) — a theme without forms drops the Form element.** The form guard hides
+only this extension's definitions; other extensions' (Desiderio's eleven, with real recipients)
+are offered on every site that keeps `form_formframework`. Halftone has no forms, so its
+`CType.keepItems` leaves the Form element out (verified: 7070/7073 offer 9 types, none a form).
+
+**Verified (integration, 2026-10-24, FormEngine + wizard, `Build/.cache/final/cross-site.php`).**
+camino 99 (553 CTypes), blog 15, desiderio 505 and astryx 1290: no `webcon_templates_*` CType, no
+wizard element, no template form definition. Each template root and one inner page: exactly the
+archetypes its set lists (4 Halftone … 14 Parley) + the six core types (five on Halftone), the
+wizard the same, the Form element exactly the theme's own definitions (1–8), nothing foreign.
 
 **Decision (core) — variants, tones, proven on a throwaway site.** FormEngine applies
 `keepItems` *before* `addItems` and `removeItems` after (TcaSelectItems), so `keepItems`
@@ -486,6 +515,26 @@ option: `Documentation/Developer/Importer.md`.
 - Drafts (`--write-templates`) go to `Themes/<Theme>/ContentElements/<archetype>/frontend.fluid.html`
   (one `f:switch` case per variant) and `Themes/<Theme>/Components/Organism/{SiteHeader,SiteMenu,SiteFooter}/`.
 
+**Decision (integration, 2026-10-24) — what the ten templates added.**
+- `derived/…` asset rows ship (and are credited) without a File rule: generated additions, a
+  hand-written `@font-face` file that dedupes upstream's identical font files (Ocra's
+  `derived/fonts.css`, referenced from `css.fontFaces`), static frames of Lottie animations
+  (Parley). The import never overwrites a file it did not write (a hand-placed fixture is
+  skipped as unknown), so delete such a fixture before its row moves to `derived/`.
+- Pages take `files:` (a rule read from the page's route, or literal fixtures; an article's
+  `media`) and `fields:` with core's camelCase columns (`lastUpdated`). Literal content entries
+  may be records of other tables (`table: sys_category`). File rules take `link:` (→
+  `sys_file_reference.link`; Quiet Pages links "Photo by … on Unsplash").
+- The credits generator lists a file once (two upstream files replaced by one fixture) and names
+  a decorative picture by its credit. It states only the **largest** group of identical credits
+  once; give all generated rows of a template one generator/modifications string, worded true
+  for the whole group, or half the thumbnails repeat a long line (known limitation: stating
+  every sizeable group would be better).
+- Known limitation: `curlyQuotes` also curls quotes inside `<pre>`/`<code>` (Quiet Pages' code
+  sample); write `&#39;` in the mapping until the rule skips code.
+- The labels filter merges and never drops a unit: to prune one, delete the theme XLIFF and
+  re-run `--filter=labels`.
+
 ## 7. Sites and seeding
 
 - Site identifier `template-<slug>`, `config/sites/template-<slug>/config.yaml` in the lab
@@ -536,7 +585,10 @@ option: `Documentation/Developer/Importer.md`.
   ]
 }
 ```
-  Link placeholders: `{{page:<key>}}` (this site), `{{site:<identifier>}}`/`{{uid:<n>}}`.
+  Link placeholders: `{{page:<key>}}` (this site), `{{site:<identifier>}}`/`{{uid:<n>}}`;
+  `{{pageuid:<key>}}` is the bare uid of a page of this site for page *relations* (the posts
+  `pages` field): `{{page:}}` yields `t3://page?uid=N`, which DataHandler silently drops in a
+  group field.
 
 **Decision (seeder, 2026-10-24):** built as `Classes/Seeding/` + `SeedSiteCommand`; schema
 `Resources/Private/Data/Sites/_schema.json` (draft 2020-12, checked by our own
@@ -605,6 +657,23 @@ other, so no new Composer dependency). Where reality forced a choice:
 - **Fixed inner pages (Odera pilot):** a page with `uid` root+3 … root+9 is created with exactly
   that uid (`suggestedInsertUids`), so a theme set can name pages in `settings.yaml` before they
   exist: Odera's Book (7003) is `navigation.ctaPage`, `footerPages` is `7004,7005,7006,7003,7007`.
+- **Integration (2026-10-24):**
+  - Never put a page and its own children in one group relation: core's
+    `GreedyDatabaseBackend` can answer the whole relation from the runtime cache of one parent
+    and lose records (Halftone's desk + articles lost the desk). Link the parent through
+    `cta_link`, pick the children in `pages`.
+  - A seed run killed mid-write (ddev restart, DB crash, disk full) leaves records whose stored
+    `recordHash` no longer matches, and file references the identity map does not know: the
+    next run reports them as "changed by an editor" and skips them. In the lab nobody edits the
+    demo sites, so compare the record with the JSON, then `--template=<slug> --force` (Ombra's
+    chef page; Yoga Fitness' credits element carried 63 live references for 41 assets). Check
+    afterwards that live `sys_file_reference` rows equal each record's counter column.
+  - The lock queue is roughly FIFO and the JSON is read after the lock is taken: queue the
+    idempotence run right after your own, and to change the JSON while a run *waits*, kill that
+    waiting process (it holds nothing), never the holder. Killing the host `ddev` client does not
+    stop the PHP process in the container.
+  - EXT:solr's garbage collection runs on every DataHandler delete; with the Solr container down
+    each call waits ~3 s for a connect timeout, and seeds take 15–45 min instead of 1–4.
 - **Scratch site:** `--scratch` seeds `_scratch.json` (core header/text/shortcut + cms-styleguide
   inline 1:n:n tables for nested collections) without the reservation; it needs a free
   `rootUid` outside the blocks (7099 was used for the first idempotence proof, before the
@@ -677,6 +746,29 @@ Odera's Team page). Theme CSS keeps one gap and marks the seam with a hairline a
 accent dot; a title band and the section it introduces stay one unit, two text elements one flow.
 Display headings get `text-wrap: balance` (no orphan word).
 
+**Decision (integration, 2026-10-24) — CSS patterns the ten templates share.**
+- Upstream fit-to-width scripts (giant wordmarks, names) become container query units:
+  `container-type: inline-size` on the wrapper and a font size in `cqi` measured once on the
+  original (Fernlow `27.45cqi`, Ocra `36cqi`, Quell `calc(100cqi / 5.45)`).
+- Upstream scroll scripts become CSS scroll-driven animations under `@supports
+  (animation-timeline: …)` + `prefers-reduced-motion: no-preference` (`scroll(root)` for
+  header and name effects, named `view-timeline`s for progress lines and mid-screen highlights);
+  animate the individual `translate`/`scale` properties so upstream's own `transform` keeps
+  working. Upstream's reduced-motion reset (`* { animation: none !important }`) also stops
+  scroll-driven animations, so a state that is not motion (a menu button that appears after
+  scrolling) needs a small module.
+- Upstream palettes often miss AA (Formgong muted greys at 3.6:1, white or orange on orange at
+  2.8:1). Fix the tokens with the smallest change (Ocra: a darker muted grey, burnt orange for
+  orange text, ink on the orange band) and name it as a departure in `Documentation/Templates.md`.
+  Focus rings need the contrast too: a ring in the accent colour vanishes on a section of that
+  colour (Fernlow's berry ring on berry; give toned sections their own `--focus`).
+- Motion that runs longer than 5 s next to content (marquees, tickers, spinning badges) gets a
+  pause: on hover/focus, and a control that works without JS (a checkbox with `:has()`), hidden
+  under reduced motion.
+- Tailwind themes: preflight has `[hidden] { display: none !important }`, so toggle with a parent
+  attribute instead of `hidden`; classes written only in EXT:form YAML or upstream inline styles
+  are not seen by `@source` (write them literally in Fluid, or into `overrides.css`).
+
 ## 10. JavaScript
 
 Static HTML first; every page must read completely with JS disabled. No framework, no
@@ -720,7 +812,18 @@ install (`cacheHash.enforceValidation`), so a hand-written `/book?topic=Implants
 every value cached its own copy of the page. Skins append `#topic=<value>` to the booking link
 (no cHash, one cache entry); the module preselects from `location.hash`, scrolls the form's section
 into view, and keeps a `#topic=` link on the current page when that page has the form (upstream's
-in-page booking on the one-pager; without JS the link opens the booking page).
+in-page booking on the one-pager; without JS the link opens the booking page). The other
+templates use the same pattern with their own keys (`#piece=`, `#slot=`, `#card=`, `#project=`,
+`#material=`, `#category=`, `#q=`, `#tag=`); values are option keys without spaces, mapped to
+labels in the form definition.
+
+**Measured (integration, 2026-10-24) — site bundles** (loader + listed modules + their imports,
+gzip -9, what every visitor downloads): Halftone 1.8 KB, Ombra 2.5, Quell 3.7, Parley 3.9,
+Fernlow 4.8, Ocra 5.2, Odera 5.4, Atelier Kō 5.4, Quiet Pages 5.9, Yoga Fitness 5.9 — all within
+6 KB; motion parts and dialogs (Odera's pinned scenes, Fernlow's card stack, Quiet Pages' search)
+load on demand on top. Known difference: the shared `reveal` fires on the first visible pixel,
+upstream observers used a negative `rootMargin`, so sections rise slightly earlier than in the
+originals.
 
 ## 11. Page templates
 
@@ -795,6 +898,34 @@ Magazine templates (Halftone, Quiet Pages): articles are ordinary pages (doktype
 with subtitle/abstract/media/author/lastUpdated/categories, listed by the `posts`
 archetype (MenuProcessor). No EXT:blog.
 
+**Decision (integration, 2026-10-24) — article pages, footers, link pages.** Six templates
+have articles (Odera, Atelier Kō, Ocra journals; Parley, Yoga Fitness blogs; Halftone and Quiet
+Pages). The verified pattern:
+- PAGEVIEW has no `data` variable, and `record-transformation` on `page.10` throws ("Missing
+  typeField doktype"). An article head takes its page record from the breadcrumb entry whose
+  `data.uid` equals `page.id`. The base set's breadcrumb (`page.10.dataProcessing.40`) has
+  `includeNotInMenu = 1` since the integration round: rootline menus drop nav-hidden pages, and an
+  article an editor hides in menus lost its head and h1 (found on Halftone; Odera, Atelier Kō and
+  Yoga Fitness read the head the same way). Verified: no rendered page changed, a nav-hidden Odera
+  article keeps its h1.
+  `f:render.text` accepts such page records, so heads stay inline-editable.
+- `starttime`, `crdate` and `tstamp` are Record API system properties
+  (`{record.systemProperties.publishAt}`), not fields. Reading time comes from theme-local
+  ViewHelpers (Halftone, Yoga Fitness; candidates for the shared `tpl:` namespace).
+- `posts` reads `{directory}` (subpages of the page in `pages`) and falls back to `{data.pages}`
+  in the given order when the picked pages have no subpages (curated cards). `special =
+  directory` with an empty value lists the *current* page's subpages: guard every link-driven
+  menu processor with `if.isTrue.field`. Theme TypoScript may extend the archetype's data
+  processing (Atelier Kō adds a `product` database query and a `picked` menu so product data
+  lives once, on the product page).
+- A footer that lists pages without fixed uids: `levels = 2` on the base set's footer menu and
+  subpages under the footer pages (Atelier Kō); fixed `root+3…+9` uids otherwise.
+- Link pages (doktype 3) to a one-pager's sections render the target page at their own URL
+  (200, canonical to the target); menus print the anchor (Ombra Concept, Fernlow FAQ, Yoga
+  Fitness Schedule/About/FAQ, Halftone Picture credits).
+- The header renders a dropdown for every menu entry with subpages; a theme whose blog has many
+  posts limits it (Parley shows workflows, not posts).
+
 ## 12. Quality gates (per template)
 
 - Renders 200 on every seeded URL, one `h1`, 404 works, no PHP/Fluid warnings in the log.
@@ -823,6 +954,25 @@ ddev typo3 content-blocks:lint ; ddev typo3 fluid:analyze --json
 
 The per-template recipe with every known trap: `Documentation/Developer/AddingATemplate.md`.
 
+**Integrator round (whole extension, all ten sites)** — run after merging template work;
+throwaway scripts in `Build/.cache/final/` (git-ignored; copy the method, not the files):
+1. `ddev mutagen sync`, **one** full `cache:flush`, `site:seed --all`, then `--all` again → every
+   site `0 change(s)`, nothing skipped. A skip after a killed run: §7 integration notes.
+2. Crawl every page of every site JSON (`crawl.py`): 200, exactly one `<h1`, `noindex, follow`,
+   the theme's `data-tpl-template`, no exception code in the visible HTML; `/does-not-exist`
+   → 404 with the theme's error page; link pages answer 200 with the target or 3xx; the other
+   lab sites still 200.
+3. FormEngine and wizard on camino, blog, desiderio, astryx and on each template root + one
+   inner page (`cross-site.php`, §5 "Verified"). Count only wizard *elements*: group headers
+   (`webcon_templates`, `camino_hero` …) stay in the wizard array even when empty.
+4. The PHP and JS gates above, `fluid:analyze` filtered on the vendor path
+   `webcon-templates` (with a hyphen), `content-blocks:lint` filtered on this package.
+5. `build-notices.php` (regenerate) then `--check`.
+6. axe on every home at 1440 and 390, reduced motion and motion allowed, 2.5 s settle after
+   scrolling (mid-reveal colours are not findings).
+7. Contact sheets: home fold at 1440 and 390 next to the upstream demo (`upstream.json`
+   `demoUrl`), and a thumbnail of every page (`shoot.mjs`, `sheets.py`) — look at them.
+
 ## 13. Lab rules that apply
 
 - Edit in `packages/webcon_templates` (linked into vendor by `Build/Scripts/lab-link.sh`).
@@ -834,3 +984,34 @@ The per-template recipe with every known trap: `Documentation/Developer/AddingAT
 - Mutagen: after big file writes run `ddev mutagen sync` before testing in the container.
 - Naming: never `wc_`; use `webcon_`.
 - Commit with explicit paths, never `-a`; other sessions may commit in the lab repo.
+- Lab under load (lessons of the ten-template round, 2026-10-24): the web container runs under
+  qemu; `ddev typo3 …` can hang behind a Mutagen scan, while `docker exec -w /var/www/html
+  ddev-webconsulting-typo3-lab-web php vendor/bin/typo3 …` starts at once. Check `ddev exec df -h
+  /var/www` before a full flush: several workers writing their own 288 MB TcaSchema temp copy
+  filled the disk (every site 500, "cache file could not be written"; later MariaDB crashed with
+  OS error 28). Never `ddev restart` or upgrade DDEV while parallel agents run; poll a
+  restarting container with `docker inspect`, not with `ddev exec` (it auto-starts the project).
+  `pgrep -f <pattern>` in a wait loop matches its own shell: wait on a PID or a log marker.
+- Parallel template work: run lab `ddev` commands with `< /dev/null`, batch mapping/label/CSS
+  changes into one import, warm URLs with `curl -m 290` before Playwright (30 s default timeouts
+  fail on a cold render), and refresh XLIFF without the schema rebuild by deleting
+  `var/cache/data/l10n/*` (+ `cache:flush -g pages`; `-g l10n` is not a group).
+
+## 14. Footprint (measured 2026-10-24, all ten templates)
+
+Lab, TYPO3 14.3, after one full flush; files in `var/cache/code/`:
+
+| Cache | Size | Before the extension | Note |
+|---|---|---|---|
+| `core/TcaSchema_*.php` | 288,275,845 B | 267,011,792 B | +21.3 MB: 18 CTypes + 2 child tables (§5); the ten themes added 0.2 MB (fields, variants) |
+| `core/ContentBlocks_Compiled.php` | 12,461,881 B | 11,955,260 B | |
+| `core/tca_base_*.php` | 6,146,421 B | 5,976,274 B | |
+| `typoscript/` per template site | 5.74–5.86 MB | — | include tree `site-template-setup-template-<slug>.php` 4.07–4.12 MB + resolved setup 1.48–1.51 MB + constants 0.05 MB |
+| `typoscript/` per other site (comparison) | camino 6.48 MB, desiderio 8.69 MB, astryx 8.48 MB | | |
+
+Per page-cache-cold request (after `cache:flush -g pages`, system caches warm; PHP-FPM
+"last request memory" of the worker that served it): every template home **61 MB** peak, 2.0–3.0 s
+under qemu; camino 65 MB, desiderio 73 MB, astryx 72 MB. A template site's TypoScript is the
+smallest in the lab because the base set loads no fluid_styled_content and no Content Blocks
+virtual set. Method: `Build/.cache/final/measure.php` (FPM status `?full&json`, the worker whose
+request counter moved).

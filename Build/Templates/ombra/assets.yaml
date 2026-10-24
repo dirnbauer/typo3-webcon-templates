@@ -1,0 +1,372 @@
+# Ombra — licence manifest (contract §2/§6). Every shipped file has a row; the importer's
+# assets filter fails on an unknown licence, a sha256 mismatch or a denylisted file.
+#
+# Photos (Build/Research/selected-templates.json, imagesDetail): the author's first commit
+# e96e414 shipped chef, concept, detail, interior and wine as PNGs with OpenAI C2PA manifests
+# (claim generator "gpt-image", digitalSourceType trainedAlgorithmicMedia, 2026-06-19); commit
+# a20b0f4 converted them to WebP. AI images made by the author for the template, no third-party
+# rights holder, published with the repository under MIT: kept and credited as AI-generated.
+# The hero (Shutterstock match) and the menu photo (Vecteezy, licence forbids template use) are
+# REPLACED by images generated for this site in the same grade (image-prompts.json); both
+# originals and the Michelin stars SVG are denylisted in Build/Data/banned.json. The stars SVG
+# is stripped from the header (mapping.yaml strip.drop) and never shipped. The pictures of the
+# inner pages (Menu, Chef, Sala) are generated in the same grade and ship as derived/ files.
+# Credit wording (the credits page states the majority credit once, captions carry the rest):
+# generator strings without parentheses, modifications as a visitor reads them.
+defaults:
+  author: Andrei Alba
+  licence: MIT
+  licenceUrl: https://github.com/xocothemes/ombra/blob/3d005a7eef5b9fd624e6af2861e1a32fb8997599/LICENSE
+  origin: xocothemes/ombra@3d005a7
+  aiGenerated: true
+  generator: OpenAI, with C2PA manifest
+  modifications: none
+assets:
+  - source: assets/_astro/chef.ByOMfsm6_dFQeW.webp
+    sha256: d555652cebec622ac7cda89e9482186a12a01dcf0f956bf0f4c29d952e6db5f0
+    kind: content
+    role: chef
+    decision: keep
+    alt: 'Chef Elia Marchetti in profile'
+  - source: assets/_astro/concept.DxQYs0yM_Z1pitqQ.webp
+    sha256: 723d59ca5e807a9e1093e8a6e36d02521dc114313d085e68ca6c612da1d15339
+    kind: content
+    role: concept
+    decision: keep
+    alt: 'Embers and a low flame in the hearth'
+  - source: assets/_astro/detail.CnnXWnRq_yDXQA.webp
+    sha256: 7c6b7d8589c0f21dd32e7a0508fb8fe859271c66520fad525ad20c60229ec92b
+    kind: content
+    role: detail
+    decision: keep
+    alt: 'A small course in a raku bowl'
+  - source: assets/_astro/interior.DThgacfC_Z23yJql.webp
+    sha256: 09cec229b739ad7ee8f5143e57b964f23a9473583cf0ab3faeb7dabe50ed3250
+    kind: content
+    role: interior
+    decision: keep
+    alt: 'The oak counter, terracotta walls and hearth'
+  - source: assets/_astro/wine.CjklicBW_q1ysA.webp
+    sha256: 000dff0f7ff699b404ce93e706f16e2e552754d585f29a787cd26a8afc6b5c78
+    kind: content
+    role: wine
+    decision: keep
+    alt: 'Red wine beside a tall candle'
+  - source: assets/_astro/hero.DLSKqXhp_1Gv7Kn.webp
+    sha256: cd6eb31763f23929fd03f8b0a2d09aadba84b1c520659e9816434595ad319e30
+    kind: content
+    role: hero
+    decision: replace
+    replacement: images/hero.png
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (hero)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A small plated course under a billowing curl of wood smoke, the hearth glowing behind'
+    notes: 'Upstream hero matches a Shutterstock photo (2019); replaced, original denylisted (banned.json ombra-hero-shutterstock). Second attempt hero-b (GPT Image 2.5): the first (gpt-image-2) was too murky for the opening.'
+  - source: assets/_astro/menu.OI912BVC_2uPfA4.webp
+    sha256: 41d3e978439f49ee40834a5866672ad1f500c1fe469817e42707ecb506686b52
+    kind: content
+    role: menu
+    decision: replace
+    replacement: images/menu.png
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (menu)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Quinces, fennel, ash-dusted beetroot and langoustines laid out before service'
+    notes: 'Upstream menu photo is Vecteezy #77134079 (licence forbids use in a template); replaced, original denylisted (banned.json ombra-menu-vecteezy).'
+  - source: assets/_astro/michelin-stars.CbroH3dW.svg
+    sha256: 4af73be8c27ecd42743e52908d16a9986e5c060d90962c85b6c5c911ec3f3047
+    kind: chrome
+    role: stars
+    decision: drop
+    alt: ''
+    notes: 'Trademark artwork; stripped from the header (strip.drop .brand-stars), never shipped.'
+  # Generated for the inner pages (image-prompts.json), shipped as derived files (cwebp -q 82 -metadata none).
+  - source: derived/pass.webp
+    sha256: 1d117198c083158f92f4f3f981e7192e0b3c522c05704d744ae3582ac043e210
+    kind: content
+    role: pass
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (pass)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A row of finished courses on the oak pass under two brass lamps'
+  - source: derived/course.webp
+    sha256: 19eac92d45ccfd865ffae3fa9f8891c63f1e916d9cd8b4b290cdf3858e98baea
+    kind: content
+    role: course
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (course)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Ash-baked beetroot with aged sheep’s butter on a raku plate'
+  - source: derived/pour.webp
+    sha256: 8470e721bf25053f2fadb8b83834b0c2af659ed0424657a1eb6e78af2c514574
+    kind: content
+    role: pour
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (pour)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Red wine poured into a glass on the counter, the hearth behind'
+  - source: derived/bread.webp
+    sha256: 6b4aed63a1a541c30fe7faaa976f674368645da83a6099e24219ddd933362595
+    kind: content
+    role: bread
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (bread)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Torn sourdough and ash-streaked butter on an oak board'
+  - source: derived/notebook.webp
+    sha256: 37377e910ff183e67b91d5c17c66021bd865761f241f42ded73b91585e36a9e2
+    kind: content
+    role: notebook
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (notebook)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A cook’s notebook open on the pass, pencil sketches of plates'
+  - source: derived/hands.webp
+    sha256: e2e01d26d9608bb237a61a177bb1eae8e9552a2d51f1584a749a4ed98a4b2ec6
+    kind: content
+    role: hands
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (hands)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Two cooks’ hands finishing a course at the pass'
+  - source: derived/fire.webp
+    sha256: e7830194bea54ebb0b3587c18eb2c383e0630ff38f98d0cefdf9e9ef55e88433
+    kind: content
+    role: fire
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (fire)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Oak logs and vine cuttings catching in the hearth'
+  - source: derived/crates.webp
+    sha256: 6eac08b8a3dfd0e9d543dd7b312690f7f78e03b44e53a42aa5be91c7a6d2fbe9
+    kind: content
+    role: crates
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (crates)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Market crates at the kitchen’s back door at first light'
+  - source: derived/niche.webp
+    sha256: 8194b147aed0ca91676464f1925a4e0508394deebc18c5e3a3f745673427db15
+    kind: content
+    role: niche
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (niche)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A beeswax taper in a niche of the terracotta wall'
+  - source: derived/stool.webp
+    sha256: af7a71bbd0a8173df31f757caf4cb9abecfbabb80f1fe3ada232c318dffb99bc
+    kind: content
+    role: stool
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (stool)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'The curving oak counter laid for twelve, seen from a stool'
+  - source: derived/door.webp
+    sha256: 92fcf82e52fab3bcc52c7ab8031ba43e21d7b54b49ace67ea1a831a69c960ee1
+    kind: content
+    role: door
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (door)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'The unmarked door and its iron lamp in the lane at night'
+  - source: derived/private.webp
+    sha256: cc226fb4cb97491c2ec68870a8251d83ff54f16fe2315f49a7708a101940ceee
+    kind: content
+    role: private
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (private)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'The counter laid as one table for a private evening'
+  # Fonts: @fontsource packages bundled by the Astro build (self-hosted, OFL-1.1).
+  - source: assets/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2
+    sha256: 8048ac209bec741e1c29cd0cfac5aac1c0c2ba8c3ddbd4a58fa9bd92ef5c63c2
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Cormorant Project Authors (Christian Thalmann)
+    origin: '@fontsource/cormorant-garamond (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff
+    sha256: b926f33f9d3d5cb64e639b8fe9ad5380560a63f3e7a29d212f2b80a2d22ec051
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Cormorant Project Authors (Christian Thalmann)
+    origin: '@fontsource/cormorant-garamond (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2
+    sha256: e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Cormorant Project Authors (Christian Thalmann)
+    origin: '@fontsource/cormorant-garamond (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff
+    sha256: 337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Cormorant Project Authors (Christian Thalmann)
+    origin: '@fontsource/cormorant-garamond (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2
+    sha256: ae062b6d5ae308e7edf61b28b07b9984bbb6e961b1f34d9b2c2f4389c33f21ea
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Cormorant Project Authors (Christian Thalmann)
+    origin: '@fontsource/cormorant-garamond (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff
+    sha256: 6d837ba78b1d06e83248201bfc5de93b6e1c67aed36820021cff3db9602542c8
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Cormorant Project Authors (Christian Thalmann)
+    origin: '@fontsource/cormorant-garamond (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/source-sans-3-latin-400-normal.DQi5PRDE.woff2
+    sha256: 0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: Adobe (Paul D. Hunt), Source Sans 3 Project Authors
+    origin: '@fontsource/source-sans-3 (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/source-sans-3-latin-400-normal.AFMiCETP.woff
+    sha256: 0993784572e60931aeef55e51aad47aaabb6aad99647fd9846ee8539707e539e
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: Adobe (Paul D. Hunt), Source Sans 3 Project Authors
+    origin: '@fontsource/source-sans-3 (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/source-sans-3-latin-600-normal.DeckBYAU.woff2
+    sha256: 14527d193b0e30bc32ef931549a246cdfd286573bb12869b7e052b8101a39d38
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: Adobe (Paul D. Hunt), Source Sans 3 Project Authors
+    origin: '@fontsource/source-sans-3 (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/source-sans-3-latin-600-normal.BvDVuF-j.woff
+    sha256: d0c10bc29d07ecd2057786b961a628e683b5aa8d9d541d7d81f79c3d8d83b37e
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: Adobe (Paul D. Hunt), Source Sans 3 Project Authors
+    origin: '@fontsource/source-sans-3 (npm), bundled by the upstream Astro build'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  # OFL texts next to the fonts (both @fontsource packages name the file LICENSE).
+  - source: licences/npm/@fontsource/cormorant-garamond/LICENSE
+    sha256: 732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Cormorant Project Authors (Christian Thalmann)
+    origin: '@fontsource/cormorant-garamond (npm) LICENSE'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+    target: Resources/Public/Themes/Ombra/Fonts/OFL-CormorantGaramond.txt
+  - source: licences/npm/@fontsource/source-sans-3/LICENSE
+    sha256: 18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: Adobe (Paul D. Hunt), Source Sans 3 Project Authors
+    origin: '@fontsource/source-sans-3 (npm) LICENSE'
+    aiGenerated: false
+    generator: ''
+    modifications: none
+    target: Resources/Public/Themes/Ombra/Fonts/OFL-SourceSans3.txt

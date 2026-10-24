@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    One class as upstream's a.class-card: the photo with the level tag (badge), the title in
+    Instrument Serif, the short text, the meta row from the item's facts (the first with the clock,
+    the others with the level bars; the fact label is read before the value, sr-only, like
+    upstream's "Duration:") and the round arrow. The card is one link (item link); without a link
+    it is an article.
+</f:comment>
+<f:argument name="item" type="object" />
+<f:variable name="href"><f:if condition="{item.link.url}"><f:uri.typolink parameter="{item.link}" /></f:if></f:variable>
+<f:if condition="{href}">
+    <f:then><a class="class-card" href="{href}"><f:render section="Card" arguments="{item: item}" /></a></f:then>
+    <f:else><article class="class-card"><f:render section="Card" arguments="{item: item}" /></article></f:else>
+</f:if>
+<f:section name="Card">
+    <div class="class-card__media">
+        <f:for each="{item.image}" as="image" iteration="i"><f:if condition="{i.isFirst}"><yogafitness:atom.picture image="{image}" maxWidth="900" sizes="(min-width: 1100px) 30vw, (min-width: 720px) 46vw, 92vw" /></f:if></f:for>
+        <f:if condition="{item.badge}"><span class="tag tag--glass">{item -> f:render.text(field: 'badge')}</span></f:if>
+    </div>
+    <div class="class-card__body">
+        <div>
+            <h3>{item -> f:render.text(field: 'title')}</h3>
+            <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
+            <f:if condition="{item.facts}">
+                <div class="class-card__meta">
+                    <f:for each="{item.facts}" as="fact" iteration="f"><span><yogafitness:atom.icon name="{f:if(condition: f.isFirst, then: 'clock', else: 'level')}" size="14" /><span class="sr-only">{fact.label}:</span>{fact.value}</span></f:for>
+                </div>
+            </f:if>
+        </div>
+        <span class="class-card__go" aria-hidden="true"><yogafitness:atom.icon name="arrow-up" /></span>
+    </div>
+</f:section>
+</html>

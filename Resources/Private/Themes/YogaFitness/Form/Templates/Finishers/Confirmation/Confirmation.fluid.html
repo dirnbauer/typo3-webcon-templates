@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The thank-you state of the Yoga Fitness forms (the definitions' Confirmation finisher option
+    templateRootPaths.20): upstream's form-status line in the place of the form, with the
+    visitor's name filled in; nothing was sent or stored. The subscribe row keeps its height.
+</f:comment>
+<div class="form-sent" id="{form.identifier}" role="status">
+    <p class="form-status">{message -> f:sanitize.html() -> f:transform.html()}</p>
+</div>
+</html>

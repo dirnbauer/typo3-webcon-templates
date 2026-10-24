@@ -1,0 +1,104 @@
+# Ocra's "Commission your own shape" form (upstream: the Formgong form in
+# article.row#commission). Template sites take no uploads (Forms/_shared/README.md), so upstream's
+# drop zone becomes a note in the same dashed box: sketches and photos travel by e-mail after the
+# first answer. The text area grows with its text (CSS field-sizing) and counts its characters
+# (theme module Ocra/form). Honeypot on, one Confirmation finisher, nothing mailed or stored.
+identifier: ocraCommission
+label: 'Ocra: commission your own shape'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Send the idea'
+  ocraVariant: fgk-commission
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Got it, {name}.|We will look at the drawings and reply with a price range and a date.|Send another idea'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: idea
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: message
+        type: Textarea
+        label: 'What would you like?'
+        properties:
+          ocraCounter: true
+          fluidAdditionalAttributes:
+            placeholder: 'Twelve plates for a small restaurant, in the orange glaze…'
+            required: required
+            maxlength: 800
+            rows: 3
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 800
+      -
+        identifier: files-note
+        type: StaticText
+        label: 'Sketches or photos'
+        properties:
+          ocraStyle: zone
+          text: 'Send them when we reply: up to 3 files, 5 MB each.'
+      -
+        identifier: you
+        type: GridRow
+        label: ''
+        renderables:
+          -
+            identifier: name
+            type: Text
+            label: Name
+            properties:
+              fluidAdditionalAttributes:
+                autocomplete: name
+                placeholder: 'Giulia Neri'
+                required: required
+                maxlength: 100
+            validators:
+              -
+                identifier: NotEmpty
+              -
+                identifier: StringLength
+                options:
+                  minimum: 1
+                  maximum: 100
+          -
+            identifier: email
+            type: Email
+            label: Email
+            properties:
+              fluidAdditionalAttributes:
+                autocomplete: email
+                placeholder: 'giulia@example.com'
+                required: required
+                maxlength: 160
+            validators:
+              -
+                identifier: NotEmpty
+              -
+                identifier: EmailAddress
+              -
+                identifier: StringLength
+                options:
+                  minimum: 3
+                  maximum: 160
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          ocraStyle: sr
+          text: 'Demo form: nothing you enter here is sent or stored.'

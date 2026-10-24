@@ -1,0 +1,16 @@
+# Backend layout WebconOmbraPage (Architecture.md §11): one column "main" (colPos 0), rendered by
+# Resources/Private/Themes/Ombra/Templates/Pages/WebconOmbraPage.fluid.html. Imported only by the
+# "Template: Ombra" set (Configuration/Sets/TemplateOmbra/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconOmbraPage {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ombra.xlf:backendLayout.page
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ombra.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

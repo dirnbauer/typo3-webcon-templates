@@ -1,0 +1,153 @@
+# Ocra's "Book a Saturday class" form (upstream: the three-step Formgong form in
+# article.row#workshop), for all three classes: the slot chips are the Saturday class's two times,
+# the glaze morning and a private evening; dates and prices preselect theirs by the option's key
+# (#slot=morning, #slot=glaze …: JS module topic, no space in the fragment). Upstream switched
+# the steps with JavaScript; here every step is an
+# EXT:form page, so it works without JS: each POST is uncached and validated, the progress bar
+# and "Step 1 of 3" are drawn by the theme's Form template. Honeypot on, one Confirmation
+# finisher, nothing mailed or stored.
+identifier: ocraWorkshop
+label: 'Ocra: book a class'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: Book
+  ocraVariant: fgk-steps
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'See you at the wheel, {name}.|We will confirm the date by email. Wear something you do not mind getting muddy.|Book another'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: when
+    type: Page
+    label: ''
+    renderingOptions:
+      nextButtonLabel: Next
+    renderables:
+      -
+        identifier: slot
+        type: RadioButton
+        label: 'When suits you?'
+        properties:
+          ocraStyle: chips
+          options:
+            morning: 'Saturday morning'
+            afternoon: 'Saturday afternoon'
+            glaze: 'Glaze morning'
+            evening: 'Private evening'
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: date
+        type: Date
+        label: 'Preferred date'
+        properties:
+          ocraNotPast: true
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+  -
+    identifier: experience
+    type: Page
+    label: ''
+    renderingOptions:
+      previousButtonLabel: Back
+      nextButtonLabel: Next
+    renderables:
+      -
+        identifier: wheel
+        type: RadioButton
+        label: 'Have you used a wheel before?'
+        properties:
+          ocraStyle: opts
+          options:
+            Never: Never
+            'A little': 'A little'
+            Often: Often
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: people
+        type: SingleSelect
+        label: People
+        defaultValue: '1'
+        properties:
+          options:
+            '1': '1'
+            '2': '2'
+            '3': '3'
+            '4': '4'
+            '5': '5'
+            '6': '6'
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+  -
+    identifier: you
+    type: Page
+    label: ''
+    renderingOptions:
+      previousButtonLabel: Back
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: Name
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: name
+            placeholder: 'Giulia Neri'
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: Email
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: email
+            placeholder: 'giulia@example.com'
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          ocraStyle: sr
+          text: 'Demo form: nothing you enter here is sent or stored.'

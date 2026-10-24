@@ -1,0 +1,92 @@
+<html xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's footer: the newsletter band on every page (default slot: the newsletter element of
+    the data folder, rendered by the layout), then the wordmark with the studio blurb and the
+    mono-headed link columns, built from the footer pages (navigation.footerPages, two levels,
+    theme TypoScript) so a page added below one of them appears here by itself:
+    - Catalogue: the page whose subpages are pieces — "All pieces", then one link per category of
+      the pieces (#category=…, preselected by the catalogue's chips; without JS the whole list);
+    - Enquiries: the Commissions page (navigation.ctaPage), its subpages (delivery, care,
+      questions) and the trade topic of the enquiry form (#topic=Trade);
+    - every other footer page with subpages (the Studio): the page and its subpages, headed by its
+      title;
+    - Elsewhere: Instagram and the e-mail address.
+    Nav-hidden footer pages ("Image credits") join the lab operator's real legal pages (cross-site,
+    contract §2) in the bottom line. Phones: two columns of links side by side, the brand above;
+    from 768 px four columns of three below the brand; from 1024 px the brand in four columns and
+    the link columns in two each.
+</f:comment>
+<f:argument name="brand" type="array" />
+<f:argument name="social" type="array" optional="{true}" default="{}" />
+<f:argument name="footerMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="legalMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="ctaLink" type="string" optional="{true}" default="" />
+<f:argument name="ctaUid" type="int" optional="{true}" default="0" />
+<f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+<f:variable name="newsletter"><f:slot /></f:variable>
+<f:variable name="labelCatalogue" value="{f:translate(key: 'footer.catalogue', domain: 'webcon_templates.themes.atelier_ko')}" />
+<f:variable name="labelEnquiries" value="{f:translate(key: 'footer.enquiries', domain: 'webcon_templates.themes.atelier_ko')}" />
+<f:variable name="labelElsewhere" value="{f:translate(key: 'footer.elsewhere', domain: 'webcon_templates.themes.atelier_ko')}" />
+<footer class="mt-24 border-t border-line md:mt-36">
+    {newsletter -> f:format.raw()}
+    <div class="shell pt-16">
+        <div class="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-12 md:gap-8">
+            <div class="col-span-2 md:col-span-12 lg:col-span-4">
+                <p class="text-[0.9375rem] font-semibold uppercase tracking-[-0.01em]">{brand.name}</p>
+                <f:if condition="{brand.description}"><p class="type-body mt-4 max-w-[34ch] text-[0.9375rem]">{brand.description}</p></f:if>
+            </div>
+            <f:for each="{footerMenu}" as="item">
+                <f:if condition="{item.data.nav_hide}">
+                    <f:else>
+                        <f:variable name="pieces" value="0" />
+                        <f:for each="{item.children}" as="child"><f:if condition="{child.product.0}"><f:variable name="pieces" value="1" /></f:if></f:for>
+                        <f:if condition="{pieces}">
+                            <f:then>
+                                <f:render section="Column" arguments="{label: labelCatalogue}" contentAs="links">
+                                    <li><a href="{item.link}" class="link whitespace-nowrap text-[0.9375rem] text-muted"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{f:translate(key: 'footer.allPieces', domain: 'webcon_templates.themes.atelier_ko')}</a></li>
+                                    <f:groupedFor each="{item.children}" as="group" groupBy="product.0.record.caption" groupKey="category"><f:if condition="{category}"><li><a href="{item.link}#category={category -> f:format.urlencode()}" class="link whitespace-nowrap text-[0.9375rem] text-muted">{category}</a></li></f:if></f:groupedFor>
+                                </f:render>
+                            </f:then>
+                            <f:else>
+                                <f:if condition="{item.data.uid} == {ctaUid}">
+                                    <f:then>
+                                        <f:render section="Column" arguments="{label: labelEnquiries}" contentAs="links">
+                                            <f:render section="Pages" arguments="{item: item}" />
+                                            <li><a href="{item.link}#topic=Trade" class="link whitespace-nowrap text-[0.9375rem] text-muted">{f:translate(key: 'footer.trade', domain: 'webcon_templates.themes.atelier_ko')}</a></li>
+                                        </f:render>
+                                    </f:then>
+                                    <f:else>
+                                        <f:render section="Column" arguments="{label: item.title}" contentAs="links"><f:render section="Pages" arguments="{item: item}" /></f:render>
+                                    </f:else>
+                                </f:if>
+                            </f:else>
+                        </f:if>
+                    </f:else>
+                </f:if>
+            </f:for>
+            <f:if condition="{social.instagram} || {brand.email}">
+                <f:render section="Column" arguments="{label: labelElsewhere}" contentAs="links">
+                    <f:if condition="{social.instagram}"><li><a href="{social.instagram}" class="link whitespace-nowrap text-[0.9375rem] text-muted">{f:translate(key: 'footer.instagram', domain: 'webcon_templates.themes.atelier_ko')}</a></li></f:if>
+                    <f:if condition="{brand.email}"><li><a href="mailto:{brand.email}" class="link whitespace-nowrap text-[0.9375rem] text-muted">{brand.email}</a></li></f:if>
+                </f:render>
+            </f:if>
+        </div>
+        <div class="mt-20 flex flex-col gap-4 border-t border-line py-8 md:flex-row md:items-baseline md:justify-between">
+            <div>
+                <p class="mono text-[0.6875rem] uppercase tracking-[0.05em] text-muted">{f:translate(key: 'footer.copyright', domain: 'webcon_templates.themes.atelier_ko', arguments: {year: year, siteName: brand.name})}</p>
+                <p class="mono mt-2 text-[0.6875rem] uppercase tracking-[0.05em] text-pretty text-muted">{f:translate(key: 'footer.disclaimer', domain: 'webcon_templates.themes.atelier_ko')}</p>
+            </div>
+            <nav aria-label="{f:translate(key: 'footer.legal', domain: 'webcon_templates.themes.atelier_ko')}">
+                <ul class="mono flex flex-wrap gap-x-6 gap-y-2 text-[0.6875rem] uppercase tracking-[0.05em]">
+                    <f:for each="{footerMenu}" as="item"><f:if condition="{item.data.nav_hide}"><li><a href="{item.link}" class="link text-muted"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></li></f:if></f:for>
+                    <f:for each="{legalMenu}" as="item"><li><a href="{item.link}" class="link text-muted">{item.title}</a></li></f:for>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</footer>
+
+<f:section name="Column"><nav class="md:col-span-3 lg:col-span-2" aria-label="{label}"><h2 class="label">{label}</h2><ul class="mt-5 space-y-2.5">{links -> f:format.raw()}</ul></nav></f:section>
+
+<f:section name="Pages"><li><a href="{item.link}" class="link whitespace-nowrap text-[0.9375rem] text-muted"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></li><f:for each="{item.children}" as="child"><f:if condition="{child.data.nav_hide}"><f:else><li><a href="{child.link}" class="link whitespace-nowrap text-[0.9375rem] text-muted"{f:if(condition: child.current, then: ' aria-current="page"') -> f:format.raw()}>{child.title}</a></li></f:else></f:if></f:for></f:section>
+</html>

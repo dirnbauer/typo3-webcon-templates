@@ -109,6 +109,12 @@
         <target>Eingerückt: abgerundete Bildkarte</target>
       </segment>
     </unit>
+    <unit id="variant.hero.150">
+      <segment state="final">
+        <source>Centred page title with actions</source>
+        <target>Zentrierter Seitentitel mit Aktionen</target>
+      </segment>
+    </unit>
     <unit id="variant.marquee.10">
       <segment state="final">
         <source>Ticker</source>
@@ -155,6 +161,12 @@
       <segment state="final">
         <source>Pillars around a centre image</source>
         <target>Säulen um ein Bild</target>
+      </segment>
+    </unit>
+    <unit id="variant.statement.154">
+      <segment state="final">
+        <source>Proof: quote with a key figure</source>
+        <target>Beleg: Zitat mit Kennzahl</target>
       </segment>
     </unit>
     <unit id="variant.split.10">
@@ -223,6 +235,12 @@
         <target>Nummeriert</target>
       </segment>
     </unit>
+    <unit id="variant.itemlist.120">
+      <segment state="final">
+        <source>Timeline with the names shown</source>
+        <target>Zeitleiste mit sichtbaren Namen</target>
+      </segment>
+    </unit>
     <unit id="variant.cards.10">
       <segment state="final">
         <source>Process</source>
@@ -269,6 +287,12 @@
       <segment state="final">
         <source>Events with date badges</source>
         <target>Termine mit Datum</target>
+      </segment>
+    </unit>
+    <unit id="variant.cards.152">
+      <segment state="final">
+        <source>Feature tiles, the first one wide</source>
+        <target>Merkmal-Kacheln, die erste breit</target>
       </segment>
     </unit>
     <unit id="variant.banner.10">
@@ -365,6 +389,12 @@
       <segment state="final">
         <source>Plans with period switch</source>
         <target>Tarife mit Umschalter</target>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.153">
+      <segment state="final">
+        <source>Comparison table</source>
+        <target>Vergleichstabelle</target>
       </segment>
     </unit>
     <unit id="variant.facts.10">
@@ -517,6 +547,36 @@
         <target>Katalog</target>
       </segment>
     </unit>
+    <unit id="variant.posts.180">
+      <segment state="final">
+        <source>Section index: rows with description and count</source>
+        <target>Rubrikübersicht: Zeilen mit Beschreibung und Anzahl</target>
+      </segment>
+    </unit>
+    <unit id="variant.posts.181">
+      <segment state="final">
+        <source>Contributor cards</source>
+        <target>Autorenkarten</target>
+      </segment>
+    </unit>
+    <unit id="variant.posts.182">
+      <segment state="final">
+        <source>Contributor list</source>
+        <target>Autorenliste</target>
+      </segment>
+    </unit>
+    <unit id="variant.posts.183">
+      <segment state="final">
+        <source>Latest: after the lead story, with section filter</source>
+        <target>Neueste: nach dem Aufmacher, mit Rubrikfilter</target>
+      </segment>
+    </unit>
+    <unit id="variant.posts.184">
+      <segment state="final">
+        <source>Archive with search and section filter</source>
+        <target>Archiv mit Suche und Rubrikfilter</target>
+      </segment>
+    </unit>
     <unit id="variant.gallery.10">
       <segment state="final">
         <source>Grid</source>
@@ -551,6 +611,12 @@
       <segment state="final">
         <source>Schedule by day</source>
         <target>Plan nach Tagen</target>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.151">
+      <segment state="final">
+        <source>Pills over a painted panel</source>
+        <target>Pillen über einem gemalten Feld</target>
       </segment>
     </unit>
   </file>

@@ -1,0 +1,118 @@
+# Parley's contact form (upstream: form.cform__panel on /contact, posted to a demo endpoint), rebuilt
+# as an EXT:form definition per Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; Parley markup comes from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/Parley/Form/), the class names below are upstream's (.cform__field,
+#     .cform__label, .cform__input) so the template CSS styles the form as it is
+#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+identifier: parleyContact
+label: 'Parley: contact'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Send your message'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thanks, {first-name}. This is a demo site, so nothing was sent or stored; at a real company a person would answer within one business day.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Parley/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: message-page
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: first-name
+        type: Text
+        label: 'First name'
+        properties:
+          containerClassAttribute: cform__field
+          labelClassAttribute: cform__label
+          elementClassAttribute: cform__input
+          fluidAdditionalAttributes:
+            placeholder: 'e.g. Sarah'
+            autocomplete: given-name
+            required: required
+            maxlength: 80
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 80
+      -
+        identifier: work-email
+        type: Email
+        label: 'Work email'
+        properties:
+          containerClassAttribute: cform__field
+          labelClassAttribute: cform__label
+          elementClassAttribute: cform__input
+          fluidAdditionalAttributes:
+            placeholder: 'e.g. sarah@example.com'
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: company
+        type: Text
+        label: 'Company'
+        properties:
+          containerClassAttribute: cform__field
+          labelClassAttribute: cform__label
+          elementClassAttribute: cform__input
+          fluidAdditionalAttributes:
+            placeholder: 'e.g. Acme Inc.'
+            autocomplete: organization
+            maxlength: 120
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 120
+      -
+        identifier: message
+        type: Textarea
+        label: 'Your message'
+        properties:
+          containerClassAttribute: cform__field
+          labelClassAttribute: cform__label
+          elementClassAttribute: 'cform__input cform__input--area'
+          fluidAdditionalAttributes:
+            placeholder: 'Drop your message…'
+            rows: 4
+            required: required
+            maxlength: 2000
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 2000
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: cform__note
+          text: 'Demo form: nothing you enter here is sent or stored.'

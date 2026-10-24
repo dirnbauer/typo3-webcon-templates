@@ -1,0 +1,86 @@
+# Ocra's wholesale form (upstream: the Formgong form in article.row#wholesale): choice cards with
+# upstream's line icons (theme RadioButton partial, ocraStyle opts), business name and e-mail.
+# Honeypot on, one Confirmation finisher, nothing mailed or stored.
+identifier: ocraWholesale
+label: 'Ocra: wholesale price list'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Request the price list'
+  ocraVariant: fgk-wholesale
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'On its way.|The price list is on its way to your inbox.|Send another request'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: trade
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: business
+        type: RadioButton
+        label: 'You are a…'
+        properties:
+          ocraStyle: opts
+          options:
+            Shop: Shop
+            'Café or restaurant': Café
+            Hotel: Hotel
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: company
+        type: Text
+        label: 'Business name'
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: organization
+            placeholder: 'Bottega Sole'
+            required: required
+            maxlength: 120
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 120
+      -
+        identifier: email
+        type: Email
+        label: Email
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: email
+            placeholder: 'orders@example.com'
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          ocraStyle: sr
+          text: 'Demo form: nothing you enter here is sent or stored.'

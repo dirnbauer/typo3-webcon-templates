@@ -1,0 +1,16 @@
+# Backend layout WebconOcraPage (Architecture.md §11): one column "main" (colPos 0), rendered by
+# Resources/Private/Themes/Ocra/Templates/Pages/WebconOcraPage.fluid.html. Imported only by the
+# "Template: Ocra" set (Configuration/Sets/TemplateOcra/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconOcraPage {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:backendLayout.page
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

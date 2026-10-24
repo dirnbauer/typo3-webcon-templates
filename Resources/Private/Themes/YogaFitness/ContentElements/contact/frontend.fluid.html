@@ -1,0 +1,66 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "contact" archetype, variant 16 info (upstream /contact): on the left
+    the heading and intro, the contact rows (facts: label, value, link — mailto shows the envelope,
+    tel the phone, anything else the pin; a value without link is an address), the opening hours
+    and the social links of the site settings (site processor, setup.typoscript) and the mist map
+    card (address + the CTA link to OpenStreetMap); on the right the white form card with the
+    form of the Form element in "records" (Forms/YogaFitness/contact.form.yaml; its label is the
+    card's title). Only a form_formframework record counts; without one the details fill the row.
+</f:comment>
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:variable name="nl">
+</f:variable>
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="contact" labelledby="c{data.uid}-h" container="contact-page{f:if(condition: form, else: ' contact-page--info')}">
+    <div>
+        <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></yogafitness:atom.heading>
+        <f:if condition="{data.lead}"><p class="contact-page__intro">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.webcon_facts}">
+            <ul class="contact-list">
+                <f:for each="{data.webcon_facts}" as="fact">
+                    <f:variable name="href"><f:if condition="{fact.link.url}"><f:uri.typolink parameter="{fact.link}" /></f:if></f:variable>
+                    <f:variable name="icon"><f:if condition="{href -> f:format.case(mode: 'lower') -> f:replace(search: 'mailto:', replace: '')} != {href -> f:format.case(mode: 'lower')}"><f:then>mail</f:then><f:else if="{href -> f:replace(search: 'tel:', replace: '')} != {href}">phone</f:else><f:else>pin</f:else></f:if></f:variable>
+                    <li>
+                        <span class="contact-list__icon"><yogafitness:atom.icon name="{icon}" /></span>
+                        <div>
+                            <span class="contact-list__label">{fact.label}</span>
+                            <f:if condition="{href}">
+                                <f:then><a class="contact-list__value" href="{href}">{fact.value}</a></f:then>
+                                <f:else><address class="contact-list__value">{fact.value -> f:format.nl2br()}</address></f:else>
+                            </f:if>
+                        </div>
+                    </li>
+                </f:for>
+            </ul>
+        </f:if>
+        <f:if condition="{brand.hours}">
+            <div class="contact-block">
+                <h3 class="contact-block__title">{f:translate(key: 'contact.hours', domain: domain)}</h3>
+                <yogafitness:molecule.hours hours="{brand.hours}" />
+            </div>
+        </f:if>
+        <f:variable name="social" value="{site.settings.all.webconTemplates.social}" />
+        <f:if condition="{social.instagram} || {social.youtube} || {social.whatsapp} || {social.website}">
+            <div class="contact-block">
+                <h3 class="contact-block__title">{f:translate(key: 'contact.follow', domain: domain)}</h3>
+                <yogafitness:molecule.social social="{social}" />
+            </div>
+        </f:if>
+        <f:if condition="{data.address}">
+            <div class="map-card">
+                <span class="map-card__pin"><yogafitness:atom.icon name="pin" size="18" /></span>
+                <p>{data -> f:render.text(field: 'address')}</p>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="link-arrow" href="{f:uri.typolink(parameter: data.cta_link)}" rel="noopener">{data -> f:render.text(field: 'cta_label')} <yogafitness:atom.icon name="arrow-up" size="14" /></a></f:if>
+            </div>
+        </f:if>
+    </div>
+    <f:if condition="{form}">
+        <div class="form-card" data-tpl-topic="topic">
+            <f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" />
+        </div>
+    </f:if>
+</yogafitness:layout.section>
+</html>

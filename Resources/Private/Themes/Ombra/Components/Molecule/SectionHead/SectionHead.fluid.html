@@ -1,0 +1,13 @@
+<html xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The opening row of Ombra's 12-column sections (upstream .section-kicker + h2.section-heading):
+    the numbered eyebrow in the first three columns, the display headline across the other nine.
+    Both are direct children of the caller's .section-grid. class adds to the heading's classes.
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="id" type="string" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<div class="section-kicker"><f:if condition="{record.eyebrow}"><ombra:atom.eyebrow reveal="{true}">{record -> f:render.text(field: 'eyebrow')}</ombra:atom.eyebrow></f:if></div>
+<ombra:molecule.headline record="{record}" id="{id}" level="{level}" class="section-heading display{f:if(condition: class, then: ' {class}')}" reveal="{true}" />
+</html>

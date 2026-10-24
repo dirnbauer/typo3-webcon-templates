@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page shell of the Quell theme (PAGEVIEW paths.10, contract §11): theme CSS and the shared JS
+    loader, skip link, upstream's pill menu button with the full-screen menu dialog, the ruled
+    section nav, one main landmark, the footer. A page template may define the section
+    "HeaderMode" with the word "top": the section nav then floats over the hero photo at half
+    height as on upstream's one-pager (home); other pages open with it as a ruled line (.pnav).
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-quell" href="EXT:webcon_templates/Resources/Public/Themes/Quell/Css/theme.css" />
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+<f:comment>{settings} of PAGEVIEW are TypoScript constants, which keep only the first line of a
+    multi-line value: brand data comes from the site's settings object.</f:comment>
+<f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+<f:variable name="homeLink"><f:uri.page pageUid="{site.rootPageId}" /></f:variable>
+<f:variable name="homeCurrent" value="{f:if(condition: '{page.id} == {site.rootPageId}', then: 1, else: 0)}" />
+<f:variable name="headerMode"><f:render section="HeaderMode" optional="true" /></f:variable>
+<f:variable name="top"><f:if condition="{headerMode -> f:format.trim()} == 'top'">1</f:if></f:variable>
+<a class="skip" href="#main-content">{f:translate(key: 'skip.link', domain: 'webcon_templates.themes.quell')}</a>
+<quell:organism.siteMenu homeLink="{homeLink}" homeCurrent="{homeCurrent}" menu="{mainMenu}" />
+<header class="qhead{f:if(condition: top, then: ' qhead--top')}">
+    <quell:organism.siteNav homeLink="{homeLink}" homeCurrent="{homeCurrent}" menu="{mainMenu}" brand="{f:if(condition: top, else: brand.name)}" class="{f:if(condition: top, then: 'hnav label', else: 'hnav pnav label')}" />
+</header>
+<main id="main-content" class="{f:if(condition: top, then: 'one-main', else: 'pg-main')}">
+    <f:render section="Main" />
+</main>
+<quell:organism.siteFooter brand="{brand}" footerMenu="{footerMenu}" legalMenu="{legalMenu}" inner="{f:if(condition: top, then: 0, else: 1)}" />
+</html>

@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "marquee" archetype, variant 11 pills (upstream div.band): the rounded orange
+    band whose facts run sideways in a CSS keyframe loop (the second copy closes the loop and is
+    hidden from assistive technology; the header names the band). Hover and keyboard focus pause it,
+    and the round switch at its end stops it for good (a checkbox, so it works without JS: CSS
+    pauses the track while it is checked; WCAG 2.2.2). With reduced motion it stands still, scrolls
+    sideways and needs no switch. Items: title.
+</f:comment>
+<f:if condition="{data.webcon_items}">
+<ocra:layout.section class="band" id="c{data.uid}" label="{data.header -> tpl:format.plain()}" focusable="{true}">
+    <div class="band-track">
+        <p><f:for each="{data.webcon_items}" as="item"><span>{item -> f:render.text(field: 'title')}</span></f:for></p>
+        <p aria-hidden="true"><f:for each="{data.webcon_items}" as="item"><span>{item.title}</span></f:for></p>
+    </div>
+    <label class="band-pause"><input type="checkbox"><span class="sr">{f:translate(key: 'band.pause', domain: 'webcon_templates.themes.ocra')}</span><span class="band-pause-btn" aria-hidden="true"><svg class="band-pause-on" viewBox="0 0 16 16" focusable="false"><path d="M5 3.5v9M11 3.5v9"/></svg><svg class="band-pause-off" viewBox="0 0 16 16" focusable="false"><path d="M5 3.2v9.6L13 8z"/></svg></span></label>
+</ocra:layout.section>
+</f:if>
+</html>

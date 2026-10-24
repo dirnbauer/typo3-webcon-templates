@@ -1,0 +1,15 @@
+# Theme-only settings of "Template: Quiet Pages" (the base set has no Bluesky key). Labels and
+# descriptions live in this set's labels.xlf (settings.<key>, settings.description.<key>,
+# categories.<category>), like the base set's.
+categories:
+  quietPages: ~
+
+settings:
+  quietPages.bluesky:
+    type: url
+    default: ''
+    category: quietPages
+  quietPages.archivePage:
+    type: page
+    default: 7083
+    category: quietPages

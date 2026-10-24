@@ -1,0 +1,1633 @@
+{
+  "slug": "quiet-pages",
+  "theme": "QuietPages",
+  "set": "webconsulting/webcon-templates-quiet-pages",
+  "rootUid": 7080,
+  "locale": "en-GB",
+  "websiteTitle": "Quiet Pages",
+  "pages": [
+    {
+      "key": "home",
+      "title": "An independent magazine on writing, design, and the slow web",
+      "slug": "/",
+      "backendLayout": "WebconQuietPagesHome",
+      "backendLayoutNextLevel": "WebconQuietPagesPage",
+      "navTitle": "Home",
+      "description": "An independent magazine on writing, design, and the slow web. Essays, field notes, and conversations, published occasionally and read closely.",
+      "content": [
+        {
+          "key": "hero",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "layout": 11,
+          "header_layout": 1,
+          "fields": {
+            "header": "An independent magazine on *writing*, *design*, and the *slow web*.",
+            "lead": "Essays, field notes, and conversations, published occasionally, edited carefully, and meant to be read in a single sitting.",
+            "cta_label": "Read the lead essay",
+            "cta_link": "{{page:quiet-craft}}",
+            "secondary_label": "Browse the archive",
+            "secondary_link": "{{page:writing}}"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-opening-hills-d91a42ae.webp",
+                "alt": ""
+              }
+            ]
+          }
+        },
+        {
+          "key": "lead",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "layout": 13,
+          "header_layout": 100,
+          "fields": {
+            "header": "Lead essay",
+            "cta_label": "Read the essay",
+            "pages": "7083"
+          }
+        },
+        {
+          "key": "latest",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "layout": 183,
+          "header_layout": 2,
+          "fields": {
+            "header": "Latest writing",
+            "cta_label": "View the archive",
+            "cta_link": "{{page:writing}}",
+            "pages": "7083"
+          }
+        },
+        {
+          "key": "tiles",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 2,
+          "fields": {
+            "header": "Browse by section",
+            "lead": "Five sections, each with its own pace. Start wherever feels right.",
+            "cta_label": "All sections",
+            "cta_link": "{{page:sections}}",
+            "pages": "7084"
+          }
+        },
+        {
+          "key": "subscribe",
+          "ctype": "webcon_templates_cta",
+          "colPos": 1,
+          "layout": 13,
+          "header_layout": 2,
+          "fields": {
+            "header": "A quieter inbox.",
+            "lead": "One considered letter every other Sunday: new essays, a few things worth reading, and the occasional photograph.",
+            "records": "{{record:data/newsletter-form}}"
+          }
+        }
+      ],
+      "children": [
+        {
+          "key": "writing",
+          "uid": 7083,
+          "title": "The archive",
+          "slug": "/writing",
+          "backendLayoutNextLevel": "WebconQuietPagesArticle",
+          "navTitle": "Writing",
+          "description": "Every essay, field note, and interview Quiet Pages has published, newest first.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "header": "The archive",
+                "lead": "Every essay, field note, and interview we’ve published, newest first."
+              }
+            },
+            {
+              "key": "archive",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Every piece",
+                "pages": "7083"
+              },
+              "layout": 184,
+              "header_layout": 100
+            }
+          ],
+          "children": [
+            {
+              "key": "quiet-craft",
+              "title": "The quiet craft of writing on the web",
+              "slug": "/writing/the-quiet-craft-of-writing-on-the-web",
+              "description": "Notes on publishing slowly in a fast medium, and why the open web still rewards patience and care.",
+              "abstract": "Notes on publishing slowly in a fast medium, and why the open web still rewards patience and care.",
+              "author": "Elena March",
+              "fields": {
+                "lastUpdated": 1780563600,
+                "categories": "{{record:data/cat-essays}},{{record:data/tag-writing}},{{record:data/tag-web}},{{record:data/tag-process}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-pen-032a68a3.webp",
+                    "alt": "A fountain pen moving across a handwritten page.",
+                    "description": "A fountain pen moving across a handwritten page. Photo by Aaron Burden on Unsplash",
+                    "link": "https://unsplash.com/photos/y02jEX_B0O0"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "intro",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<p>There is a kind of writing on the web that resists the pull of the timeline. It is older than the social feeds, slower than the news cycle, and quietly persistent.</p>"
+                  }
+                },
+                {
+                  "key": "s1",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "The quiet shape of an idea",
+                    "bodytext": "<p>There is a particular kind of pleasure in returning to a piece of writing after it has had time to settle. The sentences look at you differently. Some have grown weightier. Others, weightless, ask to be removed entirely.</p><p>Most of what I write begins as a small observation — a single image, an overheard phrase, a question that refuses to leave. I keep these in a plain text file and let them sit for as long as they need.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "thread",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Waxed linen thread"
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-thread-2a922bb3.webp",
+                        "alt": "A spool of waxed linen thread beside a steel ruler on a sheet of leather.",
+                        "description": "Photo by Dane Deaner on Unsplash",
+                        "link": "https://unsplash.com/photos/JNpmCYZID68"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "s1-quote",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<blockquote><p>The best ideas are patient. They do not announce themselves; they accumulate.</p></blockquote>"
+                  }
+                },
+                {
+                  "key": "s2",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Working in the open",
+                    "bodytext": "<p>Working in public is a deliberate constraint. It changes the kinds of decisions you make and the speed at which you make them. It is not, as is sometimes claimed, simply a marketing tactic.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s3",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "A shorter feedback loop",
+                    "bodytext": "<p>The most useful effect is the shorter loop between intention and response. A piece published this morning may be read by a hundred people before lunch, and a thoughtful reply will arrive that reshapes the next draft.</p><ul><li>Write first, edit later — but never publish without editing.</li><li>Trust the reader’s intelligence. Cut anything that explains too much.</li><li>Prefer the concrete to the abstract.</li></ul>"
+                  },
+                  "header_layout": 3
+                },
+                {
+                  "key": "s4",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "A note on tools",
+                    "bodytext": "<p>The tools matter less than people imagine, but they matter. A good editor disappears. A bad one inserts itself between you and the thought you were chasing.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "figure",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "A narrow measure"
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-printed-page-07bd8055.webp",
+                        "alt": "Close-set lines of printed text on the page of an open book.",
+                        "description": "A narrow measure, set close and read slowly. Photo by Brett Jordan on Unsplash",
+                        "link": "https://unsplash.com/photos/LtDiekEGH0Y"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "s4-code",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<pre><code><span class=\"tok-c\">// a small helper I keep returning to</span>\n<span class=\"tok-k\">const</span> <span class=\"tok-f\">words</span> <span class=\"tok-k\">=</span> (<span class=\"tok-p\">text</span>) <span class=\"tok-k\">=&gt;</span> text.<span class=\"tok-f\">trim</span>().<span class=\"tok-f\">split</span>(<span class=\"tok-s\">/</span><span class=\"tok-v\">\\s</span><span class=\"tok-k\">+</span><span class=\"tok-s\">/</span>).<span class=\"tok-f\">filter</span>(Boolean).<span class=\"tok-v\">length</span>;</code></pre>"
+                  }
+                },
+                {
+                  "key": "s5",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Closing",
+                    "bodytext": "<p>If there is a single thread running through these notes, it is this: do the work, do it slowly, and let it be plain. Readers will meet you the rest of the way.</p>"
+                  },
+                  "header_layout": 3
+                }
+              ]
+            },
+            {
+              "key": "narrow-column",
+              "title": "In praise of the narrow column",
+              "slug": "/writing/in-praise-of-the-narrow-column",
+              "description": "Why measure, that simple, ancient typographic constraint, is still the single most important decision on a reading page.",
+              "abstract": "Why measure, that simple, ancient typographic constraint, is still the single most important decision on a reading page.",
+              "author": "Samuel Okafor",
+              "fields": {
+                "lastUpdated": 1779440400,
+                "categories": "{{record:data/cat-design}},{{record:data/tag-typography}},{{record:data/tag-minimalism}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-column-ea52641c.webp",
+                    "alt": "Close-set columns of printed text on an open page.",
+                    "description": "Close-set columns of printed text on an open page. Photo by Brett Jordan on Unsplash",
+                    "link": "https://unsplash.com/photos/LtDiekEGH0Y"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "intro",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<p>A column wants to be the width of a comfortable sentence. Anything wider and the eye loses its place; anything narrower and the rhythm collapses.</p>"
+                  }
+                },
+                {
+                  "key": "s1",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Measure is a promise",
+                    "bodytext": "<p>Typographers call the length of a line its measure, and they have argued about it for five hundred years with remarkable agreement: somewhere between forty-five and seventy-five characters, with sixty-six as the number people quote when they want to sound certain. The range matters less than the reason behind it.</p><p>A reader’s eye travels to the end of a line and then has to find the start of the next one. Make that journey too long and it misses; make it too short and it never settles into a pace. On the web we inherited a page with no edges, and the window was rarely chosen with reading in mind.</p><blockquote><p>A narrow column is not a lack of space. It is space given back to the reader.</p></blockquote>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s2",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Setting the column",
+                    "bodytext": "<p>The practical rule is short. Set the measure in characters, not pixels, so it follows the type when the reader enlarges it. Let the line height grow a little as the column widens. Give the margins enough room that the text does not feel pressed against the glass.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s3",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Three numbers worth keeping",
+                    "bodytext": "<ul><li>About sixty-six characters for body text, and only a little more for captions that stay short.</li><li>A line height between 1.5 and 1.75, a touch more for serif faces at small sizes.</li><li>Headings set tighter than the text, so each one reads as a single thought.</li></ul>"
+                  },
+                  "header_layout": 3
+                },
+                {
+                  "key": "s4",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "What the column gives back",
+                    "bodytext": "<p>A narrow column is quieter in a way that is hard to name until you notice it. Paragraphs become shapes you can see at a glance. Quotations have somewhere to stand. Images can break the column on purpose, which only works because the column is there to break.</p><p>This magazine is set at forty-two rems, which comes out at roughly seventy characters of Newsreader. It is not the only right answer. It is the one we kept coming back to.</p>"
+                  },
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "harbour",
+              "title": "Field notes from a small harbour",
+              "slug": "/writing/field-notes-from-a-small-harbour",
+              "description": "A week of walking, reading, and watching the boats come in. What slow places teach about attention.",
+              "abstract": "A week of walking, reading, and watching the boats come in. What slow places teach about attention.",
+              "author": "Mira Iwasaki",
+              "fields": {
+                "lastUpdated": 1778749200,
+                "categories": "{{record:data/cat-field-notes}},{{record:data/tag-travel}},{{record:data/tag-writing}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-harbour-72df4b03.webp",
+                    "alt": "Fishing boats gathered in a harbour at sunrise.",
+                    "description": "Fishing boats gathered in a harbour at sunrise. Photo by Philippe BONTEMPS on Unsplash",
+                    "link": "https://unsplash.com/photos/j9sWBE4jeWQ"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "intro",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<p>The harbour is at its best in the hour before sunrise, when the fishermen come back and the gulls have not yet found them.</p>"
+                  }
+                },
+                {
+                  "key": "s1",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Monday: the tide table",
+                    "bodytext": "<p>The first thing I bought was a tide table, folded into quarters and sold at the bakery next to the bread. It turned out to be the only schedule anyone here keeps. The boats leave on the ebb and return on the flood, and the rest of the day arranges itself around them.</p><p>I had brought three books and a notebook. By the second morning the books were still in the bag.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s2",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Wednesday: learning to wait",
+                    "bodytext": "<p>Watching is a skill with very few tools. You sit on the same bollard at the same hour and let the scene repeat until you can see what changes. The net mender works from left to right. The harbourmaster’s dog arrives before the harbourmaster does. The light reaches the far wall at a quarter to seven and the whole quay turns the colour of tea.</p><blockquote><p>Attention is not something you pay. It is something you practise, like scales.</p></blockquote>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "figure",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "The quay at dawn"
+                  },
+                  "header_layout": 100,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-quay-10a6b127.webp",
+                        "alt": "A coil of wet rope around an iron bollard on a stone quay, fishing boats moored in the still harbour at first light",
+                        "description": "The quay before the boats come in. Picture generated for this demo."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "s3",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "What I wrote down",
+                    "bodytext": "<ul><li>The sound of rope on a wet capstan, which is closer to a voice than you would think.</li><li>Eleven boats on Monday, nine on Thursday; nobody would tell me where the other two had gone.</li><li>A sign on the chandlery door: back after the tide.</li></ul>"
+                  },
+                  "header_layout": 3
+                },
+                {
+                  "key": "s4",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Saturday: leaving",
+                    "bodytext": "<p>Slow places do not teach patience so much as proportion. A week is long enough to stop noticing your phone and short enough to want to come back. On the last morning I finally opened one of the books, read four pages, and then watched the boats come in instead.</p>"
+                  },
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "tools",
+              "title": "Building tools that disappear",
+              "slug": "/writing/building-tools-that-disappear",
+              "description": "The best software for thinking gets out of the way. A short meditation on restraint as an engineering value.",
+              "abstract": "The best software for thinking gets out of the way. A short meditation on restraint as an engineering value.",
+              "author": "Samuel Okafor",
+              "fields": {
+                "lastUpdated": 1777539600,
+                "categories": "{{record:data/cat-engineering}},{{record:data/tag-tools}},{{record:data/tag-minimalism}},{{record:data/tag-web}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-desk-7ee0ae9a.webp",
+                    "alt": "A quiet desk setup with code, a plant, and a cup within reach.",
+                    "description": "A quiet desk setup with code, a plant, and a cup within reach. Photo by Daniil Komov on Unsplash",
+                    "link": "https://unsplash.com/photos/kGckUUhBJC8"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "intro",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<p>Every interface is an opinion about what matters. The most generous opinion is often the smallest one.</p>"
+                  }
+                },
+                {
+                  "key": "s1",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "The tool is not the work",
+                    "bodytext": "<p>The best writing tool I ever used was a text editor with one font, one size and no toolbar. It did almost nothing, and that was the point: every time I opened it, the only thing on the screen was the sentence I had not finished yet.</p><p>Most software for thinking fails in the opposite direction. It asks to be configured, organised, synced and admired. Each feature is reasonable on its own, and together they stand between the writer and the page.</p><blockquote><p>A good tool is noticed the way a good chair is noticed: only when you stand up and realise you have been working for three hours.</p></blockquote>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "figure",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "A good chair"
+                  },
+                  "header_layout": 100,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-chair-ab9331fc.webp",
+                        "alt": "A plain wooden chair at an oak desk by a tall window, one closed notebook and a pencil on the desk",
+                        "description": "A desk with nothing on it but the work. Picture generated for this demo."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "s2",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Restraint as a feature",
+                    "bodytext": "<p>Restraint is hard to put on a roadmap because it looks like doing nothing. In practice it is a series of decisions with a cost: the setting you do not add, the notification you do not send, the shortcut you keep even though the new one is cleverer.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s3",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Questions to ask before adding anything",
+                    "bodytext": "<ul><li>Does it help someone finish, or only help them start?</li><li>Will it still be useful when the person using it is tired?</li><li>Could a sensible default replace the option?</li></ul>"
+                  },
+                  "header_layout": 3
+                },
+                {
+                  "key": "s4",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Small and dependable",
+                    "bodytext": "<p>The tools that last are usually small enough to understand in an afternoon. They keep their data in plain files, they start quickly, and they fail in ways you can predict. That is not nostalgia. It is a description of software you can trust with your work.</p><pre><code><span class=\"tok-c\">// the whole settings screen of the editor I still use</span>\n<span class=\"tok-k\">const</span> <span class=\"tok-v\">settings</span> <span class=\"tok-k\">=</span> { font: <span class=\"tok-s\">‘serif’</span>, width: <span class=\"tok-s\">‘42rem’</span> };</code></pre>"
+                  },
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "bookbinder",
+              "title": "A conversation with a bookbinder",
+              "slug": "/writing/a-conversation-with-a-bookbinder",
+              "description": "On hand-stitched signatures, the smell of linen thread, and what a centuries-old craft still has to teach the rest of us.",
+              "abstract": "On hand-stitched signatures, the smell of linen thread, and what a centuries-old craft still has to teach the rest of us.",
+              "author": "Mira Iwasaki",
+              "fields": {
+                "lastUpdated": 1775984400,
+                "categories": "{{record:data/cat-interviews}},{{record:data/tag-books}},{{record:data/tag-process}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-bindery-279673b0.webp",
+                    "alt": "Bookbinding tools arranged on a warm work surface.",
+                    "description": "Bookbinding tools arranged on a warm work surface. Photo by Dane Deaner on Unsplash",
+                    "link": "https://unsplash.com/photos/JNpmCYZID68"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "intro",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<p>Her workshop is the size of a small kitchen and contains, by my count, four lifetimes of work.</p>"
+                  }
+                },
+                {
+                  "key": "s1",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "The first book",
+                    "bodytext": "<p><strong>How did you start?</strong> With a broken one. A cookbook of my grandmother’s had come apart at the spine, and the shop that could have repaired it wanted more than the book had cost new. I borrowed a manual from the library, bought a bone folder and a spool of linen thread, and spent a winter getting it wrong.</p><p><strong>And now?</strong> Now I mostly get it wrong more slowly. Every binding still teaches me something about the paper.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s2",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Thread, paste and patience",
+                    "bodytext": "<p><strong>What does a day look like?</strong> Folding in the morning, while my hands are fresh. Sewing after lunch. Paste work at the end of the day, because it needs the night to dry under weights. A plain book takes me about a week from sheets to shelf.</p><blockquote><p>The thread does not hold the book together. It holds the pages close enough for the book to hold itself.</p></blockquote>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "figure",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "The sewing frame"
+                  },
+                  "header_layout": 100,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-sewing-frame-bba31774.webp",
+                        "alt": "A wooden sewing frame holding folded signatures on linen tapes, a bone folder and a bowl of paste beside it",
+                        "description": "Signatures on the sewing frame, the paste within reach. Picture generated for this demo."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "s3",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Her short list of tools",
+                    "bodytext": "<ul><li>A bone folder that belonged to her teacher.</li><li>A sewing frame made from the offcuts of a church pew.</li><li>Linen thread, waxed by hand, the smell of which she says is the best part of the job.</li></ul>"
+                  },
+                  "header_layout": 3
+                },
+                {
+                  "key": "s4",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "What the craft keeps teaching",
+                    "bodytext": "<p><strong>Is there anything bookbinding could teach people who make things for screens?</strong> That a structure should be visible if you look for it and invisible if you don’t. When a book opens flat and stays open, nobody thinks about the stitching. When it fights you, everybody does.</p>"
+                  },
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "algorithm",
+              "title": "Writing against the algorithm",
+              "slug": "/writing/writing-against-the-algorithm",
+              "description": "A short argument for publishing in places that don’t optimise for you, and for readers who arrive on purpose.",
+              "abstract": "A short argument for publishing in places that don’t optimise for you, and for readers who arrive on purpose.",
+              "author": "Elena March",
+              "fields": {
+                "lastUpdated": 1774688400,
+                "categories": "{{record:data/cat-essays}},{{record:data/tag-writing}},{{record:data/tag-web}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-library-adc691a7.webp",
+                    "alt": "Library shelves and reading tables in soft afternoon light.",
+                    "description": "Library shelves and reading tables in soft afternoon light. Photo by Trnava University on Unsplash",
+                    "link": "https://unsplash.com/photos/sd8uJsf4XM4"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "intro",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<p>There is a difference between being read and being recommended. It is worth taking the time to know which one you want.</p>"
+                  }
+                },
+                {
+                  "key": "s1",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Two kinds of audience",
+                    "bodytext": "<p>A recommended piece reaches people who did not ask for it. Some stay; most do not, and the numbers that measure their passing are the only numbers most platforms offer. A read piece reaches fewer people, more slowly, and they arrive because someone they trust sent them or because they came looking.</p><p>Both are legitimate. The trouble begins when the first one quietly rewrites how we write the second.</p><blockquote><p>If you write for the feed, the feed becomes your editor. It is not a kind one.</p></blockquote>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s2",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "What changes when you stop optimising",
+                    "bodytext": "<p>Headlines get plainer. Introductions get shorter, because nobody has to be hooked. Pieces end when they are finished instead of when the metrics say attention has run out. And the writer gets back the most useful question in the craft: what does this need to say?</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s3",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Habits worth keeping",
+                    "bodytext": "<ul><li>Publish on your own address, and let other places link to it.</li><li>Keep an archive people can browse without an account.</li><li>Offer a letter by email to readers who would like to be told.</li></ul>"
+                  },
+                  "header_layout": 3
+                },
+                {
+                  "key": "s4",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Readers who arrive on purpose",
+                    "bodytext": "<p>A small audience that chose you is not a consolation prize. It is the readership most writers have always had, and it is enough to sustain good work for a very long time.</p>"
+                  },
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "buttons",
+              "title": "The grammar of good buttons",
+              "slug": "/writing/the-grammar-of-good-buttons",
+              "description": "A button is a sentence. A short one, in the imperative. Here is how to write it well.",
+              "abstract": "A button is a sentence. A short one, in the imperative. Here is how to write it well.",
+              "author": "Samuel Okafor",
+              "fields": {
+                "lastUpdated": 1773133200,
+                "categories": "{{record:data/cat-design}},{{record:data/tag-typography}},{{record:data/tag-tools}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-screens-6258d868.webp",
+                    "alt": "Interface work spread across a laptop, phone, and display.",
+                    "description": "Interface work spread across a laptop, phone, and display. Photo by Azwedo L.LC on Unsplash",
+                    "link": "https://unsplash.com/photos/Q7gIMX0Uf3Y"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "intro",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<p>Good buttons do one thing and announce it clearly. Bad buttons hedge.</p>"
+                  }
+                },
+                {
+                  "key": "s1",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "A button is a verb",
+                    "bodytext": "<p>Every button finishes a sentence the interface has started. The page says what is about to happen; the button says who does it. That is why the best labels are verbs in the imperative: save, send, subscribe, delete this draft.</p><p>Labels such as OK or Submit leave the reader to work out what will happen. They are grammatically complete and say almost nothing.</p><blockquote><p>If you cannot say what a button does in two words, the button is doing too much.</p></blockquote>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s2",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Saying no clearly",
+                    "bodytext": "<p>A dialog with two buttons is a question with two answers, and both answers deserve the same care. Cancel is fine when nothing is lost. When something is, say so: keep editing, or discard the changes.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s3",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Rules we use in this magazine",
+                    "bodytext": "<ul><li>Start with a verb and keep the noun when it helps: read the essay, not read more.</li><li>Use the same words for the same action everywhere.</li><li>Let the quiet option be quiet, but never hidden.</li></ul>"
+                  },
+                  "header_layout": 3
+                },
+                {
+                  "key": "states",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "While it works, and after",
+                    "bodytext": "<p>A button that has been pressed should say so at once. Change the label while the work runs, saving or sending, and keep the button where it was, so the hand does not have to find it again. When the work is done, say what happened in the words the button used: saved, sent, subscribed. A spinner without a word tells the reader that something is happening, not whether it is the thing they asked for.</p><p>Disabled buttons deserve the same care. Grey one out only when the reader can see why, and put the reason beside it rather than in a tooltip nobody finds. A button that cannot be pressed is still a sentence, and it should still make sense.</p>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "s4",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Small words, large effects",
+                    "bodytext": "<p>Most interfaces are read in fragments, and buttons are the fragments people read most. A few minutes spent on their grammar repay themselves every time someone presses one without having to think twice.</p>"
+                  },
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "walking",
+              "title": "What I learned from a year of walking",
+              "slug": "/writing/what-i-learned-from-a-year-of-walking",
+              "description": "Three hundred and sixty-five days, one slow route, and a small notebook. A report from the pavement.",
+              "abstract": "Three hundred and sixty-five days, one slow route, and a small notebook. A report from the pavement.",
+              "author": "Mira Iwasaki",
+              "fields": {
+                "lastUpdated": 1771491600,
+                "categories": "{{record:data/cat-field-notes}},{{record:data/tag-travel}},{{record:data/tag-process}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-walk-7876beb3.webp",
+                    "alt": "A walker balancing along a fallen log in the forest.",
+                    "description": "A walker balancing along a fallen log in the forest. Photo by Jon Flobrant on Unsplash",
+                    "link": "https://unsplash.com/photos/_r19nfvS3wY"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "intro",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "bodytext": "<p>Walking is the cheapest form of research and the most reliable. It rearranges the furniture of the mind.</p>"
+                  }
+                },
+                {
+                  "key": "s1",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "One route, every day",
+                    "bodytext": "<p>For a year I walked the same route most mornings: down to the river, along the towpath to the second bridge, back through the market. Forty minutes if I did not stop, which was rarely. I carried a small notebook and a pencil and wrote down one thing each day.</p><p>By March the notes were about weather. By June they were about people. By September they had become about the route itself, which turned out to change more than I did.</p><blockquote><p>You do not see a place by visiting it. You see it by returning.</p></blockquote>"
+                  },
+                  "header_layout": 2
+                },
+                {
+                  "key": "figure",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "The second bridge"
+                  },
+                  "header_layout": 100,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-towpath-58b7ce88.webp",
+                        "alt": "A frosted towpath along a misty river leading to an old stone arch bridge",
+                        "description": "The towpath to the second bridge on a January morning. Picture generated for this demo."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "s2",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "From the notebook",
+                    "bodytext": "<ul><li>9 January: frost on one side of the bridge only.</li><li>22 April: the bakery changed its paper bags, and the whole street smelled different.</li><li>3 October: the heron is back, standing exactly where the heron stood last year.</li></ul>"
+                  },
+                  "header_layout": 3
+                },
+                {
+                  "key": "s3",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "What walking is good for",
+                    "bodytext": "<p>Walking does not produce ideas so much as clear the ground for them. Problems that refused to move at the desk would loosen somewhere along the towpath and be waiting, half solved, by the time I reached the market. By the end of the year I had stopped trusting any decision I had not walked on.</p>"
+                  },
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "sections",
+          "uid": 7084,
+          "title": "Sections",
+          "slug": "/sections",
+          "backendLayoutNextLevel": "WebconQuietPagesCollection",
+          "description": "The magazine is organised into a handful of sections, each with its own pace and voice.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "header": "Sections",
+                "lead": "The magazine is organised into a handful of sections, each with its own pace and voice."
+              }
+            },
+            {
+              "key": "index",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Sections",
+                "pages": "7084"
+              },
+              "layout": 180,
+              "header_layout": 100
+            }
+          ],
+          "children": [
+            {
+              "key": "essays",
+              "title": "Essays",
+              "slug": "/sections/essays",
+              "description": "Long-form arguments about writing, reading, and making things for the web.",
+              "abstract": "Long-form arguments about writing, reading, and making things for the web.",
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-pen-032a68a3.webp",
+                    "alt": ""
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "list",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Essays"
+                  },
+                  "layout": 12,
+                  "header_layout": 100
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Other sections",
+                    "pages": "7084"
+                  },
+                  "layout": 180,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "design",
+              "title": "Design",
+              "slug": "/sections/design",
+              "description": "Typography, interfaces, and the small decisions that make a page feel calm.",
+              "abstract": "Typography, interfaces, and the small decisions that make a page feel calm.",
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-column-ea52641c.webp",
+                    "alt": ""
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "list",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Design"
+                  },
+                  "layout": 12,
+                  "header_layout": 100
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Other sections",
+                    "pages": "7084"
+                  },
+                  "layout": 180,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "engineering",
+              "title": "Engineering",
+              "slug": "/sections/engineering",
+              "description": "Building tools that get out of the way, written for people who ship.",
+              "abstract": "Building tools that get out of the way, written for people who ship.",
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-desk-7ee0ae9a.webp",
+                    "alt": ""
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "list",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Engineering"
+                  },
+                  "layout": 12,
+                  "header_layout": 100
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Other sections",
+                    "pages": "7084"
+                  },
+                  "layout": 180,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "field-notes",
+              "title": "Field Notes",
+              "slug": "/sections/field-notes",
+              "description": "Dispatches from walks, harbours, and the places where ideas start.",
+              "abstract": "Dispatches from walks, harbours, and the places where ideas start.",
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-harbour-72df4b03.webp",
+                    "alt": ""
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "list",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Field Notes"
+                  },
+                  "layout": 12,
+                  "header_layout": 100
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Other sections",
+                    "pages": "7084"
+                  },
+                  "layout": 180,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "interviews",
+              "title": "Interviews",
+              "slug": "/sections/interviews",
+              "description": "Conversations with people who make things slowly and with their hands.",
+              "abstract": "Conversations with people who make things slowly and with their hands.",
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-bindery-279673b0.webp",
+                    "alt": ""
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "list",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Interviews"
+                  },
+                  "layout": 12,
+                  "header_layout": 100
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Other sections",
+                    "pages": "7084"
+                  },
+                  "layout": 180,
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "contributors",
+          "uid": 7085,
+          "title": "Contributors",
+          "slug": "/contributors",
+          "backendLayoutNextLevel": "WebconQuietPagesCollection",
+          "description": "A small group of writers, editors, and photographers, scattered across three time zones.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "header": "Contributors",
+                "lead": "A small group of writers, editors, and photographers, scattered across three time zones."
+              }
+            },
+            {
+              "key": "cards",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "Contributors",
+                "pages": "7085"
+              },
+              "layout": 181,
+              "header_layout": 100
+            }
+          ],
+          "children": [
+            {
+              "key": "elena-march",
+              "title": "Elena March",
+              "slug": "/contributors/elena-march",
+              "description": "Writer and editor covering design, craft, and slow technology.",
+              "subtitle": "Editor",
+              "abstract": "Elena March writes about the quiet edges of design and technology. Previously an editor at two small magazines, she now publishes essays and field notes from a desk overlooking the harbour.",
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-portrait-elena-9cae8cbe.webp",
+                    "alt": "Portrait of Elena March"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "list",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Essays by Elena March"
+                  },
+                  "layout": 12,
+                  "header_layout": 100
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Other contributors",
+                    "pages": "7085"
+                  },
+                  "layout": 182,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "samuel-okafor",
+              "title": "Samuel Okafor",
+              "slug": "/contributors/samuel-okafor",
+              "description": "Software engineer with a soft spot for typography and the open web.",
+              "subtitle": "Contributing writer",
+              "abstract": "Samuel builds tools for writers and reads more than he ships. He believes the best interfaces are the ones you don’t notice.",
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-portrait-samuel-46571f5d.webp",
+                    "alt": "Portrait of Samuel Okafor"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "list",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Essays by Samuel Okafor"
+                  },
+                  "layout": 12,
+                  "header_layout": 100
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Other contributors",
+                    "pages": "7085"
+                  },
+                  "layout": 182,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "mira-iwasaki",
+              "title": "Mira Iwasaki",
+              "slug": "/contributors/mira-iwasaki",
+              "description": "Photographer and essayist based between Kyoto and Lisbon.",
+              "subtitle": "Contributing photographer",
+              "abstract": "Mira’s work sits at the intersection of place, memory, and the everyday object. Her essays have appeared in a number of small but loved publications.",
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-portrait-mira-a8127191.webp",
+                    "alt": "Portrait of Mira Iwasaki"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "list",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Essays by Mira Iwasaki"
+                  },
+                  "layout": 12,
+                  "header_layout": 100
+                },
+                {
+                  "key": "more",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Other contributors",
+                    "pages": "7085"
+                  },
+                  "layout": 182,
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "about",
+          "uid": 7086,
+          "title": "About",
+          "slug": "/about",
+          "description": "Quiet Pages is an independent, occasional and unsponsored magazine on writing, design, and the slow web.",
+          "content": [
+            {
+              "key": "about",
+              "ctype": "webcon_templates_split",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "imageorient": 26,
+              "fields": {
+                "header": "A quiet magazine for the open web.",
+                "bodytext": "<p>Quiet Pages began as a folder of notes, drafts, and half-finished essays, the kind of writing that doesn’t survive the timeline. We started publishing it here because we wanted somewhere slower to read, and somewhere slower to write.</p><p>The magazine is independent, occasional, and unsponsored. We publish when the work is ready and not before.</p><h2>What we publish</h2><p>Essays on writing, design, and the craft of the web. Field notes from places we love. Interviews with people who make things with their hands. The occasional photograph, when one is worth printing.</p>"
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-library-adc691a7.webp",
+                    "alt": "Shelves of books in a quiet, sunlit library reading room."
+                  }
+                ]
+              }
+            },
+            {
+              "key": "principles",
+              "ctype": "webcon_templates_itemlist",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 2,
+              "fields": {
+                "header": "How we work"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "kicker": "01",
+                      "title": "Published when ready",
+                      "text": "No schedule to feed. A piece goes out when it has been written, rewritten, and read aloud."
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "02",
+                      "title": "Nothing in the way",
+                      "text": "No trackers, pop-ups, or infinite scroll. Just sentences, photographs, and room to think."
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "03",
+                      "title": "Independent",
+                      "text": "Unsponsored and reader-supported, so the only people we answer to are the ones reading."
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "team",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "layout": 182,
+              "header_layout": 2,
+              "fields": {
+                "header": "Who we are",
+                "pages": "7085"
+              }
+            }
+          ]
+        },
+        {
+          "key": "contact",
+          "uid": 7087,
+          "title": "Contact",
+          "slug": "/contact",
+          "navHide": true,
+          "description": "Notes, corrections, pitches, or just a thought. Write to the editors of Quiet Pages.",
+          "content": [
+            {
+              "key": "contact",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "layout": 12,
+              "header_layout": 1,
+              "fields": {
+                "header": "Say hello.",
+                "lead": "Notes, corrections, pitches, or just a thought. We read everything and reply to most of it.",
+                "bodytext": "<h2>Write to us</h2><p>The quickest way to reach the editors.</p><p><a href=\"mailto:hello@example.com\">hello@example.com</a></p><h2>Pitches</h2><p>We commission essays from new contributors a few times a year. Send a short paragraph about what you’d like to write, and a link to something you’ve written before.</p><h2>Elsewhere</h2><ul><li><a href=\"https://x.com/\">X</a></li><li><a href=\"https://bsky.app/\">Bluesky</a></li><li><a href=\"https://github.com/xocothemes/quietpages\">GitHub</a></li></ul>",
+                "records": "{{record:data/contact-form}}"
+              }
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "uid": 7088,
+          "title": "Image credits",
+          "slug": "/image-credits",
+          "navHide": true,
+          "description": "Who made the photographs on this site and under which licence.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "About this site",
+                "header": "Image credits",
+                "lead": "The essays’ covers are photographs from Unsplash, credited to their photographers. The misty landscape, the contributors’ portraits and the pictures inside four essays were generated for this demo; the people are fictional."
+              },
+              "layout": 14,
+              "header_layout": 1
+            },
+            {
+              "key": "credits",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Photo credits",
+                "imagecols": 3,
+                "bodytext": "<p>Unless a caption says otherwise (8 of 18 images): <strong>webconsulting</strong>, generated, AI-generated (GPT Image 2.5 by OpenAI, made for this demo), converted from PNG to WebP (per-image edits in image-prompts.json).</p>"
+              },
+              "header_layout": 100,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-opening-hills-d91a42ae.webp",
+                    "alt": "",
+                    "description": "Forested hills fading into the morning mist"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-pen-032a68a3.webp",
+                    "alt": "",
+                    "description": "A fountain pen moving across a handwritten page. — Aaron Burden, Unsplash, unmodified (as published)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-thread-2a922bb3.webp",
+                    "alt": "",
+                    "description": "A spool of waxed linen thread beside a steel ruler on a sheet of leather. — Dane Deaner, Unsplash, cropped by the template author"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-printed-page-07bd8055.webp",
+                    "alt": "",
+                    "description": "Close-set lines of printed text on the page of an open book. — Brett Jordan, Unsplash, cropped by the template author"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-column-ea52641c.webp",
+                    "alt": "",
+                    "description": "Close-set columns of printed text on an open page. — Brett Jordan, Unsplash, unmodified (as published)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-harbour-72df4b03.webp",
+                    "alt": "",
+                    "description": "Fishing boats gathered in a harbour at sunrise. — Philippe BONTEMPS, Unsplash, unmodified (as published)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-desk-7ee0ae9a.webp",
+                    "alt": "",
+                    "description": "A quiet desk setup with code, a plant, and a cup within reach. — Daniil Komov, Unsplash, unmodified (as published)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-bindery-279673b0.webp",
+                    "alt": "",
+                    "description": "Bookbinding tools arranged on a warm work surface. — Dane Deaner, Unsplash, unmodified (as published)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-library-adc691a7.webp",
+                    "alt": "",
+                    "description": "Library shelves and reading tables in soft afternoon light. — Trnava University, Unsplash, unmodified (as published)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-screens-6258d868.webp",
+                    "alt": "",
+                    "description": "Interface work spread across a laptop, phone, and display. — Azwedo L.LC, Unsplash, logo on the cup retouched out (third-party trademark), re-encoded as WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-cover-walk-7876beb3.webp",
+                    "alt": "",
+                    "description": "A walker balancing along a fallen log in the forest. — Jon Flobrant, Unsplash, unmodified (as published)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-portrait-elena-9cae8cbe.webp",
+                    "alt": "",
+                    "description": "Portrait of Elena March"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-portrait-samuel-46571f5d.webp",
+                    "alt": "",
+                    "description": "Portrait of Samuel Okafor"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-portrait-mira-a8127191.webp",
+                    "alt": "",
+                    "description": "Portrait of Mira Iwasaki"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-quay-10a6b127.webp",
+                    "alt": "",
+                    "description": "A coil of wet rope around an iron bollard on a stone quay, fishing boats moored in the still harbour at first light"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-towpath-58b7ce88.webp",
+                    "alt": "",
+                    "description": "A frosted towpath along a misty river leading to an old stone arch bridge"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-sewing-frame-bba31774.webp",
+                    "alt": "",
+                    "description": "A wooden sewing frame holding folded signatures on linen tapes, a bone folder and a bowl of paste beside it"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-figure-chair-ab9331fc.webp",
+                    "alt": "",
+                    "description": "A plain wooden chair at an oak desk by a tall window, one closed notebook and a pencil on the desk"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "404",
+      "uid": 7081,
+      "title": "Page not found",
+      "slug": "/404",
+      "backendLayout": "WebconQuietPagesError",
+      "navHide": true,
+      "content": [
+        {
+          "key": "not-found",
+          "ctype": "webcon_templates_cta",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 1,
+          "fields": {
+            "eyebrow": "404",
+            "header": "Lost in the margins.",
+            "lead": "The page you’re looking for has wandered off. It may have moved, been retitled, or never existed.",
+            "cta_label": "Back to the front page",
+            "cta_link": "{{page:home}}",
+            "secondary_label": "Search the archive",
+            "secondary_link": "{{page:writing}}"
+          }
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "uid": 7082,
+      "title": "Data",
+      "slug": "/data",
+      "doktype": 254,
+      "navHide": true,
+      "content": [
+        {
+          "key": "newsletter-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Quiet Pages newsletter"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/QuietPages/newsletter.form.yaml"
+            }
+          }
+        },
+        {
+          "key": "contact-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Quiet Pages contact form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/QuietPages/contact.form.yaml"
+            }
+          }
+        },
+        {
+          "key": "cat-sections",
+          "fields": {
+            "title": "Sections",
+            "description": "The five sections of the magazine. A category here must have the same title as its page under Sections."
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-essays",
+          "fields": {
+            "title": "Essays",
+            "parent": "{{record:data/cat-sections}}",
+            "description": "Long-form arguments about writing, reading, and making things for the web."
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-design",
+          "fields": {
+            "title": "Design",
+            "parent": "{{record:data/cat-sections}}",
+            "description": "Typography, interfaces, and the small decisions that make a page feel calm."
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-engineering",
+          "fields": {
+            "title": "Engineering",
+            "parent": "{{record:data/cat-sections}}",
+            "description": "Building tools that get out of the way, written for people who ship."
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-field-notes",
+          "fields": {
+            "title": "Field Notes",
+            "parent": "{{record:data/cat-sections}}",
+            "description": "Dispatches from walks, harbours, and the places where ideas start."
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-interviews",
+          "fields": {
+            "title": "Interviews",
+            "parent": "{{record:data/cat-sections}}",
+            "description": "Conversations with people who make things slowly and with their hands."
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-tags",
+          "fields": {
+            "title": "Tags",
+            "description": "Threads that run across sections."
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "tag-writing",
+          "fields": {
+            "title": "Writing",
+            "parent": "{{record:data/cat-tags}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "tag-typography",
+          "fields": {
+            "title": "Typography",
+            "parent": "{{record:data/cat-tags}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "tag-minimalism",
+          "fields": {
+            "title": "Minimalism",
+            "parent": "{{record:data/cat-tags}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "tag-tools",
+          "fields": {
+            "title": "Tools",
+            "parent": "{{record:data/cat-tags}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "tag-travel",
+          "fields": {
+            "title": "Travel",
+            "parent": "{{record:data/cat-tags}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "tag-process",
+          "fields": {
+            "title": "Process",
+            "parent": "{{record:data/cat-tags}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "tag-web",
+          "fields": {
+            "title": "Web",
+            "parent": "{{record:data/cat-tags}}"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "tag-books",
+          "fields": {
+            "title": "Books",
+            "parent": "{{record:data/cat-tags}}"
+          },
+          "table": "sys_category"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.ocra">
+    <unit id="skip.link">
+      <notes>
+        <note>Upstream skipped to the ordering rows (#ask); the template sites skip to the main landmark.</note>
+      </notes>
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.home">
+      <notes>
+        <note>aria-label of the logo link.</note>
+      </notes>
+      <segment>
+        <source>Ocra, home page</source>
+      </segment>
+    </unit>
+    <unit id="header.navigation">
+      <segment>
+        <source>Main</source>
+      </segment>
+    </unit>
+    <unit id="header.order">
+      <segment>
+        <source>Order</source>
+      </segment>
+    </unit>
+    <unit id="header.studio">
+      <notes>
+        <note>ICU: siteName is the brand name. Left line of the header meta row.</note>
+      </notes>
+      <segment>
+        <source>{siteName} ceramics</source>
+      </segment>
+    </unit>
+    <unit id="header.firing">
+      <notes>
+        <note>Right line of the header meta row, first line (the second is header.firingWhen).</note>
+      </notes>
+      <segment>
+        <source>New firing</source>
+      </segment>
+    </unit>
+    <unit id="header.firingWhen">
+      <segment>
+        <source>every month</source>
+      </segment>
+    </unit>
+    <unit id="menu.toggle">
+      <notes>
+        <note>Phones: upstream shows only the Order button; the menu dialog lists the inner pages.</note>
+      </notes>
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.close">
+      <segment>
+        <source>Close menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.navigation">
+      <segment>
+        <source>Site menu</source>
+      </segment>
+    </unit>
+    <unit id="band.label">
+      <notes>
+        <note>aria-label of the moving band of facts (the duplicate copy for the loop is hidden).</note>
+      </notes>
+      <segment>
+        <source>What the studio does</source>
+      </segment>
+    </unit>
+    <unit id="shop.order">
+      <notes>
+        <note>Default label of a piece&apos;s order link.</note>
+      </notes>
+      <segment>
+        <source>Order this</source>
+      </segment>
+    </unit>
+    <unit id="float.order">
+      <segment>
+        <source>Order a piece</source>
+      </segment>
+    </unit>
+    <unit id="form.step">
+      <notes>
+        <note>ICU: progress line of a multi-step form.</note>
+      </notes>
+      <segment>
+        <source>Step {current} of {total}</source>
+      </segment>
+    </unit>
+    <unit id="form.demo">
+      <notes>
+        <note>Under every thank-you message.</note>
+      </notes>
+      <segment>
+        <source>Demo site: nothing you send here is stored or passed on.</source>
+      </segment>
+    </unit>
+    <unit id="form.files">
+      <notes>
+        <note>Commission form: heading of the note that replaces the upload zone.</note>
+      </notes>
+      <segment>
+        <source>Sketches or photos</source>
+      </segment>
+    </unit>
+    <unit id="form.less">
+      <segment>
+        <source>One less</source>
+      </segment>
+    </unit>
+    <unit id="form.more">
+      <segment>
+        <source>One more</source>
+      </segment>
+    </unit>
+    <unit id="footer.navigation">
+      <segment>
+        <source>Site</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <notes>
+        <note>Footer row with the image credits and the operator&apos;s imprint and privacy pages.</note>
+      </notes>
+      <segment>
+        <source>About this site</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <notes>
+        <note>Upstream: &quot;Ocra is a fictional studio. Prices and pieces are examples.&quot; It also says, once for every form, that this demo sends nothing.</note>
+      </notes>
+      <segment>
+        <source>Ocra is a fictional studio: prices and pieces are examples, and the forms send nothing.</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments.</note>
+      </notes>
+      <segment>
+        <source>© {year} {siteName}</source>
+      </segment>
+    </unit>
+    <unit id="error.code">
+      <notes>
+        <note>Oversized numeral on the error page (decorative, aria-hidden).</note>
+      </notes>
+      <segment>
+        <source>404</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Ocra</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening (wordmark or page title)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.marquee">
+      <segment>
+        <source>Orange band of facts</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cards">
+      <segment>
+        <source>Pieces, past work or dates</source>
+      </segment>
+    </unit>
+    <unit id="ctype.statement">
+      <segment>
+        <source>Studio story with figures</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Ask us (form row or visit)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cta">
+      <segment>
+        <source>Letter sign-up or closing row</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.12">
+      <segment>
+        <source>Wordmark: giant name, two tiles and the photo</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title band</source>
+      </segment>
+    </unit>
+    <unit id="variant.marquee.11">
+      <segment>
+        <source>Moving band of facts</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.14">
+      <segment>
+        <source>Pieces with price tags</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.12">
+      <segment>
+        <source>Story with figures and the citrus panel</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.13">
+      <segment>
+        <source>Text beside a form card</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.14">
+      <segment>
+        <source>Visit: photo, hours and address</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.12">
+      <segment>
+        <source>Letter: headline and sign-up form</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Paper</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Sand</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-inverse">
+      <segment>
+        <source>Ink</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-accent">
+      <segment>
+        <source>Orange</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Ocra: home (one-pager)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Ocra: inner page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Ocra: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+    <unit id="field.wordmark">
+      <notes>
+        <note>Label of the Badge field on the wordmark opening.</note>
+      </notes>
+      <segment>
+        <source>Wordmark (empty: the site&apos;s brand name; a leading O becomes the citrus slice)</source>
+      </segment>
+    </unit>
+    <unit id="tone.box">
+      <notes>
+        <note>Default tone of core text and text-with-media elements.</note>
+      </notes>
+      <segment>
+        <source>Sand box</source>
+      </segment>
+    </unit>
+    <unit id="tone.open">
+      <notes>
+        <note>frame_class tone-muted of core text and text-with-media elements.</note>
+      </notes>
+      <segment>
+        <source>On the paper, no box</source>
+      </segment>
+    </unit>
+    <unit id="band.pause">
+      <notes>
+        <note>Label of the round pause switch at the end of the orange band (a checkbox; checked = paused).</note>
+      </notes>
+      <segment>
+        <source>Pause the moving band</source>
+      </segment>
+    </unit>
+    <unit id="shop.track">
+      <notes>
+        <note>ICU: title is the section heading. aria-label of a row of pieces or pictures that becomes a sideways scrolling track on phones.</note>
+      </notes>
+      <segment>
+        <source>{title}: scroll sideways for more</source>
+      </segment>
+    </unit>
+    <unit id="error.shop">
+      <notes>
+        <note>Error page: the ink pill to the shop (navigation.ctaPage).</note>
+      </notes>
+      <segment>
+        <source>See the shop</source>
+      </segment>
+    </unit>
+    <unit id="error.home">
+      <notes>
+        <note>Error page: the sand pill to the home page.</note>
+      </notes>
+      <segment>
+        <source>Back to the studio</source>
+      </segment>
+    </unit>
+    <unit id="ctype.pricing">
+      <segment>
+        <source>Prices (ways to book or a price guide)</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.10">
+      <segment>
+        <source>Page title beside a photo or the orange slices</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.17">
+      <segment>
+        <source>Dates with seats or closures</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.10">
+      <segment>
+        <source>Closing row with two pills</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.10">
+      <segment>
+        <source>Price guide in a sand box</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.11">
+      <segment>
+        <source>Ways to book as cards</source>
+      </segment>
+    </unit>
+    <unit id="posts.more">
+      <notes>
+        <note>Quiet cue on a shelf card (posts &quot;grid&quot;); the card&apos;s title is its link.</note>
+      </notes>
+      <segment>
+        <source>See the pieces</source>
+      </segment>
+    </unit>
+    <unit id="posts.read">
+      <notes>
+        <note>Quiet cue on a journal card (posts &quot;featured&quot;, &quot;related&quot;); the card&apos;s title is its link.</note>
+      </notes>
+      <segment>
+        <source>Read the article</source>
+      </segment>
+    </unit>
+    <unit id="classes.more">
+      <notes>
+        <note>Default label of a class card&apos;s pill (cards &quot;classes&quot;).</note>
+      </notes>
+      <segment>
+        <source>See the class</source>
+      </segment>
+    </unit>
+    <unit id="faq.topics">
+      <notes>
+        <note>Heading of the in-page list of question groups on the questions page.</note>
+      </notes>
+      <segment>
+        <source>Groups</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Pages as cards (shelves, journal, read next)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.faq">
+      <segment>
+        <source>Questions and answers</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.16">
+      <segment>
+        <source>Classes with price, facts and a link</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.12">
+      <segment>
+        <source>Shelves: pages as cards with their tag</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.15">
+      <segment>
+        <source>Journal: the newest article large</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Read next: two or three pages</source>
+      </segment>
+    </unit>
+    <unit id="variant.faq.10">
+      <segment>
+        <source>Questions in a sand box, grouped</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

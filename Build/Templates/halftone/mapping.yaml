@@ -1,0 +1,1707 @@
+# Halftone - mapping for `ddev typo3 webcon-templates:import halftone`.
+# Schema: Documentation/Developer/Importer.md. Source: ondelva/astro-theme-halftone v1.1.2 @d389a3d
+# (FREE repo only; nothing from Halftone Pro). The magazine is multi-page: a cover, four desk fronts,
+# nineteen articles (three formats = three backend layouts), the colophon and a 404.
+#
+# Articles are ordinary pages (contract section 11): title, subtitle = kicker, abstract = deck (cards and
+# cover lines), description = standfirst, author = byline, starttime = date, keywords = tags, layout =
+# picture focus (relabelled in the theme set), media = the photograph with its plate credit (title)
+# and caption (description) from assets.yaml. The body is one core text element; the rail (colPos 1)
+# holds the figures and the "More from <desk>" list (posts, the desk's subpages); the foot (colPos 2)
+# the byline cards (shortcuts to the data folder) and the related reading (posts, explicit picks).
+# Page relations use {{pageuid:<key>}} (bare uid). Generated once by Build/.cache/halftone/gen.py from
+# the snapshot's markdown frontmatter and built HTML; refine here.
+schema: 1
+template: halftone
+route: /
+rootUid: 7070
+locale: en-GB
+websiteTitle: Halftone
+links:
+  routes:
+    /rss.xml: '{{page:colophon}}'
+    /ports/2: '{{page:ports}}'
+    /transit/2: '{{page:transit}}'
+    /power/2: '{{page:power}}'
+text:
+  curlyQuotes: true
+  deny:
+  - github.com/ondelva/astro-theme-halftone-pro
+  - Halftone Pro
+  - See what Pro adds
+layout:
+  header: body > header
+  footer: body > footer
+css:
+  mode: tailwind
+  routes:
+  - /
+  tailwindEntry: content/src/styles/global.css
+  replace:
+  - from: :root[data-theme=light]
+    to: :root[data-tpl-theme=light]
+  - from: :root[data-theme=dark]
+    to: :root[data-tpl-theme=dark]
+# Theme chrome -> Resources/Private/Language/Themes/halftone.xlf (domain webcon_templates.themes.halftone).
+# The importer owns the whole file: frontend chrome first (upstream's src/i18n/en.ts words), then the
+# backend wording of the theme set (CType titles, variants, tones, backend layouts), English only.
+labels:
+  skip.link: 'body > a[href="#main"]'
+  header.desks: {select: 'header nav', attr: aria-label}
+  theme.label: {source: 'Colour scheme', note: 'Visually hidden prefix of the scheme switch (System / Light / Dark).'}
+  theme.system: {select: 'header [data-theme-label]'}
+  theme.light: {source: 'Light'}
+  theme.dark: {source: 'Dark'}
+  posts.by: {source: 'By {author}', note: 'Byline of a story card or article; author = the page author field.'}
+  posts.minutes: {source: '{minutes} min', note: 'Reading time; minutes = words / 200, at least 1.'}
+  posts.stories: {source: '{count, plural, one {# story} other {# stories}}', note: 'Folio count of a desk.'}
+  posts.span: {source: '{first} – {last}', note: 'Folio months, oldest to newest.'}
+  posts.photoEssay: {source: 'Photo essay', note: 'Spot label box of the photo essay strip.'}
+  posts.moreFrom: {source: 'More from {desk}', note: 'Rail list heading when the element has no header of its own.'}
+  posts.related: {source: 'Related reading', note: 'Related list heading when the element has no header of its own.'}
+  posts.fromDesk: {source: 'From the {desk} desk', note: 'Line above a photo essay strip that closes a desk front with a story from another desk.'}
+  posts.allStories: {source: '{count, plural, one {The one {desk} story} other {All # {desk} stories}}', note: 'Headline of the desk tile that closes a desk block on the cover.'}
+  article.filedTo: {source: 'Filed to', note: 'Line above the byline cards: Filed to <desk>.'}
+  footer.more: {select: 'footer nav', attr: aria-label}
+  footer.legal: {source: 'Legal'}
+  footer.copyright: {source: '© {year} {siteName}.', note: 'ICU: year and siteName are named arguments. The masthead (colophon) names the editor.'}
+  footer.themeName: {source: 'Halftone', note: 'Linked to the upstream theme repository.'}
+  footer.themeBy: {source: 'theme by ondelva.'}
+  footer.disclaimer: {source: 'A fictional magazine: the desks, stories and contributors are invented; the photographs are real and credited.'}
+  footer.github: {source: 'Halftone on GitHub', note: 'aria-label of the icon link to the theme repository.'}
+  # Backend wording (theme set page.tsconfig and backend layouts).
+  wizard.group: {source: 'Halftone'}
+  ctype.hero: {source: 'Page head'}
+  ctype.posts: {source: 'Stories (cover, desk, rail, related)'}
+  ctype.facts: {source: 'By the numbers'}
+  ctype.team: {source: 'Contributors'}
+  variant.hero.14: {source: 'Page head: label box, title, standfirst and folio'}
+  variant.posts.10: {source: 'Cover plate: wordmark, lead story and cover lines'}
+  variant.posts.11: {source: 'Rail list: more from a desk (pick the desk)'}
+  variant.posts.12: {source: 'Desk block: link the desk (heading, folio, closing tile), pick the stories (none = its four newest)'}
+  variant.posts.13: {source: 'Photo essay strip: one story on a plate (label = header, else its kicker)'}
+  variant.posts.15: {source: 'Desk front: plate, cover lines and the rest of the desk (pick the desk; link a story to lead with, else its newest)'}
+  variant.posts.16: {source: 'Related reading (pick the stories)'}
+  variant.posts.180: {source: 'Desk index: one row per chosen page with its line and story count (pick the desks, then the colophon)'}
+  variant.facts.12: {source: 'Rail figures: value, label and source'}
+  variant.team.12: {source: 'Masthead, grouped by title (Role: "Title, qualifier")'}
+  variant.team.14: {source: 'Byline card (for the data folder)'}
+  tone.default: {source: 'Paper'}
+  focus.label: {source: 'Picture focus'}
+  focus.right: {source: 'Right (default)'}
+  focus.center: {source: 'Centre'}
+  focus.left: {source: 'Left'}
+  backendLayout.cover: {source: 'Halftone: cover'}
+  backendLayout.desk: {source: 'Halftone: desk front'}
+  backendLayout.report: {source: 'Halftone: report (rail beside the text)'}
+  backendLayout.brief: {source: 'Halftone: brief (rail below the text)'}
+  backendLayout.essay: {source: 'Halftone: photo essay (headline on the picture)'}
+  backendLayout.page: {source: 'Halftone: back-of-book page'}
+  backendLayout.main: {source: 'Text'}
+  backendLayout.rail: {source: 'Rail'}
+  backendLayout.foot: {source: 'Foot: byline cards and related reading'}
+sections:
+  body-the-cranes-at-kieldrecht:
+    route: /ports/the-cranes-at-kieldrecht/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The cranes at Kieldrecht: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-a-ship-that-unloads-itself:
+    route: /ports/a-ship-that-unloads-itself/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'A ship that unloads itself: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-lightning-over-the-mole:
+    route: /ports/lightning-over-the-mole/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'Lightning over the mole: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-platform-built-at-home:
+    route: /ports/the-platform-built-at-home/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The platform built at home: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-lion-and-the-lighthouse:
+    route: /ports/the-lion-and-the-lighthouse/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The lion and the lighthouse: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-kreiensen-1963:
+    route: /transit/kreiensen-1963/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'Kreiensen, 1963: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-spiral-at-brusio:
+    route: /transit/the-spiral-at-brusio/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The spiral at Brusio: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-flinders-street-1927:
+    route: /transit/flinders-street-1927/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'Flinders Street, 1927: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-catamaran-at-panormitis:
+    route: /transit/the-catamaran-at-panormitis/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The catamaran at Panormitis: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-one-island-two-directions:
+    route: /transit/one-island-two-directions/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'One island, two directions: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-line-past-doel:
+    route: /power/the-line-past-doel/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The line past Doel: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-seven-hundred-and-fifty-kilovolts:
+    route: /power/seven-hundred-and-fifty-kilovolts/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'Seven hundred and fifty kilovolts: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-water-that-cools-it:
+    route: /power/the-water-that-cools-it/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The water that cools it: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-turbine-hall-at-kachlet:
+    route: /power/the-turbine-hall-at-kachlet/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The turbine hall at Kachlet: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-windmill-and-the-tower:
+    route: /power/the-windmill-and-the-tower/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The windmill and the tower: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-stratford-1935:
+    route: /land/stratford-1935/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'Stratford, 1935: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-roots-of-a-coast:
+    route: /land/the-roots-of-a-coast/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The roots of a coast: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-the-ridge-at-khongoryn-els:
+    route: /land/the-ridge-at-khongoryn-els/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'The ridge at Khongoryn Els: text'
+      bodytext:
+        select: :scope
+        html: true
+  body-bois-raquet-in-december:
+    route: /land/bois-raquet-in-december/
+    select: main .article-body
+    archetype: statement
+    ctype: text
+    header_layout: 100
+    fields:
+      header:
+        value: 'Bois Raquet in December: text'
+      bodytext:
+        select: :scope
+        html: true
+  colophon-how:
+    route: /colophon/
+    select: section[aria-labelledby="how"]
+    archetype: statement
+    ctype: text
+    header_layout: 2
+    fields:
+      header: h2
+      bodytext:
+        select: .article-body
+        html: true
+  author-linnea-holm:
+    route: /colophon/
+    select: section[aria-labelledby="masthead"] dl > div:nth-child(1) dd > div:nth-child(1)
+    archetype: team
+    variant: profiles
+    header_layout: 100
+    fields:
+      header:
+        value: Linnea Holm
+    items:
+      select: :scope
+      fields:
+        title:
+          value: Linnea Holm
+        accent:
+          value: Editor
+        text: p.mt-1
+      files:
+        image: img
+      links:
+        values:
+        - label: Email
+          link: mailto:editor@example.com
+  author-mira-halvorsen:
+    route: /colophon/
+    select: section[aria-labelledby="masthead"] dl > div:nth-child(1) dd > div:nth-child(2)
+    archetype: team
+    variant: profiles
+    header_layout: 100
+    fields:
+      header:
+        value: Mira Halvorsen
+    items:
+      select: :scope
+      fields:
+        title:
+          value: Mira Halvorsen
+        accent:
+          value: Editor, Power
+        text: p.mt-1
+      files:
+        image: img
+  author-dessie-okonkwo:
+    route: /colophon/
+    select: section[aria-labelledby="masthead"] dl > div:nth-child(2) dd > div:nth-child(1)
+    archetype: team
+    variant: profiles
+    header_layout: 100
+    fields:
+      header:
+        value: Dessie Okonkwo
+    items:
+      select: :scope
+      fields:
+        title:
+          value: Dessie Okonkwo
+        accent:
+          value: Correspondent, Ports
+        text: p.mt-1
+      files:
+        image: img
+  author-rafael-viana:
+    route: /colophon/
+    select: section[aria-labelledby="masthead"] dl > div:nth-child(2) dd > div:nth-child(2)
+    archetype: team
+    variant: profiles
+    header_layout: 100
+    fields:
+      header:
+        value: Rafael Viana
+    items:
+      select: :scope
+      fields:
+        title:
+          value: Rafael Viana
+        accent:
+          value: Correspondent, Transit
+        text: p.mt-1
+      files:
+        image: img
+  author-soo-jin-pae:
+    route: /colophon/
+    select: section[aria-labelledby="masthead"] dl > div:nth-child(2) dd > div:nth-child(3)
+    archetype: team
+    variant: profiles
+    header_layout: 100
+    fields:
+      header:
+        value: Soo-jin Pae
+    items:
+      select: :scope
+      fields:
+        title:
+          value: Soo-jin Pae
+        accent:
+          value: Correspondent, Land
+        text: p.mt-1
+      files:
+        image: img
+  author-arun-pelletier:
+    route: /colophon/
+    select: section[aria-labelledby="masthead"] dl > div:nth-child(3) dd > div:nth-child(1)
+    archetype: team
+    variant: profiles
+    header_layout: 100
+    fields:
+      header:
+        value: Arun Pelletier
+    items:
+      select: :scope
+      fields:
+        title:
+          value: Arun Pelletier
+        accent:
+          value: Picture editor
+        text: p.mt-1
+      files:
+        image: img
+pages:
+- key: home
+  route: /
+  title: Cover
+  navTitle: Cover
+  slug: /
+  backendLayout: WebconHalftoneCover
+  backendLayoutNextLevel: WebconHalftoneDesk
+  description: 'A newsmagazine where the picture leads: cover plates, section desks, and reporting with room to breathe.'
+  content:
+  - key: cover
+    ctype: webcon_templates_posts
+    layout: 10
+    header_layout: 1
+    fields:
+      header: Halftone
+      cta_link: '{{page:home}}'
+      pages: '{{pageuid:the-cranes-at-kieldrecht}},{{pageuid:lightning-over-the-mole}},{{pageuid:the-spiral-at-brusio}},{{pageuid:seven-hundred-and-fifty-kilovolts}}'
+  - key: desk-ports
+    ctype: webcon_templates_posts
+    layout: 12
+    header_layout: 2
+    fields:
+      header: Ports
+      cta_link: '{{page:ports}}'
+      pages: '{{pageuid:a-ship-that-unloads-itself}},{{pageuid:the-platform-built-at-home}},{{pageuid:the-lion-and-the-lighthouse}}'
+  - key: desk-transit
+    ctype: webcon_templates_posts
+    layout: 12
+    header_layout: 2
+    fields:
+      header: Transit
+      cta_link: '{{page:transit}}'
+      pages: '{{pageuid:kreiensen-1963}},{{pageuid:flinders-street-1927}},{{pageuid:the-catamaran-at-panormitis}},{{pageuid:one-island-two-directions}}'
+  - key: desk-power
+    ctype: webcon_templates_posts
+    layout: 12
+    header_layout: 2
+    fields:
+      header: Power
+      cta_link: '{{page:power}}'
+      pages: '{{pageuid:the-line-past-doel}},{{pageuid:the-water-that-cools-it}},{{pageuid:the-turbine-hall-at-kachlet}},{{pageuid:the-windmill-and-the-tower}}'
+  - key: desk-land
+    ctype: webcon_templates_posts
+    layout: 12
+    header_layout: 2
+    fields:
+      header: Land
+      cta_link: '{{page:land}}'
+      pages: '{{pageuid:stratford-1935}},{{pageuid:the-roots-of-a-coast}},{{pageuid:the-ridge-at-khongoryn-els}},{{pageuid:bois-raquet-in-december}}'
+  - key: desks
+    ctype: webcon_templates_posts
+    layout: 180
+    header_layout: 2
+    fields:
+      header: The desks
+      pages: '{{pageuid:ports}},{{pageuid:transit}},{{pageuid:power}},{{pageuid:land}},{{pageuid:colophon}}'
+  children:
+  - key: ports
+    uid: 7073
+    route: /ports/
+    title: Ports
+    slug: /ports
+    backendLayout: WebconHalftoneDesk
+    backendLayoutNextLevel: WebconHalftoneReport
+    description: 'The edge where a country meets its freight: quays, cranes, and the weather that stops them.'
+    content:
+    - key: front
+      ctype: webcon_templates_posts
+      layout: 15
+      header_layout: 1
+      fields:
+        header: Ports
+        lead: 'The edge where a country meets its freight: quays, cranes, and the weather that stops them.'
+        pages: '{{pageuid:ports}}'
+        cta_link: '{{page:lightning-over-the-mole}}'
+    - key: essay
+      ctype: webcon_templates_posts
+      layout: 13
+      header_layout: 2
+      fields:
+        header: Photo essay
+        pages: '{{pageuid:flinders-street-1927}}'
+    children:
+    - key: the-cranes-at-kieldrecht
+      route: /ports/the-cranes-at-kieldrecht/
+      title: The cranes at Kieldrecht
+      slug: /ports/the-cranes-at-kieldrecht
+      backendLayout: WebconHalftoneReport
+      subtitle: Dispatch
+      abstract: A row of ship-to-shore gantries stands on the left bank of the Scheldt, above a polder that was farmland within living memory.
+      description: The MSC PSA European Terminal is the newest edge of the Port of Antwerp, built where the river meets reclaimed ground. Photographed at dusk in February, the cranes
+        read less as machinery than as a skyline the water put there.
+      author: Linnea Holm
+      fields:
+        starttime: 1789732800
+        layout: 0
+        keywords: ports, shipping, infrastructure
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-cranes-at-kieldrecht
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: '2018'
+              label: year the photograph was made
+              detail: Wikimedia Commons
+          - fields:
+              value: CC BY 4.0
+              label: licence on the picture above
+              detail: Trougnouf (Benoit Brummer)
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Ports
+          pages: '{{pageuid:ports}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Linnea Holm'
+          records: '{{record:data/author-linnea-holm}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:the-spiral-at-brusio}},{{pageuid:the-line-past-doel}}'
+    - key: a-ship-that-unloads-itself
+      route: /ports/a-ship-that-unloads-itself/
+      title: A ship that unloads itself
+      slug: /ports/a-ship-that-unloads-itself
+      backendLayout: WebconHalftoneReport
+      subtitle: Field Note
+      abstract: The gear stacked along the deck of a self-discharging bulk carrier is there so the vessel can work a berth that has no cranes of its own.
+      description: Photographed at Port Angeles in September, the Happiness Bulker carries its own booms and conveyors. It is the arrangement that lets bulk cargo reach ports too small
+        to justify shore equipment.
+      author: Rafael Viana
+      fields:
+        starttime: 1789214400
+        layout: 0
+        keywords: ports, shipping
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-a-ship-that-unloads-itself
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: '2024'
+              label: year the photograph was made
+              detail: Wikimedia Commons
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Ports
+          pages: '{{pageuid:ports}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Rafael Viana'
+          records: '{{record:data/author-rafael-viana}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:the-catamaran-at-panormitis}},{{pageuid:the-line-past-doel}}'
+    - key: lightning-over-the-mole
+      route: /ports/lightning-over-the-mole/
+      title: Lightning over the mole
+      slug: /ports/lightning-over-the-mole
+      backendLayout: WebconHalftoneBrief
+      subtitle: Dispatch
+      abstract: A November storm crossed the harbour at Port-la-Nouvelle while the lighthouse kept working, and a long exposure caught what the eye could not hold still.
+      description: Ports are built to be dull in bad weather. The breakwater at Port-la-Nouvelle is a straight line of concrete with a light at the end of it, and on this night it was
+        the only fixed thing in the frame.
+      author: Mira Halvorsen
+      fields:
+        starttime: 1788955200
+        layout: 0
+        keywords: ports, weather
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-lightning-over-the-mole
+        key: body
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Ports
+          pages: '{{pageuid:ports}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Mira Halvorsen'
+          records: '{{record:data/author-mira-halvorsen}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:stratford-1935}},{{pageuid:the-catamaran-at-panormitis}}'
+    - key: the-platform-built-at-home
+      route: /ports/the-platform-built-at-home/
+      title: The platform built at home
+      slug: /ports/the-platform-built-at-home
+      backendLayout: WebconHalftoneReport
+      subtitle: Analysis
+      abstract: P-51 was assembled in Brazil from end to end, a decision about industrial policy as much as about oil.
+      description: Semi-submersible production platforms are usually built across several countries and towed to the field. P-51 was announced as the first built entirely in Brazil,
+        which made it a statement about yards and welders as well as about a reservoir.
+      author: Dessie Okonkwo
+      fields:
+        starttime: 1787918400
+        layout: 0
+        keywords: energy, shipping, industry
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-platform-built-at-home
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: 180,000
+              label: barrels a day, as announced
+              detail: Agência Brasil
+          - fields:
+              value: '2009'
+              label: year the photograph was made
+              detail: Wikimedia Commons
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Ports
+          pages: '{{pageuid:ports}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Dessie Okonkwo'
+          records: '{{record:data/author-dessie-okonkwo}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:the-turbine-hall-at-kachlet}},{{pageuid:seven-hundred-and-fifty-kilovolts}}'
+    - key: the-lion-and-the-lighthouse
+      route: /ports/the-lion-and-the-lighthouse/
+      title: The lion and the lighthouse
+      slug: /ports/the-lion-and-the-lighthouse
+      backendLayout: WebconHalftoneBrief
+      subtitle: Field Note
+      abstract: Lindau marks its harbour entrance with a stone lion on one side and a lighthouse on the other, and a scheduled boat passes between them all day.
+      description: Harbour entrances are usually marked with the cheapest thing that works. Lindau, on Lake Constance, marks its with sculpture — and still runs a timetable through the
+        gap.
+      author: Soo-jin Pae
+      fields:
+        starttime: 1786708800
+        layout: 0
+        keywords: transit, ports
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-lion-and-the-lighthouse
+        key: body
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Ports
+          pages: '{{pageuid:ports}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Soo-jin Pae'
+          records: '{{record:data/author-soo-jin-pae}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-catamaran-at-panormitis}},{{pageuid:kreiensen-1963}},{{pageuid:the-spiral-at-brusio}}'
+  - key: transit
+    uid: 7074
+    route: /transit/
+    title: Transit
+    slug: /transit
+    backendLayout: WebconHalftoneDesk
+    backendLayoutNextLevel: WebconHalftoneReport
+    description: Rails, platforms and boats, and the timetables that hold them to the minute.
+    content:
+    - key: front
+      ctype: webcon_templates_posts
+      layout: 15
+      header_layout: 1
+      fields:
+        header: Transit
+        lead: Rails, platforms and boats, and the timetables that hold them to the minute.
+        pages: '{{pageuid:transit}}'
+    - key: essay
+      ctype: webcon_templates_posts
+      layout: 13
+      header_layout: 2
+      fields:
+        header: Photo essay
+        pages: '{{pageuid:the-windmill-and-the-tower}}'
+    children:
+    - key: kreiensen-1963
+      route: /transit/kreiensen-1963/
+      title: Kreiensen, 1963
+      slug: /transit/kreiensen-1963
+      backendLayout: WebconHalftoneReport
+      subtitle: Archive
+      abstract: A junction station in Lower Saxony, photographed on a January morning, with the platform furniture of a railway that expected to be used.
+      description: 'Kreiensen was a place people changed trains rather than a place they were going. The picture catches it doing the one thing junctions do: holding passengers for a
+        few minutes between two timetables.'
+      author: Linnea Holm
+      fields:
+        starttime: 1789473600
+        layout: 0
+        keywords: transit, rail, archive
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-kreiensen-1963
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: '1963'
+              label: January, when this was made
+              detail: Wikimedia Commons
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Transit
+          pages: '{{pageuid:transit}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Linnea Holm'
+          records: '{{record:data/author-linnea-holm}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:one-island-two-directions}},{{pageuid:the-line-past-doel}},{{pageuid:stratford-1935}}'
+    - key: the-spiral-at-brusio
+      route: /transit/the-spiral-at-brusio/
+      title: The spiral at Brusio
+      slug: /transit/the-spiral-at-brusio
+      backendLayout: WebconHalftoneReport
+      subtitle: Report
+      abstract: To lose height without losing grip, the Bernina line turns a full circle in the open air on a stone viaduct.
+      description: Most railways solve a steep descent with a tunnel and take the problem out of sight. At Brusio the Rhaetian Railway solved it in public, and the solution became the
+        most photographed structure on the line.
+      author: Mira Halvorsen
+      fields:
+        starttime: 1788696000
+        layout: 0
+        keywords: transit, rail, infrastructure
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-spiral-at-brusio
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: '2012'
+              label: year the photograph was made
+              detail: Wikimedia Commons
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Transit
+          pages: '{{pageuid:transit}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Mira Halvorsen'
+          records: '{{record:data/author-mira-halvorsen}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:one-island-two-directions}},{{pageuid:the-line-past-doel}},{{pageuid:the-cranes-at-kieldrecht}}'
+    - key: flinders-street-1927
+      route: /transit/flinders-street-1927/
+      title: Flinders Street, 1927
+      slug: /transit/flinders-street-1927
+      backendLayout: WebconHalftoneEssay
+      subtitle: Photo Essay
+      abstract: A city photographed at the hour when its station is doing all the work at once.
+      description: The crossing outside Flinders Street Station has been Melbourne meeting itself for a century. This plate, made in 1927, shows the traffic that arrangement produced
+        before the signals arrived to sort it.
+      author: Linnea Holm
+      fields:
+        starttime: 1787400000
+        layout: 1
+        keywords: transit, rail, archive
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-flinders-street-1927
+        key: body
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Linnea Holm'
+          records: '{{record:data/author-linnea-holm}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:kreiensen-1963}},{{pageuid:the-spiral-at-brusio}},{{pageuid:one-island-two-directions}}'
+    - key: the-catamaran-at-panormitis
+      route: /transit/the-catamaran-at-panormitis/
+      title: The catamaran at Panormitis
+      slug: /transit/the-catamaran-at-panormitis
+      backendLayout: WebconHalftoneBrief
+      subtitle: Field Note
+      abstract: A fast ferry in a bay with one building on it, on a route where speed is the whole product.
+      description: Panormitis is a monastery, a jetty and very little else. The Dodekanisos Express calls there because a fast catamaran can make the stop and still keep its schedule
+        across the islands.
+      author: Rafael Viana
+      fields:
+        starttime: 1785931200
+        layout: 0
+        keywords: transit, ports
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-catamaran-at-panormitis
+        key: body
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Transit
+          pages: '{{pageuid:transit}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Rafael Viana'
+          records: '{{record:data/author-rafael-viana}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-lion-and-the-lighthouse}},{{pageuid:one-island-two-directions}},{{pageuid:the-cranes-at-kieldrecht}}'
+    - key: one-island-two-directions
+      route: /transit/one-island-two-directions/
+      title: One island, two directions
+      slug: /transit/one-island-two-directions
+      backendLayout: WebconHalftoneReport
+      subtitle: Dispatch
+      abstract: Clapham Common has a single narrow platform with trains on both sides of it, an arrangement the Underground stopped building for good reason.
+      description: Most deep tube stations give each direction its own tunnel and its own platform. A handful were built with one island between the tracks, and the crowding that results
+        is the reason the design was abandoned.
+      author: Soo-jin Pae
+      fields:
+        starttime: 1784894400
+        layout: 0
+        keywords: transit, rail
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-one-island-two-directions
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: '2007'
+              label: year the photograph was made
+              detail: Wikimedia Commons
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Transit
+          pages: '{{pageuid:transit}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Soo-jin Pae'
+          records: '{{record:data/author-soo-jin-pae}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-catamaran-at-panormitis}},{{pageuid:the-line-past-doel}},{{pageuid:the-lion-and-the-lighthouse}}'
+  - key: power
+    uid: 7075
+    route: /power/
+    title: Power
+    slug: /power
+    backendLayout: WebconHalftoneDesk
+    backendLayoutNextLevel: WebconHalftoneReport
+    description: 'Where electricity is made and what it is made beside: turbines, transformers, cooling towers.'
+    content:
+    - key: front
+      ctype: webcon_templates_posts
+      layout: 15
+      header_layout: 1
+      fields:
+        header: Power
+        lead: 'Where electricity is made and what it is made beside: turbines, transformers, cooling towers.'
+        pages: '{{pageuid:power}}'
+    - key: essay
+      ctype: webcon_templates_posts
+      layout: 13
+      header_layout: 2
+      fields:
+        header: Photo essay
+        pages: '{{pageuid:the-ridge-at-khongoryn-els}}'
+    children:
+    - key: the-line-past-doel
+      route: /power/the-line-past-doel/
+      title: The line past Doel
+      slug: /power/the-line-past-doel
+      backendLayout: WebconHalftoneReport
+      subtitle: Dispatch
+      abstract: A freight railway runs under a cooling tower at twilight, two pieces of infrastructure sharing a horizon and nothing else.
+      description: The left bank of the Scheldt carries a nuclear station, a container port and the rails that serve neither of them exclusively. Photographed at dusk, they stack into
+        one picture.
+      author: Linnea Holm
+      fields:
+        starttime: 1788523200
+        layout: 0
+        keywords: power, rail, infrastructure
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-line-past-doel
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: '2018'
+              label: February, when this was made
+              detail: Wikimedia Commons
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Power
+          pages: '{{pageuid:power}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Linnea Holm'
+          records: '{{record:data/author-linnea-holm}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-spiral-at-brusio}},{{pageuid:the-windmill-and-the-tower}},{{pageuid:the-cranes-at-kieldrecht}}'
+    - key: seven-hundred-and-fifty-kilovolts
+      route: /power/seven-hundred-and-fifty-kilovolts/
+      title: Seven hundred and fifty kilovolts
+      slug: /power/seven-hundred-and-fifty-kilovolts
+      backendLayout: WebconHalftoneReport
+      subtitle: Report
+      abstract: A transformer at the top of the transmission range, standing in grass, with the insulators doing the visible work.
+      description: At extra-high voltage the engineering problem stops being the current and becomes the air. The porcelain stacks on this transformer are sized for what the surrounding
+        atmosphere will not tolerate.
+      author: Dessie Okonkwo
+      fields:
+        starttime: 1788350400
+        layout: 0
+        keywords: power, grid, infrastructure
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-seven-hundred-and-fifty-kilovolts
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: 750 kV
+              label: rating, as recorded
+              detail: Wikimedia Commons
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Power
+          pages: '{{pageuid:power}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Dessie Okonkwo'
+          records: '{{record:data/author-dessie-okonkwo}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-windmill-and-the-tower}},{{pageuid:the-cranes-at-kieldrecht}},{{pageuid:the-spiral-at-brusio}}'
+    - key: the-water-that-cools-it
+      route: /power/the-water-that-cools-it/
+      title: The water that cools it
+      slug: /power/the-water-that-cools-it
+      backendLayout: WebconHalftoneBrief
+      subtitle: Field Note
+      abstract: A thermal power station and the reservoir it was built for, photographed as one object because that is what they are.
+      description: Every thermal plant needs somewhere to put the heat it cannot sell. At Reftinsky the answer is a reservoir, and the plant and the water are a single piece of engineering.
+      author: Mira Halvorsen
+      fields:
+        starttime: 1787140800
+        layout: 0
+        keywords: power, water
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-water-that-cools-it
+        key: body
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Power
+          pages: '{{pageuid:power}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Mira Halvorsen'
+          records: '{{record:data/author-mira-halvorsen}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-windmill-and-the-tower}},{{pageuid:the-roots-of-a-coast}},{{pageuid:lightning-over-the-mole}}'
+    - key: the-turbine-hall-at-kachlet
+      route: /power/the-turbine-hall-at-kachlet/
+      title: The turbine hall at Kachlet
+      slug: /power/the-turbine-hall-at-kachlet
+      backendLayout: WebconHalftoneReport
+      subtitle: Report
+      abstract: A run-of-river plant on the Danube keeps its machinery in a long low building that looks more like a warehouse than a power station.
+      description: Run-of-river hydro takes what the river is already doing. The plant at Kachlet, above Passau, holds its generators in a hall the length of the weir, and the architecture
+        follows the water rather than the other way round.
+      author: Rafael Viana
+      fields:
+        starttime: 1785412800
+        layout: 0
+        keywords: power, water, infrastructure
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-turbine-hall-at-kachlet
+        key: body
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Power
+          pages: '{{pageuid:power}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Rafael Viana'
+          records: '{{record:data/author-rafael-viana}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-windmill-and-the-tower}},{{pageuid:the-cranes-at-kieldrecht}},{{pageuid:the-spiral-at-brusio}}'
+    - key: the-windmill-and-the-tower
+      route: /power/the-windmill-and-the-tower/
+      title: The windmill and the tower
+      slug: /power/the-windmill-and-the-tower
+      backendLayout: WebconHalftoneEssay
+      subtitle: Photo Essay
+      abstract: Two ways of taking power from a landscape, four centuries apart, standing within sight of each other on the same flat ground.
+      description: De Molen still stands at Doel, and so does the cooling tower behind it. Photographed together they make an argument neither of them was built to make.
+      author: Soo-jin Pae
+      fields:
+        starttime: 1784203200
+        layout: 1
+        keywords: power, landscape
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-windmill-and-the-tower
+        key: body
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Soo-jin Pae'
+          records: '{{record:data/author-soo-jin-pae}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-line-past-doel}},{{pageuid:seven-hundred-and-fifty-kilovolts}},{{pageuid:the-water-that-cools-it}}'
+  - key: land
+    uid: 7076
+    route: /land/
+    title: Land
+    slug: /land
+    backendLayout: WebconHalftoneDesk
+    backendLayoutNextLevel: WebconHalftoneReport
+    description: Ground, water and weather, photographed from close up and from orbit.
+    content:
+    - key: front
+      ctype: webcon_templates_posts
+      layout: 15
+      header_layout: 1
+      fields:
+        header: Land
+        lead: Ground, water and weather, photographed from close up and from orbit.
+        pages: '{{pageuid:land}}'
+    - key: essay
+      ctype: webcon_templates_posts
+      layout: 13
+      header_layout: 2
+      fields:
+        header: Report
+        pages: '{{pageuid:the-spiral-at-brusio}}'
+    children:
+    - key: stratford-1935
+      route: /land/stratford-1935/
+      title: Stratford, 1935
+      slug: /land/stratford-1935
+      backendLayout: WebconHalftoneReport
+      subtitle: Archive
+      abstract: A wall of dust approaches a farmhouse on the Texas panhandle, and the photograph became one of the images that fixed a decade.
+      description: The frame contains a house, some outbuildings, and weather that has the shape of a coastline. It was made in April 1935, and the storm in it is soil.
+      author: Dessie Okonkwo
+      fields:
+        starttime: 1787745600
+        layout: 1
+        keywords: land, weather, archive
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-stratford-1935
+        key: body
+      - key: figures
+        ctype: webcon_templates_facts
+        layout: 12
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: By the numbers
+        collections:
+          webcon_facts:
+          - fields:
+              value: '1935'
+              label: 14 April, when this was made
+              detail: Wikimedia Commons
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Land
+          pages: '{{pageuid:land}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Dessie Okonkwo'
+          records: '{{record:data/author-dessie-okonkwo}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:kreiensen-1963}},{{pageuid:lightning-over-the-mole}},{{pageuid:flinders-street-1927}}'
+    - key: the-roots-of-a-coast
+      route: /land/the-roots-of-a-coast/
+      title: The roots of a coast
+      slug: /land/the-roots-of-a-coast
+      backendLayout: WebconHalftoneBrief
+      subtitle: Field Note
+      abstract: Seen from orbit, the estuaries of Guinea-Bissau branch like a root system, because the process that made them is the same one.
+      description: A satellite image is a photograph with the horizon removed. What is left is pattern, and on this coast the pattern is drawn by water moving both ways twice a day.
+      author: Mira Halvorsen
+      fields:
+        starttime: 1783598400
+        layout: 1
+        keywords: land, water
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-roots-of-a-coast
+        key: body
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Land
+          pages: '{{pageuid:land}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Mira Halvorsen'
+          records: '{{record:data/author-mira-halvorsen}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-water-that-cools-it}},{{pageuid:the-turbine-hall-at-kachlet}},{{pageuid:the-catamaran-at-panormitis}}'
+    - key: the-ridge-at-khongoryn-els
+      route: /land/the-ridge-at-khongoryn-els/
+      title: The ridge at Khongoryn Els
+      slug: /land/the-ridge-at-khongoryn-els
+      backendLayout: WebconHalftoneEssay
+      subtitle: Photo Essay
+      abstract: A dune field in the Gobi, where the only straight line in the landscape is the one the wind makes.
+      description: Sand arrives, is sorted by wind speed, and piles up where the wind can no longer carry it. The crest in this photograph is the record of that process, not a shape
+        imposed on it.
+      author: Soo-jin Pae
+      fields:
+        starttime: 1782648000
+        layout: 0
+        keywords: land, landscape
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-the-ridge-at-khongoryn-els
+        key: body
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Soo-jin Pae'
+          records: '{{record:data/author-soo-jin-pae}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:bois-raquet-in-december}},{{pageuid:stratford-1935}},{{pageuid:the-roots-of-a-coast}}'
+    - key: bois-raquet-in-december
+      route: /land/bois-raquet-in-december/
+      title: Bois Raquet in December
+      slug: /land/bois-raquet-in-december
+      backendLayout: WebconHalftoneBrief
+      subtitle: Field Note
+      abstract: A planted conifer stand in the High Fens, photographed in the week of the year when it admits the most light.
+      description: A plantation is not a forest that grew. The spacing in this picture was decided once, at planting, and everything visible in it follows from that decision.
+      author: Linnea Holm
+      fields:
+        starttime: 1781265600
+        layout: 0
+        keywords: land, landscape
+      files:
+        media:
+          select: main img
+      content:
+      - section: body-bois-raquet-in-december
+        key: body
+      - key: more
+        ctype: webcon_templates_posts
+        layout: 11
+        colPos: 1
+        header_layout: 2
+        fields:
+          header: More from Land
+          pages: '{{pageuid:land}}'
+      - key: byline
+        ctype: shortcut
+        colPos: 2
+        header_layout: 100
+        fields:
+          header: 'Byline: Linnea Holm'
+          records: '{{record:data/author-linnea-holm}}'
+      - key: related
+        ctype: webcon_templates_posts
+        layout: 16
+        colPos: 2
+        header_layout: 2
+        fields:
+          header: Related reading
+          pages: '{{pageuid:the-windmill-and-the-tower}},{{pageuid:kreiensen-1963}},{{pageuid:the-spiral-at-brusio}}'
+  - key: colophon
+    uid: 7077
+    route: /colophon/
+    title: Colophon
+    slug: /colophon
+    backendLayout: WebconHalftonePage
+    description: Who makes Halftone, how it is reported, and where to write to it.
+    content:
+    - key: head
+      ctype: webcon_templates_hero
+      layout: 14
+      header_layout: 1
+      fields:
+        eyebrow: About
+        header: Colophon
+        lead: 'Halftone is a magazine about how things are actually run: the budget line, the water truck, the piece of software nobody chose. Every piece is reported in the place it
+          happens and photographed there too.'
+        note: 19 stories · 4 desks · published since June 12, 2026
+    - key: masthead
+      ctype: webcon_templates_team
+      layout: 12
+      header_layout: 2
+      fields:
+        header: Masthead
+      collections:
+        webcon_items:
+        - fields:
+            title: Linnea Holm
+            accent: Editor
+            text: Linnea Holm edits Halftone. She spent eleven years as a picture editor before taking the masthead.
+          files:
+            image:
+            - src: EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-linnea-holm-c2e75239.webp
+              alt: ''
+        - fields:
+            title: Mira Halvorsen
+            accent: Editor, Power
+            text: Mira Halvorsen writes about infrastructure, from the transmission grid to the water that cools it.
+          files:
+            image:
+            - src: EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-mira-halvorsen-922066ef.webp
+              alt: ''
+        - fields:
+            title: Dessie Okonkwo
+            accent: Correspondent, Ports
+            text: Dessie Okonkwo reports on freight and the coastline it arrives on. She has filed from fourteen countries for Halftone.
+          files:
+            image:
+            - src: EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-dessie-okonkwo-503fa3c7.webp
+              alt: ''
+        - fields:
+            title: Rafael Viana
+            accent: Correspondent, Transit
+            text: Rafael Viana covers railways, ferries and the timetables that hold them together.
+          files:
+            image:
+            - src: EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-rafael-viana-225c0b35.webp
+              alt: ''
+        - fields:
+            title: Soo-jin Pae
+            accent: Correspondent, Land
+            text: Soo-jin Pae reports on ground, water and the way both are photographed.
+          files:
+            image:
+            - src: EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-soo-jin-pae-bf543add.webp
+              alt: ''
+        - fields:
+            title: Arun Pelletier
+            accent: Picture editor
+            text: Arun Pelletier selects and edits the photography in Halftone. The pictures themselves are credited to their makers on the plate.
+          files:
+            image:
+            - src: EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-arun-pelletier-7b3c6527.webp
+              alt: ''
+    - section: colophon-how
+      key: how
+    - key: pictures
+      ctype: text
+      header_layout: 2
+      fields:
+        header: Pictures
+        bodytext: '<p>Every photograph on this site is credited beside it. Nothing is staged and nothing is composited; adjustments are limited to exposure, contrast and cropping.</p><p>The
+          photographs are real, freely licensed pictures from Wikimedia Commons, credited on the plate and in full below: cropped to 3:2 and converted for the web, otherwise unaltered.
+          The contributor portraits are drawings that come with the Halftone theme by ondelva, under the MIT licence.</p><table><thead><tr><th scope="col">Picture</th><th scope="col">Photographer</th><th scope="col">Licence</th><th scope="col">Source</th></tr></thead><tbody><tr><td><a
+          href="{{page:a-ship-that-unloads-itself}}">A ship that unloads itself</a></td><td>Gordon Leggett</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a
+          href="https://commons.wikimedia.org/wiki/File:2024-09-11_HAPPINESS_BULKER_-_IMO_9919515_%E2%80%93_Port_Angeles_WA_USA.jpg">Commons</a></td></tr><tr><td><a href="{{page:bois-raquet-in-december}}">Bois
+          Raquet in December</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Bois_Raquet,_in_the_High_Fens_%E2%80%93_Eifel_Nature_Park_(DSCF6655).jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:flinders-street-1927}}">Flinders Street, 1927</a></td><td>Victoria State Transport Authority, restored by Adam Cuerden</td><td><a href="https://creativecommons.org/publicdomain/mark/1.0/">public
+          domain</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Flinders_Street_Station,_Melbourne,_at_the_intersection_of_Swanston_Street_and_Flinders_Street,_1927_-_Glass_plate.jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:kreiensen-1963}}">Kreiensen, 1963</a></td><td>Michael Gäbler</td><td><a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Railway_station_Kreiensen_1963.JPG">Commons</a></td></tr><tr><td><a
+          href="{{page:lightning-over-the-mole}}">Lightning over the mole</a></td><td>Maxime Raynal from France</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td><td><a
+          href="https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg">Commons</a></td></tr><tr><td><a href="{{page:one-island-two-directions}}">One
+          island, two directions</a></td><td>Diliff</td><td><a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Clapham_Common_Tube_Station_Platforms_-_Oct_2007.jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:seven-hundred-and-fifty-kilovolts}}">Seven hundred and fifty kilovolts</a></td><td>Novoklimov</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a
+          href="https://commons.wikimedia.org/wiki/File:High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:stratford-1935}}">Stratford, 1935</a></td><td>George Everett Marsh Jr.</td><td><a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a></td><td><a
+          href="https://commons.wikimedia.org/wiki/File:Dust_storm_approaching_Stratford,_Texas.jpg">Commons</a></td></tr><tr><td><a href="{{page:the-catamaran-at-panormitis}}">The catamaran
+          at Panormitis</a></td><td>Jebulon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dodekanisos_express_Panormitis.jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:the-cranes-at-kieldrecht}}">The cranes at Kieldrecht</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a
+          href="https://commons.wikimedia.org/wiki/File:Container_cranes_at_the_MPET-_MSC_PSA_European_Terminal_in_Port_of_Antwerp_(Kieldrecht,_Belgium)_during_the_sunset_civil_twilight_(DSCF3901).jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:the-line-past-doel}}">The line past Doel</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Railway_and_the_Doel_nuclear_power_station_cooling_tower_during_sunset_civil_twilight_in_Kieldrecht,_Belgium_(DSCF3913).jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:the-lion-and-the-lighthouse}}">The lion and the lighthouse</a></td><td>Julian Herzog</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a
+          href="https://commons.wikimedia.org/wiki/File:Lindau_Harbor_Lake_Constance_MS_Schwaben_01.jpg">Commons</a></td></tr><tr><td><a href="{{page:the-platform-built-at-home}}">The
+          platform built at home</a></td><td>Divulgação Petrobras / ABr</td><td><a href="https://creativecommons.org/licenses/by/3.0/br/deed.en">CC BY 3.0 BR</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil).jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:the-ridge-at-khongoryn-els}}">The ridge at Khongoryn Els</a></td><td>Bernard Gagnon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a
+          href="https://commons.wikimedia.org/wiki/File:Khongoryn_Els_14.jpg">Commons</a></td></tr><tr><td><a href="{{page:the-roots-of-a-coast}}">The roots of a coast</a></td><td>NASA
+          Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey. Story by Kasha Patel.</td><td><a href="https://creativecommons.org/publicdomain/mark/1.0/">public
+          domain</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Guineabissau_oli_2018137_lrg.jpg">Commons</a></td></tr><tr><td><a href="{{page:the-spiral-at-brusio}}">The
+          spiral at Brusio</a></td><td>Kabelleger / David Gubler</td><td><a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:RhB_ABe_4-4_III_Kreisviadukt_Brusio.jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:the-turbine-hall-at-kachlet}}">The turbine hall at Kachlet</a></td><td>High Contrast</td><td><a href="https://creativecommons.org/licenses/by/3.0/de/deed.en">CC
+          BY 3.0 DE</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Turbinenhaus,_Laufwasserkraftwerk_Kachlet.jpg">Commons</a></td></tr><tr><td><a href="{{page:the-water-that-cools-it}}">The
+          water that cools it</a></td><td>Vasily Iakovlev</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Reftinsky_reservoir_of_Sverdlovsk_region.jpg">Commons</a></td></tr><tr><td><a
+          href="{{page:the-windmill-and-the-tower}}">The windmill and the tower</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a
+          href="https://commons.wikimedia.org/wiki/File:De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3859).jpg">Commons</a></td></tr></tbody></table>'
+    - key: contact
+      ctype: text
+      header_layout: 2
+      fields:
+        header: Contact
+        bodytext: <p>Pitches, corrections and rights enquiries go to the editor, Linnea Holm. Letters about a piece should name it.</p><ul><li><a href="mailto:editor@example.com">Email</a></li><li><a
+          href="https://github.com/ondelva/astro-theme-halftone">GitHub</a></li></ul>
+  - key: credits-link
+    uid: 7078
+    title: Picture credits
+    slug: /picture-credits
+    doktype: 3
+    navHide: true
+    fields:
+      link: '{{page:colophon}}#c{{record:colophon/pictures}}'
+    content: []
+- key: '404'
+  uid: 7071
+  title: Page not found
+  slug: /404
+  navHide: true
+  backendLayout: WebconHalftonePage
+  content:
+  - key: not-found
+    ctype: webcon_templates_hero
+    layout: 14
+    header_layout: 1
+    fields:
+      eyebrow: Error 404
+      header: Page not found
+      lead: The page you asked for is not here.
+      cta_label: Back to the home page
+      cta_link: '{{page:home}}'
+      secondary_label: Read the colophon
+      secondary_link: '{{page:colophon}}'
+  - key: latest
+    ctype: webcon_templates_posts
+    layout: 16
+    header_layout: 2
+    fields:
+      header: Latest stories
+      pages: '{{pageuid:the-cranes-at-kieldrecht}},{{pageuid:kreiensen-1963}},{{pageuid:a-ship-that-unloads-itself}}'
+- key: data
+  uid: 7072
+  title: Data
+  slug: /data
+  doktype: 254
+  navHide: true
+  content:
+  - section: author-linnea-holm
+    key: author-linnea-holm
+  - section: author-mira-halvorsen
+    key: author-mira-halvorsen
+  - section: author-dessie-okonkwo
+    key: author-dessie-okonkwo
+  - section: author-rafael-viana
+    key: author-rafael-viana
+  - section: author-soo-jin-pae
+    key: author-soo-jin-pae
+  - section: author-arun-pelletier
+    key: author-arun-pelletier

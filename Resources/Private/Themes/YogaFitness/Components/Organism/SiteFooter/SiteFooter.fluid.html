@@ -1,0 +1,62 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's footer (footer.site-footer): the brand column (logo, the site's description, the
+    round social links), Studio (navigation.footerPages: About, Coaches, Pricing, Blog, FAQ,
+    Contact), Classes (the class cards of the home page, each to its link; setup.typoscript) and
+    the opening hours, then the bottom row with the copyright, the site's hidden pages (Image
+    credits), the lab operator's real legal pages (cross-site, contract §2) and Back to top.
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" optional="{true}" default="{}" />
+<f:argument name="social" type="array" optional="{true}" default="{}" />
+<f:argument name="footerMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="classes" type="array" optional="{true}" default="{}" />
+<f:argument name="extraMenu" type="array" optional="{true}" default="{}" />
+<f:argument name="legalMenu" type="array" optional="{true}" default="{}" />
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:variable name="word" value="{brand.name -> f:format.case(mode: 'lower') -> f:replace(search: ' ', replace: '')}" />
+<f:variable name="year" value="{f:format.date(date: 'now', format: 'Y')}" />
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <a class="logo" href="{homeLink}" aria-label="{f:translate(key: 'header.home', domain: domain)}"><yogafitness:atom.icon name="logo" size="30" /><span class="logo__word">{word}</span></a>
+                <f:if condition="{brand.description}"><p>{brand.description}</p></f:if>
+                <yogafitness:molecule.social social="{social}" />
+            </div>
+            <f:if condition="{footerMenu}">
+                <nav aria-labelledby="footer-studio">
+                    <h2 class="footer__title" id="footer-studio">{f:translate(key: 'footer.studio', domain: domain)}</h2>
+                    <ul class="footer__links">
+                        <f:for each="{footerMenu}" as="item"><li><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></li></f:for>
+                    </ul>
+                </nav>
+            </f:if>
+            <f:if condition="{classes}">
+                <nav aria-labelledby="footer-classes">
+                    <h2 class="footer__title" id="footer-classes">{f:translate(key: 'footer.classes', domain: domain)}</h2>
+                    <ul class="footer__links">
+                        <f:for each="{classes}" as="class"><li><f:if condition="{class.data.link}"><f:then><f:link.typolink parameter="{class.data.link}">{class.data.title}</f:link.typolink></f:then><f:else>{class.data.title}</f:else></f:if></li></f:for>
+                    </ul>
+                </nav>
+            </f:if>
+            <f:if condition="{brand.hours}">
+                <div>
+                    <h2 class="footer__title">{f:translate(key: 'footer.hours', domain: domain)}</h2>
+                    <yogafitness:molecule.hours hours="{brand.hours}" />
+                </div>
+            </f:if>
+        </div>
+        <div class="footer__bottom">
+            <p>{f:translate(key: 'footer.copyright', domain: domain, arguments: {year: year, siteName: brand.name})} <span class="footer__note">{f:translate(key: 'footer.disclaimer', domain: domain)}</span></p>
+            <f:if condition="{extraMenu} || {legalMenu}">
+                <nav aria-label="{f:translate(key: 'footer.legal', domain: domain)}">
+                    <f:for each="{extraMenu}" as="item"><f:if condition="{item.data.nav_hide} && {item.data.doktype} == 1"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:if></f:for>
+                    <f:for each="{legalMenu}" as="item"><a href="{item.link}">{item.title}</a></f:for>
+                </nav>
+            </f:if>
+            <a class="back-to-top" href="#top">{f:translate(key: 'footer.top', domain: domain)} <yogafitness:atom.icon name="arrow-up" size="14" /></a>
+        </div>
+    </div>
+</footer>
+</html>

@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Core honeypot without its inline style attribute (CSP; Forms/_shared/Partials/Honeypot):
+    visually hidden (sr-only), out of the tab order and hidden from assistive technology.
+</f:comment>
+<f:if condition="{element.properties.renderAsHiddenField}">
+    <f:then>
+        <f:form.hidden property="{element.identifier}" id="{element.uniqueIdentifier}" data="{id: element.identifier}" />
+    </f:then>
+    <f:else>
+        <f:form.textfield property="{element.identifier}" id="{element.uniqueIdentifier}" class="sr-only" data="{id: element.identifier}" additionalAttributes="{aria-hidden: 'true', autocomplete: 'off'}" tabindex="-1" />
+    </f:else>
+</f:if>
+</html>

@@ -1,0 +1,171 @@
+# Fernlow's intro-call request (upstream: the Formgong form in section#book), rebuilt as an
+# EXT:form definition per Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; Fernlow markup comes from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/Fernlow/Form/), the class names below are upstream's (.topics-grid
+#     and .topic sticky notes, .fields, .f, .chips, .form-note) so the template CSS styles the
+#     form as it is
+#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - the topic radios keep upstream's values (data-topic), so /book#topic=Couples%20therapy
+#     ("Ask about this" links, JS module "topic"; a fragment, so no cHash) preselects the same
+#     note as upstream's script did
+identifier: fernlowBooking
+label: 'Fernlow: free intro call request'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Send request'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thank you, {name}.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Fernlow/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: request
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: topic
+        type: RadioButton
+        label: 'What would you like to talk about?'
+        defaultValue: 'Not sure yet'
+        properties:
+          containerClassAttribute: topics
+          rowClassAttribute: topics-grid
+          optionClassAttribute: topic
+          options:
+            'Individual therapy': 'Individual therapy'
+            'Couples therapy': 'Couples therapy'
+            'Anxiety and stress': 'Anxiety and stress'
+            'Online sessions': 'Online sessions'
+            'Free intro call': 'Just the intro call'
+            'Not sure yet': 'Not sure yet'
+      -
+        identifier: contact
+        type: GridRow
+        label: ''
+        properties:
+          elementClassAttribute: fields
+        renderables:
+          -
+            identifier: name
+            type: Text
+            label: 'Your name'
+            properties:
+              containerClassAttribute: f
+              fluidAdditionalAttributes:
+                autocomplete: name
+                required: required
+                maxlength: 100
+            validators:
+              -
+                identifier: NotEmpty
+              -
+                identifier: StringLength
+                options:
+                  minimum: 1
+                  maximum: 100
+          -
+            identifier: email
+            type: Email
+            label: 'Email'
+            properties:
+              containerClassAttribute: f
+              fluidAdditionalAttributes:
+                autocomplete: email
+                required: required
+                maxlength: 160
+            validators:
+              -
+                identifier: NotEmpty
+              -
+                identifier: EmailAddress
+              -
+                identifier: StringLength
+                options:
+                  minimum: 3
+                  maximum: 160
+          -
+            identifier: phone
+            type: Telephone
+            label: 'Phone'
+            properties:
+              containerClassAttribute: f
+              fluidAdditionalAttributes:
+                autocomplete: tel
+                maxlength: 40
+            validators:
+              -
+                identifier: StringLength
+                options:
+                  minimum: 0
+                  maximum: 40
+          -
+            identifier: time
+            type: SingleSelect
+            label: 'Best time to reach you'
+            defaultValue: 'Any time'
+            properties:
+              containerClassAttribute: f
+              options:
+                'Any time': 'Any time'
+                'Weekday mornings': 'Weekday mornings'
+                'Weekday afternoons': 'Weekday afternoons'
+                'Weekday evenings': 'Weekday evenings'
+                'Saturday mornings': 'Saturday mornings'
+      -
+        identifier: format
+        type: RadioButton
+        label: 'Where would you like to meet?'
+        defaultValue: 'Either is fine'
+        properties:
+          containerClassAttribute: chips
+          rowClassAttribute: chips-row
+          optionClassAttribute: chip
+          options:
+            'In the room': 'In the room'
+            Online: Online
+            'Either is fine': 'Either is fine'
+      -
+        identifier: note
+        type: GridRow
+        label: ''
+        properties:
+          elementClassAttribute: fields
+        renderables:
+          -
+            identifier: message
+            type: Textarea
+            label: 'Anything you’d like us to know?'
+            properties:
+              containerClassAttribute: 'f full'
+              elementDescription: 'Please don’t include medical details here — we’ll talk about them in person.'
+              fluidAdditionalAttributes:
+                rows: 3
+                maxlength: 1000
+            validators:
+              -
+                identifier: StringLength
+                options:
+                  minimum: 0
+                  maximum: 1000
+      -
+        identifier: privacy-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: form-note
+          text: 'This form only books a call. Share just what we need for that: your name, a way to reach you and a time that suits. Please don’t send medical or other personal details.'
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: credit
+          text: 'Demo form: nothing you enter here is sent or stored.'

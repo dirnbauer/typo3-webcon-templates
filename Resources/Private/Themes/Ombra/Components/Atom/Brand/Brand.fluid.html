@@ -1,0 +1,9 @@
+<f:comment>
+    The OMBRA wordmark (upstream a.brand: Cormorant 600 in spaced capitals). label is the link's
+    accessible name (theme label header.home). Upstream's trademark artwork beside the name is not
+    part of this template.
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="name" type="string" />
+<f:argument name="label" type="string" />
+<a class="brand" href="{href}" aria-label="{label}"><span>{name -> f:format.case(mode: 'upper')}</span></a>

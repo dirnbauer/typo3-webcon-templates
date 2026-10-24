@@ -1,0 +1,1756 @@
+{
+  "slug": "fernlow",
+  "theme": "Fernlow",
+  "set": "webconsulting/webcon-templates-fernlow",
+  "rootUid": 7030,
+  "locale": "en-US",
+  "websiteTitle": "Fernlow Therapy",
+  "pages": [
+    {
+      "key": "home",
+      "title": "Counselling and psychotherapy, in the room or online",
+      "slug": "/",
+      "backendLayout": "WebconFernlowHome",
+      "backendLayoutNextLevel": "WebconFernlowPage",
+      "navTitle": "Home",
+      "description": "Fernlow is a small practice of four therapists for adults and couples: individual therapy, couples therapy, anxiety and stress, online sessions and a free 15-minute intro call.",
+      "content": [
+        {
+          "key": "hero",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "layout": 12,
+          "frame_class": "default",
+          "header_layout": 1,
+          "fields": {
+            "header": "Fernlow Therapy",
+            "subheader": "fernlow.",
+            "lead": "Counselling and psychotherapy for adults and couples. In our rooms off Alder Street, or online from wherever you feel at ease.",
+            "cta_label": "Book a free 15-minute call",
+            "cta_link": "{{page:home}}#book",
+            "secondary_label": "How it works",
+            "secondary_link": "{{page:how}}",
+            "badge_text": "Free 15-minute intro call"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-hero-f2ed25aa.webp",
+                "alt": "A sunlit therapy room with a teal velvet armchair and an oak armchair facing each other, ferns in terracotta pots and a marigold rug"
+              }
+            ]
+          }
+        },
+        {
+          "key": "about",
+          "ctype": "webcon_templates_statement",
+          "colPos": 0,
+          "layout": 12,
+          "frame_class": "default",
+          "header_layout": 2,
+          "fields": {
+            "header": "The practice",
+            "lead": "Fernlow is a small practice of four therapists in a converted print shop off Alder Street. We see adults and couples who feel stuck, anxious, worn out or just not quite themselves, and we go at a pace that *feels safe*.",
+            "bodytext": "<p><strong>Step-free rooms with a garden door,</strong> so you can arrive and leave without walking through a waiting room if you’d rather not.</p> <p><strong>Neurodivergent-friendly.</strong> We send a short plan before your first session, you can take breaks whenever you like, and online sessions work fine with the camera off.</p> <p><strong>Mornings, evenings and Saturdays,</strong> because life doesn’t stop for a 2 pm appointment.</p>"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-nook-b410ba75.webp",
+                "alt": "A quiet waiting nook with an oak bench, pink and marigold cushions, a basket of blankets and a carafe of water"
+              }
+            ],
+            "images": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-door-a4101f96.webp",
+                "alt": "A teal wooden front door in a quiet brick courtyard, framed by ferns and marigold flowers in terracotta pots"
+              }
+            ]
+          },
+          "collections": {
+            "webcon_facts": [
+              {
+                "fields": {
+                  "value": "4",
+                  "label": "therapists, each with their own room"
+                }
+              },
+              {
+                "fields": {
+                  "value": "15 min",
+                  "label": "free intro call, no commitment"
+                }
+              },
+              {
+                "fields": {
+                  "value": "2 weeks",
+                  "label": "usual wait for a first session"
+                }
+              },
+              {
+                "fields": {
+                  "value": "6 days",
+                  "label": "a week, Monday to Saturday"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "help",
+          "ctype": "webcon_templates_itemlist",
+          "colPos": 0,
+          "layout": 12,
+          "frame_class": "default",
+          "header_layout": 2,
+          "fields": {
+            "header": "What we help with",
+            "lead": "Five ways in. Every one of them starts with a free, unhurried *15-minute call*."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "kicker": "01",
+                  "title": "Individual therapy",
+                  "text": "One-to-one sessions for adults. We look at what keeps repeating in your moods, relationships and days, and work out together what could change.",
+                  "period": "50 minutes · weekly or fortnightly",
+                  "link_label": "Ask about this",
+                  "category": "Individual therapy",
+                  "link": "{{page:book}}"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-individual-7a7eb384.webp",
+                      "alt": "A young man in a teal armchair talking with an open, relaxed gesture in a warm therapy room"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "02",
+                  "title": "Couples therapy",
+                  "text": "For couples who keep having the same argument, or have stopped talking. Sessions with both of you, and now and then one-to-one.",
+                  "period": "75 minutes · usually weekly",
+                  "link_label": "Ask about this",
+                  "category": "Couples therapy",
+                  "link": "{{page:book}}"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-couples-a05f96e5.webp",
+                      "alt": "A couple in their fifties sitting close together on a sofa, turned toward each other and listening"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "03",
+                  "title": "Anxiety and stress",
+                  "text": "Worry that won’t switch off, panic, burnout, bad sleep. Practical things to try on the hard days, and time to understand where it comes from.",
+                  "period": "50 minutes · often 8 to 12 sessions",
+                  "link_label": "Ask about this",
+                  "category": "Anxiety and stress",
+                  "link": "{{page:book}}"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-anxiety-03ae10e4.webp",
+                      "alt": "A woman sitting on a garden bench among ferns with her eyes closed, breathing slowly in the morning sun"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "04",
+                  "title": "Online sessions",
+                  "text": "Video or phone, from wherever you feel comfortable. Camera off is fine. Good for busy weeks, small towns and anyone who’d rather stay home.",
+                  "period": "Same length and fee as in the room",
+                  "link_label": "Ask about this",
+                  "category": "Online sessions",
+                  "link": "{{page:book}}"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-online-3ba08aa4.webp",
+                      "alt": "A woman at home on her sofa with a laptop on a cushion and a mug of tea, listening during an online session"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "05",
+                  "title": "Free 15-minute intro call",
+                  "text": "A short, no-pressure chat to see if we’re a good fit. Ask anything about how we work. If we’re not right for you, we’ll suggest where to look.",
+                  "period": "By phone or video · free",
+                  "link_label": "Book the call",
+                  "category": "Free intro call",
+                  "link": "{{page:book}}"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-tea-e324967a.webp",
+                      "alt": "Two handmade mugs of tea, a teal one and a pink one, on a small oak table next to a fern in a terracotta pot"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "how",
+          "ctype": "webcon_templates_cards",
+          "colPos": 0,
+          "layout": 11,
+          "frame_class": "default",
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Four steps",
+            "header": "How it works",
+            "lead": "No forms to fill in beforehand and no pressure to commit. You can stop at any step."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "badge": "Step 1",
+                  "title": "Book a free call",
+                  "text": "Send the form or ring us. We’ll find 15 minutes that suit you, by phone or video, and answer whatever you want to ask.",
+                  "tone": "accent"
+                }
+              },
+              {
+                "fields": {
+                  "badge": "Step 2",
+                  "title": "Meet your therapist",
+                  "text": "Your first session is about getting to know you. You don’t need to know what to say. Working that out is part of our job.",
+                  "tone": "default"
+                }
+              },
+              {
+                "fields": {
+                  "badge": "Step 3",
+                  "title": "Find your rhythm",
+                  "text": "Most people come weekly, some fortnightly. Every few weeks we look back together at how it’s going and what to change.",
+                  "tone": "inverse"
+                }
+              },
+              {
+                "fields": {
+                  "badge": "Step 4",
+                  "title": "Finish when you’re ready",
+                  "text": "There’s no minimum number of sessions. When you feel ready to stop, we plan a last session together so it ends well.",
+                  "tone": "muted"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "team",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "layout": 11,
+          "frame_class": "default",
+          "header_layout": 2,
+          "fields": {
+            "header": "Who you’ll talk to",
+            "lead": "Four therapists with different backgrounds and one shared habit: listening first, advice later, and only if you want it."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Nadia Brennan",
+                  "accent": "Psychotherapist, founder",
+                  "text": "Twenty years in practice. Works with grief, big life changes and patterns that keep coming back."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp",
+                      "alt": "Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Tomás Ferreira",
+                  "accent": "Couples therapist",
+                  "text": "Helps couples slow down the arguments that go in circles. Sessions in English and Portuguese."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp",
+                      "alt": "Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Ruth Adeyemi",
+                  "accent": "Counsellor",
+                  "text": "Anxiety, stress and burnout. Practical, warm, and good at making the first session feel ordinary."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp",
+                      "alt": "Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Ivo Lindqvist",
+                  "accent": "Therapist, online sessions",
+                  "text": "Sees clients by video and phone, early mornings and evenings. Calm, patient, fine with long silences."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp",
+                      "alt": "Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "fees",
+          "ctype": "webcon_templates_pricing",
+          "colPos": 0,
+          "layout": 10,
+          "frame_class": "default",
+          "header_layout": 2,
+          "fields": {
+            "header": "Fees",
+            "lead": "Three prices, no packages, no *small print*. You pay after each session.",
+            "note": "*Lower-fee places from $55.* We keep a few each week for students and anyone on a tight budget. Ask on your intro call, no proof needed.|*Cancelling is free* up to 48 hours before a session. After that we charge the full fee, unless something truly unexpected happened."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Intro call",
+                  "value": "Free",
+                  "period": "15 min"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "By phone or video"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Ask anything about how we work"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "No obligation to book"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Individual session",
+                  "value": "$95",
+                  "period": "50 min"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "In the room or online"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Weekly or fortnightly"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Same fee for all four therapists"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Couples session",
+                  "value": "$140",
+                  "period": "75 min"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "Both of you together"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Occasional one-to-one sessions at $95"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "In the room or online"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "voices",
+          "ctype": "webcon_templates_testimonials",
+          "colPos": 0,
+          "layout": 11,
+          "frame_class": "default",
+          "header_layout": 2,
+          "fields": {
+            "header": "Kind words",
+            "eyebrow": "Sample reviews"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "text": "I put off calling for a year. The intro call was so ordinary and kind that I booked a first session the same week.",
+                  "title": "Hannah K.",
+                  "accent": "individual therapy"
+                }
+              },
+              {
+                "fields": {
+                  "text": "We came in barely speaking. Tomás never took sides, which was exactly what we needed. We still use the “pause” he taught us.",
+                  "title": "Dev and Mia",
+                  "accent": "couples therapy"
+                }
+              },
+              {
+                "fields": {
+                  "text": "Being allowed to keep my camera off is the only reason online sessions worked for me. Nobody made it a thing.",
+                  "title": "Sam R.",
+                  "accent": "online sessions"
+                }
+              },
+              {
+                "fields": {
+                  "text": "Ruth gave me things to try on the bad days, not just things to think about. My sleep came back before I noticed.",
+                  "title": "Leo P.",
+                  "accent": "anxiety and stress"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "faq",
+          "ctype": "webcon_templates_faq",
+          "colPos": 0,
+          "layout": 10,
+          "frame_class": "default",
+          "header_layout": 2,
+          "fields": {
+            "header": "Questions",
+            "lead": "The things people usually ask before the first call."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Do I need a referral from a doctor?",
+                  "content": "<p>No. You can contact us directly. If you’re already seeing a doctor or psychiatrist, you’re welcome to tell us on the intro call, but it isn’t required.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "What happens on the free intro call?",
+                  "content": "<p>It’s 15 minutes by phone or video. We ask what’s bringing you to therapy in a sentence or two, explain how we work and answer your questions. Then you decide, with no follow-up emails if you’d rather not.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Is what I say confidential?",
+                  "content": "<p>Yes. What you share stays between you and your therapist. The rare exceptions, such as a serious risk to someone’s safety, are explained in plain words in your first session.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "How many sessions will I need?",
+                  "content": "<p>It depends on you. Some people come for six sessions, others for a year or longer. We review together every few weeks, and you can stop whenever you want.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Can I switch between the room and online?",
+                  "content": "<p>Yes, at any time and for any reason. Just let your therapist know before the session.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Is Fernlow an emergency service?",
+                  "content": "<p>No. We can’t respond to urgent situations and we don’t monitor messages out of hours. If you or someone else is in danger, call your local emergency number.</p>"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "book",
+          "ctype": "webcon_templates_contact",
+          "colPos": 0,
+          "layout": 11,
+          "frame_class": "default",
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Book",
+            "header": "Let’s find a time to *talk*.",
+            "lead": "Pick a topic, tell us how to reach you, and we’ll reply within one working day to arrange your free 15-minute intro call.",
+            "records": "{{record:data/booking-form}}"
+          },
+          "collections": {
+            "webcon_facts": [
+              {
+                "fields": {
+                  "label": "Call",
+                  "value": "(503) 555-0147",
+                  "detail": "Mon–Fri 9:00–17:00",
+                  "link": "tel:+15035550147"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Email",
+                  "value": "hello@example.com",
+                  "link": "mailto:hello@example.com"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "children": [
+        {
+          "key": "help",
+          "uid": 7034,
+          "title": "What we help with",
+          "slug": "/what-we-help-with",
+          "description": "Individual and couples therapy, anxiety and stress, online sessions and the free intro call at Fernlow, the other things people bring, and what we can’t help with here.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Our work",
+                "header": "Start *wherever* you are",
+                "lead": "You don’t need a diagnosis, a referral or the right words. Most people arrive with a feeling that something has to change. Working out what, and how, is what the sessions are for.",
+                "caption": "The window seat in room one",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:help}}#book"
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-window-seat-821d2eb1.webp",
+                    "alt": "A deep window seat in an old brick wall with berry and mustard cushions, a teal blanket and a carafe of water, ferns outside the open window"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "value": "18+",
+                      "label": "adults, on their own or as a couple"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "2",
+                      "label": "languages: English and Portuguese"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "3",
+                      "label": "ways to meet: the room, video or phone"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "1",
+                      "label": "therapist, from the first session to the last"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "help",
+              "ctype": "webcon_templates_itemlist",
+              "colPos": 0,
+              "layout": 12,
+              "frame_class": "default",
+              "header_layout": 2,
+              "fields": {
+                "header": "What we help with",
+                "lead": "Five ways in. Every one of them starts with a free, unhurried *15-minute call*."
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "kicker": "01",
+                      "title": "Individual therapy",
+                      "text": "One-to-one sessions for adults. We look at what keeps repeating in your moods, relationships and days, and work out together what could change.",
+                      "period": "50 minutes · weekly or fortnightly",
+                      "link_label": "Ask about this",
+                      "category": "Individual therapy",
+                      "link": "{{page:book}}"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-individual-7a7eb384.webp",
+                          "alt": "A young man in a teal armchair talking with an open, relaxed gesture in a warm therapy room"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "02",
+                      "title": "Couples therapy",
+                      "text": "For couples who keep having the same argument, or have stopped talking. Sessions with both of you, and now and then one-to-one.",
+                      "period": "75 minutes · usually weekly",
+                      "link_label": "Ask about this",
+                      "category": "Couples therapy",
+                      "link": "{{page:book}}"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-couples-a05f96e5.webp",
+                          "alt": "A couple in their fifties sitting close together on a sofa, turned toward each other and listening"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "03",
+                      "title": "Anxiety and stress",
+                      "text": "Worry that won’t switch off, panic, burnout, bad sleep. Practical things to try on the hard days, and time to understand where it comes from.",
+                      "period": "50 minutes · often 8 to 12 sessions",
+                      "link_label": "Ask about this",
+                      "category": "Anxiety and stress",
+                      "link": "{{page:book}}"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-anxiety-03ae10e4.webp",
+                          "alt": "A woman sitting on a garden bench among ferns with her eyes closed, breathing slowly in the morning sun"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "04",
+                      "title": "Online sessions",
+                      "text": "Video or phone, from wherever you feel comfortable. Camera off is fine. Good for busy weeks, small towns and anyone who’d rather stay home.",
+                      "period": "Same length and fee as in the room",
+                      "link_label": "Ask about this",
+                      "category": "Online sessions",
+                      "link": "{{page:book}}"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-online-3ba08aa4.webp",
+                          "alt": "A woman at home on her sofa with a laptop on a cushion and a mug of tea, listening during an online session"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "05",
+                      "title": "Free 15-minute intro call",
+                      "text": "A short, no-pressure chat to see if we’re a good fit. Ask anything about how we work. If we’re not right for you, we’ll suggest where to look.",
+                      "period": "By phone or video · free",
+                      "link_label": "Book the call",
+                      "category": "Free intro call",
+                      "link": "{{page:book}}"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-tea-e324967a.webp",
+                          "alt": "Two handmade mugs of tea, a teal one and a pink one, on a small oak table next to a fern in a terracotta pot"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "other-topics",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Other things people bring",
+                "subheader": "The five above are where most people start. These come up *just as often*, on their own or underneath something else.",
+                "bodytext": "<ul><li><strong>Grief and loss</strong>A death, a separation, a diagnosis, a move away from everything you knew. Grief rarely keeps to a timetable, and it doesn’t have to here.</li><li><strong>Big changes</strong>A new baby, children leaving home, retirement, a new country. Good changes can unsettle you too.</li><li><strong>Work and burnout</strong>Dreading Mondays, never quite switching off, or a job that has slowly taken over everything else.</li><li><strong>Family patterns</strong>The same row at every holiday, a parent who needs more care, the things nobody in the family talks about.</li><li><strong>Self-esteem</strong>A harsh inner voice, comparing yourself with everyone, finding it hard to say no.</li><li><strong>A late diagnosis</strong>Making sense of an ADHD or autism diagnosis in adult life, and of the years before it. We adapt how sessions run, not only what we talk about.</li></ul>"
+              },
+              "header_layout": 2,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-garden-1c2d345b.webp",
+                    "alt": "An empty oak bench in a small walled garden, with ferns and marigolds in terracotta pots and a teal watering can on the brick path",
+                    "description": "The garden behind the practice"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "not-here",
+              "ctype": "text",
+              "colPos": 0,
+              "fields": {
+                "header": "What we can’t help with here",
+                "subheader": "We’d rather say so now than after a waiting list. These need a different service, and we’ll gladly help you *find one* on the intro call.",
+                "bodytext": "<ul><li><strong>Crisis and emergencies</strong>We can’t respond to urgent situations or watch messages out of hours. If you or someone else is in danger, call your local emergency number.</li><li><strong>Diagnosis and medication</strong>We don’t diagnose or prescribe. Your doctor or a psychiatrist can, and we can work alongside them.</li><li><strong>Children and teenagers</strong>We see adults from 18. For younger people a specialist service is the better fit.</li><li><strong>Reports for court or work</strong>We don’t write assessments or legal reports. Sessions stay between you and your therapist.</li></ul>"
+              },
+              "header_layout": 2
+            },
+            {
+              "key": "book",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Book",
+                "header": "Let’s find a time to *talk*.",
+                "lead": "Pick a topic, tell us how to reach you, and we’ll reply within one working day to arrange your free 15-minute intro call.",
+                "records": "{{record:data/booking-form}}"
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Call",
+                      "value": "(503) 555-0147",
+                      "detail": "Mon–Fri 9:00–17:00",
+                      "link": "tel:+15035550147"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "hello@example.com",
+                      "link": "mailto:hello@example.com"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "uid": 7035,
+          "title": "How it works",
+          "slug": "/how-it-works",
+          "description": "How therapy at Fernlow works, from the free intro call to the last session: what the first session is like, practical questions, and how to start.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Getting started",
+                "header": "One small step *at a time*",
+                "lead": "From the first phone call to the last session, you decide the pace. This is what happens at each step, and what you can expect from us along the way.",
+                "caption": "Water, tissues and no rush",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-first-session-374f64ac.webp",
+                    "alt": "A small oak table set for a session: a carafe of water, two glasses, a box of tissues, a closed notebook and a brass clock beside a teal armchair"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "value": "1 day",
+                      "label": "to reply to your message or call"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "48 h",
+                      "label": "notice to move a session, free of charge"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "1",
+                      "label": "session at a time, never a block booked ahead"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "6 weeks",
+                      "label": "or so between looking back together"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "how",
+              "ctype": "webcon_templates_cards",
+              "colPos": 0,
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Four steps",
+                "header": "How it works",
+                "lead": "No forms to fill in beforehand and no pressure to commit. You can stop at any step."
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "badge": "Step 1",
+                      "title": "Book a free call",
+                      "text": "Send the form or ring us. We’ll find 15 minutes that suit you, by phone or video, and answer whatever you want to ask.",
+                      "tone": "accent"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "badge": "Step 2",
+                      "title": "Meet your therapist",
+                      "text": "Your first session is about getting to know you. You don’t need to know what to say. Working that out is part of our job.",
+                      "tone": "default"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "badge": "Step 3",
+                      "title": "Find your rhythm",
+                      "text": "Most people come weekly, some fortnightly. Every few weeks we look back together at how it’s going and what to change.",
+                      "tone": "inverse"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "badge": "Step 4",
+                      "title": "Finish when you’re ready",
+                      "text": "There’s no minimum number of sessions. When you feel ready to stop, we plan a last session together so it ends well.",
+                      "tone": "muted"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "first-session",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Your first session",
+                "subheader": "What the first fifty minutes are like, so *nothing* about them comes as a surprise.",
+                "bodytext": "<ul><li><strong>Before</strong>We email a short plan: where to go, who you’ll meet, what the room looks like and how to tell us if you’d like anything to be different.</li><li><strong>Arriving</strong>Come straight to the garden door at Linden Yard. Your therapist meets you there, so there is no reception desk and no waiting room unless you want one.</li><li><strong>The session</strong>Mostly talking, at your pace. Your therapist asks what brought you here and what you’d like to be different. You can skip any question.</li><li><strong>Breaks</strong>Step outside, get some water, sit somewhere else in the room. Online, you can turn the camera off at any point.</li><li><strong>Afterwards</strong>We agree whether to meet again and how often. If it doesn’t feel right, we help you find someone who fits better.</li><li><strong>Between sessions</strong>No homework unless you’d like some. If something comes up, email your therapist: they reply within a working day.</li></ul>"
+              },
+              "header_layout": 2,
+              "imageorient": 26,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-hallway-9c9bd702.webp",
+                    "alt": "A short apricot hallway with a mustard scarf on oak hooks and a fern on a stool, the teal garden door half open onto a sunny courtyard",
+                    "description": "The garden door, from inside"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "practical-faq",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "fields": {
+                "header": "Practical questions",
+                "lead": "The small things people wonder about before they start."
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Can I bring someone to my first session?",
+                      "content": "<p>Yes, for part of it or all of it. Some people bring a partner or a friend the first time and come on their own after that. Just tell us when you book.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "What if I don’t get on with my therapist?",
+                      "content": "<p>Say so, in the session or by email. It happens, and nobody takes it personally. We’ll suggest one of the others, or someone outside the practice.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Do you keep notes?",
+                      "content": "<p>Brief ones, kept securely and only for your therapist’s work with you. You can ask to see them, and your therapist explains in the first session how long they are kept.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I take a break and come back later?",
+                      "content": "<p>Yes. Plenty of people stop for a few months and come back when something new comes up. Your therapist keeps a slot for you if they can.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "What if I’m running late?",
+                      "content": "<p>Come anyway. The session still ends on time so the next person isn’t kept waiting, and it costs the usual fee.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Book",
+                "header": "Start with *fifteen minutes*",
+                "lead": "A free call by phone or video, at a time that suits you. Ask anything you like, then decide in your own time.",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Call",
+                      "value": "(503) 555-0147",
+                      "detail": "Mon–Fri 9:00–17:00",
+                      "link": "tel:+15035550147"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "hello@example.com",
+                      "link": "mailto:hello@example.com"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "team",
+          "uid": 7036,
+          "title": "Team",
+          "slug": "/team",
+          "description": "The four therapists at Fernlow, how each of them works, their training and languages, and how we are supervised.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Our team",
+                "header": "Four rooms, four *listeners*",
+                "lead": "Each of us has a room of our own at Linden Yard and a way of working that suits it. Ask for someone by name, or tell us a little on the intro call and we’ll suggest who fits.",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "value": "60+",
+                      "label": "years in practice between the four of us"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "2018",
+                      "label": "when Nadia turned the old print shop into Fernlow"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "Weekly",
+                      "label": "supervision for every one of us"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "team",
+              "ctype": "webcon_templates_team",
+              "colPos": 0,
+              "fields": {
+                "header": "The therapists",
+                "lead": "Every one of us trained for years, sees a supervisor every week and still thinks the first ten minutes of a new session matter most."
+              },
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Nadia Brennan",
+                      "accent": "Psychotherapist, founder",
+                      "text": "Twenty years in practice, the last eight at Fernlow, which she opened in the old print shop because she wanted rooms with daylight and a door to the garden. Works with grief, big life changes and patterns that keep coming back.",
+                      "kicker": "Integrative psychotherapy · Clinical supervisor · English"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp",
+                          "alt": "Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Tomás Ferreira",
+                      "accent": "Couples therapist",
+                      "text": "Helps couples slow down the arguments that go in circles and hear what the other person is actually saying. He sees both of you together, and each of you alone now and then. Before he trained as a therapist he taught primary school.",
+                      "kicker": "Couples and family therapy · English and Portuguese"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp",
+                          "alt": "Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Ruth Adeyemi",
+                      "accent": "Counsellor",
+                      "text": "Anxiety, stress and burnout, with practical things to try on the hard days and time to understand where they come from. She keeps the first session deliberately ordinary, and works well with people who have never talked to anyone before.",
+                      "kicker": "Person-centred counselling · Evenings and Saturdays"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp",
+                          "alt": "Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Ivo Lindqvist",
+                      "accent": "Therapist, online sessions",
+                      "text": "Sees clients by video and phone, early in the morning and in the evening, from a small study full of books. Calm, patient and fine with long silences. Many of his clients have never met him in the room, and that suits them well.",
+                      "kicker": "Psychodynamic therapy · Video and phone only · From 7:00"
+                    },
+                    "files": {
+                      "image": [
+                        {
+                          "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp",
+                          "alt": "Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "how-we-work",
+              "ctype": "text",
+              "colPos": 0,
+              "fields": {
+                "header": "How we work",
+                "subheader": "What stays the same, *whoever you see*.",
+                "bodytext": "<ul><li><strong>Trained and registered</strong>Every therapist at Fernlow has completed a professional training of at least four years and is registered with a national body for counsellors and psychotherapists.</li><li><strong>Supervised every week</strong>We each talk our work through with an experienced colleague outside the practice. It keeps us honest, and it keeps your sessions about you.</li><li><strong>Confidential</strong>What you say stays with your therapist. The rare exceptions are explained in plain words in your first session.</li><li><strong>Neurodivergent-friendly</strong>A plan before you come, breaks whenever you like, written summaries if they help, the camera optional online.</li></ul>"
+              },
+              "header_layout": 2
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Book",
+                "header": "Ask for someone *by name*",
+                "lead": "Tell us on the form or on the phone who you’d like to see. If you’re not sure yet, we’ll suggest someone after the free intro call.",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Call",
+                      "value": "(503) 555-0147",
+                      "detail": "Mon–Fri 9:00–17:00",
+                      "link": "tel:+15035550147"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "hello@example.com",
+                      "link": "mailto:hello@example.com"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "fees",
+          "uid": 7037,
+          "title": "Fees",
+          "slug": "/fees",
+          "description": "What therapy at Fernlow costs: the free intro call, individual and couples sessions, lower-fee places, paying, receipts and cancelling.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "What it costs",
+                "header": "Clear prices, paid *as you go*",
+                "lead": "We’d rather you spend your energy on the sessions than on working out what they cost. This is everything about money in one place, including what to do if it gets tight.",
+                "caption": "Paperwork kept short",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-desk-643b2912.webp",
+                    "alt": "An oak writing desk under a sunny window with a kraft envelope, a fountain pen, a pink cup of pencils, a teal mug and a fern"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "value": "Card",
+                      "label": "or bank transfer, after each session"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "Same day",
+                      "label": "itemised receipts by email"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "$0",
+                      "label": "deposits, sign-up fees or session bundles"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "fees",
+              "ctype": "webcon_templates_pricing",
+              "colPos": 0,
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2,
+              "fields": {
+                "header": "Fees",
+                "lead": "Three prices, no packages, no *small print*. You pay after each session.",
+                "note": "*Lower-fee places from $55.* We keep a few each week for students and anyone on a tight budget. Ask on your intro call, no proof needed.|*Cancelling is free* up to 48 hours before a session. After that we charge the full fee, unless something truly unexpected happened."
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Intro call",
+                      "value": "Free",
+                      "period": "15 min"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "By phone or video"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Ask anything about how we work"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "No obligation to book"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Individual session",
+                      "value": "$95",
+                      "period": "50 min"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "In the room or online"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Weekly or fortnightly"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Same fee for all four therapists"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Couples session",
+                      "value": "$140",
+                      "period": "75 min"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "Both of you together"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Occasional one-to-one sessions at $95"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "In the room or online"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "paying",
+              "ctype": "text",
+              "colPos": 0,
+              "fields": {
+                "header": "Paying and receipts",
+                "subheader": "The practical side, so it never has to take up *session time*.",
+                "bodytext": "<ul><li><strong>When you pay</strong>At the end of each session, never in advance. Nothing to buy up front and nothing to sign.</li><li><strong>How you pay</strong>By card in the room, or with a payment link by email after an online session. A bank transfer works too.</li><li><strong>Receipts</strong>An itemised receipt arrives by email the same day. Some health insurers and employee schemes pay back part of the fee, and the receipt has everything they usually ask for.</li><li><strong>If money gets tight</strong>Tell your therapist. We can move to fortnightly sessions, offer one of the lower-fee places or plan a good ending together, whatever suits you best.</li></ul>"
+              },
+              "header_layout": 2
+            },
+            {
+              "key": "money-faq",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "fields": {
+                "header": "Money questions",
+                "lead": "The things people would rather not have to ask in person."
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Is the fee the same for every therapist?",
+                      "content": "<p>Yes. Whoever you see, and whether you meet in the room or online, an individual session costs the same, and so does a couples session.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Who can have a lower-fee place?",
+                      "content": "<p>Anyone who needs one: students, people between jobs, anyone on a tight budget. We keep a few each week, so there may be a short wait for a regular time.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "What happens if I miss a session?",
+                      "content": "<p>If you tell us at least two days before, nothing is charged. A late cancellation is charged in full, but illness and real emergencies are not, and we’ll always talk with you before sending a bill.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can my employer or insurer pay?",
+                      "content": "<p>Often, yes. We can invoice an employer scheme directly, and for insurers you get an itemised receipt to claim with. Ask them first how many sessions they cover.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Book",
+                "header": "Start with a *free* call",
+                "lead": "Fifteen minutes by phone or video to ask about fees, times or anything else. No card details, no obligation to book.",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Call",
+                      "value": "(503) 555-0147",
+                      "detail": "Mon–Fri 9:00–17:00",
+                      "link": "tel:+15035550147"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "hello@example.com",
+                      "link": "mailto:hello@example.com"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "faq-link",
+          "title": "FAQ",
+          "slug": "/faq",
+          "doktype": 3,
+          "fields": {
+            "link": "{{page:home}}#faq"
+          },
+          "content": []
+        },
+        {
+          "key": "book",
+          "uid": 7033,
+          "title": "Book a free intro call",
+          "slug": "/book",
+          "description": "Book a free 15-minute intro call with Fernlow. Pick a topic, tell us how to reach you, and we reply within one working day.",
+          "content": [
+            {
+              "key": "book",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 1,
+              "fields": {
+                "eyebrow": "Book",
+                "header": "Let’s find a time to *talk*.",
+                "lead": "Pick a topic, tell us how to reach you, and we’ll reply within one working day to arrange your free 15-minute intro call.",
+                "records": "{{record:data/booking-form}}"
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Call",
+                      "value": "(503) 555-0147",
+                      "detail": "Mon–Fri 9:00–17:00",
+                      "link": "tel:+15035550147"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "hello@example.com",
+                      "link": "mailto:hello@example.com"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "booking-faq",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "fields": {
+                "header": "After you press send",
+                "lead": "What happens between your message and your first session."
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "What happens after I send the form?",
+                      "content": "<p>One of us reads it the same day and replies within one working day, by email or phone, as you asked. We suggest two or three times for the intro call, and you pick one.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Who will call me?",
+                      "content": "<p>Usually the therapist whose way of working fits what you wrote. If you asked for someone by name, it’s them. The email says who will call and when.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I move or cancel the intro call?",
+                      "content": "<p>Of course. Reply to our email or ring us. It costs nothing, and you don’t need to give a reason.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Do I need to prepare anything?",
+                      "content": "<p>No. A quiet place for fifteen minutes is enough. If it helps, jot down one or two things you’d like to ask.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Where do I go for the first session?",
+                      "content": "<p>Linden Yard, 18 Alder Street, straight to the garden door. The entrance is step-free, and the plan we send before your first session has a photo of the door.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "What if I don’t hear back?",
+                      "content": "<p>Look in your spam folder first, then ring us on a weekday between 9:00 and 17:00. A message never goes unanswered on purpose.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Call or write",
+                "header": "Rather pick up *the phone*?",
+                "lead": "Ring us on a weekday between nine and five, or write. Either way, one of us replies within a working day.",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:book}}#book"
+              },
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Call",
+                      "value": "(503) 555-0147",
+                      "detail": "Mon–Fri 9:00–17:00",
+                      "link": "tel:+15035550147"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "hello@example.com",
+                      "link": "mailto:hello@example.com"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "uid": 7038,
+          "title": "Image credits",
+          "slug": "/image-credits",
+          "navHide": true,
+          "description": "Who made the photos on this site and under which licence.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "About this site",
+                "header": "Image *credits*",
+                "lead": "Most photos on this site were made for the Fernlow template and are published with it under the MIT licence; five more were generated for these inner pages. The people and rooms are fictional."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1
+            },
+            {
+              "key": "credits",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Photo credits",
+                "imagecols": 4,
+                "bodytext": "<p>Unless a caption says otherwise (12 of 17 images): <strong>Formgong</strong>, <a href=\"https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE\">MIT</a>, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published).</p>"
+              },
+              "header_layout": 100,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-hero-f2ed25aa.webp",
+                    "alt": "",
+                    "description": "A sunlit therapy room with a teal velvet armchair and an oak armchair facing each other, ferns in terracotta pots and a marigold rug"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-nook-b410ba75.webp",
+                    "alt": "",
+                    "description": "A quiet waiting nook with an oak bench, pink and marigold cushions, a basket of blankets and a carafe of water"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-door-a4101f96.webp",
+                    "alt": "",
+                    "description": "A teal wooden front door in a quiet brick courtyard, framed by ferns and marigold flowers in terracotta pots"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-individual-7a7eb384.webp",
+                    "alt": "",
+                    "description": "A young man in a teal armchair talking with an open, relaxed gesture in a warm therapy room"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-couples-a05f96e5.webp",
+                    "alt": "",
+                    "description": "A couple in their fifties sitting close together on a sofa, turned toward each other and listening"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-anxiety-03ae10e4.webp",
+                    "alt": "",
+                    "description": "A woman sitting on a garden bench among ferns with her eyes closed, breathing slowly in the morning sun"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-online-3ba08aa4.webp",
+                    "alt": "",
+                    "description": "A woman at home on her sofa with a laptop on a cushion and a mug of tea, listening during an online session"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-tea-e324967a.webp",
+                    "alt": "",
+                    "description": "Two handmade mugs of tea, a teal one and a pink one, on a small oak table next to a fern in a terracotta pot"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp",
+                    "alt": "",
+                    "description": "Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp",
+                    "alt": "",
+                    "description": "Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp",
+                    "alt": "",
+                    "description": "Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp",
+                    "alt": "",
+                    "description": "Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-window-seat-821d2eb1.webp",
+                    "alt": "",
+                    "description": "A deep window seat in an old brick wall with berry and mustard cushions, a teal blanket and a carafe of water, ferns outside the open window — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-garden-1c2d345b.webp",
+                    "alt": "",
+                    "description": "An empty oak bench in a small walled garden, with ferns and marigolds in terracotta pots and a teal watering can on the brick path — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-first-session-374f64ac.webp",
+                    "alt": "",
+                    "description": "A small oak table set for a session: a carafe of water, two glasses, a box of tissues, a closed notebook and a brass clock beside a teal armchair — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-hallway-9c9bd702.webp",
+                    "alt": "",
+                    "description": "A short apricot hallway with a mustard scarf on oak hooks and a fern on a stool, the teal garden door half open onto a sunny courtyard — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-desk-643b2912.webp",
+                    "alt": "",
+                    "description": "An oak writing desk under a sunny window with a kraft envelope, a fountain pen, a pink cup of pencils, a teal mug and a fern — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Book",
+                "header": "Meet the people *behind* the pictures",
+                "lead": "Four therapists, a garden door and a free fifteen-minute call. Ask anything you like, then decide in your own time.",
+                "cta_label": "Book a free intro call",
+                "cta_link": "{{page:book}}"
+              },
+              "layout": 11,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Call",
+                      "value": "(503) 555-0147",
+                      "detail": "Mon–Fri 9:00–17:00",
+                      "link": "tel:+15035550147"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "hello@example.com",
+                      "link": "mailto:hello@example.com"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "404",
+      "uid": 7031,
+      "title": "Page not found",
+      "slug": "/404",
+      "backendLayout": "WebconFernlowError",
+      "navHide": true,
+      "content": [
+        {
+          "key": "not-found",
+          "ctype": "text",
+          "colPos": 0,
+          "fields": {
+            "header": "This page has wandered *off*",
+            "bodytext": "<p>The address may have changed, or the page never existed. Start again on the <a href=\"{{page:home}}\">home page</a> or <a href=\"{{page:book}}\">book a free intro call</a>.</p>"
+          },
+          "header_layout": 1
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "uid": 7032,
+      "title": "Data",
+      "slug": "/data",
+      "doktype": 254,
+      "navHide": true,
+      "content": [
+        {
+          "key": "booking-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Fernlow intro call form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/Fernlow/booking.form.yaml"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

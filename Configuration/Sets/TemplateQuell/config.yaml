@@ -1,0 +1,25 @@
+# "Template: Quell" — the architect and engineer one-pager (formgong/quell-template v1.0.0, MIT),
+# rebuilt on the shared archetypes (Architecture.md §2, §5, §11). Paths, menus, robots and core
+# content rendering come from the base set; this set names the theme, its brand defaults, its
+# form markup, its backend layouts and the content elements editors may use here.
+# The EXT:form folder Resources/Private/Forms/Quell/ is registered by the EXT:form set
+# Configuration/Form/TemplateQuell/config.yaml (auto-discovered, not a site set).
+name: webconsulting/webcon-templates-quell
+label: 'Template: Quell'
+dependencies:
+  - webconsulting/webcon-templates
+  # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
+  # ten archetypes Quell skins, plus the child records. Listing them hides every other Content
+  # Block (Desiderio, Astryx …) from this site's wizard and record forms.
+  - webcon-templates/hero
+  - webcon-templates/statement
+  - webcon-templates/split
+  - webcon-templates/itemlist
+  - webcon-templates/testimonials
+  - webcon-templates/banner
+  - webcon-templates/facts
+  - webcon-templates/contact
+  - webcon-templates/gallery
+  - webcon-templates/posts
+  - webcon-templates/item
+  - webcon-templates/fact

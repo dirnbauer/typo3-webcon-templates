@@ -1,0 +1,26 @@
+<html xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A page as a card (journal articles, treatment pages): the cover (page media) in an Odera photo
+    box, a quiet meta line (an article's author and date, else the page's subtitle), the title in
+    Bodoni as the card's link (stretched over the card, so the whole card is one target and the link
+    has one name) and the abstract. lead = the large first card of the journal listing (photo beside
+    the text, with a "Read the article" cue). page is a pages record (Record API).
+</f:comment>
+<f:argument name="page" type="object" />
+<f:argument name="href" type="string" />
+<f:argument name="id" type="string" />
+<f:argument name="lead" type="bool" optional="{true}" default="{false}" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<f:argument name="sizes" type="string" optional="{true}" default="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" />
+<f:variable name="cover" value="" />
+<f:for each="{page.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<article class="post{f:if(condition: lead, then: ' post--lead')}" aria-labelledby="{id}">
+    <f:if condition="{cover}"><odera:atom.photo image="{cover}" class="post-media ph" maxWidth="{f:if(condition: lead, then: 1600, else: 900)}" sizes="{f:if(condition: lead, then: '(min-width: 1024px) 56vw, 92vw', else: sizes)}" decorative="{true}" /></f:if>
+    <div class="post-txt">
+        <p class="post-meta lbl muted"><f:if condition="{page.author}"><f:then>{f:translate(key: 'journal.by', domain: 'webcon_templates.themes.odera', arguments: {author: page.author})}<f:if condition="{page.lastUpdated}"> · <f:format.date format="j F Y">{page.lastUpdated}</f:format.date></f:if></f:then><f:else>{page.subtitle}</f:else></f:if></p>
+        <odera:atom.heading level="{level}" id="{id}" class="post-h"><a href="{href}">{page.title}</a></odera:atom.heading>
+        <f:if condition="{page.abstract}"><p class="post-abs">{page.abstract}</p></f:if>
+        <f:if condition="{lead}"><p class="post-read lbl" aria-hidden="true">{f:translate(key: 'journal.read', domain: 'webcon_templates.themes.odera')}<odera:atom.icon name="arrow" /></p></f:if>
+    </div>
+</article>
+</html>

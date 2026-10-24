@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Images in Fernlow's rounded photo frames, captions muted below.</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.image}"><ul class="txt-gallery" role="list"><f:for each="{record.image}" as="file"><li><fernlow:atom.photo image="{file}" maxWidth="1600" sizes="(min-width: 961px) 30vw, 92vw" /><f:if condition="{file.description}"><p class="txt-caption">{file.description}</p></f:if></li></f:for></ul></f:if>
+</f:section>
+</html>

@@ -1,0 +1,26 @@
+# "Template: Atelier Kō" — the furniture workshop and its catalogue (xocothemes/atelier-ko v2.0.0,
+# MIT), rebuilt on the shared archetypes (Architecture.md §2, §5, §11). Paths, menus, robots and
+# core content rendering come from the base set; this set names the theme, its brand defaults, its
+# form markup, its backend layouts, the catalogue data processing and the content elements editors
+# may use here. The EXT:form folder Resources/Private/Forms/AtelierKo/ is registered by the EXT:form
+# set Configuration/Form/TemplateAtelierKo/config.yaml (auto-discovered, not a site set).
+name: webconsulting/webcon-templates-atelier-ko
+label: 'Template: Atelier Kō'
+dependencies:
+  - webconsulting/webcon-templates
+  # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
+  # eleven archetypes Atelier Kō skins, plus the child records. Listing them hides every other
+  # Content Block (Desiderio, Astryx …) from this site's wizard and record forms.
+  - webcon-templates/hero
+  - webcon-templates/facts
+  - webcon-templates/posts
+  - webcon-templates/split
+  - webcon-templates/cards
+  - webcon-templates/itemlist
+  - webcon-templates/testimonials
+  - webcon-templates/cta
+  - webcon-templates/contact
+  - webcon-templates/faq
+  - webcon-templates/team
+  - webcon-templates/item
+  - webcon-templates/fact

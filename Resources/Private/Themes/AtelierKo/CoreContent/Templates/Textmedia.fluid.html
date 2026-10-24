@@ -1,0 +1,65 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Text beside its media in the feature piece's proportions (media seven columns, text five; media
+    right with imageorient 0/25, left with 18/26). Two or more images with imagecols 2 (core's
+    default) become 4:5 photographs side by side (the studio's drying shed); one image keeps its
+    own proportions. With three or more columns the text
+    comes first and the media become a grid of 4:5 thumbnails with muted captions — the image
+    credits page, in the catalogue's card rhythm. The grid takes its columns from the number of
+    images so the last row is always full (four when it divides by four, else three; on phones an
+    odd last thumbnail spans the row); a landscape file keeps the right of the frame, where the
+    author's wide photographs put their subject. A caption "what — credit" (the credits generator's
+    line for an image whose credit differs) sets the credit as a mono line of its own.
+</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.imagecols} >= 3">
+        <f:then>
+            <f:if condition="{record.bodytext}"><div class="ak-prose type-body mt-8 max-w-[64ch]">{record -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="{record.assets}">
+                <f:variable name="count" value="{record.assets -> f:count()}" />
+                <f:variable name="columns"><f:if condition="{count % 4} == 0"><f:then>md:grid-cols-4</f:then><f:else><f:if condition="{count % 3} == 0"><f:then>md:grid-cols-3</f:then><f:else>md:grid-cols-3 lg:grid-cols-4</f:else></f:if></f:else></f:if></f:variable>
+                <ul class="ak-thumbs mt-12 grid grid-cols-2 gap-x-8 gap-y-10 {columns}" role="list">
+                    <f:for each="{record.assets}" as="file">
+                        <li><figure>
+                            <div class="overflow-hidden bg-surface"><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover{f:if(condition: '{file.properties.width} > {file.properties.height}', then: ' object-[72%_50%]')}" maxWidth="640" sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 45vw" /></div>
+                            <f:if condition="{file.description}"><f:variable name="caption" value="{file.description -> f:split(separator: ' — ', limit: 2)}" /><figcaption class="ak-caption mt-3 border-t border-line pt-3 text-[0.8125rem] leading-snug text-muted">{caption.0}<f:if condition="{caption.1}"><span class="mono mt-2 block text-[0.625rem] uppercase leading-relaxed tracking-[0.05em]">{caption.1}</span></f:if></figcaption></f:if>
+                        </figure></li>
+                    </f:for>
+                </ul>
+            </f:if>
+        </f:then>
+        <f:else>
+            <f:variable name="left" value="{f:if(condition: '{record.imageorient} == 26 || {record.imageorient} == 18', then: 1, else: 0)}" />
+            <div class="mt-12 grid items-center gap-10 md:grid-cols-12 md:gap-12">
+                <f:if condition="{record.assets}">
+                    <div class="md:col-span-7{f:if(condition: left, else: ' md:order-last')}">
+                        <f:variable name="assetCount" value="{record.assets -> f:count()}" />
+                        <f:if condition="{assetCount} > 1 && {record.imagecols} == 2">
+                            <f:then>
+                                <div class="grid grid-cols-2 gap-3 md:gap-4">
+                                    <f:for each="{record.assets}" as="file">
+                                        <figure>
+                                            <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 28vw, 46vw" /></div></div>
+                                            <f:if condition="{file.description}"><figcaption class="ak-caption mono mt-3 text-[0.625rem] uppercase tracking-[0.05em] text-muted">{file.description}</figcaption></f:if>
+                                        </figure>
+                                    </f:for>
+                                </div>
+                            </f:then>
+                            <f:else>
+                                <f:for each="{record.assets}" as="file">
+                                    <figure>
+                                        <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><atelierko:atom.picture image="{file}" class="w-full object-cover" maxWidth="1600" sizes="(min-width: 768px) 56vw, 92vw" /></div></div>
+                                        <f:if condition="{file.description}"><figcaption class="ak-caption mono mt-3 text-[0.625rem] uppercase tracking-[0.05em] text-muted">{file.description}</figcaption></f:if>
+                                    </figure>
+                                </f:for>
+                            </f:else>
+                        </f:if>
+                    </div>
+                </f:if>
+                <f:if condition="{record.bodytext}"><div class="ak-prose type-body md:col-span-5" data-tpl-reveal>{record -> f:render.text(field: 'bodytext')}</div></f:if>
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

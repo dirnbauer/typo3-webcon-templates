@@ -1,0 +1,8 @@
+<f:comment>
+    The header logo (upstream a.logo): the citrus mark and the brand name. label is the link's
+    accessible name (theme label header.home); it starts with the visible name.
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="name" type="string" />
+<f:argument name="label" type="string" />
+<a class="logo" href="{href}" aria-label="{label}"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#slice"/></svg>{name}</a>

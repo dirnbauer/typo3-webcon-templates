@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    An editor's own "Form" element (form_formframework: templateName Generic, plugin at .20) in
+    Ombra's reservation style: the header as the display headline on the left, the form with
+    Ombra's EXT:form markup (site settings form.templates.*) in the framed panel on the right.
+</f:comment>
+<ombra:layout.section class="section reservation reservation--form" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <div class="container section-grid">
+        <div class="reservation-copy">
+            <f:if condition="{record.header} && {record.header_layout} != 100"><ombra:molecule.headline record="{record}" id="c{record.uid}-h" level="{record.header_layout}" class="display" /></f:if>
+            <f:if condition="{record.subheader}"><p>{record -> f:render.text(field: 'subheader')}</p></f:if>
+        </div>
+        <div class="reservation-form">
+            <f:if condition="{content}">
+                <f:then>{content -> f:format.raw()}</f:then>
+                <f:else><f:cObject typoscriptObjectPath="{record.fullType}.20" data="{record}" table="{record.mainType}" /></f:else>
+            </f:if>
+        </div>
+    </div>
+</ombra:layout.section>
+</html>

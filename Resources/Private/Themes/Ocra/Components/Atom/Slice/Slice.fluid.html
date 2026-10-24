@@ -1,0 +1,7 @@
+<f:comment>
+    One citrus slice (upstream svg.slice → the #slice symbol of Atom/Sprite). Decorative. class adds
+    upstream's position classes (s1, s2, s3 in the story panel; ch in the hero wordmark). The theme
+    module Ocra/motion turns every .slice as the page scrolls (upstream's --turn).
+</f:comment>
+<f:argument name="class" type="string" optional="{true}" default="" />
+<svg class="slice{f:if(condition: class, then: ' {class}')}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#slice"/></svg>

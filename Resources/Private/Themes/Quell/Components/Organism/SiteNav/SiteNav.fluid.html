@@ -1,0 +1,23 @@
+<f:comment>
+    Quell's ruled section nav (upstream nav.hnav: a hairline with the five entries spread across the
+    width, the current one with a small round dot): the home page and the site's pages. On home it
+    floats over the hero photo at half height (class "hnav", rising out of view as the page scrolls,
+    CSS scroll-driven) and its first entry is "Index". On inner pages it opens the page (class "hnav
+    pnav") and its first entry is the studio's name set like the giant hero name (brand, Archivo at
+    its widest), so every page carries the identity in its first line. Phones show the first entry,
+    the current one and the last one; the menu dialog has them all. The current page gets
+    aria-current="page", the section a subpage belongs to aria-current="true".
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="homeCurrent" type="bool" optional="{true}" default="{false}" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="class" type="string" optional="{true}" default="hnav label" />
+<f:argument name="brand" type="string" optional="{true}" default="" />
+<nav class="{class}" aria-label="{f:translate(key: 'nav.sections', domain: 'webcon_templates.themes.quell')}">
+    <f:if condition="{brand} && !{homeCurrent}">
+        <f:then><a class="pnav-brand" href="{homeLink}">{brand}</a></f:then>
+        <f:else><a href="{homeLink}"{f:if(condition: homeCurrent, then: ' aria-current="page"') -> f:format.raw()}>{f:translate(key: 'nav.index', domain: 'webcon_templates.themes.quell')}</a></f:else>
+    </f:if>
+    <f:for each="{menu}" as="item"><f:variable name="state"><f:if condition="{item.current}"><f:then> aria-current="page"</f:then><f:else if="{item.active}"> aria-current="true"</f:else></f:if></f:variable><a href="{item.link}"{state -> f:format.raw()}>{item.title}</a>
+    </f:for>
+</nav>

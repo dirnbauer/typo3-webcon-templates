@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "itemlist" archetype, variant 14 numbered (the commissions page's "How a
+    commission works"): built from upstream's parts — the self-drawing rule, the headline, then
+    numbered steps under hairlines, the number in walnut mono like the phone menu (01, 02 …), a
+    type-h3 title and the muted text. On phones a scroll-snap track (a focusable list named by
+    track.steps), two columns from 768 px, four from 1024 px.
+</f:comment>
+<atelierko:layout.section class="ak-steps shell mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="rule" data-tpl-reveal="line"></div>
+    <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 mt-8 max-w-[24ch]" reveal="{true}" />
+    <f:if condition="{data.lead}"><p class="type-body mt-6 max-w-[52ch]" data-tpl-reveal>{data -> f:render.text(field: 'lead')}</p></f:if>
+    <f:if condition="{data.webcon_items}">
+        <ol class="ak-track mt-12 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-4" role="list" tabindex="0" aria-label="{f:translate(key: 'track.steps', domain: 'webcon_templates.themes.atelier_ko')}">
+            <f:for each="{data.webcon_items}" as="item" iteration="i">
+                <li class="border-t border-line pt-6" data-tpl-reveal>
+                    <span class="mono text-[0.6875rem] text-accent" aria-hidden="true"><f:if condition="{item.kicker}"><f:then>{item.kicker}</f:then><f:else>{f:format.printf(value: '%02d', arguments: {0: i.cycle})}</f:else></f:if></span>
+                    <h3 class="type-h3 mt-4">{item -> f:render.text(field: 'title')}</h3>
+                    <f:if condition="{item.text}"><p class="type-body mt-4 text-[0.9375rem]">{item -> f:render.text(field: 'text')}</p></f:if>
+                </li>
+            </f:for>
+        </ol>
+    </f:if>
+</atelierko:layout.section>
+</html>

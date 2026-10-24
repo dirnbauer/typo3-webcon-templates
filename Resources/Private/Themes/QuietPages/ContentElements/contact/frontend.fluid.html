@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quiet Pages skin of the "contact" archetype, variant 12 enquiry (upstream /contact/): the page
+    headline ("Say hello.", h1 with header_layout 1) and lead, then the form card beside the notes
+    (the element's text: "Write to us", "Pitches", "Elsewhere" with their links as chips). The form
+    is the Form element the section points to (records, data folder) with the theme's EXT:form
+    markup; without one the notes take the full width.
+</f:comment>
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<section id="c{data.uid}"{f:if(condition: '{data.header} && {data.header_layout} != 100', then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <f:if condition="{data.header} && {data.header_layout} != 100">
+        <header>
+            <div class="shell pb-14 sm:pb-20">
+                <quietpages:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="serif rise rise-1 mt-5 max-w-4xl text-headline font-normal"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: 'italic') -> tpl:format.lines()}</f:else></f:editMode></quietpages:atom.heading>
+                <f:if condition="{data.lead}"><p class="rise rise-2 mt-5 max-w-2xl text-lead text-body">{data -> f:render.text(field: 'lead')}</p></f:if>
+            </div>
+        </header>
+    </f:if>
+    <div class="shell grid gap-14{f:if(condition: form, then: ' lg:grid-cols-[minmax(0,1.5fr)_1fr] lg:gap-24')}">
+        <f:if condition="{form}"><quietpages:molecule.form form="{form}" class="qp-contact" /></f:if>
+        <f:if condition="{data.bodytext}"><aside class="qp-notes">{data -> f:render.text(field: 'bodytext')}</aside></f:if>
+    </div>
+</section>
+</html>

@@ -91,6 +91,11 @@
         <source>Inset: rounded photo card</source>
       </segment>
     </unit>
+    <unit id="variant.hero.150">
+      <segment>
+        <source>Centred page title with actions</source>
+      </segment>
+    </unit>
     <unit id="variant.marquee.10">
       <segment>
         <source>Ticker</source>
@@ -129,6 +134,11 @@
     <unit id="variant.statement.15">
       <segment>
         <source>Pillars around a centre image</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.154">
+      <segment>
+        <source>Proof: quote with a key figure</source>
       </segment>
     </unit>
     <unit id="variant.split.10">
@@ -186,6 +196,11 @@
         <source>Numbered</source>
       </segment>
     </unit>
+    <unit id="variant.itemlist.120">
+      <segment>
+        <source>Timeline with the names shown</source>
+      </segment>
+    </unit>
     <unit id="variant.cards.10">
       <segment>
         <source>Process</source>
@@ -224,6 +239,11 @@
     <unit id="variant.cards.17">
       <segment>
         <source>Events with date badges</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.152">
+      <segment>
+        <source>Feature tiles, the first one wide</source>
       </segment>
     </unit>
     <unit id="variant.banner.10">
@@ -304,6 +324,11 @@
     <unit id="variant.pricing.12">
       <segment>
         <source>Plans with period switch</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.153">
+      <segment>
+        <source>Comparison table</source>
       </segment>
     </unit>
     <unit id="variant.facts.10">
@@ -431,6 +456,31 @@
         <source>Catalogue listings</source>
       </segment>
     </unit>
+    <unit id="variant.posts.180">
+      <segment>
+        <source>Section index: rows with description and count</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.181">
+      <segment>
+        <source>Contributor cards</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.182">
+      <segment>
+        <source>Contributor list</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.183">
+      <segment>
+        <source>Latest: after the lead story, with section filter</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.184">
+      <segment>
+        <source>Archive with search and section filter</source>
+      </segment>
+    </unit>
     <unit id="variant.gallery.10">
       <segment>
         <source>Grid</source>
@@ -459,6 +509,11 @@
     <unit id="variant.tabs.12">
       <segment>
         <source>Schedule by day</source>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.151">
+      <segment>
+        <source>Pills over a painted panel</source>
       </segment>
     </unit>
   </file>

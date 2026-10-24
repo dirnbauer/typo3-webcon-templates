@@ -1,0 +1,27 @@
+# "Template: Yoga Fitness" — the yoga studio site (Scintillaweb/Yoga-Fitness @e390960, MIT; photos
+# CC0 from pxhere), rebuilt on the shared archetypes (Architecture.md §2, §5, §11). Paths, menus,
+# robots and core content rendering come from the base set; this set names the theme, its brand
+# defaults, its form markup, its backend layouts and the content elements editors may use here.
+# The EXT:form folder Resources/Private/Forms/YogaFitness/ is registered by the EXT:form set
+# Configuration/Form/TemplateYogaFitness/config.yaml (auto-discovered, not a site set).
+name: webconsulting/webcon-templates-yoga-fitness
+label: 'Template: Yoga Fitness'
+dependencies:
+  - webconsulting/webcon-templates
+  # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
+  # twelve archetypes Yoga Fitness skins, plus the child records. Listing them hides every other
+  # Content Block (Desiderio, Astryx …) from this site's wizard and record forms.
+  - webcon-templates/hero
+  - webcon-templates/statement
+  - webcon-templates/cards
+  - webcon-templates/tabs
+  - webcon-templates/team
+  - webcon-templates/pricing
+  - webcon-templates/testimonials
+  - webcon-templates/gallery
+  - webcon-templates/faq
+  - webcon-templates/posts
+  - webcon-templates/cta
+  - webcon-templates/contact
+  - webcon-templates/item
+  - webcon-templates/fact

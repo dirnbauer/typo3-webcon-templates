@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconHalftoneCover: the cover. The plate carries the wordmark, so the header leaves the nameplate out.</f:comment>
+<f:layout name="Halftone" />
+<f:section name="HeaderMode">cover</f:section>
+<f:section name="Main">
+    <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

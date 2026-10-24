@@ -1083,7 +1083,7 @@ final class SeedRun
     private function lookup(string $type, string $target): ?int
     {
         return match ($type) {
-            PlaceholderResolver::PAGE => $this->uids[SiteFlattener::pageKey($target)] ?? null,
+            PlaceholderResolver::PAGE, PlaceholderResolver::PAGEUID => $this->uids[SiteFlattener::pageKey($target)] ?? null,
             PlaceholderResolver::RECORD => $this->uids['rec:' . $target] ?? null,
             PlaceholderResolver::SITE => $this->siteRoots[$target] ?? null,
             default => null,

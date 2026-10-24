@@ -1,0 +1,44 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" xmlns:yf="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    A journal article as upstream's card (a.post): the cover (page media), a quiet meta line (topic
+    = the page's first category, reading time computed from its text, and with dated the date of
+    "last updated") and the title; excerpt adds the abstract below. feature = the large first card
+    of the journal page (a.post.post-feature: cover beside the text, "Latest" first in the meta
+    line, the abstract and the "Read article" cue). The whole card is one link, as upstream.
+    page is a pages record (Record API).
+</f:comment>
+<f:argument name="page" type="object" />
+<f:argument name="href" type="string" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<f:argument name="feature" type="bool" optional="{true}" default="{false}" />
+<f:argument name="excerpt" type="bool" optional="{true}" default="{false}" />
+<f:argument name="dated" type="bool" optional="{true}" default="{false}" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:variable name="cover" value="" />
+<f:for each="{page.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<f:variable name="topic" value="" />
+<f:for each="{page.categories}" as="category" iteration="c"><f:if condition="{c.isFirst}"><f:variable name="topic" value="{category.title}" /></f:if></f:for>
+<f:variable name="minutes" value="{yf:readingTime(page: page.uid)}" />
+<f:if condition="{feature}">
+    <f:then>
+        <a class="post post-feature" href="{href}">
+            <f:if condition="{cover}"><div class="post__media"><yogafitness:atom.picture image="{cover}" maxWidth="1600" sizes="(min-width: 980px) 52vw, 92vw" priority="{priority}" /></div></f:if>
+            <div>
+                <div class="post__meta"><span>{f:translate(key: 'journal.latest', domain: 'webcon_templates.themes.yoga_fitness')}</span><f:render section="Meta" arguments="{_all}" /></div>
+                <yogafitness:atom.heading level="{level}">{page.title}</yogafitness:atom.heading>
+                <f:if condition="{page.abstract}"><p class="post-feature__excerpt">{page.abstract}</p></f:if>
+                <span class="link-arrow">{f:translate(key: 'journal.readArticle', domain: 'webcon_templates.themes.yoga_fitness')} <yogafitness:atom.icon name="arrow-up" size="14" /></span>
+            </div>
+        </a>
+    </f:then>
+    <f:else>
+        <a class="post" href="{href}">
+            <f:if condition="{cover}"><div class="post__media"><yogafitness:atom.picture image="{cover}" maxWidth="900" sizes="(min-width: 1100px) 30vw, (min-width: 720px) 46vw, 92vw" /></div></f:if>
+            <div class="post__meta"><f:render section="Meta" arguments="{_all}" /></div>
+            <yogafitness:atom.heading level="{level}">{page.title}</yogafitness:atom.heading>
+            <f:if condition="{excerpt} && {page.abstract}"><p class="post__excerpt">{page.abstract}</p></f:if>
+        </a>
+    </f:else>
+</f:if>
+<f:section name="Meta"><f:if condition="{topic}"><span>{topic}</span></f:if><span>{f:translate(key: 'journal.minutes', domain: 'webcon_templates.themes.yoga_fitness', arguments: {minutes: minutes})}</span><f:if condition="{dated} && {page.lastUpdated}"><time datetime="{f:format.date(date: page.lastUpdated, format: 'Y-m-d')}">{f:format.date(date: page.lastUpdated, format: 'F j, Y')}</time></f:if></f:section>
+</html>

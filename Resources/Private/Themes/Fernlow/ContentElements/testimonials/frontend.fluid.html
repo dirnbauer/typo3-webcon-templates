@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "testimonials" archetype, variant 11 slider (upstream section.voices#reviews,
+    "Kind words"): the berry sheet with the heavy headline and the outlined tag (eyebrow), round
+    arrows with a counter, and the quotes as a CSS scroll-snap row with a butter opening quote
+    mark, name and context (accent) below. The JS module "slider" reveals the arrows and the
+    counter ("1 / 4", theme label); without JS the row scrolls by touch or keyboard. The row is a
+    named region described as a carousel, each quote a group described as a slide (theme labels).
+</f:comment>
+<fernlow:layout.sheet class="voices sheet" tone="{data.frame_class}" id="c{data.uid}" anchor="reviews" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}" attributes="{data-tpl-slider: ''}">
+    <div class="voices-head">
+        <div>
+            <f:if condition="{data.header}"><fernlow:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="h2"><fernlow:molecule.marked record="{data}" field="header" /></fernlow:atom.heading></f:if>
+            <f:if condition="{data.eyebrow}"><span class="tag">{data -> f:render.text(field: 'eyebrow')}</span></f:if>
+        </div>
+        <f:if condition="{data.webcon_items -> f:count()} > 1">
+            <div class="arrows">
+                <button type="button" data-tpl-slider-prev aria-label="{f:translate(key: 'reviews.previous', domain: 'webcon_templates.themes.fernlow')}" hidden><fernlow:atom.icon name="arrow" /></button>
+                <span class="count" aria-hidden="true" data-tpl-slider-counter hidden></span>
+                <button type="button" data-tpl-slider-next aria-label="{f:translate(key: 'reviews.next', domain: 'webcon_templates.themes.fernlow')}" hidden><fernlow:atom.icon name="arrow" /></button>
+            </div>
+        </f:if>
+    </div>
+    <f:if condition="{data.webcon_items}">
+        <f:variable name="total" value="{data.webcon_items -> f:count()}" />
+        <f:variable name="slideRole" value="{f:translate(key: 'reviews.slideRole', domain: 'webcon_templates.themes.fernlow')}" />
+        <div class="quotes" data-tpl-slider-track tabindex="0" role="region" aria-roledescription="{f:translate(key: 'reviews.carousel', domain: 'webcon_templates.themes.fernlow')}" aria-label="{f:translate(key: 'reviews.track', domain: 'webcon_templates.themes.fernlow')}">
+            <f:for each="{data.webcon_items}" as="quote" iteration="i">
+                <figure class="q" role="group" aria-roledescription="{slideRole}" aria-label="{f:translate(key: 'reviews.slide', domain: 'webcon_templates.themes.fernlow', arguments: {current: i.cycle, total: total})}" data-tpl-slider-label="{f:translate(key: 'reviews.count', domain: 'webcon_templates.themes.fernlow', arguments: {current: i.cycle, total: total})}">
+                    <blockquote>{quote -> f:render.text(field: 'text')}</blockquote>
+                    <figcaption>{quote -> f:render.text(field: 'title')}<f:if condition="{quote.accent}"> <span>· {quote -> f:render.text(field: 'accent')}</span></f:if></figcaption>
+                </figure>
+            </f:for>
+        </div>
+    </f:if>
+</fernlow:layout.sheet>
+</html>

@@ -1,0 +1,50 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "split" archetype. Variants (layout):
+    13 feature-spec = home's "One plank, no hardware": the large photo (unmasks upward as it enters
+                      and links to the piece) beside the headline, the text, the mono spec table
+                      (facts) and the button (cta). imageorient 25 puts the photo on the right;
+    10 editorial    = the studio's "We started with one chair": the headline in five columns, the
+                      text (bodytext) from column seven.
+    Any other value renders the editorial layout.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="13"><f:render section="Feature" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Editorial" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Feature">
+<f:variable name="right" value="{f:if(condition: '{data.imageorient} == 25', then: 1, else: 0)}" />
+<atelierko:layout.section class="ak-feature mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="shell grid items-center gap-10 md:grid-cols-12 md:gap-12">
+        <f:if condition="{data.image}">
+            <div class="md:col-span-7 lg:col-span-8{f:if(condition: right, then: ' md:order-last')}">
+                <f:variable name="photo"><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[5/4] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04] md:aspect-[16/11]" maxWidth="1600" sizes="(min-width: 1024px) 64vw, (min-width: 768px) 56vw, 92vw" /></f:if></f:for></f:variable>
+                <f:if condition="{data.cta_link.url}">
+                    <f:then><f:link.typolink parameter="{data.cta_link}" class="group block overflow-hidden bg-surface" additionalAttributes="{data-tpl-reveal: 'mask', tabindex: '-1', aria-hidden: 'true'}"><div>{photo -> f:format.raw()}</div></f:link.typolink></f:then>
+                    <f:else><div class="group block overflow-hidden bg-surface" data-tpl-reveal="mask"><div>{photo -> f:format.raw()}</div></div></f:else>
+                </f:if>
+            </div>
+        </f:if>
+        <div class="md:col-span-5 lg:col-span-4" data-tpl-reveal>
+            <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2" />
+            <f:if condition="{data.bodytext}"><div class="ak-prose type-body mt-6 max-w-[44ch]">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="{data.webcon_facts}"><atelierko:molecule.specList facts="{data.webcon_facts}" class="mt-9" /></f:if>
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><atelierko:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" class="mt-9">{data -> f:render.text(field: 'cta_label')}</atelierko:atom.button></f:if>
+        </div>
+    </div>
+</atelierko:layout.section>
+</f:section>
+
+<f:section name="Editorial">
+<atelierko:layout.section class="ak-story shell mt-24 grid gap-8 md:mt-36 md:grid-cols-12" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="md:col-span-5" data-tpl-reveal>
+        <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 max-w-[12ch]" />
+    </div>
+    <div class="ak-prose type-body md:col-span-6 md:col-start-7" data-tpl-reveal>
+        <f:if condition="{data.bodytext}">{data -> f:render.text(field: 'bodytext')}</f:if>
+        <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="mt-8"><f:link.typolink parameter="{data.cta_link}" class="link link-mono text-muted">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></p></f:if>
+    </div>
+</atelierko:layout.section>
+</f:section>
+</html>

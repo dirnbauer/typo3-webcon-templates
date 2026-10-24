@@ -1,0 +1,109 @@
+# ---------------------------------------------------------------------------
+# Template: Halftone — TypoScript on top of the base set (webconsulting/webcon-templates).
+#
+# The base set derives every path from webconTemplates.theme.name (settings.yaml); the keys below
+# repeat those values for the parts Halftone ships, so the theme reads on its own.
+# Body tag (data-tpl-template, data-tpl-modules) and robots come from the base set.
+# ---------------------------------------------------------------------------
+
+page.10.paths.10 = EXT:webcon_templates/Resources/Private/Themes/Halftone/Templates/
+
+lib.contentElement {
+  templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Halftone/CoreContent/Templates/
+  partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Halftone/CoreContent/Partials/
+  layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Halftone/CoreContent/Layouts/
+}
+
+tt_content.webcon_templates_hero.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Halftone/ContentElements/hero/
+tt_content.webcon_templates_posts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Halftone/ContentElements/posts/
+tt_content.webcon_templates_facts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Halftone/ContentElements/facts/
+tt_content.webcon_templates_team.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Halftone/ContentElements/team/
+
+# A desk block on the cover links its desk (cta_link) and picks the stories it shows (pages): the
+# folio counts the whole desk, so the desk's stories come as {deskStories}. (Mixing the desk and
+# its stories in one "pages" relation loses records: core's GreedyDatabaseBackend answers a
+# relation that spans two parent pages from the runtime cache of only one of them.)
+tt_content.webcon_templates_posts.dataProcessing.30 = menu
+tt_content.webcon_templates_posts.dataProcessing.30 {
+  # Only with a desk linked: "directory" with an empty value would list the current page's
+  # subpages (on the cover: the four desks).
+  if {
+    value = 12
+    equals.field = layout
+    isTrue.field = cta_link
+  }
+  special = directory
+  special.value.cObject = TEXT
+  special.value.cObject {
+    field = cta_link
+    replacement.10 {
+      search = #^t3://page\?uid=([0-9]+).*$#
+      replace = $1
+      useRegExp = 1
+    }
+  }
+  # "Newest" is the publish date, whatever order the stories have in the page tree.
+  alternativeSortingField = starttime DESC
+  as = deskStories
+  titleField = nav_title // title
+  dataProcessing.10 = record-transformation
+  dataProcessing.10.table = pages
+}
+
+# The desk page itself ({deskPage}): the desk tile that closes a desk block reads its standing line
+# (description) under "All 5 Ports stories".
+tt_content.webcon_templates_posts.dataProcessing.31 < tt_content.webcon_templates_posts.dataProcessing.30
+tt_content.webcon_templates_posts.dataProcessing.31 {
+  special = list
+  includeNotInMenu = 1
+  as = deskPage
+}
+
+# A desk front (15) may name the story it leads with in cta_link ({leadStory}); without one the desk's
+# newest story leads. (The desk front of Ports would otherwise open on the cover's lead photograph.)
+tt_content.webcon_templates_posts.dataProcessing.32 < tt_content.webcon_templates_posts.dataProcessing.31
+tt_content.webcon_templates_posts.dataProcessing.32 {
+  if.value = 15
+  as = leadStory
+}
+
+# The desk index (180) that closes the cover: the chosen pages (the desks, then the colophon) with
+# their stories one level down, so every row can count what its desk has filed.
+tt_content.webcon_templates_posts.dataProcessing.33 = menu
+tt_content.webcon_templates_posts.dataProcessing.33 {
+  if {
+    value = 180
+    equals.field = layout
+    isTrue.field = pages
+  }
+  special = list
+  special.value.field = pages
+  levels = 2
+  expandAll = 1
+  alternativeSortingField = starttime DESC
+  as = sections
+  titleField = nav_title // title
+  dataProcessing.10 = record-transformation
+  dataProcessing.10.table = pages
+}
+
+# The other lists of stories (a desk front, the rail's "More from <desk>") are newest first by the
+# publish date as well.
+tt_content.webcon_templates_posts.dataProcessing.20.alternativeSortingField = starttime DESC
+
+# The footer lists "Picture credits", a link page hidden from the header's desks.
+page.10.dataProcessing.20.includeNotInMenu = 1
+
+# An article reads its own record from the last breadcrumb entry: an article an editor hides in menus
+# (to keep it off the desk lists) must stay in the rootline, or the page would print its desk's title.
+page.10.dataProcessing.40.includeNotInMenu = 1
+
+# <title>: "The cranes at Kieldrecht · Halftone" (upstream's titleTemplate '%s · Halftone').
+config.pageTitleFirst = 1
+config.pageTitleSeparator = ·
+config.pageTitleSeparator.noTrimWrap = | | |
+
+# Favicon: Halftone's own mark (the upstream ships the stock Astro logo, which is not shipped here):
+# a white H on the spot red, an inline SVG data URI (no file).
+page.headerData.7070 = TEXT
+page.headerData.7070.value = <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c60f26'/%3E%3Cpath d='M8 7h4.5v7h7V7H24v18h-4.5v-7h-7v7H8z' fill='%23fff'/%3E%3C/svg%3E">

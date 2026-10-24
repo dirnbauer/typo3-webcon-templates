@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Section wrapper of every Parley skin. class is upstream's section class list ("why",
+    "testimonials bleed" …). anchor is upstream's section id (#pricing, #faq …), so in-page links
+    and the hero's "Get started free" keep working; TYPO3's own content anchor (c<uid>) then sits
+    on an empty marker inside. tone is the element's frame_class: tone-muted draws the sand band
+    of upstream's footer colour behind the section (tpl-tone-muted, overrides.css); default is
+    the paper background. Every attribute value is escaped (a component is public API).
+</f:comment>
+<f:argument name="class" type="string" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="anchor" type="string" optional="{true}" default="" />
+<f:argument name="labelledby" type="string" optional="{true}" default="" />
+<f:argument name="tag" type="string" optional="{true}" default="section" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+<f:variable name="toneClass"><f:if condition="{tone} == 'tone-muted'"> tpl-tone-muted</f:if></f:variable>
+<f:variable name="sectionId" value="{f:if(condition: anchor, then: anchor, else: id)}" />
+<f:variable name="open"><{tag -> f:format.htmlspecialchars()} class="{class -> f:format.htmlspecialchars()}{toneClass}"{f:if(condition: sectionId, then: ' id="{sectionId -> f:format.htmlspecialchars()}"')}{f:if(condition: labelledby, then: ' aria-labelledby="{labelledby -> f:format.htmlspecialchars()}"')}<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue -> f:format.htmlspecialchars()}"</f:for>></f:variable>
+{open -> f:format.raw()}<f:if condition="{anchor} && {id}"><span class="tpl-anchor" id="{id}"></span></f:if><f:slot />{f:format.raw(value: '</{tag}>')}
+</html>

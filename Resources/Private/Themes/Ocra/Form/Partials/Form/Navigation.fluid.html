@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra's buttons (upstream): one ink submit button across the form; on later steps of a
+    multi-step form "Back" (ghost) and "Next" / the submit side by side (.fgk-nav). Back skips
+    validation (formnovalidate).
+</f:comment>
+<f:if condition="{form.previousEnabledPage}">
+    <f:then>
+        <div class="fgk-nav">
+            <f:form.button property="__currentPage" value="{form.previousEnabledPage.index}" formnovalidate="formnovalidate" class="fgk-ghost">{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'previousButtonLabel')}</f:form.button>
+            <f:render section="Forward" arguments="{form: form}" />
+        </div>
+    </f:then>
+    <f:else><f:render section="Forward" arguments="{form: form}" /></f:else>
+</f:if>
+
+<f:section name="Forward"><f:if condition="{form.nextEnabledPage}">
+    <f:then><f:form.button property="__currentPage" value="{form.nextEnabledPage.index}" class="fgk-primary">{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'nextButtonLabel')}</f:form.button></f:then>
+    <f:else><f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="fgk-send">{formvh:translateElementProperty(element: form, renderingOptionProperty: 'submitButtonLabel')}</f:form.button></f:else>
+</f:if></f:section>
+</html>

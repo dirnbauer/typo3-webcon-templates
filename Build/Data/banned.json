@@ -276,6 +276,36 @@
             "sha256": "8f5f2ac571a695eb64753a6849f6009c09aa27938d27067a51612929b76d3528",
             "origin": "Build/Templates/parley/snapshot/assets/assets/icons/zapier.svg",
             "reason": "Parley: Zapier logo"
+        },
+        {
+            "id": "yoga-fitness-faces-coach-01",
+            "sha256": "87dd6989f7b87e5131c6d3755d510cbfa1afa813ab02585828ec6198e47a9f4f",
+            "origin": "Build/Templates/yoga-fitness/snapshot/assets/images/coach-01.webp",
+            "reason": "Yoga Fitness: identifiable face without a model release (pxhere 1622676) used as the named coach Maya Collins; replaced by a generated portrait"
+        },
+        {
+            "id": "yoga-fitness-faces-coach-03",
+            "sha256": "9f9ba6a83a6cf53d96c5bd8a151b60a7e87913249d1dd3fa480b100cef9981f5",
+            "origin": "Build/Templates/yoga-fitness/snapshot/assets/images/coach-03.webp",
+            "reason": "Yoga Fitness: identifiable face without a model release (pxhere 1064613) used as the named coach Sofia Lindqvist; replaced by a generated portrait"
+        },
+        {
+            "id": "yoga-fitness-faces-avatar-01",
+            "sha256": "37d187a1feaab4943eb3d15b052351e566f50a24909f65b2d8d3b2b53dc74553",
+            "origin": "Build/Templates/yoga-fitness/snapshot/assets/images/avatar-01.webp",
+            "reason": "Yoga Fitness: identifiable face without a model release used as member social proof; replaced by a generated portrait"
+        },
+        {
+            "id": "yoga-fitness-faces-avatar-02",
+            "sha256": "ffdaba21a0e6cf48c56f57621731c265933e451e7d57a130c47a5de6b24fc15f",
+            "origin": "Build/Templates/yoga-fitness/snapshot/assets/images/avatar-02.webp",
+            "reason": "Yoga Fitness: identifiable face without a model release used as member social proof; replaced by a generated portrait"
+        },
+        {
+            "id": "yoga-fitness-faces-avatar-03",
+            "sha256": "0628f405426229a33a1068028fd93cd851a7c743b2949c7322094418d7297109",
+            "origin": "Build/Templates/yoga-fitness/snapshot/assets/images/avatar-03.webp",
+            "reason": "Yoga Fitness: identifiable face without a model release used as member social proof; replaced by a generated portrait"
         }
     ]
 }

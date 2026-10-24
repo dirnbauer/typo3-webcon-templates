@@ -1,0 +1,31 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The phone menu (upstream #mobile-menu below the header) as a modal dialog for the shared JS
+    module "menu": Escape, the close button, a link or growing past 48rem close it, focus returns
+    to the menu button. The dialog sits in the top layer, so it repeats the header bar: search (opens
+    the search dialog), the light/dark switch and the close (×) button where upstream swaps the
+    header's menu icon. Without JS, browsers with invoker
+    commands open it through commandfor/command; the footer lists every page as well.
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="searchLink" type="string" optional="{true}" default="" />
+<f:argument name="subscribeLink" type="string" optional="{true}" default="#subscribe" />
+<dialog id="site-menu" class="qp-menu" aria-label="{f:translate(key: 'menu.navigation', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-menu-wide="(min-width: 48rem)">
+    <div class="shell flex h-(--header-h) items-center gap-4">
+        <a href="{homeLink}" class="serif mr-auto rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]" aria-label="{f:translate(key: 'header.home', domain: 'webcon_templates.themes.quiet_pages')}">{brand.name}</a>
+        <div class="flex items-center gap-1">
+            <f:if condition="{searchLink}"><a href="{searchLink}" class="icon-btn" aria-label="{f:translate(key: 'header.search', domain: 'webcon_templates.themes.quiet_pages')}" data-qp-search><quietpages:atom.icon name="search" class="size-[1.125rem]" /></a></f:if>
+            <button type="button" class="icon-btn" aria-label="{f:translate(key: 'header.theme', domain: 'webcon_templates.themes.quiet_pages')}" aria-pressed="false" data-tpl-theme-toggle hidden><quietpages:atom.icon name="moon" class="size-[1.125rem] dark:hidden" /><quietpages:atom.icon name="sun" class="hidden size-[1.125rem] dark:inline-grid" /></button>
+            <button type="button" class="icon-btn" aria-label="{f:translate(key: 'menu.close', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-menu-close commandfor="site-menu" command="close"><quietpages:atom.icon name="x" class="size-5" /></button>
+        </div>
+    </div>
+    <nav class="shell pb-8 pt-2" aria-label="{f:translate(key: 'menu.navigation', domain: 'webcon_templates.themes.quiet_pages')}">
+        <ul class="divide-y divide-line border-y border-line">
+            <f:for each="{menu}" as="item"><li><a href="{item.link}" class="serif flex items-center justify-between py-4 text-2xl"{f:if(condition: item.active, then: ' aria-current="page"') -> f:format.raw()}>{item.title}<quietpages:atom.icon name="arrow-right" class="size-5 text-muted" /></a></li></f:for>
+        </ul>
+        <a href="{subscribeLink}" class="btn btn-primary mt-6 w-full">{f:translate(key: 'header.subscribe', domain: 'webcon_templates.themes.quiet_pages')}</a>
+    </nav>
+</dialog>
+</html>

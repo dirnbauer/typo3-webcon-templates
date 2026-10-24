@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconAtelierKoProduct: a piece of the catalogue, opened by upstream's mono breadcrumb ("Catalogue / Arvid Chair") above the product element.</f:comment>
+<f:layout name="AtelierKo" />
+<f:section name="Main">
+    <div class="shell"><atelierko:molecule.breadcrumb items="{breadcrumb}" label="{f:translate(key: 'breadcrumb.label', domain: 'webcon_templates.themes.atelier_ko')}" /></div>
+    <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

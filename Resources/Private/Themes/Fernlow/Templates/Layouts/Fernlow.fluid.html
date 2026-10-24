@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page shell of the Fernlow theme (PAGEVIEW paths.10, contract §11): theme CSS and the shared JS
+    loader, skip link, upstream's inline SVG sprite (the symbols the illustrations, shapes and
+    icons use), the floating header + menu dialog, one main landmark, the footer.
+    The header's booking button scrolls to the booking form when this page has one (upstream's
+    #book, the contact skin's anchor), else it opens the booking page; on that page it is marked
+    as the current page and drawn quiet.
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-fernlow" href="EXT:webcon_templates/Resources/Public/Themes/Fernlow/Css/theme.css" />
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+<f:comment>{settings} of PAGEVIEW are TypoScript constants, which keep only the first line of a
+    multi-line value (address, hours): brand data comes from the site's settings object.</f:comment>
+<f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+<f:variable name="ctaUid" value="{site.settings.all.webconTemplates.navigation.ctaPage}" />
+<f:variable name="homeLink"><f:uri.page pageUid="{site.rootPageId}" /></f:variable>
+<f:variable name="bookHere"><f:for each="{content.main}" as="element"><f:if condition="{element.recordType} == 'webcon_templates_contact'"><f:for each="{element.records}" as="record"><f:if condition="{record.recordType} == 'form_formframework'">1</f:if></f:for></f:if></f:for></f:variable>
+<f:variable name="ctaLink"><f:if condition="{bookHere}"><f:then>#book</f:then><f:else><f:if condition="{ctaUid}"><f:uri.page pageUid="{ctaUid}" /></f:if></f:else></f:if></f:variable>
+<f:variable name="ctaCurrent"><f:if condition="{ctaUid} && {ctaUid} == {page.id}">1</f:if></f:variable>
+<a class="skip" href="#main-content">{f:translate(key: 'skip.link', domain: 'webcon_templates.themes.fernlow')}</a>
+<f:render partial="Sprite" />
+<fernlow:organism.siteHeader homeLink="{homeLink}" brand="{brand}" menu="{mainMenu}" ctaLink="{ctaLink}" ctaUid="{ctaUid}" ctaCurrent="{ctaCurrent}" />
+<fernlow:organism.siteMenu homeLink="{homeLink}" brand="{brand}" menu="{mainMenu}" ctaLink="{ctaLink}" ctaUid="{ctaUid}" ctaCurrent="{ctaCurrent}" />
+<main id="main-content">
+    <f:render section="Main" />
+</main>
+<fernlow:organism.siteFooter homeLink="{homeLink}" brand="{brand}" ctaLink="{ctaLink}" footerMenu="{footerMenu}" legalMenu="{legalMenu}" />
+</html>

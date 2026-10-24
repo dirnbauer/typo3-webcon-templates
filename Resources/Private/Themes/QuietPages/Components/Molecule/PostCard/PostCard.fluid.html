@@ -1,0 +1,53 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    An essay teaser of upstream's grids (latest writing, archive, sections, contributors, keep
+    reading): cover 3:2, section · date, title (the whole card is the link), two lines of the
+    abstract, the contributor's portrait, name and reading time. entry is an entry of a menu with
+    its page record (posts directory/pages, the theme's articles menu). The card carries the
+    filter module's hooks: the section and the tags as filter tags (slugs), title/abstract/
+    categories/author as text.
+    size: "card" (a third of the row), "half" (half the row: a list of two, the archive's first
+    row), "wide" (the only essay of a list: cover beside the text across the row, like the front
+    page's lead essay, so a section with one piece has no empty two thirds).
+</f:comment>
+<f:argument name="entry" type="array" />
+<f:argument name="sections" type="array" optional="{true}" default="{}" />
+<f:argument name="contributors" type="array" optional="{true}" default="{}" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<f:argument name="size" type="string" optional="{true}" default="card" />
+<f:variable name="record" value="{entry.record}" />
+<f:variable name="words"><f:for each="{record.categories}" as="category"> {category.title}</f:for></f:variable>
+<f:variable name="tags"><f:for each="{record.categories}" as="category"> {category.title -> f:format.case(mode: 'lower') -> f:replace(search: ' ', replace: '-')}</f:for></f:variable>
+<f:variable name="sizes" value="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 92vw" />
+<f:variable name="titleClass" value="text-title" />
+<f:if condition="{size} == 'half'"><f:variable name="sizes" value="(min-width: 64rem) 37rem, (min-width: 40rem) 45vw, 92vw" /><f:variable name="titleClass" value="text-[clamp(1.5rem,1.3rem+0.7vw,1.875rem)] leading-[1.15] tracking-[-0.015em]" /></f:if>
+<f:switch expression="{size}">
+    <f:case value="wide">
+        <article class="group relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16" data-tpl-filter-item data-tpl-filter-tags="{tags -> f:format.trim()}" data-tpl-filter-text="{record.title} {record.abstract}{words} {record.author}">
+            <f:for each="{record.media}" as="file" iteration="i"><f:if condition="{i.isFirst}"><div class="media aspect-[3/2] shadow-[var(--shadow-card)]"><quietpages:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 64rem) 40rem, 92vw" decorative="{true}" /></div></f:if></f:for>
+            <div>
+                <div class="meta"><quietpages:molecule.sectionLink record="{record}" sections="{sections}" /><quietpages:atom.date date="{record.lastUpdated}" long="{true}" /></div>
+                <quietpages:atom.heading level="{level}" class="serif mt-4 text-[clamp(1.75rem,1.3rem+1.5vw,2.625rem)] leading-[1.08] font-normal tracking-[-0.02em]"><a href="{entry.link}" class="card-title after:absolute after:inset-0 after:content-['']">{entry.title}</a></quietpages:atom.heading>
+                <f:if condition="{record.abstract}"><p class="mt-4 max-w-xl leading-relaxed text-body">{record.abstract}</p></f:if>
+                <div class="mt-7 flex items-center gap-3">
+                    <quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" size="40" class="size-10" />
+                    <div class="text-sm leading-snug"><f:if condition="{record.author}"><div class="font-medium">{record.author}</div></f:if><div class="text-muted"><quietpages:atom.readingTime page="{entry.data}" /></div></div>
+                </div>
+            </div>
+        </article>
+    </f:case>
+    <f:defaultCase>
+        <article class="group relative flex flex-col" data-tpl-filter-item data-tpl-filter-tags="{tags -> f:format.trim()}" data-tpl-filter-text="{record.title} {record.abstract}{words} {record.author}">
+            <f:for each="{record.media}" as="file" iteration="i"><f:if condition="{i.isFirst}"><div class="media aspect-[3/2]"><quietpages:atom.picture image="{file}" maxWidth="1200" sizes="{sizes}" decorative="{true}" /></div></f:if></f:for>
+            <div class="meta mt-5"><quietpages:molecule.sectionLink record="{record}" sections="{sections}" /><quietpages:atom.date date="{record.lastUpdated}" /></div>
+            <quietpages:atom.heading level="{level}" class="serif mt-2.5 font-medium {titleClass}"><a href="{entry.link}" class="card-title after:absolute after:inset-0 after:content-['']">{entry.title}</a></quietpages:atom.heading>
+            <f:if condition="{record.abstract}"><p class="mt-3 line-clamp-2 text-[0.9375rem] leading-relaxed text-muted">{record.abstract}</p></f:if>
+            <div class="mt-5 flex items-center gap-2.5 text-sm text-muted">
+                <quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" />
+                <f:if condition="{record.author}"><span class="text-ink">{record.author}</span><span aria-hidden="true">&middot;</span></f:if>
+                <span><quietpages:atom.readingTime page="{entry.data}" /></span>
+            </div>
+        </article>
+    </f:defaultCase>
+</f:switch>
+</html>

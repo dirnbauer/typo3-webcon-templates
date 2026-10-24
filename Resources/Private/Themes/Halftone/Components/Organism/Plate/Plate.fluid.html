@@ -1,0 +1,19 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    A cover plate (upstream Plate.astro): a photograph with type laid on it. The scrim and the type
+    colours come from upstream's .plate block (.plate--bottom for an essay head); this component
+    only handles the photograph — its crop (focus), its credit, and whether it loads first
+    (priority). Whatever sits on the plate is the slot: the cover, a desk front, the essay strip
+    and an essay's own head all use the same plate.
+</f:comment>
+<f:argument name="image" type="object" optional="{true}" />
+<f:argument name="focus" type="int" optional="{true}" default="0" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<div class="plate{f:if(condition: class, then: ' {class}')}"{f:if(condition: id, then: ' id="{id -> f:format.htmlspecialchars()}"') -> f:format.raw()}>
+    <f:if condition="{image}"><halftone:atom.picture image="{image}" focus="{focus}" maxWidth="1800" sizes="100vw" priority="{priority}" /></f:if>
+    <f:slot />
+    <f:if condition="{image}"><halftone:atom.credit image="{image}" /></f:if>
+</div>
+</html>

@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    An editor's own "Form" element (form_formframework: templateName Generic, plugin at .20) on
+    upstream's contact grid: the header as the bracketed label in the first column, the form with
+    Quell's EXT:form markup (site settings form.templates.*) and #project= preselection beside it.
+</f:comment>
+<quell:layout.section class="contact" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <div class="intro-c">
+        <f:if condition="{record.header} && {record.header_layout} != 100"><quell:atom.heading level="{record.header_layout}" id="c{record.uid}-h" class="label">{record -> f:render.text(field: 'header')}</quell:atom.heading></f:if>
+        <f:if condition="{record.subheader}"><p class="small c-lead">{record -> f:render.text(field: 'subheader')}</p></f:if>
+    </div>
+    <div class="c-form" data-tpl-topic="project">
+        <f:if condition="{content}">
+            <f:then>{content -> f:format.raw()}</f:then>
+            <f:else><f:cObject typoscriptObjectPath="{record.fullType}.20" data="{record}" table="{record.mainType}" /></f:else>
+        </f:if>
+    </div>
+</quell:layout.section>
+</html>

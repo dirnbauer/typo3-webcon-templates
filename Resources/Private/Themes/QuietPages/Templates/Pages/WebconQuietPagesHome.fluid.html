@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconQuietPagesHome: the front page (the opening slides under the sticky header).</f:comment>
+<f:layout name="QuietPages" />
+<f:section name="Main">
+    <f:render partial="PageTitle" arguments="{content: content, page: page, pageRecord: page.pageRecord}" />
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

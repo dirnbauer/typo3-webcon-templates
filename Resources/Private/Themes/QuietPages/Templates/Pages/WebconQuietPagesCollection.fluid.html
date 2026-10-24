@@ -1,0 +1,40 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Backend layout WebconQuietPagesCollection: a section page (below Sections) or a contributor page
+    (below Contributors), as upstream's category and author pages. The header comes from the page
+    properties: title (h1), abstract (the standfirst), for a contributor also the portrait (media)
+    and the role (subtitle); the number of pieces is counted from the essays (category titled like
+    the section, or author named like the contributor). The main column holds the essays grid
+    (posts "grid" without chosen pages lists exactly those essays).
+</f:comment>
+<f:layout name="QuietPages" />
+<f:section name="Main">
+<f:variable name="record" value="{currentPage.0.record}" />
+<f:variable name="person" value="0" />
+<f:for each="{contributors}" as="candidate"><f:if condition="{candidate.data.uid} == {page.id}"><f:variable name="person" value="1" /></f:if></f:for>
+<f:variable name="count"><quietpages:atom.count articles="{articles}" title="{page.pageRecord.title}" by="{f:if(condition: '{person} == 1', then: 'author', else: 'section')}" /></f:variable>
+<header>
+    <div class="shell pb-14 pt-14 sm:pb-20 sm:pt-20">
+        <quietpages:molecule.breadcrumb items="{breadcrumb}" />
+        <f:if condition="{person} == 1">
+            <f:then>
+                <div class="mt-10 flex flex-col gap-8 sm:flex-row sm:items-center">
+                    <f:for each="{record.media}" as="portrait" iteration="p"><f:if condition="{p.isFirst}"><quietpages:atom.avatar image="{portrait}" size="128" class="size-32 rise shadow-[var(--shadow-card)]" /></f:if></f:for>
+                    <div class="rise rise-1">
+                        <h1 class="serif text-headline font-normal">{page -> f:render.text(field: 'title')}</h1>
+                        <p class="mt-2 text-muted"><f:if condition="{record.subtitle}">{record.subtitle} &middot; </f:if>{count -> f:format.trim()}</p>
+                    </div>
+                </div>
+                <f:if condition="{record.abstract}"><p class="rise rise-2 mt-8 max-w-2xl text-lead text-body">{record.abstract}</p></f:if>
+            </f:then>
+            <f:else>
+                <h1 class="serif rise rise-1 mt-5 max-w-4xl text-headline font-normal">{page -> f:render.text(field: 'title')}</h1>
+                <f:if condition="{record.abstract}"><p class="rise rise-2 mt-5 max-w-2xl text-lead text-body">{record.abstract}</p></f:if>
+                <p class="rise rise-3 mt-6 text-sm text-muted">{count -> f:format.trim()}</p>
+            </f:else>
+        </f:if>
+    </div>
+</header>
+<f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

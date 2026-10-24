@@ -1,0 +1,789 @@
+# Parley — licence manifest (contract §2/§6). Every shipped file has a row; the importer's assets
+# filter fails on an unknown licence, a sha256 mismatch or a denylisted file.
+#
+# agnilem/parley-astro @50a9056 is MIT ("Copyright (c) 2026 Alex Prokhorov"); buyer-docs/LICENSES.txt
+# and the README extend the licence to the design, the artwork, the product screens and the logos
+# (Build/Research/selected-templates.json). Their metadata is stripped, so no AI claim is made here.
+# Contract §2 image rules for Parley:
+# - painterly art, portraits, product screens (Ravenpath, a fictional app) and the five fictional
+#   client wordmarks are kept; screens that show real products (chips, icons, e-mail domains) are
+#   repainted with neutral labels and glyphs (decision replace, files in images/);
+# - the eight real brand icons of the integrations strip never ship: neutral glyphs drawn for this
+#   site replace them (images/int-*.svg, banned by name in Build/Data/banned.json);
+# - the ten uncredited blurred photo covers of the blog are regenerated in the painted style
+#   (image-prompts.json);
+# - the three Lottie animations become static frames of their closing scene, the payoff a visitor
+#   saw last (derived/, rendered with upstream's own lottie-web player: Build/.cache/parley/lottie*,
+#   repainted with Build/.cache/parley/repaint/repaint.mjs; no Lottie runtime ships).
+defaults:
+  author: Alex Prokhorov
+  licence: MIT
+  licenceUrl: https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE
+  origin: agnilem/parley-astro@50a9056
+  aiGenerated: false
+  generator: ''
+  modifications: none (as published)
+assets:
+- source: assets/assets/hero.webp
+  sha256: 4de5f1e0b5cc10acb9943e121fed8bee989fd2c31451031172c895230bd4f0ca
+  kind: content
+  role: hero
+  decision: keep
+  alt: ''
+  description: Painted desert mesas under a pink and apricot sky
+- source: assets/assets/cta-sunset.webp
+  sha256: 4907ad681e03f389f48fd86f096b7a03cb293f385e29b1760e67334bc6745f33
+  kind: content
+  role: cta-sunset
+  decision: keep
+  alt: ''
+  description: Painted sunset over a calm sea
+- source: assets/assets/contact-clouds.webp
+  sha256: a64167b6465687ca3f2534bfc0f4a3e51b008d8bb8e6b3ed00fd3eba8c9c5b24
+  kind: content
+  role: contact-clouds
+  decision: keep
+  alt: ''
+  description: Painted clouds over a glowing sea
+- source: assets/assets/benefit-1.webp
+  sha256: 8931bb9933940e0dc417e10d0de852bca28cc057daab9483e5860ddc414b79df
+  kind: content
+  role: benefit-context
+  decision: keep
+  alt: 'Parley says: I’ve got your context. No need to repeat.'
+- source: assets/assets/parleys-plan.webp
+  sha256: 45390112329d00c533f90de668fb7de2793826de09168dab033ee1ac0afb91bf
+  kind: content
+  role: benefit-plan
+  decision: keep
+  alt: 'Parley’s plan: draft personal notes, send an email to Alex, book a meeting, update the CRM'
+- source: assets/assets/benefit-3.webp
+  sha256: 429586987c2e05c293d5cef9c908c4e12bc02f444532c7b043317a687b68abac
+  kind: content
+  role: benefit-connect
+  decision: replace
+  replacement: images/benefit-3.webp
+  alt: Three connected tools and the note “142 leads synced, just now”
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/benefit-4.webp
+  sha256: 33e14a7599bb8e79243559e94ac4a0308802805df1c9dc700c4fd5d12c383081
+  kind: content
+  role: benefit-learning
+  decision: keep
+  alt: 'Week one: a follow-up drafted for Alex. Week two: “Follow up Alex”, done in one step.'
+- source: assets/assets/mock-0@2x.webp
+  sha256: 3783565da4815089a967b263d7bd4261b2e29e079d63de8d26c75478aa177c82
+  kind: content
+  role: mock-command
+  decision: replace
+  replacement: images/mock-0.webp
+  alt: 'Ravenpath, new task “prep my Monday morning”: four steps with calendar, chat and mail'
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/mock-2@2x.webp
+  sha256: 8f4723583df0f313add7226643f5ec87bbf106ee23e725efa973c228fb12db20
+  kind: content
+  role: mock-steps
+  decision: replace
+  replacement: images/mock-2.webp
+  alt: Ravenpath task “Follow-up cold leads” at step 3 of 5, each step with its status
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/mock-1@2x.webp
+  sha256: 7c71c07108ca69fdffc45e1b775dd8f49681a113ae0abf00604cce4e65203551
+  kind: content
+  role: mock-approval
+  # The screen is the tab panel's only content: replaced by the file itself, so the importer
+  # uses the alt below instead of upstream's alt="" (a decorative panel would read as empty).
+  decision: replace
+  replacement: snapshot/assets/assets/mock-1@2x.webp
+  modifications: none (as published)
+  alt: 'Ravenpath inbox: “Send 12 follow-up emails?” with the drafts waiting for approval'
+- source: assets/assets/mock-3@2x.webp
+  sha256: d63f8052bec03195bf859d989ee965f118933cac860c7f0b00f1693499cdd684
+  kind: content
+  role: mock-profile
+  # The screen is the tab panel's only content: replaced by the file itself, so the importer
+  # uses the alt below instead of upstream's alt="" (a decorative panel would read as empty).
+  decision: replace
+  replacement: snapshot/assets/assets/mock-3@2x.webp
+  modifications: none (as published)
+  alt: 'Ravenpath profiles: a VIP account, the on-call contact, voice, working hours and the last context'
+- source: assets/assets/avatar-james@2x.webp
+  sha256: eefebc2e027be0a59a7ebe7aee7cea78ddceb770902adf980ea1f64031c55996
+  kind: content
+  role: avatar-james
+  decision: keep
+  alt: Portrait of James R.
+- source: assets/assets/avatar-sophie@2x.webp
+  sha256: eee3b7d14cd2f23a3bcfd4e053e88dccb3095c821e8290b35e7a71f4bcd69065
+  kind: content
+  role: avatar-sophie
+  decision: keep
+  alt: Portrait of Sophie K.
+- source: assets/assets/avatar-daniel@2x.webp
+  sha256: 1bc2619974492423df058943f49cec841cbb6f5d5ddc0a67fa64f1e89a287402
+  kind: content
+  role: avatar-daniel
+  decision: keep
+  alt: Portrait of Daniel M.
+- source: assets/assets/avatar-paul.webp
+  sha256: 0505d80fb2549772734b8cbc3fe319c72ddb6aa99ab9ae57c1f4a4ea1981da87
+  kind: content
+  role: avatar-paul
+  decision: keep
+  alt: Portrait of Paul M.
+- source: assets/assets/avatar-james.webp
+  sha256: 0bf8d9f05d30e1b0970a9b46de046a56b3fe9859f738d2acb08c2e5ecf9b55cc
+  kind: content
+  role: avatar-james
+  decision: replace
+  replacement: snapshot/assets/assets/avatar-james@2x.webp
+  modifications: the template’s larger file of the same portrait (avatar-james@2x.webp), so the site ships it once
+  alt: Portrait of James R.
+- source: assets/assets/avatar-sophie.webp
+  sha256: 9fa124b5ab3b657d1886911f7dce6312c78f75d360b851e056977a4289187964
+  kind: content
+  role: avatar-sophie
+  decision: replace
+  replacement: snapshot/assets/assets/avatar-sophie@2x.webp
+  modifications: the template’s larger file of the same portrait (avatar-sophie@2x.webp), so the site ships it once
+  alt: Portrait of Sophie K.
+- source: assets/assets/avatar-emily.webp
+  sha256: 762a69bab0a11bd307a528335260eed5d4bb5377368989deb2f9fe81f9ff0862
+  kind: content
+  role: avatar-emily
+  decision: keep
+  alt: Portrait of Emily C.
+- source: assets/assets/author-ethan.webp
+  sha256: 73bad12c2da94d562096c6d96e2e871f863a49fb4fe2b09c7a1c778650fa6bf7
+  kind: content
+  role: author-ethan
+  decision: keep
+  alt: Portrait of Ethan Caldwell
+- source: assets/assets/author-emily.webp
+  sha256: 950cbf287c769c9e0a3ee31bf1db7f045034d6a315439bd44d6c073c5046a7d5
+  kind: content
+  role: author-emily
+  decision: keep
+  alt: Portrait of Emily Osei
+- source: assets/assets/author-maya.webp
+  sha256: d829448dc9863992d163cd1f6a96d9798c3576a80eb92a6e8b9dcf83fbecf005
+  kind: content
+  role: author-maya
+  decision: keep
+  alt: Portrait of Maya Thornton
+- source: assets/assets/author-avatar-3.webp
+  sha256: bb4555a049ee07b294488d63072ad8ed1c3c7217f14d07072a91d1d178ee79b0
+  kind: content
+  role: approval-queue
+  decision: keep
+  alt: A Ravenpath screen asking for approval before ten follow-up emails go out
+- source: assets/assets/waitlist-avatar-1.webp
+  sha256: d36f97956f80aa489dd90f2cc3f31635b69bd076ecab81d0dd7ef933a7acf9b8
+  kind: content
+  role: waitlist-face-1
+  decision: keep
+  alt: ''
+  description: Portrait of a waitlist member in a white T-shirt
+- source: assets/assets/waitlist-avatar-2.webp
+  sha256: 6b4c498b0372e636b399f9e124e90371bfdb293fc43ef7135b00bec53d5f107c
+  kind: content
+  role: waitlist-face-2
+  decision: keep
+  alt: ''
+  description: Portrait of a waitlist member in a black blazer
+- source: assets/assets/waitlist-avatar-3.webp
+  sha256: 9c0cec500c4e25ee93b63091a3100039ef28275114a8505661b46f4e0fa36d43
+  kind: content
+  role: waitlist-face-3
+  decision: keep
+  alt: ''
+  description: Portrait of a waitlist member in an orange sweater
+- source: assets/assets/waitlist-app.webp
+  sha256: dae8ec6a854e3753f17129932587cff6465d20287d0a6b5c476d543419b9cc75
+  kind: content
+  role: waitlist-app
+  decision: replace
+  replacement: images/waitlist-app.webp
+  alt: 'The Ravenpath app over painted clouds: a deal closed out in five steps'
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/wf-hero.webp
+  sha256: 32dbde58c05b466b457f5b808dc5ec4cab92514dfb6648b670a6cc0236b1abe4
+  kind: content
+  role: wf-screen
+  decision: replace
+  replacement: images/wf-hero.webp
+  alt: Ravenpath, new task “close out the Acme deal”, planned as five steps, over a painted sky
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/wf1-hero.webp
+  sha256: 61306a029704c46c7986d553e3e25205c25d0860567e7454dfa224702a7740a1
+  kind: content
+  role: wf-lead
+  decision: replace
+  replacement: images/wf1-hero.webp
+  alt: 'Lead enrichment: new contact, resolve company, enrich, score against the ICP, write to the CRM, notify the owner'
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/wf2-hero.webp
+  sha256: 3ebe5ae504a6e908ce140638fb0ea62e7b78baa158d008927a4eabc61a269032
+  kind: content
+  role: wf-inbound
+  decision: replace
+  replacement: images/wf2-hero.webp
+  alt: 'Inbound triage: capture, classify intent, apply routing, auto-schedule, with the lead’s own words beside it'
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/wf3-hero.webp
+  sha256: a342da7aaaf8554704f6fea837776e0114e7bb7df0b3557c2db7a818fb0099c4
+  kind: content
+  role: wf-ticket
+  decision: replace
+  replacement: images/wf3-hero.webp
+  alt: 'Ticket triage: capture, classify, create a draft, resolve or escalate, with the drafted reply beside it'
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/wf-describe.webp
+  sha256: a178888a94e94ac178727d62952b03d0ef868125bad49b6f7da47fc064cb50b4
+  kind: content
+  role: wf-describe
+  decision: replace
+  replacement: images/wf-describe.webp
+  alt: 'A chat over a painted sunset: a workflow described in one sentence and drafted by Parley in four steps'
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/wf1-customers.webp
+  sha256: 33b41667357213ef9cee0ad81fc167dfe563a835aa811c0d3ea1e6890dd3752b
+  kind: content
+  role: wf-contacts
+  decision: replace
+  replacement: images/wf1-customers.webp
+  alt: Four new contacts, each with the reason they came in
+  modifications: brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)
+- source: assets/assets/wf2-prompt.webp
+  sha256: 129859cd2f337cf183e6ec60426c00c539520e4355832238673f0a6890da493f
+  kind: content
+  role: wf-rules
+  decision: replace
+  replacement: images/wf2-prompt.webp
+  alt: Routing rules written as a prompt on a dark background
+  modifications: a typo in the label corrected (PROMT USED → PROMPT USED)
+- source: assets/assets/wf3-draft.webp
+  sha256: 6093edd41e3d39a88703948a35d7d3a2e15c0576945b743f862f9cc52b45e21d
+  kind: content
+  role: wf-draft
+  decision: keep
+  alt: A reply drafted from the help center, with the date and the billing lead as placeholders
+- source: assets/assets/logo-cloudplex-type-h.svg
+  sha256: 4d609de6e407d5ea3995cffcfa4e5f6111da0a6be336d77a33eb89460465da1c
+  kind: content
+  role: logo-cloudplex
+  decision: replace
+  replacement: images/logo-cloudplex.svg
+  alt: Cloudplex
+  modifications: mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter
+- source: assets/assets/logo-tytotone-type-h.svg
+  sha256: e1c180da67204286b674db9eb4f6e8832b40fbc6eb600e7a126205801c44fdac
+  kind: content
+  role: logo-tytotone
+  decision: replace
+  replacement: images/logo-tytotone.svg
+  alt: Tytotone
+  modifications: mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter
+- source: assets/assets/logo-bloopglow-type-h.svg
+  sha256: a1cc31302b4e7416f86be642bce33088e86787b9395fd86e2568543d6a9b6d8f
+  kind: content
+  role: logo-bloopglow
+  decision: replace
+  replacement: images/logo-bloopglow.svg
+  alt: Bloopglow
+  modifications: mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter
+- source: assets/assets/logo-zingzap-type-h.svg
+  sha256: 8323d9def9eda6c4d2c8949cd0894ad9ac98b489ab9bacfc52fee3f1769281be
+  kind: content
+  role: logo-zingzap
+  decision: replace
+  replacement: images/logo-zingzap.svg
+  alt: Zingzap
+  modifications: mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter
+- source: assets/assets/logo-junotwig-h.svg
+  sha256: 591871f8ce9a69f8f1a32d7feb02be58e1a816c4fbfc7b7185136b88fedbb201
+  kind: content
+  role: logo-junotwig
+  decision: replace
+  replacement: images/logo-junotwig.svg
+  alt: Junotwig
+  modifications: mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter
+- source: assets/assets/logo-cloudplex-type-d.svg
+  sha256: 5273a5a0d8ca6edd01166a01f05ccf1ed4b140fbe953ec75c7ba147c5e59cd52
+  kind: content
+  role: logo-cloudplex
+  decision: replace
+  replacement: images/logo-cloudplex.svg
+  alt: Cloudplex
+  modifications: mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter
+- source: assets/assets/logo-tytotone-type-d.svg
+  sha256: fa3a40d0394cf46f03b295cc0a7570b6007148755ca4a278c66e54e9c77a33a9
+  kind: content
+  role: logo-tytotone
+  decision: replace
+  replacement: images/logo-tytotone.svg
+  alt: Tytotone
+  modifications: mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter
+- source: assets/assets/logo-zingzap-type-d.svg
+  sha256: 75a353dcc4cce41a9de77d5aed176dbcd871411dda73b910fc60c11e0e0f586b
+  kind: content
+  role: logo-zingzap
+  decision: replace
+  replacement: images/logo-zingzap.svg
+  alt: Zingzap
+  modifications: mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter
+- source: assets/assets/icons/onenote.svg
+  sha256: 7a62a10f58fe5fb77fd9032839f44ea9bf13ff86996c3e7e47f09dba81724a55
+  kind: content
+  role: int-notes
+  decision: replace
+  replacement: images/int-notes.svg
+  alt: Notes
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: drawn for this site (Build/Templates/parley/images/int-*.svg)
+  aiGenerated: false
+  generator: ''
+  modifications: a neutral glyph drawn for this site in place of a real brand’s logo
+- source: assets/assets/icons/notion.svg
+  sha256: 0279e09aa5d2a525715d7c044a1565bf855c5fade8c66e3313db30bc5302ef81
+  kind: content
+  role: int-docs
+  decision: replace
+  replacement: images/int-docs.svg
+  alt: Docs
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: drawn for this site (Build/Templates/parley/images/int-*.svg)
+  aiGenerated: false
+  generator: ''
+  modifications: a neutral glyph drawn for this site in place of a real brand’s logo
+- source: assets/assets/icons/trello.svg
+  sha256: d1eb2df98b0669e6e837e765244065720c3aca27c66b583b720be70f4c7e1ea6
+  kind: content
+  role: int-boards
+  decision: replace
+  replacement: images/int-boards.svg
+  alt: Boards
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: drawn for this site (Build/Templates/parley/images/int-*.svg)
+  aiGenerated: false
+  generator: ''
+  modifications: a neutral glyph drawn for this site in place of a real brand’s logo
+- source: assets/assets/icons/linear.svg
+  sha256: 8723b596469d7276807ee24de9dcdb2590d352a4ba96632596db33f208972fb9
+  kind: content
+  role: int-issues
+  decision: replace
+  replacement: images/int-issues.svg
+  alt: Issues
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: drawn for this site (Build/Templates/parley/images/int-*.svg)
+  aiGenerated: false
+  generator: ''
+  modifications: a neutral glyph drawn for this site in place of a real brand’s logo
+- source: assets/assets/icons/loom.svg
+  sha256: b8659dae10387ab7b3a4cbc00b8fbc5f9989cb60bc34761a491003cf3fedc121
+  kind: content
+  role: int-video
+  decision: replace
+  replacement: images/int-video.svg
+  alt: Video
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: drawn for this site (Build/Templates/parley/images/int-*.svg)
+  aiGenerated: false
+  generator: ''
+  modifications: a neutral glyph drawn for this site in place of a real brand’s logo
+- source: assets/assets/icons/zapier.svg
+  sha256: 8f5f2ac571a695eb64753a6849f6009c09aa27938d27067a51612929b76d3528
+  kind: content
+  role: int-automation
+  decision: replace
+  replacement: images/int-automation.svg
+  alt: Automation
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: drawn for this site (Build/Templates/parley/images/int-*.svg)
+  aiGenerated: false
+  generator: ''
+  modifications: a neutral glyph drawn for this site in place of a real brand’s logo
+- source: assets/assets/icons/gcal.svg
+  sha256: b407db4037a83cf351cb04266944f1aeac18d7bb8e24b78c55e7709969a6ca12
+  kind: content
+  role: int-calendar
+  decision: replace
+  replacement: images/int-calendar.svg
+  alt: Calendar
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: drawn for this site (Build/Templates/parley/images/int-*.svg)
+  aiGenerated: false
+  generator: ''
+  modifications: a neutral glyph drawn for this site in place of a real brand’s logo
+- source: assets/assets/icons/slack.svg
+  sha256: 41b1204456bedbe8e69a75ce4fb5e7b0736f8e2c50dc7e791d7647150b5527e0
+  kind: content
+  role: int-chat
+  decision: replace
+  replacement: images/int-chat.svg
+  alt: Chat
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: drawn for this site (Build/Templates/parley/images/int-*.svg)
+  aiGenerated: false
+  generator: ''
+  modifications: a neutral glyph drawn for this site in place of a real brand’s logo
+- source: assets/assets/post-agent-memory.webp
+  sha256: 951e6faa1a13f7c3babb7e110021e66313d4d0ea658167cdca6cb439007aa340
+  kind: content
+  role: post-agent-memory
+  decision: regenerate
+  replacement: images/post-agent-memory.webp
+  alt: Painted lemon in soft focus against a pale grey wall
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-agent-wrong.webp
+  sha256: cb5fe8a759d02aae5228e40728a82085a886ef3d02ad71f382931360e9ce9a99
+  kind: content
+  role: post-agent-wrong
+  decision: regenerate
+  replacement: images/post-agent-wrong.webp
+  alt: Painted folds of dark brown silk
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-agentic-shift.webp
+  sha256: a7d7759e8b97d7a859a91992739e5c3556a8ad54d25803b28227e68f22f3bff4
+  kind: content
+  role: post-agentic-shift
+  decision: regenerate
+  replacement: images/post-agentic-shift.webp
+  alt: Painted lavender stems against a soft green blur
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-customer-requests.webp
+  sha256: 3b91d8cc2987201523604ff19cbad9cabf2f004975616a972a0b0afefb36263e
+  kind: content
+  role: post-customer-requests
+  decision: regenerate
+  replacement: images/post-customer-requests.webp
+  alt: Painted meadow of yellow wildflowers with a deer resting in the grass
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-escalation.webp
+  sha256: 20da6972cba85f4b7efe6abae60ae34e63c32e2365d9e35bd3448374f66103f6
+  kind: content
+  role: post-escalation
+  decision: regenerate
+  replacement: images/post-escalation.webp
+  alt: Painted monstera leaves against a pale grey wall
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-minimal-agent.webp
+  sha256: 86fda879a56a2dc4225ea6e8d529648bb1f6c97644b7f00afd62bfd3debb15b1
+  kind: content
+  role: post-minimal-agent
+  decision: regenerate
+  replacement: images/post-minimal-agent.webp
+  alt: Painted red autumn leaves against a clear blue sky
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-onboarding.webp
+  sha256: 77c357f62212ee04c52b012f0eae84d051a167f98f36b48e293afbe32caa8567
+  kind: content
+  role: post-onboarding
+  decision: regenerate
+  replacement: images/post-onboarding.webp
+  alt: Painted plum and apricot on a pale grey table
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-parley-2.webp
+  sha256: 3b5be5b7655c5ceab15b7b03c603ae33ae784ef2fc3e2d386350ac2725043ed1
+  kind: content
+  role: post-parley-2
+  decision: regenerate
+  replacement: images/post-parley-2.webp
+  alt: Painted seashell on smooth beige sand
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-routing-layer.webp
+  sha256: 7021da2618cd37e15ee1adecea22932255e24e90de6de395b76a8d4fc3dcce83
+  kind: content
+  role: post-routing-layer
+  decision: regenerate
+  replacement: images/post-routing-layer.webp
+  alt: Painted cream-white cloud seen up close
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: assets/assets/post-smaller-models.webp
+  sha256: c387eeab6b991fea6936f59bcc2689ee843ad8fcf8066401eef9b5243a9141a4
+  kind: content
+  role: post-smaller-models
+  decision: regenerate
+  replacement: images/post-smaller-models.webp
+  alt: Painted white daisy against a clear blue sky
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+- source: derived/hiw-connect.webp
+  sha256: f2c45db28abb6992c7176bccb5561241c7f76a03d2559b045ede7cf3ba4dcea8
+  kind: content
+  role: hiw-connect
+  decision: keep
+  alt: 'The Ravenpath integrations screen just after mail was connected: the confirmation, the mail card switched to Disconnect, four tools connected'
+  origin: agnilem/parley-astro@50a9056 public/assets/hiw-1.json
+  modifications: the closing scene of the template’s integrations animation as a still picture; the three real brand cards and the brand name in the confirmation repainted with neutral ones
+- source: derived/hiw-brief.webp
+  sha256: 21d81a443568e652f78e1bbeae9b997dd9b760a6448df81bf9cc9638cd89eb29
+  kind: content
+  role: hiw-brief
+  decision: keep
+  alt: 'The Ravenpath profile screen: a brief, the accounts Parley knows and the preferences it keeps'
+  origin: agnilem/parley-astro@50a9056 public/assets/hiw-2.json
+  modifications: the closing scene of the template’s profile animation as a still picture
+- source: derived/hiw-delegate.webp
+  sha256: fd5d748f9f39ce2e4d887c5c61aab6fcb5511bfafcf8ffda50006790fc58c9c5
+  kind: content
+  role: hiw-delegate
+  decision: keep
+  alt: 'A Ravenpath task closing out a deal: five steps done, each with its time'
+  origin: agnilem/parley-astro@50a9056 public/assets/hiw-3.json
+  modifications: the closing scene of the template’s task animation as a still picture; the e-mail address in step four repainted with an example.com one
+- source: assets/assets/parley-logo.webp
+  sha256: 93f92a0b3ef46ab242502196d3151247f6bbf36be43fec9742613f1fd86dfbd4
+  kind: chrome
+  role: parley-logo
+  decision: keep
+  alt: ''
+- source: assets/assets/watermark.webp
+  sha256: 9cd6fac5715b42f44f86571f36f93a404f275e52e042ea9b7f56b281304347ab
+  kind: chrome
+  role: watermark
+  decision: keep
+  alt: ''
+- source: assets/assets/404-mosaic.webp
+  sha256: 9c3522e5cbb10625cf1c4ad4371f98dda02b3853fd29b9001c61697192dfd358
+  kind: content
+  role: 404-mosaic
+  decision: replace
+  replacement: derived/404-mosaic.webp
+  modifications: scaled to 1600 px wide
+  alt: ''
+  description: Faint rings and squares behind the page-not-found message
+- source: assets/assets/footer-mosaic.webp
+  sha256: 67523232a799fe985aa8bf8bfa7fb4035801ef41bc4f9be4367162f9579c668c
+  kind: chrome
+  role: footer-mosaic
+  decision: keep
+  alt: ''
+- source: assets/assets/canyon.webp
+  sha256: cb4e18f9c36060ad3b58a9a42fdb7f9306e359c091aff18b54537b02e35a010f
+  kind: chrome
+  role: canyon
+  decision: keep
+  alt: ''
+- source: assets/assets/pro-cloud.webp
+  sha256: a8457b111a30d9a63d4524794632a381f3da1de97c5e77a00c222a7f460a56b4
+  kind: chrome
+  role: pro-cloud
+  decision: keep
+  alt: ''
+- source: assets/assets/tcard-cloud.webp
+  sha256: 8c42c32b7c31c3056601571fc2a3921441dbc682a2b319d452360295a2364a65
+  kind: chrome
+  role: tcard-cloud
+  decision: keep
+  alt: ''
+- source: assets/_astro/dm-sans-latin-ext-opsz-italic.DNX9AbKj.woff2
+  sha256: b72f7226650dcbc66e1e6ccdc9e53dc8c66107357eeac2d2a4ca18942c42f360
+  kind: font
+  role: dm-sans-latin-ext-opsz-italic
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: The DM Sans Project Authors
+  origin: '@fontsource-variable/dm-sans'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: assets/_astro/dm-sans-latin-ext-opsz-normal.oos9povj.woff2
+  sha256: 5d18d31d23ada61ebee1d589b11d5da30db9e158f589d5e35221ba2b1a45de54
+  kind: font
+  role: dm-sans-latin-ext-opsz-normal
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: The DM Sans Project Authors
+  origin: '@fontsource-variable/dm-sans'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: assets/_astro/dm-sans-latin-opsz-italic.C8i6y2Ft.woff2
+  sha256: d5c53a50536536971ea27318a590dbf723a190dd2f608e7a92929a021cc0ebaa
+  kind: font
+  role: dm-sans-latin-opsz-italic
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: The DM Sans Project Authors
+  origin: '@fontsource-variable/dm-sans'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: assets/_astro/dm-sans-latin-opsz-normal.Bf69Tn_J.woff2
+  sha256: ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890
+  kind: font
+  role: dm-sans-latin-opsz-normal
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: The DM Sans Project Authors
+  origin: '@fontsource-variable/dm-sans'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: assets/_astro/geist-cyrillic-ext-wght-normal.DjL33-gN.woff2
+  sha256: 2317fa4bb293c9c0b110e18315d529235c47a0ddd3338cea3d8c7955e927899e
+  kind: font
+  role: geist-cyrillic-ext-wght-normal
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: Vercel / basement.studio
+  origin: '@fontsource-variable/geist'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: assets/_astro/geist-cyrillic-wght-normal.BEAKL7Jp.woff2
+  sha256: 6894439694946a589d157ece003086960a6a4013d74a813dab7602efdb3d8c09
+  kind: font
+  role: geist-cyrillic-wght-normal
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: Vercel / basement.studio
+  origin: '@fontsource-variable/geist'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: assets/_astro/geist-latin-ext-wght-normal.DC-KSUi6.woff2
+  sha256: 824f485b5d26e2f2da3c2b236132ece1bc8e4e43373452950bb0e40548b4313f
+  kind: font
+  role: geist-latin-ext-wght-normal
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: Vercel / basement.studio
+  origin: '@fontsource-variable/geist'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: assets/_astro/geist-latin-wght-normal.BgDaEnEv.woff2
+  sha256: 19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1
+  kind: font
+  role: geist-latin-wght-normal
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: Vercel / basement.studio
+  origin: '@fontsource-variable/geist'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: assets/_astro/geist-vietnamese-wght-normal.6IgcOCM7.woff2
+  sha256: 8fa40e5d248247735eb97a0bd593b8852440430600d6ba01364c31fe0abc1fe1
+  kind: font
+  role: geist-vietnamese-wght-normal
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: Vercel / basement.studio
+  origin: '@fontsource-variable/geist'
+  aiGenerated: false
+  generator: ''
+  modifications: none (woff2 as published)
+- source: licences/npm/@fontsource-variable/dm-sans/LICENSE
+  sha256: 6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7
+  kind: licence
+  role: ofl-dm-sans
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: The DM Sans Project Authors
+  origin: '@fontsource-variable/dm-sans'
+  aiGenerated: false
+  generator: ''
+  modifications: none
+  target: Resources/Public/Themes/Parley/Fonts/OFL-DMSans.txt
+- source: licences/npm/@fontsource-variable/geist/LICENSE
+  sha256: 71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f
+  kind: licence
+  role: ofl-geist
+  decision: keep
+  licence: OFL-1.1
+  licenceUrl: https://openfontlicense.org
+  author: Vercel / basement.studio
+  origin: '@fontsource-variable/geist'
+  aiGenerated: false
+  generator: ''
+  modifications: none
+  target: Resources/Public/Themes/Parley/Fonts/OFL-Geist.txt

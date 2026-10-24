@@ -1,0 +1,9 @@
+<f:comment>
+    The Parley wordmark (upstream parley-logo.webp, theme chrome). class picks the context
+    (nav__brand img / footer__logo / wl__brand img); alt is the brand name, or "" inside a link
+    that has its own label.
+</f:comment>
+<f:argument name="name" type="string" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
+<img src="{f:uri.resource(path: 'EXT:webcon_templates/Resources/Public/Themes/Parley/Images/parley-logo.webp')}" alt="{f:if(condition: decorative, else: name)}"{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"') -> f:format.raw()} width="78" height="26">

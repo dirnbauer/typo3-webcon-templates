@@ -1,0 +1,32 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    "Keep reading" under an essay: three other essays, never the Previous or Next one linked just
+    above (older, newer: their page uids). Ranked: the same section first, then essays sharing two
+    or more tags, then one tag, then the rest. Within a rank the list starts after the current essay
+    in the articles menu (newest first) and wraps around, so each essay recommends different
+    neighbours and every essay is recommended somewhere. current is the essay's page uid, section
+    its section title.
+</f:comment>
+<f:argument name="articles" type="array" />
+<f:argument name="sections" type="array" optional="{true}" default="{}" />
+<f:argument name="contributors" type="array" optional="{true}" default="{}" />
+<f:argument name="current" type="int" />
+<f:argument name="section" type="string" optional="{true}" default="" />
+<f:argument name="older" type="mixed" optional="{true}" default="0" />
+<f:argument name="newer" type="mixed" optional="{true}" default="0" />
+<f:variable name="at" value="0" />
+<f:variable name="mine" value="{}" />
+<f:for each="{articles}" as="entry" iteration="i"><f:if condition="{entry.data.uid} == {current}"><f:variable name="at" value="{i.index}" /><f:variable name="mine" value="{entry.record.categories}" /></f:if></f:for>
+<f:comment>"rank:uid," for every candidate, in rotation order (after the current essay, then from the top).</f:comment>
+<f:variable name="tokens"><f:for each="{articles}" as="entry" iteration="i"><f:if condition="{i.index} > {at}"><f:render section="Token" arguments="{entry: entry, sections: sections, section: section, mine: mine, older: older, newer: newer}" /></f:if></f:for><f:for each="{articles}" as="entry" iteration="i"><f:if condition="{i.index} < {at}"><f:render section="Token" arguments="{entry: entry, sections: sections, section: section, mine: mine, older: older, newer: newer}" /></f:if></f:for></f:variable>
+<f:variable name="shown" value="0" />
+<f:variable name="cards"><f:for each="{0: 1, 1: 2, 2: 3, 3: 4}" as="rank"><f:for each="{tokens -> f:split(separator: ',')}" as="token"><f:variable name="part" value="{token -> f:format.trim() -> f:split(separator: ':')}" /><f:if condition="{part.0} == {rank} && {shown} < 3"><f:for each="{articles}" as="entry"><f:if condition="{entry.data.uid} == {part.1}"><f:variable name="shown" value="{shown + 1}" /><quietpages:molecule.postCard entry="{entry}" sections="{sections}" contributors="{contributors}" level="3" /></f:if></f:for></f:if></f:for></f:for></f:variable>
+<f:if condition="{shown} > 0">
+    <section class="shell mt-28 sm:mt-36" aria-labelledby="related-title">
+        <h2 id="related-title" class="serif text-section font-normal">{f:translate(key: 'article.keepReading', domain: 'webcon_templates.themes.quiet_pages')}</h2>
+        <div class="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">{cards -> f:format.raw()}</div>
+    </section>
+</f:if>
+
+<f:section name="Token"><f:if condition="{entry.data.uid} != {older} && {entry.data.uid} != {newer}"><f:variable name="entrySection"><quietpages:molecule.sectionLink record="{entry.record}" sections="{sections}" as="title" /></f:variable><f:variable name="shared" value="0" /><f:for each="{entry.record.categories}" as="a"><f:for each="{mine}" as="b"><f:if condition="{a.uid} == {b.uid}"><f:variable name="shared" value="{shared + 1}" /></f:if></f:for></f:for><f:variable name="rank" value="4" /><f:if condition="{shared} == 1"><f:variable name="rank" value="3" /></f:if><f:if condition="{shared} > 1"><f:variable name="rank" value="2" /></f:if><f:if condition="{section} && {entrySection -> f:format.trim()} == {section}"><f:variable name="rank" value="1" /></f:if>{rank}:{entry.data.uid},</f:if></f:section>
+</html>

@@ -1,0 +1,21 @@
+<f:comment>
+    Section wrapper of every Fernlow skin: upstream's sections are "sheets" with rounded top corners
+    that slide over the one before (section.sheet). class is the section's own class list ("about
+    sheet", "help sheet" …), which also gives it its designed colour; tone is the element's
+    frame_class and switches that colour: tone-muted → sun, tone-inverse → fern, tone-accent →
+    berry (default = the section's own colour).
+    anchor is upstream's section id (#book, #faq, #reviews …), so upstream deep links and the
+    header's in-page links keep working; TYPO3's own content anchor (id = c<uid>) then sits on an
+    empty marker inside. Without an anchor the section's id is id. attributes adds data-* (keys
+    written by templates, values escaped). Every attribute value is escaped (a component is
+    public API).
+</f:comment>
+<f:argument name="class" type="string" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="anchor" type="string" optional="{true}" default="" />
+<f:argument name="labelledby" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+<f:variable name="toneClass"><f:switch expression="{tone}"><f:case value="tone-muted"> t-sun</f:case><f:case value="tone-inverse"> t-fern</f:case><f:case value="tone-accent"> t-berry</f:case><f:defaultCase></f:defaultCase></f:switch></f:variable>
+<f:variable name="sectionId" value="{f:if(condition: anchor, then: anchor, else: id)}" />
+<section class="{class}{toneClass}"{f:if(condition: sectionId, then: ' id="{sectionId -> f:format.htmlspecialchars()}"') -> f:format.raw()}{f:if(condition: labelledby, then: ' aria-labelledby="{labelledby -> f:format.htmlspecialchars()}"') -> f:format.raw()}<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>><f:if condition="{anchor} && {id}"><span class="tpl-anchor" id="{id}"></span></f:if><f:slot /></section>

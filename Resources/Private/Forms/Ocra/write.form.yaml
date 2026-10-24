@@ -1,0 +1,93 @@
+# Ocra's "Write to us" form (upstream: the Formgong form on the dark card in article.row#write):
+# floating labels that rise when a field is focused or filled (CSS only: placeholder " " and
+# :placeholder-shown; theme Field partial, ocraStyle float). Honeypot on, one Confirmation
+# finisher, nothing mailed or stored.
+identifier: ocraWrite
+label: 'Ocra: write to us'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: Send
+  ocraVariant: fgk-float
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thanks, {name}.|We will answer within a working day.|Write again'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: note
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: Name
+        properties:
+          ocraStyle: float
+          fluidAdditionalAttributes:
+            autocomplete: name
+            placeholder: ' '
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: Email
+        properties:
+          ocraStyle: float
+          fluidAdditionalAttributes:
+            autocomplete: email
+            placeholder: ' '
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: message
+        type: Textarea
+        label: Message
+        properties:
+          ocraStyle: float
+          fluidAdditionalAttributes:
+            placeholder: ' '
+            required: required
+            maxlength: 1500
+            rows: 2
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 1500
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          ocraStyle: sr
+          text: 'Demo form: nothing you enter here is sent or stored.'

@@ -1,0 +1,33 @@
+# Brand defaults of the fictional practice (contract §2: fictional names, a 555-01xx drama-range
+# phone number, @example.com, an invented street and town — all from the upstream template).
+# Editors may change them in the site settings; content text lives in the database.
+webconTemplates:
+  theme:
+    name: Fernlow
+    slug: fernlow
+  # boot.js modules (Documentation/Developer/JavaScript.md): menu dialog, review arrows and
+  # counter, #topic= form preselection, Fernlow/pick (the services photo follows the row you
+  # point at) and Fernlow/motion, which loads the motion parts on demand (reveal on scroll and
+  # the drawn underlines, Fernlow/stack: the step cards that lift off one by one; Architecture.md
+  # §10, motion decision).
+  jsModules: 'menu slider topic Fernlow/pick Fernlow/motion'
+  brand:
+    name: 'Fernlow Therapy'
+    tagline: 'Counselling and psychotherapy'
+    description: 'Counselling and psychotherapy for adults and couples, in Wrenfield and online.'
+    email: hello@example.com
+    phone: '(503) 555-0147'
+    address: "Linden Yard, 18 Alder Street\nWrenfield\nStep-free entrance"
+    hours: "Sessions Mon–Fri 8:00–20:00\nSaturday 9:00–14:00\nPhone Mon–Fri 9:00–17:00"
+  navigation:
+    # Spare uids of the Fernlow block (Resources/Private/Data/Sites/fernlow.json):
+    # 7033 Book a free intro call, 7034 What we help with, 7035 How it works, 7036 Team,
+    # 7037 Fees, 7038 Image credits.
+    ctaPage: 7033
+    footerPages: '7034,7035,7036,7037,7033,7038'
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Fernlow/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Fernlow/Form/Partials/'
+  translation:
+    translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf'

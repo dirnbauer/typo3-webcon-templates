@@ -1,0 +1,29 @@
+<html xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra's header (upstream header.top): the logo, the page menu as quiet pills and the ink "Order"
+    pill, then the meta row (studio line and tagline left, the firing note right) above a hairline.
+    Upstream hides the page links on phones and keeps only Order; there the "Menu" pill opens the
+    dialog of Organism/SiteMenu (shared JS module "menu"; invoker commands without JS).
+    orderLink is the in-page #order when the page has the order form, else the shop page's. The
+    entry whose section the visitor is in (a shelf below Shop, a class below Workshops) is drawn
+    like the current page (class is-active; aria-current stays on the page itself).
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="orderLink" type="string" optional="{true}" default="" />
+<header class="top">
+    <div class="bar">
+        <ocra:atom.logo href="{homeLink}" name="{brand.name}" label="{f:translate(key: 'header.home', domain: 'webcon_templates.themes.ocra')}" />
+        <nav class="nav" aria-label="{f:translate(key: 'header.navigation', domain: 'webcon_templates.themes.ocra')}">
+            <f:for each="{menu}" as="item"><f:if condition="{item.current}"><f:then><a href="{item.link}" aria-current="page">{item.title}</a></f:then><f:else if="{item.active}"><a href="{item.link}" class="is-active">{item.title}</a></f:else><f:else><a href="{item.link}">{item.title}</a></f:else></f:if></f:for>
+            <f:if condition="{menu}"><button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="dialog" data-tpl-menu-open="menu" commandfor="menu" command="show-modal">{f:translate(key: 'menu.toggle', domain: 'webcon_templates.themes.ocra')}</button></f:if>
+            <f:if condition="{orderLink}"><a class="order" href="{orderLink}">{f:translate(key: 'header.order', domain: 'webcon_templates.themes.ocra')}</a></f:if>
+        </nav>
+    </div>
+    <div class="meta">
+        <p>{f:translate(key: 'header.studio', domain: 'webcon_templates.themes.ocra', arguments: {siteName: brand.name})}<f:if condition="{brand.tagline}"><br><span>{brand.tagline}</span></f:if></p>
+        <p class="r">{f:translate(key: 'header.firing', domain: 'webcon_templates.themes.ocra')}<br><span>{f:translate(key: 'header.firingWhen', domain: 'webcon_templates.themes.ocra')}</span></p>
+    </div>
+</header>
+</html>

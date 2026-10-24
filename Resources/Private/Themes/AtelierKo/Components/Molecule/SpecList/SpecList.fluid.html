@@ -1,0 +1,15 @@
+<f:comment>
+    Upstream's mono specification table (product spec, feature piece, enquiry details): a dl with a
+    top hairline and one row per fact — muted label left, value right. A fact with a link (mailto:,
+    a page) wraps its value; line breaks in a value stay. class = upstream's spacing (mt-9 / mt-10).
+</f:comment>
+<f:argument name="facts" type="iterable" />
+<f:argument name="class" type="string" optional="{true}" default="mt-9" />
+<dl class="mono {class} border-t border-line text-[0.8125rem]">
+    <f:for each="{facts}" as="fact">
+        <div class="flex justify-between gap-6 border-b border-line py-3">
+            <dt class="text-muted">{fact -> f:render.text(field: 'label')}</dt>
+            <dd class="text-right"><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}" class="link">{fact -> f:render.text(field: 'value')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'value')}</f:else></f:if></dd>
+        </div>
+    </f:for>
+</dl>

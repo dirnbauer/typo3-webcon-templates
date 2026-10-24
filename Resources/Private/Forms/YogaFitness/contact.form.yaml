@@ -1,0 +1,127 @@
+# Yoga Fitness "Send Us a Message" form (upstream: the demo contact form of /contact,
+# src/components/ContactForm.astro), rebuilt as an EXT:form definition per
+# Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; the markup comes from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/YogaFitness/Form/), the class names below are upstream's
+#     (.field, .field--full), so the template CSS styles the form as it is
+#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - the topic options keep upstream's wording, so /contact#topic=Private%20sessions (coach and
+#     membership links, shared JS module "topic"; a fragment, so no cHash) preselects the option
+identifier: yogaFitnessContact
+label: 'Send Us a Message'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Send Message'
+  # Theme option (Form/Templates/Form.fluid.html): the white card with the serif title and the
+  # required-fields note; the newsletter definition uses the inline "subscribe" row instead.
+  formLayout: card
+  formNote: 'We reply within one working day.'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thanks, {name}! This is a demo form and is not connected to a service, so your message was not sent or stored. A real studio would reply within one working day.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/YogaFitness/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: message-page
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: 'Name'
+        properties:
+          containerClassAttribute: field
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: 'Email'
+        properties:
+          containerClassAttribute: field
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: phone
+        type: Telephone
+        label: 'Phone'
+        properties:
+          containerClassAttribute: field
+          elementDescription: ''
+          fluidAdditionalAttributes:
+            autocomplete: tel
+            maxlength: 40
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 40
+      -
+        identifier: topic
+        type: SingleSelect
+        label: 'I''m asking about'
+        defaultValue: 'A free trial class'
+        properties:
+          containerClassAttribute: field
+          options:
+            'A free trial class': 'A free trial class'
+            Memberships: Memberships
+            'Private sessions': 'Private sessions'
+            'Retreats & workshops': 'Retreats & workshops'
+            'Something else': 'Something else'
+      -
+        identifier: message
+        type: Textarea
+        label: 'Message'
+        properties:
+          containerClassAttribute: 'field field--full'
+          fluidAdditionalAttributes:
+            rows: 6
+            required: required
+            maxlength: 3000
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 3000
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: 'field field--full form-demo'
+          text: 'This is a demo studio: nothing you send here is stored or passed on.'

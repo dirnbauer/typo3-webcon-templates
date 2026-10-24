@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "statement" archetype, variant 12 bento (upstream section.split): the sand box
+    with the large sentence (lead) and the figures (facts: value = figure, label = words), beside
+    the orange panel with three citrus slices that turn as the page scrolls (theme module
+    Ocra/motion). With an image the panel shows the photo instead. The header names the section
+    (upstream: aria-label "About the studio"); shown, it is a visually hidden h2. Three figures of
+    which one is longer than five characters ("1240 °C") are marked facts--long: on phones they
+    become rows instead of three narrow columns.
+</f:comment>
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<ocra:layout.section class="split" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}" label="{f:if(condition: shown, else: '{data.header -> tpl:format.plain()}')}">
+    <div class="words" data-tpl-reveal>
+        <f:if condition="{shown}"><ocra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="sr" /></f:if>
+        <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.webcon_facts}">
+            <f:variable name="longFacts" value="0" />
+            <f:if condition="{data.webcon_facts -> f:count()} != 4"><f:for each="{data.webcon_facts}" as="fact"><f:if condition="{fact.value -> f:length()} > 5"><f:variable name="longFacts" value="1" /></f:if></f:for></f:if>
+            <ocra:molecule.facts facts="{data.webcon_facts}" class="{f:if(condition: longFacts, then: 'facts--long')}" />
+        </f:if>
+    </div>
+    <f:variable name="photo" value="" />
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="photo" value="{file}" /></f:if></f:for>
+    <f:if condition="{photo}">
+        <f:then><div class="orange-art has-photo" data-tpl-reveal><ocra:atom.picture image="{photo}" maxWidth="1600" sizes="(min-width: 1001px) 48vw, 96vw" /></div></f:then>
+        <f:else><div class="orange-art" aria-hidden="true" data-tpl-reveal><ocra:atom.slice class="s1" /><ocra:atom.slice class="s2" /><ocra:atom.slice class="s3" /></div></f:else>
+    </f:if>
+</ocra:layout.section>
+</html>

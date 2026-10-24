@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "testimonials" archetype, variant 13 pullquote (upstream section.quote#notes):
+    each item's text as a large quotation (the curly quotes are part of the text, as upstream
+    writes it) and its source as a bracketed label, "[title, accent]". The header names the
+    section for screen readers (a visually hidden h2; 100 = aria-label only). The section keeps
+    upstream's anchor #notes (one quote section per page).
+</f:comment>
+<f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<quell:layout.section class="quote" tone="{data.frame_class}" id="c{data.uid}" anchor="notes" labelledby="{f:if(condition: visible, then: 'c{data.uid}-h')}" label="{data.header}">
+    <f:if condition="{visible}"><quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="sr">{data -> f:render.text(field: 'header')}</quell:atom.heading></f:if>
+    <f:for each="{data.webcon_items}" as="quote">
+        <figure class="q">
+            <blockquote><p class="big" data-tpl-reveal data-tpl-lines>{quote -> f:render.text(field: 'text')}</p></blockquote>
+            <f:if condition="{quote.title} || {quote.accent}"><figcaption class="label">[<f:if condition="{quote.title}">{quote -> f:render.text(field: 'title')}</f:if><f:if condition="{quote.title} && {quote.accent}">, </f:if><f:if condition="{quote.accent}">{quote -> f:render.text(field: 'accent')}</f:if>]</figcaption></f:if>
+        </figure>
+    </f:for>
+</quell:layout.section>
+</html>

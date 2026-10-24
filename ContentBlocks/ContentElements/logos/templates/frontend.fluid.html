@@ -6,10 +6,11 @@
     and branch on {data.layout} (variant ints: Build/Data/archetypes.json).
 </f:comment>
 <section id="c{data.uid}" class="tpl-ce tpl-ce--logos" data-tpl-ce="logos" data-tpl-variant="{data.layout}" data-tpl-tone="{data.frame_class}">
-    <f:if condition="({data.header} && {data.header_layout} != 100) || {data.eyebrow}">
+    <f:if condition="({data.header} && {data.header_layout} != 100) || {data.eyebrow} || {data.lead}">
     <header class="tpl-ce__head">
         <f:if condition="{data.eyebrow}"><p class="tpl-ce__eyebrow">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
         <f:render section="Headline" arguments="{data: data}"/>
+        <f:if condition="{data.lead}"><p class="tpl-ce__lead">{data -> f:render.text(field: 'lead')}</p></f:if>
     </header>
     </f:if>
     <f:if condition="{data.webcon_items}">

@@ -1,0 +1,20 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "testimonials" archetype, variant 11 slider (upstream section#stories):
+    the section head (| = line break: "Real People, / Real Change"), then the member stories
+    (items: quote, name, role or context, portrait) as a carousel region. The theme module
+    YogaFitness/stories shows one story at a time with upstream's fade and arrows and announces
+    the change; without JavaScript all stories stand one below the other.
+</f:comment>
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:variable name="total" value="{data.webcon_items -> f:count()}" />
+<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="stories" labelledby="c{data.uid}-h">
+    <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h" />
+    <div class="stories" role="region" aria-roledescription="{f:translate(key: 'stories.carousel', domain: domain)}" aria-label="{f:translate(key: 'stories.region', domain: domain)}" data-tpl-stories>
+        <f:for each="{data.webcon_items}" as="item" iteration="i">
+            <yogafitness:molecule.story item="{item}" index="{i.cycle}" total="{total}" slide="{f:translate(key: 'stories.slide', domain: domain)}" label="{f:translate(key: 'stories.slideLabel', domain: domain, arguments: {current: i.cycle, total: total, name: item.title})}" />
+        </f:for>
+        <p class="sr-only" aria-live="polite" data-tpl-stories-status></p>
+    </div>
+</yogafitness:layout.section>
+</html>

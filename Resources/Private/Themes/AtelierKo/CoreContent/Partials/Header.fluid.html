@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Header of a core element: the rule, then an h1 in the page-head size (header_layout 1) or upstream's type-h2; the subheader as the muted lead.</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <div class="rule" data-tpl-reveal="line"></div>
+    <atelierko:molecule.headline record="{record}" id="c{record.uid}-h" level="{record.header_layout}" class="{f:if(condition: '{record.header_layout} == 1', then: 'type-h1 max-w-[12ch]', else: 'type-h2 max-w-[16ch]')} mt-8" reveal="{true}" />
+    <f:if condition="{record.subheader}"><p class="type-lead mt-6 max-w-[52ch]" data-tpl-reveal>{record -> f:render.text(field: 'subheader')}</p></f:if>
+</f:if>
+</html>

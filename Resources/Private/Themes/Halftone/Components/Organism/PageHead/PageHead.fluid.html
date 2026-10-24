@@ -1,0 +1,23 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The standing head of a back-of-book page (upstream PageHead.astro): label box, display title,
+    one line of standing text and the folio that counts what is below. The colophon and the 404
+    open this way. The title comes as the "heading" slot, "after" takes a way on (links). kicker,
+    lede and folio say whether those parts exist and carry their text; with editable the slots of the
+    same names print instead (the hero skin fills them with f:render.text, so the Visual Editor edits
+    them in place).
+</f:comment>
+<f:argument name="kicker" type="string" optional="{true}" default="" />
+<f:argument name="lede" type="string" optional="{true}" default="" />
+<f:argument name="folio" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="editable" type="bool" optional="{true}" default="{false}" />
+<div class="max-w-content">
+    <f:if condition="{kicker}"><span class="kicker"><f:if condition="{editable}"><f:then><f:slot name="kicker" /></f:then><f:else>{kicker}</f:else></f:if></span></f:if>
+    <halftone:atom.heading level="{level}" id="{id}" class="font-ui{f:if(condition: kicker, then: ' mt-3')} text-[clamp(2.25rem,6vw,4rem)] leading-[0.9] font-extrabold tracking-[-0.035em] uppercase"><f:slot name="heading" /></halftone:atom.heading>
+    <f:if condition="{lede}"><p class="mt-5 text-[1.125rem] leading-relaxed sm:text-[1.25rem]"><f:if condition="{editable}"><f:then><f:slot name="lede" /></f:then><f:else>{lede}</f:else></f:if></p></f:if>
+    <f:if condition="{folio}"><p class="text-muted mt-6 font-mono text-[0.6875rem] uppercase"><f:if condition="{editable}"><f:then><f:slot name="folio" /></f:then><f:else>{folio}</f:else></f:if></p></f:if>
+    <f:slot name="after" />
+</div>
+</html>

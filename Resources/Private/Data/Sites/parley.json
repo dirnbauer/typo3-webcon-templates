@@ -1,0 +1,3324 @@
+{
+  "slug": "parley",
+  "theme": "Parley",
+  "set": "webconsulting/webcon-templates-parley",
+  "rootUid": 7050,
+  "locale": "en-US",
+  "websiteTitle": "Parley",
+  "pages": [
+    {
+      "key": "home",
+      "title": "The AI agent that works with you",
+      "slug": "/",
+      "backendLayout": "WebconParleyHome",
+      "backendLayoutNextLevel": "WebconParleyPage",
+      "navTitle": "Home",
+      "description": "Parley is the AI agent that works with you: it handles email, scheduling, research and multi-step workflows, so you can focus on the work only you can do.",
+      "content": [
+        {
+          "key": "hero",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "layout": 15,
+          "header_layout": 1,
+          "fields": {
+            "header": "The AI agent that works *with you*, not just for you",
+            "lead": "Parley thinks, plans, and acts alongside you — handling emails, scheduling, research, and complex workflows so you can focus on the work only you can do.",
+            "cta_label": "Get started free",
+            "cta_link": "{{page:home}}#pricing"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hero-4de5f1e0.webp",
+                "alt": "",
+                "description": "Painted desert mesas under a pink and apricot sky"
+              }
+            ]
+          }
+        },
+        {
+          "key": "logos",
+          "ctype": "webcon_templates_logos",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 100,
+          "fields": {
+            "eyebrow": "Trusted by 200+ businesses"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Cloudplex"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-cloudplex-ee370d0a.svg",
+                      "alt": "Cloudplex"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Tytotone"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-tytotone-86d5b795.svg",
+                      "alt": "Tytotone"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Bloopglow"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-bloopglow-188656d5.svg",
+                      "alt": "Bloopglow"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Zingzap"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-zingzap-ee0d7550.svg",
+                      "alt": "Zingzap"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Junotwig"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-junotwig-85b4ba2f.svg",
+                      "alt": "Junotwig"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "why",
+          "ctype": "webcon_templates_cards",
+          "colPos": 0,
+          "layout": 13,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Why Parley",
+            "header": "A real partner,|not a chatbot in disguise",
+            "lead": "Most AI tools answer questions. Parley takes initiative — anticipating needs, executing tasks, and growing smarter with every interaction."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "kicker": "01.",
+                  "title": "Always context-aware",
+                  "text": "Parley remembers your preferences, priorities, and past decisions — so you never have to repeat yourself. It understands your work the way a long-time colleague would."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-benefit-context-8931bb99.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "02.",
+                  "title": "Takes real action",
+                  "text": "Beyond suggestions, Parley executes — sending emails, booking meetings, updating records, and managing tasks across all your tools without constant hand-holding.",
+                  "featured": "1"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-benefit-plan-45390112.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "03.",
+                  "title": "Connects everything",
+                  "text": "Your chat, docs, CRM and code — all in one place. Parley connects to 60+ tools. One conversation updates everything, no extra work."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-benefit-connect-8e2e2906.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "kicker": "04.",
+                  "title": "Gets better over time",
+                  "text": "The longer you work together, the less you explain. Parley learns your tone, shortcuts, and rules. Today’s prompts become tomorrow’s one-word commands."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-benefit-learning-33e14a75.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "delegation",
+          "ctype": "webcon_templates_tabs",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Intelligent Delegation",
+            "header": "Tell Parley once.|*It handles the rest.*",
+            "lead": "Describe a goal in plain language and Parley breaks it into steps, selects the right tools, and executes — keeping you updated along the way."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Natural language commands",
+                  "text": "Just speak naturally — “prep my Monday morning” or “follow up with leads who haven’t replied in 5 days.”"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-command-eb69008c.webp",
+                      "alt": "Ravenpath, new task “prep my Monday morning”: four steps with calendar, chat and mail"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Multi-step task execution",
+                  "text": "From a single intent, Parley plans the full sequence, runs every step, and recovers when something breaks."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-steps-4e491d5a.webp",
+                      "alt": "Ravenpath task “Follow-up cold leads” at step 3 of 5, each step with its status"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Human-in-the-loop control",
+                  "text": "Stay in charge of high-stakes actions. Parley pauses for approval whenever the call should be yours."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-approval-7c71c071.webp",
+                      "alt": "Ravenpath inbox: “Send 12 follow-up emails?” with the drafts waiting for approval"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Persistent user profile",
+                  "text": "Knows your team, your tools, your customers, across every session, never starting from zero."
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-profile-d63f8052.webp",
+                      "alt": "Ravenpath profiles: a VIP account, the on-call contact, voice, working hours and the last context"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "testimonials",
+          "ctype": "webcon_templates_testimonials",
+          "colPos": 0,
+          "layout": 12,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "What people say",
+            "header": "Teams that work|with Parley, not around it",
+            "lead": "From solo founders to enterprise teams — here’s what our users have to say after making Parley their daily partner."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "text": "Parley does what every other AI tool promised but never delivered — it actually takes things off my plate. My inbox went from 200 unread to zero, daily.",
+                  "title": "James R.",
+                  "accent": "CEO, CloudPlex"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-james-eefebc2e.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "text": "I was skeptical about ‘AI partners’ — but Parley learned my communication style in a week and now drafts emails I barely need to edit. Genuinely impressive.",
+                  "title": "Sophie K.",
+                  "accent": "VP Marketing, Tytotone"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-sophie-eee3b7d1.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "text": "The CRM follow-up workflow alone saved our sales team 12 hours a week. And the meeting notes are better than anything our team was writing manually.",
+                  "title": "Daniel M.",
+                  "accent": "Head of Sales, Bloopglow"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-daniel-1bc26199.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "text": "Parley is the first AI tool that actually reduces my workload. I stay on top of emails, clients, and meetings without the usual chaos.",
+                  "title": "Paul M.",
+                  "accent": "Operations Director, ZingZap"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-paul-0505d80f.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "text": "Parley feels like the assistant I always needed. It keeps conversations organized, handles follow-ups, and saves me hours every week.",
+                  "title": "Emily C.",
+                  "accent": "Head of Client Success, Junotwig"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-emily-762a69ba.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "pricing",
+          "ctype": "webcon_templates_pricing",
+          "colPos": 0,
+          "layout": 12,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Pricing",
+            "header": "Simple, transparent pricing. *No surprises.*",
+            "lead": "Start free, scale as you grow. Every plan includes core features — upgrade when you need more power or seats.",
+            "period_label": "Monthly|Annual",
+            "note": "-15%"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Solo",
+                  "unit": "$",
+                  "value": "0",
+                  "price": "0",
+                  "period": "Free forever",
+                  "text": "Perfect for individuals getting started with AI-powered productivity. No credit card required.",
+                  "link_label": "Get started free",
+                  "link": "{{page:waitlist}}"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "1 connected workspace"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Up to 5 integrations"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "100 AI tasks / month"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Basic memory (30 days)"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Email + calendar workflows"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Custom workflows",
+                        "value": "no"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Priority support",
+                        "value": "no"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Team features",
+                        "value": "no"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Pro",
+                  "unit": "$",
+                  "value": "49",
+                  "price": "42",
+                  "period": "per month, billed monthly|per month, billed annually",
+                  "text": "The full Parley experience for professionals who want a true AI partner in their work.",
+                  "featured": 1,
+                  "link_label": "Get started free",
+                  "link": "{{page:waitlist}}"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "1 connected workspace"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Up to 20 integrations"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "1,000 AI tasks / month"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Long-term memory (forever)"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "All workflow templates"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Custom workflows & automations"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Priority support"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Team features",
+                        "value": "no"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Teams",
+                  "unit": "$",
+                  "value": "89",
+                  "price": "76",
+                  "period": "per seat / month|per seat / month, billed annually",
+                  "text": "For growing teams that want shared intelligence, role-based access, and centralized control.",
+                  "link_label": "Talk to sales",
+                  "link": "{{page:contact}}"
+                },
+                "collections": {
+                  "features": [
+                    {
+                      "fields": {
+                        "label": "Unlimited workspaces"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Unlimited integrations"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Unlimited AI tasks / month"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Long-term memory (forever)"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "All workflow templates"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Custom workflows & automations"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Priority support"
+                      }
+                    },
+                    {
+                      "fields": {
+                        "label": "Team features"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "hiw",
+          "ctype": "webcon_templates_tabs",
+          "colPos": 0,
+          "layout": 151,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "How it works",
+            "header": "From ask to done. *Without the back-and-forth.*"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Connect your tools"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-connect-f2c45db2.webp",
+                      "alt": "The Ravenpath integrations screen just after mail was connected: the confirmation, the mail card switched to Disconnect, four tools connected"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Brief & customize"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-brief-21d81a44.webp",
+                      "alt": "The Ravenpath profile screen: a brief, the accounts Parley knows and the preferences it keeps"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Delegate everywhere"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-delegate-fd5d748f.webp",
+                      "alt": "A Ravenpath task closing out a deal: five steps done, each with its time"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "faq",
+          "ctype": "webcon_templates_faq",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "FAQ",
+            "header": "Questions|answered.",
+            "lead": "Still curious?",
+            "cta_label": "Chat with us",
+            "cta_link": "{{page:contact}}"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "How is Parley different from a chat assistant?",
+                  "content": "<p>Parley isn’t a chatbot — it’s an action-taking agent. While chat assistants generate text responses, Parley connects to your real tools, executes multi-step tasks, remembers your context across sessions, and proactively manages your work. It’s the difference between answering a question and doing the job.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Is my data safe with Parley?",
+                  "content": "<p>Yes — and it’s not a checkbox answer. Your data is encrypted in transit and at rest, never used to train shared models, and stays inside your workspace. Parley is SOC 2 Type II and GDPR-compliant, with EU data residency available on request. You own every record we touch, and you can delete it from us in one click.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "What happens if Parley makes a mistake?",
+                  "content": "<p>Every action Parley takes is logged with field-level reasoning, so mistakes are traceable, not mysterious. High-impact actions stay in human-approval mode by default — Parley drafts, you confirm. If something does slip through, one-click undo reverses the change in your connected tools, and Parley learns from the correction so the same mistake doesn’t ship twice.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "How long does setup take?",
+                  "content": "<p>About 8 minutes for your first workflow. Connect one tool (your CRM, team chat or help desk to start), pick a template, run it in test mode against a real record. No implementation calls, no four-week pilot. The teams shipping fastest have a workflow running before lunch on day one — and a second one before they head home.</p>"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Can I build custom workflows without code?",
+                  "content": "<p>Yes — describe what you do in plain English and Parley drafts the workflow for you to review. Edit any step the same way: “skip leads from competitors,” “only ping me about deals over $50k.” Templates are forkable on a Friday afternoon. Engineers stay in their queue; RevOps, Support, and Ops own their workflows directly.</p>"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "integrations",
+          "ctype": "webcon_templates_logos",
+          "colPos": 0,
+          "layout": 11,
+          "header_layout": 2,
+          "fields": {
+            "eyebrow": "Integrations",
+            "header": "Connect your workflow.|*Parley meets you there.*",
+            "lead": "Team chat, issue trackers, docs, code hosting and 60+ more. Parley triggers actions, fetches context, and keeps things in sync — right where your team already works."
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Notes"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-notes-0e452f37.svg",
+                      "alt": "Notes"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Docs"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-docs-6e00e04d.svg",
+                      "alt": "Docs"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Boards"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-boards-144c3009.svg",
+                      "alt": "Boards"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Issues"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-issues-eb58c145.svg",
+                      "alt": "Issues"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Video"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-video-06dedbbb.svg",
+                      "alt": "Video"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Automation"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-automation-3c075785.svg",
+                      "alt": "Automation"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Calendar"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-calendar-3c446a09.svg",
+                      "alt": "Calendar"
+                    }
+                  ]
+                }
+              },
+              {
+                "fields": {
+                  "title": "Chat"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-chat-74d9473e.svg",
+                      "alt": "Chat"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cta",
+          "ctype": "webcon_templates_cta",
+          "colPos": 0,
+          "layout": 11,
+          "header_layout": 2,
+          "fields": {
+            "header": "Meet your AI partner.|*Built for real work*",
+            "lead": "Join 12,000+ professionals who use Parley as their daily partner. Set up in minutes. Cancel anytime. Your first 100 tasks are on us.",
+            "cta_label": "Get started free",
+            "cta_link": "{{page:pricing}}"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-cta-sunset-4907ad68.webp",
+                "alt": "",
+                "description": "Painted sunset over a calm sea"
+              }
+            ]
+          }
+        }
+      ],
+      "children": [
+        {
+          "key": "workflows",
+          "uid": 7053,
+          "title": "Workflows",
+          "slug": "/workflows",
+          "description": "Prebuilt Parley workflows for sales, support, operations and research, from lead enrichment to ticket triage, customizable without code.",
+          "content": [
+            {
+              "key": "workflows-head",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "eyebrow": "Workflows",
+                "header": "Prebuilt agent|workflows",
+                "lead": "Parley comes with proven workflows for sales, support, operations, and research — fully customizable without code."
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "value": "6",
+                      "label": "workflows"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "340+",
+                      "label": "runs this month"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "value": "30+",
+                      "label": "integrations"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "workflows-shot",
+              "ctype": "image",
+              "colPos": 0,
+              "header_layout": 100,
+              "fields": {
+                "header": "Workflow screen"
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-screen-b4135aa9.webp",
+                    "alt": "Ravenpath, new task “close out the Acme deal”, planned as five steps, over a painted sky"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "workflows-grid",
+              "ctype": "webcon_templates_cards",
+              "colPos": 0,
+              "layout": 15,
+              "header_layout": 2,
+              "fields": {
+                "header": "All workflows"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "category": "Sales",
+                      "title": "Lead enrichment",
+                      "text": "Turn a name and email into a complete, ICP-scored profile — pulled from eight sources, written in your CRM voice, with reasoning attached to every field.",
+                      "link_label": "View workflow",
+                      "link": "{{page:wf-lead}}"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "category": "Sales",
+                      "title": "Inbound triage",
+                      "text": "Score every form fill, route hot leads to the right AE in your team chat within 90 seconds — with a one-line brief.",
+                      "link_label": "View workflow",
+                      "link": "{{page:wf-inbound}}"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "category": "Support",
+                      "title": "Ticket triage",
+                      "text": "Read incoming tickets, label, prioritize, assign to the right queue — with reasoning attached for audit.",
+                      "link_label": "View workflow",
+                      "link": "{{page:wf-ticket}}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "byo",
+              "ctype": "webcon_templates_split",
+              "colPos": 0,
+              "layout": 10,
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Build your own",
+                "header": "Don’t see what you need? Describe it. *Parley drafts it.*",
+                "bodytext": "<p>Tell Parley what you do today — out loud, in plain words. It will draft a workflow with steps, triggers, and integrations for you to review before anything runs.</p>",
+                "cta_label": "Start from scratch",
+                "cta_link": "{{page:contact}}"
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-describe-d4a8863f.webp",
+                    "alt": "A chat over a painted sunset: a workflow described in one sentence and drafted by Parley in four steps"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "fcomp",
+              "ctype": "webcon_templates_split",
+              "colPos": 0,
+              "layout": 15,
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Featured Workflow",
+                "header": "Lead enrichment,|*before and after.*",
+                "subheader": "The same job, run by a human or run by Parley. Same output, very different math",
+                "cta_label": "Open this workflow",
+                "cta_link": "{{page:wf-lead}}",
+                "left_title": "With Parley|One workflow, one trigger",
+                "right_title": "Manual|One specialist + 14 browser tabs"
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Time per Lead",
+                      "value": "~40 sec",
+                      "detail": "~18 min"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Tools touched",
+                      "value": "1 trigger",
+                      "detail": "14"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Audit trail",
+                      "value": "Full",
+                      "detail": "None"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Scales to nights & weekends",
+                      "value": "Yes",
+                      "detail": "No"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cta",
+              "ctype": "shortcut",
+              "colPos": 0,
+              "fields": {
+                "header": "Call to action (shared)",
+                "records": "{{record:home/cta}}"
+              },
+              "header_layout": 100
+            }
+          ],
+          "children": [
+            {
+              "key": "wf-lead",
+              "title": "Lead enrichment",
+              "slug": "/workflows/lead-enrichment",
+              "description": "Turn every new contact into a complete, ICP-scored profile — pulled from 4 sources, written in your CRM’s voice, with reasoning attached to every field.",
+              "content": [
+                {
+                  "key": "wd1-head",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 150,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Sales",
+                    "header": "Lead enrichment",
+                    "lead": "Turn every new contact into a complete, ICP-scored profile — pulled from 4 sources, written in your CRM’s voice, with reasoning attached to every field.",
+                    "cta_label": "Try this workflow",
+                    "cta_link": "{{page:contact}}",
+                    "note": "Parley Team"
+                  }
+                },
+                {
+                  "key": "wd1-shot",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Workflow screen"
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-lead-502eab84.webp",
+                        "alt": "Lead enrichment: new contact, resolve company, enrich, score against the ICP, write to the CRM, notify the owner"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "wd1-product",
+                  "ctype": "webcon_templates_cards",
+                  "colPos": 0,
+                  "layout": 152,
+                  "header_layout": 2,
+                  "fields": {
+                    "eyebrow": "The product",
+                    "header": "Built for the part of sales|*nobody wants to do.*",
+                    "lead": "Four things this workflow does that nobody on your team should be doing manually anymore."
+                  },
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Written in your CRM’s voice",
+                          "text": "Learned from your team’s last 200 notes. No “leveraging synergies.” Variables stay variables."
+                        },
+                        "files": {
+                          "image": [
+                            {
+                              "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-contacts-a1b89053.webp",
+                              "alt": "Four new contacts, each with the reason they came in"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Four sources, hit in parallel",
+                          "text": "Single structured profile with full field provenance in 8–12 seconds."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Scoring with its homework shown",
+                          "text": "Every score carries top-3 reasons and top-2 risks. Reps trust it because they can read the math."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Hot leads in team chat, ready to act.",
+                          "text": "From form-fill to DM in under 90 seconds. Approve, reassign, or return — all inside your team chat."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "wd1-proof",
+                  "ctype": "webcon_templates_statement",
+                  "colPos": 0,
+                  "layout": 154,
+                  "header_layout": 2,
+                  "fields": {
+                    "eyebrow": "In Production",
+                    "header": "Teams that stopped paying SDRs to copy-paste.",
+                    "lead": "We’re scoring 8,000 inbound leads a month now. The team only touches the top 12% — and they touch them six minutes after the form fill, not six hours."
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-cloudplex-ee370d0a.svg",
+                        "alt": "Cloudplex"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "James R.",
+                          "text": "CEO, CloudPlex"
+                        },
+                        "files": {
+                          "image": [
+                            {
+                              "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-james-eefebc2e.webp",
+                              "alt": "Portrait of James R."
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "92%",
+                          "label": "routing accuracy"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "logos",
+                  "ctype": "shortcut",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Client logos (shared)",
+                    "records": "{{record:home/logos}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "cta",
+                  "ctype": "shortcut",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Call to action (shared)",
+                    "records": "{{record:home/cta}}"
+                  },
+                  "header_layout": 100
+                }
+              ]
+            },
+            {
+              "key": "wf-inbound",
+              "title": "Inbound triage",
+              "slug": "/workflows/inbound-triage",
+              "description": "The first 90 seconds of every new lead — classify intent, apply your routing rules, and put the right rep in the conversation.",
+              "content": [
+                {
+                  "key": "wd2-head",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 150,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Sales",
+                    "header": "Inbound triage",
+                    "lead": "The first 90 seconds of every new lead — classify intent, apply your routing rules, and put the right rep in the conversation.",
+                    "cta_label": "Try this workflow",
+                    "cta_link": "{{page:contact}}",
+                    "note": "Parley Team"
+                  }
+                },
+                {
+                  "key": "wd2-shot",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Workflow screen"
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-inbound-fb6dcc34.webp",
+                        "alt": "Inbound triage: capture, classify intent, apply routing, auto-schedule, with the lead’s own words beside it"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "wd2-product",
+                  "ctype": "webcon_templates_cards",
+                  "colPos": 0,
+                  "layout": 152,
+                  "header_layout": 2,
+                  "fields": {
+                    "eyebrow": "The product",
+                    "header": "The first 90 seconds|*matter the most.*",
+                    "lead": "Four things this workflow does that decide whether a lead converts or quietly disappears"
+                  },
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Routing rules in plain English",
+                          "text": "Territory, segment, round-robin, capacity — all editable on a Friday afternoon without breaking anyone’s quota"
+                        },
+                        "files": {
+                          "image": [
+                            {
+                              "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-rules-50f9c596.webp",
+                              "alt": "Routing rules written as a prompt on a dark background"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Intent classified under 2s",
+                          "text": "Five scored buckets route top demos to your best AEs while filtering out noise."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Create deal & assign owner",
+                          "text": "Profiles are written back to your CRM in its own voice, learned from your last 200 contact notes."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Unified system for all leads",
+                          "text": "Forms, chats, bookings, emails, signals, and uploads are normalized into one lead format"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "wd2-proof",
+                  "ctype": "webcon_templates_statement",
+                  "colPos": 0,
+                  "layout": 154,
+                  "header_layout": 2,
+                  "fields": {
+                    "eyebrow": "In Production",
+                    "header": "Teams that stopped losing leads to the queue",
+                    "lead": "The routing rules are the part nobody believes until they see them. I changed our ‘enterprise’ threshold from 500 to 250 seats on a Friday afternoon without filing a ticket."
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-tytotone-86d5b795.svg",
+                        "alt": "Tytotone"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Sophie K.",
+                          "text": "VP Marketing, Tytotone"
+                        },
+                        "files": {
+                          "image": [
+                            {
+                              "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-sophie-eee3b7d1.webp",
+                              "alt": "Portrait of Sophie K."
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "3.4×",
+                          "label": "more demos booked from inbound"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "logos",
+                  "ctype": "shortcut",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Client logos (shared)",
+                    "records": "{{record:home/logos}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "cta",
+                  "ctype": "shortcut",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Call to action (shared)",
+                    "records": "{{record:home/cta}}"
+                  },
+                  "header_layout": 100
+                }
+              ]
+            },
+            {
+              "key": "wf-ticket",
+              "title": "Ticket triage",
+              "slug": "/workflows/ticket-triage",
+              "description": "Read every incoming ticket, classify it on four dimensions, draft a reply from your help center, and route only what your team should actually touch.",
+              "content": [
+                {
+                  "key": "wd3-head",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 150,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Support",
+                    "header": "Ticket triage",
+                    "lead": "Read every incoming ticket, classify it on four dimensions, draft a reply from your help center, and route only what your team should actually touch.",
+                    "cta_label": "Try this workflow",
+                    "cta_link": "{{page:contact}}",
+                    "note": "Parley Team"
+                  }
+                },
+                {
+                  "key": "wd3-shot",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Workflow screen"
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-ticket-00e365cb.webp",
+                        "alt": "Ticket triage: capture, classify, create a draft, resolve or escalate, with the drafted reply beside it"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "wd3-product",
+                  "ctype": "webcon_templates_cards",
+                  "colPos": 0,
+                  "layout": 152,
+                  "header_layout": 2,
+                  "fields": {
+                    "eyebrow": "The product",
+                    "header": "Built for the queue|*that never empties.*",
+                    "lead": "Four things this workflow does that nobody on your support team should be doing manually anymore."
+                  },
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Drafted from your help center",
+                          "text": "Reply written from your docs and past resolutions — every claim cites the doc it came from. No hallucinated knowledge base."
+                        },
+                        "files": {
+                          "image": [
+                            {
+                              "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-draft-6093edd4.webp",
+                              "alt": "Draft of response of agent"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Priority with its homework shown",
+                          "text": "Plan tier, blast radius, sentiment, outage signals — every P0 carries the reasons it got flagged. Reviewable. Tunable."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Intent classified, not guessed",
+                          "text": "17 categories from last 90 days of resolved tickets, with confidence scores; low-confidence tickets go to human review, not a wrong queue."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Right human, fully briefed",
+                          "text": "Under 30 seconds from ticket open, the on-call engineer gets customer tier, draft reply, linked issue, and one-click actions."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "wd3-proof",
+                  "ctype": "webcon_templates_statement",
+                  "colPos": 0,
+                  "layout": 154,
+                  "header_layout": 2,
+                  "fields": {
+                    "eyebrow": "In Production",
+                    "header": "Teams that stopped losing leads to the queue",
+                    "lead": "Two-thirds of inbound now closes on the draft Parley wrote — because the answer is grounded in our actual docs, not a hallucination."
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-zingzap-ee0d7550.svg",
+                        "alt": "Zingzap"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Paul M.",
+                          "text": "Operations Director, ZingZap"
+                        },
+                        "files": {
+                          "image": [
+                            {
+                              "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-paul-0505d80f.webp",
+                              "alt": ""
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "value": "62%",
+                          "label": "tickets resolved on first reply"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "logos",
+                  "ctype": "shortcut",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Client logos (shared)",
+                    "records": "{{record:home/logos}}"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "cta",
+                  "ctype": "shortcut",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Call to action (shared)",
+                    "records": "{{record:home/cta}}"
+                  },
+                  "header_layout": 100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "pricing",
+          "uid": 7054,
+          "title": "Pricing",
+          "slug": "/pricing",
+          "description": "Parley’s plans: Solo is free forever, Pro and Teams add integrations, long-term memory and team features. Pay monthly or save 15% annually.",
+          "content": [
+            {
+              "key": "pricing",
+              "ctype": "webcon_templates_pricing",
+              "colPos": 0,
+              "layout": 12,
+              "header_layout": 1,
+              "fields": {
+                "eyebrow": "Pricing",
+                "header": "Simple, transparent pricing. *No surprises.*",
+                "lead": "Start free, scale as you grow. Every plan includes core features — upgrade when you need more power or seats.",
+                "period_label": "Monthly|Annual",
+                "note": "-15%"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Solo",
+                      "unit": "$",
+                      "value": "0",
+                      "price": "0",
+                      "period": "Free forever",
+                      "text": "Perfect for individuals getting started with AI-powered productivity. No credit card required.",
+                      "link_label": "Get started free",
+                      "link": "{{page:waitlist}}"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "1 connected workspace"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Up to 5 integrations"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "100 AI tasks / month"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Basic memory (30 days)"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Email + calendar workflows"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Custom workflows",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Priority support",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Team features",
+                            "value": "no"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Pro",
+                      "unit": "$",
+                      "value": "49",
+                      "price": "42",
+                      "period": "per month, billed monthly|per month, billed annually",
+                      "text": "The full Parley experience for professionals who want a true AI partner in their work.",
+                      "featured": 1,
+                      "link_label": "Get started free",
+                      "link": "{{page:waitlist}}"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "1 connected workspace"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Up to 20 integrations"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "1,000 AI tasks / month"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Long-term memory (forever)"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "All workflow templates"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Custom workflows & automations"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Priority support"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Team features",
+                            "value": "no"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Teams",
+                      "unit": "$",
+                      "value": "89",
+                      "price": "76",
+                      "period": "per seat / month|per seat / month, billed annually",
+                      "text": "For growing teams that want shared intelligence, role-based access, and centralized control.",
+                      "link_label": "Talk to sales",
+                      "link": "{{page:contact}}"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "label": "Unlimited workspaces"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Unlimited integrations"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Unlimited AI tasks / month"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Long-term memory (forever)"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "All workflow templates"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Custom workflows & automations"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Priority support"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "label": "Team features"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "comparison",
+              "ctype": "webcon_templates_pricing",
+              "colPos": 0,
+              "layout": 153,
+              "header_layout": 2,
+              "fields": {
+                "eyebrow": "Comparison table",
+                "header": "It’s all in the details",
+                "lead": "Every plan starts with the full Parley experience. The difference is in how much you can push it."
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Solo",
+                      "text": "Ideal for AI beginners. No credit card needed."
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "Connected workspaces",
+                            "value": "One"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "Integrations",
+                            "value": "Up to 5"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "AI tasks / month",
+                            "value": "100"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Memory",
+                            "value": "30 days"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Shared team memory",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Research mode",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Email + calendar workflows",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Workflow templates",
+                            "value": "Basic"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Custom workflows",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Automations",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Team members",
+                            "value": "One"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Role-based access",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Admin dashboard",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Centralized billing",
+                            "value": "no"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Pro",
+                      "text": "Full Parley for pros seeking a real AI partner.",
+                      "featured": 1
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "Connected workspaces",
+                            "value": "One"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "Integrations",
+                            "value": "Up to 20"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "AI tasks / month",
+                            "value": "1,000"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Memory",
+                            "value": "Forever"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Shared team memory",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Research mode",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Email + calendar workflows",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Workflow templates",
+                            "value": "All templates"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Custom workflows",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Automations",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Team members",
+                            "value": "One"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Role-based access",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Admin dashboard",
+                            "value": "no"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Centralized billing",
+                            "value": "no"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Teams",
+                      "text": "For teams needing shared insights"
+                    },
+                    "collections": {
+                      "features": [
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "Connected workspaces",
+                            "value": "Unlimited"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "Integrations",
+                            "value": "Unlimited"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Core features",
+                            "label": "AI tasks / month",
+                            "value": "Unlimited"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Memory",
+                            "value": "Forever"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Shared team memory",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Memory & AI",
+                            "label": "Research mode",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Email + calendar workflows",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Workflow templates",
+                            "value": "All templates"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Custom workflows",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Workflows",
+                            "label": "Automations",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Team members",
+                            "value": "Unlimited"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Role-based access",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Admin dashboard",
+                            "value": "yes"
+                          }
+                        },
+                        {
+                          "fields": {
+                            "detail": "Team",
+                            "label": "Centralized billing",
+                            "value": "yes"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "pricing-faq",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Billing",
+                "header": "Questions|about paying.",
+                "lead": "Something else?",
+                "cta_label": "Talk to sales",
+                "cta_link": "{{page:contact}}"
+              },
+              "layout": 10,
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "What counts as an AI task?",
+                      "content": "<p>One finished job Parley does for you: a drafted reply, an enriched lead, a routed ticket, a booked meeting. Reading context and asking you a question are free. Every task shows up in the log with what it cost against your monthly allowance.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "What happens when I reach my monthly limit?",
+                      "content": "<p>Nothing stops mid-run. Parley finishes what it started, tells you you are close, and queues new tasks until the next month or until you move up a plan. You never pay for tasks you did not approve.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "How does annual billing work?",
+                      "content": "<p>Pay for twelve months up front and every plan costs 15% less. You can switch from monthly to annual at any time; the months you already paid for are credited.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I change plans later?",
+                      "content": "<p>Yes, in both directions and from the workspace settings. Moving up takes effect at once; moving down takes effect at the end of the billing period, and your workflows and memory stay where they are.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Do I need a credit card for Solo?",
+                      "content": "<p>No. Solo is free for as long as you use it. Add a card only when you start a Pro or Teams plan.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cta",
+              "ctype": "shortcut",
+              "colPos": 0,
+              "fields": {
+                "header": "Call to action (shared)",
+                "records": "{{record:home/cta}}"
+              },
+              "header_layout": 100
+            }
+          ]
+        },
+        {
+          "key": "contact",
+          "uid": 7055,
+          "title": "Contact",
+          "slug": "/contact",
+          "description": "Book a demo, ask a question or send a hard problem. A person at Parley answers, most under four hours, never later than one business day.",
+          "content": [
+            {
+              "key": "contact-head",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 150,
+              "header_layout": 1,
+              "fields": {
+                "eyebrow": "Contact us",
+                "header": "*Let’s talk —*|about the work|nobody wants to do",
+                "lead": "Book a demo, ask a question, or send a hard problem. A human responds — most under four hours, never longer than one business day."
+              }
+            },
+            {
+              "key": "contact",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "layout": 15,
+              "header_layout": 100,
+              "fields": {
+                "header": "Write to Parley",
+                "records": "{{record:data/contact-form}}"
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-contact-clouds-a64167b6.webp",
+                    "alt": "",
+                    "description": "Painted clouds over a glowing sea"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Email us directly",
+                      "detail": "For sales, partnerships, or anything sensitive. Goes to a small inbox - not a queue",
+                      "value": "hello@example.com",
+                      "link": "mailto:hello@example.com"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Press & partnerships",
+                      "detail": "Coverage, integrations, co-marketing, or a story you think we should hear.",
+                      "value": "press@example.com",
+                      "link": "mailto:press@example.com"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "San Francisco",
+                      "detail": "100 Example Street, Suite 200, San Francisco, CA, United States"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "contact-faq",
+              "ctype": "webcon_templates_faq",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "Before you write",
+                "header": "What happens|next.",
+                "lead": "Rather see it running?",
+                "cta_label": "Join the waitlist",
+                "cta_link": "{{page:waitlist}}"
+              },
+              "layout": 10,
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Who reads my message?",
+                      "content": "<p>A person on the team that builds Parley, not a queue. Sales questions go to the founders, technical ones to the engineer who owns that part of the product.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "How fast will you reply?",
+                      "content": "<p>Most messages get an answer in under four hours on a working day, and never later than one business day.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Can I see a demo first?",
+                      "content": "<p>Yes. Mention it in your message and we send you two or three times for a thirty-minute call, with a workflow from your own field running on test data.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Do you sign a data processing agreement?",
+                      "content": "<p>Yes, for every paid plan. Ask for it in your message and we send the current version together with our security overview.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cta",
+              "ctype": "shortcut",
+              "colPos": 0,
+              "fields": {
+                "header": "Call to action (shared)",
+                "records": "{{record:home/cta}}"
+              },
+              "header_layout": 100
+            }
+          ]
+        },
+        {
+          "key": "blog",
+          "uid": 7056,
+          "title": "Blog",
+          "slug": "/blog",
+          "backendLayoutNextLevel": "WebconParleyArticle",
+          "description": "The Parley Blog: product updates, use cases, engineering notes and agent design.",
+          "content": [
+            {
+              "key": "blog-head",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "eyebrow": "Blog",
+                "header": "The Parley Blog"
+              }
+            },
+            {
+              "key": "posts",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "fields": {
+                "header": "All posts",
+                "pages": "{{pageuid:blog}}"
+              },
+              "layout": 15,
+              "header_layout": 100
+            },
+            {
+              "key": "cta",
+              "ctype": "shortcut",
+              "colPos": 0,
+              "fields": {
+                "header": "Call to action (shared)",
+                "records": "{{record:home/cta}}"
+              },
+              "header_layout": 100
+            }
+          ],
+          "children": [
+            {
+              "key": "post-minimal",
+              "title": "Why Less Is More for Agents",
+              "slug": "/blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable",
+              "description": "Agents that try to do everything fail unpredictably. A case for narrow scope and clear boundaries.",
+              "abstract": "Agents that try to do everything fail unpredictably. A case for narrow scope and clear boundaries.",
+              "author": "Ethan Caldwell",
+              "fields": {
+                "lastUpdated": 1780995600,
+                "categories": "{{record:data/cat-agent-design}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-minimal-agent-c5f41813.webp",
+                    "alt": "Painted red autumn leaves against a clear blue sky"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Why less is more, part one",
+                    "bodytext": "<p>There’s a temptation, when building AI agents, to give them everything. Every tool, every permission, every possible path to a solution. It feels responsible — like you’re setting them up to succeed. In practice, it’s how you set them up to fail in ways you can’t predict.</p><p>The most reliable agents we’ve seen aren’t the most capable ones. They’re the most constrained.</p><h2>The Everything Agent Problem</h2><p>When an agent has access to ten tools, it has to decide which one to use at every step. When it has access to three, the decision space collapses — and so does the surface area for error. Teams building on Parley consistently report the same pattern. Agents with broad permissions tend to:</p><ul> <li>Produce inconsistent outputs across similar inputs</li> <li>Require significantly more human oversight</li> <li>Fail in unpredictable ways that are hard to trace back to a root cause</li> <li>Erode user trust faster after a single visible mistake</li> </ul><p>The problem isn’t intelligence. The problem is that complexity compounds. A small misjudgment at step one reshapes the context for step two — and by the end of a long chain, you’re nowhere near where you meant to be.</p><h2>Narrow Scope Is a Design Choice, Not a Limitation</h2><p>The instinct to give agents more is understandable. More feels safer. But scope isn’t a ceiling — it’s a contract.</p><p>When you define exactly what an agent does and doesn’t do, you make a promise to everyone who depends on it: users, teammates, the systems it touches. That promise is what makes an agent trustworthy. Not its raw capability.</p><p>Think of it like hiring a specialist versus a generalist for a critical task. The specialist doesn’t need to be brilliant across every domain. They need to be deeply reliable within one.</p>"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "body-post-minimal-figure",
+                  "ctype": "image",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Approval queue"
+                  },
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-approval-queue-bb4555a0.webp",
+                        "alt": "A Ravenpath screen asking for approval before ten follow-up emails go out"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "body-end",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Why less is more, part two",
+                    "bodytext": "<h2>Minimal vs. Maximal: A Direct Comparison</h2><table><thead><tr><th>Aspect</th><th>Minimal Agent</th><th>Maximum Agent</th></tr></thead><tbody><tr><td>Tools available</td><td>1–3, task-specific</td><td>5+, broad access</td></tr><tr><td>Failure mode</td><td>Visible, local, fixable</td><td>Silent, cascading, hard to trace</td></tr><tr><td>Debugging time</td><td>Minutes</td><td>Hours</td></tr><tr><td>User trust after error</td><td>Recoverable</td><td>Often permanent damage</td></tr><tr><td>Ideal for</td><td>Production, critical flows</td><td>Exploration, prototyping</td></tr></tbody></table><h2>How We Think About It at Parley</h2><p>When teams come to us to design their first agent, we ask them to start with one sentence: what is the one thing this agent is responsible for?</p><p>Not three things. Not “it depends.” One thing.</p><p>If the answer takes a paragraph, the scope is too wide. This agent routes incoming support requests to the right queue. This agent flags invoice discrepancies. This agent sends a follow-up 24 hours after trial start. From there, you add only what’s necessary — and nothing more.</p><h2>Less Is a Feature</h2><p>The minimal agent isn’t a stepping stone to something more powerful. For most tasks, it’s the destination.</p><p>When you need more capability, you don’t make the agent bigger. You add another agent alongside it — with its own scope, its own boundaries, its own contract. That’s how you build systems that scale without becoming systems you’re afraid to touch.</p><p>Do less. Do it well. That’s the whole idea.</p>"
+                  },
+                  "header_layout": 100
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-wrong}},{{pageuid:post-smaller}},{{pageuid:post-memory}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-memory",
+              "title": "Building Real-Time Agent Memory",
+              "slug": "/blog/how-we-built-real-time-agent-memory",
+              "description": "The architecture behind Parley’s persistent memory layer — tradeoffs, failures, and what we landed on.",
+              "abstract": "The architecture behind Parley’s persistent memory layer — tradeoffs, failures, and what we landed on.",
+              "author": "Emily Osei",
+              "fields": {
+                "lastUpdated": 1779958800,
+                "categories": "{{record:data/cat-engineering}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-agent-memory-4a504e42.webp",
+                    "alt": "Painted lemon in soft focus against a pale grey wall"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>Agent memory is often misunderstood as a storage problem. In reality, it is an attention problem: what should the system choose to remember, and when should it retrieve that information?</p> <p>We initially experimented with a naive approach — storing everything the user says and retrieving it via semantic search. This quickly broke down. The system became noisy, inconsistent, and overconfident in irrelevant past context.</p> <p>We rebuilt memory as a real-time decision layer embedded into execution.</p> <p>The architecture is structured into three layers:</p> <p>Short-term memory captures the immediate session context — what is happening right now, within a single interaction flow. This is highly volatile and often overwritten.</p> <p>Mid-term memory stores working facts: temporary but reusable knowledge such as ongoing tasks, partial outputs, and intermediate decisions.</p> <p>Long-term memory stores stable user preferences, recurring patterns, and durable facts that meaningfully influence future behavior.</p> <p>The key innovation is not storage — it is retrieval prioritization.</p> <p>Every memory candidate is scored based on:</p> <ul> <li>relevance to current task</li> <li>recency decay</li> <li>confidence level</li> <li>historical usefulness</li> <li>contradiction risk with current context</li> </ul> <p>We also learned that memory must be aggressively selective. Systems that “remember everything” tend to degrade because irrelevant context becomes indistinguishable from signal.</p> <p>In production, the most important metric is not memory size — it is memory precision under pressure. A small, highly relevant memory store consistently outperforms large, noisy ones.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-routing}},{{pageuid:post-minimal}},{{pageuid:post-wrong}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-routing",
+              "title": "Lessons from Our Routing Layer",
+              "slug": "/blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer",
+              "description": "Not all tasks belong to the same model. How we built a dispatcher that picks the right one.",
+              "abstract": "Not all tasks belong to the same model. How we built a dispatcher that picks the right one.",
+              "author": "Emily Osei",
+              "fields": {
+                "lastUpdated": 1779181200,
+                "categories": "{{record:data/cat-engineering}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-routing-layer-17767846.webp",
+                    "alt": "Painted cream-white cloud seen up close"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>Modern AI systems rarely rely on a single model anymore. In production environments, the real constraint is not intelligence — it is efficiency: cost, latency, reliability, and predictability. This is why most serious systems evolve toward multi-model architectures.</p> <p>We learned this the hard way while building a routing layer that dynamically assigns tasks across a fleet of models. The intuition was simple: small models should handle simple tasks, large models should handle complex reasoning, and everything in between should be optimized for cost-performance tradeoffs.</p> <p>In practice, the system quickly became more nuanced.</p> <p>Some tasks that look “hard” are actually format-constrained and are solved better by smaller models. Other tasks that look “simple” require contextual reasoning that only larger models can reliably handle. This breaks the naive assumption that complexity maps directly to model size.</p> <p>Our routing layer evolved into a decision system that considers:</p> <ul> <li>input complexity signals</li> <li>required output structure</li> <li>latency budget</li> <li>historical success rates per model</li> <li>cost sensitivity per request type</li> </ul> <p>One of the most important realizations was that routing errors are more expensive than weak model outputs. A slightly worse answer from the right model is almost always better than a strong answer from the wrong model.</p> <p>Over time, we also discovered that routing is not static. It is a learning system. We continuously re-train routing heuristics based on observed failures, drift in model behavior, and changes in cost-performance curves across providers.</p> <p>Ultimately, the system stops behaving like “choosing a model” and starts behaving like “coordinating intelligence.” That shift is where most of the real gains come from.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-memory}},{{pageuid:post-minimal}},{{pageuid:post-wrong}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-shift",
+              "title": "Why 2026 Is Different from Every AI Hype Cycle Before It",
+              "slug": "/blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it",
+              "description": "What makes this moment structurally different — and why the skeptics are half-right.",
+              "abstract": "What makes this moment structurally different — and why the skeptics are half-right.",
+              "author": "Ethan Caldwell",
+              "fields": {
+                "lastUpdated": 1778144400,
+                "categories": "{{record:data/cat-ai-industry}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-agentic-shift-2a64ede0.webp",
+                    "alt": "Painted lavender stems against a soft green blur"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>AI hype cycles have repeated a familiar pattern for decades: increased model capability leads to inflated expectations, followed by disappointment when systems fail to generalize in real workflows.</p> <p>2026 is different because the fundamental abstraction has changed.</p> <p>We are no longer building systems that produce outputs. We are building systems that execute processes.</p> <p>The shift from models to agents is not cosmetic — it is structural. A model predicts text. An agent decomposes tasks, plans steps, uses tools, evaluates outcomes, and iterates.</p> <p>This creates a fundamentally different system boundary.</p> <p>Three infrastructural changes made this possible:</p> <p>First, tool use became reliable. Models can now interact with external systems in structured ways: APIs, databases, search engines, and internal services.</p> <p>Second, memory systems matured. Agents can maintain state across interactions instead of resetting after each prompt.</p> <p>Third, orchestration frameworks emerged. Instead of single-shot generation, systems can now coordinate multi-step workflows with branching logic.</p> <p>Together, these changes transform LLMs from “reasoning engines” into “control systems.”</p> <p>This is why 2026 feels different. The bottleneck is no longer intelligence — it is integration.</p> <p>Organizations are now less concerned with how smart a model is and more concerned with how reliably it can perform end-to-end tasks.</p> <p>The result is a new category of systems: agentic infrastructure that behaves more like software automation than conversational AI.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-minimal}},{{pageuid:post-memory}},{{pageuid:post-routing}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-requests",
+              "title": "Managing Customer Requests with Parley",
+              "slug": "/blog/managing-customer-requests-with-parley-agents",
+              "description": "How support teams are cutting triage time by delegating the first touch to an agent.",
+              "abstract": "How support teams are cutting triage time by delegating the first touch to an agent.",
+              "author": "Maya Thornton",
+              "fields": {
+                "lastUpdated": 1777021200,
+                "categories": "{{record:data/cat-use-cases}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-customer-requests-09804c84.webp",
+                    "alt": "Painted meadow of yellow wildflowers with a deer resting in the grass"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>Modern organizations increasingly deal with a constant stream of incoming requests: messages, forms, tickets, and internal tasks. Traditionally, these inputs are handled through manual triage — someone reads the request, decides what it means, and forwards it to the right place.</p> <p>This approach does not scale well. As volume increases, coordination overhead grows faster than actual productivity.</p> <p>In an agent-based system, this structure is replaced with automated interpretation and routing.</p> <p>Incoming requests are first collected into a unified intake layer. Instead of being immediately assigned to a human, each request is processed by an AI agent that interprets its meaning, context, and urgency.</p> <p>The agent performs several steps in sequence:</p> <ul> <li>identifies the intent behind the request</li> <li>extracts key entities and constraints</li> <li>determines whether it can be resolved automatically</li> <li>selects the appropriate downstream workflow if escalation is needed</li> </ul> <p>In many cases, the system can complete the request end-to-end without human involvement. For example, it may generate a response, update internal records, or trigger a predefined operational workflow.</p> <p>When human intervention is required, the system does not simply pass the request forward. Instead, it creates a structured handoff package that includes:</p> <ul> <li>a summary of the request</li> <li>extracted key details</li> <li>attempted resolution steps</li> <li>and a suggested action path</li> </ul> <p>This transforms escalation from a manual interpretation task into a continuation of an already structured process.</p> <p>Over time, the system improves through feedback loops. Routing decisions become more accurate as patterns emerge. Repetitive request types are increasingly handled automatically. Human involvement gradually shifts away from execution and toward oversight of exceptions and system tuning.</p> <p>The most important change is conceptual: incoming communication is no longer treated as something to be “processed by people,” but as something to be “executed by systems with human supervision.”</p> <p>This shift reduces coordination overhead and turns reactive inbox handling into a predictable, structured flow of automated actions.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-onboarding}},{{pageuid:post-minimal}},{{pageuid:post-memory}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-wrong",
+              "title": "When Your Agent Gets It Wrong",
+              "slug": "/blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong",
+              "description": "Error states are part of the product. How we design agents that fail gracefully and recover well.",
+              "abstract": "Error states are part of the product. How we design agents that fail gracefully and recover well.",
+              "author": "Ethan Caldwell",
+              "fields": {
+                "lastUpdated": 1779094800,
+                "categories": "{{record:data/cat-agent-design}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-agent-wrong-bb54e8b1.webp",
+                    "alt": "Painted folds of dark brown silk"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>Failure in agent systems is not an edge case — it is a core design constraint. Unlike traditional software, where errors are often deterministic and predictable, agent failures are probabilistic and emergent.</p> <p>We categorize failures into three main types.</p> <p>Hallucinations occur when the model produces plausible but incorrect information. These are particularly dangerous because they often appear confident and well-structured.</p> <p>Misrouting happens when the system selects the wrong model or tool for a task. This is often a failure of the routing layer rather than the model itself.</p> <p>Incomplete execution occurs when a multi-step workflow breaks midway, leaving partial state changes or unresolved outputs.</p> <p>To handle these, we design for graceful degradation rather than perfection.</p> <p>Fallback mechanisms ensure that if a primary model fails, a secondary path can recover partial results. Verification layers check critical outputs before they are committed or acted upon. And execution logs provide full traceability for debugging and improvement.</p> <p>One of the most important design principles we adopted is this: every failure should increase system knowledge.</p> <p>Instead of treating errors as noise, we log them as structured signals that improve routing, memory, and orchestration over time.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-minimal}},{{pageuid:post-smaller}},{{pageuid:post-memory}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-escalation",
+              "title": "Enhancing Agent-to-Human Escalation",
+              "slug": "/blog/smarter-handoffs-enhancing-agent-to-human-escalation",
+              "description": "When an agent hits its limit, the transition to a human now feels seamless. Here’s what changed.",
+              "abstract": "When an agent hits its limit, the transition to a human now feels seamless. Here’s what changed.",
+              "author": "Maya Thornton",
+              "fields": {
+                "lastUpdated": 1775120400,
+                "categories": "{{record:data/cat-product-updates}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-escalation-452be536.webp",
+                    "alt": "Painted monstera leaves against a pale grey wall"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>In most AI systems, escalation is treated as a failure state. When the system cannot complete a task, it simply transfers the user to a human.</p> <p>This approach creates friction and wastes context.</p> <p>We redesigned escalation as a structured transition rather than a fallback.</p> <p>A proper handoff now includes a full structured summary:</p> <ul> <li>what the user is trying to achieve</li> <li>what the agent has already attempted</li> <li>which tools were used and their outputs</li> <li>where uncertainty emerged</li> <li>recommended next steps for the human operator</li> </ul> <p>This transforms escalation from “starting over” into “continuing execution.”</p> <p>In practice, this reduces resolution time significantly. Human operators no longer need to reconstruct context from scratch. Instead, they receive a compressed execution trace.</p> <p>We also introduced confidence thresholds that determine when escalation should occur. Instead of binary failure detection, the system evaluates uncertainty across multiple dimensions: semantic ambiguity, tool failure rate, and inconsistency in intermediate outputs.</p> <p>The result is a smoother collaboration between agents and humans, where escalation is part of the system design rather than a breakdown of it.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-parley2}},{{pageuid:post-minimal}},{{pageuid:post-memory}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-onboarding",
+              "title": "How a 12-Person Team Automated Onboarding",
+              "slug": "/blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow",
+              "description": "One workflow, three agents, zero manual steps. A look inside a real Parley deployment.",
+              "abstract": "One workflow, three agents, zero manual steps. A look inside a real Parley deployment.",
+              "author": "Emily Osei",
+              "fields": {
+                "lastUpdated": 1774083600,
+                "categories": "{{record:data/cat-use-cases}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-onboarding-81a4fe54.webp",
+                    "alt": "Painted plum and apricot on a pale grey table"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>A 12-person operations team managed to fully automate their onboarding process using AI agents, but the transformation was not primarily a technological one — it was architectural.</p> <p>Before automation, onboarding was fragmented across multiple systems. HR handled repetitive questions manually. IT provisioned access through ticket-based workflows. Training was static and not role-specific.</p> <p>The team first focused on simplifying the process itself. They mapped every step of onboarding and removed unnecessary dependencies before introducing automation.</p> <p>Only then did they deploy AI agents.</p> <p>The new system works as a coordinated onboarding pipeline. When a new employee joins, an agent initiates a structured workflow that:</p> <ul> <li>collects role-specific requirements</li> <li>triggers access provisioning automatically</li> <li>answers onboarding questions in real time</li> <li>generates personalized training paths</li> </ul> <p>Instead of static documentation, employees interact with an onboarding agent that adapts based on their role, department, and progress.</p> <p>One of the most impactful changes was the reduction of coordination overhead. Previously, onboarding required constant communication between HR, IT, and managers. Now, agents handle most of the routing and execution automatically.</p> <p>The key insight: automation does not fix bad processes. It amplifies good ones and exposes bad ones faster.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-requests}},{{pageuid:post-minimal}},{{pageuid:post-memory}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-smaller",
+              "title": "How Smaller Models Yield Better Results",
+              "slug": "/blog/how-smaller-models-yield-better-results",
+              "description": "Agents that try to do it all often do nothing well. A strong argument for specialization.",
+              "abstract": "Agents that try to do it all often do nothing well. A strong argument for specialization.",
+              "author": "Ethan Caldwell",
+              "fields": {
+                "lastUpdated": 1779094800,
+                "categories": "{{record:data/cat-agent-design}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-smaller-models-45c4ddf5.webp",
+                    "alt": "Painted white daisy against a clear blue sky"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>There is a persistent assumption in AI development that larger models inherently produce better results. While this is often true in benchmark settings, it breaks down in real-world systems.</p> <p>In production, smaller models frequently outperform larger ones when the system is properly designed.</p> <p>The reason is not raw capability — it is consistency.</p> <p>Smaller models excel in:</p> <ul> <li>structured transformations (classification, extraction, formatting)</li> <li>high-throughput tasks where latency matters</li> <li>deterministic intermediate steps in multi-stage pipelines</li> </ul> <p>Large models, while more capable, introduce variability. They are more creative, but also more prone to inconsistency in constrained tasks.</p> <p>We observed that the best-performing systems rarely rely on a single model. Instead, they use layered architectures:</p> <ul> <li>small models handle routing and preprocessing</li> <li>medium models handle structured reasoning</li> <li>large models are reserved for complex synthesis</li> </ul> <p>This separation of concerns improves not only cost efficiency but also system stability.</p> <p>An unexpected benefit is debuggability. When smaller models handle intermediate steps, it becomes easier to isolate failure points and improve system behavior incrementally.</p> <p>The conclusion is counterintuitive but consistent: better systems do not always come from better models — they come from better decomposition.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-minimal}},{{pageuid:post-wrong}},{{pageuid:post-memory}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "post-parley2",
+              "title": "Parley 2.0: Meet the New Agent Builder",
+              "slug": "/blog/parley-20-meet-the-new-agent-builder",
+              "description": "Redesigned from scratch — faster setup, visual flow editor, and multi-agent support out of the box.",
+              "abstract": "Redesigned from scratch — faster setup, visual flow editor, and multi-agent support out of the box.",
+              "author": "Ethan Caldwell",
+              "fields": {
+                "lastUpdated": 1779094800,
+                "categories": "{{record:data/cat-product-updates}}"
+              },
+              "files": {
+                "media": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-parley-2-46d7f3ea.webp",
+                    "alt": "Painted seashell on smooth beige sand"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "key": "body",
+                  "ctype": "text",
+                  "colPos": 0,
+                  "header_layout": 100,
+                  "fields": {
+                    "header": "Article text",
+                    "bodytext": "<p>The latest release introduces a more structured approach to building and managing agent workflows. While earlier versions focused on enabling quick setup of basic AI-driven processes, the system now supports more complex, production-oriented behavior patterns.</p> <p>As usage expanded, several limitations in earlier implementations became more visible:</p> <ul> <li>workflows were difficult to debug at scale</li> <li>outputs varied across similar runs</li> <li>decision-making inside agents lacked transparency</li> <li>multi-step tasks often required fragile prompt chaining</li> </ul> <p>The updated version addresses these constraints by shifting the focus from isolated prompt design to fully defined execution systems.</p> <h2 class=\"article__minor\">From prompts to workflows</h2> <p>A key addition is a visual workflow engine that allows multi-step agent behavior to be explicitly defined.</p> <p>Instead of relying on a single instruction block, workflows can now be structured as sequences of connected logic units. These support:</p> <ul> <li>conditional branching based on input properties</li> <li>sequential task execution with defined stages</li> <li>parallel execution paths where appropriate</li> <li>coordinated multi-agent flows within a single process</li> </ul> <p>This structure makes agent behavior more predictable at the system level, even though underlying model outputs remain probabilistic.</p> <p>The guiding principle is to replace implicit reasoning with explicit execution structure, where each step of the process is defined rather than inferred.</p> <h2 class=\"article__minor\">Built-in memory as a system component</h2> <p>Memory handling is now integrated directly into the execution environment rather than managed externally.</p> <p>It is organized into multiple layers:</p> <ul> <li>session-level memory for immediate context</li> <li>task-level memory for intermediate state</li> <li>persistent memory for long-term information retention</li> </ul> <p>This enables workflows to maintain continuity across multiple steps without repeatedly reconstructing context.</p> <p>Agents can now carry forward intermediate decisions, reuse structured outputs, and adjust behavior dynamically based on previously computed state.</p> <p>The result is more stable behavior across long-running and multi-stage workflows.</p> <h2 class=\"article__minor\">Execution visibility and debugging</h2> <p>Another major enhancement is full visibility into agent execution.</p> <p>Each run can be inspected as a structured sequence of events, including:</p> <ul> <li>step-by-step execution flow</li> <li>model selection at each stage</li> <li>tool usage and external calls</li> <li>intermediate outputs</li> <li>decision points and failure locations</li> </ul> <p>This makes it possible to trace system behavior precisely rather than relying on final output inspection.</p> <p>In practice, this reduces debugging time and improves reliability in complex workflows where multiple components interact.</p> <h2 class=\"article__minor\">Model and tool orchestration</h2> <p>The system is designed to operate across multiple models and tools rather than relying on a single execution engine.</p> <p>Each step in a workflow can dynamically select the most appropriate resource:</p> <ul> <li>smaller models for classification and routing tasks</li> <li>mid-tier models for structured reasoning and transformation</li> <li>larger models for synthesis and complex generation tasks</li> </ul> <p>External tools can also be integrated into workflows, allowing agents to interact with APIs, databases, and internal services as part of execution.</p> <p>This creates a modular system where different components specialize in different parts of the process, rather than overloading a single model with all responsibilities.</p> <h2 class=\"article__minor\">From conversational agents to execution systems</h2> <p>The most important shift in this release is conceptual.</p> <p>Instead of treating agents as conversational interfaces, they are now treated as structured execution systems with defined state and behavior.</p> <p>Each agent:</p> <ul> <li>maintains internal state across steps</li> <li>follows explicit execution logic</li> <li>interacts with tools as part of a workflow</li> <li>produces outputs that can be inspected and evaluated</li> </ul> <p>This allows agent behavior to be designed, tested, and refined at the system level rather than depending solely on prompt quality.</p> <h2 class=\"article__minor\">Summary</h2> <p>This update moves agent development toward a more structured and controllable paradigm.</p> <p>The focus shifts from crafting effective prompts to designing reliable execution systems, where workflows, memory, and orchestration define behavior more than individual model responses.</p> <p>The result is a system that is easier to reason about, scale, and improve over time.</p>"
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 1,
+                  "fields": {
+                    "header": "Related posts",
+                    "pages": "{{pageuid:post-escalation}},{{pageuid:post-minimal}},{{pageuid:post-memory}}"
+                  },
+                  "layout": 16,
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "waitlist",
+          "uid": 7057,
+          "title": "Waitlist",
+          "slug": "/waitlist",
+          "backendLayout": "WebconParleyBare",
+          "navHide": true,
+          "description": "Get early access to Parley: secure your spot and try the next generation before launch.",
+          "files": {
+            "media": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-waitlist-app-2b694fb1.webp",
+                "alt": "The Ravenpath app over painted clouds: a deal closed out in five steps"
+              }
+            ]
+          },
+          "content": [
+            {
+              "key": "waitlist",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "layout": 12,
+              "header_layout": 1,
+              "fields": {
+                "eyebrow": "Launches: Oct 25, 2026",
+                "header": "Get early access",
+                "lead": "Secure your spot and experience the next generation before launch.",
+                "note": "Join 3000+ others",
+                "records": "{{record:data/waitlist-form}}"
+              },
+              "files": {
+                "images": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-waitlist-face-1-d36f9795.webp",
+                    "alt": "",
+                    "description": "Portrait of a waitlist member in a white T-shirt"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-waitlist-face-2-6b4c498b.webp",
+                    "alt": "",
+                    "description": "Portrait of a waitlist member in a black blazer"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-waitlist-face-3-9c0cec50.webp",
+                    "alt": "",
+                    "description": "Portrait of a waitlist member in an orange sweater"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "terms",
+          "uid": 7058,
+          "title": "Terms & Conditions",
+          "slug": "/terms-conditions",
+          "navHide": true,
+          "description": "The terms and conditions for using Parley, the plain-English version first.",
+          "content": [
+            {
+              "key": "terms",
+              "ctype": "webcon_templates_itemlist",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "eyebrow": "Last updated · 27 May 2026",
+                "header": "Terms & Conditions",
+                "lead": "These Terms & Conditions (“Terms”) govern your access to and use of the Parley platform, website, APIs, and related services (together, the “Service”) operated by Parley, Inc. (“Parley,” “we,” “us,” or “our”). By creating an account, clicking “I agree,” or using the Service, you agree to these Terms. If you’re agreeing on behalf of a company, you confirm you have authority to bind it. If you don’t agree, don’t use the Service."
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "kicker": "1",
+                      "title": "The plain-English version",
+                      "content": "<p>We give you software that automates workflows — enriching leads, triaging tickets, drafting replies, and similar work. You bring your data and your accounts. We process them to run the workflows you configure. You own your data; we don’t sell it, and we don’t train shared models on it. You pay for what you use. Either side can leave. The rest of this document is the careful version.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "2",
+                      "title": "Eligibility & account",
+                      "content": "<ul><li>You must be at least 18 and able to form a binding contract.</li><li>You’re responsible for everything that happens under your account, including activity by your team members and any API keys you issue.</li><li>Keep your credentials secure. Tell us promptly at security@example.com if you suspect unauthorized access.</li><li>You must provide accurate account information and keep it current.</li></ul>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "3",
+                      "title": "The Service & acceptable use",
+                      "content": "<p>You may use the Service only for lawful purposes and in line with these Terms. You agree not to:</p><ul><li>Break any law, regulation, or third party’s rights;</li><li>Send spam, run unsolicited bulk outreach, or violate anti-spam laws (e.g. CAN-SPAM, GDPR, CASL);</li><li>Reverse engineer, scrape, or extract source code, except where this restriction is prohibited by law;</li><li>Resell, sublicense, or operate the Service as a competing product;</li><li>Upload malware or probe, scan, or test the security of any system without our written consent;</li><li>Use the Service to make automated decisions about individuals with legal or similarly significant effects without appropriate human review;</li><li>Exceed rate limits or circumvent usage controls.</li></ul><p>We may suspend or limit access if your use threatens the Service, other customers, or anyone’s safety — we’ll give notice where practical.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "4",
+                      "title": "Your data & content",
+                      "content": "<p>You own your data. You retain all rights to the content, records, leads, tickets, messages, and other materials you submit (“Customer Data”).</p><p>License to us. You grant Parley a limited, worldwide, non-exclusive license to host, process, and transmit Customer Data solely to provide and improve the Service for you, as instructed by your configuration.</p><p>No shared-model training. We do not use your Customer Data to train models shared across customers. Each account is logically isolated.</p><p>Your responsibility. You’re responsible for having the rights and lawful basis (including any required consent) to submit Customer Data and have us process it — including personal data of third parties such as your leads or end users.</p><p>Aggregated data. We may use de-identified, aggregated data that doesn’t identify you or any individual to operate and improve the Service.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "5",
+                      "title": "Third-party services & integrations",
+                      "content": "<p>The Service connects to third-party tools you authorize (e.g. CRMs, helpdesks, team chat, data providers). Your use of those tools is governed by their own terms. We’re not responsible for third-party services, their availability, or what they do with data once it leaves the Service at your direction.</p>"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "kicker": "6",
+                      "title": "Intellectual property",
+                      "content": "<p>The Service, including its software, models, design, and documentation, is owned by Parley and its licensors and protected by intellectual-property laws. We grant you a limited, non-exclusive, non-transferable right to use the Service during your subscription. We own all feedback you give us and may use it without obligation.</p>"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cta",
+              "ctype": "shortcut",
+              "colPos": 0,
+              "fields": {
+                "header": "Call to action (shared)",
+                "records": "{{record:home/cta}}"
+              },
+              "header_layout": 100
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "uid": 7059,
+          "title": "Image credits",
+          "slug": "/image-credits",
+          "navHide": true,
+          "description": "Who made the artwork, screens and portraits on this site and under which licence.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "eyebrow": "About this site",
+                "header": "Image *credits*",
+                "lead": "The paintings, product screens and portraits were made for the Parley template by its author and are published with it under the MIT licence. The blog covers were painted for this site; the people and companies are fictional."
+              },
+              "layout": 14,
+              "header_layout": 1
+            },
+            {
+              "key": "credits",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Image credits",
+                "imagecols": 4,
+                "bodytext": "<p>Unless a caption says otherwise (21 of 59 images): <strong>Alex Prokhorov</strong>, <a href=\"https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE\">MIT</a>, unmodified (as published).</p>"
+              },
+              "header_layout": 100,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hero-4de5f1e0.webp",
+                    "alt": "",
+                    "description": "Painted desert mesas under a pink and apricot sky"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-cloudplex-ee370d0a.svg",
+                    "alt": "",
+                    "description": "Cloudplex — Alex Prokhorov, MIT, mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-tytotone-86d5b795.svg",
+                    "alt": "",
+                    "description": "Tytotone — Alex Prokhorov, MIT, mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-bloopglow-188656d5.svg",
+                    "alt": "",
+                    "description": "Bloopglow — Alex Prokhorov, MIT, mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-zingzap-ee0d7550.svg",
+                    "alt": "",
+                    "description": "Zingzap — Alex Prokhorov, MIT, mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-junotwig-85b4ba2f.svg",
+                    "alt": "",
+                    "description": "Junotwig — Alex Prokhorov, MIT, mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-benefit-context-8931bb99.webp",
+                    "alt": "",
+                    "description": "Parley says: I’ve got your context. No need to repeat."
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-benefit-plan-45390112.webp",
+                    "alt": "",
+                    "description": "Parley’s plan: draft personal notes, send an email to Alex, book a meeting, update the CRM"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-benefit-connect-8e2e2906.webp",
+                    "alt": "",
+                    "description": "Three connected tools and the note “142 leads synced, just now” — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-benefit-learning-33e14a75.webp",
+                    "alt": "",
+                    "description": "Week one: a follow-up drafted for Alex. Week two: “Follow up Alex”, done in one step."
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-command-eb69008c.webp",
+                    "alt": "",
+                    "description": "Ravenpath, new task “prep my Monday morning”: four steps with calendar, chat and mail — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-steps-4e491d5a.webp",
+                    "alt": "",
+                    "description": "Ravenpath task “Follow-up cold leads” at step 3 of 5, each step with its status — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-approval-7c71c071.webp",
+                    "alt": "",
+                    "description": "Ravenpath inbox: “Send 12 follow-up emails?” with the drafts waiting for approval"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-profile-d63f8052.webp",
+                    "alt": "",
+                    "description": "Ravenpath profiles: a VIP account, the on-call contact, voice, working hours and the last context"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-james-eefebc2e.webp",
+                    "alt": "",
+                    "description": "Portrait of James R."
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-sophie-eee3b7d1.webp",
+                    "alt": "",
+                    "description": "Portrait of Sophie K."
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-daniel-1bc26199.webp",
+                    "alt": "",
+                    "description": "Portrait of Daniel M."
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-paul-0505d80f.webp",
+                    "alt": "",
+                    "description": "Portrait of Paul M."
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-emily-762a69ba.webp",
+                    "alt": "",
+                    "description": "Portrait of Emily C."
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-notes-0e452f37.svg",
+                    "alt": "",
+                    "description": "Notes — webconsulting, generated, a neutral glyph drawn for this site in place of a real brand’s logo"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-docs-6e00e04d.svg",
+                    "alt": "",
+                    "description": "Docs — webconsulting, generated, a neutral glyph drawn for this site in place of a real brand’s logo"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-boards-144c3009.svg",
+                    "alt": "",
+                    "description": "Boards — webconsulting, generated, a neutral glyph drawn for this site in place of a real brand’s logo"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-issues-eb58c145.svg",
+                    "alt": "",
+                    "description": "Issues — webconsulting, generated, a neutral glyph drawn for this site in place of a real brand’s logo"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-video-06dedbbb.svg",
+                    "alt": "",
+                    "description": "Video — webconsulting, generated, a neutral glyph drawn for this site in place of a real brand’s logo"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-automation-3c075785.svg",
+                    "alt": "",
+                    "description": "Automation — webconsulting, generated, a neutral glyph drawn for this site in place of a real brand’s logo"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-calendar-3c446a09.svg",
+                    "alt": "",
+                    "description": "Calendar — webconsulting, generated, a neutral glyph drawn for this site in place of a real brand’s logo"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-chat-74d9473e.svg",
+                    "alt": "",
+                    "description": "Chat — webconsulting, generated, a neutral glyph drawn for this site in place of a real brand’s logo"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-cta-sunset-4907ad68.webp",
+                    "alt": "",
+                    "description": "Painted sunset over a calm sea"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-screen-b4135aa9.webp",
+                    "alt": "",
+                    "description": "Ravenpath, new task “close out the Acme deal”, planned as five steps, over a painted sky — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-describe-d4a8863f.webp",
+                    "alt": "",
+                    "description": "A chat over a painted sunset: a workflow described in one sentence and drafted by Parley in four steps — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-lead-502eab84.webp",
+                    "alt": "",
+                    "description": "Lead enrichment: new contact, resolve company, enrich, score against the ICP, write to the CRM, notify the owner — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-contacts-a1b89053.webp",
+                    "alt": "",
+                    "description": "Four new contacts, each with the reason they came in — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-inbound-fb6dcc34.webp",
+                    "alt": "",
+                    "description": "Inbound triage: capture, classify intent, apply routing, auto-schedule, with the lead’s own words beside it — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-rules-50f9c596.webp",
+                    "alt": "",
+                    "description": "Routing rules written as a prompt on a dark background — Alex Prokhorov, MIT, a typo in the label corrected (PROMT USED → PROMPT USED)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-ticket-00e365cb.webp",
+                    "alt": "",
+                    "description": "Ticket triage: capture, classify, create a draft, resolve or escalate, with the drafted reply beside it — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-wf-draft-6093edd4.webp",
+                    "alt": "",
+                    "description": "A reply drafted from the help center, with the date and the billing lead as placeholders"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-contact-clouds-a64167b6.webp",
+                    "alt": "",
+                    "description": "Painted clouds over a glowing sea"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-minimal-agent-c5f41813.webp",
+                    "alt": "",
+                    "description": "Painted red autumn leaves against a clear blue sky — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-approval-queue-bb4555a0.webp",
+                    "alt": "",
+                    "description": "A Ravenpath screen asking for approval before ten follow-up emails go out"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-agent-memory-4a504e42.webp",
+                    "alt": "",
+                    "description": "Painted lemon in soft focus against a pale grey wall — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-routing-layer-17767846.webp",
+                    "alt": "",
+                    "description": "Painted cream-white cloud seen up close — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-agentic-shift-2a64ede0.webp",
+                    "alt": "",
+                    "description": "Painted lavender stems against a soft green blur — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-customer-requests-09804c84.webp",
+                    "alt": "",
+                    "description": "Painted meadow of yellow wildflowers with a deer resting in the grass — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-agent-wrong-bb54e8b1.webp",
+                    "alt": "",
+                    "description": "Painted folds of dark brown silk — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-escalation-452be536.webp",
+                    "alt": "",
+                    "description": "Painted monstera leaves against a pale grey wall — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-onboarding-81a4fe54.webp",
+                    "alt": "",
+                    "description": "Painted plum and apricot on a pale grey table — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-smaller-models-45c4ddf5.webp",
+                    "alt": "",
+                    "description": "Painted white daisy against a clear blue sky — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-post-parley-2-46d7f3ea.webp",
+                    "alt": "",
+                    "description": "Painted seashell on smooth beige sand — webconsulting, generated, AI-generated (GPT Image 2.5 (OpenAI)), painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-waitlist-app-2b694fb1.webp",
+                    "alt": "",
+                    "description": "The Ravenpath app over painted clouds: a deal closed out in five steps — Alex Prokhorov, MIT, brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type)"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-waitlist-face-1-d36f9795.webp",
+                    "alt": "",
+                    "description": "Portrait of a waitlist member in a white T-shirt"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-waitlist-face-2-6b4c498b.webp",
+                    "alt": "",
+                    "description": "Portrait of a waitlist member in a black blazer"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-waitlist-face-3-9c0cec50.webp",
+                    "alt": "",
+                    "description": "Portrait of a waitlist member in an orange sweater"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-404-mosaic-31260c79.webp",
+                    "alt": "",
+                    "description": "Faint rings and squares behind the page-not-found message — Alex Prokhorov, MIT, scaled to 1600 px wide"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-ethan-73bad12c.webp",
+                    "alt": "",
+                    "description": "Portrait of Ethan Caldwell"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-emily-950cbf28.webp",
+                    "alt": "",
+                    "description": "Portrait of Emily Osei"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-maya-d829448d.webp",
+                    "alt": "",
+                    "description": "Portrait of Maya Thornton"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-connect-f2c45db2.webp",
+                    "alt": "",
+                    "description": "The Ravenpath integrations screen just after mail was connected: the confirmation, the mail card switched to Disconnect, four tools connected — Alex Prokhorov, MIT, the closing scene of the template’s integrations animation as a still picture; the three real brand cards and the brand name in the confirmation repainted with neutral ones"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-brief-21d81a44.webp",
+                    "alt": "",
+                    "description": "The Ravenpath profile screen: a brief, the accounts Parley knows and the preferences it keeps — Alex Prokhorov, MIT, the closing scene of the template’s profile animation as a still picture"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-delegate-fd5d748f.webp",
+                    "alt": "",
+                    "description": "A Ravenpath task closing out a deal: five steps done, each with its time — Alex Prokhorov, MIT, the closing scene of the template’s task animation as a still picture; the e-mail address in step four repainted with an example.com one"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cta",
+              "ctype": "shortcut",
+              "colPos": 0,
+              "fields": {
+                "header": "Call to action (shared)",
+                "records": "{{record:home/cta}}"
+              },
+              "header_layout": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "404",
+      "uid": 7051,
+      "title": "Page not found",
+      "slug": "/404",
+      "backendLayout": "WebconParleyError",
+      "navHide": true,
+      "content": [
+        {
+          "key": "not-found",
+          "ctype": "webcon_templates_cta",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 1,
+          "fields": {
+            "eyebrow": "404",
+            "header": "Oops! The page you’re looking for can’t be found.",
+            "cta_label": "Go to Home page",
+            "cta_link": "{{page:home}}"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-404-mosaic-31260c79.webp",
+                "alt": "",
+                "description": "Faint rings and squares behind the page-not-found message"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "uid": 7052,
+      "title": "Data",
+      "slug": "/data",
+      "doktype": 254,
+      "navHide": true,
+      "content": [
+        {
+          "key": "contact-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Parley contact form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml"
+            }
+          }
+        },
+        {
+          "key": "waitlist-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Parley waitlist form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml"
+            }
+          }
+        },
+        {
+          "key": "author-ethan",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "header_layout": 100,
+          "fields": {
+            "header": "Author: Ethan Caldwell"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Ethan Caldwell",
+                  "kicker": "Parley",
+                  "accent": "Content Strategist"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-ethan-73bad12c.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "author-emily",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "header_layout": 100,
+          "fields": {
+            "header": "Author: Emily Osei"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Emily Osei",
+                  "kicker": "Parley",
+                  "accent": "Senior Technical Writer"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-emily-950cbf28.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "author-maya",
+          "ctype": "webcon_templates_team",
+          "colPos": 0,
+          "header_layout": 100,
+          "fields": {
+            "header": "Author: Maya Thornton"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "Maya Thornton",
+                  "kicker": "Parley",
+                  "accent": "Content Strategist"
+                },
+                "files": {
+                  "image": [
+                    {
+                      "src": "EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-maya-d829448d.webp",
+                      "alt": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cat-agent-design",
+          "fields": {
+            "title": "Agent Design"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-engineering",
+          "fields": {
+            "title": "Engineering"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-ai-industry",
+          "fields": {
+            "title": "AI & Industry"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-use-cases",
+          "fields": {
+            "title": "Use Cases"
+          },
+          "table": "sys_category"
+        },
+        {
+          "key": "cat-product-updates",
+          "fields": {
+            "title": "Product Updates"
+          },
+          "table": "sys_category"
+        }
+      ]
+    }
+  ]
+}

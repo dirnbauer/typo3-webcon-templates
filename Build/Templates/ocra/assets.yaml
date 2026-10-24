@@ -1,0 +1,782 @@
+# Ocra — licence manifest (contract §2/§6). Every shipped file has a row; the importer's assets
+# filter fails on an unknown licence, a sha256 mismatch or a denylisted file.
+# Upstream images: "generated for this template (ChatGPT image generation, OpenAI). The places and
+# people are fictional" (snapshot/extras/ocra-astro/README.md, "Images"); shipped in the MIT repo and
+# release (v1.0.0), so the MIT grant covers them. Kept as published (in-budget WebP, byte-identical).
+# The citrus slice of the wordmark is upstream's inline SVG symbol: chrome markup in the theme's
+# Atom/Slice component (MIT with the markup), not a file.
+# Generated images: fifty pictures for the pages beyond the one-pager, made for this site with
+# GPT Image 2.5 (gpt-image-2.5-sunburst, OpenAI) via nr-llm (prompts and art directions:
+# image-prompts.json), converted to WebP into derived/ and shipped by the importer like snapshot
+# files. Fonts: upstream's zip declares one file per weight, but the files of a subset are
+# byte-identical copies of one variable font; derived/fonts.css declares each once with its weight
+# range, so only the four referenced files ship (fixed targets with plain names).
+defaults:
+  author: Formgong
+  licence: MIT
+  licenceUrl: https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE
+  origin: formgong/ocra-template@be13b0d
+  aiGenerated: true
+  generator: ChatGPT image generation by OpenAI
+  modifications: none
+assets:
+  - source: assets/img/hero.webp
+    sha256: 74a3205d7d9c7ced927b79a2b344764a3fd2799884d2309570b3edaabc318a44
+    kind: content
+    role: hero
+    decision: keep
+    alt: 'Cream ceramic vases with dried grass and an olive branch beside fresh and halved oranges on a white table'
+  - source: assets/img/vase.webp
+    sha256: 7a4fffc36ffd61f0b504409bdccb43a38be9b6de8beb64d16dab7d241a09d3e8
+    kind: content
+    role: vase
+    decision: keep
+    alt: 'A matte cream vase holding a dried olive branch'
+  - source: assets/img/bowl.webp
+    sha256: 61b460a85f2caddbdf5d8089f13540a85c7c71a62a26f62ddd2ea016d1b74e42
+    kind: content
+    role: bowl
+    decision: keep
+    alt: 'A speckled cream bowl full of oranges with leaves'
+  - source: assets/img/pitcher.webp
+    sha256: 44db742065e2039dd5f2667e0873e6847106b4b2bc54805810531fdd1653d534
+    kind: content
+    role: pitcher
+    decision: keep
+    alt: 'A pitcher in a glossy burnt orange glaze'
+  - source: assets/img/cups.webp
+    sha256: e11cfcd16752c6d3ede712ef799380465687e873124ed136e1ba009c0c9f3d4a
+    kind: content
+    role: cups
+    decision: keep
+    alt: 'Three small cups in cream, terracotta and orange'
+  - source: assets/img/workshop.webp
+    sha256: 86f0f10112ad99fb711f162d193f33b0a1889b535f9a36da14ad55c00e619462
+    kind: content
+    role: workshop
+    decision: keep
+    alt: 'Hands shaping wet clay on a pottery wheel'
+  - source: assets/img/studio.webp
+    sha256: 693aa2b5bdd6fe19a7791dbed362717097b4c42995d669f3f8e85e2f9e86c0a4
+    kind: content
+    role: studio
+    decision: keep
+    alt: 'Shelves of cream and terracotta pieces in the studio, with oranges on the worktable'
+
+  # Generated for the pages beyond the one-pager (image-prompts.json), shipped as derived files.
+  - source: derived/kiln.webp
+    sha256: e2073de4e354ebc2acb1bd26cee7d950472134faf4af4662551bf48def566bf2
+    kind: content
+    role: kiln
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (kiln; Shop: page band)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'An open kiln in the studio, its shelves stacked with freshly fired cream and orange pieces'
+  - source: derived/parcel.webp
+    sha256: 8582d3a2eca958c73db2b0d457350e41406af50c8d7553d49a4ab68142b667ff
+    kind: content
+    role: parcel
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (parcel; Shop: care and shipping)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Hands wrap a speckled cream bowl in brown paper in a box of straw'
+  - source: derived/glazes.webp
+    sha256: 118b091d9341da1d7f66e2a1eda0857ac3da84b69f6b089ce18222937f9a01da
+    kind: content
+    role: glazes
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (glazes; Shop: four glazes)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Glaze test tiles in cream, oatmeal, terracotta and orange on linen'
+  - source: derived/molo.webp
+    sha256: 6219763906b0f52b38c55b5ce60c1330b528b2eb3cd385ef9451f5087ddb4669
+    kind: content
+    role: molo
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (molo; Shop: Molo bottle)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A tall, narrow bottle vase in speckled matte cream'
+  - source: derived/riva.webp
+    sha256: 1b417bf471203d71ed75a1190b0fcca6b58602a3361cd61fb0389242c0c56381
+    kind: content
+    role: riva
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (riva; Shop: Riva mug)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A speckled oatmeal mug with a looped handle'
+  - source: derived/faro.webp
+    sha256: 1cdac8b03b9f32506551baec320d8bb2b0acb91822278c9e4ec6ff3b47977c7e
+    kind: content
+    role: faro
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (faro; Shop: Faro platter)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'An oval serving platter in glossy burnt orange'
+  - source: derived/terra.webp
+    sha256: 2f5529a4cddeee7a6fd6e5dc115d41676f4d99963d0f2bb0b29943a29fd76b4c
+    kind: content
+    role: terra
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (terra; Shop: Terra jar)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A round terracotta jar with a cream lid'
+  - source: derived/class.webp
+    sha256: ba7f78c9eb0f481c0445d2d127c05bec6a34cfb9961f58bcbaf1297139f8c4b9
+    kind: content
+    role: class
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (class; Workshops: page band)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A long oak table set for a pottery class with balls of clay, tools and aprons on hooks'
+  - source: derived/first-bowls.webp
+    sha256: 6a5529c838949598eaf4e7c86eef8aebbf54ff59b198aec4a7ad3db59ea3ba4f
+    kind: content
+    role: first-bowls
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (first-bowls; Workshops: how a class goes)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Seven freshly thrown, unglazed bowls and cups drying in a row on a wooden board'
+  - source: derived/student-bowl.webp
+    sha256: 3ee665a617a2c43c67ae946e4655a79e93fd380f506044b3b631297e1eabf676
+    kind: content
+    role: student-bowl
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (student-bowl; Workshops: first pieces)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A small, slightly lopsided bowl in glossy burnt orange'
+  - source: derived/student-cup.webp
+    sha256: e38e01e3934ec73524e81a215a54b123594bcf07891ec7f5bc3a8ca458ec0947
+    kind: content
+    role: student-cup
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (student-cup; Workshops: first pieces)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A short cup with finger ridges in a speckled oatmeal glaze'
+  - source: derived/student-dish.webp
+    sha256: 3636833b31df9368b57b0a4da6535363384d20814c81b31ec6398df35ce16d73
+    kind: content
+    role: student-dish
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (student-dish; Workshops: first pieces)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A shallow cream dish with a thumbprint in its wavy rim'
+  - source: derived/sketch.webp
+    sha256: 2f2d97cc2a3cd0a75e958ae816efebe2fc10d116df70ee2a897590d91915d6ce
+    kind: content
+    role: sketch
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (sketch; Commissions: four steps)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A pencil drawing of plates, a bowl and a cup beside a test plate in orange glaze and a cream cup'
+  - source: derived/plates.webp
+    sha256: 78bcbbd71cc13a15b09b16087279cb04396444cb3899964e89870946cad26e6c
+    kind: content
+    role: plates
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (plates; Commissions: past commissions)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Stacks of handmade plates in orange and cream glaze on a restaurant table'
+  - source: derived/lobby.webp
+    sha256: 461c1078f45ec97ef92a149b2cb636d52730d0e2d2c2e723eb4c2c16ba9039b7
+    kind: content
+    role: lobby
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (lobby; Commissions: past commissions)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Three tall floor vases in cream and terracotta with dried pampas grass in a bright hotel lobby'
+  - source: derived/cafe.webp
+    sha256: 582066bae71cba9fce15b8492b4b68d8c4b9c6c5e18d55307c768027e6d41735
+    kind: content
+    role: cafe
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (cafe; Commissions: past commissions)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Speckled cream espresso cups with an orange rim, stacked and filled on a café counter'
+  - source: derived/door.webp
+    sha256: 4e3b48dce849ca75363d6c251f7380042055fc0a62db9a0a492f0e6f63aea450
+    kind: content
+    role: door
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (door; Visit: page band)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'The open wooden door of the studio on a sunny street, with pots and a crate of oranges outside'
+  - source: derived/harbour.webp
+    sha256: 5a1ea4a110c36c821451838f1867bc0ca34404ba87d4e6c5955ea110233bade6
+    kind: content
+    role: harbour
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (harbour; Visit: getting here)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A sunlit cobbled lane between white houses leading down to a small harbour with fishing boats'
+  - source: derived/vases-group.webp
+    sha256: 9a099a343f25fdbf6f0463aa76dd7a4b40653d52ea37dc80380970e4073f10d3
+    kind: content
+    role: vases-group
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (vases-group; Shop: Vases (collection tile and title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Four handmade vases side by side in cream, speckled oatmeal and terracotta in striped sunlight'
+  - source: derived/bowls-group.webp
+    sha256: 963675cd8d9a018d4d0d3914b9ee99762dde94b71c04dbc9dbfc9f205c076c49
+    kind: content
+    role: bowls-group
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (bowls-group; Shop: Bowls (collection tile and title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A glossy burnt-orange serving bowl beside two stacked cream bowls and a small speckled dish'
+  - source: derived/plates-group.webp
+    sha256: d2890013de323275075b41b878e32538043d165f9f12b1dc83ce2027402ccfe4
+    kind: content
+    role: plates-group
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (plates-group; Shop: Plates and platters (collection tile and title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A stack of cream plates, a speckled side plate leaning on it and an orange oval platter in front'
+  - source: derived/cups-group.webp
+    sha256: 678f7445bdaf33eacd255910334a17fe78ac3a6510a92f7253d2e3e5107cbb26
+    kind: content
+    role: cups-group
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (cups-group; Shop: Cups and mugs (collection tile and title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A row of handmade cups and mugs in speckled oatmeal, cream and terracotta'
+  - source: derived/pitchers-group.webp
+    sha256: 1e6b2b6e673907a8a8769f9a0f86d5bc3a0910ea0c88ad095be88010a2baba8d
+    kind: content
+    role: pitchers-group
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (pitchers-group; Shop: Pitchers and jars (collection tile and title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A glossy orange pitcher, a cream milk jug, a terracotta lidded jar and a slim speckled oil bottle'
+  - source: derived/seconds-group.webp
+    sha256: 8e12d0933254173637a3bbe474a4571a54e1cefa556811807505698445d63181
+    kind: content
+    role: seconds-group
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (seconds-group; Shop: Seconds (collection tile and title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A cream vase with a glaze drip, a speckled mug with a kiln mark, an orange bowl and a slightly warped plate'
+  - source: derived/scoglio.webp
+    sha256: b8999a832de15de4acfbcb38f706c5cbf95142578d40b56a528a1661b853444b
+    kind: content
+    role: scoglio
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (scoglio; Shop: Scoglio vase)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A squat, wide-mouthed vase in speckled oatmeal with a thick rolled rim'
+  - source: derived/onda.webp
+    sha256: 189ab1eebd104ddd3138e9656d881685ffba01904a2bee6442894d710a607731
+    kind: content
+    role: onda
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (onda; Shop: Onda bud vase)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A small terracotta bud vase with a narrow neck dipped in cream glaze'
+  - source: derived/mare.webp
+    sha256: 32a14bf0770d543c626b850c83ab9537100ab7e7fd0e12fd1fd38714f68d3790
+    kind: content
+    role: mare
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (mare; Shop: Mare serving bowl)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A wide, shallow serving bowl in glossy burnt orange'
+  - source: derived/pane.webp
+    sha256: 9b683cc1f4cfd6f4e74d05893e003f0b7371b47c10ce0378046c4c7d6032287b
+    kind: content
+    role: pane
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (pane; Shop: Pane bowl)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A deep cream cereal bowl with a fine dark speckle and a raw clay foot'
+  - source: derived/olive.webp
+    sha256: d8df036fd792c98058f3ab1376752e11f24d760302ad1a9a800f4fd1151fac0f
+    kind: content
+    role: olive
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (olive; Shop: Olive dish)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A small speckled oatmeal dish with a softly pinched rim'
+  - source: derived/dune-plate.webp
+    sha256: 1c12d048a614f934559f5caa0032deaae1316b39965d33c44708caa5c9ee1c4b
+    kind: content
+    role: dune-plate
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (dune-plate; Shop: Dune dinner plate)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A matte cream dinner plate with a fine speckle standing on its edge'
+  - source: derived/speckle-plate.webp
+    sha256: 05ba7b4cd182ee97dacba5b8c32e1a535bc07f6fb613126904043bcd198ce4d9
+    kind: content
+    role: speckle-plate
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (speckle-plate; Shop: Speckle side plate)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A speckled oatmeal side plate whose glaze darkens at the rim'
+  - source: derived/terra-dish.webp
+    sha256: 44e24b2006137a758916a1bb7912f053c496cd776471aeda0306636e8c7f816c
+    kind: content
+    role: terra-dish
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (terra-dish; Shop: Terra oven dish)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'An oval terracotta oven dish glazed cream inside, with two small handles'
+  - source: derived/lido.webp
+    sha256: e5533396100b29c8a6f6b7ebf7580a397778dc18d8f14c6069315163e9c8f8bd
+    kind: content
+    role: lido
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (lido; Shop: Lido espresso cup)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A small speckled cream espresso cup with a thin burnt-orange rim'
+  - source: derived/sera.webp
+    sha256: 118a33ef1454f2ae398174423d91037526267d9721bb964b601915fbcbca0b3d
+    kind: content
+    role: sera
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (sera; Shop: Sera beaker)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A terracotta beaker without a handle, glazed cream inside'
+  - source: derived/latte.webp
+    sha256: 4e7d021466c8c415ed94b5e1a79e58fd1e75595a0baaa419ab35910f6e53efb6
+    kind: content
+    role: latte
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (latte; Shop: Latte jug)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A small cream milk jug with a pulled spout and a looped handle'
+  - source: derived/olio.webp
+    sha256: 66b267a1c3a596c26bb39dad6b9c97f71cd5e9f70d0748724831ceb29f5fd654
+    kind: content
+    role: olio
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (olio; Shop: Olio oil bottle)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A slim speckled oil bottle with a small pinched spout'
+  - source: derived/second-vase.webp
+    sha256: 65d0c56015bf32af85910236c3666fe35e0d6162dca6ebf7e0a3fcdf328638ed
+    kind: content
+    role: second-vase
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (second-vase; Shop: Seconds, Dune vase)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A slim cream vase with one glossy glaze drip running down to its foot'
+  - source: derived/second-mug.webp
+    sha256: e108a503d5fc8e0d9704bad0b57f3374f067fad3c4d6f00eadb2b73caef20066
+    kind: content
+    role: second-mug
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (second-mug; Shop: Seconds, Speckle mug)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A speckled oatmeal mug with one small darker kiln mark on its side'
+  - source: derived/second-bowl.webp
+    sha256: 084ed02fa6c6aa4c36de9c9b116fe5d344716049b63587d7f41d4b8045a1a6e7
+    kind: content
+    role: second-bowl
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (second-bowl; Shop: Seconds, Fornace bowl)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A glossy burnt-orange bowl with a small bare patch in the glaze at the rim'
+  - source: derived/second-plate.webp
+    sha256: cd0a724c557a3d2b1547b386072d094b0d17da42394c3c98b770aff514336c33
+    kind: content
+    role: second-plate
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (second-plate; Shop: Seconds, Terra plate)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A terracotta side plate with a cream centre whose rim lifts slightly on one side'
+  - source: derived/wheel-hands.webp
+    sha256: 786533a586c96ff4dfda377d3cd002dbf5fe2b56e10d5eb8822ee6a812e4426a
+    kind: content
+    role: wheel-hands
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (wheel-hands; Workshops: The Saturday class (title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Two clay-covered hands centring a mound of clay on a spinning potter’s wheel'
+  - source: derived/glaze-dip.webp
+    sha256: 1a928004b1e0bfc767904e2dd15f99da21d0a76b94f0d22b90d723d3ee318f8a
+    kind: content
+    role: glaze-dip
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (glaze-dip; Workshops: The glaze morning (title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A bisque bowl held with glaze tongs over a bucket of burnt-orange glaze, other bowls waiting behind'
+  - source: derived/evening-table.webp
+    sha256: 1d865eb3691f57989d27749cbe95e22a04fcddde0c87f0fa63781d36914334b6
+    kind: content
+    role: evening-table
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (evening-table; Workshops: Private evenings (title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A long oak table at dusk with freshly thrown cups on boards, aprons on the chairs, wine glasses and candles'
+  - source: derived/gift-card.webp
+    sha256: 80a914b06732ced1da5acdb218ce43353ff0b5ccbf2570229e066eb6aec46a3e
+    kind: content
+    role: gift-card
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (gift-card; Shop: Gift cards (title band))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A blank cream card in a brown paper sleeve tied with twine on linen beside a small espresso cup and olive leaves'
+  - source: derived/clay-hill.webp
+    sha256: a38bcd7137885e511881f67170c26db68bafc9ccf21b32a088a89858f3ee3d45
+    kind: content
+    role: clay-hill
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (clay-hill; Journal: Where our clay comes from (title band, journal card))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A pale clay bank on a sunny hillside with a spade and a bucket of dug clay, the sea in the distance'
+  - source: derived/clay-wedging.webp
+    sha256: 3c964ce8452555b3e2e18a170fb9d89a5c881ec1e64e45cb3f7f8a87ac09c237
+    kind: content
+    role: clay-wedging
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (clay-wedging; Journal: Where our clay comes from (inline))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Two hands wedging a block of grey clay on a canvas-covered table beside cut blocks and a wire cutter'
+  - source: derived/glaze-buckets.webp
+    sha256: 994105a6f813a6dfed071d8054a87f6384bcf1485e529d206c4d82fc854966b9
+    kind: content
+    role: glaze-buckets
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (glaze-buckets; Journal: Four glazes, mixed by hand (title band, journal card))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Buckets of liquid glaze in cream and orange on a low shelf, a sieve resting on one, jars of powder on the bench'
+  - source: derived/glaze-ash.webp
+    sha256: fd1485cd75de40d70aa4378dee2ecbf93cca3113af97a31ce1803aff4061bc6b
+    kind: content
+    role: glaze-ash
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (glaze-ash; Journal: Four glazes, mixed by hand (inline))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Small dishes of wood ash, red iron oxide, white powders and clay dust beside a scale and a brass spoon'
+  - source: derived/kiln-night.webp
+    sha256: 25829a550b147da26583a42bc54ca3b72eee3db9521e158ed77813550e4310d4
+    kind: content
+    role: kiln-night
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (kiln-night; Journal: Kiln days (title band, journal card))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A small kiln in a dark studio at night, orange light glowing from its spy hole, a lamp lighting a notebook beside it'
+  - source: derived/kiln-cones.webp
+    sha256: 56920fa707deb77f5bfcfefde70fb6deaf86cea43c9d4a317f1ec525db49816b
+    kind: content
+    role: kiln-cones
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (kiln-cones; Journal: Kiln days (inline))'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Three small kiln cones in a lump of clay after a firing, two bent over, an orange cup behind them'
+
+  # Fonts (Astro release zip, self-hosted Google Fonts subsets) and their OFL texts.
+  - source: extras/ocra-astro/public/fonts/OFL-Inter.txt
+    sha256: 5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Inter Project Authors
+    origin: formgong ocra-astro.zip 1.0.0
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/ocra-astro/public/fonts/OFL-InterTight.txt
+    sha256: 50240ab035cf1b6b3307940235481d515c4b6de3ab1fa843dbe59e7892cb9d58
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Inter Project Authors
+    origin: formgong ocra-astro.zip 1.0.0
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/ocra-astro/public/fonts/inter-normal-400-latin-ext.woff2
+    target: Resources/Public/Themes/Ocra/Fonts/inter-latin-ext.woff2
+    sha256: a28eb6d3ccb534ae0c94ca999371df024aab60b08c3c8a5720ee9e32fa0faaa2
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Inter Project Authors
+    origin: formgong ocra-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release; the variable font for every weight)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/ocra-astro/public/fonts/inter-normal-400-latin.woff2
+    target: Resources/Public/Themes/Ocra/Fonts/inter-latin.woff2
+    sha256: c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Inter Project Authors
+    origin: formgong ocra-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release; the variable font for every weight)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/ocra-astro/public/fonts/inter-tight-normal-500-latin-ext.woff2
+    target: Resources/Public/Themes/Ocra/Fonts/inter-tight-latin-ext.woff2
+    sha256: 3c299662298bcf2cbf119996f900acce3782695a35e584bc22a566c5d6ea8b48
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Inter Project Authors
+    origin: formgong ocra-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release; the variable font for every weight)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/ocra-astro/public/fonts/inter-tight-normal-500-latin.woff2
+    target: Resources/Public/Themes/Ocra/Fonts/inter-tight-latin.woff2
+    sha256: 83d548cd73ef2e039167db3adb5ea9d7a7870466ffc8a162c9820bc348938aaf
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Inter Project Authors
+    origin: formgong ocra-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release; the variable font for every weight)
+    aiGenerated: false
+    generator: ''
+    modifications: none

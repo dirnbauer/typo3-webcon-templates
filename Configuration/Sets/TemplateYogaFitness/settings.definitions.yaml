@@ -1,0 +1,12 @@
+# Two of upstream's four social links that the base set has no setting for (upstream's
+# src/config/site.ts: Instagram, YouTube, WhatsApp, Website). Instagram and YouTube are the base
+# set's webconTemplates.social.* settings.
+settings:
+  webconTemplates.social.whatsapp:
+    type: url
+    default: ''
+    category: webconTemplates.social
+  webconTemplates.social.website:
+    type: url
+    default: ''
+    category: webconTemplates.social

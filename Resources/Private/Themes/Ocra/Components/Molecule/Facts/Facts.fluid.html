@@ -1,0 +1,9 @@
+<f:comment>
+    The figures of the story panel (upstream dl.facts: the figure large in Inter Tight, what it
+    counts muted below): <div><dt>12</dt><dd>years at the wheel</dd></div>. A fact's value is the
+    figure, its label the words. class adds a modifier (facts--long: figures too wide for three
+    columns on a phone, "1240 °C", become rows there).
+</f:comment>
+<f:argument name="facts" type="iterable" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<dl class="facts{f:if(condition: class, then: ' {class}')}"><f:for each="{facts}" as="fact"><div><dt>{fact -> f:render.text(field: 'value')}</dt><dd>{fact -> f:render.text(field: 'label')}</dd></div></f:for></dl>

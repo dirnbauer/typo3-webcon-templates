@@ -1,0 +1,58 @@
+# Parley's waitlist sign-up (upstream: form.wl__form on /waitlist, then /thank-you), rebuilt as an
+# EXT:form definition per Resources/Private/Forms/_shared/README.md: one e-mail field inline with
+# its button (Parley markup, upstream's .wl__input / .wl__submit), core honeypot, one Confirmation
+# finisher that shows the thank-you in place (Parley's Confirmation template), nothing stored.
+identifier: parleyWaitlist
+label: 'Parley: waitlist'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Join waitlist'
+  # Parley's form templates read this (the runtime identifier carries the content uid as a suffix).
+  parleyLayout: inline
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'You’re now on the waitlist! Stay tuned for updates. (This is a demo site, so your address was neither sent nor stored.)'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Parley/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: signup
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: email
+        type: Email
+        label: 'Email address'
+        properties:
+          containerClassAttribute: wl__field
+          labelClassAttribute: visually-hidden
+          elementClassAttribute: wl__input
+          fluidAdditionalAttributes:
+            placeholder: name@example.com
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: wl__note
+          text: 'Demo form: nothing you enter here is sent or stored.'

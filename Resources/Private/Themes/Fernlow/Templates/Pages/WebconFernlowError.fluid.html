@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Backend layout WebconFernlowError: the 404 page. A paper sheet with the oversized numeral in the wordmark face (decoration), the garden illustration, and the content, which carries the h1 and the way back.</f:comment>
+<f:layout name="Fernlow" />
+<f:section name="Main">
+    <section class="err sheet">
+        <fernlow:atom.shape name="s-sun" symbol="sun" />
+        <div class="err-grid">
+            <div class="err-mark" aria-hidden="true">
+                <p class="err-code">{f:translate(key: 'error.code', domain: 'webcon_templates.themes.fernlow')}</p>
+                <fernlow:atom.art name="garden" class="err-art" />
+            </div>
+            <div class="err-body">
+                <f:render partial="PageTitle" arguments="{content: content, page: page}" />
+                <f:render.contentArea contentArea="{content.main}" />
+            </div>
+        </div>
+    </section>
+</f:section>
+</html>

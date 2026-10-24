@@ -1,0 +1,18 @@
+<html xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ombra's image box (upstream .image-frame: the dark surface that holds the space while the photo
+    covers it). aspect is upstream's ratio class (aspect-3-4, aspect-4-5, aspect-16-10); class adds
+    the box's role (chef-media, fire-media …); reveal rises it into view. The image is Atom/Picture
+    (srcset + sizes: pass the width the box gets in the layout).
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="aspect" type="string" optional="{true}" default="" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="maxWidth" type="int" optional="{true}" default="1600" />
+<f:argument name="sizes" type="string" optional="{true}" default="100vw" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<f:variable name="classes">{f:if(condition: class, then: '{class} ')}image-frame{f:if(condition: aspect, then: ' {aspect}')}{f:if(condition: reveal, then: ' reveal')}</f:variable>
+<div class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}>
+    <ombra:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" />
+</div>
+</html>

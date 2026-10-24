@@ -1,0 +1,16 @@
+# Backend layout WebconQuietPagesError (Architecture.md §11): the 404 page.
+# Rendered by Resources/Private/Themes/QuietPages/Templates/Pages/WebconQuietPagesError.fluid.html; imported
+# only by the "Template: Quiet Pages" set (Configuration/Sets/TemplateQuietPages/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconQuietPagesError {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:backendLayout.error
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

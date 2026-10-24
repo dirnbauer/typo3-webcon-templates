@@ -1,0 +1,29 @@
+<html xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's page head (catalogue, studio, 404): the large type-h1 and the muted lead in the
+    shell, entering with the CSS-only hero-in animation; with an image the studio's full-bleed
+    photograph follows below it, drifting against the scroll (.parallax, a scroll-driven animation
+    where supported) and the headline and lead take the studio's narrower measure. Slots: eyebrow
+    (the 404's walnut "Error 404"), heading, lead, actions. The hero archetype's "page" variant and
+    the page templates (page title fallback) both use it; level 1 = the page's h1.
+</f:comment>
+<f:argument name="id" type="string" />
+<f:argument name="sectionId" type="string" optional="{true}" default="" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="image" type="object" optional="{true}" />
+<f:variable name="eyebrowContent"><f:slot name="eyebrow" /></f:variable>
+<f:variable name="headingContent"><f:slot name="heading" /></f:variable>
+<f:variable name="leadContent"><f:slot name="lead" /></f:variable>
+<f:variable name="actionsContent"><f:slot name="actions" /></f:variable>
+<f:variable name="hasEyebrow" value="{f:if(condition: '{eyebrowContent -> f:format.trim()}', then: 1, else: 0)}" />
+<atelierko:layout.section class="ak-pagehead" tone="{tone}" id="{sectionId}" labelledby="{f:if(condition: '{level} == 100', then: '', else: id)}">
+    <div class="shell pb-12 pt-12 md:pb-16 md:pt-20">
+        <f:if condition="{hasEyebrow}"><p class="mono hero-in text-[0.6875rem] uppercase tracking-[0.05em] text-accent">{eyebrowContent -> f:format.raw()}</p></f:if>
+        <atelierko:atom.heading level="{level}" id="{id}" class="type-h1 hero-in {f:if(condition: image, then: 'max-w-[11ch]', else: 'max-w-[12ch]')}{f:if(condition: hasEyebrow, then: ' mt-6')}">{headingContent -> f:format.raw()}</atelierko:atom.heading>
+        <f:if condition="{leadContent -> f:format.trim()}"><p class="type-lead hero-in mt-8 {f:if(condition: image, then: 'max-w-[58ch]', else: 'max-w-[52ch]')}">{leadContent -> f:format.raw()}</p></f:if>
+        <f:if condition="{actionsContent -> f:format.trim()}"><div class="hero-in mt-10 flex flex-wrap gap-3">{actionsContent -> f:format.raw()}</div></f:if>
+    </div>
+    <f:if condition="{image}"><figure class="hero-in overflow-hidden bg-surface"><atelierko:atom.picture image="{image}" class="parallax h-[50vh] w-full object-cover md:h-[72vh]" maxWidth="2400" sizes="100vw" priority="{true}" /></figure></f:if>
+</atelierko:layout.section>
+</html>

@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "posts" archetype (beyond the one-pager): pages as cards (Molecule/PostCard)
+    under Quell's hairline head (Molecule/SubHead). The pages come from the element's "pages" field:
+    their subpages ({directory}: the Notes page lists its four notes in page order) or, when the
+    chosen pages have none, the chosen pages themselves ({data.pages}: a project's neighbours on the
+    timeline, the notes and buildings a note talks about). The row has as many columns as cards
+    (two to four), so no card stands alone.
+    12 grid = a listing (the notes); 16 related = "More work" / "Read next" before a closing band.
+    Both render the same cards; the variant only names the use for editors.
+</f:comment>
+<f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="count"><f:if condition="{directory}"><f:then>{directory -> f:count()}</f:then><f:else>{data.pages -> f:count()}</f:else></f:if></f:variable>
+<quell:layout.section class="posts posts--n{count}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: visible, then: 'c{data.uid}-h')}" label="{data.header}">
+    <f:if condition="{visible} || {data.eyebrow} || {data.lead}"><quell:molecule.subHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" /></f:if>
+    <ul class="cards" role="list">
+        <f:if condition="{directory}">
+            <f:then>
+                <f:for each="{directory}" as="entry" iteration="i"><f:if condition="{entry.record}"><li><quell:molecule.postCard page="{entry.record}" href="{entry.link}" id="c{data.uid}-p{i.cycle}" /></li></f:if></f:for>
+            </f:then>
+            <f:else>
+                <f:for each="{data.pages}" as="page" iteration="i"><li><quell:molecule.postCard page="{page}" href="{f:uri.page(pageUid: page.uid)}" id="c{data.uid}-p{i.cycle}" /></li></f:for>
+            </f:else>
+        </f:if>
+    </ul>
+    <f:if condition="{data.cta_link.url} && {data.cta_label}"><div class="posts-act"><quell:molecule.send href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</quell:molecule.send></div></f:if>
+</quell:layout.section>
+</html>

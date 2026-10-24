@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>A page without a backend layout: rendered like an inner page (WebconYogaFitnessPage).</f:comment>
+<f:layout name="YogaFitness" />
+<f:section name="Main">
+    <f:render partial="PageTitle" arguments="{content: content, page: page, breadcrumb: breadcrumb}" />
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+</html>

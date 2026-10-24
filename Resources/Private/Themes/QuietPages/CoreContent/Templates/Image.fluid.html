@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Images: in an essay upstream's lightbox figures with caption and credit; elsewhere the same in the measure.</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{essay}">
+        <f:then><f:for each="{record.image}" as="file"><f:render partial="Figure" arguments="{file: file}" /></f:for></f:then>
+        <f:else><div class="prose-article max-w-[42rem]" data-tpl-lightbox><f:render partial="Heading" arguments="{record: record, essay: 0}" /><f:for each="{record.image}" as="file"><f:render partial="Figure" arguments="{file: file}" /></f:for><quietpages:organism.lightbox /></div></f:else>
+    </f:if>
+</f:section>
+</html>

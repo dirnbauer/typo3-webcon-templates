@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Halftone wrapper of the core content elements (lib.contentElement .30; the template variable is
+    {record}). With a visible header an element is a back-of-book section (upstream colophon.astro):
+    the header on a 2px rule, the text in .article-body. Without one it is a stretch of article text
+    (.article-body only), so a body made of several elements reads as one column.
+</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <f:then>
+        <section id="c{record.uid}" class="ht-section mt-14 sm:mt-20" aria-labelledby="c{record.uid}-h">
+            <f:render partial="Header" arguments="{record: record}" />
+            <div class="article-body mt-7"><f:render section="Main" /></div>
+        </section>
+    </f:then>
+    <f:else>
+        <div id="c{record.uid}" class="article-body"><f:render section="Main" /></div>
+    </f:else>
+</f:if>
+</html>

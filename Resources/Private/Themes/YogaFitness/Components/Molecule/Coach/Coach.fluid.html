@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    One coach as upstream's article.coach: the 3:4 portrait (slightly desaturated until hover)
+    with the round profile links in its corner (item links: label = accessible name, value =
+    network, Instagram → camera, YouTube → play, anything else → globe), the name in Instrument
+    Serif and the role. On the Coaches page an item also carries credentials (kicker, upstream's
+    .coach__bio line) and a bio (text).
+</f:comment>
+<f:argument name="item" type="object" />
+<article class="coach">
+    <div class="coach__media">
+        <f:for each="{item.image}" as="image" iteration="i"><f:if condition="{i.isFirst}"><yogafitness:atom.picture image="{image}" maxWidth="720" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 46vw, 46vw" /></f:if></f:for>
+        <f:if condition="{item.links}">
+            <div class="coach__social">
+                <f:for each="{item.links}" as="profile"><f:if condition="{profile.link.url}"><f:variable name="icon"><f:switch expression="{profile.value}"><f:case value="Instagram">camera</f:case><f:case value="YouTube">play</f:case><f:defaultCase>globe</f:defaultCase></f:switch></f:variable><a href="{f:uri.typolink(parameter: profile.link)}" aria-label="{profile.label}"><yogafitness:atom.icon name="{icon}" /></a></f:if></f:for>
+            </div>
+        </f:if>
+    </div>
+    <h3>{item -> f:render.text(field: 'title')}</h3>
+    <f:if condition="{item.accent}"><p>{item -> f:render.text(field: 'accent')}</p></f:if>
+    <f:if condition="{item.kicker}"><p class="coach__bio">{item -> f:render.text(field: 'kicker')}</p></f:if>
+    <f:if condition="{item.text}"><p class="coach__about">{item -> f:render.text(field: 'text')}</p></f:if>
+</article>
+</html>

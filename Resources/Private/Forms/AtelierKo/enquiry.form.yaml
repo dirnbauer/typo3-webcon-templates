@@ -1,0 +1,138 @@
+# Atelier Kō's enquiry form (the Commissions page; upstream has none — its cart and checkout are
+# dropped, and "Add to cart" became "Enquire about this piece"). Pattern:
+# Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; the markup comes from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/AtelierKo/Form/), the classes below are upstream's form classes
+#     (.field-label, .field: underlined fields without boxes)
+#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - the topic keys are the pieces' names and four enquiry kinds (trade, visit, repair, custom), so a product page's
+#     "#topic=Arvid%20Chair" and the footer's "#topic=Trade" preselect them (shared JS module
+#     "topic"; a fragment, so no cHash)
+identifier: atelierkoEnquiry
+label: 'Atelier Kō: enquiry'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Send enquiry'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Your enquiry is with us, {name}. This is a demo site, so nothing was sent or stored; a real workshop would answer within two working days, with photographs of the boards it would use.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/AtelierKo/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: enquiry
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: topic
+        type: SingleSelect
+        label: 'What is it about?'
+        defaultValue: 'Custom commission'
+        properties:
+          containerClassAttribute: 'ak-field'
+          labelClassAttribute: 'field-label'
+          elementClassAttribute: 'field mono text-[0.8125rem]'
+          options:
+            'Custom commission': 'A commission, or another size or timber'
+            'Oken Stool': 'Oken Stool'
+            'Arvid Chair': 'Arvid Chair'
+            'Low Plinth Table': 'Low Plinth Table'
+            'Monolith Bench': 'Monolith Bench'
+            'Halla Shelf': 'Halla Shelf'
+            'Tora Desk': 'Tora Desk'
+            'Trade': 'A trade order (architects, interiors)'
+            'Studio visit': 'A visit to the workshop'
+            'Repair': 'A repair, or a question about care'
+      -
+        identifier: name
+        type: Text
+        label: 'Your name'
+        properties:
+          containerClassAttribute: 'ak-field ak-half'
+          labelClassAttribute: 'field-label'
+          elementClassAttribute: 'field'
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: 'Email'
+        properties:
+          containerClassAttribute: 'ak-field ak-half'
+          labelClassAttribute: 'field-label'
+          elementClassAttribute: 'field'
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: room
+        type: Text
+        label: 'Where will it stand? (optional)'
+        properties:
+          containerClassAttribute: 'ak-field'
+          labelClassAttribute: 'field-label'
+          elementClassAttribute: 'field'
+          fluidAdditionalAttributes:
+            maxlength: 160
+            placeholder: 'A dining room, 4 × 5 m, north light'
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 160
+      -
+        identifier: message
+        type: Textarea
+        label: 'Your message'
+        properties:
+          containerClassAttribute: 'ak-field'
+          labelClassAttribute: 'field-label'
+          elementClassAttribute: 'field'
+          fluidAdditionalAttributes:
+            required: required
+            maxlength: 2000
+            rows: 5
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 2000
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: 'ak-note'
+          text: 'A demo: nothing is sent or stored.'

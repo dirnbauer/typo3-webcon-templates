@@ -1,0 +1,22 @@
+# Backend layout WebconYogaFitnessArticle (Architecture.md §11): a journal article. The head comes from the page
+# properties (media, title, abstract, categories, last updated, author); "Article text" (colPos 1)
+# is the reading column, "Below the article" (colPos 0) holds related reading and the closing box.
+# Imported only by the "Template: Yoga Fitness" set (Configuration/Sets/TemplateYogaFitness/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconYogaFitnessArticle {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/yoga_fitness.xlf:backendLayout.article
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 2
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/yoga_fitness.xlf:backendLayout.articleText
+      colPos = 1
+      identifier = article
+    }
+    rows.2.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/yoga_fitness.xlf:backendLayout.below
+      colPos = 0
+      identifier = main
+    }
+  }
+}

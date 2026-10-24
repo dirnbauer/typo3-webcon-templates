@@ -20,6 +20,7 @@ final class PlaceholderResolverTest extends TestCase
         return static fn (string $type, string $target): ?int => match ($type . ':' . $target) {
             'page:home' => 7000,
             'page:book' => 7012,
+            'pageuid:book' => 7012,
             'site:camino' => 1,
             'record:home/hero' => 4711,
             default => null,
@@ -43,6 +44,7 @@ final class PlaceholderResolverTest extends TestCase
         yield 'fixed uid' => ['{{uid:102}}', 't3://page?uid=102'];
         yield 'site root' => ['{{site:camino}}', 't3://page?uid=1'];
         yield 'record uid is bare' => ['{{record:home/hero}}', '4711'];
+        yield 'page uid is bare (page relations)' => ['{{pageuid:book}},{{pageuid:book}}', '7012,7012'];
         yield 'several in RTE' => [
             '<p><a href="{{page:home}}">Home</a> and <a href="{{page:book}}">book</a>, <a href="{{uid:101}}">privacy</a></p>',
             '<p><a href="t3://page?uid=7000">Home</a> and <a href="t3://page?uid=7012">book</a>, <a href="t3://page?uid=101">privacy</a></p>',

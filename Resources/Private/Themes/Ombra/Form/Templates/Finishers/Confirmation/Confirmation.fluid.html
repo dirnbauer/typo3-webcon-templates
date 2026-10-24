@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ombra's thank-you state in the reservation panel, set by the definition's Confirmation finisher
+    option templateRootPaths.20. The message is the finisher's plain text with the visitor's name
+    filled in, so it is printed escaped (a name such as <img src=x> stays text); nothing was sent or
+    stored.
+</f:comment>
+<div class="ombra-form ombra-form--sent" id="{form.identifier}" tabindex="-1">
+    <p class="label-eyebrow">{f:translate(key: 'form.title', domain: 'webcon_templates.themes.ombra')}</p>
+    <p class="form-thanks">{f:translate(key: 'form.thanks', domain: 'webcon_templates.themes.ombra')}</p>
+    <p class="form-message">{message}</p>
+    <p><a class="button-link button-link--outline" href="{f:uri.page()}#{form.identifier}">{f:translate(key: 'form.again', domain: 'webcon_templates.themes.ombra')}</a></p>
+</div>
+</html>

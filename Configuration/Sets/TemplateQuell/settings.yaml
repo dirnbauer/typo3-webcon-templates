@@ -1,0 +1,37 @@
+# Brand defaults of the fictional studio (contract §2: fictional names, @example.com, an invented
+# street — the name and e-mail are upstream's). Upstream's phone number (+351 220 000 000) sits in
+# Porto's real 22x range and Portugal reserves no fictional range, so the site prints none.
+# Editors may change them in the site settings; content text lives in the database.
+webconTemplates:
+  theme:
+    name: Quell
+    slug: quell
+  # boot.js modules (Documentation/Developer/JavaScript.md): the menu dialog, #project= form
+  # preselection, Quell/header (the pill menu button appears once the section nav is gone) and
+  # Quell/motion, which loads the motion parts on demand (reveal on scroll + Quell/lines, the
+  # line-by-line and word-by-word rise of upstream) when motion is allowed. The rest of upstream's
+  # choreography (the name sliding apart, the nav rising, the timeline filling, the years lighting
+  # up, the footer photo drifting) is CSS scroll-driven (overrides.css).
+  jsModules: 'menu topic Quell/header Quell/motion'
+  brand:
+    name: 'Mara Quell'
+    tagline: 'Architecture and structure'
+    # The footer's large line (upstream footer.foot > p.big).
+    description: 'Build the shape that carries itself, and the building will be lighter in every sense.'
+    email: studio@example.com
+    phone: ''
+    address: "Rua do Molde 9\n4050-000 Porto, Portugal"
+    hours: 'Mon–Fri 9:00–18:00'
+    founded: '2009'
+  navigation:
+    # Spare uids of the Quell block (Resources/Private/Data/Sites/quell.json):
+    # 7023 Work, 7024 Practice, 7025 Notes, 7026 Contact, 7027 Image credits; the footer starts
+    # with the home page ("Index"), so its links fill even rows of two on phones.
+    ctaPage: 7026
+    footerPages: '7020,7023,7024,7025,7026,7027'
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Quell/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Quell/Form/Partials/'
+  translation:
+    translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf'

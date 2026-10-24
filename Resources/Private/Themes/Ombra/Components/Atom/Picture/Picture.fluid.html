@@ -1,0 +1,22 @@
+<f:comment>
+    A responsive img of a FAL image: src at maxWidth (never wider than the original), srcset with
+    480 / 800 / 1200 / 1600 px candidates below that, and sizes = the width the layout gives it
+    (phones then load a 480 or 800 px file instead of the original). decorative writes alt="" and
+    aria-hidden; otherwise the file reference's alternative text is used. priority = the first
+    screen's photo: eager with fetchpriority high; everything else is lazy. class goes on the img
+    (upstream's .media-fill, .reservation-bg).
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="maxWidth" type="int" optional="{true}" default="1600" />
+<f:argument name="sizes" type="string" optional="{true}" default="100vw" />
+<f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:variable name="original" value="{image.properties.width}" />
+<f:variable name="largest" value="{f:if(condition: '{original} > 0 && {original} < {maxWidth}', then: original, else: maxWidth)}" />
+<f:variable name="srcset"><f:for each="{0: 480, 1: 800, 2: 1200, 3: 1600}" as="candidate"><f:if condition="{candidate} < {largest}">{f:uri.image(image: image, maxWidth: candidate)} {candidate}w, </f:if></f:for>{f:uri.image(image: image, maxWidth: largest)} {largest}w</f:variable>
+<f:if condition="{decorative}">
+    <f:then><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" alt="" class="{class}" loading="lazy" decoding="async" additionalAttributes="{aria-hidden: 'true'}" /></f:then>
+    <f:else if="{priority}"><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" class="{class}" fetchpriority="high" /></f:else>
+    <f:else><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" class="{class}" loading="lazy" decoding="async" /></f:else>
+</f:if>

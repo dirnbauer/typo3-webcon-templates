@@ -1,0 +1,363 @@
+{
+  "$comment": "Ocra: images generated for the pages beyond the one-pager (the seven upstream WebP are kept as they are, contract §2). Five art directions, each matched to the upstream photos: 'product' repeats upstream's catalogue still lifes (one piece on a seamless beige set, blind-stripe sunlight, no props) for every piece on a shelf, 'group' the same set with a few pieces of one kind for the shop's collections, 'hands' the studio scenes where only hands and forearms are seen; 'scene' and 'quiet-scene' match upstream's studio and hero photos, with oranges kept to the first scenes and ruled out ('no oranges') in the later ones. Command: ddev typo3 sitepackage:llm:generate-image --size=<size> -o packages/webcon_templates/Build/.cache/ocra/gen2/<name>.png \"<preamble> <prompt>\"; every result checked by eye, converted to WebP (cwebp -q 82 -metadata none) into Build/Templates/ocra/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true).",
+  "generator": "GPT Image 2.5 (OpenAI) via nr-llm, configuration image-generation",
+  "preambles": {
+    "scene": "Photorealistic still-life photograph for a small Mediterranean ceramics studio. Warm late-afternoon sunlight with soft window and leaf shadows on a pale beige plaster wall; cream, speckled oatmeal and glossy burnt-orange stoneware; fresh oranges with green leaves, dried pampas grass and olive branches; natural linen and pale oak. Calm, airy, minimal composition, muted warm palette of cream, sand and burnt orange, shallow depth of field. No text, no logos, no brand marks, no faces.",
+    "quiet-scene": "Photorealistic editorial photograph for Ocra, a small Mediterranean ceramics studio. Warm late-afternoon sunlight with soft window or blind shadows on pale beige plaster; cream, speckled oatmeal, terracotta and glossy burnt-orange stoneware; natural linen and pale oak. Calm, airy, minimal composition with one clear subject and few objects, muted warm palette of cream, sand and burnt orange, shallow depth of field. No people, no faces, no text, no lettering, no logos, no brand marks.",
+    "product": "Product photograph for Ocra, a small ceramics studio, in the style of a calm catalogue still life: one single handmade stoneware piece standing alone in the centre of a seamless warm beige surface that curves up into a matching warm beige plaster wall, no visible horizon line, low warm late-afternoon sun through a venetian blind casting soft parallel diagonal stripes of light and shadow across the wall and the surface, the piece casting a soft long shadow, generous empty space around it, muted warm palette of beige, sand, cream and burnt orange, photorealistic, shallow depth of field. No people, no hands, no props, no fruit, no oranges, no plants, no flowers, no text, no logos.",
+    "group": "Product photograph for Ocra, a small ceramics studio, in the style of a calm catalogue still life: a small group of handmade stoneware pieces of one kind standing close together in the middle of a seamless warm beige surface that curves up into a matching warm beige plaster wall, no visible horizon line, low warm late-afternoon sun through a venetian blind casting soft parallel diagonal stripes of light and shadow across the wall and the surface, long soft shadows, generous empty space on both sides, muted warm palette of beige, sand, cream, terracotta and burnt orange, photorealistic, shallow depth of field. No people, no hands, no props, no fruit, no oranges, no plants, no flowers, no text, no logos.",
+    "hands": "Photorealistic editorial photograph for Ocra, a small Mediterranean ceramics studio. Warm late-afternoon sunlight with soft blind or window shadows on pale beige plaster; clay, cream, speckled oatmeal, terracotta and glossy burnt-orange stoneware; natural linen, canvas and pale oak. Calm, close composition with one clear subject, muted warm palette of cream, sand and burnt orange, shallow depth of field. Only hands and forearms are visible: no faces, no heads, no full figures. No text, no lettering, no logos, no brand marks, no oranges."
+  },
+  "images": [
+    {
+      "name": "kiln",
+      "preamble": "scene",
+      "size": "1536x1024",
+      "use": "Shop: page band",
+      "prompt": "An open top-loading electric pottery kiln in a sunlit studio corner, its shelves stacked with freshly fired cream and burnt-orange bowls, cups and small vases, a bowl of oranges on the wooden bench beside it."
+    },
+    {
+      "name": "parcel",
+      "preamble": "scene",
+      "size": "1536x1024",
+      "use": "Shop: care and shipping",
+      "prompt": "Two hands wrapping a speckled cream bowl in brown paper inside a cardboard box filled with straw on a pale oak table, a halved orange and a roll of twine beside it; only hands and forearms are visible."
+    },
+    {
+      "name": "class",
+      "preamble": "scene",
+      "size": "1536x1024",
+      "use": "Workshops: page band",
+      "prompt": "A long pale oak worktable prepared for a Saturday pottery class: six balls of clay on wooden boards, sponges, wire cutters and wooden ribs, linen aprons hanging on hooks on the plaster wall, a small pottery wheel at the far end, no people."
+    },
+    {
+      "name": "glazes",
+      "preamble": "scene",
+      "size": "1536x1024",
+      "use": "Shop: four glazes",
+      "prompt": "Glaze test tiles laid out in a neat grid on natural linen: cream, speckled oatmeal, terracotta and glossy burnt orange, a small open notebook and a soft brush beside them, seen slightly from above."
+    },
+    {
+      "name": "plates",
+      "preamble": "scene",
+      "size": "1536x1024",
+      "use": "Commissions: past commissions (a trattoria's plates)",
+      "prompt": "A stack of handmade dinner plates in a glossy burnt-orange glaze next to a smaller stack of cream side plates on a rustic restaurant table by a sunny window, two oranges and an olive branch nearby."
+    },
+    {
+      "name": "door",
+      "preamble": "scene",
+      "size": "1536x1024",
+      "use": "Visit: page band",
+      "prompt": "The open wooden door of a small ceramics studio on a quiet sunny whitewashed Mediterranean street, cream and terracotta pots on a bench outside and a crate of oranges, soft tree shadows on the wall."
+    },
+    {
+      "name": "sketch",
+      "preamble": "scene",
+      "size": "1536x1024",
+      "use": "Commissions: four steps",
+      "prompt": "A pencil sketch of a commissioned dinner set (plates, a bowl and a cup drawn with measurements) on a sheet of paper on a pale oak table, beside one finished test plate in glossy burnt-orange glaze and a cream test cup, a pencil and a halved orange nearby, seen slightly from above."
+    },
+    {
+      "name": "molo",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Molo bottle",
+      "prompt": "A tall narrow bottle vase in a matte cream glaze with fine dark speckles, about 32 cm high, with a small narrow neck and a softly rounded shoulder, empty."
+    },
+    {
+      "name": "riva",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Riva mug",
+      "prompt": "A handmade stoneware mug with a generous looped handle in a speckled oatmeal glaze with tiny iron flecks, the glaze breaking a shade darker at the rim, empty."
+    },
+    {
+      "name": "faro",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Faro platter",
+      "prompt": "A wide oval serving platter in a glossy burnt-orange glaze, about 38 cm long, lying flat and seen from a low three-quarter angle so the light stripes run across its glossy surface, empty."
+    },
+    {
+      "name": "terra",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Terra jar",
+      "prompt": "A small round lidded jar of satin unglazed terracotta clay with a cream-glazed lid topped by a small knob, about 14 cm high."
+    },
+    {
+      "name": "student-bowl",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Workshops: first pieces",
+      "prompt": "A small, slightly lopsided bowl made by a beginner in their first class, glazed in glossy burnt orange that pools darker at the bottom, with an uneven rim and visible throwing rings."
+    },
+    {
+      "name": "student-cup",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Workshops: first pieces",
+      "prompt": "A short, slightly uneven cup made by a beginner, with visible finger ridges from the wheel, glazed in speckled oatmeal, the glaze stopping in a wavy line above the raw clay foot."
+    },
+    {
+      "name": "student-dish",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Workshops: first pieces",
+      "prompt": "A wide shallow dish made by a beginner, in a satin cream glaze, with a thumbprint pressed into the rim and a softly wavy edge, seen from a low angle."
+    },
+    {
+      "name": "first-bowls",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Workshops: how a class goes",
+      "prompt": "Seven freshly thrown, unglazed beige-grey clay bowls and cylinders of slightly uneven shapes drying in a row on a long wooden ware board on a pale oak shelf, against a beige plaster wall with soft diagonal blind shadows. No people, no hands, no oranges, no plants."
+    },
+    {
+      "name": "lobby",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Commissions: past commissions (a hotel lobby)",
+      "prompt": "A bright hotel lobby corner with a pale stone floor and plaster walls: three tall handmade floor vases, two in matte cream and one in terracotta, holding dried pampas grass, beside a low linen sofa, soft sunlight through a tall window. No people, no oranges, no text."
+    },
+    {
+      "name": "cafe",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Commissions: past commissions (a café's cups)",
+      "prompt": "The zinc counter of a small café in morning light: neat stacks of small handmade espresso cups and saucers in a speckled cream glaze with a thin burnt-orange rim, two of the cups filled with espresso, a pale plaster wall behind. No people, no hands, no oranges, no text, no menu boards, no logos."
+    },
+    {
+      "name": "harbour",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Visit: getting here",
+      "prompt": "View down a narrow sunlit cobbled lane between whitewashed houses toward a small harbour with a few wooden fishing boats, terracotta pots beside a doorway and a bicycle leaning on a wall, soft morning shadows. No people, no text, no signs, no oranges."
+    },
+    {
+      "name": "vases-group",
+      "preamble": "group",
+      "size": "1536x1024",
+      "use": "Shop: Vases (collection tile and title band)",
+      "prompt": "Four handmade vases of different heights side by side: a tall narrow bottle in speckled matte cream, a squat wide-mouthed vase in oatmeal with iron flecks, a slim cream vase and a small terracotta bud vase with a cream rim, all empty."
+    },
+    {
+      "name": "bowls-group",
+      "preamble": "group",
+      "size": "1536x1024",
+      "use": "Shop: Bowls (collection tile and title band)",
+      "prompt": "Handmade bowls arranged close together: a wide shallow serving bowl in glossy burnt orange in front, two deep cream cereal bowls stacked beside it and a small speckled oatmeal dish, all empty."
+    },
+    {
+      "name": "plates-group",
+      "preamble": "group",
+      "size": "1536x1024",
+      "use": "Shop: Plates and platters (collection tile and title band)",
+      "prompt": "A short stack of handmade matte cream dinner plates, a speckled oatmeal side plate leaning against it and a glossy burnt-orange oval platter lying flat in front, all empty, seen from a low three-quarter angle."
+    },
+    {
+      "name": "cups-group",
+      "preamble": "group",
+      "size": "1536x1024",
+      "use": "Shop: Cups and mugs (collection tile and title band)",
+      "prompt": "A row of handmade cups and mugs: a speckled oatmeal mug with a looped handle, a small cream espresso cup with a thin burnt-orange rim, a terracotta beaker without a handle and a tall cream mug, all empty."
+    },
+    {
+      "name": "pitchers-group",
+      "preamble": "group",
+      "size": "1536x1024",
+      "use": "Shop: Pitchers and jars (collection tile and title band)",
+      "prompt": "A glossy burnt-orange pitcher, a small cream milk jug, a round terracotta lidded jar with a cream lid and a slim speckled oil bottle with a small spout, standing together, all empty."
+    },
+    {
+      "name": "seconds-group",
+      "preamble": "group",
+      "size": "1536x1024",
+      "use": "Shop: Seconds (collection tile and title band)",
+      "prompt": "A few slightly imperfect handmade pieces grouped on the set: a cream vase with a visible glaze drip running down to its foot, a speckled mug with one darker kiln mark, a burnt-orange bowl with a small bare patch in the glaze at the rim and a slightly warped terracotta plate, all empty."
+    },
+    {
+      "name": "scoglio",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Scoglio vase",
+      "prompt": "A squat, wide-mouthed handmade vase about 18 cm high in a speckled oatmeal glaze with tiny iron flecks, with a soft rounded belly and a thick rolled rim, empty."
+    },
+    {
+      "name": "onda",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Onda bud vase",
+      "prompt": "A small handmade bud vase about 12 cm high in satin unglazed terracotta with a narrow neck and a cream glaze dipped around the rim, empty."
+    },
+    {
+      "name": "mare",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Mare serving bowl",
+      "prompt": "A wide, shallow handmade serving bowl about 34 cm across in a glossy burnt-orange glaze, seen from a low three-quarter angle so the light stripes run across the glossy inside, empty."
+    },
+    {
+      "name": "pane",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Pane bowl",
+      "prompt": "A deep handmade cereal bowl in a matte cream glaze with a fine dark speckle and a raw clay foot ring, about 15 cm across, empty."
+    },
+    {
+      "name": "olive",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Olive dish",
+      "prompt": "A small shallow handmade dish about 11 cm across in a speckled oatmeal glaze with a softly pinched rim, for olives or salt, empty, seen from a low angle."
+    },
+    {
+      "name": "dune-plate",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Dune dinner plate",
+      "prompt": "A handmade dinner plate about 27 cm across in a matte cream glaze with a fine dark speckle and a slightly raised rim, standing upright on its edge, empty."
+    },
+    {
+      "name": "speckle-plate",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Speckle side plate",
+      "prompt": "A handmade side plate about 20 cm across in a speckled oatmeal glaze, the glaze breaking darker at the rim, lying flat and seen from a low three-quarter angle, empty."
+    },
+    {
+      "name": "terra-dish",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Terra oven dish",
+      "prompt": "An oval handmade oven dish about 30 cm long in satin unglazed terracotta outside and a glossy cream glaze inside, with two small lug handles, seen from a low three-quarter angle, empty."
+    },
+    {
+      "name": "lido",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Lido espresso cup",
+      "prompt": "A small handmade espresso cup about 90 ml with a tiny looped handle in a speckled cream glaze with a thin burnt-orange rim, empty."
+    },
+    {
+      "name": "sera",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Sera beaker",
+      "prompt": "A handmade beaker without a handle about 11 cm high in satin unglazed terracotta with a cream glaze inside that shows at the rim, faint throwing rings, empty."
+    },
+    {
+      "name": "latte",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Latte jug",
+      "prompt": "A small handmade milk jug about 10 cm high in a matte cream glaze with a fine dark speckle, a pulled spout and a small looped handle, empty."
+    },
+    {
+      "name": "olio",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Olio oil bottle",
+      "prompt": "A slim handmade oil bottle about 22 cm high in a speckled oatmeal glaze with a narrow neck and a small pinched pouring spout, empty."
+    },
+    {
+      "name": "second-vase",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Seconds, Dune vase",
+      "prompt": "A slim handmade vase about 22 cm high in a matte cream glaze, with one visible glossy glaze drip that ran down the side and stopped just above the foot, empty."
+    },
+    {
+      "name": "second-mug",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Seconds, Speckle mug",
+      "prompt": "A handmade mug with a looped handle in a speckled oatmeal glaze, with one small darker kiln mark on its side where it touched another pot in the kiln, empty."
+    },
+    {
+      "name": "second-bowl",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Seconds, Fornace bowl",
+      "prompt": "A handmade bowl about 18 cm across in a glossy burnt-orange glaze, with a small bare patch near the rim where the glaze crawled back and shows the raw clay, empty."
+    },
+    {
+      "name": "second-plate",
+      "preamble": "product",
+      "size": "1024x1024",
+      "use": "Shop: Seconds, Terra plate",
+      "prompt": "A handmade side plate in satin terracotta with a cream glazed centre, very slightly warped so one side of the rim lifts, lying flat and seen from a low angle, empty."
+    },
+    {
+      "name": "wheel-hands",
+      "preamble": "hands",
+      "size": "1536x1024",
+      "use": "Workshops: The Saturday class (title band)",
+      "prompt": "Two wet, clay-covered hands centring a mound of pale grey clay on a spinning potter's wheel, a sponge and a bowl of water at the edge of the wheel head, slip running down the clay."
+    },
+    {
+      "name": "glaze-dip",
+      "preamble": "hands",
+      "size": "1536x1024",
+      "use": "Workshops: The glaze morning (title band)",
+      "prompt": "A hand holding a pale bisque-fired bowl upside down with metal glaze tongs, dipping it into a white bucket of creamy burnt-orange glaze, a wooden board of other bisque bowls waiting behind."
+    },
+    {
+      "name": "evening-table",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Workshops: Private evenings (title band)",
+      "prompt": "A long pale oak worktable at dusk after a private pottery evening: freshly thrown grey clay cups on wooden boards, linen aprons over the chairs, half-full glasses of white wine, a carafe of water and a few lit candles in cream holders, warm low light. No people, no hands, no oranges."
+    },
+    {
+      "name": "gift-card",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Shop: Gift cards (title band)",
+      "prompt": "A plain cream card in a brown paper sleeve tied with thin cotton twine, lying on natural linen beside a small speckled cream espresso cup and a sprig of dried olive leaves, seen slightly from above. The card is blank. No people, no hands, no oranges, no text, no lettering."
+    },
+    {
+      "name": "clay-hill",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Journal: Where our clay comes from (title band, journal card)",
+      "prompt": "A pale cream-grey clay bank exposed on a sunny Mediterranean hillside among dry grass and small olive trees, a wooden-handled spade stuck in the clay and a zinc bucket half full of freshly dug clay lumps beside it, the sea faintly visible in the distance. No people, no oranges, no text."
+    },
+    {
+      "name": "clay-wedging",
+      "preamble": "hands",
+      "size": "1536x1024",
+      "use": "Journal: Where our clay comes from (inline)",
+      "prompt": "Two hands wedging a block of soft grey stoneware clay on a canvas-covered oak table, pressing it forward into a spiral, a wire cutter and a few cut blocks of clay beside it."
+    },
+    {
+      "name": "glaze-buckets",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Journal: Four glazes, mixed by hand (title band, journal card)",
+      "prompt": "A glaze mixing corner of a ceramics studio: four white buckets of liquid glaze in cream, oatmeal, terracotta and burnt orange on a low wooden shelf, a round mesh sieve resting on one bucket, a long wooden paddle, glass jars of powders and a small kitchen scale on a pale oak bench. No people, no oranges, no text, no labels."
+    },
+    {
+      "name": "glaze-ash",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Journal: Four glazes, mixed by hand (inline)",
+      "prompt": "Small ceramic dishes of glaze ingredients on a pale oak bench seen from above: grey wood ash, rust-red iron oxide, white powders and a little pile of pale dried clay dust, a brass spoon and a small scale beside them. No people, no oranges, no text, no labels."
+    },
+    {
+      "name": "kiln-night",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Journal: Kiln days (title band, journal card)",
+      "prompt": "A small electric pottery kiln in a dark studio at night during a firing, a warm orange glow shining from its round spy hole, a single warm desk lamp lighting a notebook and a mug on the bench beside it, plaster wall in deep shadow. No people, no oranges, no text."
+    },
+    {
+      "name": "kiln-cones",
+      "preamble": "quiet-scene",
+      "size": "1536x1024",
+      "use": "Journal: Kiln days (inline)",
+      "prompt": "Close-up of three small pyrometric cones of different colours standing in a lump of clay on a kiln shelf after a firing, the first two bent over and the third just beginning to bow, a glazed burnt-orange cup out of focus behind them. No people, no oranges, no text, no numbers."
+    }
+  ]
+}

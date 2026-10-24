@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Wrapper of the core content elements (lib.contentElement .30; the template variable is {record}).
+    Inside an essay (backend layout WebconQuietPagesArticle, setup.typoscript variable pageLayout)
+    an element is plain prose: its heading and text become part of the essay column, no wrapper.
+    Elsewhere it is a section in the journal's measure (42rem of the serif prose).
+</f:comment>
+<f:variable name="essay" value="0" />
+<f:if condition="{pageLayout} == 'pagets__WebconQuietPagesArticle'"><f:variable name="essay" value="1" /></f:if>
+<f:if condition="{essay} == 1">
+    <f:then><f:render section="Main" arguments="{record: record, essay: 1, pageLayout: pageLayout}" /></f:then>
+    <f:else>
+        <section class="shell mt-16 sm:mt-20" id="c{record.uid}"{f:if(condition: '{record.header} && {record.header_layout} != 100', then: ' aria-labelledby="c{record.uid}-h"') -> f:format.raw()}>
+            <f:render section="Main" arguments="{record: record, essay: 0, pageLayout: pageLayout}" />
+        </section>
+    </f:else>
+</f:if>
+</html>

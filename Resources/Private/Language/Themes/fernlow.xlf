@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.fernlow">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.home">
+      <notes>
+        <note>aria-label of the logo links (header, menu, footer); ICU named argument siteName = the brand name of the site settings (upstream: &quot;Fernlow Therapy, back to top&quot; on the one-pager).</note>
+      </notes>
+      <segment>
+        <source>{siteName}, home page</source>
+      </segment>
+    </unit>
+    <unit id="header.navigation">
+      <segment>
+        <source>Main</source>
+      </segment>
+    </unit>
+    <unit id="menu.toggle">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.close">
+      <segment>
+        <source>Close menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.navigation">
+      <notes>
+        <note>aria-label of the menu dialog on phones and tablets.</note>
+      </notes>
+      <segment>
+        <source>Main menu</source>
+      </segment>
+    </unit>
+    <unit id="hero.badge">
+      <notes>
+        <note>aria-label of the rotating badge link; ICU named argument badge = the badge text.</note>
+      </notes>
+      <segment>
+        <source>{badge}: book it</source>
+      </segment>
+    </unit>
+    <unit id="reviews.previous">
+      <segment>
+        <source>Previous review</source>
+      </segment>
+    </unit>
+    <unit id="reviews.next">
+      <segment>
+        <source>Next review</source>
+      </segment>
+    </unit>
+    <unit id="reviews.track">
+      <segment>
+        <source>Reviews, scroll sideways</source>
+      </segment>
+    </unit>
+    <unit id="reviews.carousel">
+      <notes>
+        <note>aria-roledescription of the review track.</note>
+      </notes>
+      <segment>
+        <source>carousel</source>
+      </segment>
+    </unit>
+    <unit id="reviews.slideRole">
+      <notes>
+        <note>aria-roledescription of one review (a group).</note>
+      </notes>
+      <segment>
+        <source>slide</source>
+      </segment>
+    </unit>
+    <unit id="reviews.slide">
+      <notes>
+        <note>aria-label of one review slide.</note>
+      </notes>
+      <segment>
+        <source>Review {current} of {total}</source>
+      </segment>
+    </unit>
+    <unit id="reviews.count">
+      <notes>
+        <note>Visible counter between the arrows.</note>
+      </notes>
+      <segment>
+        <source>{current} / {total}</source>
+      </segment>
+    </unit>
+    <unit id="form.optional">
+      <segment>
+        <source>(optional)</source>
+      </segment>
+    </unit>
+    <unit id="form.thanksText">
+      <notes>
+        <note>Upstream thank-you text, shown under the finisher message.</note>
+      </notes>
+      <segment>
+        <source>We’ve got your request. One of us will reply within one working day to find a time for your free intro call.</source>
+      </segment>
+    </unit>
+    <unit id="form.demo">
+      <segment>
+        <source>This is a demo site, so nothing was sent or stored.</source>
+      </segment>
+    </unit>
+    <unit id="form.again">
+      <segment>
+        <source>Send another request</source>
+      </segment>
+    </unit>
+    <unit id="footer.heading">
+      <segment>
+        <source>Contact and opening hours</source>
+      </segment>
+    </unit>
+    <unit id="footer.visit">
+      <segment>
+        <source>Visit</source>
+      </segment>
+    </unit>
+    <unit id="footer.hours">
+      <segment>
+        <source>Hours</source>
+      </segment>
+    </unit>
+    <unit id="footer.contact">
+      <segment>
+        <source>Contact</source>
+      </segment>
+    </unit>
+    <unit id="footer.book">
+      <notes>
+        <note>Footer contact link to the booking form.</note>
+      </notes>
+      <segment>
+        <source>Book a free intro call</source>
+      </segment>
+    </unit>
+    <unit id="footer.emergency">
+      <segment>
+        <source>In an emergency, call your local emergency number.</source>
+      </segment>
+    </unit>
+    <unit id="footer.navigation">
+      <segment>
+        <source>Site</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <segment>
+        <source>A fictional practice: names, reviews and prices are examples.</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments.</note>
+      </notes>
+      <segment>
+        <source>© {year} {siteName}</source>
+      </segment>
+    </unit>
+    <unit id="error.code">
+      <notes>
+        <note>Oversized numeral on the error page (decorative, aria-hidden).</note>
+      </notes>
+      <segment>
+        <source>404</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Fernlow</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening (wordmark or page title)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.statement">
+      <segment>
+        <source>The practice: statement, photos and figures</source>
+      </segment>
+    </unit>
+    <unit id="ctype.itemlist">
+      <segment>
+        <source>What we help with</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cards">
+      <segment>
+        <source>How it works: step cards</source>
+      </segment>
+    </unit>
+    <unit id="ctype.team">
+      <segment>
+        <source>Therapists</source>
+      </segment>
+    </unit>
+    <unit id="ctype.pricing">
+      <segment>
+        <source>Fees: paper notes</source>
+      </segment>
+    </unit>
+    <unit id="ctype.testimonials">
+      <segment>
+        <source>Kind words</source>
+      </segment>
+    </unit>
+    <unit id="ctype.faq">
+      <segment>
+        <source>Questions</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Booking</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.12">
+      <segment>
+        <source>Wordmark over the room photo</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title band</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.12">
+      <segment>
+        <source>Statement with photos, notes and figures</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.12">
+      <segment>
+        <source>Services, one photo each</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.11">
+      <segment>
+        <source>Tilted step cards</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.11">
+      <segment>
+        <source>Arched portraits</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.10">
+      <segment>
+        <source>Taped paper notes</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.11">
+      <segment>
+        <source>Review slider</source>
+      </segment>
+    </unit>
+    <unit id="variant.faq.10">
+      <segment>
+        <source>Question list</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.11">
+      <segment>
+        <source>Booking: intro and request form</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Own colour (paper, fern, pink, sun, berry or peach)</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Sun</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-inverse">
+      <segment>
+        <source>Fern</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-accent">
+      <segment>
+        <source>Berry</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Fernlow: home (one-pager)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Fernlow: inner page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Fernlow: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+    <unit id="header.book">
+      <notes>
+        <note>Header and menu button to the booking form.</note>
+      </notes>
+      <segment>
+        <source>Book a free intro call</source>
+      </segment>
+    </unit>
+    <unit id="header.bookShort">
+      <notes>
+        <note>The same button on phones (upstream hid the word &quot;intro&quot; there); keep it short.</note>
+      </notes>
+      <segment>
+        <source>Book a free call</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,9 @@
+<f:comment>
+    Upstream's mono breadcrumb of the product pages ("Catalogue / Arvid Chair"): the rootline
+    without the home page, the last entry is the current page (aria-current).
+</f:comment>
+<f:argument name="items" type="array" />
+<f:argument name="label" type="string" />
+<nav class="mono flex flex-wrap gap-2 py-6 text-[0.6875rem] uppercase tracking-[0.05em] text-muted" aria-label="{label}">
+    <f:for each="{items}" as="item" iteration="i"><f:if condition="{i.isFirst}"><f:else><f:if condition="{i.isLast}"><f:then><span class="text-ink" aria-current="page">{item.title}</span></f:then><f:else><a href="{item.link}" class="link">{item.title}</a> <span aria-hidden="true">/</span> </f:else></f:if></f:else></f:if></f:for>
+</nav>

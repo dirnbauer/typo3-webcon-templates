@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The enquiry's thank-you state (set by the definition's Confirmation finisher option
+    templateRootPaths.20): a hairline, "Thank you." in the type-h3 scale, the finisher's message
+    with the visitor's name (escaped: the authored messages carry no markup, so nothing the visitor
+    typed is reflected as HTML), and a quiet link back to the empty form. Nothing was sent or stored.
+</f:comment>
+<div class="ak-thanks border-t border-line pt-8" id="{form.identifier}">
+    <p class="type-h3" role="status">{f:translate(key: 'form.thanks', domain: 'webcon_templates.themes.atelier_ko')}</p>
+    <p class="type-body mt-4 max-w-[46ch]">{message}</p>
+    <p class="mt-8"><a class="link link-mono text-muted" href="{f:uri.page()}#enquire">{f:translate(key: 'form.again', domain: 'webcon_templates.themes.atelier_ko')}</a></p>
+</div>
+</html>

@@ -1,0 +1,18 @@
+<html xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ombra's square button (upstream a.button-link: cream, capitals, wide tracking; ember on hover).
+    outline = the quiet header variant with the pulsing ember dot (upstream .button-link--outline);
+    arrow = the trailing → upstream wrote as "->" (decorative). The default slot is the label;
+    current marks the link as the current page (aria-current); attributes adds data-* / aria-*
+    (keys written by templates, values escaped).
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="outline" type="bool" optional="{true}" default="{false}" />
+<f:argument name="arrow" type="bool" optional="{true}" default="{false}" />
+<f:argument name="dot" type="bool" optional="{true}" default="{false}" />
+<f:argument name="current" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+<f:variable name="classes">button-link{f:if(condition: outline, then: ' button-link--outline')}{f:if(condition: class, then: ' {class}')}</f:variable>
+<a class="{classes}" href="{href}"{f:if(condition: current, then: ' aria-current="page"') -> f:format.raw()}<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>><f:if condition="{dot}"><ombra:atom.emberDot /></f:if><f:slot /><f:if condition="{arrow}"> <span aria-hidden="true">→</span></f:if></a>
+</html>

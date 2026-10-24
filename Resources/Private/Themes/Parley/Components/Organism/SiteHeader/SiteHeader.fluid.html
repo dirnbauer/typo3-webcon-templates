@@ -1,0 +1,46 @@
+<html xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley's fixed header (upstream header.nav-bar): the wordmark, the page menu with dot
+    separators (an entry with up to five subpages opens its dropdown on hover and focus, CSS only, as
+    upstream's Workflows; a longer list such as the blog's posts stays a plain link), and the
+    "Hire Parley" button (navigation.ctaPage). Below 811 px the menu folds behind the burger
+    (JS module Parley/nav: is-open, Escape, focus; it also hides the bar on the way down and blurs
+    it over the hero). The burger ships hidden; without JS a burger-shaped link jumps to the
+    footer, which lists every page (the Workflows title links the overview).
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="ctaLink" type="string" optional="{true}" default="" />
+<f:argument name="ctaCurrent" type="bool" optional="{true}" default="{false}" />
+<f:variable name="domain" value="webcon_templates.themes.parley" />
+<header class="nav-bar" data-tpl-nav>
+    <nav class="nav" aria-label="{f:translate(key: 'header.navigation', domain: domain)}">
+        <a href="{homeLink}" class="nav__brand" aria-label="{f:translate(key: 'header.home', domain: domain)}"><parley:atom.logo name="{brand.name}" decorative="{true}" /></a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="{f:translate(key: 'menu.open', domain: domain)}" data-tpl-nav-toggle data-tpl-nav-close="{f:translate(key: 'menu.close', domain: domain)}" hidden><span class="nav__burger" aria-hidden="true"><i></i><i></i></span></button>
+        <a class="nav__toggle nav__jump" href="#footer" aria-label="{f:translate(key: 'menu.jump', domain: domain)}"><span class="nav__burger" aria-hidden="true"><i></i><i></i></span></a>
+        <div class="nav__right" id="nav-menu" data-tpl-nav-menu>
+            <f:if condition="{menu}">
+                <ul class="nav__links">
+                    <f:for each="{menu}" as="item" iteration="i">
+                        <f:if condition="{i.isFirst}"><f:else><li aria-hidden="true" class="nav__sep"></li></f:else></f:if>
+                        <f:variable name="childCount" value="{item.children -> f:count()}" />
+                        <f:if condition="{item.children} && {childCount} <= 5">
+                            <f:then>
+                                <li class="nav__item nav__item--has-menu">
+                                    <a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a>
+                                    <div class="nav__drop" role="group" aria-label="{f:translate(key: 'header.dropdown', domain: domain, arguments: {title: item.title})}">
+                                        <f:for each="{item.children}" as="child"><a class="nav__dropitem" href="{child.link}"{f:if(condition: child.current, then: ' aria-current="page"') -> f:format.raw()}><span class="nav__dropdot" aria-hidden="true"></span>{child.title}</a></f:for>
+                                    </div>
+                                </li>
+                            </f:then>
+                            <f:else><li class="nav__item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></li></f:else>
+                        </f:if>
+                    </f:for>
+                </ul>
+            </f:if>
+            <f:if condition="{ctaLink}"><f:if condition="{ctaCurrent}"><f:then><parley:atom.button href="{ctaLink}" class="nav__cta" attributes="{aria-current: 'page'}">{f:translate(key: 'header.cta', domain: domain)}</parley:atom.button></f:then><f:else><parley:atom.button href="{ctaLink}" class="nav__cta">{f:translate(key: 'header.cta', domain: domain)}</parley:atom.button></f:else></f:if></f:if>
+        </div>
+    </nav>
+</header>
+</html>

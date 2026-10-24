@@ -1,0 +1,21 @@
+# Backend layout WebconHalftoneEssay (Architecture.md §11), rendered by
+# Resources/Private/Themes/Halftone/Templates/Pages/WebconHalftoneEssay.fluid.html. Imported only by the
+# "Template: Halftone" set (Configuration/Sets/TemplateHalftone/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconHalftoneEssay {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:backendLayout.essay
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 2
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+    rows.2.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:backendLayout.foot
+      colPos = 2
+      identifier = foot
+    }
+  }
+}

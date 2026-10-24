@@ -1,0 +1,64 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra skin of the "hero" archetype. Variants (layout):
+    12 wordmark = the one-pager's opening (upstream section.hero): the visually hidden h1, the giant
+       edge-to-edge wordmark (badge_text, else the site's brand name; its O is the citrus slice and
+       the letters rise in on load), the two sand tiles (cta / secondary) whose label rolls on
+       hover, and the 16:9 stage photo with the caption pill (it drifts slowly while the page
+       scrolls: theme module Ocra/motion).
+    14 page = the title band of the inner pages (Organism/PageHead): the band is the page's h1
+       whatever header_layout says (except 100 = hidden), because it is the page title.
+    10 split = the same title band as upstream's story block (Organism/PageSplit): the sand box with
+       the h1, lead, pill and facts beside the photo, or beside the orange panel with the turning
+       citrus slices when the element has no photo. An h1 like the page band.
+    Page and split bands show the ink pill (cta) and, beside it, the quiet sand pill (secondary: the
+    way back to the section, "All shelves").
+    Any other value renders the wordmark opening.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Page" arguments="{data: data}" /></f:case>
+    <f:case value="10"><f:render section="Split" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Wordmark" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Wordmark">
+<f:variable name="brandName"><f:cObject typoscriptObjectPath="lib.ocraBrandName" /></f:variable>
+<f:variable name="mark" value="{f:if(condition: data.badge_text, then: data.badge_text, else: '{brandName -> f:format.trim()}')}" />
+<ocra:layout.section class="hero" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <ocra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="sr" />
+    <f:if condition="{mark}"><ocra:atom.wordmark name="{mark}" letters="{true}" /></f:if>
+    <f:if condition="({data.cta_link.url} && {data.cta_label}) || ({data.secondary_link.url} && {data.secondary_label})">
+        <div class="cta">
+            <f:if condition="{data.cta_link.url} && {data.cta_label}"><ocra:atom.tile href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</ocra:atom.tile></f:if>
+            <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><ocra:atom.tile href="{f:uri.typolink(parameter: data.secondary_link)}">{data -> f:render.text(field: 'secondary_label')}</ocra:atom.tile></f:if>
+        </div>
+    </f:if>
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}">
+        <figure class="stage" data-ocra-drift><ocra:atom.picture image="{file}" maxWidth="2400" sizes="(min-width: 1440px) 1400px, 96vw" priority="{true}" /><f:if condition="{data.caption}"><figcaption>{data -> f:render.text(field: 'caption')}</figcaption></f:if></figure>
+    </f:if></f:for>
+</ocra:layout.section>
+</f:section>
+
+<f:section name="Page">
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
+<ocra:organism.pageHead id="c{data.uid}-h" sectionId="c{data.uid}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" caption="{data.caption}">
+    <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
+    <f:fragment name="heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:fragment>
+    <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>
+    <f:fragment name="actions"><f:render section="Actions" arguments="{data: data}" /></f:fragment>
+    <f:fragment name="facts"><f:if condition="{data.webcon_facts}"><ocra:molecule.hours facts="{data.webcon_facts}" class="pg-facts" rows="{true}" /></f:if></f:fragment>
+</ocra:organism.pageHead>
+</f:section>
+
+<f:section name="Split">
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
+<ocra:organism.pageSplit id="c{data.uid}-h" sectionId="c{data.uid}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" caption="{data.caption}">
+    <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
+    <f:fragment name="heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:fragment>
+    <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>
+    <f:fragment name="actions"><f:render section="Actions" arguments="{data: data}" /></f:fragment>
+    <f:fragment name="facts"><f:if condition="{data.webcon_facts}"><ocra:molecule.hours facts="{data.webcon_facts}" class="pgs-facts" /></f:if></f:fragment>
+</ocra:organism.pageSplit>
+</f:section>
+<f:section name="Actions"><f:variable name="primary" value="{f:if(condition: '{data.cta_link.url} && {data.cta_label}', then: 1, else: 0)}" /><f:variable name="secondary" value="{f:if(condition: '{data.secondary_link.url} && {data.secondary_label}', then: 1, else: 0)}" /><f:if condition="{primary} || {secondary}"><p class="pg-actions"><f:if condition="{primary}"><ocra:atom.pill href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</ocra:atom.pill></f:if><f:if condition="{secondary}"><ocra:atom.pill href="{f:uri.typolink(parameter: data.secondary_link)}" class="pill--sand">{data -> f:render.text(field: 'secondary_label')}</ocra:atom.pill></f:if></p></f:if></f:section>
+</html>

@@ -1,0 +1,720 @@
+# Quell — licence manifest (contract §2/§6). Every shipped file has a row; the importer's
+# assets filter fails on an unknown licence, a sha256 mismatch or a denylisted file.
+# Images: the fifteen photos were generated for the template by Formgong with ChatGPT image
+# generation (OpenAI); the buildings, places and people are fictional
+# (snapshot/extras/quell-astro/README.md, "Images"); MIT with the repo. Contract §2: keep them.
+# The 44 photos of the pages beyond the one-pager (projects, notes, practice, studio) were generated
+# for this site (Build/Templates/quell/image-prompts.json) and ship as derived/*.webp; giant-fill is
+# a small copy of col-1 for the footer name's photo fill.
+defaults:
+  author: Formgong
+  licence: MIT
+  licenceUrl: https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE
+  origin: formgong/quell-template@2395865
+  aiGenerated: true
+  generator: ChatGPT image generation by OpenAI, made for the template by Formgong
+  modifications: none (WebP as published)
+assets:
+  - source: assets/img/hero.webp
+    sha256: 4ebbaa4d1747a579076b487257eb74d3b3765b50af703a1e926a38973625e4e5
+    kind: content
+    role: hero
+    decision: keep
+    alt: 'A thin concrete arch curving over a dark hall in blue fog'
+  - source: assets/img/col-1.webp
+    sha256: a4e15a22c2f5d470492e05512adc8b3a0645dfd114704c680cc028f79889bdf2
+    kind: content
+    role: col-1
+    decision: keep
+    alt: 'Underside of a thin concrete canopy with narrow skylights'
+    notes: 'Also the photo inside the giant footer name (CSS background-clip: text, copied to Resources/Public/Themes/Quell/Images/).'
+  - source: assets/img/col-2.webp
+    sha256: 127376511cdded5d6d8292e6611b497ba8a0df87dbd2ee83b4122fa2411a7498
+    kind: content
+    role: col-2
+    decision: keep
+    alt: 'A corridor between rammed earth walls lit from above'
+  - source: assets/img/col-3.webp
+    sha256: 779970bc74e83ce72e9346bc52df0095d678cc77d96ca310ef954c72db4a1b9b
+    kind: content
+    role: col-3
+    decision: keep
+    alt: 'Mara Quell in the workshop'
+  - source: assets/img/work-1.webp
+    sha256: 9b8205d08fe3c14a153b7bf07faa9b2ba7b12ef1e60e48648940b5c1637dfdc3
+    kind: content
+    role: work-1
+    decision: keep
+    alt: 'A long concrete barrel vault on the salt flats'
+  - source: assets/img/work-2.webp
+    sha256: cd5eceba373e7927720d993301159ed042f6c760b75d98973cc4d7c175724c9a
+    kind: content
+    role: work-2
+    decision: keep
+    alt: 'A rammed earth house on a dry ridge'
+  - source: assets/img/work-3.webp
+    sha256: 4fc50eb021ee83c9b74ea4836079ee066e84268d3ea3fd9ae763a469ba7a811f
+    kind: content
+    role: work-3
+    decision: keep
+    alt: 'Inside a market hall under a folded concrete roof'
+  - source: assets/img/work-4.webp
+    sha256: ea6e3d85770dbe3f2086467f23b64771c0bbad766bda86df4b9690045c165883
+    kind: content
+    role: work-4
+    decision: keep
+    alt: 'A timber gridshell chapel among pine trees'
+  - source: assets/img/work-5.webp
+    sha256: 41ceffa63bb104bce5fb1d21926a23c4dee9441a69b54e9724534dac08a32b6b
+    kind: content
+    role: work-5
+    decision: keep
+    alt: 'Concrete umbrella canopies over a bus station at dusk'
+  - source: assets/img/work-6.webp
+    sha256: 3e4f09d47f04c05c217ea0a0078d4f3ffb7d143f7fd494b5267c00793c987841
+    kind: content
+    role: work-6
+    decision: keep
+    alt: 'A slender ribbed concrete water tower'
+  - source: assets/img/work-7.webp
+    sha256: 0161ceedceb01f004724d66ca1669a872006d4583fcbd0099a14d54aa92c88bc
+    kind: content
+    role: work-7
+    decision: keep
+    alt: 'A school gymnasium under a timber lattice roof'
+  - source: assets/img/work-8.webp
+    sha256: 46971e8213235b6d9d9b8a45c8a580cc00feee708a7ef2f31eec57e6c1214c7b
+    kind: content
+    role: work-8
+    decision: keep
+    alt: 'A cantilevered concrete shell roof over a ferry pier'
+  - source: assets/img/studio.webp
+    sha256: 8f1b24bdd53adbebd79966949ed5761fe47a091bf2708b3da72252820cafe336
+    kind: content
+    role: studio
+    decision: keep
+    alt: 'The studio: drawing tables and shell models'
+  - source: assets/img/models.webp
+    sha256: f6dec973d74fe762b77b9bc313ed33b5e244cb8927f7b6745976fbb1d44e997f
+    kind: content
+    role: models
+    decision: keep
+    alt: 'Plaster models of thin shells on a table'
+  - source: assets/img/hall.webp
+    sha256: 2a219554d3f5c5f143da3446fa8da3e892873a4e2630e8381d2cc76ce3e49d4a
+    kind: content
+    role: hall
+    decision: keep
+    alt: 'The Covered Market from the square'
+  # Generated for the pages beyond the one-pager (image-prompts.json), shipped as derived files.
+  - source: derived/salt-formwork.webp
+    sha256: 33140827a4292b746e0d6ff0ff07e7e25716d78b4963bfbf693f4fe5dff6cd27
+    kind: content
+    role: salt-formwork
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (salt-formwork)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The Salt Store half cast over pale timber falsework beside the salt pans'
+  - source: derived/salt-inside.webp
+    sha256: 803158a9d7e7a494f72fdb528f01504cea500c48784f7c70d32b4a4e5fb82cd2
+    kind: content
+    role: salt-inside
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (salt-inside)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Inside the Salt Store: a long thin vault over a white heap of salt, open to the lagoon'
+  - source: derived/salt-edge.webp
+    sha256: 2b187f7033a7ba133407436229947dce4809c5fe7fea4db49befa7025f36046f
+    kind: content
+    role: salt-edge
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (salt-edge)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The gable edge of the vault, a few centimetres thick against a grey sky'
+  - source: derived/salt-pans.webp
+    sha256: 5b87827e491b3c19f2a27f39f2014feadbadca25ee90c5ffc3ee80df2ca95d11
+    kind: content
+    role: salt-pans
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (salt-pans)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Salt pans at dawn, a rake in a heap of salt and the vault on the horizon'
+  - source: derived/ridge-wall.webp
+    sha256: ed980f05e5da3f9e28d02e6119a8a761af30cddc54e44dc712b54af3433bea05
+    kind: content
+    role: ridge-wall
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (ridge-wall)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A rammed-earth wall rising in its shuttering above olive trees and the sea'
+  - source: derived/ridge-living.webp
+    sha256: 021d2ea1205a6ec0f9aa978e51d67cdcc0c2cc8f92e710a9ecaf104c6c205250
+    kind: content
+    role: ridge-living
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (ridge-living)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A living room with layered earth walls and a deep window to the sea'
+  - source: derived/ridge-layers.webp
+    sha256: 2100aacfbd5bd5b91d2cd27829a775e9bf89a36311a0104ac738b893e8f1a643
+    kind: content
+    role: ridge-layers
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (ridge-layers)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The corner of a rammed-earth wall in layers of grey and ochre earth'
+  - source: derived/ridge-dusk.webp
+    sha256: a7e6bc565167449323ada34ea20fb0764dba1b96d4ee8f96acd3ea6de052d062
+    kind: content
+    role: ridge-dusk
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (ridge-dusk)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The small earth house on its rocky ridge at dusk, one window lit'
+  - source: derived/market-fold.webp
+    sha256: da71b97a9dc8dc857f02a4360c1f9e9353d00e21ac0286defe3592d2f3321013
+    kind: content
+    role: market-fold
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (market-fold)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Looking up into the folded concrete roof along a glazed ridge'
+  - source: derived/market-morning.webp
+    sha256: dcd2cba60b7a3a8fb39c375f52695c6989648256eb7c79e13d41ea4a6db4cdb0
+    kind: content
+    role: market-morning
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (market-morning)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A trader arranging oranges and lemons at a timber stall under the folded roof'
+  - source: derived/market-forms.webp
+    sha256: 54509ef010f49685f563c77d2eaee4903fb4e729518604469654c171450456e5
+    kind: content
+    role: market-forms
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (market-forms)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Timber formwork on props for one fold of the roof, in black and white'
+  - source: derived/market-dusk.webp
+    sha256: d45d0e50dd34b96a4a28983675b7963d0230a245503d07c6be2c0fc7da8b3de1
+    kind: content
+    role: market-dusk
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (market-dusk)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The folded roof meeting the town square at dusk'
+  - source: derived/chapel-laths.webp
+    sha256: 2c79c928265bf369af80b31b27cfe5ff492cdbecb855b8292c9513ee06837513
+    kind: content
+    role: chapel-laths
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (chapel-laths)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Carpenters bending pine laths into a lattice dome on a scaffold among pines'
+  - source: derived/chapel-inside.webp
+    sha256: 9ce48d87848c981c30d5819818546ac1e254593b32b68d97d0c02dafbc862f4b
+    kind: content
+    role: chapel-inside
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (chapel-inside)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Inside the chapel: a lattice of pale pine laths over wooden benches'
+  - source: derived/chapel-joint.webp
+    sha256: 02ab5d2b2be9b4f06d1e765fce6e963fb8af87ab1264a8f9caf28e41a86118ff
+    kind: content
+    role: chapel-joint
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (chapel-joint)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Pine laths crossing at a single galvanised bolt'
+  - source: derived/chapel-night.webp
+    sha256: f1a086d7cbde893d9e7572195170ae2f122347ebe318f546971357711b437346
+    kind: content
+    role: chapel-night
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (chapel-night)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The lattice chapel glowing among pines and fog at night'
+  - source: derived/bus-mould.webp
+    sha256: 7fe6fd52e90792137a79496494b2893a7a786e4d287fa159dd22ceaded85ee40
+    kind: content
+    role: bus-mould
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (bus-mould)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A saddle-shaped steel mould with reinforcement in a precast yard, a finished umbrella behind'
+  - source: derived/bus-under.webp
+    sha256: 11138b7052584c2e41b5c319a8bede2efd17dc97b08690e54345c913d3a23de2
+    kind: content
+    role: bus-under
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (bus-under)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The underside of a concrete umbrella in the rain'
+  - source: derived/bus-waiting.webp
+    sha256: 9f4bf5df575e235c6d5f588b4a03b69175f3fd0996c527964007b41d7a3689c2
+    kind: content
+    role: bus-waiting
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (bus-waiting)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Passengers waiting under the lit concrete umbrellas at dusk as a bus arrives'
+  - source: derived/bus-base.webp
+    sha256: ae6599c678b2375a2b7fe14a2fe423ed559a0b7a775a1556ec3260bf96952e9a
+    kind: content
+    role: bus-base
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (bus-base)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The foot of an umbrella column on wet paving'
+  - source: derived/tower-climb.webp
+    sha256: e1c60c66251511327885564d72f1d41507d77e91e64041170cb8ac9a4108f13d
+    kind: content
+    role: tower-climb
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (tower-climb)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The ribbed shaft of the water tower under construction, a crane at the top'
+  - source: derived/tower-up.webp
+    sha256: fb91b0ba741b63f6c6fcfe55b38d240dac0f2fd60bc2d4eee7660ce98e78e5ce
+    kind: content
+    role: tower-up
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (tower-up)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Looking up the ribbed shaft to the round tank'
+  - source: derived/tower-orchard.webp
+    sha256: 4cb431f5c45b77d52052d8c2f29f6cbd6eb8637115b1d911c9068ce548570d10
+    kind: content
+    role: tower-orchard
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (tower-orchard)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The water tower above an argan orchard in a dry valley'
+  - source: derived/tower-stair.webp
+    sha256: 1f2a28b6664ee6e112285f35049a6b63deb806d62fcfb1ba7c7668486eee75d2
+    kind: content
+    role: tower-stair
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (tower-stair)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A steel spiral stair inside the hollow concrete shaft'
+  - source: derived/gym-cassettes.webp
+    sha256: 21f948f932e1354efdf0d30c2a1a98baee06ab1acdc798ac2cfba7c8bb3a0df4
+    kind: content
+    role: gym-cassettes
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (gym-cassettes)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A crane lifting a timber lattice cassette onto the gymnasium beams'
+  - source: derived/gym-empty.webp
+    sha256: 097ab78d4050b7103587b994b9aad03bb76949fd6f602be78911bc10b8030bd2
+    kind: content
+    role: gym-empty
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (gym-empty)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The empty gymnasium under its timber lattice roof and skylights'
+  - source: derived/gym-lattice.webp
+    sha256: 4da4bd432141012d6103a60924a8e639d8e7cc4792226f58b75459bef5338d6a
+    kind: content
+    role: gym-lattice
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (gym-lattice)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The timber lattice and its skylights seen from below'
+  - source: derived/gym-rain.webp
+    sha256: 9692b16fbc136662fd839b66083a9389b52c6a2f0114c552aec6c40cd60beaae
+    kind: content
+    role: gym-rain
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (gym-rain)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The gymnasium among green hills and granite walls in the rain'
+  - source: derived/ferry-tip.webp
+    sha256: 7c9e07a28b24af73589539cb4042adaee692812e0f0c19c9897ff4c6f916a52f
+    kind: content
+    role: ferry-tip
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (ferry-tip)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The thin tip of the cantilevered shell against a pale sky'
+  - source: derived/ferry-hall.webp
+    sha256: 9b66a6b226a52cfbd0340d5587ac683145f3f3c3b7cc37a581a9a71dbb370e4a
+    kind: content
+    role: ferry-hall
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (ferry-hall)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The waiting hall under the shell, looking out to the river and a ferry'
+  - source: derived/ferry-dusk.webp
+    sha256: fc9e4bd435fa021b833930c85ebafaa1ac1ab2b46eb91b643975209dd7b89a7a
+    kind: content
+    role: ferry-dusk
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (ferry-dusk)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A ferry arriving under the long shell roof at dusk'
+  - source: derived/ferry-props.webp
+    sha256: 6e95dd3077382400302def3c569decc20ae69b35ea74b5e13cba4c6198c223c9
+    kind: content
+    role: ferry-props
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (ferry-props)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Timber props under the shell before the pour, in black and white'
+  - source: derived/note-thickness.webp
+    sha256: ca49708cb476cc002324cf8b56c4a41ef4c23f58286c7a294561df1a62c4f142
+    kind: content
+    role: note-thickness
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (note-thickness)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A thin plaster shell model beside a thick plaster block, in black and white'
+  - source: derived/note-earth.webp
+    sha256: 07a559bf819226ee193425187b0e1741ecb85f6dd130459cd6c62d74a3759ac3
+    kind: content
+    role: note-earth
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (note-earth)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Three rammed-earth test cubes beside a hand rammer and a sieve, in black and white'
+  - source: derived/note-formwork.webp
+    sha256: 27ce027d4eb0fc843a3d4d67311147a7486d242d6cfb55303151c7eb875561d1
+    kind: content
+    role: note-formwork
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (note-formwork)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Curved plywood rib templates and stacked formwork boards in a workshop, in black and white'
+  - source: derived/note-budgets.webp
+    sha256: 8e6edb5c9368a99771d3ca26c2e55ff2cb0eb8afe8cb319cd655de352dd634cb
+    kind: content
+    role: note-budgets
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (note-budgets)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Hand calculations, a scale ruler and a small shell model on a drawing table, in black and white'
+  - source: derived/stage-site.webp
+    sha256: cdbd180593e6210a3a9fece794d41552ceb07e62b3c2b35d066e7b6cf91287cc
+    kind: content
+    role: stage-site
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (stage-site)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Two architects walking across a pegged-out hillside site above the sea'
+  - source: derived/stage-models.webp
+    sha256: d75aa8bcb046a77b52eaa91348a8ca39d6963ac0017fbc83be2575ff8fef0d15
+    kind: content
+    role: stage-models
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (stage-models)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Three plaster shell models side by side on the studio table, in black and white'
+  - source: derived/stage-drawing.webp
+    sha256: 963c1a6ebc3049b2ddf406bc8e37c5643173b2233c036e3ef78e41f1cecfdaa5
+    kind: content
+    role: stage-drawing
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (stage-drawing)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A pencil drawing of a shell section on a drawing table by the window, in black and white'
+  - source: derived/stage-pour.webp
+    sha256: a1ca97a5f7f21639d7f0adb44da37fdbe39290d01e7fec2a7793c44c3669ab1e
+    kind: content
+    role: stage-pour
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (stage-pour)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Builders pouring concrete onto curved shell formwork'
+  - source: derived/studio-window.webp
+    sha256: ed2ef8c7af7d257cc63cc372804479dbdc8f79be6de7975f7002062ee8f9e7b4
+    kind: content
+    role: studio-window
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (studio-window)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The studio window on a granite street at dusk, shell models on the sill'
+  - source: derived/long-table.webp
+    sha256: 211c668179865402122ecd9c6951d4488974c15aae9da82f3c68d3ba30264d50
+    kind: content
+    role: long-table
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (long-table)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Four architects and engineers at one long studio table, in black and white'
+  - source: derived/model-shelf.webp
+    sha256: 379397b2661fda1296e22a41532da7d2b595f7c353f7e1558b8ccb78713546af
+    kind: content
+    role: model-shelf
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (model-shelf)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A shelf of white models of the eight buildings, in black and white'
+  - source: derived/chain-model.webp
+    sha256: b842731ad45b8db59d2f913cff6fd2982b8eef8ccc2de87143ff8a508b3084a5
+    kind: content
+    role: chain-model
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (chain-model)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A hanging chain model and its reflection in a mirror, in black and white'
+  # The giant footer name's photo fill (background-clip: text): col-1 at 640 px, quality 60
+  # (25 KB instead of 75 KB on every page); the css filter's replace points the CSS at it.
+  - source: derived/giant-fill.webp
+    sha256: 9ed1ad201c348b6378f65e45fa45d5231ccbf7716c274e905d3c1eefc33e728b
+    kind: chrome
+    role: giant-fill
+    decision: keep
+    modifications: 'resized to 640 px and re-encoded (WebP quality 60) from col-1.webp'
+    alt: ''
+  - source: extras/quell-astro/public/fonts/OFL-Archivo.txt
+    sha256: 108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b
+    kind: licence
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Archivo Project Authors
+    origin: formgong quell-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/quell-astro/public/fonts/archivo-normal-100-900-62125-latin-ext.woff2
+    sha256: a75c792f980dc1dbe0e85efb721808267e32d2e7ef6c4a99d525c842d8712a08
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Archivo Project Authors
+    origin: formgong quell-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: extras/quell-astro/public/fonts/archivo-normal-100-900-62125-latin.woff2
+    sha256: 4c98b9d490d1698ec95f2ff17a6c7d0e72691864c0c5d7bc2a2c161b45afe5ad
+    kind: font
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Archivo Project Authors
+    origin: formgong quell-astro.zip 1.0.0 (self-hosted subset of the Google Fonts release)
+    aiGenerated: false
+    generator: ''
+    modifications: none

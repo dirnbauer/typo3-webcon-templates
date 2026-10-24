@@ -1,0 +1,11 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The scalloped sun badge of the hero (upstream a.badge): the text runs twice round a ring that
+    turns slowly, a berry heart in the middle; the whole badge links to the booking form. id makes
+    the ring's text path unique on the page.
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="text" type="string" />
+<f:argument name="id" type="string" />
+<a class="badge" href="{href}" aria-label="{f:translate(key: 'hero.badge', domain: 'webcon_templates.themes.fernlow', arguments: {badge: text})}"><fernlow:atom.icon name="sun" class="sunbg" /><svg class="ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="{id}" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#{id}" textLength="276" lengthAdjust="spacing">{text} • {text} •</textPath></text></svg><fernlow:atom.icon name="heart" class="heart" /></a>
+</html>

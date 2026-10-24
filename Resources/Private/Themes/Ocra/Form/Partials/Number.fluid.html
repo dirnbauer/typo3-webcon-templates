@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    A number in upstream's stepper box (.fgk-qty) when properties.ocraStepper is set ("How many"):
+    the minus and plus buttons are revealed by the theme module Ocra/form (hidden attribute, so a
+    JS-off page has no dead buttons; the field itself always works). Else core's field.
+</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+        <f:variable name="aria" value="{}" />
+        <f:if condition="{validationResults.errors}"><f:variable name="aria" value="{invalid: 'true', describedby: '{element.uniqueIdentifier}-errors'}" /></f:if>
+        <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+            <f:if condition="{element.properties.ocraStepper}">
+                <f:then><div class="fgk-qty" data-ocra-qty><button type="button" data-ocra-step="-1" aria-label="{f:translate(key: 'form.less', domain: 'webcon_templates.themes.ocra')}" hidden>−</button><f:form.textfield type="number" property="{element.identifier}" id="{element.uniqueIdentifier}" errorClass="is-invalid" additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}" aria="{aria}" /><button type="button" data-ocra-step="1" aria-label="{f:translate(key: 'form.more', domain: 'webcon_templates.themes.ocra')}" hidden>+</button></div></f:then>
+                <f:else><f:form.textfield type="number" property="{element.identifier}" id="{element.uniqueIdentifier}" errorClass="is-invalid" additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}" aria="{aria}" /></f:else>
+            </f:if>
+        </f:render>
+    </f:form.validationResults>
+</formvh:renderRenderable>
+</html>

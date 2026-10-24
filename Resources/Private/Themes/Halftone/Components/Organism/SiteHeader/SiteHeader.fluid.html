@@ -1,0 +1,26 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Halftone's header (upstream Base.astro): one line on a hairline rule, sticky. The desks are the
+    navigation (the site's first menu level, the current one marked with the spot rule), then the
+    colour-scheme switch (System / Light / Dark; JS only, hidden without it). nameplate prints the
+    wordmark; the cover leaves it out because there the wordmark is the plate.
+</f:comment>
+<f:argument name="menu" type="iterable" optional="{true}" default="{}" />
+<f:argument name="homeLink" type="string" optional="{true}" default="/" />
+<f:argument name="siteName" type="string" optional="{true}" default="Halftone" />
+<f:argument name="nameplate" type="bool" optional="{true}" default="{true}" />
+<header class="bg-background border-border sticky top-0 z-40 border-b">
+    <div class="max-w-wide mx-auto flex flex-wrap items-baseline gap-x-5 gap-y-1 px-4 py-2.5">
+        <f:if condition="{nameplate}"><a class="font-ui text-primary shrink-0 text-lg leading-none font-black tracking-[-0.035em] no-underline" href="{homeLink}">{siteName}</a></f:if>
+        <div class="ht-bar flex w-full flex-wrap items-baseline gap-x-5 gap-y-1 sm:ms-auto sm:w-auto sm:justify-end">
+            <nav aria-label="{f:translate(key: 'header.desks', domain: 'webcon_templates.themes.halftone')}" class="ht-desks font-ui flex items-baseline gap-x-5 gap-y-1 text-sm">
+                <f:for each="{menu}" as="item"><a class="hover:text-primary aria-[current=page]:text-primary aria-[current=page]:border-current border-b-2 border-transparent no-underline" href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for>
+            </nav>
+            <button type="button" class="font-ui text-sm" data-halftone-theme hidden
+                data-label-system="{f:translate(key: 'theme.system', domain: 'webcon_templates.themes.halftone')}"
+                data-label-light="{f:translate(key: 'theme.light', domain: 'webcon_templates.themes.halftone')}"
+                data-label-dark="{f:translate(key: 'theme.dark', domain: 'webcon_templates.themes.halftone')}"><span class="sr-only">{f:translate(key: 'theme.label', domain: 'webcon_templates.themes.halftone')}: </span><span data-halftone-theme-label>{f:translate(key: 'theme.system', domain: 'webcon_templates.themes.halftone')}</span></button>
+        </div>
+    </div>
+</header>
+</html>

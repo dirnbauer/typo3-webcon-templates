@@ -20,10 +20,9 @@ webconTemplates:
     hours: "Mon – Thu 8:00 – 19:00\nFri 8:00 – 16:00\nSat 9:00 – 14:00"
     founded: '2014'
   navigation:
-    # Spare uids of the Odera block (Resources/Private/Data/Sites/odera.json):
-    # 7003 Book a visit, 7004 Treatments, 7005 Your visit, 7006 Team, 7007 Image credits.
+    # Spare uid of the Odera block (Resources/Private/Data/Sites/odera.json): 7003 Book a visit.
+    # The footer lists every page below the root (setup.typoscript), so footerPages is not used.
     ctaPage: 7003
-    footerPages: '7004,7005,7006,7003,7007'
 form:
   templates:
     templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Odera/Form/Templates/'

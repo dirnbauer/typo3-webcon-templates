@@ -1,0 +1,706 @@
+# Fernlow — mapping for `ddev typo3 webcon-templates:import fernlow`.
+# Schema: Documentation/Developer/Importer.md. Source: snapshot/pages/index.html
+# (formgong/fernlow-template v1.0.0 @ffd4f9f, MIT). Every section of the one-pager is mapped,
+# in source order, onto the shared archetypes of Build/Data/archetypes.json (the variants that
+# were designed for Fernlow: hero 12 wordmark, statement 12 bento, itemlist 12 services, cards 11
+# steps, team 11 arches, pricing 10 notes, testimonials 11 slider, faq 10, contact 11 booking).
+# Refine here, never in the generated files.
+schema: 1
+template: fernlow
+route: /
+rootUid: 7030
+locale: en-US
+websiteTitle: Fernlow Therapy
+
+strip:
+  drop:
+    - '.credit'                          # "Powered by Formgong" inside the form
+    - 'footer .foot-bottom p:last-child' # "Template powered by Formgong"
+    - 'form .hp'                         # Formgong honeypot (EXT:form brings its own)
+    - 'form .thanks'                     # JS-only success state (EXT:form confirmation finisher)
+    - 'form .status'
+
+# Upstream's in-page anchors. The nav entries open the inner pages, which go deeper than the
+# sections of the one-pager; the booking CTA, the reviews and the FAQ stay on the one-pager (the
+# booking section keeps upstream's id #book, as every Fernlow section keeps its upstream id).
+links:
+  anchors:
+    '#top': '{{page:home}}'
+    '#main': '{{page:home}}'
+    '#practice': '{{page:home}}#practice'
+    '#help': '{{page:help}}'
+    '#how': '{{page:how}}'
+    '#team': '{{page:team}}'
+    '#fees': '{{page:fees}}'
+    '#reviews': '{{page:home}}#reviews'
+    '#faq': '{{page:home}}#faq'
+    '#book': '{{page:home}}#book'
+
+text:
+  curlyQuotes: true
+  # Contract §2: fictional e-mail addresses are @example.com (upstream uses the reserved
+  # .example TLD); the phone number is already in the 555-01xx drama range.
+  replace:
+    - {from: 'hello@fernlow.example', to: 'hello@example.com'}
+  deny: ['formgong.com']               # endpoints and links; the credits still name Formgong
+
+layout:
+  header: 'body > header.top'
+  footer: 'body > footer.foot'
+
+css:
+  mode: plain
+  routes: ['/']
+  # Google Fonts is stripped; the Astro release zip carries the same faces as woff2.
+  fontFaces: ['extras/fernlow-astro/public/site.css']
+  # Upstream's inline script set html.js, [.rv].in, img.ok and .top.open; the shared runtime
+  # (Documentation/Developer/JavaScript.md) sets html.tpl-js and data-tpl-reveal-state="in|out".
+  # Specific rules first, the generic renames last. Nothing is hidden unless a module armed it:
+  # reveal states only exist when the reveal module ran, and the load fade-in of photos
+  # (upstream hid every photo until its script marked it loaded) is dropped, so a photo is never
+  # invisible because a script did not run.
+  replace:
+    - {from: '.js .in .squiggle path, .js .squiggle.in path', to: '.tpl-js [data-tpl-reveal-state="in"] .squiggle path'}
+    - {from: '.js .squiggle path', to: '.tpl-js [data-tpl-reveal-state] .squiggle path'}
+    - {from: '.js .rv.in', to: '.tpl-js [data-tpl-reveal-state="in"]'}
+    - {from: '.js .rv {', to: '.tpl-js [data-tpl-reveal-state] {'}
+    - {from: '.js .hero-media img:not(.ok) { opacity: 0; }', to: '/* (upstream hid the hero photo until loaded: dropped) */'}
+    - {from: '.js .ph img { opacity: 0; transition: opacity .9s ease, transform 1.2s var(--ease); }', to: '.tpl-js .ph img { transition: transform 1.2s var(--ease); }'}
+    - {from: '.js .ph img.ok { opacity: 1; }', to: '/* (upstream faded photos in once loaded: dropped) */'}
+    - {from: '.js .help-pic img.ok:not(.on) { opacity: 0; }', to: '/* (covered by .help-pic img:not(.on)) */'}
+    - {from: 'html:not(.js)', to: 'html:not(.tpl-js)'}
+    - {from: '.js ', to: '.tpl-js '}
+
+# Theme chrome → Resources/Private/Language/Themes/fernlow.xlf (domain webcon_templates.themes.fernlow).
+# The importer owns the whole file: frontend chrome first, then the backend wording of the theme
+# set (CType titles, variants, tones, backend layouts), all English (contract §8).
+labels:
+  skip.link: 'a.skip'
+  header.home: {source: '{siteName}, home page', note: 'aria-label of the logo links (header, menu, footer); ICU named argument siteName = the brand name of the site settings (upstream: "Fernlow Therapy, back to top" on the one-pager).'}
+  header.navigation: {select: 'header nav.nav', attr: aria-label}
+  header.book: {source: 'Book a free intro call', note: 'Header and menu button to the booking form.'}
+  header.bookShort: {source: 'Book a free call', note: 'The same button on phones (upstream hid the word "intro" there); keep it short.'}
+  menu.toggle: {select: 'header button.menu', attr: aria-label}
+  menu.close: {source: 'Close menu'}
+  menu.navigation: {source: 'Main menu', note: 'aria-label of the menu dialog on phones and tablets.'}
+  hero.badge: {source: '{badge}: book it', note: 'aria-label of the rotating badge link; ICU named argument badge = the badge text.'}
+  reviews.previous: {select: '#reviews [data-prev]', attr: aria-label}
+  reviews.next: {select: '#reviews [data-next]', attr: aria-label}
+  reviews.track: {select: '#reviews .quotes', attr: aria-label}
+  reviews.carousel: {source: 'carousel', note: 'aria-roledescription of the review track.'}
+  reviews.slideRole: {source: 'slide', note: 'aria-roledescription of one review (a group).'}
+  reviews.slide: {source: 'Review {current} of {total}', note: 'aria-label of one review slide.'}
+  reviews.count: {source: '{current} / {total}', note: 'Visible counter between the arrows.'}
+  form.optional: '#book .opt'
+  form.thanksText: {source: 'We’ve got your request. One of us will reply within one working day to find a time for your free intro call.', note: 'Upstream thank-you text, shown under the finisher message.'}
+  form.demo: {source: 'This is a demo site, so nothing was sent or stored.'}
+  form.again: {source: 'Send another request'}
+  footer.heading: '#foot-h'
+  footer.visit: 'footer .foot-grid > div:nth-child(2) > .fh'
+  footer.hours: 'footer .foot-grid > div:nth-child(3) > .fh'
+  footer.contact: 'footer .foot-grid > div:nth-child(4) > .fh'
+  footer.book: {source: 'Book a free intro call', note: 'Footer contact link to the booking form.'}
+  footer.emergency: 'footer .emergency'
+  footer.navigation: {source: 'Site'}
+  footer.legal: {source: 'Legal'}
+  footer.disclaimer: {source: 'A fictional practice: names, reviews and prices are examples.'}
+  footer.copyright: {source: '© {year} {siteName}', note: 'ICU: year and siteName are named arguments.'}
+  error.code: {source: '404', note: 'Oversized numeral on the error page (decorative, aria-hidden).'}
+  # Backend wording (theme set page.tsconfig and backend layouts).
+  wizard.group: {source: 'Fernlow'}
+  ctype.hero: {source: 'Opening (wordmark or page title)'}
+  ctype.statement: {source: 'The practice: statement, photos and figures'}
+  ctype.itemlist: {source: 'What we help with'}
+  ctype.cards: {source: 'How it works: step cards'}
+  ctype.team: {source: 'Therapists'}
+  ctype.pricing: {source: 'Fees: paper notes'}
+  ctype.testimonials: {source: 'Kind words'}
+  ctype.faq: {source: 'Questions'}
+  ctype.contact: {source: 'Booking'}
+  variant.hero.12: {source: 'Wordmark over the room photo'}
+  variant.hero.14: {source: 'Page title band'}
+  variant.statement.12: {source: 'Statement with photos, notes and figures'}
+  variant.itemlist.12: {source: 'Services, one photo each'}
+  variant.cards.11: {source: 'Tilted step cards'}
+  variant.team.11: {source: 'Arched portraits'}
+  variant.pricing.10: {source: 'Taped paper notes'}
+  variant.testimonials.11: {source: 'Review slider'}
+  variant.faq.10: {source: 'Question list'}
+  variant.contact.11: {source: 'Booking: intro and request form'}
+  tone.default: {source: 'Own colour (paper, fern, pink, sun, berry or peach)'}
+  tone.tone-muted: {source: 'Sun'}
+  tone.tone-inverse: {source: 'Fern'}
+  tone.tone-accent: {source: 'Berry'}
+  backendLayout.home: {source: 'Fernlow: home (one-pager)'}
+  backendLayout.page: {source: 'Fernlow: inner page'}
+  backendLayout.error: {source: 'Fernlow: error page'}
+  backendLayout.main: {source: 'Main content'}
+
+sections:
+  hero:
+    select: 'section#top'
+    archetype: hero
+    variant: wordmark
+    header_layout: 1
+    frame_class: default
+    fields:
+      header: '#hero-h .sr'                                              # Fernlow Therapy (the h1's text)
+      subheader: '#hero-h .word'                                         # fernlow. (the giant wordmark)
+      lead: '.hero-lead'
+      cta_label: '.hero-btns a.berry'
+      cta_link: {select: '.hero-btns a.berry', attr: href}
+      secondary_label: '.hero-btns a.ghost'
+      secondary_link: {select: '.hero-btns a.ghost', attr: href}
+      badge_text: {select: 'a.badge', attr: aria-label, replace: [{from: ': book it', to: ''}]}
+    files:
+      image: '.hero-media img'
+
+  about:
+    select: 'section#practice'
+    archetype: statement
+    variant: bento
+    header_layout: 2
+    frame_class: default
+    drop: ['.shape']                                                     # decorative shapes: drawn by the skin
+    fields:
+      header: 'h2.label'                                                 # The practice
+      lead: {select: 'p.statement', replace: [{from: 'feels safe', to: '*feels safe*'}]}
+      bodytext: {select: '.about-text', html: true}
+    files:
+      image: '.nook img'
+      images: {select: '.door img', all: true}
+    facts:
+      select: '.facts > li'
+      fields:
+        value: 'strong'
+        label:
+          select: ':scope'
+          replace:
+            - {from: '4therapists', to: 'therapists'}
+            - {from: '15 minfree', to: 'free'}
+            - {from: '2 weeksusual', to: 'usual'}
+            - {from: '6 daysa week', to: 'a week'}
+
+  help:
+    select: 'section#help'
+    archetype: itemlist
+    variant: services
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'h2.label'                                                 # What we help with
+      lead: {select: 'p.statement', replace: [{from: '15-minute call', to: '*15-minute call*'}]}
+    # Upstream keeps the five photos in one sticky frame beside the rows (data-pic = row index),
+    # so the items are the photos and every text field reads the n-th row (parallel).
+    items:
+      select: '.help-pic img'
+      fields:
+        kicker: {select: '.row .num', parallel: true}
+        title: {select: '.row h3', parallel: true}
+        text: {select: '.row > p:not(.meta)', parallel: true}
+        period: {select: '.row .meta', parallel: true}
+        link_label: {select: '.row .pick', parallel: true}
+        category: {select: '.row .pick', attr: data-topic, parallel: true}   # booking topic: the skin appends #topic=<category>
+        link: {value: '{{page:book}}'}                                       # JS keeps the link on a page that has the form
+      files:
+        image: ':scope'
+
+  how:
+    select: 'section#how'
+    archetype: cards
+    variant: steps
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: '.how-head > p.label'
+      header: '.how-head > h2'
+      lead: '.how-head > p:not(.label)'
+    items:
+      select: 'li.card'
+      fields:
+        badge: '.tab'
+        title: 'h3'
+        text: 'p'
+        tone: {select: ':scope', attr: class, map: {c1: accent, c2: default, c3: inverse, c4: muted}, optional: true}
+
+  team:
+    select: 'section#team'
+    archetype: team
+    variant: arches
+    header_layout: 2
+    frame_class: default
+    drop: ['.shape']
+    fields:
+      header: 'h2.label'                                                 # Who you’ll talk to
+      lead: 'p.statement'
+    items:
+      select: 'li.person'
+      fields:
+        title: 'h3'
+        accent: '.role'
+        text: 'p:not(.role)'
+      files:
+        image: '.ph img'
+
+  fees:
+    select: 'section#fees'
+    archetype: pricing
+    variant: notes
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'h2.label'                                                 # Fees
+      lead: {select: 'p.statement', replace: [{from: 'small print', to: '*small print*'}]}
+      # The two paragraphs under the notes, one per line (|), their bold openings as *accents*
+      # (the skin renders them as <p> with <strong>).
+      note:
+        select: '.fee-foot > p'
+        all: true
+        join: '|'
+        replace:
+          - {from: 'Lower-fee places from $55.', to: '*Lower-fee places from $55.*'}
+          - {from: 'Cancelling is free', to: '*Cancelling is free*'}
+    items:
+      select: 'article.note'
+      fields:
+        title: 'h3'
+        value:
+          select: '.price'
+          replace:
+            - {from: ' 15 min', to: ''}
+            - {from: ' 50 min', to: ''}
+            - {from: ' 75 min', to: ''}
+        period: '.price small'
+      features:
+        select: 'ul > li'
+        fields:
+          label: ':scope'
+
+  voices:
+    select: 'section#reviews'
+    archetype: testimonials
+    variant: slider
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'h2'                                                       # Kind words
+      eyebrow: '.voices-head .tag'                                       # Sample reviews (the outlined tag under the heading)
+    items:
+      select: 'figure.q'
+      fields:
+        text: 'blockquote'
+        title:
+          select: 'figcaption'
+          replace:
+            - {from: ' · individual therapy', to: ''}
+            - {from: ' · couples therapy', to: ''}
+            - {from: ' · online sessions', to: ''}
+            - {from: ' · anxiety and stress', to: ''}
+        accent: {select: 'figcaption span', replace: [{from: '· ', to: ''}]}
+
+  faq:
+    select: 'section#faq'
+    archetype: faq
+    variant: list
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'h2.label'                                                 # Questions
+      lead: 'p.statement'
+    items:
+      select: '.faq-list > details'
+      fields:
+        title: 'summary'
+        content: {select: 'p', html: true}                               # faq answers are RTE (archetype item form)
+
+  book:
+    select: 'section#book'
+    archetype: contact
+    variant: booking
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: '.book-intro > p.label'
+      header: {select: '.book-intro > h2', replace: [{from: 'to talk.', to: 'to *talk*.'}]}
+      lead: '.book-intro > p:not(.label)'
+      # The booking form is an EXT:form element in the data folder (page "data" below);
+      # the contact skin renders the form it points to (Forms/Fernlow/booking.form.yaml).
+      records: {value: '{{record:data/booking-form}}', raw: true}
+    facts:
+      values:
+        - {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}
+        - {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}
+
+
+# Page tree. The upstream is a one-pager: home keeps every section in source order. The inner
+# pages go deeper than home instead of repeating it: each opens with a hero "page" band (layout
+# 14 = the page's h1) whose facts are new, then the home section the page is about, then copy
+# home does not have, and every page ends with a next step (the booking form or a closing band
+# with the intro-call button). Book, What we help with, How it works, Team, Fees and Image credits
+# use the block's spare uids (root+3 … root+8) so the theme set can name them in settings.yaml
+# (header button = navigation.ctaPage, footer list = navigation.footerPages). "FAQ" is a link
+# page (doktype 3) to the one-pager's section, so the header has upstream's five entries.
+# One label per intent: every link to the booking form says "Book a free intro call" (the hero
+# keeps upstream's "Book a free 15-minute call", the rows their "Ask about this").
+pages:
+  - key: home
+    route: /
+    title: 'Counselling and psychotherapy, in the room or online'
+    navTitle: Home
+    slug: /
+    backendLayout: WebconFernlowHome
+    backendLayoutNextLevel: WebconFernlowPage
+    description: {select: 'meta[name="description"]', attr: content}
+    content: [hero, about, help, how, team, fees, voices, faq, book]
+    children:
+      - key: help
+        uid: 7034
+        title: What we help with
+        slug: /what-we-help-with
+        description: 'Individual and couples therapy, anxiety and stress, online sessions and the free intro call at Fernlow, the other things people bring, and what we can’t help with here.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Our work
+              header: 'Start *wherever* you are'
+              lead: 'You don’t need a diagnosis, a referral or the right words. Most people arrive with a feeling that something has to change. Working out what, and how, is what the sessions are for.'
+              caption: The window seat in room one
+              cta_label: Book a free intro call
+              cta_link: '{{page:help}}#book'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-window-seat-821d2eb1.webp', alt: 'A deep window seat in an old brick wall with berry and mustard cushions, a teal blanket and a carafe of water, ferns outside the open window'}
+            collections:
+              webcon_facts:
+                - {fields: {value: '18+', label: 'adults, on their own or as a couple'}}
+                - {fields: {value: '2', label: 'languages: English and Portuguese'}}
+                - {fields: {value: '3', label: 'ways to meet: the room, video or phone'}}
+                - {fields: {value: '1', label: 'therapist, from the first session to the last'}}
+          - help
+          - key: other-topics
+            ctype: textmedia
+            header_layout: 2
+            fields:
+              header: Other things people bring
+              subheader: 'The five above are where most people start. These come up *just as often*, on their own or underneath something else.'
+              bodytext: '<ul><li><strong>Grief and loss</strong>A death, a separation, a diagnosis, a move away from everything you knew. Grief rarely keeps to a timetable, and it doesn’t have to here.</li><li><strong>Big changes</strong>A new baby, children leaving home, retirement, a new country. Good changes can unsettle you too.</li><li><strong>Work and burnout</strong>Dreading Mondays, never quite switching off, or a job that has slowly taken over everything else.</li><li><strong>Family patterns</strong>The same row at every holiday, a parent who needs more care, the things nobody in the family talks about.</li><li><strong>Self-esteem</strong>A harsh inner voice, comparing yourself with everyone, finding it hard to say no.</li><li><strong>A late diagnosis</strong>Making sense of an ADHD or autism diagnosis in adult life, and of the years before it. We adapt how sessions run, not only what we talk about.</li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-garden-1c2d345b.webp', alt: 'An empty oak bench in a small walled garden, with ferns and marigolds in terracotta pots and a teal watering can on the brick path', description: 'The garden behind the practice'}
+          - key: not-here
+            ctype: text
+            header_layout: 2
+            fields:
+              header: What we can’t help with here
+              subheader: 'We’d rather say so now than after a waiting list. These need a different service, and we’ll gladly help you *find one* on the intro call.'
+              bodytext: '<ul><li><strong>Crisis and emergencies</strong>We can’t respond to urgent situations or watch messages out of hours. If you or someone else is in danger, call your local emergency number.</li><li><strong>Diagnosis and medication</strong>We don’t diagnose or prescribe. Your doctor or a psychiatrist can, and we can work alongside them.</li><li><strong>Children and teenagers</strong>We see adults from 18. For younger people a specialist service is the better fit.</li><li><strong>Reports for court or work</strong>We don’t write assessments or legal reports. Sessions stay between you and your therapist.</li></ul>'
+          - book
+      - key: how
+        uid: 7035
+        title: How it works
+        slug: /how-it-works
+        description: 'How therapy at Fernlow works, from the free intro call to the last session: what the first session is like, practical questions, and how to start.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Getting started
+              header: 'One small step *at a time*'
+              lead: 'From the first phone call to the last session, you decide the pace. This is what happens at each step, and what you can expect from us along the way.'
+              caption: Water, tissues and no rush
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-first-session-374f64ac.webp', alt: 'A small oak table set for a session: a carafe of water, two glasses, a box of tissues, a closed notebook and a brass clock beside a teal armchair'}
+            collections:
+              webcon_facts:
+                - {fields: {value: '1 day', label: 'to reply to your message or call'}}
+                - {fields: {value: '48 h', label: 'notice to move a session, free of charge'}}
+                - {fields: {value: '1', label: 'session at a time, never a block booked ahead'}}
+                - {fields: {value: '6 weeks', label: 'or so between looking back together'}}
+          - how
+          - key: first-session
+            ctype: textmedia
+            header_layout: 2
+            imageorient: 26
+            fields:
+              header: Your first session
+              subheader: 'What the first fifty minutes are like, so *nothing* about them comes as a surprise.'
+              bodytext: '<ul><li><strong>Before</strong>We email a short plan: where to go, who you’ll meet, what the room looks like and how to tell us if you’d like anything to be different.</li><li><strong>Arriving</strong>Come straight to the garden door at Linden Yard. Your therapist meets you there, so there is no reception desk and no waiting room unless you want one.</li><li><strong>The session</strong>Mostly talking, at your pace. Your therapist asks what brought you here and what you’d like to be different. You can skip any question.</li><li><strong>Breaks</strong>Step outside, get some water, sit somewhere else in the room. Online, you can turn the camera off at any point.</li><li><strong>Afterwards</strong>We agree whether to meet again and how often. If it doesn’t feel right, we help you find someone who fits better.</li><li><strong>Between sessions</strong>No homework unless you’d like some. If something comes up, email your therapist: they reply within a working day.</li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-hallway-9c9bd702.webp', alt: 'A short apricot hallway with a mustard scarf on oak hooks and a fern on a stool, the teal garden door half open onto a sunny courtyard', description: 'The garden door, from inside'}
+          - key: practical-faq
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: Practical questions
+              lead: The small things people wonder about before they start.
+            collections:
+              webcon_items:
+                - {fields: {title: 'Can I bring someone to my first session?', content: '<p>Yes, for part of it or all of it. Some people bring a partner or a friend the first time and come on their own after that. Just tell us when you book.</p>'}}
+                - {fields: {title: 'What if I don’t get on with my therapist?', content: '<p>Say so, in the session or by email. It happens, and nobody takes it personally. We’ll suggest one of the others, or someone outside the practice.</p>'}}
+                - {fields: {title: 'Do you keep notes?', content: '<p>Brief ones, kept securely and only for your therapist’s work with you. You can ask to see them, and your therapist explains in the first session how long they are kept.</p>'}}
+                - {fields: {title: 'Can I take a break and come back later?', content: '<p>Yes. Plenty of people stop for a few months and come back when something new comes up. Your therapist keeps a slot for you if they can.</p>'}}
+                - {fields: {title: 'What if I’m running late?', content: '<p>Come anyway. The session still ends on time so the next person isn’t kept waiting, and it costs the usual fee.</p>'}}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Book
+              header: 'Start with *fifteen minutes*'
+              lead: 'A free call by phone or video, at a time that suits you. Ask anything you like, then decide in your own time.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+      - key: team
+        uid: 7036
+        title: Team
+        slug: /team
+        description: 'The four therapists at Fernlow, how each of them works, their training and languages, and how we are supervised.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Our team
+              header: 'Four rooms, four *listeners*'
+              lead: 'Each of us has a room of our own at Linden Yard and a way of working that suits it. Ask for someone by name, or tell us a little on the intro call and we’ll suggest who fits.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {value: '60+', label: 'years in practice between the four of us'}}
+                - {fields: {value: '2018', label: 'when Nadia turned the old print shop into Fernlow'}}
+                - {fields: {value: 'Weekly', label: 'supervision for every one of us'}}
+          - key: team
+            ctype: webcon_templates_team
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: The therapists
+              lead: 'Every one of us trained for years, sees a supervisor every week and still thinks the first ten minutes of a new session matter most.'
+            collections:
+              webcon_items:
+                - fields: {title: Nadia Brennan, accent: 'Psychotherapist, founder', text: 'Twenty years in practice, the last eight at Fernlow, which she opened in the old print shop because she wanted rooms with daylight and a door to the garden. Works with grief, big life changes and patterns that keep coming back.', kicker: 'Integrative psychotherapy · Clinical supervisor · English'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp', alt: 'Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair'}]}
+                - fields: {title: Tomás Ferreira, accent: Couples therapist, text: 'Helps couples slow down the arguments that go in circles and hear what the other person is actually saying. He sees both of you together, and each of you alone now and then. Before he trained as a therapist he taught primary school.', kicker: 'Couples and family therapy · English and Portuguese'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp', alt: 'Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window'}]}
+                - fields: {title: Ruth Adeyemi, accent: Counsellor, text: 'Anxiety, stress and burnout, with practical things to try on the hard days and time to understand where they come from. She keeps the first session deliberately ordinary, and works well with people who have never talked to anyone before.', kicker: 'Person-centred counselling · Evenings and Saturdays'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp', alt: 'Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat'}]}
+                - fields: {title: Ivo Lindqvist, accent: 'Therapist, online sessions', text: 'Sees clients by video and phone, early in the morning and in the evening, from a small study full of books. Calm, patient and fine with long silences. Many of his clients have never met him in the room, and that suits them well.', kicker: 'Psychodynamic therapy · Video and phone only · From 7:00'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp', alt: 'Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk'}]}
+          - key: how-we-work
+            ctype: text
+            header_layout: 2
+            fields:
+              header: How we work
+              subheader: 'What stays the same, *whoever you see*.'
+              bodytext: '<ul><li><strong>Trained and registered</strong>Every therapist at Fernlow has completed a professional training of at least four years and is registered with a national body for counsellors and psychotherapists.</li><li><strong>Supervised every week</strong>We each talk our work through with an experienced colleague outside the practice. It keeps us honest, and it keeps your sessions about you.</li><li><strong>Confidential</strong>What you say stays with your therapist. The rare exceptions are explained in plain words in your first session.</li><li><strong>Neurodivergent-friendly</strong>A plan before you come, breaks whenever you like, written summaries if they help, the camera optional online.</li></ul>'
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Book
+              header: 'Ask for someone *by name*'
+              lead: 'Tell us on the form or on the phone who you’d like to see. If you’re not sure yet, we’ll suggest someone after the free intro call.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+      - key: fees
+        uid: 7037
+        title: Fees
+        slug: /fees
+        description: 'What therapy at Fernlow costs: the free intro call, individual and couples sessions, lower-fee places, paying, receipts and cancelling.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: What it costs
+              header: 'Clear prices, paid *as you go*'
+              lead: 'We’d rather you spend your energy on the sessions than on working out what they cost. This is everything about money in one place, including what to do if it gets tight.'
+              caption: Paperwork kept short
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-desk-643b2912.webp', alt: 'An oak writing desk under a sunny window with a kraft envelope, a fountain pen, a pink cup of pencils, a teal mug and a fern'}
+            collections:
+              webcon_facts:
+                - {fields: {value: 'Card', label: 'or bank transfer, after each session'}}
+                - {fields: {value: 'Same day', label: 'itemised receipts by email'}}
+                - {fields: {value: '$0', label: 'deposits, sign-up fees or session bundles'}}
+          - fees
+          - key: paying
+            ctype: text
+            header_layout: 2
+            fields:
+              header: Paying and receipts
+              subheader: 'The practical side, so it never has to take up *session time*.'
+              bodytext: '<ul><li><strong>When you pay</strong>At the end of each session, never in advance. Nothing to buy up front and nothing to sign.</li><li><strong>How you pay</strong>By card in the room, or with a payment link by email after an online session. A bank transfer works too.</li><li><strong>Receipts</strong>An itemised receipt arrives by email the same day. Some health insurers and employee schemes pay back part of the fee, and the receipt has everything they usually ask for.</li><li><strong>If money gets tight</strong>Tell your therapist. We can move to fortnightly sessions, offer one of the lower-fee places or plan a good ending together, whatever suits you best.</li></ul>'
+          - key: money-faq
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: Money questions
+              lead: The things people would rather not have to ask in person.
+            collections:
+              webcon_items:
+                - {fields: {title: 'Is the fee the same for every therapist?', content: '<p>Yes. Whoever you see, and whether you meet in the room or online, an individual session costs the same, and so does a couples session.</p>'}}
+                - {fields: {title: 'Who can have a lower-fee place?', content: '<p>Anyone who needs one: students, people between jobs, anyone on a tight budget. We keep a few each week, so there may be a short wait for a regular time.</p>'}}
+                - {fields: {title: 'What happens if I miss a session?', content: '<p>If you tell us at least two days before, nothing is charged. A late cancellation is charged in full, but illness and real emergencies are not, and we’ll always talk with you before sending a bill.</p>'}}
+                - {fields: {title: 'Can my employer or insurer pay?', content: '<p>Often, yes. We can invoice an employer scheme directly, and for insurers you get an itemised receipt to claim with. Ask them first how many sessions they cover.</p>'}}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Book
+              header: 'Start with a *free* call'
+              lead: 'Fifteen minutes by phone or video to ask about fees, times or anything else. No card details, no obligation to book.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+      - key: faq-link
+        title: FAQ
+        slug: /faq
+        doktype: 3
+        fields: {link: '{{page:home}}#faq'}
+        content: []
+      - key: book
+        uid: 7033
+        title: Book a free intro call
+        slug: /book
+        description: 'Book a free 15-minute intro call with Fernlow. Pick a topic, tell us how to reach you, and we reply within one working day.'
+        content:
+          - {section: book, key: book, header_layout: 1}
+          - key: booking-faq
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: After you press send
+              lead: What happens between your message and your first session.
+            collections:
+              webcon_items:
+                - {fields: {title: 'What happens after I send the form?', content: '<p>One of us reads it the same day and replies within one working day, by email or phone, as you asked. We suggest two or three times for the intro call, and you pick one.</p>'}}
+                - {fields: {title: 'Who will call me?', content: '<p>Usually the therapist whose way of working fits what you wrote. If you asked for someone by name, it’s them. The email says who will call and when.</p>'}}
+                - {fields: {title: 'Can I move or cancel the intro call?', content: '<p>Of course. Reply to our email or ring us. It costs nothing, and you don’t need to give a reason.</p>'}}
+                - {fields: {title: 'Do I need to prepare anything?', content: '<p>No. A quiet place for fifteen minutes is enough. If it helps, jot down one or two things you’d like to ask.</p>'}}
+                - {fields: {title: 'Where do I go for the first session?', content: '<p>Linden Yard, 18 Alder Street, straight to the garden door. The entrance is step-free, and the plan we send before your first session has a photo of the door.</p>'}}
+                - {fields: {title: 'What if I don’t hear back?', content: '<p>Look in your spam folder first, then ring us on a weekday between 9:00 and 17:00. A message never goes unanswered on purpose.</p>'}}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Call or write
+              header: 'Rather pick up *the phone*?'
+              lead: 'Ring us on a weekday between nine and five, or write. Either way, one of us replies within a working day.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}#book'
+            collections:
+              webcon_facts:
+                - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+      - key: credits
+        uid: 7038
+        title: Image credits
+        slug: /image-credits
+        navHide: true
+        description: Who made the photos on this site and under which licence.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: About this site
+              header: 'Image *credits*'
+              lead: 'Most photos on this site were made for the Fernlow template and are published with it under the MIT licence; five more were generated for these inner pages. The people and rooms are fictional.'
+          - key: credits
+            ctype: textmedia
+            header_layout: 100
+            generate: imageCredits
+            fields:
+              header: Photo credits
+              imagecols: 4
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Book
+              header: 'Meet the people *behind* the pictures'
+              lead: 'Four therapists, a garden door and a free fifteen-minute call. Ask anything you like, then decide in your own time.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+  - key: '404'
+    uid: 7031
+    title: Page not found
+    slug: /404
+    navHide: true
+    backendLayout: WebconFernlowError
+    content:
+      - key: not-found
+        ctype: text
+        header_layout: 1
+        fields:
+          header: 'This page has wandered *off*'
+          bodytext: '<p>The address may have changed, or the page never existed. Start again on the <a href="{{page:home}}">home page</a> or <a href="{{page:book}}">book a free intro call</a>.</p>'
+  - key: data
+    uid: 7032
+    title: Data
+    slug: /data
+    doktype: 254
+    navHide: true
+    content:
+      # Never rendered on its own: the booking sections point at it (records).
+      - key: booking-form
+        ctype: form_formframework
+        header_layout: 100
+        fields:
+          header: Fernlow intro call form
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Fernlow/booking.form.yaml'

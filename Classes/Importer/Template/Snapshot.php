@@ -109,6 +109,12 @@ final class Snapshot
         if (str_contains('/' . $path . '/', '/../')) {
             throw new ImporterException(sprintf('Refusing snapshot path with "..": %s', $path), 1792100202);
         }
+        // Derived files (Build/Templates/<slug>/derived/): made from upstream sources that the
+        // built pages do not contain as images, e.g. the static end frame of a Lottie animation
+        // (contract §10: no Lottie runtime). They pass the same assets.yaml gate as snapshot files.
+        if (str_starts_with($path, 'derived/')) {
+            return $this->template->templateDir() . '/' . $path;
+        }
 
         return $this->template->snapshotDir() . '/' . ltrim($path, '/');
     }

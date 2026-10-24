@@ -37,6 +37,12 @@
         <target>Wörter in *Sternchen* werden hervorgehoben; ein | beginnt eine neue Zeile.</target>
       </segment>
     </unit>
+    <unit id="lead.label">
+      <segment state="final">
+        <source>Lead</source>
+        <target>Vorspann</target>
+      </segment>
+    </unit>
     <unit id="webcon_items.label">
       <segment state="final">
         <source>Logos</source>

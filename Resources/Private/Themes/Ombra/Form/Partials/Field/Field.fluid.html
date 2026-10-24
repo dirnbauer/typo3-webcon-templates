@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Field frame of Ombra's form (core Partials/Field/Field with upstream's markup): a grid cell
+    with the element's containerClassAttribute (form-field, form-field--full), the mono
+    .label-eyebrow label with upstream's decorative " *" for required fields, the underlined
+    control, errors as .form-error and the description as .form-hint.
+</f:comment>
+<f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+    <f:if condition="{renderFieldset} == 1">
+        <f:then>
+            <fieldset class="{element.properties.fieldsetClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}">
+                <legend class="label-eyebrow{f:if(condition: '{doNotShowLabel} == 1', then: ' tpl-sr')}">{formvh:translateElementProperty(element: element, property: 'label')}<f:if condition="{element.required}"> <span aria-hidden="true">*</span></f:if></legend>
+                <f:render section="Element" arguments="{_all}" />
+            </fieldset>
+        </f:then>
+        <f:else>
+            <div class="{element.properties.containerClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}">
+                <label class="{element.properties.labelClassAttribute}{f:if(condition: '{doNotShowLabel} == 1', then: ' tpl-sr')}" for="{element.uniqueIdentifier}">{formvh:translateElementProperty(element: element, property: 'label')}<f:if condition="{element.required}"> <span aria-hidden="true">*</span></f:if></label>
+                <f:render section="Element" arguments="{_all}" />
+            </div>
+        </f:else>
+    </f:if>
+</f:form.validationResults>
+
+<f:section name="Element">
+    <f:format.raw>{elementContent}</f:format.raw>
+    <f:if condition="{validationResults.flattenedErrors} && {renderFieldset} != 1">
+        <p id="{element.uniqueIdentifier}-errors" class="form-error" role="alert"><f:for each="{validationResults.errors}" as="error" iteration="e">{formvh:translateElementError(element: element, error: error)}<f:if condition="{e.isLast}"><f:else> </f:else></f:if></f:for></p>
+    </f:if>
+    <f:if condition="{element.properties.elementDescription}">
+        <p id="{element.uniqueIdentifier}-desc" class="form-hint">{formvh:translateElementProperty(element: element, property: 'elementDescription')}</p>
+    </f:if>
+</f:section>
+</html>

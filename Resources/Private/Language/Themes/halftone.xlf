@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.halftone">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.desks">
+      <segment>
+        <source>Desks</source>
+      </segment>
+    </unit>
+    <unit id="theme.label">
+      <notes>
+        <note>Visually hidden prefix of the scheme switch (System / Light / Dark).</note>
+      </notes>
+      <segment>
+        <source>Colour scheme</source>
+      </segment>
+    </unit>
+    <unit id="theme.system">
+      <segment>
+        <source>System</source>
+      </segment>
+    </unit>
+    <unit id="theme.light">
+      <segment>
+        <source>Light</source>
+      </segment>
+    </unit>
+    <unit id="theme.dark">
+      <segment>
+        <source>Dark</source>
+      </segment>
+    </unit>
+    <unit id="posts.by">
+      <notes>
+        <note>Byline of a story card or article; author = the page author field.</note>
+      </notes>
+      <segment>
+        <source>By {author}</source>
+      </segment>
+    </unit>
+    <unit id="posts.minutes">
+      <notes>
+        <note>Reading time; minutes = words / 200, at least 1.</note>
+      </notes>
+      <segment>
+        <source>{minutes} min</source>
+      </segment>
+    </unit>
+    <unit id="posts.stories">
+      <notes>
+        <note>Folio count of a desk.</note>
+      </notes>
+      <segment>
+        <source>{count, plural, one {# story} other {# stories}}</source>
+      </segment>
+    </unit>
+    <unit id="posts.span">
+      <notes>
+        <note>Folio months, oldest to newest.</note>
+      </notes>
+      <segment>
+        <source>{first} – {last}</source>
+      </segment>
+    </unit>
+    <unit id="posts.photoEssay">
+      <notes>
+        <note>Spot label box of the photo essay strip.</note>
+      </notes>
+      <segment>
+        <source>Photo essay</source>
+      </segment>
+    </unit>
+    <unit id="posts.moreFrom">
+      <notes>
+        <note>Rail list heading when the element has no header of its own.</note>
+      </notes>
+      <segment>
+        <source>More from {desk}</source>
+      </segment>
+    </unit>
+    <unit id="posts.related">
+      <notes>
+        <note>Related list heading when the element has no header of its own.</note>
+      </notes>
+      <segment>
+        <source>Related reading</source>
+      </segment>
+    </unit>
+    <unit id="article.filedTo">
+      <notes>
+        <note>Line above the byline cards: Filed to &lt;desk&gt;.</note>
+      </notes>
+      <segment>
+        <source>Filed to</source>
+      </segment>
+    </unit>
+    <unit id="footer.more">
+      <segment>
+        <source>More</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments. The masthead (colophon) names the editor.</note>
+      </notes>
+      <segment>
+        <source>© {year} {siteName}.</source>
+      </segment>
+    </unit>
+    <unit id="footer.themeName">
+      <notes>
+        <note>Linked to the upstream theme repository.</note>
+      </notes>
+      <segment>
+        <source>Halftone</source>
+      </segment>
+    </unit>
+    <unit id="footer.themeBy">
+      <segment>
+        <source>theme by ondelva.</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <segment>
+        <source>A fictional magazine: the desks, stories and contributors are invented; the photographs are real and credited.</source>
+      </segment>
+    </unit>
+    <unit id="footer.github">
+      <notes>
+        <note>aria-label of the icon link to the theme repository.</note>
+      </notes>
+      <segment>
+        <source>Halftone on GitHub</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Halftone</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Page head</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Stories (cover, desk, rail, related)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.facts">
+      <segment>
+        <source>By the numbers</source>
+      </segment>
+    </unit>
+    <unit id="ctype.team">
+      <segment>
+        <source>Contributors</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page head: label box, title, standfirst and folio</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.10">
+      <segment>
+        <source>Cover plate: wordmark, lead story and cover lines</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.11">
+      <segment>
+        <source>Rail list: more from a desk (pick the desk)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.12">
+      <segment>
+        <source>Desk block: link the desk (heading, folio, closing tile), pick the stories (none = its four newest)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.13">
+      <segment>
+        <source>Photo essay strip: one story on a plate (label = header, else its kicker)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.15">
+      <segment>
+        <source>Desk front: plate, cover lines and the rest of the desk (pick the desk; link a story to lead with, else its newest)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Related reading (pick the stories)</source>
+      </segment>
+    </unit>
+    <unit id="variant.facts.12">
+      <segment>
+        <source>Rail figures: value, label and source</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.12">
+      <segment>
+        <source>Masthead, grouped by title (Role: &quot;Title, qualifier&quot;)</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.14">
+      <segment>
+        <source>Byline card (for the data folder)</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Paper</source>
+      </segment>
+    </unit>
+    <unit id="focus.label">
+      <segment>
+        <source>Picture focus</source>
+      </segment>
+    </unit>
+    <unit id="focus.right">
+      <segment>
+        <source>Right (default)</source>
+      </segment>
+    </unit>
+    <unit id="focus.center">
+      <segment>
+        <source>Centre</source>
+      </segment>
+    </unit>
+    <unit id="focus.left">
+      <segment>
+        <source>Left</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.cover">
+      <segment>
+        <source>Halftone: cover</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.desk">
+      <segment>
+        <source>Halftone: desk front</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.report">
+      <segment>
+        <source>Halftone: report (rail beside the text)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.brief">
+      <segment>
+        <source>Halftone: brief (rail below the text)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.essay">
+      <segment>
+        <source>Halftone: photo essay (headline on the picture)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Halftone: back-of-book page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Text</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.rail">
+      <segment>
+        <source>Rail</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.foot">
+      <segment>
+        <source>Foot: byline cards and related reading</source>
+      </segment>
+    </unit>
+    <unit id="posts.fromDesk">
+      <notes>
+        <note>Line above a photo essay strip that closes a desk front with a story from another desk.</note>
+      </notes>
+      <segment>
+        <source>From the {desk} desk</source>
+      </segment>
+    </unit>
+    <unit id="posts.allStories">
+      <notes>
+        <note>Headline of the desk tile that closes a desk block on the cover.</note>
+      </notes>
+      <segment>
+        <source>{count, plural, one {The one {desk} story} other {All # {desk} stories}}</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.180">
+      <segment>
+        <source>Desk index: one row per chosen page with its line and story count (pick the desks, then the colophon)</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

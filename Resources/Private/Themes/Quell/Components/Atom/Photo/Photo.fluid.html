@@ -1,0 +1,25 @@
+<html xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell's photo box (upstream .ph: a slate box that holds the space, the image covers it). tag is
+    figure (with the caption as the muted .cap in the bottom right corner, upstream's
+    "Photo: Quell studio") or div (the timeline's inner box). reveal = upstream's .bl.rv: with
+    motion the JS module "reveal" arms it and the photo sharpens out of a blur as it scrolls in
+    (JS off or reduced motion: sharp at once). caption defaults to the file reference's
+    description (an empty caption argument means: use the description).
+</f:comment>
+<f:argument name="image" type="object" />
+<f:argument name="class" type="string" optional="{true}" default="ph" />
+<f:argument name="tag" type="string" optional="{true}" default="figure" />
+<f:argument name="caption" type="string" optional="{true}" default="" />
+<f:argument name="maxWidth" type="int" optional="{true}" default="1600" />
+<f:argument name="sizes" type="string" optional="{true}" default="100vw" />
+<f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
+<f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<f:variable name="text" value="{f:if(condition: caption, then: caption, else: image.description)}" />
+<f:variable name="classes" value="{class}{f:if(condition: reveal, then: ' bl')}" />
+<f:if condition="{tag} == 'div'">
+    <f:then><div class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><quell:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" /><f:slot /></div></f:then>
+    <f:else><figure class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><quell:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" /><f:if condition="{text}"><figcaption class="cap">{text}</figcaption></f:if><f:slot /></figure></f:else>
+</f:if>
+</html>

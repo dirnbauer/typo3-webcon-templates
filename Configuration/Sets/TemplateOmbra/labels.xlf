@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="sets.webcon_templates.ombra">
+    <unit id="label">
+      <segment>
+        <source>Template: Ombra</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Ombra, a fine-dining tasting counter one-pager (Andrei Alba, MIT): night brown, cream and one ember accent, Cormorant Garamond with Source Sans 3. Seven content elements, three backend layouts, the reservation form.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.journal">
+      <segment>
+        <source>Journal (URL)</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.social.journal">
+      <segment>
+        <source>The restaurant's journal or newsletter, listed under "Elsewhere" in the footer.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.social.spotify">
+      <segment>
+        <source>Playlist (URL)</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.social.spotify">
+      <segment>
+        <source>The room's playlist, listed under "Elsewhere" in the footer.</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

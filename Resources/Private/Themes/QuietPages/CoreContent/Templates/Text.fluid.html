@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Text: in an essay the heading and paragraphs of the prose; elsewhere the same in a 42rem column.</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{essay}">
+        <f:then><f:render partial="Heading" arguments="{record: record, essay: 1}" /><f:if condition="{record.bodytext}">{record -> f:render.text(field: 'bodytext')}</f:if></f:then>
+        <f:else><div class="prose-article max-w-[42rem]"><f:render partial="Heading" arguments="{record: record, essay: 0}" /><f:if condition="{record.bodytext}">{record -> f:render.text(field: 'bodytext')}</f:if></div></f:else>
+    </f:if>
+</f:section>
+</html>

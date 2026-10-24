@@ -33,6 +33,15 @@ fields:
     maxitems: 1
     allowed: common-image-types
   -
+    identifier: images
+    type: File
+    maxitems: 6
+    allowed: common-image-types
+  -
+    identifier: note
+    type: Textarea
+    rows: 2
+  -
     identifier: cta_actions
     type: Palette
     fields:

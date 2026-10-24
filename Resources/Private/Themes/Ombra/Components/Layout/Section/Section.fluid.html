@@ -1,0 +1,19 @@
+<f:comment>
+    Section wrapper of every Ombra skin. tone is the element's frame_class, mapped to upstream's
+    section classes: tone-muted → "surface-section" (the ember-lit surface with a hairline on top,
+    upstream's tasting and sala sections), default → the night background (no class).
+    anchor is upstream's section id (#concept, #menu, #chef, #interior, #reserve), so upstream deep
+    links and the header's in-page links keep working; TYPO3's own content anchor (id = c<uid>, the
+    link browser's "#c123") then sits on an empty marker inside. Without an anchor the section's id
+    is id. label names a section that has no visible heading (aria-label). Every attribute value is
+    escaped (a component is public API).
+</f:comment>
+<f:argument name="class" type="string" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="anchor" type="string" optional="{true}" default="" />
+<f:argument name="labelledby" type="string" optional="{true}" default="" />
+<f:argument name="label" type="string" optional="{true}" default="" />
+<f:variable name="toneClass"><f:if condition="{tone} == 'tone-muted'"> surface-section</f:if></f:variable>
+<f:variable name="sectionId" value="{f:if(condition: anchor, then: anchor, else: id)}" />
+<section class="{class}{toneClass}"{f:if(condition: sectionId, then: ' id="{sectionId -> f:format.htmlspecialchars()}"') -> f:format.raw()}{f:if(condition: labelledby, then: ' aria-labelledby="{labelledby -> f:format.htmlspecialchars()}"') -> f:format.raw()}{f:if(condition: label, then: ' aria-label="{label -> f:format.htmlspecialchars()}"') -> f:format.raw()}><f:if condition="{anchor} && {id}"><span class="tpl-anchor" id="{id}"></span></f:if><f:slot /></section>

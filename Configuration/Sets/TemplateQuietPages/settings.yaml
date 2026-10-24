@@ -1,0 +1,35 @@
+# Brand defaults of the fictional magazine (contract §2: the template's own name, @example.com).
+# Editors may change them in the site settings; content text lives in the database.
+webconTemplates:
+  theme:
+    name: QuietPages
+    slug: quiet-pages
+  # boot.js modules (Documentation/Developer/JavaScript.md): the menu dialog (also opens the
+  # share sheet), light/dark (+ theme-boot.js in <head>), the section chips and archive search,
+  # the header that steps aside while reading, and QuietPages/more, which loads what only some
+  # pages need when they have it (lightbox and copy on essays, the essay module for the
+  # "On this page" highlight and the share buttons).
+  jsModules: 'menu theme filter QuietPages/header QuietPages/more'
+  brand:
+    name: Quiet Pages
+    tagline: 'An independent magazine on writing, design, and the slow web'
+    description: 'An independent magazine on writing, design, and the slow web. Essays, field notes, and conversations, published occasionally and read closely.'
+    email: hello@example.com
+    founded: '2026'
+  social:
+    x: 'https://x.com/'
+    github: 'https://github.com/xocothemes/quietpages'
+  navigation:
+    # Spare uids of the Quiet Pages block (Resources/Private/Data/Sites/quiet-pages.json):
+    # 7083 Writing (the archive), 7084 Sections, 7085 Contributors, 7086 About, 7087 Contact,
+    # 7088 Image credits. The footer lists them under "The magazine".
+    footerPages: '7083,7085,7086,7087,7088'
+quietPages:
+  # Not part of the base set's social keys; read only by this theme's footer.
+  bluesky: 'https://bsky.app/'
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/QuietPages/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/QuietPages/Form/Partials/'
+  translation:
+    translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf'

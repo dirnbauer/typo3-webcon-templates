@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "facts" archetype, variant 11 spec-table (the Work page's index, a part the
+    one-pager never had, set in its own vocabulary): a hairline head with the bracketed eyebrow,
+    a large heading and the short text, then one ruled row per fact: value (the year, dim like the
+    timeline's years), label (the building) and the detail split at "|" into further columns
+    (structure, place, client). A fact with a link links its label (the index: each building's
+    project page). Without a value the first column stays empty, so a specification table (label,
+    then detail columns) keeps the index's columns; when no fact has a value the table drops the
+    first column (index--spec).
+</f:comment>
+<f:variable name="spec" value="1" />
+<f:for each="{data.webcon_facts}" as="fact"><f:if condition="{fact.value}"><f:variable name="spec" value="0" /></f:if></f:for>
+<quell:layout.section class="index{f:if(condition: '{spec} == 1', then: ' index--spec')}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}" label="{data.header}">
+    <div class="ix-head">
+        <f:if condition="{data.eyebrow}"><p class="label">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+        <quell:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="big" reveal="{true}" words="{true}"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></quell:atom.heading>
+        <f:if condition="{data.lead}"><p class="small">{data -> f:render.text(field: 'lead')}</p></f:if>
+    </div>
+    <f:if condition="{data.webcon_facts}">
+        <ol class="ix" role="list">
+            <f:for each="{data.webcon_facts}" as="fact">
+                <li class="ix-row" data-tpl-reveal>
+                    <span class="ix-y"><f:if condition="{fact.value}">{fact -> f:render.text(field: 'value')}</f:if></span>
+                    <span class="ix-n"><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}">{fact -> f:render.text(field: 'label')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'label')}</f:else></f:if></span>
+                    <f:if condition="{fact.detail}"><f:for each="{fact.detail -> f:split(separator: '|')}" as="part"><span class="ix-d">{part -> f:format.trim()}</span> </f:for></f:if>
+                </li>
+            </f:for>
+        </ol>
+    </f:if>
+</quell:layout.section>
+</html>

@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "faq" archetype, variant 10 (the Questions page), built from upstream's
+    parts and the product page's details list: the self-drawing rule, the headline, lead and an
+    optional quiet link (cta) in four columns, sticky beside the questions from 768 px; from column
+    six the questions, grouped by their Group (category) under a mono label, each a native
+    <details> under hairlines with the +/− mark (no JS; every answer opens without it). The answer
+    is rich text in upstream's body style.
+</f:comment>
+<atelierko:layout.section class="ak-faq shell mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}" label="{f:if(condition: '{data.header} && {data.header_layout} != 100', else: data.header)}">
+    <div class="rule" data-tpl-reveal="line"></div>
+    <div class="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-12">
+        <div class="md:col-span-4" data-tpl-reveal>
+            <div class="md:sticky md:top-28">
+                <atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h2 max-w-[12ch]" />
+                <f:if condition="{data.lead}"><p class="type-body mt-6 max-w-[34ch]">{data -> f:render.text(field: 'lead')}</p></f:if>
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="mt-8"><f:link.typolink parameter="{data.cta_link}" class="link link-mono text-muted">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></p></f:if>
+            </div>
+        </div>
+        <div class="md:col-span-7 md:col-start-6">
+            <f:groupedFor each="{data.webcon_items}" as="questions" groupBy="category" groupKey="group">
+                <div class="ak-faq-group" data-tpl-reveal>
+                    <f:if condition="{group}"><h3 class="label pb-4">{group}</h3></f:if>
+                    <div class="ak-details border-t border-line">
+                        <f:for each="{questions}" as="item">
+                            <details class="border-b border-line">
+                                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 text-[1.0625rem] font-medium leading-snug tracking-[-0.015em]">{item -> f:render.text(field: 'title')}<span class="ak-details-mark mono text-muted" aria-hidden="true"></span></summary>
+                                <f:if condition="{item.content}"><div class="ak-prose type-body max-w-[58ch] pb-6 text-[0.9375rem]">{item -> f:render.text(field: 'content')}</div></f:if>
+                            </details>
+                        </f:for>
+                    </div>
+                </div>
+            </f:groupedFor>
+        </div>
+    </div>
+</atelierko:layout.section>
+</html>

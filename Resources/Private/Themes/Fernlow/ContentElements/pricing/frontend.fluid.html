@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "pricing" archetype, variant 10 notes (upstream section.fees#fees): the sun
+    sheet with label and statement, the prices as tilted paper notes held by tape (the first a
+    berry note torn along the top), each with its title, the price (value) with the session length
+    (period), a short text and the features as dotted lines; the note field becomes the two ruled
+    paragraphs below, one per line (|, a span.fee-line each: tpl:format.lines wraps only inline tags),
+    *words* bold.
+</f:comment>
+<fernlow:layout.sheet class="fees sheet" tone="{data.frame_class}" id="c{data.uid}" anchor="fees" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <fernlow:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+    <f:if condition="{data.webcon_items}">
+        <div class="notes">
+            <f:for each="{data.webcon_items}" as="plan">
+                <article class="note rv" data-tpl-reveal>
+                    <h3>{plan -> f:render.text(field: 'title')}</h3>
+                    <f:if condition="{plan.value}"><p class="price">{plan -> f:render.text(field: 'value')}<f:if condition="{plan.period}"> <small>{plan -> f:render.text(field: 'period')}</small></f:if></p></f:if>
+                    <f:if condition="{plan.text}"><p class="note-text">{plan -> f:render.text(field: 'text')}</p></f:if>
+                    <f:if condition="{plan.features}"><ul><f:for each="{plan.features}" as="feature"><li>{feature -> f:render.text(field: 'label')}</li></f:for></ul></f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+    <f:if condition="{data.note}">
+        <div class="fee-foot"><f:editMode><f:then><p>{data -> f:render.text(field: 'note')}</p></f:then><f:else>{data.note -> tpl:format.accent(tag: 'strong', class: '') -> tpl:format.lines(wrap: 'span', class: 'fee-line')}</f:else></f:editMode></div>
+    </f:if>
+</fernlow:layout.sheet>
+</html>

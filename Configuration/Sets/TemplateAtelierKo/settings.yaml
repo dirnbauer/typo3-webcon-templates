@@ -1,0 +1,32 @@
+# Brand defaults of the fictional workshop (contract §2: fictional names, @example.com — all from
+# the upstream template; upstream gives no street or phone, so neither is invented). Editors may
+# change them in the site settings; content text lives in the database.
+webconTemplates:
+  theme:
+    name: AtelierKo
+    slug: atelier-ko
+  # boot.js modules (Documentation/Developer/JavaScript.md): the phone menu dialog, scroll reveals
+  # (upstream's rise / unmask / self-drawing rule), the catalogue's chips and count
+  # (AtelierKo/catalogue) with the shared price sort, and #topic= preselection of the enquiry form.
+  jsModules: 'menu reveal sort topic AtelierKo/catalogue'
+  brand:
+    name: 'Atelier Kō'
+    tagline: 'Furniture, made by hand'
+    description: 'A two-person workshop in Småland, Sweden. Solid oak, ash and walnut — cut, joined and finished by hand.'
+    email: email@example.com
+    address: 'Småland, Sweden'
+    founded: '2018'
+  social:
+    instagram: 'https://www.instagram.com/'
+  navigation:
+    # Spare uids of the Atelier Kō block (Resources/Private/Data/Sites/atelier-ko.json):
+    # 7043 Catalogue, 7044 Commissions ("Enquire"), 7045 Studio, 7046 Image credits
+    # (nav-hidden: the footer's bottom line), 7047–7049 the home page's three chosen pieces.
+    ctaPage: 7044
+    footerPages: '7043,7045,7044,7046'
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/AtelierKo/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/AtelierKo/Form/Partials/'
+  translation:
+    translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/atelier_ko.xlf'

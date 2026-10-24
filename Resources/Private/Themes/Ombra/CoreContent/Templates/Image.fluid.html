@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Images in Ombra's dark frames with mono captions, in a grid across the copy columns.</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.image}"><div class="core-gallery"><f:for each="{record.image}" as="file"><figure class="reveal" data-tpl-reveal><ombra:atom.frame image="{file}" aspect="aspect-4-5" maxWidth="1200" sizes="(min-width: 900px) 30vw, 92vw" /><f:if condition="{file.description}"><figcaption class="label-eyebrow">{file.description}</figcaption></f:if></figure></f:for></div></f:if>
+</f:section>
+</html>

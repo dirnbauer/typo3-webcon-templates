@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Head of a journal note, built from the page properties (record = the page as a record; the slot
+    "title" is the page title, inline-editable) in the page head's parts: the walnut mono eyebrow
+    (the journal and the date), the title as the page's h1 in the page-head size, the subtitle as
+    the muted lead beside upstream's mono spec rows (author, published), the cover (media) full
+    bleed and drifting like the studio photograph, its description as a muted caption, and the
+    abstract as the standfirst that opens the reading column.
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="parentTitle" type="string" optional="{true}" default="" />
+<f:variable name="titleContent"><f:slot name="title" /></f:variable>
+<f:variable name="cover" value="" />
+<f:for each="{record.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<f:variable name="domain" value="webcon_templates.themes.atelier_ko" />
+<f:variable name="date"><f:if condition="{record.lastUpdated}"><f:format.date format="j F Y">{record.lastUpdated}</f:format.date></f:if></f:variable>
+<header class="ak-pagehead ak-articlehead">
+    <div class="shell pb-12 pt-6 md:pb-16 md:pt-10">
+        <f:if condition="{parentTitle} || {date}"><p class="mono hero-in text-[0.6875rem] uppercase tracking-[0.05em] text-accent">{parentTitle}<f:if condition="{parentTitle} && {date}"> · </f:if>{date}</p></f:if>
+        <h1 class="type-h1 hero-in mt-6 max-w-[14ch]" id="page-title">{titleContent -> f:format.raw()}</h1>
+        <div class="hero-in mt-10 grid gap-x-12 gap-y-8 md:grid-cols-12 md:items-end">
+            <f:if condition="{record.subtitle}"><p class="type-lead max-w-[40ch] md:col-span-7">{record.subtitle}</p></f:if>
+            <f:if condition="{record.author} || {date}">
+                <dl class="mono border-t border-line text-[0.8125rem] md:col-span-4 md:col-start-9">
+                    <f:if condition="{record.author}"><div class="flex justify-between gap-6 border-b border-line py-3"><dt class="text-muted">{f:translate(key: 'journal.author', domain: domain)}</dt><dd class="text-right">{record.author}</dd></div></f:if>
+                    <f:if condition="{date}"><div class="flex justify-between gap-6 border-b border-line py-3"><dt class="text-muted">{f:translate(key: 'journal.published', domain: domain)}</dt><dd class="text-right">{date}</dd></div></f:if>
+                </dl>
+            </f:if>
+        </div>
+    </div>
+    <f:if condition="{cover}">
+        <figure class="hero-in">
+            <div class="overflow-hidden bg-surface"><atelierko:atom.picture image="{cover}" class="parallax h-[46vh] w-full object-cover md:h-[68vh]" maxWidth="2400" sizes="100vw" priority="{true}" /></div>
+            <f:if condition="{cover.description}"><figcaption class="shell ak-caption mono mt-3 text-[0.625rem] uppercase tracking-[0.05em] text-muted">{cover.description}</figcaption></f:if>
+        </figure>
+    </f:if>
+    <f:if condition="{record.abstract}">
+        <div class="shell mt-16 grid md:mt-24 md:grid-cols-12 md:gap-x-12">
+            <p class="ak-standfirst md:col-span-6 md:col-start-7">{record.abstract}</p>
+        </div>
+    </f:if>
+</header>
+</html>

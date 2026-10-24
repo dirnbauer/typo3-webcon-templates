@@ -1,0 +1,37 @@
+<html xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The phone menu (upstream has none: its phone header keeps only Order on the one-pager; the
+    TYPO3 site has inner pages): a modal dialog for the shared JS module "menu" in Ocra's own parts,
+    the header bar with the close pill, the pages as large Inter Tight lines between hairlines and,
+    filling the rest of the sheet, an orange panel like upstream's letter block with the studio line,
+    the opening hours (brand.hours, one line each), the "Order a piece" pill and a citrus slice
+    rising from its corner. Escape, the close pill, a link or growing
+    past 760 px close it; focus returns to the Menu pill. The footer lists every page as well (JS
+    off without invoker commands).
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="orderLink" type="string" optional="{true}" default="" />
+<f:if condition="{menu}">
+<dialog class="menu" id="menu" aria-label="{f:translate(key: 'menu.navigation', domain: 'webcon_templates.themes.ocra')}" data-tpl-menu-wide="(min-width: 761px)">
+    <div class="bar">
+        <ocra:atom.logo href="{homeLink}" name="{brand.name}" label="{f:translate(key: 'header.home', domain: 'webcon_templates.themes.ocra')}" />
+        <div class="nav">
+            <button class="nav-menu" type="button" data-tpl-menu-close commandfor="menu" command="close">{f:translate(key: 'menu.close', domain: 'webcon_templates.themes.ocra')}</button>
+            <f:if condition="{orderLink}"><a class="order" href="{orderLink}">{f:translate(key: 'header.order', domain: 'webcon_templates.themes.ocra')}</a></f:if>
+        </div>
+    </div>
+    <nav class="menu-list" aria-label="{f:translate(key: 'header.navigation', domain: 'webcon_templates.themes.ocra')}">
+        <a href="{homeLink}">{brand.name}</a>
+        <f:for each="{menu}" as="item"><f:if condition="{item.current}"><f:then><a href="{item.link}" aria-current="page">{item.title}</a></f:then><f:else if="{item.active}"><a href="{item.link}" class="is-active">{item.title}</a></f:else><f:else><a href="{item.link}">{item.title}</a></f:else></f:if></f:for>
+    </nav>
+    <div class="menu-foot">
+        <p class="menu-meta">{f:translate(key: 'header.studio', domain: 'webcon_templates.themes.ocra', arguments: {siteName: brand.name})}<f:if condition="{brand.tagline}"><br><span>{brand.tagline}</span></f:if></p>
+        <f:if condition="{brand.hours}"><p class="menu-hours"><f:format.nl2br>{brand.hours}</f:format.nl2br></p></f:if>
+        <f:if condition="{orderLink}"><ocra:atom.pill href="{orderLink}">{f:translate(key: 'float.order', domain: 'webcon_templates.themes.ocra')}</ocra:atom.pill></f:if>
+        <ocra:atom.slice class="menu-slice" />
+    </div>
+</dialog>
+</f:if>
+</html>

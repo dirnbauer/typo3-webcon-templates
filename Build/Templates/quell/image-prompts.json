@@ -1,0 +1,232 @@
+{
+  "$comment": "Quell: images generated for the pages beyond the one-pager (the eight project pages, the four notes, the practice stages, the studio and the contact page). The fifteen upstream WebP stay as they are (contract §2). One art-direction preamble so the set reads as one shoot with upstream's photos: cool overcast daylight or blue dusk, weathered board-marked concrete, pale pine and rammed earth for the buildings; black and white with window light for the studio, the models and the drawings. Every building, place and person is fictional. Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/quell/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 80 -metadata none; credited as \"converted from PNG to WebP\") into Build/Templates/quell/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true).",
+  "generator": "GPT Image 2.5 (OpenAI) via nr-llm, configuration image-generation",
+  "size": "1536x1024",
+  "preamble": "Photorealistic photograph for Mara Quell, a small fictional studio of architects and structural engineers in Porto that builds thin concrete shells, timber gridshells and rammed-earth walls. A calm, monumental architecture-magazine look: soft overcast daylight or blue dusk, a cool muted palette of blue-grey, slate, bone white, weathered board-marked concrete and pale pine, light haze, generous empty sky or deep shadow, precise verticals as if shot on a large-format camera with a tilt-shift lens. Studio, model and drawing photographs are black and white with soft window light and fine grain. Every building, place and person is fictional; people, where present, are small unposed adults seen from a distance or from behind, never recognisable. No text, no lettering, no numbers, no logos, no signs, no watermarks.",
+  "images": [
+    {
+      "name": "salt-formwork",
+      "use": "Salt Store: the story",
+      "prompt": "The Salt Store under construction on a coastal lagoon: a long, low barrel-vault shell of thin concrete, half cast over curved falsework of pale pine boards and props, steel reinforcing mesh still visible on the uncast half, salt pans and still water reflecting a pale overcast sky beyond, two small builders in the distance."
+    },
+    {
+      "name": "salt-inside",
+      "use": "Salt Store: gallery",
+      "prompt": "Inside a long, empty, very thin concrete barrel vault seen along its axis, a soft white mound of harvested sea salt on the polished concrete floor, daylight pouring in through the open far end, faint haze. No people."
+    },
+    {
+      "name": "salt-edge",
+      "use": "Salt Store: gallery",
+      "prompt": "Close view of the gable edge of a thin concrete barrel vault, the shell only a few centimetres thick, cut clean against a pale grey sky, fine board marks on its underside, a few salt crystals on the ledge. No people."
+    },
+    {
+      "name": "salt-pans",
+      "use": "Salt Store: gallery",
+      "prompt": "Dawn over flat salt pans on a lagoon: rectangular shallow pools of still water, a heap of white salt with a wooden rake leaning on it, and far away the long low curve of a concrete barrel-vault store on the horizon, soft pink-grey mist. No people."
+    },
+    {
+      "name": "ridge-wall",
+      "use": "House on the Ridge: the story",
+      "prompt": "Building a rammed-earth wall on a dry hillside: plywood shuttering clamped between steel frames, the finished lower part of the wall showing fine horizontal layers of ochre and grey earth, a hand rammer resting on top, olive trees and the sea in the haze below. No people."
+    },
+    {
+      "name": "ridge-living",
+      "use": "House on the Ridge: gallery",
+      "prompt": "Interior of a small rammed-earth house: a living room with thick layered earth walls in warm grey and ochre, a deep window framing the sea far below, a low pine bench and a grey wool blanket, cool morning light. No people."
+    },
+    {
+      "name": "ridge-layers",
+      "use": "House on the Ridge: gallery",
+      "prompt": "Close-up of the corner of a rammed-earth wall: thin horizontal layers of compacted earth in grey, ochre and sand tones with small pebbles, the sharp corner catching low side light. No people."
+    },
+    {
+      "name": "ridge-dusk",
+      "use": "House on the Ridge: gallery",
+      "prompt": "A small single-storey house of rammed earth with a thin flat concrete roof on a rocky ridge among olive trees and dry grass at blue dusk, one window lit warmly, the sea and hills fading into haze behind. No people."
+    },
+    {
+      "name": "market-fold",
+      "use": "Covered Market: the story",
+      "prompt": "Looking up at the underside of a folded-plate concrete roof: flat inclined planes of board-marked concrete meeting in sharp straight valley and ridge lines like a folded sheet of paper, a narrow glazed strip along the top of each ridge letting in soft daylight, no columns and no curved surfaces. No people.",
+      "note": "Second attempt (market-fold-b): the first one showed curved vaults on columns, but the market's roof is folded flat plates without a column."
+    },
+    {
+      "name": "market-morning",
+      "use": "Covered Market: gallery",
+      "prompt": "Early morning at one fruit stall in a covered market, seen at eye level from the aisle: crates of oranges and lemons on a plain timber stall in the foreground, a trader in a grey apron seen from behind arranging them, and above, the underside of the folded concrete roof with one glazed ridge letting in soft daylight, wet concrete floor, cool tones with the muted colour of the fruit.",
+      "note": "Third attempt (market-morning-c): the first showed columns inside the hall, the second repeated the long view down the hall that the page band already shows (upstream work-3)."
+    },
+    {
+      "name": "market-forms",
+      "use": "Covered Market: gallery",
+      "prompt": "Black and white construction photograph: timber formwork on tall props for one V-shaped fold of a folded-plate concrete roof, flat inclined planes with sharp straight edges like folded paper, carpenters small on the scaffold, a finished fold beside it, the arcades of an old town square behind.",
+      "note": "Second attempt (market-forms-b): the first one showed curved waves instead of flat folded plates."
+    },
+    {
+      "name": "market-dusk",
+      "use": "Covered Market: gallery",
+      "prompt": "The edge of a folded concrete market roof meeting a paved town square at blue dusk, the zigzag line of the folds against the sky, glazed walls glowing softly from inside, bare plane trees, one cyclist small in the distance."
+    },
+    {
+      "name": "chapel-laths",
+      "use": "Chapel in the Pines: the story",
+      "prompt": "Building a timber gridshell in a pine forest: long thin pine laths bent over a scaffold into a double-curved lattice dome, clamps at the crossings, sawdust on the sand, morning fog among tall umbrella pines, two small carpenters on the scaffold."
+    },
+    {
+      "name": "chapel-inside",
+      "use": "Chapel in the Pines: gallery",
+      "prompt": "Inside a small timber gridshell chapel: a dome of crossed pale pine laths with soft daylight filtering through the glazing between them, simple wooden benches on a stone floor, a plain timber table at the front, quiet and luminous. No people."
+    },
+    {
+      "name": "chapel-joint",
+      "use": "Chapel in the Pines: gallery",
+      "prompt": "Close-up of a timber gridshell joint: four pale pine laths crossing in two layers, held by a single galvanised bolt and a small timber spacer block, fine grain and soft light. No people."
+    },
+    {
+      "name": "chapel-night",
+      "use": "Chapel in the Pines: gallery",
+      "prompt": "A small timber gridshell chapel glowing warmly from inside at night among tall umbrella pines and fog, the lattice pattern drawn in light, a sandy path leading to it. No people."
+    },
+    {
+      "name": "bus-mould",
+      "use": "Bus Station: the story",
+      "prompt": "A steel mould for a hyperbolic-paraboloid concrete umbrella in a precast yard: a square saddle-shaped steel form on a central column form, reinforcing bars laid in it, a finished concrete umbrella standing behind, dry Andalusian hills under an overcast sky. No people."
+    },
+    {
+      "name": "bus-under",
+      "use": "Bus Station: gallery",
+      "prompt": "Looking up at the underside of a thin hyperbolic-paraboloid concrete umbrella roof in the rain, its four curved edges dripping water, one slender column at its centre, the next umbrella beyond, dusk sky. No people."
+    },
+    {
+      "name": "bus-waiting",
+      "use": "Bus Station: gallery",
+      "prompt": "Passengers waiting under a row of concrete hypar umbrella canopies at a small regional bus station at blue dusk, the umbrellas lit softly from below, wet asphalt reflecting the lights, a plain unmarked bus arriving, figures small and seen from behind."
+    },
+    {
+      "name": "bus-base",
+      "use": "Bus Station: gallery",
+      "prompt": "Close-up of the base of a slender concrete column of an umbrella canopy where it meets granite paving, a cast-in steel rainwater spout at its foot, puddle reflections. No people."
+    },
+    {
+      "name": "tower-climb",
+      "use": "Water Tower: the story",
+      "prompt": "A ribbed concrete water tower shaft under construction in a dry valley: climbing formwork and a small crane at the top of the half-built fluted shaft, argan trees and mountain foothills in the haze, two small builders on the platform."
+    },
+    {
+      "name": "tower-up",
+      "use": "Water Tower: gallery",
+      "prompt": "Looking straight up along the fluted, ribbed concrete shaft of a slender water tower to the round tank at the top against a pale sky, strong vertical perspective. No people."
+    },
+    {
+      "name": "tower-orchard",
+      "use": "Water Tower: gallery",
+      "prompt": "A slender water tower standing above an argan orchard in a dry Moroccan valley: one single solid concrete shaft with deep vertical ribs (no legs, no columns) tapering up to a cylindrical tank, a dirt road and low stone walls in front, soft hazy morning light. No people.",
+      "note": "Second attempt (tower-orchard-b): the first one stood on separate legs, but the tower is one ribbed shaft."
+    },
+    {
+      "name": "tower-stair",
+      "use": "Water Tower: gallery",
+      "prompt": "Inside the hollow shaft of a concrete water tower: a narrow steel spiral stair winding up the ribbed concrete cylinder, a pool of daylight from a small opening, almost monochrome tones. No people."
+    },
+    {
+      "name": "gym-cassettes",
+      "use": "School Gymnasium: the story",
+      "prompt": "A prefabricated timber lattice roof cassette being lifted by a mobile crane onto glulam beams of a school gymnasium under construction, green hills and rain clouds of northern Portugal, two small builders guiding it."
+    },
+    {
+      "name": "gym-empty",
+      "use": "School Gymnasium: gallery",
+      "prompt": "An empty school gymnasium under a pale timber lattice roof with skylights, soft afternoon light on a maple floor with plain painted court lines, wall bars on one side, calm and bright. No people."
+    },
+    {
+      "name": "gym-lattice",
+      "use": "School Gymnasium: gallery",
+      "prompt": "Looking up at a timber lattice roof: a diagonal grid of pale spruce members with skylights between them, crisp geometry, soft diffuse light. No people."
+    },
+    {
+      "name": "gym-rain",
+      "use": "School Gymnasium: gallery",
+      "prompt": "A long low school gymnasium with a timber lattice roof and a glazed clerestory in the rain among green hills and granite walls in northern Portugal, a covered walkway, the lights on inside. No people."
+    },
+    {
+      "name": "ferry-tip",
+      "use": "Ferry Terminal: the story",
+      "prompt": "The tip of a thin cantilevered concrete shell roof seen from below against a pale estuary sky, its edge tapering to a few centimetres, gulls far away. No people."
+    },
+    {
+      "name": "ferry-hall",
+      "use": "Ferry Terminal: gallery",
+      "prompt": "The waiting hall of a ferry terminal under a cantilevered concrete shell, tall glass walls looking out to a wide grey river and a ferry at the pier, timber benches, polished concrete floor, a few small passengers seen from behind."
+    },
+    {
+      "name": "ferry-dusk",
+      "use": "Ferry Terminal: gallery",
+      "prompt": "A plain unmarked river ferry arriving at a pier at blue dusk beneath a long cantilevered white concrete shell roof, lights reflecting on calm water, low hills on the far bank."
+    },
+    {
+      "name": "ferry-props",
+      "use": "Ferry Terminal: gallery",
+      "prompt": "Black and white construction photograph: the formwork and dense timber props under a long cantilevered concrete shell roof by a river before the pour, reinforcing bars on top, builders small."
+    },
+    {
+      "name": "note-thickness",
+      "use": "Note: On thickness",
+      "prompt": "Black and white still life: on a dark wooden table, a thin curved plaster shell model beside a thick flat block of plaster with the same footprint, soft window light, deep shadow. No people."
+    },
+    {
+      "name": "note-earth",
+      "use": "Note: On earth",
+      "prompt": "Black and white still life: three small test cubes of rammed earth with visible layers on a workshop bench beside a hand rammer and a sieve, soft window light. No people."
+    },
+    {
+      "name": "note-formwork",
+      "use": "Note: On formwork",
+      "prompt": "Black and white still life in a carpentry workshop: curved plywood rib templates and stacked pine formwork boards for a concrete shell, sawdust, window light. No people."
+    },
+    {
+      "name": "note-budgets",
+      "use": "Note: On budgets",
+      "prompt": "Black and white still life: hand calculations on squared paper with faint illegible pencil marks, a scale ruler, a pencil and a small plaster shell model on a drawing table, soft window light. No people, no readable text or numbers."
+    },
+    {
+      "name": "stage-site",
+      "use": "Practice: stage 01, site and brief",
+      "prompt": "Two architects seen from behind walking across a dry hillside building site marked with timber pegs and string lines, one holding a measuring tape, olive trees and the sea in the haze, soft overcast light."
+    },
+    {
+      "name": "stage-models",
+      "use": "Practice: stage 02, the structural idea",
+      "prompt": "Black and white: three white plaster shell models side by side on a studio table, a hand resting beside the middle one, drawings pinned on the wall behind, soft window light."
+    },
+    {
+      "name": "stage-drawing",
+      "use": "Practice: stage 03, drawings and calculation",
+      "prompt": "Black and white: a drawing table with a pencil drawing of a thin shell section and curved lines, a scale ruler, an eraser and a desk lamp by a tall studio window. No readable text or numbers. No people."
+    },
+    {
+      "name": "stage-pour",
+      "use": "Practice: stage 04, on site",
+      "prompt": "Builders pouring concrete from a pump hose onto curved shell formwork with reinforcing mesh on an overcast day, a supervisor in a grey jacket checking the work, all figures small."
+    },
+    {
+      "name": "studio-window",
+      "use": "Contact: the studio",
+      "prompt": "The ground-floor window of a small architecture studio on a granite street in Porto at blue dusk: white plaster shell models on a deep window sill, a long work table and drawing lamps inside, warm light within, cool street outside. No people, no signs, no lettering."
+    },
+    {
+      "name": "long-table",
+      "use": "Practice: page band",
+      "prompt": "Black and white photograph of four architects and engineers working at one long table in a high studio with tall steel windows, plaster models and drawings between them, seen from a distance, natural poses."
+    },
+    {
+      "name": "model-shelf",
+      "use": "Work: page band",
+      "prompt": "Black and white: a long wooden shelf in a studio holding a row of white plaster and card models of buildings — a barrel vault, a small house, a folded roof, a lattice dome, umbrella canopies, a slender tower, a lattice roof hall and a cantilevered shell — soft window light. No people."
+    },
+    {
+      "name": "chain-model",
+      "use": "Home: How we work",
+      "prompt": "Black and white: a hanging chain model in a studio, many fine chains suspended from a square timber board forming an inverted vault, a mirror on the table below reflecting the upright shape, soft window light. No people."
+    }
+  ]
+}

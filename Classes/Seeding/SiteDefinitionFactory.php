@@ -466,7 +466,7 @@ final class SiteDefinitionFactory
                 continue;
             }
             foreach ($references as $reference) {
-                if ($reference['type'] === PlaceholderResolver::PAGE && !isset($this->pageKeys[$reference['target']])) {
+                if (in_array($reference['type'], [PlaceholderResolver::PAGE, PlaceholderResolver::PAGEUID], true) && !isset($this->pageKeys[$reference['target']])) {
                     $this->errors[] = sprintf('%s: %s points to no page of this site', $where, $reference['token']);
                 }
                 if ($reference['type'] === PlaceholderResolver::RECORD && !isset($this->recordKeys[$reference['target']])) {

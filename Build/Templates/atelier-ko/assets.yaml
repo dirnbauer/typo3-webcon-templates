@@ -1,0 +1,395 @@
+# Atelier Kō — licence manifest (contract §2/§6). Every shipped file has a row; the importer's
+# assets filter fails on an unknown licence, a sha256 mismatch or a denylisted file.
+# Images: the sixteen photographs of the template, generated with Google AI for the template by
+# its author (C2PA content credentials in the source JPGs: "Made with Google AI", digital source
+# type trainedAlgorithmicMedia); MIT with the repo. Kept as the template build published them
+# (Astro WebP derivatives, byte-identical), credited as AI-generated. Fictional places, pieces
+# and hands.
+# Fonts: the self-hosted subsets the template ships in src/assets/fonts (Fontsource builds of the
+# Google Fonts releases), SIL OFL 1.1. The repo carries no OFL texts; the theme adds them by hand
+# as Resources/Public/Themes/AtelierKo/Fonts/OFL-Archivo.txt and OFL-IBMPlexMono.txt, copied
+# verbatim from the LICENSE files of the Fontsource download zips (archivo, ibm-plex-mono,
+# r2.fontsource.org/fonts/<family>@latest/download.zip on 2026-10-24, zip sha256
+# b2f243fd0aa2436f4dddae24dce1f316edf805da90c2e53321da044ecca23b56 and
+# 24972be2545034d972a5fbe1e80ac6b064a7b7cbfd617335dd78c627e4d8e016); the snapshot has none to ship.
+defaults:
+  author: Andrei Alba (xocothemes)
+  licence: MIT
+  licenceUrl: https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE
+  origin: xocothemes/atelier-ko@787c4ae
+  aiGenerated: true
+  generator: Google AI image generation, made for the template by its author
+  modifications: none (WebP as published by the template build)
+assets:
+  - source: assets/_astro/archivo-latin-ext-wght-normal.C4zznr8T.woff2
+    sha256: ff4f17d21930e36d6d93baba663e624cb767afc3feebf7adaebd82242638de05
+    kind: font
+    decision: keep
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Archivo Project Authors (Omnibus-Type)
+    origin: xocothemes/atelier-ko@787c4ae src/assets/fonts (Fontsource subset of the Google Fonts release of Archivo)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/archivo-latin-wght-normal.E0tuGl4L.woff2
+    sha256: 8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967
+    kind: font
+    decision: keep
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: The Archivo Project Authors (Omnibus-Type)
+    origin: xocothemes/atelier-ko@787c4ae src/assets/fonts (Fontsource subset of the Google Fonts release of Archivo)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/atelier-hands.WCKHfa79_Hnkib.webp
+    sha256: dfd348123f0b2b739d5719ba9ca3c54382fcf8cc4de051e8a97e32f393595a23
+    kind: content
+    role: atelier-hands
+    decision: keep
+    alt: 'A craftsman''s hands planing a board of pale oak, a curl of shaving on the wood'
+  - source: assets/_astro/atelier-hero.CnfV2bAf_Z18uy5.webp
+    sha256: 72fcc460bc2e6a8da11d27c8aa20488e94fb4fc6d14d7d6829f8f5e897d7b6b4
+    kind: content
+    role: atelier-hero
+    decision: keep
+    alt: 'A sculptural walnut lounge chair in a sunlit room with pale plaster walls'
+  - source: assets/_astro/atelier-workshop.D8Oj3mnL_1EADmy.webp
+    sha256: ea8a85c30640b6ef9c04022ab7171cb5afb8aa8d85a673940b38a15061a7172e
+    kind: content
+    role: atelier-workshop
+    decision: keep
+    alt: 'The front of the Atelier Kō workshop: lettering on a plaster wall, an open timber door and benches of tools inside'
+  - source: assets/_astro/ibm-plex-mono-latin-400-normal.DMJ8VG8y.woff2
+    sha256: 08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7
+    kind: font
+    decision: keep
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: IBM Corp.
+    origin: xocothemes/atelier-ko@787c4ae src/assets/fonts (Fontsource subset of the Google Fonts release of IBM Plex Mono)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/ibm-plex-mono-latin-ext-400-normal.BmRBH3aV.woff2
+    sha256: 6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb
+    kind: font
+    decision: keep
+    licence: OFL-1.1
+    licenceUrl: https://openfontlicense.org
+    author: IBM Corp.
+    origin: xocothemes/atelier-ko@787c4ae src/assets/fonts (Fontsource subset of the Google Fonts release of IBM Plex Mono)
+    aiGenerated: false
+    generator: ''
+    modifications: none
+  - source: assets/_astro/p-arvid-1.9la9aM0U_ZCnnYA.webp
+    sha256: 9055a1cd8c717a903032ff41a2d4accf4b9f512a493fd29e3fc75206be25ccbf
+    kind: content
+    role: p-arvid-1
+    decision: keep
+    alt: 'The Arvid Chair from behind: the sculpted ash shell and splayed legs'
+  - source: assets/_astro/p-arvid-2.cxa-LbzD_tLW9L.webp
+    sha256: 7736744d542972b7718c9610014f9093851546f889593e3a7ad93515a53a95f5
+    kind: content
+    role: p-arvid-2
+    decision: keep
+    alt: 'Close-up of the Arvid Chair''s arm and the cut-out in its ash shell'
+  - source: assets/_astro/p-arvid-3.BmDp2nLv_1mbMHl.webp
+    sha256: e2f01ee41a36fdf0d614f9381c710e8f9c0a49fa09f2713860010827e7730ab5
+    kind: content
+    role: p-arvid-3
+    decision: keep
+    alt: 'The Arvid Chair in curved ash, seen from the front in warm light'
+  - source: assets/_astro/p-halla-1.jzRdYSz3_221b8H.webp
+    sha256: fbdb968eb2089cd2d9d3a2e09a149b65037542929ed283e59b96b727f6b75eb0
+    kind: content
+    role: p-halla-1
+    decision: keep
+    alt: 'The Halla Shelf in oak on a white wall, on two small brackets'
+  - source: assets/_astro/p-halla-2.DCPNZsHH_1B7K71.webp
+    sha256: 12bd862003f1558c3504b5861f3c81001d009d3aab1b1e68a1cf8027c49e8c79
+    kind: content
+    role: p-halla-2
+    decision: keep
+    alt: 'The Halla Shelf''s thin edge in raking afternoon light'
+  - source: assets/_astro/p-monolith-1.DKv_fRzK_d19gC.webp
+    sha256: 3aec9d4e7cf386a8222b6a378fcac5b11d4520c2d67abc9325b2f28e2bc73852
+    kind: content
+    role: p-monolith-1
+    decision: keep
+    alt: 'The Monolith Bench: a long quarter-sawn oak plank on tapered legs'
+  - source: assets/_astro/p-monolith-2.TPOQnRXr_ZXg6KN.webp
+    sha256: b56df90f0cdc422519e36317e60262dcb7a8435f607064ba9350143722bcdddd
+    kind: content
+    role: p-monolith-2
+    decision: keep
+    alt: 'Close-up of the Monolith Bench''s end, where the tapered legs meet the plank'
+  - source: assets/_astro/p-oken-1.B6o-BlcA_24fDYp.webp
+    sha256: 875851879b731442716c40da4c4eeb88914507beafd26594be12e3316afa9f89
+    kind: content
+    role: p-oken-1
+    decision: keep
+    alt: 'The Oken Stool in solid white oak: a round seat on three legs'
+  - source: assets/_astro/p-oken-2.D8qVKbvd_Z12Vu0k.webp
+    sha256: 65e33247837e5ae7eb35694a41891f4791190410c9b98b0313cafe4af1884561
+    kind: content
+    role: p-oken-2
+    decision: keep
+    alt: 'Close-up of the Oken Stool''s seat edge and the grain of a leg'
+  - source: assets/_astro/p-plinth-1.n3qgCCmL_2raX3Y.webp
+    sha256: 16155c661cf879b07298b25e00cc0bc20295a4faed56cde7263f8a44f4dd969f
+    kind: content
+    role: p-plinth-1
+    decision: keep
+    alt: 'The Low Plinth Table in figured walnut on chamfered legs'
+  - source: assets/_astro/p-plinth-2.C5-oR-45_Z1Xjvec.webp
+    sha256: 864be2e4263bbd109ffc49883f820064e1630afe5e72bb4fa3f28aaa05e2db27
+    kind: content
+    role: p-plinth-2
+    decision: keep
+    alt: 'Close-up of the figured walnut grain of the Low Plinth Table'
+  - source: assets/_astro/p-tora-1.BtjGgI1X_Z2t0L5v.webp
+    sha256: 49efa1fb10d20a61be5eab2fd63cba26c3ce9d544e6a761bf178c8d3d3534398
+    kind: content
+    role: p-tora-1
+    decision: keep
+    alt: 'The Tora Desk in walnut with angular tapered legs and a thin drawer'
+  - source: assets/_astro/p-tora-2.BgKyCG0-_ZTbEkf.webp
+    sha256: f5df33de2d3cc8a3d07b4eef5bb244d6904c89ee999a66b94a7890095354d2ec
+    kind: content
+    role: p-tora-2
+    decision: keep
+    alt: 'Close-up of the Tora Desk''s corner and its flush drawer front'
+  - source: assets/favicon.svg
+    sha256: a16ffa8766aae2cc12bde28f9a9d7b87c09f440f335e277f48903d0e4e7c7c48
+    kind: chrome
+    role: favicon
+    decision: keep
+    aiGenerated: false
+    generator: ''
+    modifications: 'minified and inlined as a data URI in setup.typoscript (role and aria-label dropped)'
+    notes: 'Not shipped as a file: setup.typoscript inlines it as a data URI, as upstream links it.'
+  # Generated for the pages beyond upstream (image-prompts.json), shipped as derived files.
+  - source: derived/commission-boards.webp
+    sha256: 17387aa320848afb610138a334858229df1c3d076eaaa4cf2c9e6b4290cf6cbc
+    kind: content
+    role: commission-boards
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (commission-boards)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Five rough-sawn planks of oak and walnut lean against a plaster wall in low sun, each with a blank paper tag and a chalk cross'
+  - source: derived/commission-drawing.webp
+    sha256: 5f4481c6b0b1658f6e7236536bda05965a32940a9d6c3aa569be5fdad39df874
+    kind: content
+    role: commission-drawing
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (commission-drawing)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A pencil drawing of a side chair on a workbench beside a folding ruler and three wood samples in oak, ash and walnut'
+  - source: derived/studio-shed.webp
+    sha256: a54470a2c09abedd9f72ff4ebb56f062395ed3397add6e8e5f0310e007ba451d
+    kind: content
+    role: studio-shed
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (studio-shed)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Stacks of rough-sawn boards drying on thin sticks in an open timber shed, sun striping through the slatted wall'
+  - source: derived/studio-endgrain.webp
+    sha256: 9e6872b8b4c3dbaa25b910cb7a9c58ea35bee18a845ef9fc6722032e5c2aa1fb
+    kind: content
+    role: studio-endgrain
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (studio-endgrain)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The end grain of stacked oak boards resting on sticks, the growth rings lit by low sun'
+  # Generated for the pages added in the expansion (journal, materials, care, visit, delivery, questions, makers).
+  - source: derived/materials-head.webp
+    sha256: 09f2fb5eff7986f5417a9566083449b3cb23a4e4771ece45521dd8dba0fc38d4
+    kind: content
+    role: materials-head
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (materials-head)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Three planed boards of oak, ash and walnut side by side on two trestles, crossed by bars of low sun'
+  - source: derived/timber-oak.webp
+    sha256: e81678c4eda369612af3bb1d7bac7993d4cd7851adec7b305a57146f2319d360
+    kind: content
+    role: timber-oak
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (timber-oak)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A planed board of quarter-sawn oak on a workbench, its ray fleck lit by raking sun, a curl of shaving beside it'
+  - source: derived/timber-ash.webp
+    sha256: ff37ae1faf3c7a40d9ee97556109aa7700211446bbb25e6a8905d0c0ca13218e
+    kind: content
+    role: timber-ash
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (timber-ash)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A thin strip of pale ash steam-bent around a wooden form and held by two clamps on a workbench'
+  - source: derived/timber-walnut.webp
+    sha256: bdf92b5964fea087207a3fe3f7d9d57a484d5b3eef68f7b65eab83ebac671599
+    kind: content
+    role: timber-walnut
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (timber-walnut)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A wide walnut plank with one live edge on two trestles, its dark figure glowing in low sun'
+  - source: derived/care-head.webp
+    sha256: fa4587662b0541c8d21f02011aebc858bb1dca698814591bd0e48af314e02268
+    kind: content
+    role: care-head
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (care-head)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A tin of hard-wax oil, a folded cotton cloth and a dish of soap flakes on an oiled walnut table'
+  - source: derived/visit-head.webp
+    sha256: 2aefbe8b159d1ae93638cf6f5bb396625ce8044a9d0601b5d3db5955a0e5869a
+    kind: content
+    role: visit-head
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (visit-head)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The workshop seen from its open doors: a long oak workbench, three chairs along the wall and boards on a rack'
+  - source: derived/delivery-head.webp
+    sha256: 19b0f1d686bf05e316e7c31daea20d3213293efee110493733040fc3949d9136
+    kind: content
+    role: delivery-head
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (delivery-head)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A lounge chair wrapped in gray wool blankets and cotton straps, waiting by the open workshop door'
+  - source: derived/faq-head.webp
+    sha256: 1bfa31acd0a9149e64c613fe6d031a48c777d8a2364d440465c8f48e0b2156ab
+    kind: content
+    role: faq-head
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (faq-head)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Chisels, a marking gauge, a block plane and a mallet hanging on pegs on a plaster wall in low sun'
+  - source: derived/journal-board.webp
+    sha256: cd1aab466a6d625b8db1a0f9b9972276ec1bac235a26223f6ccbb0cc00e81fea
+    kind: content
+    role: journal-board
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (journal-board)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A rough-sawn oak board marked with chalk lines and a circled knot, a folding ruler beside it'
+  - source: derived/journal-tenon.webp
+    sha256: d0ed828bd0122f4c8ab08b78e0690a52b774b3bf15ff7b531407041223a7e28c
+    kind: content
+    role: journal-tenon
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (journal-tenon)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'An oak through-tenon split by a dark walnut wedge, a mallet and a chisel behind it on the bench'
+  - source: derived/journal-ageing.webp
+    sha256: 2c83d9978c16893e0785e210b036e08e1f4a62fa54cc80114a3d189cf9747914
+    kind: content
+    role: journal-ageing
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (journal-ageing)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Two offcuts of the same oak on a sunny windowsill: one freshly planed and pale, one aged to honey amber'
+  - source: derived/maker-erik.webp
+    sha256: 26b0fbf49aa74e8e490941ee5b82901cf887577fed823e0bdd7cbed5fd07380f
+    kind: content
+    role: maker-erik
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (maker-erik)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm, a fictional person
+    modifications: 'converted from PNG to WebP'
+    alt: 'Erik Lindgren, a gray-bearded maker in a canvas apron, leaning on the workbench by the window'
+  - source: derived/maker-saga.webp
+    sha256: 143c6fc5b85fadb80db4c080ac9cc6e40a7f2244aec84a22e0bf88cec55afb84
+    kind: content
+    role: maker-saga
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (maker-saga)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm, a fictional person
+    modifications: 'converted from PNG to WebP'
+    alt: 'Saga Nyström, a maker in a canvas apron and cream sweater, holding a block plane beside the timber rack'

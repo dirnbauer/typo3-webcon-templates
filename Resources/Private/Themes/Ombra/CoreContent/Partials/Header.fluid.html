@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Header of a core element: Ombra's display headline in the section-heading columns (the page-title size for header_layout 1), the subheader as the offset lead.</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <ombra:molecule.headline record="{record}" id="c{record.uid}-h" level="{record.header_layout}" class="section-heading display core-heading{f:if(condition: '{record.header_layout} == 1', then: ' page-title')}" reveal="{true}" />
+    <f:if condition="{record.subheader}"><div class="text-block core-intro reveal reveal-delay-1" data-tpl-reveal><p>{record -> f:render.text(field: 'subheader')}</p></div></f:if>
+</f:if>
+</html>

@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "contact" archetype, variant 15 methods (upstream section.contact): the
+    contact methods on the left (facts: label = title, detail = description, value + link = the
+    address to write to; icons by position: mail, press, place) and the form panel over the
+    painted clouds (image) on the right. The form is the Form element the section points to
+    (records), rendered through lib.webconTemplatesForm with Parley's form markup.
+</f:comment>
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<parley:layout.section class="contact{f:if(condition: form, else: ' contact--info')}" id="c{data.uid}" anchor="{f:if(condition: form, then: 'contact-form')}" tone="{data.frame_class}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2 contact__title" /></f:if>
+    <f:if condition="{data.webcon_facts}">
+        <ul class="cmethods" role="list">
+            <f:for each="{data.webcon_facts}" as="method" iteration="i">
+                <li class="cmethod">
+                    <span class="cmethod__icon" aria-hidden="true"><f:switch expression="{i.index}"><f:case value="0"><parley:atom.icon name="mail" /></f:case><f:case value="1"><parley:atom.icon name="press" /></f:case><f:defaultCase><parley:atom.icon name="pin" /></f:defaultCase></f:switch></span>
+                    <parley:atom.heading level="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 3, else: 2)}" class="cmethod__title">{method -> f:render.text(field: 'label')}</parley:atom.heading>
+                    <f:if condition="{method.detail}"><p class="cmethod__desc">{method -> f:render.text(field: 'detail')}</p></f:if>
+                    <f:if condition="{method.value}"><f:if condition="{method.link.url}"><f:then><f:link.typolink parameter="{method.link}" class="cmethod__value">{method -> f:render.text(field: 'value')}</f:link.typolink></f:then><f:else><p class="cmethod__value">{method -> f:render.text(field: 'value')}</p></f:else></f:if></f:if>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+    <f:if condition="{form}">
+        <div class="cform">
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><parley:atom.picture image="{file}" maxWidth="928" sizes="(min-width: 811px) 600px, 92vw" decorative="{true}" class="cform__bg" /></f:if></f:for>
+            <parley:molecule.form form="{form}" />
+        </div>
+    </f:if>
+</parley:layout.section>
+</html>

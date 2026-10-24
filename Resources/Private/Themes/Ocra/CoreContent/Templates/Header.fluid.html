@@ -1,0 +1,6 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>A core Header element is upstream's centred section opener (header.section-head, "Ask us"): huge heading, the subheader as the muted line. No box, no layout wrapper, so the rows that follow sit right under it.</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <ocra:molecule.sectionHead record="{record}" id="c{record.uid}-h" level="{record.header_layout}" leadField="subheader" sectionId="c{record.uid}" />
+</f:if>
+</html>

@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.yoga_fitness">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.home">
+      <segment>
+        <source>Yoga Fitness home</source>
+      </segment>
+    </unit>
+    <unit id="header.navigation">
+      <segment>
+        <source>Primary</source>
+      </segment>
+    </unit>
+    <unit id="header.homeItem">
+      <notes>
+        <note>First header entry, the root page.</note>
+      </notes>
+      <segment>
+        <source>Home</source>
+      </segment>
+    </unit>
+    <unit id="header.schedule">
+      <segment>
+        <source>Schedule</source>
+      </segment>
+    </unit>
+    <unit id="header.scheduleLabel">
+      <segment>
+        <source>View class schedule</source>
+      </segment>
+    </unit>
+    <unit id="header.passes">
+      <segment>
+        <source>Memberships and class passes</source>
+      </segment>
+    </unit>
+    <unit id="menu.toggle">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="breadcrumb.label">
+      <segment>
+        <source>Breadcrumb</source>
+      </segment>
+    </unit>
+    <unit id="hero.members">
+      <notes>
+        <note>alt-free avatar row: the list of portraits is decorative, the fact beside it says it.</note>
+      </notes>
+      <segment>
+        <source>Members practicing with us</source>
+      </segment>
+    </unit>
+    <unit id="focus.tabs">
+      <segment>
+        <source>Focus areas</source>
+      </segment>
+    </unit>
+    <unit id="focus.show">
+      <notes>
+        <note>ICU: name is the short name of a focus area (aria-label of a hotspot).</note>
+      </notes>
+      <segment>
+        <source>Show focus: {name}</source>
+      </segment>
+    </unit>
+    <unit id="focus.count">
+      <notes>
+        <note>ICU: current and total are two-digit numbers (01 / 03).</note>
+      </notes>
+      <segment>
+        <source>Focus {current} / {total}</source>
+      </segment>
+    </unit>
+    <unit id="schedule.days">
+      <segment>
+        <source>Choose a day</source>
+      </segment>
+    </unit>
+    <unit id="schedule.caption">
+      <notes>
+        <note>ICU: day is the weekday (sr-only table caption).</note>
+      </notes>
+      <segment>
+        <source>{day} class timetable</source>
+      </segment>
+    </unit>
+    <unit id="schedule.time">
+      <segment>
+        <source>Time</source>
+      </segment>
+    </unit>
+    <unit id="schedule.class">
+      <segment>
+        <source>Class</source>
+      </segment>
+    </unit>
+    <unit id="schedule.coach">
+      <segment>
+        <source>Coach</source>
+      </segment>
+    </unit>
+    <unit id="schedule.duration">
+      <segment>
+        <source>Duration</source>
+      </segment>
+    </unit>
+    <unit id="schedule.booking">
+      <segment>
+        <source>Booking</source>
+      </segment>
+    </unit>
+    <unit id="schedule.reserve">
+      <segment>
+        <source>Reserve</source>
+      </segment>
+    </unit>
+    <unit id="schedule.reserveFor">
+      <notes>
+        <note>ICU: sr-only rest of the Reserve link of one class.</note>
+      </notes>
+      <segment>
+        <source>{name}, {day} {time}</source>
+      </segment>
+    </unit>
+    <unit id="pricing.billing">
+      <segment>
+        <source>Billing period</source>
+      </segment>
+    </unit>
+    <unit id="pricing.monthly">
+      <segment>
+        <source>Monthly</source>
+      </segment>
+    </unit>
+    <unit id="pricing.yearly">
+      <segment>
+        <source>Yearly</source>
+      </segment>
+    </unit>
+    <unit id="pricing.perYearly">
+      <segment>
+        <source>/ month, billed yearly</source>
+      </segment>
+    </unit>
+    <unit id="pricing.showing">
+      <notes>
+        <note>sr-only hint after the plans.</note>
+      </notes>
+      <segment>
+        <source>Prices per month, billed monthly or yearly</source>
+      </segment>
+    </unit>
+    <unit id="stories.region">
+      <notes>
+        <note>aria-label of the story carousel (differs from the section heading).</note>
+      </notes>
+      <segment>
+        <source>Member stories</source>
+      </segment>
+    </unit>
+    <unit id="stories.carousel">
+      <segment>
+        <source>carousel</source>
+      </segment>
+    </unit>
+    <unit id="stories.slide">
+      <segment>
+        <source>slide</source>
+      </segment>
+    </unit>
+    <unit id="stories.slideLabel">
+      <notes>
+        <note>ICU: aria-label of one story.</note>
+      </notes>
+      <segment>
+        <source>Story {current} of {total}: {name}</source>
+      </segment>
+    </unit>
+    <unit id="stories.previous">
+      <segment>
+        <source>Previous story</source>
+      </segment>
+    </unit>
+    <unit id="stories.next">
+      <segment>
+        <source>Next story</source>
+      </segment>
+    </unit>
+    <unit id="gallery.follow">
+      <segment>
+        <source>Follow @yogafitness</source>
+      </segment>
+    </unit>
+    <unit id="retreats.location">
+      <notes>
+        <note>sr-only before the retreat location.</note>
+      </notes>
+      <segment>
+        <source>Location</source>
+      </segment>
+    </unit>
+    <unit id="journal.minutes">
+      <notes>
+        <note>ICU plural: reading time of an article (220 words a minute, as upstream).</note>
+      </notes>
+      <segment>
+        <source>{minutes, plural, one {# min read} other {# min read}}</source>
+      </segment>
+    </unit>
+    <unit id="journal.latest">
+      <segment>
+        <source>Latest</source>
+      </segment>
+    </unit>
+    <unit id="journal.latestTitle">
+      <segment>
+        <source>Latest article</source>
+      </segment>
+    </unit>
+    <unit id="journal.readArticle">
+      <segment>
+        <source>Read article</source>
+      </segment>
+    </unit>
+    <unit id="journal.topics">
+      <segment>
+        <source>Topics</source>
+      </segment>
+    </unit>
+    <unit id="article.tags">
+      <segment>
+        <source>Tags</source>
+      </segment>
+    </unit>
+    <unit id="article.all">
+      <segment>
+        <source>All articles</source>
+      </segment>
+    </unit>
+    <unit id="article.by">
+      <notes>
+        <note>ICU: author of an article (meta row of the article head).</note>
+      </notes>
+      <segment>
+        <source>By {author}</source>
+      </segment>
+    </unit>
+    <unit id="contact.hours">
+      <segment>
+        <source>Opening Hours</source>
+      </segment>
+    </unit>
+    <unit id="contact.follow">
+      <segment>
+        <source>Follow Along</source>
+      </segment>
+    </unit>
+    <unit id="contact.formIntro">
+      <segment>
+        <source>Fields marked with an asterisk (*) are required.</source>
+      </segment>
+    </unit>
+    <unit id="contact.optional">
+      <segment>
+        <source>(optional)</source>
+      </segment>
+    </unit>
+    <unit id="footer.studio">
+      <segment>
+        <source>Studio</source>
+      </segment>
+    </unit>
+    <unit id="footer.classes">
+      <segment>
+        <source>Classes</source>
+      </segment>
+    </unit>
+    <unit id="footer.hours">
+      <segment>
+        <source>Opening Hours</source>
+      </segment>
+    </unit>
+    <unit id="footer.social">
+      <segment>
+        <source>Social media</source>
+      </segment>
+    </unit>
+    <unit id="footer.instagram">
+      <segment>
+        <source>Instagram</source>
+      </segment>
+    </unit>
+    <unit id="footer.youtube">
+      <segment>
+        <source>YouTube</source>
+      </segment>
+    </unit>
+    <unit id="footer.whatsapp">
+      <segment>
+        <source>WhatsApp</source>
+      </segment>
+    </unit>
+    <unit id="footer.website">
+      <segment>
+        <source>Website</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments.</note>
+      </notes>
+      <segment>
+        <source>Copyright © {year} {siteName}. All rights reserved.</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal and credits</source>
+      </segment>
+    </unit>
+    <unit id="footer.top">
+      <segment>
+        <source>Back to top</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <segment>
+        <source>A fictional studio: names, members and prices are examples.</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Yoga Fitness</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening photo or page band</source>
+      </segment>
+    </unit>
+    <unit id="ctype.statement">
+      <segment>
+        <source>Practice pillars</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cards">
+      <segment>
+        <source>Classes, steps and retreats</source>
+      </segment>
+    </unit>
+    <unit id="ctype.tabs">
+      <segment>
+        <source>Focus areas or weekly schedule</source>
+      </segment>
+    </unit>
+    <unit id="ctype.team">
+      <segment>
+        <source>Coaches</source>
+      </segment>
+    </unit>
+    <unit id="ctype.pricing">
+      <segment>
+        <source>Memberships</source>
+      </segment>
+    </unit>
+    <unit id="ctype.testimonials">
+      <segment>
+        <source>Member stories</source>
+      </segment>
+    </unit>
+    <unit id="ctype.gallery">
+      <segment>
+        <source>Moments on the mat</source>
+      </segment>
+    </unit>
+    <unit id="ctype.faq">
+      <segment>
+        <source>Questions</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Journal articles</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cta">
+      <segment>
+        <source>Newsletter, studio box or closing band</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Visit the studio</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.16">
+      <segment>
+        <source>Home opening: rounded photo card with the big title</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page band: photo, breadcrumbs and title (an eyebrow makes it the full-screen, centred 404 band)</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.15">
+      <segment>
+        <source>Six pillars around a square photo</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.16">
+      <segment>
+        <source>Class cards: photo, level, duration and intensity</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.11">
+      <segment>
+        <source>First visit: four steps beside the heading</source>
+      </segment>
+    </unit>
+    <unit id="variant.cards.17">
+      <segment>
+        <source>Retreats: photo cards with a date badge</source>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.11">
+      <segment>
+        <source>Focus areas: tabs beside a photo with hotspots (Kicker = short name, Group = hotspot position &quot;58% 37%&quot;)</source>
+      </segment>
+    </unit>
+    <unit id="variant.tabs.12">
+      <segment>
+        <source>Weekly schedule: one tab per day (rows: time, class, then coach, duration and level as lines); a second lead paragraph is printed under the timetable</source>
+      </segment>
+    </unit>
+    <unit id="variant.team.14">
+      <segment>
+        <source>Coach cards with role, credentials and bio</source>
+      </segment>
+    </unit>
+    <unit id="variant.pricing.12">
+      <segment>
+        <source>Plans with a monthly / yearly switch (Price = monthly, second price = yearly per month)</source>
+      </segment>
+    </unit>
+    <unit id="variant.testimonials.11">
+      <segment>
+        <source>One story at a time, with photo and arrows</source>
+      </segment>
+    </unit>
+    <unit id="variant.gallery.12">
+      <segment>
+        <source>Photo wall with captions and a note</source>
+      </segment>
+    </unit>
+    <unit id="variant.faq.10">
+      <segment>
+        <source>Question list beside the heading</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.12">
+      <segment>
+        <source>Journal cards in a row of three</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.15">
+      <segment>
+        <source>Journal: the newest article large, then all articles with topics</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Keep reading: a row of three cards</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.11">
+      <segment>
+        <source>Closing photo band with scrolling words (a Note shows the studio&apos;s contact details)</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.12">
+      <segment>
+        <source>Rounded box: newsletter form, or up to two buttons</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.16">
+      <segment>
+        <source>Contact details, hours, map card and the message form</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>White</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-muted">
+      <segment>
+        <source>Mist</source>
+      </segment>
+    </unit>
+    <unit id="tone.tone-inverse">
+      <segment>
+        <source>Ink</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Yoga Fitness: home</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Yoga Fitness: inner page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.article">
+      <segment>
+        <source>Yoga Fitness: journal article</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Yoga Fitness: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.articleText">
+      <segment>
+        <source>Article text</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.below">
+      <segment>
+        <source>Below the article</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

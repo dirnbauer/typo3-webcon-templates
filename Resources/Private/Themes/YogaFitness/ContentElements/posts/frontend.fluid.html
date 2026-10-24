@@ -1,0 +1,65 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "posts" archetype. The articles come from the element's "pages"
+    field: their subpages ({directory}, the journal in page order, newest first) or, when the chosen
+    pages have none, the chosen pages themselves ({data.pages}). Every card is Molecule/PostCard.
+    12 grid (upstream section#journal): section head with the quiet "Read All Articles" button,
+       then three cards in a row.
+    15 featured (upstream /blog): the newest article large on white (its own section, the h2 for
+       screen readers only), then the element's heading, lead and the topics (the first category of
+       every article, once each) on mist, and the other articles with excerpt and date.
+    16 related (upstream "Keep Reading"): the heading and a row of up to three cards.
+</f:comment>
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:variable name="entries" value="{f:if(condition: directory, then: directory, else: data.pages)}" />
+<f:switch expression="{data.layout}">
+    <f:case value="15">
+        <section class="section" id="c{data.uid}-latest" aria-labelledby="c{data.uid}-latest-h">
+            <div class="container">
+                <h2 class="sr-only" id="c{data.uid}-latest-h">{f:translate(key: 'journal.latestTitle', domain: domain)}</h2>
+                <f:for each="{entries}" as="entry" iteration="i"><f:if condition="{i.isFirst}"><f:render section="Card" arguments="{entry: entry, directory: directory, feature: 1, level: 3, dated: 1, excerpt: 1}" /></f:if></f:for>
+            </div>
+        </section>
+        <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" labelledby="c{data.uid}-h">
+            <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h">
+                <f:variable name="topics" value="" />
+                <f:for each="{entries}" as="entry" iteration="i"><f:variable name="record" value="{f:if(condition: directory, then: entry.record, else: entry)}" /><f:for each="{record.categories}" as="category" iteration="c"><f:if condition="{c.isFirst}"><f:variable name="topics" value="{topics}|{category.title}" /></f:if></f:for></f:for>
+                <f:if condition="{topics}">
+                    <ul class="topics" aria-label="{f:translate(key: 'journal.topics', domain: domain)}">
+                        <f:variable name="seen" value="|" />
+                        <f:for each="{topics -> f:split(separator: '|')}" as="topic">
+                            <f:variable name="probe" value="{seen -> f:replace(search: '|{topic}|', replace: '')}" />
+                            <f:if condition="{topic} && {probe} == {seen}"><li><span class="tag">{topic}</span></li><f:variable name="seen" value="{seen}{topic}|" /></f:if>
+                        </f:for>
+                    </ul>
+                </f:if>
+            </yogafitness:molecule.sectionHead>
+            <div class="journal">
+                <f:for each="{entries}" as="entry" iteration="i"><f:if condition="!{i.isFirst}"><f:render section="Card" arguments="{entry: entry, directory: directory, feature: 0, level: 3, dated: 1, excerpt: 1}" /></f:if></f:for>
+            </div>
+        </yogafitness:layout.section>
+    </f:case>
+    <f:case value="16">
+        <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" labelledby="c{data.uid}-h">
+            <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h" />
+            <div class="journal">
+                <f:for each="{entries}" as="entry" iteration="i"><f:if condition="{i.cycle} <= 3"><f:render section="Card" arguments="{entry: entry, directory: directory, feature: 0, level: 3, dated: 0, excerpt: 0}" /></f:if></f:for>
+            </div>
+        </yogafitness:layout.section>
+    </f:case>
+    <f:defaultCase>
+        <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="journal" labelledby="c{data.uid}-h">
+            <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h"><f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--line" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if></yogafitness:molecule.sectionHead>
+            <div class="journal">
+                <f:for each="{entries}" as="entry" iteration="i"><f:if condition="{i.cycle} <= 3"><f:render section="Card" arguments="{entry: entry, directory: directory, feature: 0, level: 3, dated: 0, excerpt: 0}" /></f:if></f:for>
+            </div>
+        </yogafitness:layout.section>
+    </f:defaultCase>
+</f:switch>
+<f:section name="Card">
+    <f:if condition="{directory}">
+        <f:then><f:if condition="{entry.record}"><yogafitness:molecule.postCard page="{entry.record}" href="{entry.link}" level="{level}" feature="{feature}" dated="{dated}" excerpt="{excerpt}" priority="{feature}" /></f:if></f:then>
+        <f:else><yogafitness:molecule.postCard page="{entry}" href="{f:uri.page(pageUid: entry.uid)}" level="{level}" feature="{feature}" dated="{dated}" excerpt="{excerpt}" /></f:else>
+    </f:if>
+</f:section>
+</html>

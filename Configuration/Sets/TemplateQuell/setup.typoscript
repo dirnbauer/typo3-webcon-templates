@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# Template: Quell — TypoScript on top of the base set (webconsulting/webcon-templates).
+#
+# The base set derives every path from webconTemplates.theme.name (settings.yaml); the keys
+# below repeat those values for the parts Quell ships, so the theme reads on its own:
+#   PAGEVIEW paths.10                     Resources/Private/Themes/Quell/Templates/
+#   lib.contentElement .30                Resources/Private/Themes/Quell/CoreContent/
+#   tt_content.webcon_templates_<x> .30   Resources/Private/Themes/Quell/ContentElements/<x>/
+# Body tag (data-tpl-template, data-tpl-modules) and robots come from the base set.
+# ---------------------------------------------------------------------------
+
+page.10.paths.10 = EXT:webcon_templates/Resources/Private/Themes/Quell/Templates/
+
+lib.contentElement {
+  templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/CoreContent/Templates/
+  partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/CoreContent/Partials/
+  layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/CoreContent/Layouts/
+}
+
+tt_content.webcon_templates_hero.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/hero/
+tt_content.webcon_templates_statement.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/statement/
+tt_content.webcon_templates_split.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/split/
+tt_content.webcon_templates_itemlist.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/itemlist/
+tt_content.webcon_templates_testimonials.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/testimonials/
+tt_content.webcon_templates_banner.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/banner/
+tt_content.webcon_templates_facts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/facts/
+tt_content.webcon_templates_contact.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/contact/
+tt_content.webcon_templates_gallery.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/gallery/
+tt_content.webcon_templates_posts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Quell/ContentElements/posts/
+
+# Favicon: upstream's arch mark, as upstream ships it (an inline SVG data URI, no file).
+page.headerData.7020 = TEXT
+page.headerData.7020.value = <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1113'/%3E%3Cpath d='M6 27V17a10 10 0 0 1 20 0v10' fill='none' stroke='%23e4e6e1' stroke-width='2.5'/%3E%3C/svg%3E">
+
+# The footer lists the site's pages including "Image credits" (hidden from the section nav).
+page.10.dataProcessing.20.includeNotInMenu = 1

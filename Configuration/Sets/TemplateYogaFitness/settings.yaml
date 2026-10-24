@@ -1,0 +1,38 @@
+# Brand defaults of the fictional studio (contract §2: the template's own fictional names, the
+# drama-range phone 555-0100, @example.com and its placeholder street, all from upstream's
+# src/config/site.ts). Editors may change them in the site settings; content lives in the database.
+webconTemplates:
+  theme:
+    name: YogaFitness
+    slug: yoga-fitness
+  # boot.js modules (Documentation/Developer/JavaScript.md): tabs (the schedule's day pills), topic
+  # (#topic= preselects the contact form's subject) and the theme modules YogaFitness/nav (upstream's
+  # mobile nav panel), YogaFitness/focus + YogaFitness/spots (focus areas as tabs, hotspots placed on
+  # the photo) and YogaFitness/stories (one member story at a time). The monthly / yearly switch needs
+  # no module: two radios and CSS :has() (overrides.css), so it also works without JavaScript.
+  jsModules: 'tabs topic YogaFitness/nav YogaFitness/focus YogaFitness/spots YogaFitness/stories'
+  brand:
+    name: 'Yoga Fitness'
+    tagline: 'Yoga classes, breathwork & mindful movement'
+    description: 'A neighborhood studio for mindful movement, steady breath and a community that shows up for each other.'
+    email: contact@example.com
+    phone: '+1 (000) 555-0100'
+    address: "123 Maplewood Lane, Suite 4B\nSpringfield, IL 62704, USA"
+    hours: "Mon to Fri: 6:00 to 21:00\nSaturday: 7:00 to 18:00\nSunday: 8:00 to 14:00"
+    mapUrl: 'https://www.openstreetmap.org/search?query=123%20Maplewood%20Lane%2C%20Suite%204B%2C%20Springfield%2C%20IL%2062704%2C%20USA'
+  social:
+    instagram: 'https://www.instagram.com/'
+    youtube: 'https://www.youtube.com/'
+    whatsapp: 'https://www.whatsapp.com/'
+    website: 'https://example.com/'
+  navigation:
+    # Spare uids of the Yoga Fitness block (Resources/Private/Data/Sites/yoga-fitness.json):
+    # the footer's Studio column = About (7097, link to home's approach), Coaches (7093),
+    # Pricing (7094), Blog (7095), FAQ (7098, link to home's questions), Contact (7096); the
+    # header's bag button opens Pricing.
+    footerPages: '7097,7093,7094,7095,7098,7096'
+    ctaPage: 7094
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/YogaFitness/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/YogaFitness/Form/Partials/'

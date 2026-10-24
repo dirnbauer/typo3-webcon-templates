@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow's thank-you note (upstream .form.is-sent .thanks), set by the booking definition's
+    Confirmation finisher option templateRootPaths.20: the sun with a heart, the finisher's message
+    ("Thank you, {name}." with the visitor's name filled in; tags stripped, then escaped, because
+    f:format.stripTags does not escape) as the big line, upstream's reply
+    promise and the demo note (nothing was sent or stored), and a way back to the form.
+</f:comment>
+<div class="form is-sent" id="{form.identifier}">
+    <div class="thanks" tabindex="-1">
+        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#i-sun" width="120" height="120" fill="#FFA51F"/><use href="#i-heart" x="38" y="40" width="44" height="40" fill="#D2295F"/></svg>
+        <strong>{message -> f:format.stripTags() -> f:format.htmlspecialchars()}</strong>
+        <p>{f:translate(key: 'form.thanksText', domain: 'webcon_templates.themes.fernlow')} {f:translate(key: 'form.demo', domain: 'webcon_templates.themes.fernlow')}</p>
+        <a class="again" href="{f:uri.page()}#{form.identifier}">{f:translate(key: 'form.again', domain: 'webcon_templates.themes.fernlow')}</a>
+    </div>
+</div>
+</html>

@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:odera="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Odera skin of the "posts" archetype (beyond the one-pager). The pages come from the element's
+    "pages" field: their subpages ({directory}, the journal's articles in page order) or, when the
+    chosen pages have none, the chosen pages themselves ({data.pages}, e.g. two articles and a
+    treatment as related reading). Every entry is a Molecule/PostCard.
+    15 featured: the journal listing — a small dot heading, the first page as a large card (cover
+       beside the text), the others in a row of three.
+    16 related (and any other value): eyebrow and .lines heading like the section heads, then a row
+       of up to three cards; used before the closing band of articles and treatment pages.
+</f:comment>
+<f:variable name="featured" value="{f:if(condition: '{data.layout} == 15', then: 1, else: 0)}" />
+<odera:layout.section class="posts{f:if(condition: '{featured} == 1', then: ' posts--featured', else: ' posts--related')}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <f:if condition="{featured} == 1">
+        <f:then>
+            <div class="posts-top">
+                <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="dot" />
+                <f:if condition="{data.lead}"><p class="muted">{data -> f:render.text(field: 'lead')}</p></f:if>
+            </div>
+        </f:then>
+        <f:else><odera:molecule.sectionHead record="{data}" class="posts-head" id="c{data.uid}-h" level="{data.header_layout}" /></f:else>
+    </f:if>
+    <div class="posts-grid">
+        <f:if condition="{directory}">
+            <f:then>
+                <f:for each="{directory}" as="entry" iteration="i"><f:if condition="{entry.record}"><odera:molecule.postCard page="{entry.record}" href="{entry.link}" id="c{data.uid}-p{i.cycle}" lead="{f:if(condition: '{featured} == 1 && {i.isFirst}', then: 1, else: 0)}" /></f:if></f:for>
+            </f:then>
+            <f:else>
+                <f:for each="{data.pages}" as="page" iteration="i"><odera:molecule.postCard page="{page}" href="{f:uri.page(pageUid: page.uid)}" id="c{data.uid}-p{i.cycle}" lead="{f:if(condition: '{featured} == 1 && {i.isFirst}', then: 1, else: 0)}" /></f:for>
+            </f:else>
+        </f:if>
+    </div>
+    <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="posts-act"><odera:atom.slant href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</odera:atom.slant></p></f:if>
+</odera:layout.section>
+</html>

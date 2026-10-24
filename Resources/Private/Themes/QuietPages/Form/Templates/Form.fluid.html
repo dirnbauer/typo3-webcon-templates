@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quiet Pages markup of an EXT:form form (site setting form.templates.templateRootPath, key 20
+    over core). The definition's renderingOptions.qpLayout picks upstream's look:
+    - "subscribe": the field and the Subscribe button in one rounded box, the note below it;
+    - "card" (and anything else): the bordered two-column card of /contact/.
+    Fields come from the partials next to this folder; the rest falls back to core's partials.
+</f:comment>
+<formvh:renderRenderable renderable="{form}">
+    <f:if condition="{form.renderingOptions.qpLayout} == 'subscribe'">
+        <f:then>
+            <formvh:form object="{form}" action="{form.renderingOptions.controllerAction}" method="{form.renderingOptions.httpMethod}" id="{form.identifier}" section="{form.identifier}" enctype="{form.renderingOptions.httpEnctype}" addQueryString="{form.renderingOptions.addQueryString}" argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}" additionalParams="{form.renderingOptions.additionalParams}" additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}" class="qp-form-subscribe">
+                <div class="flex flex-col gap-2 rounded-[1.5rem] border border-line-strong bg-surface p-1.5 shadow-[var(--shadow-card)] transition-colors focus-within:border-accent sm:flex-row sm:rounded-full">
+                    <f:for each="{form.currentPage.elements}" as="element"><f:if condition="{element.type} != 'StaticText'"><f:render partial="{element.templateName}" arguments="{element: element}" /></f:if></f:for>
+                    <f:render partial="Form/Navigation" arguments="{form: form}" />
+                </div>
+                <f:for each="{form.currentPage.elements}" as="element"><f:if condition="{element.type} == 'StaticText'"><f:render partial="{element.templateName}" arguments="{element: element}" /></f:if></f:for>
+            </formvh:form>
+        </f:then>
+        <f:else>
+            <formvh:form object="{form}" action="{form.renderingOptions.controllerAction}" method="{form.renderingOptions.httpMethod}" id="{form.identifier}" section="{form.identifier}" enctype="{form.renderingOptions.httpEnctype}" addQueryString="{form.renderingOptions.addQueryString}" argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}" additionalParams="{form.renderingOptions.additionalParams}" additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}" class="qp-form grid gap-6 rounded-panel border border-line bg-surface p-6 sm:grid-cols-2 sm:p-10">
+                <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage}" />
+                <f:render partial="Form/Navigation" arguments="{form: form}" />
+            </formvh:form>
+        </f:else>
+    </f:if>
+</formvh:renderRenderable>
+</html>

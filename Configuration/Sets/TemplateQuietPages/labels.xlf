@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="sets.webcon_templates.quiet_pages">
+    <unit id="label">
+      <segment>
+        <source>Template: Quiet Pages</source>
+      </segment>
+    </unit>
+    <unit id="description">
+      <segment>
+        <source>Quiet Pages, an independent journal on writing, design and the slow web (xocothemes, MIT): mist white and blue-grey ink, Newsreader with Geist, light and dark. Essays as pages with sections and tags, contributors, the archive with search, the subscribe box. Six content elements, five backend layouts, two forms.</source>
+      </segment>
+    </unit>
+    <unit id="categories.quietPages">
+      <segment>
+        <source>Quiet Pages</source>
+      </segment>
+    </unit>
+    <unit id="settings.quietPages.bluesky">
+      <segment>
+        <source>Bluesky profile</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.quietPages.bluesky">
+      <segment>
+        <source>Shown as an icon in the footer, next to X and GitHub.</source>
+      </segment>
+    </unit>
+    <unit id="settings.quietPages.archivePage">
+      <segment>
+        <source>Archive page</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.quietPages.archivePage">
+      <segment>
+        <source>The page with every essay and the archive search: the header's search dialog offers "Search the archive", and without JavaScript the Search link opens this page at its search field.</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

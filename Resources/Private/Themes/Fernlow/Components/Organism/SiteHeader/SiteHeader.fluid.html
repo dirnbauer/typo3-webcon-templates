@@ -1,0 +1,27 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow's floating header (upstream header.top#topbar): three cream pills over the page — the
+    koru logo with the lower-case name, the page menu (the booking page is left out: the berry
+    button stands for it) and the "Book a free intro call" button; below 961 px the round menu
+    button opens the dialog of Organism/SiteMenu. ctaCurrent marks the button on the booking
+    page itself (aria-current, drawn quiet). Without JS the menu stays a scrollable row of links
+    (upstream's own fallback).
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="ctaLink" type="string" optional="{true}" default="" />
+<f:argument name="ctaCurrent" type="bool" optional="{true}" default="{false}" />
+<f:argument name="ctaUid" type="int" optional="{true}" default="0" />
+<f:variable name="word" value="{brand.name -> f:split(separator: ' ') -> f:first() -> f:format.case(mode: 'lower')}" />
+<header class="top" id="topbar">
+    <a class="logo pill" href="{homeLink}" aria-label="{f:translate(key: 'header.home', domain: 'webcon_templates.themes.fernlow', arguments: {siteName: brand.name})}"><fernlow:atom.icon name="koru" /><span>{word}</span></a>
+    <f:if condition="{menu}">
+        <nav class="nav pill" id="nav" aria-label="{f:translate(key: 'header.navigation', domain: 'webcon_templates.themes.fernlow')}"><f:for each="{menu}" as="item"><f:if condition="{item.data.uid} != {ctaUid}"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:if></f:for></nav>
+    </f:if>
+    <f:if condition="{ctaLink}"><f:render section="Cta" arguments="{ctaLink: ctaLink, ctaCurrent: ctaCurrent}" /></f:if>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="dialog" aria-label="{f:translate(key: 'menu.toggle', domain: 'webcon_templates.themes.fernlow')}" data-tpl-menu-open="menu" commandfor="menu" command="show-modal"><span></span><span></span><span></span></button>
+</header>
+<f:section name="Cta"><f:if condition="{ctaCurrent}"><f:then><a class="btn cta here" href="{ctaLink}" aria-current="page"><f:render section="Label" /></a></f:then><f:else><a class="btn berry cta" href="{ctaLink}"><f:render section="Label" /></a></f:else></f:if></f:section>
+<f:section name="Label"><span><span class="long">{f:translate(key: 'header.book', domain: 'webcon_templates.themes.fernlow')}</span><span class="short">{f:translate(key: 'header.bookShort', domain: 'webcon_templates.themes.fernlow')}</span></span></f:section>
+</html>

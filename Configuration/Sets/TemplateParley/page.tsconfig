@@ -1,0 +1,193 @@
+# ---------------------------------------------------------------------------
+# Template: Parley — page TSconfig (Architecture.md §5, AddingATemplate.md step 9).
+# ---------------------------------------------------------------------------
+
+@import 'EXT:webcon_templates/Configuration/BackendLayouts/Parley/*.tsconfig'
+
+TCEFORM.tt_content {
+  # 1. Undo the global leak guard for exactly the fourteen archetypes Parley skins …
+  CType.removeItems := removeFromList(webcon_templates_hero, webcon_templates_logos, webcon_templates_cards, webcon_templates_tabs, webcon_templates_testimonials, webcon_templates_pricing, webcon_templates_faq, webcon_templates_cta, webcon_templates_split, webcon_templates_statement, webcon_templates_contact, webcon_templates_posts, webcon_templates_itemlist, webcon_templates_team)
+  # 2. … and offer nothing else but the six core types.
+  CType.keepItems = webcon_templates_hero, webcon_templates_logos, webcon_templates_cards, webcon_templates_tabs, webcon_templates_testimonials, webcon_templates_pricing, webcon_templates_faq, webcon_templates_cta, webcon_templates_split, webcon_templates_statement, webcon_templates_contact, webcon_templates_posts, webcon_templates_itemlist, webcon_templates_team, text, textmedia, image, header, form_formframework, shortcut
+
+  # Parley's names for them.
+  CType.altLabels {
+    webcon_templates_hero = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.hero
+    webcon_templates_logos = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.logos
+    webcon_templates_cards = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.cards
+    webcon_templates_tabs = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.tabs
+    webcon_templates_testimonials = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.testimonials
+    webcon_templates_pricing = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.pricing
+    webcon_templates_faq = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.faq
+    webcon_templates_cta = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.cta
+    webcon_templates_split = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.split
+    webcon_templates_statement = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.statement
+    webcon_templates_contact = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.contact
+    webcon_templates_posts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.posts
+    webcon_templates_itemlist = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.itemlist
+    webcon_templates_team = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.team
+  }
+
+  # 3. Variants (core layout): the base set keeps only 0; add exactly the ints Parley's skins handle.
+  layout.types.webcon_templates_hero.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.hero.14
+  layout.types.webcon_templates_hero.addItems.15 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.hero.15
+  layout.types.webcon_templates_hero.addItems.150 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.hero.150
+  layout.types.webcon_templates_logos.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.logos.10
+  layout.types.webcon_templates_logos.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.logos.11
+  layout.types.webcon_templates_cards.addItems.13 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.cards.13
+  layout.types.webcon_templates_cards.addItems.15 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.cards.15
+  layout.types.webcon_templates_cards.addItems.152 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.cards.152
+  layout.types.webcon_templates_tabs.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.tabs.10
+  layout.types.webcon_templates_tabs.addItems.151 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.tabs.151
+  layout.types.webcon_templates_testimonials.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.testimonials.12
+  layout.types.webcon_templates_pricing.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.pricing.12
+  layout.types.webcon_templates_pricing.addItems.153 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.pricing.153
+  layout.types.webcon_templates_faq.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.faq.10
+  layout.types.webcon_templates_cta.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.cta.10
+  layout.types.webcon_templates_cta.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.cta.11
+  layout.types.webcon_templates_cta.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.cta.12
+  layout.types.webcon_templates_split.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.split.10
+  layout.types.webcon_templates_split.addItems.15 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.split.15
+  layout.types.webcon_templates_statement.addItems.154 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.statement.154
+  layout.types.webcon_templates_contact.addItems.15 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.contact.15
+  layout.types.webcon_templates_posts.addItems.15 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.posts.15
+  layout.types.webcon_templates_posts.addItems.16 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.posts.16
+  layout.types.webcon_templates_itemlist.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:variant.itemlist.14
+
+  # 4. Tones (core frame_class): Parley draws its sections on paper; "Sand" is the band of
+  #    upstream's footer colour. The dark and accent tones have no Parley design: removed.
+  frame_class.types.webcon_templates_hero {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_logos {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_cards {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_tabs {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_testimonials {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_pricing {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_faq {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_cta {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_split {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_statement {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_contact {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_posts {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_itemlist {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.webcon_templates_team {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.text {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.textmedia {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.image {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.header {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.shortcut {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+  frame_class.types.form_formframework {
+    removeItems = tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.default
+    altLabels.tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:tone.tone-muted
+  }
+}
+
+# The form element offers exactly Parley's definitions: undo the global form guard
+# (Configuration/page.tsconfig) for them and keep nothing else (other extensions' demo forms).
+TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
+  settings\.persistenceIdentifier.removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml, EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml)
+  settings\.persistenceIdentifier.keepItems = EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml, EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml
+}
+
+# The contact section's and the sign-up's "Form" field open the record browser in the data folder,
+# where the site's Form elements live (Content Blocks cannot narrow the shared records field to
+# tt_content per type; the skins render only a Form element). Related posts and the blog list pick
+# pages; their browser opens on the blog.
+TCEFORM.tt_content.records.types.webcon_templates_contact.config.elementBrowserEntryPoints._default = 7052
+TCEFORM.tt_content.records.types.webcon_templates_cta.config.elementBrowserEntryPoints._default = 7052
+TCEFORM.tt_content.pages.types.webcon_templates_posts.config.elementBrowserEntryPoints._default = 7056
+
+# The new content element wizard: one "Parley" group with the template's own names.
+mod.wizards.newContentElement.wizardItems.webcon_templates {
+  header = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:wizard.group
+  elements.webcon_templates_hero.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.hero
+  elements.webcon_templates_logos.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.logos
+  elements.webcon_templates_cards.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.cards
+  elements.webcon_templates_tabs.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.tabs
+  elements.webcon_templates_testimonials.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.testimonials
+  elements.webcon_templates_pricing.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.pricing
+  elements.webcon_templates_faq.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.faq
+  elements.webcon_templates_cta.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.cta
+  elements.webcon_templates_split.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.split
+  elements.webcon_templates_statement.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.statement
+  elements.webcon_templates_contact.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.contact
+  elements.webcon_templates_posts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.posts
+  elements.webcon_templates_itemlist.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.itemlist
+  elements.webcon_templates_team.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/parley.xlf:ctype.team
+}

@@ -1,0 +1,17 @@
+# "Template: Halftone" — the photo-led newsmagazine (ondelva/astro-theme-halftone v1.1.2, MIT, FREE
+# repo only), rebuilt on the shared archetypes (Architecture.md §2, §5, §11). Paths, menus, robots
+# and core content rendering come from the base set; this set names the theme, its brand defaults,
+# its backend layouts (cover, desk front, three article formats, back-of-book page) and the content
+# elements editors may use here. Halftone has no forms.
+name: webconsulting/webcon-templates-halftone
+label: 'Template: Halftone'
+dependencies:
+  - webconsulting/webcon-templates
+  # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
+  # four archetypes Halftone skins, plus the child records.
+  - webcon-templates/hero
+  - webcon-templates/posts
+  - webcon-templates/facts
+  - webcon-templates/team
+  - webcon-templates/item
+  - webcon-templates/fact

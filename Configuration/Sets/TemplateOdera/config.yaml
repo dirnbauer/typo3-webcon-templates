@@ -9,7 +9,7 @@ label: 'Template: Odera'
 dependencies:
   - webconsulting/webcon-templates
   # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
-  # nine archetypes Odera skins, plus the child records. Listing them hides every other Content
+  # eleven archetypes Odera skins, plus the child records. Listing them hides every other Content
   # Block (Desiderio, Astryx …) from this site's wizard and record forms.
   - webcon-templates/hero
   - webcon-templates/statement
@@ -20,5 +20,7 @@ dependencies:
   - webcon-templates/testimonials
   - webcon-templates/faq
   - webcon-templates/contact
+  - webcon-templates/pricing
+  - webcon-templates/posts
   - webcon-templates/item
   - webcon-templates/fact

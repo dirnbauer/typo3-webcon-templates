@@ -1,0 +1,52 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ombra skin of the "hero" archetype. Variants (layout): 11 fullbleed = the one-pager's opening
+    (upstream section.hero#top: the photo fills the screen under a vignette and a veil, the eyebrow
+    and the three-line h1 sit at the foot on the left, the lead and the cream button on the right;
+    the texts rise in once on load, overrides.css); 14 page = the title band of the inner pages
+    (Organism/PageBand). The band is the page's h1 whatever header_layout says (except 100 =
+    hidden), because it is the page title. Any other value renders the full-bleed opening.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="14"><f:render section="Page" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Fullbleed" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Fullbleed">
+<ombra:layout.section class="hero" id="c{data.uid}" anchor="top" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.picture image="{file}" class="media-fill" maxWidth="2400" sizes="100vw" priority="{true}" /></f:if></f:for>
+    <div class="overlay overlay--vignette"></div>
+    <div class="overlay overlay--veil"></div>
+    <div class="hero-content">
+        <div class="hero-grid">
+            <div class="hero-heading">
+                <f:if condition="{data.eyebrow}"><p class="label-eyebrow reveal">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+                <ombra:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="hero-title display reveal reveal-delay-1" />
+            </div>
+            <f:if condition="{data.lead} || {data.cta_link.url}">
+                <div class="hero-copy reveal reveal-delay-2">
+                    <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+                    <f:if condition="{data.cta_link.url} && {data.cta_label}">
+                        <div class="hero-actions">
+                            <ombra:atom.buttonLink href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</ombra:atom.buttonLink>
+                            <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><ombra:atom.buttonLink href="{f:uri.typolink(parameter: data.secondary_link)}" outline="{true}">{data -> f:render.text(field: 'secondary_label')}</ombra:atom.buttonLink></f:if>
+                        </div>
+                    </f:if>
+                </div>
+            </f:if>
+        </div>
+    </div>
+</ombra:layout.section>
+</f:section>
+
+<f:section name="Page">
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
+<ombra:organism.pageBand id="c{data.uid}-h" sectionId="c{data.uid}" tone="{data.frame_class}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" caption="{data.caption}">
+    <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
+    <f:fragment name="heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(tag: 'span', class: 'display-italic') -> tpl:format.lines(wrap: 'span', class: 'ln')}</f:else></f:editMode></f:fragment>
+    <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>
+    <f:fragment name="actions"><f:if condition="{data.cta_link.url} && {data.cta_label}"><ombra:atom.buttonLink href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</ombra:atom.buttonLink></f:if></f:fragment>
+    <f:fragment name="facts"><f:if condition="{data.webcon_facts}"><ombra:molecule.facts facts="{data.webcon_facts}" class="page-facts" reveal="{true}" /></f:if></f:fragment>
+</ombra:organism.pageBand>
+</f:section>
+</html>

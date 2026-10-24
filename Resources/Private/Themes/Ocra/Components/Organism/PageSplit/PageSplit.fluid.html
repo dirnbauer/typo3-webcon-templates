@@ -1,0 +1,35 @@
+<html xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Split title band of Ocra's inner pages (hero variant 10, built from upstream's story block
+    section.split): the rounded sand box holds the orange kicker, the h1, the muted lead and the ink
+    pill, with the facts as upstream's visit list at its foot; beside it the photo with the caption
+    pill or, without a photo, upstream's orange panel whose three citrus slices turn as the page
+    scrolls (theme module Ocra/motion). Phones stack the box above the picture. Slots as
+    Organism/PageHead: eyebrow, heading, lead, actions, facts.
+</f:comment>
+<f:argument name="id" type="string" />
+<f:argument name="sectionId" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="image" type="object" optional="{true}" />
+<f:argument name="caption" type="string" optional="{true}" default="" />
+<f:variable name="eyebrowContent"><f:slot name="eyebrow" /></f:variable>
+<f:variable name="headingContent"><f:slot name="heading" /></f:variable>
+<f:variable name="leadContent"><f:slot name="lead" /></f:variable>
+<f:variable name="actionsContent"><f:slot name="actions" /></f:variable>
+<f:variable name="factsContent"><f:slot name="facts" /></f:variable>
+<ocra:layout.section class="pgs" id="{sectionId}" labelledby="{f:if(condition: '{level} == 100', then: '', else: id)}">
+    <div class="pgs-box">
+        <div class="pgs-intro">
+            <f:if condition="{eyebrowContent -> f:format.trim()}"><p class="pg-kicker">{eyebrowContent -> f:format.raw()}</p></f:if>
+            <ocra:atom.heading level="{level}" id="{id}" class="pgs-h">{headingContent -> f:format.raw()}</ocra:atom.heading>
+            <f:if condition="{leadContent -> f:format.trim()}"><p class="pgs-lead">{leadContent -> f:format.raw()}</p></f:if>
+            <f:if condition="{actionsContent -> f:format.trim()}">{actionsContent -> f:format.raw()}</f:if>
+        </div>
+        <f:if condition="{factsContent -> f:format.trim()}">{factsContent -> f:format.raw()}</f:if>
+    </div>
+    <f:if condition="{image}">
+        <f:then><figure class="pgs-media"><ocra:atom.picture image="{image}" maxWidth="1600" sizes="(min-width: 1001px) 50vw, 96vw" priority="{true}" /><f:if condition="{caption}"><figcaption>{caption}</figcaption></f:if></figure></f:then>
+        <f:else><div class="orange-art pgs-media" aria-hidden="true"><ocra:atom.slice class="s1" /><ocra:atom.slice class="s2" /><ocra:atom.slice class="s3" /></div></f:else>
+    </f:if>
+</ocra:layout.section>
+</html>

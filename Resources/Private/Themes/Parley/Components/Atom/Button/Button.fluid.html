@@ -1,0 +1,15 @@
+<html xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley's button (upstream a.fbtn): the dark label pill with the orange chip and two chevrons
+    that slide on hover; the label is printed twice (the copy below it rolls in on hover, hidden
+    from assistive technology). variant: primary (dark), secondary (white), tertiary (text only).
+    full = stretch to the card's width. The default slot is the label (already escaped text).
+    attributes adds data-* / aria-* (keys written by templates, values escaped).
+</f:comment>
+<f:argument name="href" type="string" />
+<f:argument name="variant" type="string" optional="{true}" default="primary" />
+<f:argument name="full" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+<a href="{href}" class="fbtn fbtn--{variant}{f:if(condition: full, then: ' fbtn--full')}{f:if(condition: class, then: ' {class}')}"<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>><span class="fbtn__chip"><span class="fbtn__arrows"><parley:atom.icon name="chevron" /><parley:atom.icon name="chevron" /></span></span><span class="fbtn__label"><span><f:slot /></span><span aria-hidden="true"><f:slot /></span></span></a>
+</html>

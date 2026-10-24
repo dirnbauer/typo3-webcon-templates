@@ -1,0 +1,65 @@
+# Ocra's letter sign-up (upstream: the Formgong form in section.letter): the e-mail and the
+# button in one white pill (theme CSS places the send button inside the field's pill) and the
+# consent box. Honeypot on, one Confirmation finisher, nothing mailed or stored.
+identifier: ocraLetter
+label: 'Ocra: one letter per firing'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Sign up'
+  ocraVariant: fgk-inline
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'You are on the list.|The next letter comes with the next firing.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: letter
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: email
+        type: Email
+        label: Email
+        properties:
+          ocraStyle: pill
+          fluidAdditionalAttributes:
+            autocomplete: email
+            placeholder: 'Your email'
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: consent
+        type: Checkbox
+        label: 'Send me the letter. I can unsubscribe any time.'
+        properties:
+          value: 'yes'
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          ocraStyle: sr
+          text: 'Demo form: nothing you enter here is sent or stored.'

@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page shell of the Quiet Pages theme (PAGEVIEW paths.10, contract §11): the theme CSS, the
+    light/dark boot script in the head (before the first paint) and the shared JS loader, skip
+    link, the sticky header + phone menu dialog + search dialog, one main landmark, the closing
+    column (the subscribe box, which slides down from the front page) and the footer. Brand, social and navigation data
+    come from the site's settings object ({settings} of PAGEVIEW cut multi-line values).
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-quiet-pages" href="EXT:webcon_templates/Resources/Public/Themes/QuietPages/Css/theme.css" />
+<f:asset.script identifier="webcon-templates-theme-boot" priority="1" src="EXT:webcon_templates/Resources/Public/Js/theme-boot.js" data-tpl-theme-key="tpl-theme-quiet-pages" />
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+<f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
+<f:variable name="homeLink"><f:uri.page pageUid="{site.rootPageId}" /></f:variable>
+<f:variable name="archiveUid" value="{site.settings.all.quietPages.archivePage}" />
+<f:variable name="searchLink"><f:if condition="{archiveUid}"><f:uri.page pageUid="{archiveUid}" section="archive-search" /></f:if></f:variable>
+<a class="skip-link" href="#main-content">{f:translate(key: 'skip.link', domain: 'webcon_templates.themes.quiet_pages')}</a>
+<f:comment>The subscribe box sits in the closing column (it slides down from the front page); a page without it (the error page) sends the Subscribe buttons to the front page's box, as upstream does.</f:comment>
+<f:variable name="subscribeLink">{f:if(condition: content.closing, else: homeLink)}#subscribe</f:variable>
+<quietpages:organism.siteHeader homeLink="{homeLink}" brand="{brand}" menu="{mainMenu}" searchLink="{searchLink}" subscribeLink="{subscribeLink}" />
+<quietpages:organism.siteMenu homeLink="{homeLink}" brand="{brand}" menu="{mainMenu}" searchLink="{searchLink}" subscribeLink="{subscribeLink}" />
+<f:if condition="{searchLink}"><quietpages:organism.searchDialog articles="{articles}" sections="{sections}" archiveLink="{f:uri.page(pageUid: archiveUid)}" /></f:if>
+<main id="main-content" class="flex-1">
+    <f:render section="Main" />
+</main>
+<f:if condition="{content.closing}"><f:render.contentArea contentArea="{content.closing}" /></f:if>
+<quietpages:organism.siteFooter homeLink="{homeLink}" brand="{brand}" social="{site.settings.all.webconTemplates.social}" bluesky="{site.settings.all.quietPages.bluesky}" sections="{sections}" footerMenu="{footerMenu}" legalMenu="{legalMenu}" />
+</html>

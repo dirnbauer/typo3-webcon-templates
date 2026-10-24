@@ -1,0 +1,7 @@
+<f:comment>
+    The plate credit, bottom right on the photograph (upstream's heroCredit): the file reference's
+    title, e.g. "Julian Herzog / CC BY 4.0". The colophon lists every picture in full. A soft shadow
+    (.ht-credit, overrides.css) keeps it legible where it crosses pale stone or sky.
+</f:comment>
+<f:argument name="image" type="object" />
+<f:if condition="{image.title}"><p class="ht-credit pointer-events-none absolute end-3 bottom-3 font-mono text-[0.625rem] tracking-tight text-[var(--on-plate-muted)]">{image.title}</p></f:if>

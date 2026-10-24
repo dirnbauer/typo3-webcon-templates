@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Ocra's consent box (upstream label.fgk-box): the drawn square with the white tick, the text beside it. After a failed submit the box is aria-invalid and described by its error line.</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+        <label class="fgk-box{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}" for="{element.uniqueIdentifier}"><f:if condition="{validationResults.flattenedErrors}"><f:then><f:form.checkbox property="{element.identifier}" id="{element.uniqueIdentifier}" value="{element.properties.value}" errorClass="is-invalid" additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}" aria="{invalid: 'true', describedby: '{element.uniqueIdentifier}-errors'}" /></f:then><f:else><f:form.checkbox property="{element.identifier}" id="{element.uniqueIdentifier}" value="{element.properties.value}" errorClass="is-invalid" additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}" /></f:else></f:if><span>{formvh:translateElementProperty(element: element, property: 'label')}</span></label>
+        <f:if condition="{validationResults.flattenedErrors}">
+            <p id="{element.uniqueIdentifier}-errors" class="fgk-status err" role="alert"><f:for each="{validationResults.errors}" as="error">{formvh:translateElementError(element: element, error: error)} </f:for></p>
+        </f:if>
+    </f:form.validationResults>
+</formvh:renderRenderable>
+</html>

@@ -6,8 +6,10 @@ file is the *how*, in the order the work has to happen, with every trap found so
 (`odera`, root 7000) is the worked example throughout: it is the pilot and the first template
 built end to end (2026-10-24), revised after a design and a TYPO3 review the same day (inner
 pages with depth, pinned choreography, form guard, fragment topics) — every file named below
-exists for Odera and is the reference to copy from. **Read "Review lessons" (step 15) before you
-start**: it lists what the reviewers found on the pilot, so the next templates avoid it.
+exists for Odera and is the reference to copy from. All ten templates were built this way the
+same day (per-template notes: [../Templates.md](../Templates.md)); where another template is the
+better example, the step names it. **Read the review lessons (steps 15 and 16) before you start**:
+what the reviewers found on the pilot and on the nine others, so the next template avoids it.
 
 Names for one template (all derived from the §2 row; `check-consistency.php` enforces them):
 
@@ -178,7 +180,30 @@ image credits, 404).
 15. **Image credits page:** a hero page band (eyebrow "About this site", h1, the shared credit
     sentence as lead) and `{key: credits, ctype: textmedia, header_layout: 100, generate:
     imageCredits, fields: {header: Photo credits, imagecols: 4}}` — the generator states the shared
-    credit once and writes every image as a captioned thumbnail.
+    credit once and writes every image as a captioned thumbnail. Pick an `imagecols` that divides
+    the image count (18 images → 3), and let the skin's column count follow it.
+16. **Extraction details** (found on the nine other templates):
+    - An item whose image lives outside the item (a sticky photo frame beside the rows): select
+      the images as the items (`image: ':scope'`) and read every text field with `parallel: true`
+      from the rows (Fernlow services).
+    - Accents written as `<span class="…">` are not `<em>`: use `accent: 'h3 > span'` and strip
+      the span's text from the title with per-item `replace`, or write the headline literally with
+      `*…*` and `|` (Ombra). A separator like `<b>*</b>` needs `drop: ['b']`.
+    - `labels:` read the pristine page (before `strip.drop`), so an `nth-child` selector shifts
+      when a sibling is dropped, and `select` takes child spans' text too: use literal `source:`
+      for multi-part lines and add stray credits ("powered by Formgong") to `text.deny`.
+    - The text extractor drops attributes from headings: `replace: [{from: '<h3>', to: '<h2
+      class="article__minor">'}]` keeps upstream's look with a correct h1 → h2 order (Parley).
+    - Literal page content takes plain values (`records: '{{record:home/letter}}'`); `{value: …,
+      raw: true}` works only in sections. A core element taken from upstream (a section head as
+      `header`) must be a literal entry: sections require an archetype.
+    - Page relations (posts `pages`) take `{{pageuid:<key>}}`, never `{{page:}}`; never a page
+      and its own children in one relation (Architecture.md §7).
+    - Alt text order: rule alt → replaced file's alt → upstream alt → assets.yaml alt, so a
+      generic upstream alt ("view 1 of 3") wins; override per page with literal `as: {files:
+      {images: [{src: <fixture>, alt: …}]}}` (Atelier Kō products).
+    - Fragment preselection values are option keys without spaces (`#slot=glaze`, `#card=85`),
+      mapped to labels in the form definition.
 
 ## 3. Import (ddev)
 
@@ -347,7 +372,43 @@ ship one page template per backend layout id the site JSON uses.
   shared `records` field to tt_content per type (`allowed` is non-overridable), so an editor can
   pick a news record or a text element there. Base layout switches (`ct-grid--info`) on "a form was
   found", not on "records is not empty".
-- Lint: `ddev typo3 fluid:analyze --json` (0 errors, 0 deprecations for this extension).
+- Lint: `ddev typo3 fluid:analyze --json` (0 errors, 0 deprecations for this extension; the JSON
+  keys use the vendor path `webcon-templates`, with a hyphen). It does not catch argument values
+  that only fail at render time — crawl every page.
+
+**More Fluid traps (ten-template round):**
+- `tpl:format.lines(wrap:)` takes inline tags only; `wrap: 'p'` throws #1761300002 when the page
+  renders. Use `wrap: 'span', class: 'x'` with `display: block`.
+- Markup after an accented word (a hand-drawn underline): `accent(tag: 'span', class: 'hl') ->
+  tpl:format.lines() -> f:replace(search: '</span>', replace: svg) -> f:format.raw()` — safe,
+  because accent escapes first (Fernlow `Molecule/Marked`).
+- Per-letter spans: `f:range` over the length, `f:format.crop(maxCharacters: n, append: '',
+  respectWordBoundaries: false, respectHtml: false)` for the prefix, then `f:split(separator:
+  previousPrefix, limit: 2) -> f:last()` for the letter (Ocra). `f:replace` of the previous
+  prefix drops a doubled letter ("aalto").
+- Inline `f:if(condition: x, then: record.field)` prints unescaped (IfViewHelper does not
+  escape): use tag mode or a section. Compare strings in tag mode with quotes
+  (`<f:if condition="{place} == 'end'">`); never compute inside a condition
+  (`{i} < {skip} + {limit}` is wrong silently): `f:variable` the sum first.
+- Avoid escaped quotes inside inline expressions in attributes (`'{f:translate(key: \'x\')}'`):
+  capture with tag syntax (`<f:variable name="x">…</f:variable>`) and let the attribute escape once.
+- Components: content next to a named `f:fragment` does not reach the default `<f:slot/>` — name
+  every slot; a component cannot test whether a slot was passed, so add an explicit argument.
+- `f:render section` sees only the arguments you pass: data-processor variables (`{directory}`,
+  `{articles}`) must be passed by name, or they are silently empty (a menu array in an object
+  argument threw #1746637333 on Ocra's journal). A page *layout* cannot render its own sections
+  (they are looked up in the page template): use a partial.
+- An empty `f:variable` is `null`, and `f:image` then falls back to the reference's alternative
+  text: a decorative image needs its own branch with a literal `alt=""`.
+- `f:page.meta` needs `property`: `<f:page.meta property="theme-color" type="name">`.
+- A Link field's `.url` is the raw typolink (`t3://page?uid=…`): test it, render with
+  `f:uri.typolink`.
+- Core textmedia defaults `imagecols` to 2: a skin branch on `imagecols == 2` also needs "two or
+  more assets".
+- Count rendered items without a second query: `{cards -> f:split(separator:
+  'data-tpl-filter-item') -> f:count()}` (one more than the cards).
+- Theme-local ViewHelpers live in `Classes/Components/<Theme>/ViewHelpers/` (Halftone and Yoga
+  Fitness reading time); they are PHPStan-checked like everything in `Classes/`.
 
 ## 5. CSS
 
@@ -387,6 +448,24 @@ npm run check:css                        # drift gate: every imported theme's th
   covers it. Re-run `build:css` after adding classes to templates.
 - No lab Vite build, no Desiderio/Astryx CSS, no Google Fonts: fonts are self-hosted woff2 in
   `Resources/Public/Themes/<Theme>/Fonts/` with their OFL texts.
+- Shared patterns (wordmarks in `cqi`, scroll-driven rebuilds, AA tokens, focus per tone,
+  pausing motion, Tailwind `[hidden]`): Architecture.md §9. Further traps:
+  - Upstream CSS that hides photos until its script adds a class (`.js .ph img { opacity: 0 }`
+    until `.ok`) keeps every photo invisible under `html.tpl-js`: drop it with `css.replace`.
+  - A wrapper that spans two content elements (Fernlow's `.curtain` around hero + practice)
+    cannot exist; a sticky hero directly inside `main` scrolls the same.
+  - `text-wrap: balance` does not balance across `<br>`: render marker headlines with
+    `lines(wrap: 'span', class: 'ln')` and `display: block` per line. It also cannot move a short
+    trailing word down ("or"); use the editor's `|` there. `pretty` does not always prevent a
+    one-word last line in short blocks — use `balance`.
+  - Author `display: flex|grid` beats the `hidden` attribute: add `[hidden] { display: none }`
+    for controls JS reveals.
+  - A visually hidden span inside a horizontally scrolling track escapes the clipping unless the
+    track is `position: relative` (Ocra scrolled 1344 px sideways with JS off).
+  - When each row is its own content element, `:nth-child` alternation breaks: adjacent-sibling
+    chains (`.rows + .rows .info`) restore it.
+  - Check photo plates at 768 and 900 px too (Halftone's scrim covered tablets), and reflow at
+    320 px (WCAG 1.4.10: Fernlow's two-column footer needed 278 px inside 256).
 
 ## 6. JavaScript
 
@@ -434,7 +513,22 @@ scroll-snap, CSS marquees. What is left uses the shared runtime
 - Budgets (enforced by `npm run test:js`, which reads the theme set's `jsModules`): ≤ 1 KB gzip
   per file (shared and theme modules), ≤ 6 KB per site for what every visitor loads, ≤ 5 KB for
   motion parts loaded on demand. Use the glob form (`node --test 'Tests/JavaScript/*.test.mjs'`);
-  a directory argument does not work on Node 26.
+  a directory argument does not work on Node 26. Measured bundles: Architecture.md §10.
+- The dom-shim also lacks `className` assignment (use `classList`) and input `min`/`max`/
+  `maxLength` properties (use `getAttribute`); hook modules to `data-` attributes.
+- A native `<details>` phone menu opens without JS; a tiny module only closes it on link click,
+  Escape (focus back to the summary) and outside click (Ombra). A burger with no dialog gets a
+  JS-off twin: a link with the same look to `#footer`, hidden under `.tpl-js`, and a footer that
+  links every page (Parley).
+- Test modules without the lab: static mocks from the snapshot HTML, served with `python3 -m
+  http.server` from the extension root with `<script type=module src=/Resources/Public/Js/boot.js>`.
+- Combobox lists: put `role=option`, `id` and `aria-selected` on the link and `role=none` on the
+  `li` (axe: nested-interactive); a scrolling list body needs `tabindex=0`.
+- Hidden panels that upstream CSS shows anyway (`.mock { display: block }` beats `[hidden]`) stay
+  focusable: add `[hidden] { display: none }` (Parley tabs). Under reduced motion, upstream's
+  `animation-duration: .01ms` keeps `infinite` loops jumping: set `animation: none` on them.
+- Keep JS files ASCII (`LC_ALL=C grep '[^ -~]'`); tool-written escapes such as `̀` can land as
+  literal characters.
 
 ## 7. Forms
 
@@ -477,6 +571,23 @@ Pattern and example: `Resources/Private/Forms/_shared/README.md`.
   in the definition. `{name}`-style element identifiers in `message` are filled in.
 - `Configuration/Form/Template<Theme>/config.yaml` is an EXT:form configuration set, **not a site
   set** — never list `webconsulting/webcon-templates-forms-<slug>` in the theme set's dependencies.
+- A theme without forms leaves `form_formframework` out of `CType.keepItems` (Halftone):
+  other extensions' definitions, with real recipients, would be offered otherwise.
+- Several forms on one page (Ocra, seven): each form row takes its upstream anchor from the
+  first word of the Form element's name ("Order form" → `#order`, `Atom/FormAnchor`), and the
+  header button uses the same rule. EXT:form accepts custom `renderingOptions` and element
+  `properties` (`ocraVariant`, `ocraStepper`): one theme partial set switches markup per
+  definition, no prototypes. Multi-step progress renders on the server from
+  `form.currentPage.index`.
+- Confirmation messages may carry `headline|line|link text` (the theme template splits and
+  escapes). Print the message escaped: `f:format.stripTags` does **not** escape, so a visitor's
+  `{name}` would reach the page raw (three templates had it).
+- A form that comes back after a POST scrolls to `#<formIdentifier>`: give it
+  `scroll-margin-top` under a fixed header; a thank-you note that is the fragment target and has
+  `tabindex="-1"` needs `outline: none`; a form panel in a grid row needs `align-self: start` or
+  a short thank-you leaves an empty frame.
+- A placeholder is not a label: keep the label visible (Atelier Kō's newsletter showed only
+  "email@example.com"), and give inputs a visible boundary of 3:1 and a visible focus.
 
 ## 8. Images, `assets.yaml`, credits
 
@@ -495,7 +606,25 @@ Pattern and example: `Resources/Private/Forms/_shared/README.md`.
   The command never overwrites; use a new name per attempt. Row: `aiGenerated: true`,
   `generator: <model>`, `licence: generated`.
 - Add the sha256 of every file that must never ship again (real faces, stock matches, brand
-  logos) to `Build/Data/banned.json` (append; each rule needs a self-test example).
+  logos) to `Build/Data/banned.json` (append; each rule needs a self-test example). Not to the
+  assets.yaml `denylist`: that is checked against the snapshot file before the decision, so it
+  would block the row's own replacement.
+- **Generated additions** (pictures for inner pages that replace nothing): put the WebP in
+  `Build/Templates/<slug>/derived/`, add a row `source: derived/<name>.webp` (`kind: content`,
+  `licence: generated`, `aiGenerated: true`, `generator`, `alt`), reference the fixture by path
+  in the mapping. One art-direction preamble per template ("still life … no people, no hands, no
+  text, no numbers"), a separate one for portraits of fictional people; 1024x1536 suits 4:5
+  tiles, 1536x1024 full-bleed bands; ~30 s per image, three parallel streams are fine. Look at
+  every image before it ships (text, hands, real logos), and never reuse one picture on two pages.
+- Give all generated rows of a template the same `generator` and `modifications` strings,
+  worded true for the whole group: the credits generator states only the largest group of
+  identical credits once.
+- Fonts: two npm packages that both ship `LICENSE` need `target: …/Fonts/OFL-<Family>.txt` on
+  their licence rows; fonts without a licence text in the snapshot (Astro font API) get rows
+  with `target: …/Fonts/<family>/<file>.woff2` and a hand-placed `<family>/OFL.txt`. Identical
+  font files shipped twice (Ocra's Inter weights) are deduped with a hand-written
+  `derived/fonts.css` in `css.fontFaces`.
+- Look into kept images for text: a Lottie end frame still showed a real-domain e-mail (Parley).
 - Credits: a page with `generate: imageCredits` lists every content image from `assets.yaml`;
   link it in the footer.
 - Notices: `ddev exec php packages/webcon_templates/Build/Scripts/build-notices.php` rewrites
@@ -666,6 +795,12 @@ ddev typo3 webcon-templates:site:seed --template=odera                # must pri
   tt_content, 46 items, 103 facts.
 - Production (later, by the orchestrator only): the seeder refuses unless `--allow-production`;
   confirm `MAX(pages.uid) < 7000` there before the first reservation.
+- Queue the idempotence run right after your own run (the lock is roughly FIFO). A run that
+  waits for the lock holds nothing: kill it to change the JSON, never the holder. After a run
+  was killed mid-write the next one reports records as "changed by an editor": compare them
+  with the JSON and reseed that template with `--force` (Architecture.md §7). With Solr down,
+  every delete waits ~3 s; if the queue is long, a `SeedOptions(dryRun: true)` run through the
+  seeder service proves idempotence without the lock.
 
 ## 12. Verify gates
 
@@ -694,8 +829,8 @@ ddev typo3 fluid:analyze --json        # this extension: 0 errors, 0 deprecation
 Browser checks (throwaway script under `Build/.cache/`, Playwright and axe from
 `packages/desiderio/node_modules`, because the in-app browser pane does not load ddev assets):
 
-- Side by side with the original at 1440 and 390 px: the upstream demo (`upstream.json`
-  `demoUrl`) or the contact-sheet shots in the session scratchpad (`shots/<NN-slug>/p1-desktop-full.jpg`).
+- Side by side with the original at 1440, 820 and 390 px: the upstream demo (`upstream.json`
+  `demoUrl`); keep your captures in `Build/.cache/<slug>/orig/` (session scratchpads vanish).
 - **Motion on, step by step** (the review compared this, not only full pages): `node steps.mjs
   <dir> <tag> <url> 1440 900 900 motion` for the original and for TYPO3, then `python3 pairs.py
   <dir>/orig <dir>/typo3 <out> 3` (Odera's in `Build/.cache/review-critic/`): every scroll position
@@ -708,6 +843,12 @@ Browser checks (throwaway script under `Build/.cache/`, Playwright and axe from
 - Design preferences: no empty areas or orphans, muted captions, quiet repeated buttons.
 - `javaScriptEnabled: false`: all text visible, no dead controls. `reducedMotion: 'reduce'`: no
   motion. Keyboard: menu dialog (Escape, focus return), tabs (arrows), lightbox.
+- axe does not test focus visibility, error states, captions over photos or the tones an editor
+  may pick: Tab through every page at 1440 and 390, submit each form invalid once, sample the
+  pixels behind captions on photos, and simulate every tone the backend offers on every section
+  (Fernlow's and Quell's tones left small text unreadable). A JS-off visibility probe must wait
+  for CSS-only entrances (~1.6 s) and ignore `<option>` elements; with motion on, give axe a 2.5 s
+  settle, or mid-reveal colours look like findings.
 - axe (`@axe-core/playwright`, WCAG 2.2 AA tags): 0 serious/critical; text contrast AA. axe
   ignores `clip-path`, so text over a clipped photo (Odera's split hero) is reported against the
   photo: paint the background the reader actually sees (Odera: the transparent header's left half
@@ -728,7 +869,10 @@ Browser checks (throwaway script under `Build/.cache/`, Playwright and axe from
   template's names; the variant select shows the site's variants; core types show "Standard" and
   the template's tone names; the Form element offers only the template's definitions; camino, the
   blogs and desiderio show no `webcon_templates_*` element and no template form
-  (`Build/.cache/critic-typo3/{form-select-check,core-select-check}.php <pid> …`).
+  (`Build/.cache/final/cross-site.php` checks all sites at once; count wizard elements, not the
+  empty group headers).
+- The integrator's whole-extension round (all sites, notices, footprint, contact sheets):
+  Architecture.md §12.
 
 ## 13. Changing shared things (integrator)
 
@@ -812,11 +956,33 @@ CSS / JS / browser
 Seeder
 - A field dropped from the JSON is reset only for records the identity map knew with that field;
   look at the page once after removing fields from an inner page.
+- `{{page:}}` in a group field is dropped silently: `{{pageuid:}}`. A page and its children in one
+  relation lose records (core runtime cache).
+- A killed run leaves stale hashes and extra file references: `--force` that template, then
+  compare live references with the counter columns.
+
+Ten-template round (2026-10-24; details in the steps)
+- `tpl:format.lines(wrap: 'p')` throws at render time; fluid:analyze misses it.
+- Inline `f:if(then: field)` is unescaped; conditions with arithmetic are wrong silently.
+- `f:render section` gets only named arguments; layouts cannot render their own sections.
+- Empty `f:variable` = null → `f:image` uses the reference's alt.
+- `f:format.stripTags` does not escape (confirmation messages).
+- Article heads from the breadcrumb need `includeNotInMenu` (the base set has it now).
+- Upstream photo-loaded hooks hide images; author `display` beats `hidden`; Tailwind preflight
+  `[hidden]` is `!important`; unpositioned tracks leak sr-only text sideways.
+- `balance` fails across `<br>`; `pretty` leaves orphans; check 320, 768 and 900 px.
+- Accent-coloured focus rings vanish on accent sections; axe tests neither focus nor tones.
+- Theme without forms: drop the Form element. Form panel in a grid: `align-self: start`.
+- Credits: identical generator strings across generated rows; `imagecols` divides the count.
+- assets.yaml `denylist` blocks its own replacement; banned.json is the place.
+- Labels filter never prunes; `curlyQuotes` curls code.
 
 Lab
 - Never `composer install/update` (lab-linked clones get replaced); never two seed runs; flush
   the full cache rarely; `ddev mutagen sync` before testing in ddev; `var/` and every
   `node_modules` are not synced.
+- Check the Docker disk before a full flush; `docker exec … php vendor/bin/typo3` when `ddev
+  typo3` hangs; never `ddev restart` while others work (Architecture.md §13).
 
 ## 15. Review lessons (Odera, 2026-10-24)
 
@@ -848,3 +1014,26 @@ What a design review and a TYPO3 review of the pilot found, and what to do from 
 | "Odera: Odera" as home title | root title = tagline (step 2.14) |
 | Phones downloaded the 1600 px originals | `Atom/Picture` with `sizes` (step 4) |
 | Site config with a Production baseVariant pushed before production is seeded | hold back `config/sites/template-<slug>/` or seed production in the same rollout (orchestrator) |
+
+## 16. Review lessons (the nine other templates, 2026-10-24)
+
+A design critic and a TYPO3 critic reviewed each of the nine; these findings came up on more
+than one template. Check them before you hand a template over.
+
+| Finding | Do instead |
+|---|---|
+| Inner pages repeated whole home sections word for word (Ombra, Ocra, Quell) | one home section per inner page, the rest new (step 2.9) |
+| The same picture on several pages or bands; inner pages without a picture of their own (Ombra, Fernlow, Quell, Ocra) | generated additions as `derived/` rows (step 8); no picture on two pages |
+| Focus invisible: accent ring on an accent section, inputs with `border: 0` and `outline: none` (Fernlow, Ocra, Parley) | `--focus` per tone; Tab through every page (step 12) |
+| States never audited: error messages, placeholders as labels, captions over photos, tones the backend offers (Parley, Atelier Kō, Quell, Fernlow) | test each state and tone (step 12); drop tones a theme cannot carry |
+| Loops longer than 5 s without a pause; reduced motion still jumping (Parley, Fernlow) | pause on hover/focus + a no-JS control; `animation: none` under reduce |
+| Content lost at 320 px (Fernlow) | reflow check at 320 px |
+| `theme.css` stale after an `overrides.css` edit (Fernlow, Parley) | `--filter=css`, then `npm run check:css` before handing over |
+| Foreign form definitions on a site without forms (Halftone) | drop the Form element (step 7) |
+| Article head lost when the page is hidden in menus (Halftone) | base set breadcrumb with `includeNotInMenu` (shared now) |
+| Lone cards and empty grid cells (Halftone desks, Quiet Pages sections, credits 4 + 3) | columns follow the item count; a closing tile; `imagecols` that divides |
+| Visitor input printed unescaped in confirmations (Fernlow, Atelier Kō, Quiet Pages) | escape the message (step 7) |
+| A header dropdown listing every blog post (Parley) | limit dropdowns to sections, not posts |
+| `?q=` search reloading uncached pages (Quiet Pages) | state in the fragment (`#q=`, `#tag=`) |
+| Duplicate font files, twice the download (Ocra) | dedupe with `derived/fonts.css` (step 8) |
+| Real e-mail domain inside a kept image (Parley) | look at kept images for text |

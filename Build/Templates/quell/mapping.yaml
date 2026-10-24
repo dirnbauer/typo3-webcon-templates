@@ -1,0 +1,1596 @@
+# Quell — mapping for `ddev typo3 webcon-templates:import quell`.
+# Schema: Documentation/Developer/Importer.md. Source: snapshot/pages/index.html
+# (formgong/quell-template v1.0.0 @2395865), a dark one-pager for a fictional architect and
+# engineer. Every section of the one-pager is mapped, in source order, onto the shared archetypes
+# of Build/Data/archetypes.json; the inner pages go deeper than home (AddingATemplate.md 2.9).
+schema: 1
+template: quell
+route: /
+rootUid: 7020
+locale: en-GB
+websiteTitle: Mara Quell
+
+strip:
+  drop:
+    - '.credit'                      # "Powered by Formgong" inside the form
+    - 'footer .credits p'            # "Template powered by Formgong" (the footer is chrome; the credits page names Formgong)
+    - 'form .hp'                     # Formgong honeypot (EXT:form brings its own)
+    - 'form .thanks'                 # JS-only success state (EXT:form confirmation finisher)
+    - 'form .status'
+
+# Upstream is a one-pager with in-page anchors. Here each of them is a page of its own that goes
+# deeper than the home section (the home sections keep upstream's ids for deep links).
+links:
+  anchors:
+    '#top': '{{page:home}}'
+    '#work': '{{page:work}}'
+    '#practice': '{{page:practice}}'
+    '#notes': '{{page:notes}}'
+    '#contact': '{{page:contact}}'
+
+text:
+  curlyQuotes: true
+  deny: ['formgong.com']            # endpoints and links; the credits page still names Formgong
+
+layout:
+  header: 'body > button.menu-btn'
+  menu: 'dialog#menu'
+  footer: 'footer.foot'
+
+css:
+  mode: plain
+  routes: ['/']
+  # Google Fonts is stripped; the Astro release zip carries Archivo variable (wght 100–900,
+  # wdth 62–125: the giant name needs font-stretch 125%) as woff2.
+  fontFaces: ['extras/quell-astro/public/site.css']
+  # Upstream's inline script set html.anim and .in on [.rv] elements; the shared runtime's reveal
+  # module (Documentation/Developer/JavaScript.md) sets [data-tpl-reveal-state="out"|"in"], and
+  # Quell/lines splits the paragraphs into the .ln/.wd spans. Lines and photos are hidden only
+  # once the reveal module armed an element (state attribute present): a failed module never
+  # hides text. Specific rules first.
+  replace:
+    - {from: '.anim .in .ln > span, .anim .in .wd > span', to: '[data-tpl-reveal-state="in"] .ln > span, [data-tpl-reveal-state="in"] .wd > span'}
+    - {from: '.anim .ln > span, .anim .wd > span', to: '[data-tpl-reveal-state] .ln > span, [data-tpl-reveal-state] .wd > span'}
+    - {from: '.anim .bl.in img', to: '.bl[data-tpl-reveal-state="in"] img'}
+    - {from: '.anim .bl img', to: '.bl[data-tpl-reveal-state] img'}
+    # The giant footer name is filled with a photo (background-clip: text). It shows only a band of
+    # it through the letters, so a 640 px, quality 60 copy of col-1 (derived/giant-fill.webp,
+    # assets.yaml) replaces the 75 KB original on every page.
+    - {from: 'url("../Images/col-1.webp")', to: 'url("../Images/giant-fill.webp")'}
+
+# Theme chrome → Resources/Private/Language/Themes/quell.xlf (domain webcon_templates.themes.quell).
+# The importer owns the whole file: frontend chrome first, then the backend wording of the theme
+# set (CType titles, variants, tones, backend layouts), all English (contract §8).
+labels:
+  skip.link: {source: 'Skip to content'}
+  menu.open: 'button.menu-btn'
+  menu.close: 'dialog#menu .x'
+  menu.navigation: {select: 'dialog#menu', attr: aria-label}
+  nav.sections: {select: 'nav.hnav', attr: aria-label}
+  nav.index: 'nav.hnav a[aria-current]'
+  footer.legal: {select: 'footer .credits nav', attr: aria-label}
+  footer.navigation: {source: 'Site'}
+  footer.copyright: {source: '{siteName} is a fictional studio. All rights reserved ©{year}', note: 'ICU: siteName and year are named arguments (upstream: "Mara Quell is a fictional studio. … All rights reserved ©2026").'}
+  form.send: 'form [data-send-label]'
+  form.thanks: {source: 'Thank you.', note: 'First line of the confirmation that replaces the project form.'}
+  form.again: 'form [data-again]'
+  timeline.label: {source: 'Timeline of the work, oldest first', note: 'Visually hidden h2 of the timeline when the section heading is hidden (the Work page).'}
+  error.code: {source: '404', note: 'Giant numeral on the error page (decorative, aria-hidden).'}
+  # Backend wording (theme set page.tsconfig and backend layouts).
+  wizard.group: {source: 'Quell'}
+  ctype.hero: {source: 'Opening (the name over a photo, or a page title)'}
+  ctype.statement: {source: 'Statement'}
+  ctype.split: {source: 'Practice or project text with photo'}
+  ctype.itemlist: {source: 'Work timeline'}
+  ctype.testimonials: {source: 'Quote'}
+  ctype.banner: {source: 'Wide photo'}
+  ctype.facts: {source: 'Index table'}
+  ctype.contact: {source: 'Start a project'}
+  ctype.gallery: {source: 'Photos'}
+  ctype.posts: {source: 'Pages as cards (notes, projects)'}
+  variant.hero.12: {source: 'The name split over a full-bleed photo, with the intro and three photos'}
+  variant.hero.14: {source: 'Page title band with facts'}
+  variant.statement.13: {source: 'One large heading'}
+  variant.statement.14: {source: 'Two columns, with a photo or numbered stages'}
+  variant.split.10: {source: 'Project: statement and photo, facts and text beside'}
+  variant.split.12: {source: 'Practice: facts, statement, photo and short bio'}
+  variant.itemlist.13: {source: 'Timeline: year, photo, building and structure'}
+  variant.itemlist.120: {source: 'Timeline with the names under the photos'}
+  variant.testimonials.13: {source: 'Pull quote with its source'}
+  variant.banner.12: {source: 'Wide photo with a caption'}
+  variant.facts.11: {source: 'Index table: year, name, structure, place'}
+  variant.contact.12: {source: 'Enquiry: details beside the form, or a large link'}
+  variant.gallery.10: {source: 'Photos: three as a collage, more in rows'}
+  variant.posts.12: {source: 'Cards: the subpages of a page (the notes)'}
+  variant.posts.16: {source: 'Cards: more work or read next'}
+  tone.default: {source: 'Night'}
+  tone.tone-muted: {source: 'Slate'}
+  tone.tone-inverse: {source: 'Paper'}
+  tone.tone-accent: {source: 'Sage'}
+  backendLayout.home: {source: 'Quell: home (one-pager)'}
+  backendLayout.page: {source: 'Quell: inner page'}
+  backendLayout.error: {source: 'Quell: error page'}
+  backendLayout.main: {source: 'Main content'}
+
+sections:
+  hero:
+    select: 'section#top'
+    archetype: hero
+    variant: wordmark
+    header_layout: 1
+    # The ruled section nav is site navigation: the page layout draws it from the menu (it is
+    # not content), positioned over the photo as upstream.
+    drop: ['nav.hnav']
+    fields:
+      header: 'h1.sr'                                                  # Mara Quell, architecture and structure (screen readers)
+      badge_text: {select: '.stage .word', all: true, join: '|', raw: true}   # Mara|Quell, the giant split name (aria-hidden)
+      caption: '.stage .copy'                                          # © 2026
+      lead: '.intro > p.big'
+      note: '.cols .note'
+    files:
+      image: '.stage > img'
+      images: {select: '.cols figure', all: true, description: 'Photo: Quell studio'}
+
+  work:
+    select: 'section#work'
+    archetype: itemlist
+    variant: timeline
+    header_layout: 2
+    fields:
+      header: '.work-head h2'
+      lead: '.work-head p'
+    items:
+      select: 'article.item'
+      fields:
+        kicker: '.year'
+        # <h3>Salt Store<small>Barrel vault, 4 cm shell</small></h3>: the name is the text before
+        # <small> (lines mode gives "Salt Store|Barrel vault, 4 cm shell"; the caption is cut off
+        # here and kept in text).
+        title:
+          select: 'h3'
+          lines: true
+          replace:
+            - {from: '|Barrel vault, 4 cm shell', to: ''}
+            - {from: '|Rammed earth, three rooms', to: ''}
+            - {from: '|Folded concrete roof, 42 m span', to: ''}
+            - {from: '|Timber gridshell', to: ''}
+            - {from: '|Six hypar umbrellas', to: ''}
+            - {from: '|Ribbed shaft, 38 m', to: ''}
+            - {from: '|Timber lattice roof', to: ''}
+            - {from: '|Cantilevered shell, 18 m', to: ''}
+        text: 'h3 small'
+        # Each building links to its project page (the photo and the name are one link), keyed by
+        # the first word of its name (a map on the years fails: YAML/PHP turn '2009' into an int
+        # key, and the importer compares tokens strictly).
+        link:
+          select: 'h3'
+          map:
+            Salt: '{{page:salt-store}}'
+            House: '{{page:house-on-the-ridge}}'
+            Covered: '{{page:covered-market}}'
+            Chapel: '{{page:chapel-in-the-pines}}'
+            Bus: '{{page:bus-station}}'
+            Water: '{{page:water-tower}}'
+            School: '{{page:school-gymnasium}}'
+            Ferry: '{{page:ferry-terminal}}'
+      files:
+        image: '.ph img'
+
+  practice:
+    select: 'section#practice'
+    archetype: split
+    variant: practice
+    header_layout: 2
+    fields:
+      header: {select: ':scope', attr: aria-label}                     # Practice (a visually hidden h2; upstream labels the section)
+      eyebrow: '.meta span:last-child'                                  # [Practice]
+      subheader: 'p.big'
+      bodytext: {select: 'p.side', html: true}
+    files:
+      image: {select: 'figure img', description: 'Photo: Quell studio'}
+    facts:
+      select: '.meta span:not(:last-child)'                             # → Since 2009 · Porto, Portugal
+      fields:
+        label: ':scope'
+
+  statement:
+    select: 'section.statement'
+    archetype: statement
+    variant: heading
+    header_layout: 2
+    fields:
+      header: 'h2'
+
+  notes:
+    select: 'section#notes'
+    archetype: testimonials
+    variant: pullquote
+    header_layout: 2
+    fields:
+      header: {select: ':scope', attr: aria-label}                     # Notes (visually hidden h2)
+    items:
+      select: 'blockquote'
+      fields:
+        text: 'p'
+        title: {value: 'Mara Quell'}                                    # [Mara Quell, Notes on Thin Shells, 2022]
+        accent: {value: 'Notes on Thin Shells, 2022'}
+
+  contact:
+    select: 'section#contact'
+    archetype: contact
+    variant: enquiry
+    header_layout: 2
+    drop: ['form']                                                      # the project form is an EXT:form element (page "data")
+    fields:
+      header: '#contact-h'                                              # [Start a project]
+      lead: '.intro-c > p:nth-of-type(1)'
+      records: {value: '{{record:data/project-form}}', raw: true}
+    # Decision (review round): upstream's second line, the phone +351 220 000 000, is a number in
+    # Porto's real 22x range, and Portugal reserves no fictional range (contract §2), so it is not
+    # printed and not offered as a tel: link; the studio's invented address takes its place.
+    facts:
+      values:
+        - {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}
+        - {label: Studio, value: 'Rua do Molde 9, Porto'}
+
+  duo:
+    select: 'section.duo'
+    archetype: statement
+    variant: duo
+    header_layout: 100                                                  # the duo skin shows a visible header as a label; upstream only names this one
+    fields:
+      header: {select: ':scope', attr: aria-label}                     # How we work (aria-label of the section)
+      lead: '.lead2 p:first-child'
+      bodytext: {select: '.lead2 p:last-child', html: true}
+    files:
+      image: {select: 'figure img', description: 'Photo: Quell studio'}
+
+  wide:
+    select: 'section.wide'
+    archetype: banner
+    variant: wide-caption
+    header_layout: 2
+    fields:
+      header: {select: ':scope', attr: aria-label}                     # Covered Market (visually hidden h2)
+      caption: 'figcaption'
+    files:
+      image: 'figure img'
+
+
+# Page tree (review round). Home keeps every section of the one-pager in source order; its
+# timeline links each building to a project page and the wide photo to the Covered Market. Upstream's
+# anchors (Work, Practice, Notes, Contact) are pages of their own that go deeper than home: each opens
+# with a title band (hero "page", the page's h1) whose facts and photo are new, keeps at most one
+# home section, adds what home does not have and ends with a next step (the project form or a closing
+# band with one large link). Work has the eight project pages (story, photos, specification, the
+# neighbours on the timeline); Notes has the four notes of the essay. Work, Practice, Notes, Contact
+# and Image credits keep the block's spare uids (root+3 … root+7) for the footer list
+# (navigation.footerPages). One label per intent: "Start a project" opens the form; "Ask about a
+# lecture" opens it with the lecture chosen (#project=…); the closing bands' labels name the step
+# ("[Next step]", "[Bring a site]"), never the link text below them. Every photo beyond upstream's
+# fifteen was generated for this site (Build/Templates/quell/image-prompts.json, assets.yaml).
+pages:
+  - key: home
+    route: /
+    title: Architecture and structure
+    navTitle: Index
+    slug: /
+    backendLayout: WebconQuellHome
+    backendLayoutNextLevel: WebconQuellPage
+    description: {select: 'meta[name="description"]', attr: content}
+    content:
+      - hero
+      - work
+      - practice
+      - statement
+      - notes
+      - contact
+      # The duo's free first column takes a second studio photo (the chain model): no empty field
+      # beside the models photo.
+      - section: duo
+        key: duo
+        as:
+          files:
+            images:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-chain-model-b842731a.webp', alt: 'A hanging chain model and its reflection in a mirror, in black and white', description: 'A hanging chain finds the shape of a vault. Photo: Quell studio'}
+      - section: wide
+        key: wide
+        as:
+          fields:
+            cta_label: 'The Covered Market, 2013'
+            cta_link: '{{page:covered-market}}'
+    children:
+      - key: work
+        uid: 7023
+        title: Work
+        slug: /work
+        description: 'Eight buildings by Mara Quell from 2009 to 2024, from a four-centimetre concrete vault to an 18-metre cantilevered shell: where each one stands, what carries it and who it was built for.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: '[Selected work, 2009–2024]'
+              header: Work
+              lead: 'Vaults, folded plates, gridshells and walls of earth, from a salt store on the coast to a ferry terminal on the estuary. Each one was drawn and calculated in the studio, and each was seen through to the last bolt.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-model-shelf-379397b2.webp', alt: 'A shelf of white models of the eight buildings, in black and white', description: 'The eight buildings on the model shelf.'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Completed, value: Eight buildings}}
+                - {fields: {label: Thinnest shell, value: 4 cm}}
+                - {fields: {label: Widest span, value: 42 m}}
+                - {fields: {label: Built in, value: 'Portugal, Spain, Morocco'}}
+          # The home timeline with the names always under the photos (variant 120); its head is
+          # hidden (the band is the page's title), a visually hidden h2 stays.
+          - {section: work, key: timeline, layout: 120, header_layout: 100, as: {fields: {lead: null}}}
+          - key: index
+            ctype: webcon_templates_facts
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: '[Index]'
+              header: All eight buildings
+              lead: Where each one stands, what carries it, and who it was built for. Every name opens the building’s page.
+            collections:
+              webcon_facts:
+                - {fields: {label: 'Salt Store', value: '2009', detail: 'Barrel vault, 4 cm shell|Aveiro lagoon, Portugal|A salt cooperative', link: '{{page:salt-store}}'}}
+                - {fields: {label: 'House on the Ridge', value: '2011', detail: 'Rammed earth, three rooms|Arrábida hills, Portugal|A family of three', link: '{{page:house-on-the-ridge}}'}}
+                - {fields: {label: 'Covered Market', value: '2013', detail: 'Folded concrete roof, 42 m span|Algarve, Portugal|The town council', link: '{{page:covered-market}}'}}
+                - {fields: {label: 'Chapel in the Pines', value: '2015', detail: 'Timber gridshell|Leiria pine forest, Portugal|A parish', link: '{{page:chapel-in-the-pines}}'}}
+                - {fields: {label: 'Bus Station', value: '2017', detail: 'Six hypar umbrellas|Andalusia, Spain|The regional transport board', link: '{{page:bus-station}}'}}
+                - {fields: {label: 'Water Tower', value: '2019', detail: 'Ribbed shaft, 38 m|Souss valley, Morocco|A rural water board', link: '{{page:water-tower}}'}}
+                - {fields: {label: 'School Gymnasium', value: '2021', detail: 'Timber lattice roof|Minho, Portugal|A public school', link: '{{page:school-gymnasium}}'}}
+                - {fields: {label: 'Ferry Terminal', value: '2024', detail: 'Cantilevered shell, 18 m|Tagus estuary, Portugal|The river ferry company', link: '{{page:ferry-terminal}}'}}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: '[Next step]'
+              lead: 'Bring a site and a question. If the building you have in mind seems too wide, too thin or too light to stand, that is usually where we start.'
+              cta_label: Start a project
+              cta_link: '{{page:contact}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+        children:
+          - key: salt-store
+            title: 'Salt Store'
+            slug: /work/salt-store
+            description: 'The Salt Store by Mara Quell, 2009: a concrete barrel vault four centimetres thin over a salt cooperative’s harvest on the Aveiro lagoon, how it was built and what it is made of.'
+            subtitle: '2009 · Barrel vault, 4 cm shell'
+            abstract: 'A concrete vault four centimetres thin over a cooperative’s harvest on the Aveiro lagoon, the studio’s first building.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-1-9b8205d0.webp', alt: 'A long concrete barrel vault on the salt flats'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[2009, Aveiro lagoon]'
+                  header: 'Salt Store'
+                  lead: 'The studio’s first building: one long concrete vault, four centimetres thin, that keeps a salt cooperative’s harvest dry between the pans and the road.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-1-9b8205d0.webp', alt: 'A long concrete barrel vault on the salt flats', description: 'Salt Store, 2009. Photo: Quell studio'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', value: 'Barrel vault'}}
+                    - {fields: {label: 'Shell', value: '4 cm'}}
+                    - {fields: {label: 'Length', value: '64 m'}}
+                    - {fields: {label: 'Client', value: 'A salt cooperative'}}
+              - key: story
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[The structure]'
+                  header: 'Four centimetres, sixty-four metres'
+                  subheader: 'Salt eats steel, so none is in sight: one curve of concrete carries its own weight and the wind in pure compression.'
+                  bodytext: '<p>The cooperative had stored its salt under tarpaulins for forty years and lost part of every harvest to the rain. It needed one dry room long enough for a season’s crop, open at both ends for the loaders, and cheap enough to build without a loan.</p><p>A barrel vault answered all three. Its curve follows the line of its own weight, so the concrete is in compression almost everywhere and four centimetres are enough. The reinforcement is a single galvanised mesh in the middle of the shell, kept away from the salty air by the concrete around it. The vault was cast in nine bays on one set of timber ribs that rolled along the floor from bay to bay.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-salt-formwork-33140827.webp', alt: 'The Salt Store half cast over pale timber falsework beside the salt pans', description: 'The ribs rolled along the floor, one bay a week.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Bays', value: 'Nine'}}
+                    - {fields: {label: 'Mesh', value: 'One layer'}}
+                    - {fields: {label: 'Built in', value: 'Fourteen weeks'}}
+                    - {fields: {label: 'Ends', value: 'Open'}}
+              - key: photos
+                ctype: webcon_templates_gallery
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[On the lagoon]'
+                  lead: 'Inside at the end of the harvest, the shell in section, and the store from the pans at dawn.'
+                files:
+                  images:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-salt-inside-803158a9.webp', alt: 'Inside the Salt Store: a long thin vault over a white heap of salt, open to the lagoon', description: 'Inside, at the end of the harvest.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-salt-edge-2b187f70.webp', alt: 'The gable edge of the vault, a few centimetres thick against a grey sky', description: 'The gable: the whole shell in section.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-salt-pans-5b87827e.webp', alt: 'Salt pans at dawn, a rake in a heap of salt and the vault on the horizon', description: 'The store from the pans at dawn.'}
+              - key: spec
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Specification]'
+                  header: 'What it is made of'
+                  lead: 'The structure, its sizes and how it was built, for the engineers among the readers.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', detail: 'Cylindrical barrel vault|In compression, no ties'}}
+                    - {fields: {label: 'Shell', detail: '4 cm reinforced concrete|One galvanised mesh at mid-depth'}}
+                    - {fields: {label: 'Size', detail: '11 m span|64 m long, open at both ends'}}
+                    - {fields: {label: 'Formwork', detail: 'One set of timber ribs on rollers|Nine bays, one a week'}}
+                    - {fields: {label: 'Foundations', detail: 'Two strip footings in the lagoon sand|Tied under the floor slab'}}
+                    - {fields: {label: 'Client', detail: 'A salt cooperative|Aveiro lagoon, Portugal'}}
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[More work]'
+                  lead: 'Two more buildings from the timeline.'
+                  pages: '{{pageuid:ferry-terminal}},{{pageuid:house-on-the-ridge}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'A long, dry room on a small budget is one of the hardest briefs there is. Tell us what yours has to hold.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: house-on-the-ridge
+            title: 'House on the Ridge'
+            slug: /work/house-on-the-ridge
+            description: 'The House on the Ridge by Mara Quell, 2011: three rooms of rammed earth above the sea in the Arrábida hills, built from the ground dug for their own foundations.'
+            subtitle: '2011 · Rammed earth, three rooms'
+            abstract: 'Three rooms of rammed earth on a dry ridge above the sea, built from the ground dug for their own foundations.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-2-cd5eceba.webp', alt: 'A rammed earth house on a dry ridge'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[2011, Arrábida hills]'
+                  header: 'House on the Ridge'
+                  lead: 'A house for a family of three on a ridge of limestone and dry grass. Its walls came out of the hole dug for its foundations, and they keep the day’s warmth into the night.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-2-cd5eceba.webp', alt: 'A rammed earth house on a dry ridge', description: 'House on the Ridge, 2011. Photo: Quell studio'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', value: 'Rammed earth'}}
+                    - {fields: {label: 'Rooms', value: 'Three'}}
+                    - {fields: {label: 'Walls', value: '45 cm'}}
+                    - {fields: {label: 'Client', value: 'A family of three'}}
+              - key: story
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[The walls]'
+                  header: 'Walls from the hole in the ground'
+                  subheader: 'Earth from the foundations, a little lime and a lot of patience: every wall was rammed by hand in layers ten centimetres deep.'
+                  bodytext: '<p>The family wanted to live on the ridge without sending a lorry of concrete blocks up the track. The ground under the house was a stony clay, which we tested in the studio in small cubes until a mix of four parts earth to one of sand, with three per cent lime, stood up to a week of rain.</p><p>The walls are forty-five centimetres thick and carry a thin concrete roof that overhangs the south side by a metre and a half: shade in August, low sun in January. There is no insulation in the walls and no heating in the bedrooms; the earth does that work, and the stove in the living room does the rest.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-ridge-wall-ed980f05.webp', alt: 'A rammed-earth wall rising in its shuttering above olive trees and the sea', description: 'The shuttering climbed the wall in steps of one metre.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Layers', value: '10 cm each'}}
+                    - {fields: {label: 'Mix', value: 'Earth, sand, 3 % lime'}}
+                    - {fields: {label: 'Walls', value: '45 cm'}}
+                    - {fields: {label: 'Overhang', value: '1.5 m'}}
+              - key: photos
+                ctype: webcon_templates_gallery
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Inside and out]'
+                  lead: 'The living room, the layers of a corner, and the house at dusk from the olive grove.'
+                files:
+                  images:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-ridge-living-021d2ea1.webp', alt: 'A living room with layered earth walls and a deep window to the sea', description: 'The living room and its window to the sea.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-ridge-layers-2100aacf.webp', alt: 'The corner of a rammed-earth wall in layers of grey and ochre earth', description: 'Every day of ramming shows as a band.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-ridge-dusk-a7e6bc56.webp', alt: 'The small earth house on its rocky ridge at dusk, one window lit', description: 'The house at dusk from the olive grove.'}
+              - key: spec
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Specification]'
+                  header: 'What it is made of'
+                  lead: 'The structure, its sizes and how it was built, for the engineers among the readers.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', detail: 'Load-bearing rammed earth|Earth from the site, 3 % lime'}}
+                    - {fields: {label: 'Walls', detail: '45 cm|Rammed by hand in 10 cm layers'}}
+                    - {fields: {label: 'Roof', detail: '18 cm concrete slab|1.5 m overhang to the south'}}
+                    - {fields: {label: 'Foundations', detail: 'Stone and lime strip footings|On the limestone ridge'}}
+                    - {fields: {label: 'Climate', detail: 'No wall insulation|One stove in the living room'}}
+                    - {fields: {label: 'Client', detail: 'A family of three|Arrábida hills, Portugal'}}
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[More work]'
+                  lead: 'Two more buildings from the timeline.'
+                  pages: '{{pageuid:salt-store}},{{pageuid:covered-market}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'Earth is slow to build and quick to forgive. Whether your ground is good for walls, we can tell you after one visit.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: covered-market
+            title: 'Covered Market'
+            slug: /work/covered-market
+            description: 'The Covered Market by Mara Quell, 2013: twelve folds of concrete, nine centimetres thin, span 42 metres over sixty stalls in the Algarve without a single column.'
+            subtitle: '2013 · Folded concrete roof, 42 m span'
+            abstract: 'Twelve folds of concrete, nine centimetres thin, span a town’s market without a single column.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-3-4fc50eb0.webp', alt: 'Inside a market hall under a folded concrete roof'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[2013, Algarve]'
+                  header: 'Covered Market'
+                  lead: 'One open floor for sixty stalls under a roof of folded concrete, built for a town council to replace a steel shed that the sea air had rusted through.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-3-4fc50eb0.webp', alt: 'Inside a market hall under a folded concrete roof', description: 'Covered Market, 2013. Photo: Quell studio'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Span', value: '42 m'}}
+                    - {fields: {label: 'Folds', value: 'Twelve'}}
+                    - {fields: {label: 'Concrete', value: '9 cm'}}
+                    - {fields: {label: 'Stalls', value: 'Sixty'}}
+              - key: story
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[The roof]'
+                  header: 'A roof folded like paper'
+                  subheader: 'Twelve folds of concrete, nine centimetres thin, cross 42 metres without a single column, so the stalls can move every morning.'
+                  bodytext: '<p>The market replaced a steel shed that sea air had rusted through in thirty years. The town asked for one open floor for sixty stalls and a roof that would outlast the next three generations of traders.</p><p>A folded plate is stiff for the same reason a sheet of paper stands up once you crease it: the depth comes from the shape, not from the thickness. The folds were cast in place, two at a time, on timber forms that were used six times each, and the glazed ridges between them light the floor from above.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-market-fold-da71b97a.webp', alt: 'Looking up into the folded concrete roof along a glazed ridge', description: 'A glazed ridge between two folds.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Ridges', value: 'Eleven, glazed'}}
+                    - {fields: {label: 'Forms', value: 'Two sets, six uses'}}
+                    - {fields: {label: 'Columns', value: 'None'}}
+                    - {fields: {label: 'Built in', value: 'Eleven months'}}
+              - key: photos
+                ctype: webcon_templates_gallery
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The market]'
+                  lead: 'Before the doors open, one fold on its forms, and the roof meeting the square.'
+                files:
+                  images:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-market-morning-dcd2cba6.webp', alt: 'A trader arranging oranges and lemons at a timber stall under the folded roof', description: 'Six in the morning, before the doors open.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-market-forms-54509ef0.webp', alt: 'Timber formwork on props for one fold of the roof, in black and white', description: 'One fold on its forms, the next already cast.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-market-dusk-d45d0e50.webp', alt: 'The folded roof meeting the town square at dusk', description: 'The folds meet the square.'}
+              - key: spec
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Specification]'
+                  header: 'What it is made of'
+                  lead: 'The structure, its sizes and how it was built, for the engineers among the readers.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', detail: 'Folded plate roof|Twelve folds, no columns'}}
+                    - {fields: {label: 'Concrete', detail: '9 cm reinforced|Cast in place, two folds at a time'}}
+                    - {fields: {label: 'Span', detail: '42 m|Between two edge beams'}}
+                    - {fields: {label: 'Light', detail: 'Eleven glazed ridges|Daylight on every stall'}}
+                    - {fields: {label: 'Formwork', detail: 'Two sets of timber forms|Used six times each'}}
+                    - {fields: {label: 'Client', detail: 'The town council|Algarve, Portugal'}}
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[More work]'
+                  lead: 'Two more buildings from the timeline.'
+                  pages: '{{pageuid:house-on-the-ridge}},{{pageuid:chapel-in-the-pines}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'A roof that spans the whole floor lets the people under it change their minds every morning. Ask us what that would mean for your building.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: chapel-in-the-pines
+            title: 'Chapel in the Pines'
+            slug: /work/chapel-in-the-pines
+            description: 'The Chapel in the Pines by Mara Quell, 2015: a timber gridshell of pine laths bent on site in the Leiria pine forest, for a parish of forty.'
+            subtitle: '2015 · Timber gridshell'
+            abstract: 'A dome of thin pine laths, bent on site from the trees of the forest around it, for a parish of forty.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-4-ea6e3d85.webp', alt: 'A timber gridshell chapel among pine trees'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[2015, Leiria pine forest]'
+                  header: 'Chapel in the Pines'
+                  lead: 'A small chapel for a forest parish: a lattice of pine laths bent into a dome on the site, light through every gap, and seats for forty.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-4-ea6e3d85.webp', alt: 'A timber gridshell chapel among pine trees', description: 'Chapel in the Pines, 2015. Photo: Quell studio'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', value: 'Timber gridshell'}}
+                    - {fields: {label: 'Span', value: '14 m'}}
+                    - {fields: {label: 'Laths', value: '50 × 50 mm'}}
+                    - {fields: {label: 'Client', value: 'A parish'}}
+              - key: story
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[The lattice]'
+                  header: 'Bent, not cut'
+                  subheader: 'The laths were laid flat as a square grid, bolted loosely at every crossing and pushed up from below until the grid found its dome.'
+                  bodytext: '<p>The parish asked for a chapel that would not look out of place among the pines it was built from. A gridshell uses wood the way a basket does: thin, straight, cheap laths that become stiff only once they are curved in two directions and locked at every joint.</p><p>We found the shape with a hanging net of chains in the studio and checked it on the computer afterwards, not the other way round. On site the grid was assembled flat on the forest floor, raised over three days with scaffold towers and then locked with a second layer of laths and a ring beam of laminated pine. The glazing sits outside the grid like a skin, so inside you see only wood and light.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-chapel-laths-2c79c928.webp', alt: 'Carpenters bending pine laths into a lattice dome on a scaffold among pines', description: 'The grid on its way up, on the second day.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Crossings', value: 'About 1,800'}}
+                    - {fields: {label: 'Raised in', value: 'Three days'}}
+                    - {fields: {label: 'Wood', value: 'Maritime pine'}}
+                    - {fields: {label: 'Seats', value: 'Forty'}}
+              - key: photos
+                ctype: webcon_templates_gallery
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The chapel]'
+                  lead: 'Morning inside, one of the joints, and the chapel at night among the pines.'
+                files:
+                  images:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-chapel-inside-9ce48d87.webp', alt: 'Inside the chapel: a lattice of pale pine laths over wooden benches', description: 'Morning light through the lattice.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-chapel-joint-02ab5d2b.webp', alt: 'Pine laths crossing at a single galvanised bolt', description: 'One bolt at every crossing.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-chapel-night-f1a086d7.webp', alt: 'The lattice chapel glowing among pines and fog at night', description: 'The chapel at night.'}
+              - key: spec
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Specification]'
+                  header: 'What it is made of'
+                  lead: 'The structure, its sizes and how it was built, for the engineers among the readers.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', detail: 'Double-layer timber gridshell|Found with a hanging chain model'}}
+                    - {fields: {label: 'Laths', detail: '50 × 50 mm maritime pine|From the forest around the site'}}
+                    - {fields: {label: 'Span', detail: '14 m|Rising to 7 m at the centre'}}
+                    - {fields: {label: 'Edge', detail: 'Ring beam of laminated pine|On a low concrete plinth'}}
+                    - {fields: {label: 'Skin', detail: 'Glazing outside the grid|Only wood and light inside'}}
+                    - {fields: {label: 'Client', detail: 'A parish|Leiria pine forest, Portugal'}}
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[More work]'
+                  lead: 'Two more buildings from the timeline.'
+                  pages: '{{pageuid:covered-market}},{{pageuid:bus-station}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'A gridshell suits a light building with a lot of room under it. Write if yours is one.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: bus-station
+            title: 'Bus Station'
+            slug: /work/bus-station
+            description: 'The Bus Station by Mara Quell, 2017: six concrete umbrellas, each a hyperbolic paraboloid on one column, all cast in one steel mould, for a regional bus station in Andalusia.'
+            subtitle: '2017 · Six hypar umbrellas'
+            abstract: 'Six umbrellas of thin concrete, each on a single column, shelter a regional bus station on the Andalusian plain.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-5-41ceffa6.webp', alt: 'Concrete umbrella canopies over a bus station at dusk'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[2017, Andalusia]'
+                  header: 'Bus Station'
+                  lead: 'A covered platform for a regional bus station: six umbrellas of concrete, each one a square saddle on a single column, all cast in the same steel mould.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-5-41ceffa6.webp', alt: 'Concrete umbrella canopies over a bus station at dusk', description: 'Bus Station, 2017. Photo: Quell studio'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Umbrellas', value: 'Six'}}
+                    - {fields: {label: 'Each', value: '12 × 12 m'}}
+                    - {fields: {label: 'Shell', value: '6 cm'}}
+                    - {fields: {label: 'Client', value: 'The transport board'}}
+              - key: story
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[The umbrellas]'
+                  header: 'Six umbrellas, one mould'
+                  subheader: 'A hyperbolic paraboloid is curved in two directions, yet it can be drawn with straight lines, so its mould can be built from straight steel.'
+                  bodytext: '<p>The transport board needed shelter for eight bus bays and had a budget that left no room for one roof over the whole platform. Six separate umbrellas cost less, could be built one after the other while the station stayed open, and let the rain fall between them into the planted strips.</p><p>Each umbrella is a square of four hyperbolic paraboloids, six centimetres thin at the edges, that leans its weight onto one hollow column; the rain runs down inside the column to a spout at its foot. The steel mould was made once, used six times and sold back to the fabricator afterwards.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-bus-mould-7fe6fd52.webp', alt: 'A saddle-shaped steel mould with reinforcement in a precast yard, a finished umbrella behind', description: 'The steel mould in the precast yard.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Mould', value: 'One, used six times'}}
+                    - {fields: {label: 'Edges', value: '6 cm'}}
+                    - {fields: {label: 'Column', value: 'Hollow, with the drain'}}
+                    - {fields: {label: 'Bays', value: 'Eight'}}
+              - key: photos
+                ctype: webcon_templates_gallery
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The platform]'
+                  lead: 'Under an umbrella in the rain, the evening buses, and the foot of a column.'
+                files:
+                  images:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-bus-under-11138b70.webp', alt: 'The underside of a concrete umbrella in the rain', description: 'An umbrella from below, in the rain.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-bus-waiting-9f4bf5df.webp', alt: 'Passengers waiting under the lit concrete umbrellas at dusk as a bus arrives', description: 'The evening buses.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-bus-base-ae6599c6.webp', alt: 'The foot of an umbrella column on wet paving', description: 'The rain leaves each column at its foot.'}
+              - key: spec
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Specification]'
+                  header: 'What it is made of'
+                  lead: 'The structure, its sizes and how it was built, for the engineers among the readers.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', detail: 'Six hypar umbrellas|Four saddles on one column each'}}
+                    - {fields: {label: 'Shell', detail: '6 cm at the edges|25 cm at the column head'}}
+                    - {fields: {label: 'Size', detail: '12 × 12 m per umbrella|5.5 m to the low edges'}}
+                    - {fields: {label: 'Formwork', detail: 'One steel mould|Straight sections, used six times'}}
+                    - {fields: {label: 'Drainage', detail: 'Through the hollow column|To a spout at its foot'}}
+                    - {fields: {label: 'Client', detail: 'The regional transport board|Andalusia, Spain'}}
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[More work]'
+                  lead: 'Two more buildings from the timeline.'
+                  pages: '{{pageuid:chapel-in-the-pines}},{{pageuid:water-tower}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'Repeating one good piece is often cheaper than one large roof. Bring us a site that needs shelter.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: water-tower
+            title: 'Water Tower'
+            slug: /work/water-tower
+            description: 'The Water Tower by Mara Quell, 2019: a ribbed concrete shaft 38 metres tall that lifts the water of four villages above an argan valley in Morocco.'
+            subtitle: '2019 · Ribbed shaft, 38 m'
+            abstract: 'A slender ribbed shaft of concrete lifts four villages’ water thirty-eight metres above an argan valley.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-6-3e4f09d4.webp', alt: 'A slender ribbed concrete water tower'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[2019, Souss valley]'
+                  header: 'Water Tower'
+                  lead: 'A water tower for a rural water board: a fluted concrete shaft thirty-eight metres tall, a tank of three hundred cubic metres, and a stair inside for the keeper who reads the meters.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-6-3e4f09d4.webp', alt: 'A slender ribbed concrete water tower', description: 'Water Tower, 2019. Photo: Quell studio'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Height', value: '38 m'}}
+                    - {fields: {label: 'Tank', value: '300 m³'}}
+                    - {fields: {label: 'Ribs', value: 'Sixteen'}}
+                    - {fields: {label: 'Client', value: 'A rural water board'}}
+              - key: story
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[The shaft]'
+                  header: 'Ribs instead of thickness'
+                  subheader: 'The ribs stiffen the shaft the way folds stiffen a sheet of paper, so the wall between them can stay eighteen centimetres thin.'
+                  bodytext: '<p>The valley needed pressure for four villages and a landmark that would not shout. A plain cylinder this slender would have needed walls twice as thick to stand up to the wind; sixteen ribs on the outside give it the same stiffness with half the concrete, and their shadows mark the hours on the shaft.</p><p>The shaft was cast with climbing formwork in lifts of one and a half metres, two lifts a week, by a local builder who had never built higher than a house. The tank was cast on the ground around the shaft and jacked into place in a single day.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-tower-climb-e1c60c66.webp', alt: 'The ribbed shaft of the water tower under construction, a crane at the top', description: 'The climbing formwork at twenty metres.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Wall', value: '18 cm'}}
+                    - {fields: {label: 'Lifts', value: '1.5 m, two a week'}}
+                    - {fields: {label: 'Tank', value: 'Jacked up in a day'}}
+                    - {fields: {label: 'Villages', value: 'Four'}}
+              - key: photos
+                ctype: webcon_templates_gallery
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The tower]'
+                  lead: 'The shaft from its foot, the tower above the orchards, and the keeper’s stair.'
+                files:
+                  images:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-tower-up-fb91b0ba.webp', alt: 'Looking up the ribbed shaft to the round tank', description: 'The shaft from its foot.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-tower-orchard-4cb431f5.webp', alt: 'The water tower above an argan orchard in a dry valley', description: 'Above the argan orchards.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-tower-stair-1f2a28b6.webp', alt: 'A steel spiral stair inside the hollow concrete shaft', description: 'The keeper’s stair inside the shaft.'}
+              - key: spec
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Specification]'
+                  header: 'What it is made of'
+                  lead: 'The structure, its sizes and how it was built, for the engineers among the readers.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', detail: 'Ribbed concrete shaft|Sixteen ribs outside'}}
+                    - {fields: {label: 'Height', detail: '38 m|Tank floor at 31 m'}}
+                    - {fields: {label: 'Wall', detail: '18 cm between the ribs|40 cm through each rib'}}
+                    - {fields: {label: 'Tank', detail: '300 m³|Cast on the ground and jacked up'}}
+                    - {fields: {label: 'Formwork', detail: 'Climbing forms|Lifts of 1.5 m, two a week'}}
+                    - {fields: {label: 'Client', detail: 'A rural water board|Souss valley, Morocco'}}
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[More work]'
+                  lead: 'Two more buildings from the timeline.'
+                  pages: '{{pageuid:bus-station}},{{pageuid:school-gymnasium}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'Tall and thin is a question of stiffness, not of strength. Tell us how high yours has to go.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: school-gymnasium
+            title: 'School Gymnasium'
+            slug: /work/school-gymnasium
+            description: 'The School Gymnasium by Mara Quell, 2021: a timber lattice roof over a public school’s sports hall in the Minho, prefabricated in twelve cassettes and lifted in four days.'
+            subtitle: '2021 · Timber lattice roof'
+            abstract: 'A timber lattice spans a public school’s sports hall in the rain country of the Minho, built in twelve pieces.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-7-0161ceed.webp', alt: 'A school gymnasium under a timber lattice roof'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[2021, Minho]'
+                  header: 'School Gymnasium'
+                  lead: 'A sports hall for a public school in the wettest corner of Portugal: a diagonal lattice of spruce over the whole court, daylight from above, and granite walls to the height of a thrown ball.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-7-0161ceed.webp', alt: 'A school gymnasium under a timber lattice roof', description: 'School Gymnasium, 2021. Photo: Quell studio'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Span', value: '28 m'}}
+                    - {fields: {label: 'Cassettes', value: 'Twelve'}}
+                    - {fields: {label: 'Timber', value: 'Spruce'}}
+                    - {fields: {label: 'Client', value: 'A public school'}}
+              - key: story
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[The roof]'
+                  header: 'A roof in twelve pieces'
+                  subheader: 'The lattice was built in a joiner’s workshop as twelve cassettes and lifted into place in four days, between two school terms.'
+                  bodytext: '<p>The school could close its old hall only for the summer holidays, so the new roof had to arrive ready. A diagonal lattice spreads the load in two directions, so it needs no deep beams, and it divides easily into flat cassettes that fit on a lorry.</p><p>Each cassette carries its own skylights and acoustic lining. On site they were lifted onto two glulam edge beams and screwed together along their edges, so the lattice became one roof only when the last cassette was in place. The granite walls below were laid by the masons who mend the walls of the school’s fields.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-gym-cassettes-21f948f9.webp', alt: 'A crane lifting a timber lattice cassette onto the gymnasium beams', description: 'The seventh cassette going up.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Lifted in', value: 'Four days'}}
+                    - {fields: {label: 'Grid', value: '60 cm'}}
+                    - {fields: {label: 'Skylights', value: 'Thirty-six'}}
+                    - {fields: {label: 'Walls', value: 'Local granite'}}
+              - key: photos
+                ctype: webcon_templates_gallery
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The hall]'
+                  lead: 'The court in the afternoon, the lattice from below, and the hall in the Minho rain.'
+                files:
+                  images:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-gym-empty-097ab78d.webp', alt: 'The empty gymnasium under its timber lattice roof and skylights', description: 'The court in the afternoon.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-gym-lattice-4da4bd43.webp', alt: 'The timber lattice and its skylights seen from below', description: 'The lattice and its skylights.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-gym-rain-9692b16f.webp', alt: 'The gymnasium among green hills and granite walls in the rain', description: 'The hall in the Minho rain.'}
+              - key: spec
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Specification]'
+                  header: 'What it is made of'
+                  lead: 'The structure, its sizes and how it was built, for the engineers among the readers.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', detail: 'Diagonal timber lattice|Spanning two ways, no deep beams'}}
+                    - {fields: {label: 'Span', detail: '28 m|Over the whole court'}}
+                    - {fields: {label: 'Timber', detail: 'Spruce glulam|Twelve prefabricated cassettes'}}
+                    - {fields: {label: 'Light', detail: 'Thirty-six skylights|Built into the cassettes'}}
+                    - {fields: {label: 'Walls', detail: 'Granite to 3.5 m|Timber and glass above'}}
+                    - {fields: {label: 'Client', detail: 'A public school|Minho, Portugal'}}
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[More work]'
+                  lead: 'Two more buildings from the timeline.'
+                  pages: '{{pageuid:water-tower}},{{pageuid:ferry-terminal}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'A school can rarely close for long. Ask us how a building can arrive ready.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: ferry-terminal
+            title: 'Ferry Terminal'
+            slug: /work/ferry-terminal
+            description: 'The Ferry Terminal by Mara Quell, 2024: a concrete shell that reaches eighteen metres over the pier of a river ferry on the Tagus estuary without a column in the water.'
+            subtitle: '2024 · Cantilevered shell, 18 m'
+            abstract: 'A shell of concrete reaches eighteen metres over the pier of a river ferry, the studio’s most recent building.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-8-46971e82.webp', alt: 'A cantilevered concrete shell roof over a ferry pier'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[2024, Tagus estuary]'
+                  header: 'Ferry Terminal'
+                  lead: 'A waiting hall and a covered pier for the river ferries: one shell of concrete that rises from the land and reaches eighteen metres out over the water without a column.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-work-8-46971e82.webp', alt: 'A cantilevered concrete shell roof over a ferry pier', description: 'Ferry Terminal, 2024. Photo: Quell studio'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Cantilever', value: '18 m'}}
+                    - {fields: {label: 'Tip', value: '7 cm'}}
+                    - {fields: {label: 'Passengers', value: '2,000 a day'}}
+                    - {fields: {label: 'Client', value: 'The ferry company'}}
+              - key: story
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[The shell]'
+                  header: 'Reaching over the water'
+                  subheader: 'The shell is thickest where it leaves the ground and thinnest at its tip, like a branch that carries its own leaves.'
+                  bodytext: '<p>The ferry company wanted passengers to walk from the waiting hall to the boat without an umbrella, and the port authority would not allow a single column in the river. So the roof holds itself out over the pier: a curved shell anchored at its landward end by the weight of the waiting hall beneath it.</p><p>Its thickness falls from forty centimetres at the root to seven at the tip, and its curve was tuned in the studio until the tip moved no more than a hand’s width in the strongest wind on record. It was cast in one continuous pour of thirty hours on a forest of timber props, which came out two weeks later in the order the calculation set.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-ferry-tip-7c9e07a2.webp', alt: 'The thin tip of the cantilevered shell against a pale sky', description: 'The tip of the shell, seven centimetres thick.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Pour', value: 'Thirty hours'}}
+                    - {fields: {label: 'Root', value: '40 cm'}}
+                    - {fields: {label: 'Tip', value: '7 cm'}}
+                    - {fields: {label: 'Props', value: 'Out in a set order'}}
+              - key: photos
+                ctype: webcon_templates_gallery
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The terminal]'
+                  lead: 'The waiting hall, the last ferry of the day, and the props before the pour.'
+                files:
+                  images:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-ferry-hall-9b66a6b2.webp', alt: 'The waiting hall under the shell, looking out to the river and a ferry', description: 'The waiting hall, looking to the river.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-ferry-dusk-fc9e4bd4.webp', alt: 'A ferry arriving under the long shell roof at dusk', description: 'The last ferry of the day.'}
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-ferry-props-6e95dd30.webp', alt: 'Timber props under the shell before the pour, in black and white', description: 'The props before the pour.'}
+              - key: spec
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Specification]'
+                  header: 'What it is made of'
+                  lead: 'The structure, its sizes and how it was built, for the engineers among the readers.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Structure', detail: 'Cantilevered concrete shell|Anchored by the hall beneath it'}}
+                    - {fields: {label: 'Cantilever', detail: '18 m|Over the pier, no column in the river'}}
+                    - {fields: {label: 'Thickness', detail: '40 cm at the root|7 cm at the tip'}}
+                    - {fields: {label: 'Pour', detail: 'One continuous pour|Thirty hours'}}
+                    - {fields: {label: 'Movement', detail: 'Under 10 cm at the tip|In the strongest wind on record'}}
+                    - {fields: {label: 'Client', detail: 'The river ferry company|Tagus estuary, Portugal'}}
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[More work]'
+                  lead: 'Two more buildings from the timeline.'
+                  pages: '{{pageuid:school-gymnasium}},{{pageuid:salt-store}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'The newest building is never the last word. Tell us about the next one.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+      - key: practice
+        uid: 7024
+        title: Practice
+        slug: /practice
+        description: 'The Quell studio in Porto: two architects and two engineers at one table, how a project runs from the first site visit to the last bolt, and how the fees work.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: '[Porto, since 2009]'
+              header: Practice
+              lead: 'Two architects and two engineers at one long table, between the drawing boards and the model shelf. Nobody here only draws, and nobody only calculates.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-long-table-211c6681.webp', alt: 'Four architects and engineers at one long studio table, in black and white', description: 'The long table on a working day. Photo: Quell studio'}
+            collections:
+              webcon_facts:
+                - {fields: {label: People, value: Four}}
+                - {fields: {label: Disciplines, value: 'Architecture, structural engineering'}}
+                - {fields: {label: Languages, value: 'Portuguese, Spanish, English, French'}}
+                - {fields: {label: Models, value: 'Plaster, chain and card'}}
+          # Home's practice section about Mara Quell: a header of its own (the region is not named
+          # "Practice" twice), her name as the label (not a second "Practice" under the h1), and no
+          # photo: the band above already shows the studio table, home keeps upstream's studio photo.
+          - {section: practice, key: practice, as: {fields: {header: The studio, eyebrow: '[Mara Quell]'}, files: {image: []}}}
+          - key: stages
+            ctype: webcon_templates_statement
+            layout: 14
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: '[How a project runs]'
+              lead: 'Four stages, each with a fixed fee agreed before it starts. You can stop after any of them and keep everything we have drawn.'
+              bodytext: '<p>Smaller commissions, such as a structure for another architect, usually begin at the second stage. Site visits are part of every fee, wherever the site is.</p>'
+            collections:
+              webcon_items:
+                - fields: {kicker: '01', title: Site and brief, text: 'We walk the site with you, read the ground and the light, and write down what the building has to do and what it may cost.'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-site-cdbd1805.webp', alt: 'Two architects walking across a pegged-out hillside site above the sea', description: 'The first walk across a site.'}]}
+                - fields: {kicker: '02', title: The structural idea, text: 'Plaster and chain models on the studio table until one shape carries the load with the least material. You choose between two or three of them.'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-models-d75aa8bc.webp', alt: 'Three plaster shell models side by side on the studio table, in black and white', description: 'Three shapes for one roof.'}]}
+                - fields: {kicker: '03', title: Drawings and calculation, text: 'The same four people draw the plans and calculate every shell, wall and joint, so nothing is lost between the architect and the engineer.'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-drawing-963c1a6e.webp', alt: 'A pencil drawing of a shell section on a drawing table by the window, in black and white', description: 'A shell section, by hand first.'}]}
+                - fields: {kicker: '04', title: On site, text: 'We visit every week while the structure goes up, check the formwork before each pour and stay until the last bolt is tightened.'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-pour-a1ca97a5.webp', alt: 'Builders pouring concrete onto curved shell formwork', description: 'A pour, with the formwork checked the day before.'}]}
+          - key: teaching
+            ctype: webcon_templates_testimonials
+            layout: 13
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: Teaching
+            collections:
+              webcon_items:
+                - {fields: {text: '“Students ask me why a shell can be so thin. I ask them why a floor slab has to be so thick. The second question is harder, and it is the one that changes how they draw.”', title: Mara Quell, accent: 'Lecture to first-year students, 2023'}}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: '[Bring a site]'
+              lead: 'Tell us about the site and the budget. The first stage starts with a walk across the ground, and you decide after it whether to go on.'
+              cta_label: Start a project
+              cta_link: '{{page:contact}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+      - key: notes
+        uid: 7025
+        title: Notes
+        slug: /notes
+        description: 'Notes by Mara Quell on thickness, earth, formwork and budgets, from the essay Notes on Thin Shells and her teaching, and how to ask for a lecture or a studio visit.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: '[Writing and teaching]'
+              header: Notes
+              lead: 'Short pieces from the studio table and the lecture room: what the models teach us, what goes wrong on site, and why the cheapest roof is often the thinnest one.'
+            collections:
+              webcon_facts:
+                - {fields: {label: Essay, value: 'Notes on Thin Shells, 2022'}}
+                - {fields: {label: Teaching, value: 'Structures, two days a week'}}
+                - {fields: {label: Lectures, value: About ten a year}}
+                - {fields: {label: Studio visits, value: 'For schools, by appointment'}}
+          - key: notes-list
+            ctype: webcon_templates_posts
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: '[Four notes]'
+              lead: From the margins of Notes on Thin Shells, 2022, each written out for this site.
+              pages: '{{pageuid:notes}}'
+          # Home's quote from the essay, named apart from the page (the region is not "Notes" twice).
+          - {section: notes, key: quote, as: {fields: {header: From the essay}}}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: '[Lectures and visits]'
+              lead: 'Mara Quell gives lectures, and the studio opens its model shelf to schools and practices. Write with a date and the size of the group.'
+              cta_label: Ask about a lecture
+              cta_link: '{{page:contact}}#project=Lecture%20or%20visit'
+            collections:
+              webcon_facts:
+                - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+        children:
+          - key: on-thickness
+            title: 'On thickness'
+            slug: /notes/on-thickness
+            description: 'Mara Quell on thickness: why a flat slab has to be thick, why a curved shell can be thin, and where thin shells do not work.'
+            subtitle: 'Note 1 · 2022'
+            abstract: 'A slab is thick because it is flat. Why most of the material in an ordinary building makes up for a shape nobody questioned.'
+            author: Mara Quell
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-thickness-ca49708c.webp', alt: 'A thin plaster shell model beside a thick plaster block, in black and white'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[Note 1 of 4]'
+                  header: 'On thickness'
+                  lead: 'A slab is thick because it is flat. Bend it into a vault and four centimetres of concrete can do the work of thirty.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-thickness-ca49708c.webp', alt: 'A thin plaster shell model beside a thick plaster block, in black and white', description: 'A shell and a slab with the same footprint, in plaster.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Essay', value: 'Notes on Thin Shells, 2022'}}
+                    - {fields: {label: 'Buildings', value: 'Salt Store, Covered Market'}}
+                    - {fields: {label: 'Reading', value: 'Three minutes'}}
+              - key: note
+                ctype: text
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The note]'
+                  subheader: 'From the margins of Notes on Thin Shells, 2022, written out for this site.'
+                  bodytext: '<h3>Flat is expensive</h3><p>A load on a flat plate has to be carried by bending, and bending asks for depth: twenty or twenty-five centimetres of concrete for an ordinary floor, most of it there only to keep the plate stiff.</p><h3>Curved is cheap</h3><p>Bend the same plate into a vault and the load travels through it as pressure instead, and concrete is very good at pressure. Four centimetres are enough for the Salt Store’s vault, which spans eleven metres; a flat roof over the same room would need thirty.</p><h3>The question nobody asked</h3><p>Most of the material in an ordinary building is there to make up for a shape that nobody questioned. We question it first, with a piece of card or a hanging chain, before anyone draws a floor plan.</p><h3>Where it does not work</h3><p>Thin shells dislike point loads, holes cut late and plans that change after the calculation. We say so at the first meeting, and sometimes the honest answer is a flat roof.</p>'
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Read next]'
+                  lead: 'Where this note comes from, and what to read next.'
+                  pages: '{{pageuid:salt-store}},{{pageuid:on-formwork}},{{pageuid:on-budgets}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Lectures and visits]'
+                  lead: 'Mara Quell gives lectures on thin shells, earth and formwork, and the studio opens its model shelf to schools. Write with a date and the size of the group.'
+                  cta_label: Ask about a lecture
+                  cta_link: '{{page:contact}}#project=Lecture%20or%20visit'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: on-earth
+            title: 'On earth'
+            slug: /notes/on-earth
+            description: 'Mara Quell on rammed earth: walls from the ground under the house, how the studio tests the soil, and how to keep earth walls dry.'
+            subtitle: 'Note 2 · 2022'
+            abstract: 'The walls of the House on the Ridge came out of the hole dug for its foundations. On building with the ground itself.'
+            author: Mara Quell
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-earth-07a559bf.webp', alt: 'Three rammed-earth test cubes beside a hand rammer and a sieve, in black and white'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[Note 2 of 4]'
+                  header: 'On earth'
+                  lead: 'Rammed earth is slow to build and quick to forgive: it keeps the warmth of the day into the night, and when the building is gone it goes back into the ground.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-earth-07a559bf.webp', alt: 'Three rammed-earth test cubes beside a hand rammer and a sieve, in black and white', description: 'Test cubes from three pits, after a week in the rain.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Essay', value: 'Notes on Thin Shells, 2022'}}
+                    - {fields: {label: 'Building', value: 'House on the Ridge'}}
+                    - {fields: {label: 'Reading', value: 'Three minutes'}}
+              - key: note
+                ctype: text
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The note]'
+                  subheader: 'From the margins of Notes on Thin Shells, 2022, written out for this site.'
+                  bodytext: '<h3>From the hole</h3><p>The walls of the House on the Ridge came out of the hole we dug for its foundations. Nothing had to be brought up the hill but a little lime, and nothing will have to be taken down again when the house is gone.</p><h3>Test cubes</h3><p>Not every ground is good for walls. We ram small cubes from each test pit, leave them in the rain in the studio’s back yard for a week and then break them in a press. Most clay soils need only some sand and a few per cent of lime.</p><h3>Slow work</h3><p>A wall rises about a metre a day, ten centimetres at a time, with two people and a rammer. That is slow, but the material costs almost nothing, and the builders learn the wall as they make it.</p><h3>Keeping it dry</h3><p>Earth walls want a good hat and good boots: a roof that overhangs and a plinth of stone that keeps the splash off. Give them both and they last for centuries.</p>'
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Read next]'
+                  lead: 'Where this note comes from, and what to read next.'
+                  pages: '{{pageuid:house-on-the-ridge}},{{pageuid:on-thickness}},{{pageuid:on-budgets}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Lectures and visits]'
+                  lead: 'Mara Quell gives lectures on thin shells, earth and formwork, and the studio opens its model shelf to schools. Write with a date and the size of the group.'
+                  cta_label: Ask about a lecture
+                  cta_link: '{{page:contact}}#project=Lecture%20or%20visit'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: on-formwork
+            title: 'On formwork'
+            slug: /notes/on-formwork
+            description: 'Mara Quell on formwork: why a thin shell is designed from its formwork, ruled surfaces built from straight boards, and moulds used again.'
+            subtitle: 'Note 3 · 2022'
+            abstract: 'A thin shell costs less in concrete and more in formwork, so we design the formwork first.'
+            author: Mara Quell
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-formwork-27ce027d.webp', alt: 'Curved plywood rib templates and stacked formwork boards in a workshop, in black and white'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[Note 3 of 4]'
+                  header: 'On formwork'
+                  lead: 'A thin shell costs less in concrete and more in formwork, so we design the formwork first, and we try to use every form more than once.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-formwork-27ce027d.webp', alt: 'Curved plywood rib templates and stacked formwork boards in a workshop, in black and white', description: 'Rib templates for a shell, cut in the joiner’s workshop.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Essay', value: 'Notes on Thin Shells, 2022'}}
+                    - {fields: {label: 'Buildings', value: 'Covered Market, Bus Station'}}
+                    - {fields: {label: 'Reading', value: 'Three minutes'}}
+              - key: note
+                ctype: text
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The note]'
+                  subheader: 'From the margins of Notes on Thin Shells, 2022, written out for this site.'
+                  bodytext: '<h3>The hidden cost</h3><p>On a shell the concrete is the cheap part. The timber or steel it is cast on, the props under it and the days they stand there decide the price, so the formwork is drawn before the structure is final.</p><h3>Straight lines in curved shapes</h3><p>The surfaces we like best can be drawn with straight lines: hyperbolic paraboloids, conoids, the ruled shells of the old engineers. Their forms are built from straight boards that any carpenter can cut.</p><h3>Forms that move</h3><p>At the Covered Market two sets of timber forms were used six times each; at the Salt Store one set of ribs rolled along the floor from bay to bay. A form that moves is cheaper than a form that is thrown away, and it teaches the builders the shape faster.</p><h3>Who owns the mould</h3><p>For repeated pieces we write the formwork into the contract as a product of its own, priced and owned by the builder. At the Bus Station one steel mould made all six umbrellas and then went back to the fabricator for another job.</p>'
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Read next]'
+                  lead: 'Where this note comes from, and what to read next.'
+                  pages: '{{pageuid:covered-market}},{{pageuid:bus-station}},{{pageuid:on-budgets}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Lectures and visits]'
+                  lead: 'Mara Quell gives lectures on thin shells, earth and formwork, and the studio opens its model shelf to schools. Write with a date and the size of the group.'
+                  cta_label: Ask about a lecture
+                  cta_link: '{{page:contact}}#project=Lecture%20or%20visit'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: on-budgets
+            title: 'On budgets'
+            slug: /notes/on-budgets
+            description: 'Mara Quell on budgets: why efficient structures are often but never automatically cheaper, and how the studio keeps a shape alive through the tender.'
+            subtitle: 'Note 4 · 2022'
+            abstract: 'Efficient structures are often cheaper, but never automatically. How a shape survives the tender.'
+            author: Mara Quell
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-budgets-8e6edb5c.webp', alt: 'Hand calculations, a scale ruler and a small shell model on a drawing table, in black and white'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[Note 4 of 4]'
+                  header: 'On budgets'
+                  lead: 'Efficient structures are often cheaper, but never automatically. We price the structure at the second stage, with the builder if we can, so that the shape survives the tender.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-budgets-8e6edb5c.webp', alt: 'Hand calculations, a scale ruler and a small shell model on a drawing table, in black and white', description: 'The calculation of a shell, by hand, before the computer.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Essay', value: 'Notes on Thin Shells, 2022'}}
+                    - {fields: {label: 'Buildings', value: 'All eight'}}
+                    - {fields: {label: 'Reading', value: 'Three minutes'}}
+              - key: note
+                ctype: text
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[The note]'
+                  subheader: 'From the margins of Notes on Thin Shells, 2022, written out for this site.'
+                  bodytext: '<h3>Price the idea early</h3><p>A shape that has not been priced will be simplified away by the first builder who has to guess its cost. We ask one or two builders to price the structure at the second stage, while it can still change, so that the tender holds no surprise.</p><h3>Labour against material</h3><p>Where material is expensive and skilled hands are not, a shell that saves concrete but needs many hands is a good bargain; where it is the other way round, it is not. We check which kind of place the site is before we draw.</p><h3>What we leave out</h3><p>Every structure we have built left something out: a column, a coat of paint, a layer of insulation, a suspended ceiling. Leaving things out is where most of the saving is, and where the building gets its character.</p><h3>The fee</h3><p>Our fee is fixed per stage and agreed before each one starts, so it never grows with the building’s cost and never rewards a heavier design.</p>'
+              - key: more
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Read next]'
+                  lead: 'Where this note comes from, and what to read next.'
+                  pages: '{{pageuid:covered-market}},{{pageuid:on-thickness}},{{pageuid:on-formwork}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Lectures and visits]'
+                  lead: 'Mara Quell gives lectures on thin shells, earth and formwork, and the studio opens its model shelf to schools. Write with a date and the size of the group.'
+                  cta_label: Ask about a lecture
+                  cta_link: '{{page:contact}}#project=Lecture%20or%20visit'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+      - key: contact
+        uid: 7026
+        title: Contact
+        slug: /contact
+        description: 'Start a project with Mara Quell: what happens after you write, the first visit, what to bring, how the fees work, how to find the studio in Porto, and the form.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: '[Porto, Portugal]'
+              header: Contact
+              lead: 'The studio is a ground-floor workshop near the river, with the models in the window. Visits are by appointment; site visits happen wherever the site is.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-studio-window-ed2ef8c7.webp', alt: 'The studio window on a granite street at dusk, shell models on the sill', description: 'The studio window on Rua do Molde.'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Studio, value: 'Rua do Molde 9, 4050-000 Porto'}}
+                - {fields: {label: Hours, value: 'Mon–Fri, 9:00–18:00'}}
+                - {fields: {label: Visits, value: By appointment}}
+          - key: before
+            ctype: text
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: '[Before we meet]'
+              subheader: What happens between your first message and the first drawing.
+              bodytext: '<h3>After you write</h3><p>We read every enquiry the day it arrives and reply within three working days, usually with two or three questions about the site and a date for a call.</p><h3>The first visit</h3><p>Either you come to the studio and we look at the models together, or we come to the site. The first conversation is free, and so is the first visit anywhere in Portugal; further away we ask only for the journey.</p><h3>What to bring</h3><p>A plan or an aerial photo of the site, a few photos taken from the ground, your budget as honestly as you can say it, and anything you have drawn already, however rough.</p><h3>Fees</h3><p>Each of the four stages has a fixed fee, agreed before it starts. You can stop after any stage and keep everything we have drawn; the fee never grows with the cost of the building.</p><h3>Finding the studio</h3><p>Rua do Molde 9 is a ground-floor workshop a short walk up from the river, with the models in the window. Come by metro or on foot; there is no parking in the street.</p>'
+          - contact
+      - key: credits
+        uid: 7027
+        title: Image credits
+        slug: /image-credits
+        navHide: true
+        description: Who made the photos on this site and under which licence.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: '[About this site]'
+              header: Image credits
+              lead: 'The fifteen photos of the one-pager were generated for the Quell template by Formgong and are published with it under the MIT licence. The photos of the project pages, the notes, the practice and the studio were generated for this site. Every building, place and person is fictional.'
+          - key: credits
+            ctype: textmedia
+            header_layout: 100
+            generate: imageCredits
+            fields:
+              header: Photo credits
+              imagecols: 5
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: '[Where they stand]'
+              lead: 'The buildings in these photos are listed on the work page with their year, their structure and where they stand.'
+              cta_label: See the work
+              cta_link: '{{page:work}}'
+  - key: '404'
+    uid: 7021
+    title: Page not found
+    slug: /404
+    navHide: true
+    backendLayout: WebconQuellError
+    content:
+      - key: not-found
+        ctype: text
+        header_layout: 1
+        fields:
+          header: This page is not here
+          bodytext: '<p>The address may have changed. Start again from the <a href="{{page:home}}">index</a>, look through the <a href="{{page:work}}">work</a> or <a href="{{page:contact}}">start a project</a>.</p>'
+  - key: data
+    uid: 7022
+    title: Data
+    slug: /data
+    doktype: 254
+    navHide: true
+    content:
+      # Never rendered on its own: the contact sections point at it (records).
+      - key: project-form
+        ctype: form_formframework
+        header_layout: 100
+        fields:
+          header: Quell project form
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Quell/project.form.yaml'

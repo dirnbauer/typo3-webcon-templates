@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Text as upstream's .prose reading column. In an article's "Article text" column (colPos 1,
+    backend layout WebconYogaFitnessArticle) the page template already draws .article.container,
+    so the element renders only its .prose; elsewhere it is a white section with the same column.
+</f:comment>
+<f:if condition="{record.colPos} == 1">
+    <f:then><div class="prose" id="c{record.uid}"><f:render section="Prose" arguments="{record: record}" /></div></f:then>
+    <f:else>
+        <yogafitness:layout.section class="section section--text" tone="{record.frame_class}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}"><div class="prose"><f:render section="Prose" arguments="{record: record}" /></div></yogafitness:layout.section>
+    </f:else>
+</f:if>
+<f:section name="Prose">
+    <f:if condition="{record.header} && {record.header_layout} != 100"><yogafitness:atom.heading level="{f:if(condition: record.header_layout, then: record.header_layout, else: 2)}" id="c{record.uid}-h">{record -> f:render.text(field: 'header')}</yogafitness:atom.heading></f:if>
+    <f:if condition="{record.bodytext}">{record -> f:render.text(field: 'bodytext')}</f:if>
+</f:section>
+</html>

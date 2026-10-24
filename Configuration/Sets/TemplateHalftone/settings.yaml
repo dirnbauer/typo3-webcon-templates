@@ -1,0 +1,23 @@
+# Brand defaults of the fictional magazine (contract §2: fictional names, @example.com — all from the
+# upstream template). Editors may change them in the site settings; content lives in the database.
+webconTemplates:
+  theme:
+    name: Halftone
+    slug: halftone
+  # boot.js modules (Documentation/Developer/JavaScript.md): Halftone/theme, upstream's one-word
+  # System / Light / Dark switch (theme-boot.js applies the stored choice in <head>). Nothing else
+  # moves: the cover plates, desks and articles are static.
+  jsModules: 'Halftone/theme'
+  brand:
+    name: Halftone
+    tagline: 'A newsmagazine where the picture leads'
+    description: 'A newsmagazine where the picture leads: cover plates, section desks, and reporting with room to breathe.'
+    email: editor@example.com
+  social:
+    # The theme's repository (upstream's footer icon pointed at a placeholder github.com).
+    github: 'https://github.com/ondelva/astro-theme-halftone'
+  navigation:
+    # Spare uids of the Halftone block (Resources/Private/Data/Sites/halftone.json): 7073 Ports,
+    # 7074 Transit, 7075 Power, 7076 Land, 7077 Colophon, 7078 Picture credits (a link to the
+    # colophon's credits). The footer's "More" list: Colophon and Picture credits.
+    footerPages: '7077,7078'

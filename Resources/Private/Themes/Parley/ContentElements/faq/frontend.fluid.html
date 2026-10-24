@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "faq" archetype, variant 10 list (upstream section.faq): badge, heading, the
+    "Still curious?" line and its button with the pixel mosaic on the left; the questions as native
+    details elements with the dashed plus on the right. Answers read without JS.
+</f:comment>
+<parley:layout.section class="faq" id="c{data.uid}" anchor="faq" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div class="faq__left">
+        <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+        <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" />
+        <f:if condition="{data.lead}"><p class="faq__sub">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.cta_link.url} && {data.cta_label}"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></f:if>
+        <parley:atom.mosaic name="faq" class="faq__mosaic" />
+    </div>
+    <f:if condition="{data.webcon_items}">
+        <div class="faq__list">
+            <f:for each="{data.webcon_items}" as="question"><details class="faq__item"><summary><h3>{question -> f:render.text(field: 'title')}</h3><parley:atom.icon name="plus" /></summary><div class="faq__answer">{question -> f:render.text(field: 'content')}</div></details></f:for>
+        </div>
+    </f:if>
+</parley:layout.section>
+</html>

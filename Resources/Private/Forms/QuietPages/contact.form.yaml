@@ -1,0 +1,108 @@
+# Quiet Pages' contact form (upstream /contact/: name, email, topic, message; a demo form that sent
+# nothing), rebuilt as an EXT:form definition per Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; markup from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/QuietPages/Form/), upstream's classes from the definition
+#     (.field inputs, .label labels, the two-column card grid)
+#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+identifier: quietPagesContact
+label: 'Quiet Pages: contact'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Send message'
+  # Read by the theme's Form template: upstream's two-column card.
+  qpLayout: card
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thanks, {name}. Your note is with the editors. This is a demo site, so nothing was sent or stored; a real magazine would read it and, most likely, reply.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/QuietPages/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: note
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: Name
+        properties:
+          containerClassAttribute: qp-field
+          elementClassAttribute: field
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: Email
+        properties:
+          containerClassAttribute: qp-field
+          elementClassAttribute: field
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: topic
+        type: SingleSelect
+        label: Topic
+        defaultValue: 'A note or a question'
+        properties:
+          containerClassAttribute: 'qp-field qp-wide'
+          elementClassAttribute: 'field qp-select'
+          options:
+            'A note or a question': 'A note or a question'
+            'A correction': 'A correction'
+            'A pitch': 'A pitch'
+      -
+        identifier: message
+        type: Textarea
+        label: Message
+        properties:
+          containerClassAttribute: 'qp-field qp-wide'
+          elementClassAttribute: 'field qp-textarea'
+          fluidAdditionalAttributes:
+            required: required
+            rows: 6
+            maxlength: 3000
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 3000
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: 'qp-note qp-wide'
+          text: 'Demo form: nothing you enter here is sent or stored.'

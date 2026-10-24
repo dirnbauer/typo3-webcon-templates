@@ -1,0 +1,160 @@
+# Ombra's "Request a table" form (upstream: a mailto form in section#reserve), rebuilt as an
+# EXT:form definition per Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; Ombra markup comes from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/Ombra/Form/), the class names below are upstream's
+#     (.form-field--full, .label-eyebrow) so the template CSS styles the form as it is
+#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - fields, labels, options and the kitchen note's placeholder are upstream's own
+identifier: ombraReservation
+label: 'Ombra: request a table'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Request seat'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Your request is with us, {name}. This is a demo site, so nothing was sent or stored; a real counter would confirm it personally within 24 hours.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/Ombra/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: request
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: 'Full name'
+        properties:
+          containerClassAttribute: form-field--full
+          labelClassAttribute: label-eyebrow
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: 'Email'
+        properties:
+          containerClassAttribute: form-field
+          labelClassAttribute: label-eyebrow
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: phone
+        type: Telephone
+        label: 'Phone'
+        properties:
+          containerClassAttribute: form-field
+          labelClassAttribute: label-eyebrow
+          fluidAdditionalAttributes:
+            autocomplete: tel
+            maxlength: 40
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 40
+      -
+        identifier: date
+        type: Date
+        label: 'Date'
+        properties:
+          containerClassAttribute: form-field
+          labelClassAttribute: label-eyebrow
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: guests
+        type: SingleSelect
+        label: 'Guests'
+        defaultValue: '2'
+        properties:
+          containerClassAttribute: form-field
+          labelClassAttribute: label-eyebrow
+          options:
+            '2': '2'
+            '3': '3'
+            '4': '4'
+            '5': '5'
+            '6': '6'
+      -
+        identifier: seating
+        type: SingleSelect
+        label: 'Seating'
+        defaultValue: '19:30'
+        properties:
+          containerClassAttribute: form-field--full
+          labelClassAttribute: label-eyebrow
+          options:
+            '19:30': '19:30'
+            '21:45': '21:45'
+      -
+        identifier: occasion
+        type: SingleSelect
+        label: 'Special occasion'
+        defaultValue: None
+        properties:
+          containerClassAttribute: form-field--full
+          labelClassAttribute: label-eyebrow
+          options:
+            None: None
+            Anniversary: Anniversary
+            Birthday: Birthday
+            Engagement: Engagement
+            'Just because': 'Just because'
+      -
+        identifier: note
+        type: Textarea
+        label: 'A note for the kitchen'
+        properties:
+          containerClassAttribute: form-field--full
+          labelClassAttribute: label-eyebrow
+          rows: 3
+          fluidAdditionalAttributes:
+            placeholder: 'Allergies, dietary needs, anything we should know.'
+            maxlength: 1500
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 1500
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: 'form-field--full form-demo'
+          text: 'Demo form: nothing you enter here is sent or stored.'

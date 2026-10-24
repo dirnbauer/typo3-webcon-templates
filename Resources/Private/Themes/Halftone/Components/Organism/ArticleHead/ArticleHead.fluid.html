@@ -1,0 +1,65 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The head of an article (upstream [desk]/[slug].astro), from the page record itself: kicker
+    (subtitle, else the desk), headline (title, the page's h1), standfirst (description, else the
+    abstract), byline with date and reading time, and the photograph (media) with its caption
+    (reference description) and plate credit (reference title).
+    format "report" sets the head to the width of body and rail, "brief" to the text measure;
+    "essay" puts the headline on the picture (a bottom plate) and the caption under the byline.
+    Title, kicker and standfirst print through f:render.text, so the Visual Editor edits them in place
+    (the "Kicker" and "Standfirst" sections; a desk name standing in for a missing kicker is not).
+</f:comment>
+<f:argument name="article" type="object" />
+<f:argument name="format" type="string" optional="{true}" default="report" />
+<f:argument name="desk" type="string" optional="{true}" default="" />
+<f:variable name="shell"><f:if condition="{format} == 'report'"><f:then>max-w-article</f:then><f:else>max-w-content</f:else></f:if></f:variable>
+<f:variable name="sizes"><f:if condition="{format} == 'report'"><f:then>(min-width: 1024px) 60rem, 100vw</f:then><f:else>(min-width: 768px) 42rem, 100vw</f:else></f:if></f:variable>
+<f:variable name="kicker" value="{f:if(condition: article.subtitle, then: article.subtitle, else: desk)}" />
+<f:variable name="standfirst" value="{f:if(condition: article.description, then: article.description, else: article.abstract)}" />
+<f:variable name="standfirstField" value="{f:if(condition: article.description, then: 'description', else: 'abstract')}" />
+<f:variable name="photo" value="" />
+<f:for each="{article.media}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="photo" value="{file}" /></f:if></f:for>
+<f:if condition="{format} == 'essay'">
+    <f:then>
+        <halftone:organism.plate image="{photo}" focus="{article.layout}" priority="{true}" class="plate--bottom flex min-h-[30rem] items-end px-4 py-8 sm:min-h-[80vh] sm:py-12">
+            <div class="max-w-content mx-auto w-full">
+                <div class="max-w-[32rem]">
+                    <f:render section="Kicker" arguments="{article: article, desk: desk}" />
+                    <h1 class="font-ui text-[clamp(1.75rem,4.6vw,3rem)] leading-[0.95] font-extrabold tracking-[-0.025em] uppercase{f:if(condition: kicker, then: ' mt-3')}">{article -> f:render.text(field: 'title')}</h1>
+                </div>
+            </div>
+        </halftone:organism.plate>
+        <div class="max-w-content mx-auto px-4 pt-8">
+            <div class="max-w-content">
+                <f:if condition="{standfirst}"><p class="mt-5 text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{article -> f:render.text(field: standfirstField)}</p></f:if>
+                <halftone:molecule.byline record="{article}" date="{true}" class="text-muted mt-6 font-mono text-[0.6875rem] uppercase" />
+            </div>
+        </div>
+        <f:if condition="{photo.description}"><p class="max-w-content text-muted mx-auto px-4 pt-6 font-mono text-[0.6875rem]">{photo.description}</p></f:if>
+    </f:then>
+    <f:else>
+        <header class="{shell} mx-auto px-4 pt-10 sm:pt-16">
+            <div class="max-w-content">
+                <f:render section="Kicker" arguments="{article: article, desk: desk}" />
+                <h1 class="font-ui{f:if(condition: kicker, then: ' mt-3')} text-[clamp(2rem,5.2vw,3.25rem)] leading-[0.95] font-extrabold tracking-[-0.03em]">{article -> f:render.text(field: 'title')}</h1>
+            </div>
+        </header>
+        <div class="{shell} mx-auto px-4">
+            <div class="max-w-content">
+                <f:if condition="{standfirst}"><p class="mt-5 text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{article -> f:render.text(field: standfirstField)}</p></f:if>
+                <halftone:molecule.byline record="{article}" date="{true}" class="text-muted mt-6 font-mono text-[0.6875rem] uppercase" />
+            </div>
+        </div>
+        <f:if condition="{photo}">
+            <figure class="{shell} mx-auto mt-8 px-4">
+                <halftone:atom.picture image="{photo}" focus="{article.layout}" priority="{true}" maxWidth="1400" sizes="{sizes}" class="aspect-[3/2] w-full object-cover" />
+                <f:if condition="{photo.description} || {photo.title}">
+                    <figcaption class="text-muted mt-2 font-mono text-[0.6875rem] leading-snug"><f:if condition="{photo.description}"><span>{photo.description} </span></f:if><f:if condition="{photo.title}"><f:if condition="{photo.description}"><f:then><span class="opacity-80">{photo.title}</span></f:then><f:else><span>{photo.title}</span></f:else></f:if></f:if></figcaption>
+                </f:if>
+            </figure>
+        </f:if>
+    </f:else>
+</f:if>
+
+<f:section name="Kicker"><f:if condition="{article.subtitle}"><f:then><span class="kicker">{article -> f:render.text(field: 'subtitle')}</span></f:then><f:else><halftone:atom.kicker text="{desk}" /></f:else></f:if></f:section>
+</html>

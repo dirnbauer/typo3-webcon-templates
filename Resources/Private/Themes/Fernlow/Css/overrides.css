@@ -1,0 +1,429 @@
+/*
+ * Fernlow — hand fixes, appended last and unlayered (contract §9). Upstream's CSS stays as it is
+ * in upstream.generated.css; this file only
+ *   1. adapts it to the TYPO3 markup and the shared runtime (inline styles of upstream's markup
+ *      become classes, the menu dialog, the review slider, EXT:form, the hero without its
+ *      .curtain wrapper),
+ *   2. turns upstream's scripted effects that need no script into CSS (the letter rise, the
+ *      turning badge, the bobbing shapes run without JS; the curtain dimming and the drifting
+ *      shapes are scroll-driven animations where the browser has them and motion is allowed),
+ *   3. styles the parts the one-pager never had: inner-page title bands, text sheets, the closing
+ *      band, the 404 page, credits thumbnails, footer links — built from Fernlow's own tokens,
+ *      type and patterns.
+ */
+
+/* ---------------------------------------------------------------- shell */
+
+/* Upstream's inline sprite carried style="position:absolute" (CSP: no inline styles). */
+.sprite { position: absolute; }
+
+/* TYPO3's content anchor (#c<uid>) inside a section that carries upstream's id (#book …). */
+.tpl-anchor { position: absolute; }
+
+/* Display headings break into even lines, never one orphan word. */
+.h2, .pg-h { text-wrap: balance; }
+
+/* The fixed header pills never cover a control that keyboard focus scrolls to. */
+html { scroll-padding-top: 96px; }
+@media (max-width: 640px) { html { scroll-padding-top: 76px; } }
+
+/* Focus ring. Upstream's berry ring sits 3 px outside the control, on the section colour: on the
+   fern and berry sheets it vanishes, so dark sheets ring in butter. Over the room photo (hero), in
+   the floating header, which crosses every colour, and on the skip link (shown over the photo) the
+   ring is two-tone (ink inside, paper outside), so one of the two always stands out. */
+.help, .voices, .sheet.t-fern, .sheet.t-berry { --focus: var(--butter); }
+:focus-visible { outline-color: var(--focus, var(--berry)); }
+:is(.hero, .top) :focus-visible, .skip:focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 3px var(--ink); }
+
+/* The hand-drawn underline. Upstream draws it with stroke-dasharray 1 on pathLength 1, but with
+   its non-scaling stroke Chrome measures the dash in viewBox units (300), so an underline wider
+   than 300 px stopped short. The line is now whole and is uncovered from left to right instead,
+   with upstream's timing, whatever its width. */
+.squiggle path { stroke-dasharray: none; }
+.tpl-js [data-tpl-reveal-state] .squiggle { clip-path: inset(-80% 100% -80% -3%); transition: clip-path 1.1s var(--ease) .35s; }
+.tpl-js [data-tpl-reveal-state="in"] .squiggle { clip-path: inset(-80% -3% -80% -3%); }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-js [data-tpl-reveal-state] .squiggle { clip-path: none; }
+}
+
+/* The hero is not wrapped in upstream's .curtain any more (it is one content element, the
+   practice another): it stays sticky inside main, so the first sheet still slides over it. At
+   rest the sheet starts below it, as upstream (no overlap, the rounded corners show on scroll). */
+
+/* Header: the current page keeps the hover pill; on the booking page itself the berry button is
+   drawn quiet (cream, berry text) and marked aria-current. */
+.nav a[aria-current="page"] { background: var(--paper); }
+/* The button's label: two translatable units, the full one and the short one upstream shows on
+   phones (it hid the word "intro"); only one is displayed at a time, so the accessible name is
+   the visible one. */
+.top .cta .short { display: none; }
+@media (max-width: 640px) {
+  .top .cta .long { display: none; }
+  .top .cta .short { display: inline; }
+}
+.top .cta.here { background: var(--card); color: var(--berry-ink); border-color: var(--berry); }
+.top .cta.here:hover { background: var(--berry); color: #fff; }
+
+/* A second, quiet button beside a berry one on paper (inner-page bands, multi-step forms). */
+.btn.quiet { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn.quiet:hover { background: var(--ink); color: var(--paper); }
+
+/* Tones (frame_class): a section's own colour is its default; editors may switch it to sun, fern
+   or berry (page.tsconfig offers the three wherever an axe contrast run over every section of
+   every page passed with the remap below, i.e. everywhere but the services list). A tone
+   remaps the tokens the skins read: on sun the grey and berry inks become ink (berry and fern
+   text miss AA on orange); on fern and berry, ink and the berry ink (roles, links) become paper,
+   the large accents butter and mint, and the light surfaces inside (cards, notes, the form, tape
+   notes, pills) keep upstream's inks. The services list is fern by design and offers no tone. */
+.sheet.t-sun { background: var(--sun); color: var(--ink); --dot: var(--ink); --sq: var(--ink); --ink-2: var(--ink); --berry-ink: var(--ink); --line: rgba(43, 24, 48, .3); }
+.sheet.t-fern { background: var(--fern); color: var(--paper); --dot: var(--butter); --sq: var(--butter); --accent-2: var(--mint); }
+.sheet.t-berry { background: var(--berry); color: #fff; --dot: var(--butter); --sq: var(--butter); --accent-2: var(--blush); }
+.sheet:is(.t-fern, .t-berry) { --ink: var(--paper); --ink-2: var(--paper); --berry-ink: var(--paper); --line: rgba(255, 244, 230, .4); }
+.sheet:is(.t-fern, .t-berry) :is(.card, .note, .form, .pic-note, .pick, .arrows) { --ink: #2B1830; --ink-2: #5E4963; --berry-ink: #B81E52; --line: rgba(43, 24, 48, .16); }
+:where(.sheet.t-fern, .sheet.t-berry) :where(.note, .form) { color: var(--ink); }
+.sheet.t-sun :is(.facts li:nth-child(1) strong, .facts li:nth-child(3) strong, .txt-copy li strong) { color: var(--ink); }
+.sheet:is(.t-fern, .t-berry) .facts li:nth-child(1) strong, .sheet:is(.t-fern, .t-berry) .txt-copy li:nth-child(4n+1) strong { color: var(--butter); }
+.sheet:is(.t-fern, .t-berry) .facts li:nth-child(3) strong, .sheet:is(.t-fern, .t-berry) .txt-copy li:nth-child(4n+3) strong { color: var(--accent-2); }
+.sheet:is(.t-fern, .t-berry) .btn.quiet:hover { background: var(--paper); color: var(--ink-on, #2B1830); }
+
+/* Menu (phones and tablets): upstream drops the nav pill below the header and turns the round
+   button into a cross. Here that open bar lives in a modal <dialog> (JS module "menu"), which
+   sits in the top layer above the page header: upstream's own .top.open rules draw it. */
+dialog.fl-menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; color: var(--ink); }
+dialog.fl-menu:not([open]) { display: none; }
+dialog.fl-menu::backdrop { background: rgba(43, 24, 48, .22); }
+.fl-menu .menu { display: block; }
+.fl-menu .nav a[aria-current="page"] { background: var(--paper); }
+@starting-style {
+  .fl-menu[open] .nav { opacity: 0; transform: translateY(-10px); }
+  .fl-menu[open] .menu span { transform: none; opacity: 1; }
+}
+
+/* Footer: upstream's decoration carried inline positions and colours. */
+.foot-art .fa-sun { left: 62%; top: 22px; width: clamp(80px, 9vw, 130px); }
+.foot-art .fa-fern { left: 4%; top: 8px; width: clamp(64px, 6vw, 96px); color: #CDEDE5; }
+.foot-art .fa-fern2 { left: 9%; top: 40px; width: clamp(44px, 4vw, 66px); color: #FFD84D; transform: rotate(14deg); }
+.foot-art .fa-blob { right: 5%; top: 46px; width: clamp(110px, 11vw, 170px); }
+.foot-art .fa-leaf { left: 40%; top: 70px; width: clamp(34px, 3.4vw, 52px); transform: rotate(-24deg); }
+.foot-grid > div > p a { color: inherit; }
+/* Bottom row: copyright and note, then the site's pages and the operator's legal pages, quiet,
+   with one gap between all links. Wide screens: one balanced row as upstream (copyright left,
+   links right); below that the copyright on top and the links in one row (desktop), a grid of
+   four columns (tablets: the site's pages in three, the legal pair in the fourth) or two
+   (phones: the legal pair on its own row) — never a link alone on a ragged line. */
+.foot-links, .foot-links nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+.foot-links a { text-underline-offset: 3px; text-decoration-color: rgba(43, 24, 48, .3); }
+.foot-links a:hover, .foot-links a[aria-current="page"] { text-decoration-color: currentColor; }
+.foot-links a[aria-current="page"] { color: var(--berry-ink); }
+.foot-bottom > p { max-width: 62ch; text-wrap: balance; }
+@media (min-width: 1320px) {
+  .foot-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 40px; }
+  .foot-links { justify-content: flex-end; }
+}
+@media (max-width: 1319px) {
+  .foot-bottom { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 960px) {
+  .foot-links { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 40px; }
+  .foot-links nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 10px 32px; }
+  .foot-links nav + nav { grid-template-columns: max-content; }
+}
+@media (max-width: 640px) {
+  .foot-links { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .foot-links nav, .foot-links nav + nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+}
+
+/* ------------------------------------------------------- hero (wordmark) */
+
+/* The wordmark fills the width as upstream's fit script made it, with container units: the
+   ratio is the measured width of "fernlow." (Bricolage Grotesque 800, -.02em: 3.64 em) fitted to
+   99.5 % as upstream's script did (27.45cqi); other lengths (len-n, set by Molecule/Wordmark)
+   scale with the number of letters. Like upstream's script, only the word is sized: the h1 keeps
+   upstream's 30vw/.8 line box, which sets the calm gap between the buttons and the wordmark. */
+.hero-in { container-type: inline-size; }
+.giant .word { font-size: 27.45cqi; }
+.giant .word:is(.len-1, .len-2, .len-3) { font-size: 62cqi; }
+.giant .word.len-4 { font-size: 54.9cqi; }
+.giant .word.len-5 { font-size: 43.9cqi; }
+.giant .word.len-6 { font-size: 36.6cqi; }
+.giant .word.len-7 { font-size: 31.4cqi; }
+.giant .word.len-9 { font-size: 24.4cqi; }
+.giant .word.len-10 { font-size: 22cqi; }
+.giant .word.len-11 { font-size: 20cqi; }
+.giant .word:is(.len-12, .len-13, .len-14, .len-15, .len-16) { font-size: 17.5cqi; }
+/* The letters rise one after the other (upstream style="--i:n"); pure CSS, so it needs no script. */
+.word > span { --i: 0; }
+.word > span:nth-child(2) { --i: 1; }
+.word > span:nth-child(3) { --i: 2; }
+.word > span:nth-child(4) { --i: 3; }
+.word > span:nth-child(5) { --i: 4; }
+.word > span:nth-child(6) { --i: 5; }
+.word > span:nth-child(7) { --i: 6; }
+.word > span:nth-child(8) { --i: 7; }
+.word > span:nth-child(9) { --i: 8; }
+.word > span:nth-child(10) { --i: 9; }
+.word > span:nth-child(n+11) { --i: 10; }
+.word > span { animation: rise 1.15s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + .25s); }
+.hero-media img { animation: settle 2.4s var(--ease) both; }
+/* The badge's text ring turns three times (66 s) and pauses while pointed at or focused; the
+   shapes bob for a while and come to rest (WCAG 2.2.2: no endless motion beside the text). */
+.badge .ring, .tpl-js .badge .ring { animation: spin 22s linear 3; }
+.badge:is(:hover, :focus-visible) .ring { animation-play-state: paused; }
+.shape > svg, .tpl-js .shape > svg { animation: bob var(--dur, 7s) ease-in-out 4 alternate; }
+
+/* ------------------------------------------------------- floating shapes */
+
+/* Upstream positioned and coloured each shape inline; --speed is its old data-speed. */
+.shape.s-sun { fill: var(--sun); aspect-ratio: 1; }
+.shape.s-fern { color: var(--fern); aspect-ratio: 110 / 200; }
+.shape.s-blob { fill: var(--blush); aspect-ratio: 160 / 120; }
+.shape.s-leaf { fill: var(--berry); aspect-ratio: 80 / 120; }
+.about .s-sun { right: 4%; top: 70px; width: clamp(70px, 9vw, 130px); --speed: -.12; --dur: 8s; }
+.about .s-fern { left: -30px; top: 44%; width: clamp(80px, 9vw, 140px); --speed: .16; --dur: 6s; }
+.about .s-blob { right: -40px; bottom: 16%; width: clamp(120px, 13vw, 200px); --speed: .08; --dur: 9s; }
+.team .s-leaf { right: 6%; top: 60px; width: clamp(60px, 7vw, 100px); --speed: -.1; --dur: 7s; }
+/* Phones: upstream's leaf sits on the team statement's first line (it moves only the practice's
+   sun out of the way); park it beside the label like that sun. */
+@media (max-width: 640px) {
+  .team .s-leaf { top: 52px; right: 16px; width: 30px; }
+  .team .g4 > .label { padding-right: 56px; }
+  /* Under a page band the sheet starts with less padding: the leaf follows the label up. */
+  .pg + .team .s-leaf { top: 14px; }
+}
+.pg .s-sun, .err .s-sun { right: 5%; top: clamp(96px, 9vw, 128px); width: clamp(58px, 6.4vw, 96px); --speed: -.1; --dur: 8s; }
+.pg--media .s-sun, .pg--art .s-sun { right: auto; left: 52%; }
+
+/* ----------------------------------------------------- sections (static) */
+
+/* The practice: reveal delays upstream wrote inline (style="--d:.1s"). */
+.about-media .nook { --d: .1s; }
+.about-media .about-text { --d: .2s; }
+.facts li:nth-child(2) { --d: .08s; }
+.facts li:nth-child(3) { --d: .16s; }
+.facts li:nth-child(4) { --d: .24s; }
+.person:nth-child(2) { --d: .08s; }
+.person:nth-child(3) { --d: .16s; }
+.person:nth-child(4) { --d: .24s; }
+.note:nth-child(2) { --d: .1s; }
+.note:nth-child(3) { --d: .2s; }
+.about-text p { margin: 0; }
+
+/* What we help with: the photos cross-fade when the row changes (Fernlow/pick). Upstream's row
+   numbers and session lengths (paper at 75 % on fern, 3.9:1) and the butter number of the
+   active row (4.4:1) miss AA for their 15 px: a little more paper, a lighter butter. */
+.row .num, .row .meta { color: rgba(255, 244, 230, .9); }
+.row.on .num { color: #FFE58F; }
+.help-pic img { transition: opacity .6s ease; }
+.row { cursor: default; }
+
+/* How it works: upstream's inline style on the label and the heading. */
+.how-head .label { --dot: var(--fern); }
+.how-head .h2 { margin-top: 18px; }
+/* Upstream hides the lead while the step cards are pinned on phones and tablets (display: none);
+   it stays in the accessibility tree, visually hidden, so the content does not depend on motion. */
+@media (max-width: 960px) {
+  .how.stacked .how-head > p:not(.label) { display: block; position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+}
+.card .card-ph { margin-bottom: 22px; aspect-ratio: 16 / 10; border-radius: 16px; }
+
+/* Team page: a therapist's credentials under the bio, quiet, behind a hairline. */
+.person p.cred { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+/* Fees: the ruled lines under the notes are spans (one per | of the note field), drawn like
+   upstream's .fee-foot p. */
+.fee-foot .fee-line { display: block; border-top: 2px solid var(--ink); padding-top: 14px; max-width: 46ch; }
+.sheet.t-fern .fee-foot .fee-line, .sheet.t-berry .fee-foot .fee-line { border-top-color: currentColor; }
+/* Fees: a short text on a note, if an editor adds one. */
+.note .note-text { margin-top: 14px; font-size: 16px; }
+
+/* Reviews: the arrows and the counter appear with the slider module; the prev arrow is the
+   mirrored arrow (upstream style="transform:scaleX(-1)"). */
+.arrows [hidden] { display: none; }
+.arrows [data-tpl-slider-prev] svg { transform: scaleX(-1); }
+/* At the first or last review the arrow that leads nowhere stays upstream's white circle, with a
+   muted arrow (disabled, so screen readers skip it). */
+.arrows button:disabled { cursor: default; color: rgba(184, 30, 82, .38); }
+.arrows button:disabled:hover { transform: none; background: var(--card); color: rgba(184, 30, 82, .38); }
+.quotes:focus-visible { outline-color: var(--butter); }
+/* The context after a reviewer's name: upstream's 90 % white on berry is 4.3:1; full white, still
+   set apart by its regular weight. */
+.q figcaption span { opacity: 1; }
+
+/* FAQ: an optional button under the list. */
+.faq-act { grid-column: 2 / span 3; margin-top: 32px; }
+@media (max-width: 960px) { .faq-act { grid-column: 1; } }
+
+/* --------------------------------------------------- booking + EXT:form */
+
+/* Extbase wraps the form's hidden state fields in a div; the topic fieldset has a class now. */
+.form > div:has(> input[type="hidden"]) { display: none; }
+.form { display: grid; }
+.form > * { min-width: 0; }
+/* The demo note sits where upstream's credit line sat: after the send row. */
+.form > .send { order: 1; }
+.form > .credit { order: 2; }
+.form .status.err { margin-top: 4px; font-size: 14.5px; }
+.form .is-invalid :is(input, select, textarea) { border-bottom-color: var(--berry); }
+.form .topics.is-invalid legend, .form .chips.is-invalid legend { color: var(--berry-ink); }
+.thanks .again { display: inline-flex; align-items: center; margin-top: 26px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--ink); font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s; }
+.thanks .again:hover { background: var(--ink); color: var(--paper); }
+.book-copy { margin-top: 18px; max-width: 46ch; font-size: 17px; }
+.book-copy > * + * { margin-top: .8em; }
+/* The booking page's h1 is the same "Let's find a time to talk." */
+.book h1.h2 { margin-top: 22px; }
+
+/* Closing band (a booking section without the form): the intro on the left, the way to reach us,
+   the button and the garden drawing where the envelope would be — a full band, never a gap. */
+.book--close { padding-bottom: calc(clamp(72px, 8vw, 120px) + var(--sheet)); }
+.book--close .book-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; }
+.book--close .h2 { font-size: clamp(42px, 5.6vw, 88px); }
+@media (max-width: 960px) { .book--close .book-grid { grid-template-columns: 1fr; } }
+.book-close { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(24px, 4vw, 64px); align-items: end; }
+.book-close > :not(.book-art) { grid-column: 1; }
+.book-close .book-lead { font-size: 19px; max-width: 40ch; }
+.book-close .reach { margin-top: 22px; }
+.book-close .book-act { margin-top: 30px; }
+.book-close .book-art { grid-column: 2; grid-row: 1 / span 4; align-self: center; width: clamp(150px, 17vw, 250px); margin: 0; }
+@media (max-width: 960px) {
+  .book-close .book-art { display: block; width: 120px; grid-row: 1; align-self: start; }
+}
+@media (max-width: 640px) {
+  .book-close { grid-template-columns: 1fr; }
+  .book-close .book-art { grid-column: 1; grid-row: auto; margin-top: 28px; }
+}
+/* An editor's own Form element (CoreContent Generic) in the booking style. */
+.book--form .book-intro .h2 { margin-top: 0; }
+
+/* -------------------------------------------------- inner-page bands */
+
+/* Title band of the inner pages (Organism/PageHead) from Fernlow's parts: the dotted label, a
+   headline as heavy as "How it works", the lead in the statement face, the berry button, a photo
+   in the arched door frame with a butter tape caption (or a flat drawing), and a figures row. */
+.pg { padding: clamp(124px, 12vw, 178px) 0 calc(clamp(72px, 8vw, 120px) + var(--sheet)); }
+.pg-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 96px); align-items: end; padding: 0 var(--pad); }
+.pg-h { margin-top: 22px; font: 750 clamp(46px, 7.2vw, 116px)/.94 var(--display); letter-spacing: -.04em; }
+.pg-lead { margin-top: clamp(22px, 2.4vw, 34px); font: 500 clamp(20px, 1.9vw, 28px)/1.22 var(--display); letter-spacing: -.015em; max-width: 34ch; color: var(--ink-2); text-wrap: pretty; }
+.pg .hero-btns { margin-top: clamp(26px, 3vw, 40px); }
+.pg-arch { justify-self: end; width: min(100%, 420px); aspect-ratio: 4 / 5; border-radius: 999px 999px 24px 24px; background: #CFE6DF; }
+.pg-arch .pic-note { margin: 0; }
+.pg-art { justify-self: end; width: min(100%, 400px); margin-bottom: 12px; padding: 30px 26px; }
+.pg-art.card svg { margin: 0; }
+.pg-facts { margin-top: clamp(64px, 8vw, 116px); }
+/* Three or two figures share the row on wider screens; phones keep two columns (below). */
+@media (min-width: 641px) {
+  .pg-facts:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pg-facts:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .pg-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 28px; align-items: center; }
+  .pg-art { padding: 22px 20px; }
+}
+@media (max-width: 640px) {
+  .pg-grid { grid-template-columns: 1fr; align-items: start; }
+  .pg-arch { justify-self: start; width: min(78%, 340px); }
+  .pg-art { justify-self: start; width: min(78%, 300px); }
+}
+/* Phones: two or four figures keep upstream's two columns; one or three stack in one column, so no
+   figure is squeezed or left alone on a row. */
+@media (max-width: 640px) {
+  .pg-facts:is(:has(> li:nth-child(3):last-child), :has(> li:only-child)) { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
+}
+
+/* Core text elements on inner pages (CoreContent): a paper sheet with the label and statement of
+   the one-pager's sections; the text under the statement. A list of "<strong>Title</strong>text"
+   items becomes ruled notes in two columns, like the practice's figures. */
+.txt { padding: clamp(84px, 9vw, 140px) 0 calc(clamp(84px, 9vw, 140px) + var(--sheet)); }
+.txt-body, .txt-media { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding: 0 var(--pad); margin-top: clamp(44px, 5vw, 80px); align-items: start; }
+/* A text sheet without a header starts with its content (the credits list under its band). */
+.txt > .txt-body:first-child, .txt > .txt-media:first-child { margin-top: 0; }
+.txt-copy { grid-column: 2 / span 3; font-size: 17px; color: var(--ink-2); max-width: 62ch; }
+.txt-copy > * + * { margin-top: 1em; }
+.txt-copy strong { color: var(--ink); }
+.txt-copy a { color: var(--berry-ink); font-weight: 600; text-underline-offset: 3px; }
+.txt-copy:has(> ul) { max-width: none; }
+.txt-copy ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) var(--gap); }
+.txt-copy li { border-top: 2px solid var(--ink); padding-top: 16px; font-size: 16px; line-height: 1.55; }
+.txt-copy li strong { display: block; margin-bottom: 8px; font: 700 clamp(21px, 1.8vw, 26px)/1.12 var(--display); letter-spacing: -.02em; }
+.txt-copy li:nth-child(4n+1) strong { color: var(--berry-ink); }
+.txt-copy li:nth-child(4n+3) strong { color: var(--fern); }
+.txt-figures { grid-column: 1; grid-row: 1; position: sticky; top: 96px; }
+.txt-media .txt-copy { grid-row: 1; }
+.txt-media--right .txt-figures { grid-column: 4; }
+.txt-media--right .txt-copy { grid-column: 1 / span 3; }
+.txt-arch { aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; background: #CFE6DF; }
+.txt-arch + .txt-arch { margin-top: var(--gap); }
+.txt-arch .pic-note { margin: 0; }
+.txt-caption { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.txt-gallery { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--gap); padding: 0 var(--pad); margin-top: clamp(44px, 5vw, 80px); }
+.txt-gallery .ph { aspect-ratio: 4 / 3; }
+/* Credits: the shared credit once, then every photo as a small captioned thumbnail. */
+.txt-copy--plain { grid-column: 2 / span 3; }
+.txt-thumbs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 32px var(--gap); margin-top: clamp(28px, 3vw, 48px); padding-top: 28px; border-top: 2px solid var(--ink); }
+.txt-thumbs .ph { aspect-ratio: 4 / 5; border-radius: 999px 999px 18px 18px; }
+.txt-thumbs li:nth-child(4n+2) .ph { background: var(--blush); }
+.txt-thumbs li:nth-child(4n+3) .ph { background: var(--mint); }
+.txt-thumbs li:nth-child(4n) .ph { background: #FFE58F; }
+@media (max-width: 960px) {
+  .txt-body { grid-template-columns: 1fr; }
+  .txt-copy, .txt-copy--plain { grid-column: 1; }
+  .txt-media { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .txt-media .txt-figures, .txt-media--right .txt-figures { grid-column: 1; grid-row: 1; }
+  .txt-media .txt-copy, .txt-media--right .txt-copy { grid-column: 2; grid-row: 1; }
+  .txt-media .txt-copy ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .txt-media { grid-template-columns: 1fr; }
+  .txt-media .txt-copy, .txt-media--right .txt-copy { grid-column: 1; grid-row: auto; }
+  .txt-media .txt-figures, .txt-media--right .txt-figures { grid-column: 1; grid-row: auto; position: relative; top: 0; width: min(72%, 320px); }
+  .txt-copy ul { grid-template-columns: 1fr; }
+  .txt-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+}
+
+/* Same-tone seams. Paper sheets in a row (inner pages: band, team, text, questions) would stack
+   both paddings into one empty band. Keep one gap and let the next sheet's rounded edge show with
+   a soft shadow, as if the paper slid over; a title band and the section it introduces stay one
+   unit (no edge), as do two text sheets. */
+:is(.about, .team, .faq, .txt, .pg):not(.t-sun, .t-fern, .t-berry):has(+ :is(.about, .team, .faq, .txt):not(.t-sun, .t-fern, .t-berry)) { padding-bottom: calc(clamp(56px, 6vw, 96px) + var(--sheet)); }
+:is(.about, .team, .faq, .txt):not(.t-sun, .t-fern, .t-berry) + :is(.about, .team, .faq, .txt):not(.t-sun, .t-fern, .t-berry) { padding-top: clamp(56px, 6vw, 96px); box-shadow: 0 -26px 46px -38px rgba(43, 24, 48, .5); }
+.pg:not(.t-sun, .t-fern, .t-berry) + :is(.about, .team, .faq, .txt):not(.t-sun, .t-fern, .t-berry) { padding-top: clamp(24px, 3vw, 48px); }
+.txt:not(.t-sun, .t-fern, .t-berry) + .txt:not(.t-sun, .t-fern, .t-berry) { box-shadow: none; padding-top: clamp(24px, 3vw, 40px); }
+
+/* 404: the oversized numeral in the wordmark's face with a berry 4, the garden drawing, and the
+   way back; the core text inside is not a sheet of its own. */
+.err { padding: clamp(124px, 12vw, 178px) 0 calc(clamp(96px, 10vw, 150px) + var(--sheet)); }
+.err-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding: 0 var(--pad); }
+.err-code { font: 800 clamp(140px, 22vw, 340px)/.8 var(--display); letter-spacing: -.05em; color: var(--ink); }
+.err-code::first-letter { color: var(--berry); }
+.err-art { width: min(260px, 60%); margin-top: 28px; }
+.err .sheet { margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; overflow: visible; }
+.err .txt-body { display: block; padding: 0; margin-top: 24px; }
+.err .txt-copy { font-size: 18px; max-width: 40ch; }
+.err .pg-h { margin-top: 0; font-size: clamp(42px, 5.4vw, 84px); }
+@media (max-width: 960px) {
+  .err-grid { grid-template-columns: 1fr; align-items: start; }
+  .err-art { display: none; }
+}
+
+/* ---------------------------------------------------------------- motion */
+
+/* Upstream drives these from its scroll script; here they are CSS scroll-driven animations where
+   the browser has them and motion is allowed (the step cards are the JS module Fernlow/stack).
+   Everywhere else the static state stands: the hero photo does not drift, the shapes float in
+   place. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The curtain: while the first sheet slides over the hero, the photo drifts down a little,
+       grows and dims (upstream --p from 0 to 1 over one viewport). */
+    html:not(.tpl-edit) .hero-media { animation: fernlow-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    html:not(.tpl-edit) .hero-dim { animation: fernlow-dim linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 641px) {
+    /* The flat shapes drift at their own speed while they cross the screen (upstream data-speed). */
+    html:not(.tpl-edit) .shape { animation: fernlow-float linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes fernlow-drift { from { transform: none; } to { transform: translateY(8%) scale(1.06); } }
+@keyframes fernlow-dim { from { opacity: 0; } to { opacity: .55; } }
+@keyframes fernlow-float { from { translate: 0 calc((50vh + 50%) * var(--speed, 0)); } to { translate: 0 calc((-50vh - 50%) * var(--speed, 0)); } }

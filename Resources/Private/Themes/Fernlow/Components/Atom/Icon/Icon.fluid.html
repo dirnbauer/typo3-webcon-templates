@@ -1,0 +1,10 @@
+<f:comment>
+    One symbol of Fernlow's inline sprite (Templates/Partials/Sprite, printed once per page by the
+    layout, as upstream does): koru (logo), arrow (buttons), heart, sun, fern, leaf, blob.
+    Decorative (aria-hidden): the link or button next to it carries the text. size sets width and
+    height (upstream's 18 / 20 px arrows); class is escaped.
+</f:comment>
+<f:argument name="name" type="string" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="size" type="int" optional="{true}" default="0" />
+<svg{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"') -> f:format.raw()}{f:if(condition: size, then: ' width="{size}" height="{size}"') -> f:format.raw()} aria-hidden="true" focusable="false"><use href="#i-{name}"/></svg>

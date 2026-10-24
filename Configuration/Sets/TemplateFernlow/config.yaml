@@ -1,0 +1,24 @@
+# "Template: Fernlow" — the therapy practice one-pager (formgong/fernlow-template v1.0.0, MIT),
+# rebuilt on the shared archetypes (Architecture.md §2, §5, §11). Paths, menus, robots and core
+# content rendering come from the base set; this set names the theme, its brand defaults,
+# its form markup, its backend layouts and the content elements editors may use here.
+# The EXT:form folder Resources/Private/Forms/Fernlow/ is registered by the EXT:form set
+# Configuration/Form/TemplateFernlow/config.yaml (auto-discovered, not a site set).
+name: webconsulting/webcon-templates-fernlow
+label: 'Template: Fernlow'
+dependencies:
+  - webconsulting/webcon-templates
+  # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
+  # nine archetypes Fernlow skins, plus the child records. Listing them hides every other Content
+  # Block (Desiderio, Astryx …) from this site's wizard and record forms.
+  - webcon-templates/hero
+  - webcon-templates/statement
+  - webcon-templates/itemlist
+  - webcon-templates/cards
+  - webcon-templates/team
+  - webcon-templates/pricing
+  - webcon-templates/testimonials
+  - webcon-templates/faq
+  - webcon-templates/contact
+  - webcon-templates/item
+  - webcon-templates/fact

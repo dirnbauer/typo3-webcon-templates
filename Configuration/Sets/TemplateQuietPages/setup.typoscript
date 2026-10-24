@@ -1,0 +1,151 @@
+# ---------------------------------------------------------------------------
+# Template: Quiet Pages — TypoScript on top of the base set (webconsulting/webcon-templates).
+#
+# The base set derives every path from webconTemplates.theme.name (settings.yaml); the keys
+# below repeat those values for the parts Quiet Pages ships, so the theme reads on its own:
+#   PAGEVIEW paths.10                     Resources/Private/Themes/QuietPages/Templates/
+#   lib.contentElement .30                Resources/Private/Themes/QuietPages/CoreContent/
+#   tt_content.webcon_templates_<x> .30   Resources/Private/Themes/QuietPages/ContentElements/<x>/
+# Body tag (data-tpl-template, data-tpl-modules) and robots come from the base set.
+#
+# A journal needs to know its own essays everywhere: a card shows the essay's section, its
+# contributor's portrait and the reading time, a section or contributor page counts and lists
+# its essays, an essay links its neighbours. Three menus of the block's fixed pages provide that
+# (each entry with its page record: title, abstract, media, author, lastUpdated, categories):
+#   articles      the essays below Writing (7083), newest first (page order)
+#   sections      the section pages below Sections (7084)
+#   contributors  the contributor pages below Contributors (7085)
+# They are available to the page templates and to the "posts" skins.
+# ---------------------------------------------------------------------------
+
+page.10.paths.10 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/Templates/
+
+lib.contentElement {
+  templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/CoreContent/Templates/
+  partialRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/CoreContent/Partials/
+  layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/CoreContent/Layouts/
+  # Core elements inside an essay render as plain prose (headings feed "On this page"); elsewhere
+  # they get the journal's page rhythm. The backend layout in use tells them which.
+  variables.pageLayout = TEXT
+  variables.pageLayout.data = pagelayout
+}
+
+tt_content.webcon_templates_hero.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/ContentElements/hero/
+tt_content.webcon_templates_posts.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/ContentElements/posts/
+tt_content.webcon_templates_cta.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/ContentElements/cta/
+tt_content.webcon_templates_split.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/ContentElements/split/
+tt_content.webcon_templates_itemlist.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/ContentElements/itemlist/
+tt_content.webcon_templates_contact.templateRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/QuietPages/ContentElements/contact/
+
+lib.quietpages.menus {
+  articles = menu
+  articles {
+    special = directory
+    special.value = 7083
+    includeNotInMenu = 1
+    titleField = nav_title // title
+    as = articles
+    dataProcessing.10 = record-transformation
+    dataProcessing.10.table = pages
+  }
+  sections < .articles
+  sections {
+    special.value = 7084
+    as = sections
+  }
+  contributors < .articles
+  contributors {
+    special.value = 7085
+    as = contributors
+  }
+  # The page an element sits on (a section or contributor page lists its own essays).
+  here = menu
+  here {
+    special = list
+    special.value.field = pid
+    includeNotInMenu = 1
+    as = here
+    dataProcessing.10 = record-transformation
+    dataProcessing.10.table = pages
+  }
+}
+
+page.10.dataProcessing {
+  7081 < lib.quietpages.menus.articles
+  7082 < lib.quietpages.menus.sections
+  7083 < lib.quietpages.menus.contributors
+  # The current page as a record (media, categories, author …) for the essay and collection templates
+  # ({currentPage.0.record}; PAGEVIEW's own data is not a complete page row).
+  7084 = menu
+  7084 {
+    special = list
+    special.value.data = page:uid
+    includeNotInMenu = 1
+    as = currentPage
+    dataProcessing.10 = record-transformation
+    dataProcessing.10.table = pages
+  }
+}
+
+tt_content.webcon_templates_posts.dataProcessing {
+  7081 < lib.quietpages.menus.articles
+  7082 < lib.quietpages.menus.sections
+  7083 < lib.quietpages.menus.contributors
+  7084 < lib.quietpages.menus.here
+  # The archive's tag filter: every category of the data folder (7082) in their order; the skin
+  # keeps those that are neither a section nor a parent and counts their essays.
+  7085 = database-query
+  7085 {
+    if.value = 184
+    if.equals.field = layout
+    table = sys_category
+    pidInList = 7082
+    orderBy = sorting
+    as = categories
+  }
+}
+
+# The page title band on the page that holds the essays (Writing) adds "8 pieces so far.".
+tt_content.webcon_templates_hero.dataProcessing.7081 < lib.quietpages.menus.articles
+
+# Reading time: the text of a page's main column (colPos 0) as plain words, for "2 min read" on
+# cards and essays (Components/Atom/ReadingTime counts them at 220 words a minute). Called with
+# the page record as data (f:cObject data="{page}").
+lib.quietpagesText = CONTENT
+lib.quietpagesText {
+  table = tt_content
+  select {
+    pidInList.field = uid
+    where = {#colPos} = 0
+    orderBy = sorting
+  }
+  renderObj = COA
+  renderObj {
+    10 = TEXT
+    10.field = header
+    10.noTrimWrap = | | |
+    20 = TEXT
+    20.field = bodytext
+    20.stripHtml = 1
+    20.noTrimWrap = | | |
+    stdWrap.replacement.10 {
+      search.char = 10
+      replace.char = 32
+    }
+  }
+}
+
+# The footer lists the site's pages including Contact and Image credits (hidden from the header),
+# and the breadcrumb names them too.
+page.10.dataProcessing.20.includeNotInMenu = 1
+page.10.dataProcessing.40.includeNotInMenu = 1
+
+# Favicon: upstream's mark (a white Q on the accent blue), inline as upstream ships it (no file),
+# plus upstream's light/dark browser chrome colours.
+page.headerData.7080 = TEXT
+page.headerData.7080.value (
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a6380'/%3E%3Cpath fill='%23fff' d='M31.8 13.2c10.8 0 18.6 7.8 18.6 18.6 0 5.2-1.8 9.8-5.1 13.2l5.6 5.7-5.4 5.1-5.7-5.9a20.7 20.7 0 0 1-8 1.5c-10.8 0-18.5-7.8-18.5-18.6s7.7-19.6 18.5-19.6Zm0 8.2c-5.7 0-9.6 4.3-9.6 10.4s3.9 11.4 9.6 11.4c.7 0 1.4-.1 2.1-.2l-4.8-4.9 5.4-5.1 4.9 5c1.3-1.8 2.1-4 2.1-6.2 0-6.1-4-10.4-9.7-10.4Z'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfdfe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07141d" media="(prefers-color-scheme: dark)">
+)

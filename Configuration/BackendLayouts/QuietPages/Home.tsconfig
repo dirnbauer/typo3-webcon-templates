@@ -1,0 +1,24 @@
+# Backend layout WebconQuietPagesHome (Architecture.md §11): the front page: the opening over the mist, the lead essay, latest writing and the section tiles.
+# Rendered by Resources/Private/Themes/QuietPages/Templates/Pages/WebconQuietPagesHome.fluid.html; imported
+# only by the "Template: Quiet Pages" set (Configuration/Sets/TemplateQuietPages/page.tsconfig).
+# Column "closing" (colPos 1) slides: the subscribe box placed there on the front page shows on
+# every page below it until a page puts its own element into the column.
+mod.web_layout.BackendLayouts.WebconQuietPagesHome {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:backendLayout.home
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 2
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+    rows.2.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:backendLayout.closing
+      colPos = 1
+      identifier = closing
+      slideMode = slide
+    }
+  }
+}

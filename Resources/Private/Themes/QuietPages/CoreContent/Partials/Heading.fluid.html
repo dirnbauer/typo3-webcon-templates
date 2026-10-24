@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Heading of a core element. In an essay it is a plain h2/h3 of the prose carrying the element's
+    anchor (id c<uid>, the "On this page" target); elsewhere the journal's serif section heading
+    (an h1 in the page-header size). header_layout 0 means h2, 100 hides it; markers (*accent*, |)
+    render through tpl:format.
+</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <f:variable name="level" value="{f:if(condition: '{record.header_layout} == 0', then: 2, else: record.header_layout)}" />
+    <f:variable name="headingClass" value="serif text-section font-normal" />
+    <f:if condition="{level} == 1"><f:variable name="headingClass" value="serif rise rise-1 mt-5 max-w-4xl text-headline font-normal" /></f:if>
+    <f:variable name="headingId" value="c{record.uid}-h" />
+    <f:if condition="{essay}"><f:variable name="headingClass" value="" /><f:variable name="headingId" value="c{record.uid}" /></f:if>
+    <quietpages:atom.heading level="{level}" id="{headingId}" class="{headingClass}"><f:editMode><f:then>{record -> f:render.text(field: 'header')}</f:then><f:else>{record.header -> tpl:format.accent(class: 'italic') -> tpl:format.lines()}</f:else></f:editMode></quietpages:atom.heading>
+</f:if>
+</html>

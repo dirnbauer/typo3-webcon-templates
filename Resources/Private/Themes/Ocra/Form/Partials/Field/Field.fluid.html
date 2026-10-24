@@ -1,0 +1,53 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Field frame of Ocra's forms (core Partials/Field/Field with upstream's markup):
+    - default: div.fgk-field (small muted label above the control; upstream wrapped both in a label)
+    - properties.ocraStyle "float": label.fgk-fl with the control first and the label text after it,
+      which rises when the field is focused or filled (the dark "Write to us" card)
+    - properties.ocraStyle "pill": the e-mail of the letter, label visually hidden (.fgk-sr)
+    Errors as upstream's .fgk-status.err, the description as a muted line.
+</f:comment>
+<f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+    <f:variable name="invalid">{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}</f:variable>
+    <f:if condition="{renderFieldset} == 1">
+        <f:then>
+            <fieldset class="fgk-group{invalid}">
+                <legend>{formvh:translateElementProperty(element: element, property: 'label')}</legend>
+                <f:render section="Element" arguments="{_all}" />
+            </fieldset>
+        </f:then>
+        <f:else>
+            <f:switch expression="{element.properties.ocraStyle}">
+                <f:case value="float">
+                    <label class="fgk-fl{invalid}" for="{element.uniqueIdentifier}"><f:format.raw>{elementContent}</f:format.raw><span>{formvh:translateElementProperty(element: element, property: 'label')}</span></label>
+                    <f:render section="Messages" arguments="{_all}" />
+                </f:case>
+                <f:case value="pill">
+                    <div class="fgk-pill{invalid}"><label class="fgk-sr" for="{element.uniqueIdentifier}">{formvh:translateElementProperty(element: element, property: 'label')}</label><f:format.raw>{elementContent}</f:format.raw></div>
+                    <f:render section="Messages" arguments="{_all}" />
+                </f:case>
+                <f:defaultCase>
+                    <div class="fgk-field{invalid}">
+                        <label for="{element.uniqueIdentifier}">{formvh:translateElementProperty(element: element, property: 'label')}</label>
+                        <f:render section="Element" arguments="{_all}" />
+                    </div>
+                </f:defaultCase>
+            </f:switch>
+        </f:else>
+    </f:if>
+</f:form.validationResults>
+
+<f:section name="Element">
+    <f:format.raw>{elementContent}</f:format.raw>
+    <f:render section="Messages" arguments="{_all}" />
+</f:section>
+
+<f:section name="Messages">
+    <f:if condition="{validationResults.flattenedErrors}">
+        <p id="{element.uniqueIdentifier}-errors" class="fgk-status err" role="alert"><f:for each="{validationResults.errors}" as="error" iteration="e">{formvh:translateElementError(element: element, error: error)}<f:if condition="{e.isLast}"><f:else> </f:else></f:if></f:for></p>
+    </f:if>
+    <f:if condition="{element.properties.elementDescription}">
+        <p id="{element.uniqueIdentifier}-desc" class="fgk-hint">{formvh:translateElementProperty(element: element, property: 'elementDescription')}</p>
+    </f:if>
+</f:section>
+</html>

@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon_templates.themes.quiet_pages">
+    <unit id="skip.link">
+      <segment>
+        <source>Skip to content</source>
+      </segment>
+    </unit>
+    <unit id="header.home">
+      <notes>
+        <note>aria-label of the wordmark link.</note>
+      </notes>
+      <segment>
+        <source>Quiet Pages, home page</source>
+      </segment>
+    </unit>
+    <unit id="header.navigation">
+      <segment>
+        <source>Primary</source>
+      </segment>
+    </unit>
+    <unit id="header.search">
+      <segment>
+        <source>Search</source>
+      </segment>
+    </unit>
+    <unit id="header.searchHint">
+      <notes>
+        <note>title of the header Search pill (it opens the search dialog; without JavaScript the archive).</note>
+      </notes>
+      <segment>
+        <source>Search the magazine (press /)</source>
+      </segment>
+    </unit>
+    <unit id="header.theme">
+      <segment>
+        <source>Dark mode</source>
+      </segment>
+    </unit>
+    <unit id="header.subscribe">
+      <segment>
+        <source>Subscribe</source>
+      </segment>
+    </unit>
+    <unit id="menu.open">
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.close">
+      <segment>
+        <source>Close menu</source>
+      </segment>
+    </unit>
+    <unit id="menu.navigation">
+      <segment>
+        <source>Site menu</source>
+      </segment>
+    </unit>
+    <unit id="breadcrumb.label">
+      <segment>
+        <source>Breadcrumb</source>
+      </segment>
+    </unit>
+    <unit id="breadcrumb.home">
+      <segment>
+        <source>Home</source>
+      </segment>
+    </unit>
+    <unit id="card.readTime">
+      <notes>
+        <note>ICU: minutes is a named argument (estimated at 220 words a minute).</note>
+      </notes>
+      <segment>
+        <source>{minutes} min read</source>
+      </segment>
+    </unit>
+    <unit id="card.pieces">
+      <notes>
+        <note>ICU plural: essays in a section or by a contributor.</note>
+      </notes>
+      <segment>
+        <source>{count, plural, one {# piece} other {# pieces}}</source>
+      </segment>
+    </unit>
+    <unit id="card.readEssay">
+      <segment>
+        <source>Read the essay</source>
+      </segment>
+    </unit>
+    <unit id="latest.filter">
+      <segment>
+        <source>Filter by section</source>
+      </segment>
+    </unit>
+    <unit id="latest.all">
+      <segment>
+        <source>All</source>
+      </segment>
+    </unit>
+    <unit id="tiles.region">
+      <notes>
+        <note>aria-label of the tile row (a scrolling region on phones); differs from the heading.</note>
+      </notes>
+      <segment>
+        <source>Sections, scroll sideways for more</source>
+      </segment>
+    </unit>
+    <unit id="archive.searchLabel">
+      <segment>
+        <source>Search the archive</source>
+      </segment>
+    </unit>
+    <unit id="archive.placeholder">
+      <segment>
+        <source>Search by title, section, or author</source>
+      </segment>
+    </unit>
+    <unit id="archive.sectionLabel">
+      <notes>
+        <note>Label of the section filter pill.</note>
+      </notes>
+      <segment>
+        <source>Section</source>
+      </segment>
+    </unit>
+    <unit id="archive.sectionNav">
+      <segment>
+        <source>Filter by section</source>
+      </segment>
+    </unit>
+    <unit id="archive.allSections">
+      <segment>
+        <source>All sections</source>
+      </segment>
+    </unit>
+    <unit id="archive.count">
+      <notes>
+        <note>ICU plural, live while searching.</note>
+      </notes>
+      <segment>
+        <source>{count, plural, one {# result} other {# results}}</source>
+      </segment>
+    </unit>
+    <unit id="archive.empty">
+      <segment>
+        <source>Nothing in the archive matches that search.</source>
+      </segment>
+    </unit>
+    <unit id="article.share">
+      <segment>
+        <source>Share</source>
+      </segment>
+    </unit>
+    <unit id="article.shareEssay">
+      <segment>
+        <source>Share this essay</source>
+      </segment>
+    </unit>
+    <unit id="article.shareAsk">
+      <segment>
+        <source>Know someone who would enjoy this?</source>
+      </segment>
+    </unit>
+    <unit id="article.tags">
+      <segment>
+        <source>Tags</source>
+      </segment>
+    </unit>
+    <unit id="article.toc">
+      <segment>
+        <source>On this page</source>
+      </segment>
+    </unit>
+    <unit id="article.aboutAuthor">
+      <segment>
+        <source>About the author</source>
+      </segment>
+    </unit>
+    <unit id="article.moreFrom">
+      <notes>
+        <note>ICU: name is the first name of the contributor.</note>
+      </notes>
+      <segment>
+        <source>More from {name}</source>
+      </segment>
+    </unit>
+    <unit id="article.more">
+      <segment>
+        <source>More writing</source>
+      </segment>
+    </unit>
+    <unit id="article.previous">
+      <segment>
+        <source>Previous</source>
+      </segment>
+    </unit>
+    <unit id="article.next">
+      <segment>
+        <source>Next</source>
+      </segment>
+    </unit>
+    <unit id="article.keepReading">
+      <segment>
+        <source>Keep reading</source>
+      </segment>
+    </unit>
+    <unit id="article.updated">
+      <notes>
+        <note>ICU: date is the formatted update date.</note>
+      </notes>
+      <segment>
+        <source>Updated {date}</source>
+      </segment>
+    </unit>
+    <unit id="share.close">
+      <segment>
+        <source>Close sharing options</source>
+      </segment>
+    </unit>
+    <unit id="share.link">
+      <segment>
+        <source>Page link</source>
+      </segment>
+    </unit>
+    <unit id="share.copy">
+      <segment>
+        <source>Copy</source>
+      </segment>
+    </unit>
+    <unit id="share.copied">
+      <segment>
+        <source>Copied</source>
+      </segment>
+    </unit>
+    <unit id="share.more">
+      <segment>
+        <source>More</source>
+      </segment>
+    </unit>
+    <unit id="share.email">
+      <segment>
+        <source>Email</source>
+      </segment>
+    </unit>
+    <unit id="lightbox.label">
+      <segment>
+        <source>Image viewer</source>
+      </segment>
+    </unit>
+    <unit id="lightbox.close">
+      <segment>
+        <source>Close</source>
+      </segment>
+    </unit>
+    <unit id="lightbox.previous">
+      <segment>
+        <source>Previous image</source>
+      </segment>
+    </unit>
+    <unit id="lightbox.next">
+      <segment>
+        <source>Next image</source>
+      </segment>
+    </unit>
+    <unit id="lightbox.count">
+      <notes>
+        <note>Filled in by the lightbox module (not ICU-formatted by TYPO3).</note>
+      </notes>
+      <segment>
+        <source>{current} of {total}</source>
+      </segment>
+    </unit>
+    <unit id="lightbox.enlarge">
+      <notes>
+        <note>ICU: alt is the image description.</note>
+      </notes>
+      <segment>
+        <source>Enlarge image: {alt}</source>
+      </segment>
+    </unit>
+    <unit id="footer.sections">
+      <segment>
+        <source>Sections</source>
+      </segment>
+    </unit>
+    <unit id="footer.magazine">
+      <segment>
+        <source>The magazine</source>
+      </segment>
+    </unit>
+    <unit id="footer.social">
+      <segment>
+        <source>Quiet Pages elsewhere</source>
+      </segment>
+    </unit>
+    <unit id="footer.x">
+      <segment>
+        <source>Quiet Pages on X</source>
+      </segment>
+    </unit>
+    <unit id="footer.bluesky">
+      <segment>
+        <source>Quiet Pages on Bluesky</source>
+      </segment>
+    </unit>
+    <unit id="footer.github">
+      <segment>
+        <source>Quiet Pages on GitHub</source>
+      </segment>
+    </unit>
+    <unit id="footer.email">
+      <segment>
+        <source>Email the editors</source>
+      </segment>
+    </unit>
+    <unit id="footer.copyright">
+      <notes>
+        <note>ICU: year and siteName are named arguments.</note>
+      </notes>
+      <segment>
+        <source>© {year} {siteName}. Independent and reader-supported.</source>
+      </segment>
+    </unit>
+    <unit id="footer.colophon">
+      <segment>
+        <source>Set in Newsreader and Geist.</source>
+      </segment>
+    </unit>
+    <unit id="footer.legal">
+      <segment>
+        <source>Legal</source>
+      </segment>
+    </unit>
+    <unit id="footer.disclaimer">
+      <segment>
+        <source>A fictional magazine: the contributors and their essays are examples.</source>
+      </segment>
+    </unit>
+    <unit id="form.thanks">
+      <segment>
+        <source>Thank you.</source>
+      </segment>
+    </unit>
+    <unit id="form.again">
+      <segment>
+        <source>Send another note</source>
+      </segment>
+    </unit>
+    <unit id="wizard.group">
+      <segment>
+        <source>Quiet Pages</source>
+      </segment>
+    </unit>
+    <unit id="ctype.hero">
+      <segment>
+        <source>Opening or page title</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Essays and sections</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cta">
+      <segment>
+        <source>Subscribe box or message</source>
+      </segment>
+    </unit>
+    <unit id="ctype.split">
+      <segment>
+        <source>Photo beside a story</source>
+      </segment>
+    </unit>
+    <unit id="ctype.itemlist">
+      <segment>
+        <source>Numbered principles</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Contact form with notes</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.11">
+      <segment>
+        <source>Opening: headline over the misty landscape</source>
+      </segment>
+    </unit>
+    <unit id="variant.hero.14">
+      <segment>
+        <source>Page title with lead</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.12">
+      <segment>
+        <source>Grid of essays (chosen pages, or this section’s or contributor’s essays)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.13">
+      <segment>
+        <source>Lead essay (the newest)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.14">
+      <segment>
+        <source>Section tiles</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.180">
+      <segment>
+        <source>Section index: rows with description and count</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.181">
+      <segment>
+        <source>Contributor cards</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.182">
+      <segment>
+        <source>Contributor list (who we are)</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.183">
+      <segment>
+        <source>Latest writing: six after the lead essay, with section filter</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.184">
+      <segment>
+        <source>Archive: every essay with search and section filter</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.10">
+      <segment>
+        <source>Message with two buttons (error page)</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.13">
+      <segment>
+        <source>Subscribe box with the newsletter form</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.14">
+      <segment>
+        <source>About: photo beside the story</source>
+      </segment>
+    </unit>
+    <unit id="variant.itemlist.14">
+      <segment>
+        <source>Numbered principles in three columns</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.12">
+      <segment>
+        <source>Contact form beside notes</source>
+      </segment>
+    </unit>
+    <unit id="tone.default">
+      <segment>
+        <source>Paper</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.home">
+      <segment>
+        <source>Quiet Pages: front page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.page">
+      <segment>
+        <source>Quiet Pages: inner page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.article">
+      <segment>
+        <source>Quiet Pages: essay (header, cover and byline from the page properties)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.collection">
+      <segment>
+        <source>Quiet Pages: section or contributor (lists their essays)</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.error">
+      <segment>
+        <source>Quiet Pages: error page</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.main">
+      <segment>
+        <source>Main content</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.closing">
+      <segment>
+        <source>Closing (subscribe box, shown on every page below)</source>
+      </segment>
+    </unit>
+    <unit id="archive.tagLabel">
+      <notes>
+        <note>Label of the tag filter pill (shown when JavaScript runs).</note>
+      </notes>
+      <segment>
+        <source>Tag</source>
+      </segment>
+    </unit>
+    <unit id="archive.anyTag">
+      <notes>
+        <note>Value of the tag pill while no tag is chosen.</note>
+      </notes>
+      <segment>
+        <source>Any</source>
+      </segment>
+    </unit>
+    <unit id="archive.tagNav">
+      <segment>
+        <source>Filter by tag</source>
+      </segment>
+    </unit>
+    <unit id="archive.allTags">
+      <segment>
+        <source>Any tag</source>
+      </segment>
+    </unit>
+    <unit id="archive.clear">
+      <notes>
+        <note>Clears the search and the tag (shown while either is set).</note>
+      </notes>
+      <segment>
+        <source>Clear filters</source>
+      </segment>
+    </unit>
+    <unit id="archive.soFar">
+      <notes>
+        <note>ICU plural, appended to the lead of the page that holds the essays (upstream: &quot;8 pieces so far.&quot;); a no-break space keeps the number with its word.</note>
+      </notes>
+      <segment>
+        <source>{count, plural, one {# piece so far.} other {# pieces so far.}}</source>
+      </segment>
+    </unit>
+    <unit id="search.label">
+      <segment>
+        <source>Search</source>
+      </segment>
+    </unit>
+    <unit id="search.input">
+      <segment>
+        <source>Search the magazine</source>
+      </segment>
+    </unit>
+    <unit id="search.placeholder">
+      <segment>
+        <source>Search essays, notes, and interviews</source>
+      </segment>
+    </unit>
+    <unit id="search.close">
+      <segment>
+        <source>Close search</source>
+      </segment>
+    </unit>
+    <unit id="search.recent">
+      <segment>
+        <source>Recent</source>
+      </segment>
+    </unit>
+    <unit id="search.results">
+      <notes>
+        <note>Heading of the matches while the visitor types.</note>
+      </notes>
+      <segment>
+        <source>Essays</source>
+      </segment>
+    </unit>
+    <unit id="search.empty">
+      <segment>
+        <source>No essay matches that. Try the archive.</source>
+      </segment>
+    </unit>
+    <unit id="search.archive">
+      <notes>
+        <note>Followed by the typed words in quotes (the last option of the search dialog).</note>
+      </notes>
+      <segment>
+        <source>Search the archive for</source>
+      </segment>
+    </unit>
+    <unit id="search.move">
+      <notes>
+        <note>Key hint after the arrow keys.</note>
+      </notes>
+      <segment>
+        <source>to move</source>
+      </segment>
+    </unit>
+    <unit id="search.open">
+      <notes>
+        <note>Key hint after the Enter key.</note>
+      </notes>
+      <segment>
+        <source>to open</source>
+      </segment>
+    </unit>
+    <unit id="search.dismiss">
+      <notes>
+        <note>Key hint after Esc.</note>
+      </notes>
+      <segment>
+        <source>to close</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

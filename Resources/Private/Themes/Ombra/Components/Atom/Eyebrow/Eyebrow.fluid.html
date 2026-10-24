@@ -1,0 +1,9 @@
+<f:comment>
+    Ombra's small label (upstream p.label-eyebrow): mono capitals, wide tracking, muted. The slot
+    is the text, usually f:render.text output. reveal rises it into view (class "reveal" for
+    upstream's motion CSS + data-tpl-reveal for the shared JS module; JS off = visible).
+</f:comment>
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<f:variable name="classes">label-eyebrow{f:if(condition: reveal, then: ' reveal')}{f:if(condition: class, then: ' {class}')}</f:variable>
+<p class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><f:slot /></p>

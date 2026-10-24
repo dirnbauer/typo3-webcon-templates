@@ -1,0 +1,27 @@
+<f:comment>
+    Wrapper of an Ocra skin. tag is the element upstream uses (section, div, article, header).
+    anchor is upstream's id (#shop, #order, #visit …), so upstream deep links and the header's
+    in-page links keep working; TYPO3's own content anchor (id = c<uid>, the link browser's "#c123")
+    then sits on an empty .tpl-anchor inside. Without an anchor the element's id is id. label is an
+    aria-label (for sections without a visible heading), labelledby points at the heading; reveal
+    lets the shared JS module "reveal" rise it into view (JS off = visible); focusable puts a
+    labelled region that scrolls or moves into the tab order. Every attribute value
+    is escaped (a component is public API) and printed only when it has a value.
+</f:comment>
+<f:argument name="class" type="string" />
+<f:argument name="tag" type="string" optional="{true}" default="section" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="anchor" type="string" optional="{true}" default="" />
+<f:argument name="labelledby" type="string" optional="{true}" default="" />
+<f:argument name="label" type="string" optional="{true}" default="" />
+<f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<f:argument name="focusable" type="bool" optional="{true}" default="{false}" />
+<f:variable name="elementId" value="{f:if(condition: anchor, then: anchor, else: id)}" />
+<f:variable name="attributes">{f:if(condition: elementId, then: ' id="{elementId -> f:format.htmlspecialchars()}"')}{f:if(condition: labelledby, then: ' aria-labelledby="{labelledby -> f:format.htmlspecialchars()}"')}{f:if(condition: label, then: ' aria-label="{label -> f:format.htmlspecialchars()}"')}{f:if(condition: reveal, then: ' data-tpl-reveal')}{f:if(condition: focusable, then: ' tabindex="0"')}</f:variable>
+<f:variable name="marker"><f:if condition="{anchor} && {id}"><span class="tpl-anchor" id="{id}"></span></f:if></f:variable>
+<f:switch expression="{tag}">
+    <f:case value="div"><div class="{class}"{attributes -> f:format.raw()}>{marker -> f:format.raw()}<f:slot /></div></f:case>
+    <f:case value="article"><article class="{class}"{attributes -> f:format.raw()}>{marker -> f:format.raw()}<f:slot /></article></f:case>
+    <f:case value="header"><header class="{class}"{attributes -> f:format.raw()}>{marker -> f:format.raw()}<f:slot /></header></f:case>
+    <f:defaultCase><section class="{class}"{attributes -> f:format.raw()}>{marker -> f:format.raw()}<f:slot /></section></f:defaultCase>
+</f:switch>

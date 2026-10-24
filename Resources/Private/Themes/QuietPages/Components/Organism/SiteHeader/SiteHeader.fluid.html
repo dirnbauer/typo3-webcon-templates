@@ -1,0 +1,35 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Upstream's sticky header (header.site-header): the serif wordmark, the four section links
+    (aria-current on the section the page is in), the Search pill (with JS upstream's search dialog,
+    Organism/SearchDialog, also on "/" and Ctrl/Cmd+K; without JS a link to the archive's search
+    field), the light/dark switch (JS module "theme", hidden without JS), the Subscribe button (to
+    the subscribe box at the foot of the page, or the front page's on a page without one) and,
+    below 48rem, the menu button that opens Organism/SiteMenu. JS module QuietPages/header gives it
+    upstream's solid background once the page scrolls and hides it on the way down; without JS a
+    scroll-driven animation draws the background (overrides.css).
+</f:comment>
+<f:argument name="homeLink" type="string" />
+<f:argument name="brand" type="array" />
+<f:argument name="menu" type="array" optional="{true}" default="{}" />
+<f:argument name="searchLink" type="string" optional="{true}" default="" />
+<f:argument name="subscribeLink" type="string" optional="{true}" default="#subscribe" />
+<header class="site-header" data-tpl-header data-qp-header>
+    <div class="shell flex h-(--header-h) items-center gap-4" data-tpl-header>
+        <a href="{homeLink}" class="serif mr-auto rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]" aria-label="{f:translate(key: 'header.home', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-header>{brand.name}</a>
+        <f:if condition="{menu}">
+            <nav class="hidden md:block" aria-label="{f:translate(key: 'header.navigation', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-header>
+                <ul class="flex items-center gap-1" data-tpl-header>
+                    <f:for each="{menu}" as="item"><li data-tpl-header><a href="{item.link}" class="nav-link" data-tpl-header{f:if(condition: item.active, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></li></f:for>
+                </ul>
+            </nav>
+        </f:if>
+        <div class="flex items-center gap-1 md:ml-4" data-tpl-header>
+            <f:if condition="{searchLink}"><a href="{searchLink}" class="search-trigger" data-qp-search aria-label="{f:translate(key: 'header.search', domain: 'webcon_templates.themes.quiet_pages')}" title="{f:translate(key: 'header.searchHint', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-header><quietpages:atom.icon name="search" class="size-4" /><span class="hidden lg:inline" data-tpl-header>{f:translate(key: 'header.search', domain: 'webcon_templates.themes.quiet_pages')}</span><kbd class="qp-key" data-tpl-header hidden>/</kbd></a></f:if>
+            <button type="button" class="icon-btn" aria-label="{f:translate(key: 'header.theme', domain: 'webcon_templates.themes.quiet_pages')}" aria-pressed="false" data-tpl-theme-toggle hidden><quietpages:atom.icon name="moon" class="size-[1.125rem] dark:hidden" /><quietpages:atom.icon name="sun" class="hidden size-[1.125rem] dark:inline-grid" /></button>
+            <a href="{subscribeLink}" class="btn btn-primary btn-sm ml-2 hidden sm:inline-flex" data-tpl-header>{f:translate(key: 'header.subscribe', domain: 'webcon_templates.themes.quiet_pages')}</a>
+            <button type="button" class="icon-btn md:hidden" aria-label="{f:translate(key: 'menu.open', domain: 'webcon_templates.themes.quiet_pages')}" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog" data-tpl-menu-open="site-menu" commandfor="site-menu" command="show-modal" data-tpl-header><quietpages:atom.icon name="menu" class="size-5" /></button>
+        </div>
+    </div>
+</header>
+</html>

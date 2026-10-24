@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell's thank-you state (upstream .form.is-sent .thanks.big), set by the project definition's
+    Confirmation finisher option templateRootPaths.20: under a bright hairline, "Thank you." and the
+    finisher's message with the visitor's name, then a quiet pill link to write again. Nothing was
+    sent or stored. The message is plain text and printed escaped (EXT:form fills in the visitor's
+    name unescaped, so markup typed into the form must not come back as markup). The thank-you takes
+    the focus on load: EXT:form posts to the page with #<form identifier>, and a focusable fragment
+    target (tabindex -1) receives the focus when the browser scrolls to it (autofocus would be
+    skipped on a page opened at a fragment), so screen readers start at the thank-you and read it.
+</f:comment>
+<div class="form is-sent" id="{form.identifier}" tabindex="-1">
+    <div class="thanks big">
+        <strong>{f:translate(key: 'form.thanks', domain: 'webcon_templates.themes.quell')}</strong>
+        <p>{message}</p>
+        <a class="again label" href="{f:uri.page()}#{form.identifier}">{f:translate(key: 'form.again', domain: 'webcon_templates.themes.quell')}</a>
+    </div>
+</div>
+</html>

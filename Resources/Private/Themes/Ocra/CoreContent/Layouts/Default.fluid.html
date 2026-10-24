@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ocra wrapper of the core content elements (lib.contentElement .30; the template variable is
+    {record}): a section in the rhythm of upstream's blocks (.split / .visit spacing). The text sits
+    in a rounded sand box like upstream's (default); frame_class "tone-muted" leaves it on the paper.
+</f:comment>
+<ocra:layout.section class="pg-text pg-text--{record.recordType}{f:if(condition: '{record.frame_class} == \'tone-muted\'', then: ' is-open')}" id="c{record.uid}" labelledby="{f:if(condition: '{record.header} && {record.header_layout} != 100', then: 'c{record.uid}-h')}">
+    <f:render section="Main" optional="true" />
+</ocra:layout.section>
+</html>

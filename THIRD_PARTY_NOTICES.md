@@ -63,15 +63,25 @@ SOFTWARE.
 
 | Files | Licence | Copyright |
 |---|---|---|
-| bodoni-moda-italic-400-600-latin-ext.woff2, bodoni-moda-italic-400-600-latin.woff2, bodoni-moda-normal-400-600-latin-ext.woff2, bodoni-moda-normal-400-600-latin.woff2, hanken-grotesk-normal-400-latin-ext.woff2, hanken-grotesk-normal-400-latin.woff2, hanken-grotesk-normal-500-latin-ext.woff2, hanken-grotesk-normal-500-latin.woff2, hanken-grotesk-normal-600-latin-ext.woff2, hanken-grotesk-normal-600-latin.woff2 | [SIL Open Font License 1.1](#licence-0d588f16), `Resources/Public/Themes/Odera/Fonts/OFL-BodoniModa.txt` | Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni); copyright statement(s).; Copyright Holder. This restriction only applies to the primary font name as; Copyright Holder(s) and the Author(s) or with their explicit written; COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, |
+| bodoni-moda-italic-400-600-latin-ext.woff2, bodoni-moda-italic-400-600-latin.woff2, bodoni-moda-normal-400-600-latin-ext.woff2, bodoni-moda-normal-400-600-latin.woff2 | [SIL Open Font License 1.1](#licence-0d588f16), `Resources/Public/Themes/Odera/Fonts/OFL-BodoniModa.txt` | Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni) |
+| hanken-grotesk-normal-400-latin-ext.woff2, hanken-grotesk-normal-400-latin.woff2, hanken-grotesk-normal-500-latin-ext.woff2, hanken-grotesk-normal-500-latin.woff2, hanken-grotesk-normal-600-latin-ext.woff2, hanken-grotesk-normal-600-latin.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/Odera/Fonts/OFL-HankenGrotesk.txt` | Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk) |
 
 ### Images and media
 
 | File | Role | Author | Licence | Source | Changes |
 |---|---|---|---|---|---|
+| `aligners.webp` | content aligners | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (aligners) | converted from PNG to WebP |
 | `consult.webp` | content consult | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
 | `detail.webp` | content detail | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
 | `hero.webp` | content hero | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
+| `hygiene.webp` | content hygiene | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (hygiene) | converted from PNG to WebP |
+| `implants.webp` | content implants | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (implants) | converted from PNG to WebP |
+| `journal-implant-bridge.webp` | content journal-implant-bridge | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (journal-implant-bridge) | converted from PNG to WebP |
+| `journal-scan.webp` | content journal-scan | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (journal-scan) | converted from PNG to WebP |
+| `journal-trial-smile.webp` | content journal-trial-smile | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (journal-trial-smile) | converted from PNG to WebP |
+| `journal-veneer-care.webp` | content journal-veneer-care | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (journal-veneer-care) | converted from PNG to WebP |
+| `prices.webp` | content prices | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (prices) | converted from PNG to WebP |
+| `studio-wharf.webp` | content studio-wharf | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (studio-wharf) | converted from PNG to WebP |
 | `studio.webp` | content studio | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
 | `svc-aligners.webp` | content svc-aligners | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
 | `svc-hygiene.webp` | content svc-hygiene | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
@@ -81,6 +91,9 @@ SOFTWARE.
 | `team-1.webp` | content team-1 | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
 | `team-2.webp` | content team-2 | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
 | `team-3.webp` | content team-3 | Formgong (AI-generated) | [MIT](https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE) | formgong/odera-template@4c14c0d | none (WebP as published) |
+| `veneers.webp` | content veneers | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (veneers) | converted from PNG to WebP |
+| `welcome.webp` | content welcome | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (welcome) | converted from PNG to WebP |
+| `whitening.webp` | content whitening | webconsulting (AI-generated) | generated | Build/Templates/odera/image-prompts.json (whitening) | converted from PNG to WebP |
 
 <a id="tpl-ombra"></a>
 
@@ -88,6 +101,7 @@ SOFTWARE.
 
 - Source: <https://github.com/xocothemes/ombra>, no tag, commit `3d005a7eef5b9fd624e6af2861e1a32fb8997599`
 - Licence: MIT, Copyright (c) 2026 Andrei Alba
+- Used in: `Resources/Private/Themes/Ombra/`, `Resources/Public/Themes/Ombra/`, `Resources/Private/Fixtures/Ombra/`, `Resources/Private/Forms/Ombra/`, `Resources/Private/Data/Sites/ombra.json`
 
 ### Licence text (MIT)
 
@@ -313,6 +327,37 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| cormorant-garamond-latin-400-italic.woff, cormorant-garamond-latin-400-italic.woff2, cormorant-garamond-latin-400-normal.woff, cormorant-garamond-latin-400-normal.woff2, cormorant-garamond-latin-600-normal.woff, cormorant-garamond-latin-600-normal.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/Ombra/Fonts/OFL-CormorantGaramond.txt` | Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) CormorantGaramond-Italic[wght].ttf: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) |
+| source-sans-3-latin-400-normal.woff, source-sans-3-latin-400-normal.woff2, source-sans-3-latin-600-normal.woff, source-sans-3-latin-600-normal.woff2 | [SIL Open Font License 1.1](#licence-f25ec76f), `Resources/Public/Themes/Ombra/Fonts/OFL-SourceSans3.txt` |  |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `bread.webp` | content bread | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (bread) | converted from PNG to WebP |
+| `chef.ByOMfsm6_dFQeW.webp` | content chef | Andrei Alba (AI-generated) | [MIT](https://github.com/xocothemes/ombra/blob/3d005a7eef5b9fd624e6af2861e1a32fb8997599/LICENSE) | xocothemes/ombra@3d005a7 | none |
+| `concept.DxQYs0yM_Z1pitqQ.webp` | content concept | Andrei Alba (AI-generated) | [MIT](https://github.com/xocothemes/ombra/blob/3d005a7eef5b9fd624e6af2861e1a32fb8997599/LICENSE) | xocothemes/ombra@3d005a7 | none |
+| `course.webp` | content course | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (course) | converted from PNG to WebP |
+| `crates.webp` | content crates | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (crates) | converted from PNG to WebP |
+| `detail.CnnXWnRq_yDXQA.webp` | content detail | Andrei Alba (AI-generated) | [MIT](https://github.com/xocothemes/ombra/blob/3d005a7eef5b9fd624e6af2861e1a32fb8997599/LICENSE) | xocothemes/ombra@3d005a7 | none |
+| `door.webp` | content door | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (door) | converted from PNG to WebP |
+| `fire.webp` | content fire | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (fire) | converted from PNG to WebP |
+| `hands.webp` | content hands | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (hands) | converted from PNG to WebP |
+| `hero.DLSKqXhp_1Gv7Kn.webp` | content hero | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (hero) | converted from PNG to WebP |
+| `interior.DThgacfC_Z23yJql.webp` | content interior | Andrei Alba (AI-generated) | [MIT](https://github.com/xocothemes/ombra/blob/3d005a7eef5b9fd624e6af2861e1a32fb8997599/LICENSE) | xocothemes/ombra@3d005a7 | none |
+| `menu.OI912BVC_2uPfA4.webp` | content menu | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (menu) | converted from PNG to WebP |
+| `niche.webp` | content niche | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (niche) | converted from PNG to WebP |
+| `notebook.webp` | content notebook | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (notebook) | converted from PNG to WebP |
+| `pass.webp` | content pass | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (pass) | converted from PNG to WebP |
+| `pour.webp` | content pour | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (pour) | converted from PNG to WebP |
+| `private.webp` | content private | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (private) | converted from PNG to WebP |
+| `stool.webp` | content stool | webconsulting (AI-generated) | generated | Build/Templates/ombra/image-prompts.json (stool) | converted from PNG to WebP |
+| `wine.CjklicBW_q1ysA.webp` | content wine | Andrei Alba (AI-generated) | [MIT](https://github.com/xocothemes/ombra/blob/3d005a7eef5b9fd624e6af2861e1a32fb8997599/LICENSE) | xocothemes/ombra@3d005a7 | none |
+
 <a id="tpl-quell"></a>
 
 ## Quell
@@ -320,6 +365,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 - Source: <https://github.com/formgong/quell-template>, tag `v1.0.0`, commit `2395865aead15bd9daa5eeaa944e974afa5dc95d`
 - Also from the author: `quell-astro` (<https://downloads.formgong.com/formgong-templates/quell-1.0.0/quell-astro.zip>, sha256 `dcbeb4fa474218286245d6d5c476deb47c09084490da021565cbcb26ffe85080`)
 - Licence: MIT, Copyright (c) 2026 Formgong
+- Used in: `Resources/Private/Themes/Quell/`, `Resources/Public/Themes/Quell/`, `Resources/Private/Fixtures/Quell/`, `Resources/Private/Forms/Quell/`, `Resources/Private/Data/Sites/quell.json`
 
 ### Licence text (MIT)
 
@@ -346,6 +392,77 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| archivo-normal-100-900-62125-latin-ext.woff2, archivo-normal-100-900-62125-latin.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/Quell/Fonts/OFL-Archivo.txt` | Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `bus-base.webp` | content bus-base | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (bus-base) | converted from PNG to WebP |
+| `bus-mould.webp` | content bus-mould | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (bus-mould) | converted from PNG to WebP |
+| `bus-under.webp` | content bus-under | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (bus-under) | converted from PNG to WebP |
+| `bus-waiting.webp` | content bus-waiting | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (bus-waiting) | converted from PNG to WebP |
+| `chain-model.webp` | content chain-model | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (chain-model) | converted from PNG to WebP |
+| `chapel-inside.webp` | content chapel-inside | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (chapel-inside) | converted from PNG to WebP |
+| `chapel-joint.webp` | content chapel-joint | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (chapel-joint) | converted from PNG to WebP |
+| `chapel-laths.webp` | content chapel-laths | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (chapel-laths) | converted from PNG to WebP |
+| `chapel-night.webp` | content chapel-night | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (chapel-night) | converted from PNG to WebP |
+| `col-1.webp` | content col-1 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `col-2.webp` | content col-2 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `col-3.webp` | content col-3 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `ferry-dusk.webp` | content ferry-dusk | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (ferry-dusk) | converted from PNG to WebP |
+| `ferry-hall.webp` | content ferry-hall | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (ferry-hall) | converted from PNG to WebP |
+| `ferry-props.webp` | content ferry-props | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (ferry-props) | converted from PNG to WebP |
+| `ferry-tip.webp` | content ferry-tip | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (ferry-tip) | converted from PNG to WebP |
+| `giant-fill.webp` | chrome giant-fill | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | resized to 640 px and re-encoded (WebP quality 60) from col-1.webp |
+| `gym-cassettes.webp` | content gym-cassettes | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (gym-cassettes) | converted from PNG to WebP |
+| `gym-empty.webp` | content gym-empty | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (gym-empty) | converted from PNG to WebP |
+| `gym-lattice.webp` | content gym-lattice | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (gym-lattice) | converted from PNG to WebP |
+| `gym-rain.webp` | content gym-rain | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (gym-rain) | converted from PNG to WebP |
+| `hall.webp` | content hall | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `hero.webp` | content hero | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `long-table.webp` | content long-table | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (long-table) | converted from PNG to WebP |
+| `market-dusk.webp` | content market-dusk | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (market-dusk) | converted from PNG to WebP |
+| `market-fold.webp` | content market-fold | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (market-fold) | converted from PNG to WebP |
+| `market-forms.webp` | content market-forms | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (market-forms) | converted from PNG to WebP |
+| `market-morning.webp` | content market-morning | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (market-morning) | converted from PNG to WebP |
+| `model-shelf.webp` | content model-shelf | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (model-shelf) | converted from PNG to WebP |
+| `models.webp` | content models | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `note-budgets.webp` | content note-budgets | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (note-budgets) | converted from PNG to WebP |
+| `note-earth.webp` | content note-earth | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (note-earth) | converted from PNG to WebP |
+| `note-formwork.webp` | content note-formwork | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (note-formwork) | converted from PNG to WebP |
+| `note-thickness.webp` | content note-thickness | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (note-thickness) | converted from PNG to WebP |
+| `ridge-dusk.webp` | content ridge-dusk | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (ridge-dusk) | converted from PNG to WebP |
+| `ridge-layers.webp` | content ridge-layers | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (ridge-layers) | converted from PNG to WebP |
+| `ridge-living.webp` | content ridge-living | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (ridge-living) | converted from PNG to WebP |
+| `ridge-wall.webp` | content ridge-wall | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (ridge-wall) | converted from PNG to WebP |
+| `salt-edge.webp` | content salt-edge | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (salt-edge) | converted from PNG to WebP |
+| `salt-formwork.webp` | content salt-formwork | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (salt-formwork) | converted from PNG to WebP |
+| `salt-inside.webp` | content salt-inside | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (salt-inside) | converted from PNG to WebP |
+| `salt-pans.webp` | content salt-pans | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (salt-pans) | converted from PNG to WebP |
+| `stage-drawing.webp` | content stage-drawing | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (stage-drawing) | converted from PNG to WebP |
+| `stage-models.webp` | content stage-models | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (stage-models) | converted from PNG to WebP |
+| `stage-pour.webp` | content stage-pour | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (stage-pour) | converted from PNG to WebP |
+| `stage-site.webp` | content stage-site | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (stage-site) | converted from PNG to WebP |
+| `studio-window.webp` | content studio-window | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (studio-window) | converted from PNG to WebP |
+| `studio.webp` | content studio | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `tower-climb.webp` | content tower-climb | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (tower-climb) | converted from PNG to WebP |
+| `tower-orchard.webp` | content tower-orchard | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (tower-orchard) | converted from PNG to WebP |
+| `tower-stair.webp` | content tower-stair | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (tower-stair) | converted from PNG to WebP |
+| `tower-up.webp` | content tower-up | webconsulting (AI-generated) | generated | Build/Templates/quell/image-prompts.json (tower-up) | converted from PNG to WebP |
+| `work-1.webp` | content work-1 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `work-2.webp` | content work-2 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `work-3.webp` | content work-3 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `work-4.webp` | content work-4 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `work-5.webp` | content work-5 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `work-6.webp` | content work-6 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `work-7.webp` | content work-7 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
+| `work-8.webp` | content work-8 | Formgong (AI-generated) | [MIT](https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE) | formgong/quell-template@2395865 | none (WebP as published) |
 
 <a id="tpl-fernlow"></a>
 
@@ -354,6 +471,7 @@ SOFTWARE.
 - Source: <https://github.com/formgong/fernlow-template>, tag `v1.0.0`, commit `ffd4f9fa5129134e98fa5dad6042fd8555f616a0`
 - Also from the author: `fernlow-astro` (<https://downloads.formgong.com/formgong-templates/fernlow-1.0.0/fernlow-astro.zip>, sha256 `0fa509c0c6475250425679297dc3d3ea196ee1ec30913d35fa61a90e756247b1`)
 - Licence: MIT, Copyright (c) 2026 Formgong
+- Used in: `Resources/Private/Themes/Fernlow/`, `Resources/Public/Themes/Fernlow/`, `Resources/Private/Fixtures/Fernlow/`, `Resources/Private/Forms/Fernlow/`, `Resources/Private/Data/Sites/fernlow.json`
 
 ### Licence text (MIT)
 
@@ -381,12 +499,42 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| bricolage-grotesque-normal-400-800-100-latin-ext.woff2, bricolage-grotesque-normal-400-800-100-latin.woff2 | [SIL Open Font License 1.1](#licence-7c29e7b1), `Resources/Public/Themes/Fernlow/Fonts/OFL-BricolageGrotesque.txt` | Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage) |
+| lexend-normal-300-700-latin-ext.woff2, lexend-normal-300-700-latin.woff2 | [SIL Open Font License 1.1](#licence-7c29e7b1), `Resources/Public/Themes/Fernlow/Fonts/OFL-Lexend.txt` | Copyright 2018 The Lexend Project Authors (https://github.com/googlefonts/lexend), with Reserved Font Name “RevReading Lexend”. |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `anxiety.webp` | content anxiety | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `couples.webp` | content couples | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `desk.webp` | content desk | webconsulting (AI-generated) | generated | Build/Templates/fernlow/image-prompts.json (desk) | converted from PNG to WebP |
+| `door.webp` | content door | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `first-session.webp` | content first-session | webconsulting (AI-generated) | generated | Build/Templates/fernlow/image-prompts.json (first-session) | converted from PNG to WebP |
+| `garden.webp` | content garden | webconsulting (AI-generated) | generated | Build/Templates/fernlow/image-prompts.json (garden) | converted from PNG to WebP |
+| `hallway.webp` | content hallway | webconsulting (AI-generated) | generated | Build/Templates/fernlow/image-prompts.json (hallway) | converted from PNG to WebP |
+| `hero.webp` | content hero | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `individual.webp` | content individual | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `nook.webp` | content nook | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `online.webp` | content online | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `tea.webp` | content tea | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `team-ivo.webp` | content team-ivo | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `team-nadia.webp` | content team-nadia | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `team-ruth.webp` | content team-ruth | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `team-tomas.webp` | content team-tomas | Formgong (AI-generated) | [MIT](https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE) | formgong/fernlow-template@ffd4f9f | none (WebP as published) |
+| `window-seat.webp` | content window-seat | webconsulting (AI-generated) | generated | Build/Templates/fernlow/image-prompts.json (window-seat) | converted from PNG to WebP |
+
 <a id="tpl-atelier-ko"></a>
 
 ## Atelier Kō
 
 - Source: <https://github.com/xocothemes/atelier-ko>, tag `v2.0.0`, commit `787c4aea68d3e28d117abfa8dfd3c174e903197d`
 - Licence: MIT, Copyright (c) 2026 Andrei Alba
+- Used in: `Resources/Private/Themes/AtelierKo/`, `Resources/Public/Themes/AtelierKo/`, `Resources/Private/Fixtures/AtelierKo/`, `Resources/Private/Forms/AtelierKo/`, `Resources/Private/Data/Sites/atelier-ko.json`
 
 ### Licence text (MIT)
 
@@ -414,12 +562,59 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| archivo-latin-ext-wght-normal.woff2, archivo-latin-wght-normal.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/AtelierKo/Fonts/OFL-Archivo.txt` | Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) Archivo-Italic[wdth,wght].ttf: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) |
+| ibm-plex-mono-latin-400-normal.woff2, ibm-plex-mono-latin-ext-400-normal.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/AtelierKo/Fonts/OFL-IBMPlexMono.txt` | Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `atelier-hands.WCKHfa79_Hnkib.webp` | content atelier-hands | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `atelier-hero.CnfV2bAf_Z18uy5.webp` | content atelier-hero | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `atelier-workshop.D8Oj3mnL_1EADmy.webp` | content atelier-workshop | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `care-head.webp` | content care-head | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (care-head) | converted from PNG to WebP |
+| `commission-boards.webp` | content commission-boards | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (commission-boards) | converted from PNG to WebP |
+| `commission-drawing.webp` | content commission-drawing | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (commission-drawing) | converted from PNG to WebP |
+| `delivery-head.webp` | content delivery-head | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (delivery-head) | converted from PNG to WebP |
+| `faq-head.webp` | content faq-head | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (faq-head) | converted from PNG to WebP |
+| `favicon.svg` | chrome favicon | Andrei Alba (xocothemes) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | minified and inlined as a data URI in setup.typoscript (role and aria-label dropped) |
+| `journal-ageing.webp` | content journal-ageing | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (journal-ageing) | converted from PNG to WebP |
+| `journal-board.webp` | content journal-board | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (journal-board) | converted from PNG to WebP |
+| `journal-tenon.webp` | content journal-tenon | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (journal-tenon) | converted from PNG to WebP |
+| `maker-erik.webp` | content maker-erik | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (maker-erik) | converted from PNG to WebP |
+| `maker-saga.webp` | content maker-saga | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (maker-saga) | converted from PNG to WebP |
+| `materials-head.webp` | content materials-head | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (materials-head) | converted from PNG to WebP |
+| `p-arvid-1.9la9aM0U_ZCnnYA.webp` | content p-arvid-1 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-arvid-2.cxa-LbzD_tLW9L.webp` | content p-arvid-2 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-arvid-3.BmDp2nLv_1mbMHl.webp` | content p-arvid-3 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-halla-1.jzRdYSz3_221b8H.webp` | content p-halla-1 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-halla-2.DCPNZsHH_1B7K71.webp` | content p-halla-2 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-monolith-1.DKv_fRzK_d19gC.webp` | content p-monolith-1 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-monolith-2.TPOQnRXr_ZXg6KN.webp` | content p-monolith-2 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-oken-1.B6o-BlcA_24fDYp.webp` | content p-oken-1 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-oken-2.D8qVKbvd_Z12Vu0k.webp` | content p-oken-2 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-plinth-1.n3qgCCmL_2raX3Y.webp` | content p-plinth-1 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-plinth-2.C5-oR-45_Z1Xjvec.webp` | content p-plinth-2 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-tora-1.BtjGgI1X_Z2t0L5v.webp` | content p-tora-1 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `p-tora-2.BgKyCG0-_ZTbEkf.webp` | content p-tora-2 | Andrei Alba (xocothemes) (AI-generated) | [MIT](https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE) | xocothemes/atelier-ko@787c4ae | none (WebP as published by the template build) |
+| `studio-endgrain.webp` | content studio-endgrain | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (studio-endgrain) | converted from PNG to WebP |
+| `studio-shed.webp` | content studio-shed | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (studio-shed) | converted from PNG to WebP |
+| `timber-ash.webp` | content timber-ash | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (timber-ash) | converted from PNG to WebP |
+| `timber-oak.webp` | content timber-oak | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (timber-oak) | converted from PNG to WebP |
+| `timber-walnut.webp` | content timber-walnut | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (timber-walnut) | converted from PNG to WebP |
+| `visit-head.webp` | content visit-head | webconsulting (AI-generated) | generated | Build/Templates/atelier-ko/image-prompts.json (visit-head) | converted from PNG to WebP |
+
 <a id="tpl-parley"></a>
 
 ## Parley
 
 - Source: <https://github.com/agnilem/parley-astro>, no tag, commit `50a90560601c815081e31679e32a59a2b9ec33df`
 - Licence: MIT, Copyright (c) 2026 Alex Prokhorov
+- Used in: `Resources/Private/Themes/Parley/`, `Resources/Public/Themes/Parley/`, `Resources/Private/Fixtures/Parley/`, `Resources/Private/Forms/Parley/`, `Resources/Private/Data/Sites/parley.json`
 
 ### Licence text (MIT)
 
@@ -690,6 +885,88 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| dm-sans-latin-ext-opsz-italic.woff2, dm-sans-latin-ext-opsz-normal.woff2, dm-sans-latin-opsz-italic.woff2, dm-sans-latin-opsz-normal.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/Parley/Fonts/OFL-DMSans.txt` | Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) |
+| geist-cyrillic-ext-wght-normal.woff2, geist-cyrillic-wght-normal.woff2, geist-latin-ext-wght-normal.woff2, geist-latin-wght-normal.woff2, geist-vietnamese-wght-normal.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/Parley/Fonts/OFL-Geist.txt` | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `404-mosaic.webp` | content 404-mosaic | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | scaled to 1600 px wide |
+| `author-avatar-3.webp` | content approval-queue | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `author-emily.webp` | content author-emily | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `author-ethan.webp` | content author-ethan | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `author-maya.webp` | content author-maya | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `avatar-daniel@2x.webp` | content avatar-daniel | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `avatar-emily.webp` | content avatar-emily | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `avatar-james.webp` | content avatar-james | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | the template’s larger file of the same portrait (avatar-james@2x.webp), so the site ships it once |
+| `avatar-james@2x.webp` | content avatar-james | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `avatar-paul.webp` | content avatar-paul | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `avatar-sophie.webp` | content avatar-sophie | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | the template’s larger file of the same portrait (avatar-sophie@2x.webp), so the site ships it once |
+| `avatar-sophie@2x.webp` | content avatar-sophie | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `benefit-1.webp` | content benefit-context | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `benefit-3.webp` | content benefit-connect | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `benefit-4.webp` | content benefit-learning | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `canyon.webp` | chrome canyon | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `contact-clouds.webp` | content contact-clouds | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `cta-sunset.webp` | content cta-sunset | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `footer-mosaic.webp` | chrome footer-mosaic | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `gcal.svg` | content int-calendar | webconsulting | generated | drawn for this site (Build/Templates/parley/images/int-*.svg) | a neutral glyph drawn for this site in place of a real brand’s logo |
+| `hero.webp` | content hero | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `hiw-brief.webp` | content hiw-brief | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 public/assets/hiw-2.json | the closing scene of the template’s profile animation as a still picture |
+| `hiw-connect.webp` | content hiw-connect | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 public/assets/hiw-1.json | the closing scene of the template’s integrations animation as a still picture; the three real brand cards and the brand name in the confirmation repainted with neutral ones |
+| `hiw-delegate.webp` | content hiw-delegate | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 public/assets/hiw-3.json | the closing scene of the template’s task animation as a still picture; the e-mail address in step four repainted with an example.com one |
+| `linear.svg` | content int-issues | webconsulting | generated | drawn for this site (Build/Templates/parley/images/int-*.svg) | a neutral glyph drawn for this site in place of a real brand’s logo |
+| `logo-bloopglow-type-h.svg` | content logo-bloopglow | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter |
+| `logo-cloudplex-type-d.svg` | content logo-cloudplex | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter |
+| `logo-cloudplex-type-h.svg` | content logo-cloudplex | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter |
+| `logo-junotwig-h.svg` | content logo-junotwig | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter |
+| `logo-tytotone-type-d.svg` | content logo-tytotone | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter |
+| `logo-tytotone-type-h.svg` | content logo-tytotone | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter |
+| `logo-zingzap-type-d.svg` | content logo-zingzap | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter |
+| `logo-zingzap-type-h.svg` | content logo-zingzap | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | mark and wordmark (colour state) joined into one SVG; the grey state is a CSS filter |
+| `loom.svg` | content int-video | webconsulting | generated | drawn for this site (Build/Templates/parley/images/int-*.svg) | a neutral glyph drawn for this site in place of a real brand’s logo |
+| `mock-0@2x.webp` | content mock-command | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `mock-1@2x.webp` | content mock-approval | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `mock-2@2x.webp` | content mock-steps | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `mock-3@2x.webp` | content mock-profile | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `notion.svg` | content int-docs | webconsulting | generated | drawn for this site (Build/Templates/parley/images/int-*.svg) | a neutral glyph drawn for this site in place of a real brand’s logo |
+| `onenote.svg` | content int-notes | webconsulting | generated | drawn for this site (Build/Templates/parley/images/int-*.svg) | a neutral glyph drawn for this site in place of a real brand’s logo |
+| `parley-logo.webp` | chrome parley-logo | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `parleys-plan.webp` | content benefit-plan | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `post-agent-memory.webp` | content post-agent-memory | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-agent-wrong.webp` | content post-agent-wrong | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-agentic-shift.webp` | content post-agentic-shift | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-customer-requests.webp` | content post-customer-requests | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-escalation.webp` | content post-escalation | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-minimal-agent.webp` | content post-minimal-agent | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-onboarding.webp` | content post-onboarding | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-parley-2.webp` | content post-parley-2 | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-routing-layer.webp` | content post-routing-layer | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `post-smaller-models.webp` | content post-smaller-models | webconsulting (AI-generated) | generated | Build/Templates/parley/image-prompts.json | painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces |
+| `pro-cloud.webp` | chrome pro-cloud | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `slack.svg` | content int-chat | webconsulting | generated | drawn for this site (Build/Templates/parley/images/int-*.svg) | a neutral glyph drawn for this site in place of a real brand’s logo |
+| `tcard-cloud.webp` | chrome tcard-cloud | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `trello.svg` | content int-boards | webconsulting | generated | drawn for this site (Build/Templates/parley/images/int-*.svg) | a neutral glyph drawn for this site in place of a real brand’s logo |
+| `waitlist-app.webp` | content waitlist-app | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `waitlist-avatar-1.webp` | content waitlist-face-1 | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `waitlist-avatar-2.webp` | content waitlist-face-2 | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `waitlist-avatar-3.webp` | content waitlist-face-3 | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `watermark.webp` | chrome watermark | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `wf-describe.webp` | content wf-describe | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `wf-hero.webp` | content wf-screen | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `wf1-customers.webp` | content wf-contacts | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `wf1-hero.webp` | content wf-lead | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `wf2-hero.webp` | content wf-inbound | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `wf2-prompt.webp` | content wf-rules | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | a typo in the label corrected (PROMT USED → PROMPT USED) |
+| `wf3-draft.webp` | content wf-draft | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | none (as published) |
+| `wf3-hero.webp` | content wf-ticket | Alex Prokhorov | [MIT](https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE) | agnilem/parley-astro@50a9056 | brand names and third-party logos in the screen repainted with neutral labels and glyphs (same layout, Geist type) |
+| `zapier.svg` | content int-automation | webconsulting | generated | drawn for this site (Build/Templates/parley/images/int-*.svg) | a neutral glyph drawn for this site in place of a real brand’s logo |
+
 <a id="tpl-ocra"></a>
 
 ## Ocra
@@ -697,6 +974,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 - Source: <https://github.com/formgong/ocra-template>, tag `v1.0.0`, commit `be13b0d90d4690a56e8c81e2bc166e11a4f7f0db`
 - Also from the author: `ocra-astro` (<https://downloads.formgong.com/formgong-templates/ocra-1.0.0/ocra-astro.zip>, sha256 `f67b7cf4066d5481d17531fd01652efff6cde7c8a09104755c5f8b560520ff26`)
 - Licence: MIT, Copyright (c) 2026 Formgong
+- Used in: `Resources/Private/Themes/Ocra/`, `Resources/Public/Themes/Ocra/`, `Resources/Private/Fixtures/Ocra/`, `Resources/Private/Forms/Ocra/`, `Resources/Private/Data/Sites/ocra.json`
 
 ### Licence text (MIT)
 
@@ -724,12 +1002,81 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| inter-latin-ext.woff2, inter-latin.woff2, inter-tight-latin-ext.woff2, inter-tight-latin.woff2 | [SIL Open Font License 1.1](#licence-7c29e7b1), `Resources/Public/Themes/Ocra/Fonts/OFL-Inter.txt` | Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter) |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `bowl.webp` | content bowl | Formgong (AI-generated) | [MIT](https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE) | formgong/ocra-template@be13b0d | none |
+| `bowls-group.webp` | content bowls-group | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (bowls-group; Shop: Bowls (collection tile and title band)) | converted from PNG to WebP, metadata stripped |
+| `cafe.webp` | content cafe | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (cafe; Commissions: past commissions) | converted from PNG to WebP, metadata stripped |
+| `class.webp` | content class | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (class; Workshops: page band) | converted from PNG to WebP, metadata stripped |
+| `clay-hill.webp` | content clay-hill | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (clay-hill; Journal: Where our clay comes from (title band, journal card)) | converted from PNG to WebP, metadata stripped |
+| `clay-wedging.webp` | content clay-wedging | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (clay-wedging; Journal: Where our clay comes from (inline)) | converted from PNG to WebP, metadata stripped |
+| `cups-group.webp` | content cups-group | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (cups-group; Shop: Cups and mugs (collection tile and title band)) | converted from PNG to WebP, metadata stripped |
+| `cups.webp` | content cups | Formgong (AI-generated) | [MIT](https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE) | formgong/ocra-template@be13b0d | none |
+| `door.webp` | content door | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (door; Visit: page band) | converted from PNG to WebP, metadata stripped |
+| `dune-plate.webp` | content dune-plate | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (dune-plate; Shop: Dune dinner plate) | converted from PNG to WebP, metadata stripped |
+| `evening-table.webp` | content evening-table | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (evening-table; Workshops: Private evenings (title band)) | converted from PNG to WebP, metadata stripped |
+| `faro.webp` | content faro | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (faro; Shop: Faro platter) | converted from PNG to WebP, metadata stripped |
+| `first-bowls.webp` | content first-bowls | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (first-bowls; Workshops: how a class goes) | converted from PNG to WebP, metadata stripped |
+| `gift-card.webp` | content gift-card | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (gift-card; Shop: Gift cards (title band)) | converted from PNG to WebP, metadata stripped |
+| `glaze-ash.webp` | content glaze-ash | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (glaze-ash; Journal: Four glazes, mixed by hand (inline)) | converted from PNG to WebP, metadata stripped |
+| `glaze-buckets.webp` | content glaze-buckets | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (glaze-buckets; Journal: Four glazes, mixed by hand (title band, journal card)) | converted from PNG to WebP, metadata stripped |
+| `glaze-dip.webp` | content glaze-dip | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (glaze-dip; Workshops: The glaze morning (title band)) | converted from PNG to WebP, metadata stripped |
+| `glazes.webp` | content glazes | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (glazes; Shop: four glazes) | converted from PNG to WebP, metadata stripped |
+| `harbour.webp` | content harbour | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (harbour; Visit: getting here) | converted from PNG to WebP, metadata stripped |
+| `hero.webp` | content hero | Formgong (AI-generated) | [MIT](https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE) | formgong/ocra-template@be13b0d | none |
+| `kiln-cones.webp` | content kiln-cones | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (kiln-cones; Journal: Kiln days (inline)) | converted from PNG to WebP, metadata stripped |
+| `kiln-night.webp` | content kiln-night | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (kiln-night; Journal: Kiln days (title band, journal card)) | converted from PNG to WebP, metadata stripped |
+| `kiln.webp` | content kiln | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (kiln; Shop: page band) | converted from PNG to WebP, metadata stripped |
+| `latte.webp` | content latte | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (latte; Shop: Latte jug) | converted from PNG to WebP, metadata stripped |
+| `lido.webp` | content lido | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (lido; Shop: Lido espresso cup) | converted from PNG to WebP, metadata stripped |
+| `lobby.webp` | content lobby | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (lobby; Commissions: past commissions) | converted from PNG to WebP, metadata stripped |
+| `mare.webp` | content mare | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (mare; Shop: Mare serving bowl) | converted from PNG to WebP, metadata stripped |
+| `molo.webp` | content molo | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (molo; Shop: Molo bottle) | converted from PNG to WebP, metadata stripped |
+| `olio.webp` | content olio | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (olio; Shop: Olio oil bottle) | converted from PNG to WebP, metadata stripped |
+| `olive.webp` | content olive | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (olive; Shop: Olive dish) | converted from PNG to WebP, metadata stripped |
+| `onda.webp` | content onda | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (onda; Shop: Onda bud vase) | converted from PNG to WebP, metadata stripped |
+| `pane.webp` | content pane | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (pane; Shop: Pane bowl) | converted from PNG to WebP, metadata stripped |
+| `parcel.webp` | content parcel | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (parcel; Shop: care and shipping) | converted from PNG to WebP, metadata stripped |
+| `pitcher.webp` | content pitcher | Formgong (AI-generated) | [MIT](https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE) | formgong/ocra-template@be13b0d | none |
+| `pitchers-group.webp` | content pitchers-group | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (pitchers-group; Shop: Pitchers and jars (collection tile and title band)) | converted from PNG to WebP, metadata stripped |
+| `plates-group.webp` | content plates-group | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (plates-group; Shop: Plates and platters (collection tile and title band)) | converted from PNG to WebP, metadata stripped |
+| `plates.webp` | content plates | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (plates; Commissions: past commissions) | converted from PNG to WebP, metadata stripped |
+| `riva.webp` | content riva | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (riva; Shop: Riva mug) | converted from PNG to WebP, metadata stripped |
+| `scoglio.webp` | content scoglio | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (scoglio; Shop: Scoglio vase) | converted from PNG to WebP, metadata stripped |
+| `second-bowl.webp` | content second-bowl | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (second-bowl; Shop: Seconds, Fornace bowl) | converted from PNG to WebP, metadata stripped |
+| `second-mug.webp` | content second-mug | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (second-mug; Shop: Seconds, Speckle mug) | converted from PNG to WebP, metadata stripped |
+| `second-plate.webp` | content second-plate | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (second-plate; Shop: Seconds, Terra plate) | converted from PNG to WebP, metadata stripped |
+| `second-vase.webp` | content second-vase | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (second-vase; Shop: Seconds, Dune vase) | converted from PNG to WebP, metadata stripped |
+| `seconds-group.webp` | content seconds-group | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (seconds-group; Shop: Seconds (collection tile and title band)) | converted from PNG to WebP, metadata stripped |
+| `sera.webp` | content sera | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (sera; Shop: Sera beaker) | converted from PNG to WebP, metadata stripped |
+| `sketch.webp` | content sketch | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (sketch; Commissions: four steps) | converted from PNG to WebP, metadata stripped |
+| `speckle-plate.webp` | content speckle-plate | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (speckle-plate; Shop: Speckle side plate) | converted from PNG to WebP, metadata stripped |
+| `student-bowl.webp` | content student-bowl | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (student-bowl; Workshops: first pieces) | converted from PNG to WebP, metadata stripped |
+| `student-cup.webp` | content student-cup | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (student-cup; Workshops: first pieces) | converted from PNG to WebP, metadata stripped |
+| `student-dish.webp` | content student-dish | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (student-dish; Workshops: first pieces) | converted from PNG to WebP, metadata stripped |
+| `studio.webp` | content studio | Formgong (AI-generated) | [MIT](https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE) | formgong/ocra-template@be13b0d | none |
+| `terra-dish.webp` | content terra-dish | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (terra-dish; Shop: Terra oven dish) | converted from PNG to WebP, metadata stripped |
+| `terra.webp` | content terra | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (terra; Shop: Terra jar) | converted from PNG to WebP, metadata stripped |
+| `vase.webp` | content vase | Formgong (AI-generated) | [MIT](https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE) | formgong/ocra-template@be13b0d | none |
+| `vases-group.webp` | content vases-group | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (vases-group; Shop: Vases (collection tile and title band)) | converted from PNG to WebP, metadata stripped |
+| `wheel-hands.webp` | content wheel-hands | webconsulting (AI-generated) | generated | Build/Templates/ocra/image-prompts.json (wheel-hands; Workshops: The Saturday class (title band)) | converted from PNG to WebP, metadata stripped |
+| `workshop.webp` | content workshop | Formgong (AI-generated) | [MIT](https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE) | formgong/ocra-template@be13b0d | none |
+
 <a id="tpl-halftone"></a>
 
 ## Halftone
 
 - Source: <https://github.com/ondelva/astro-theme-halftone>, tag `v1.1.2`, commit `d389a3d049b1754c42b0ba103bc644a8b3b4683a`
 - Licence: MIT, Copyright (c) 2026 ondelva
+- Used in: `Resources/Private/Themes/Halftone/`, `Resources/Public/Themes/Halftone/`, `Resources/Private/Fixtures/Halftone/`, `Resources/Private/Data/Sites/halftone.json`
 
 ### Licence text (MIT)
 
@@ -823,12 +1170,51 @@ photographs on purpose: the contributors are invented, and a real person's face 
 under an invented byline.
 ```
 
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| ibm-plex-mono-latin-400-normal.woff2, ibm-plex-mono-latin-600-normal.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/Halftone/Fonts/ibm-plex-mono/OFL.txt` | Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" |
+| schibsted-grotesk-latin-400-normal.woff2, schibsted-grotesk-latin-500-normal.woff2, schibsted-grotesk-latin-700-normal.woff2, schibsted-grotesk-latin-800-normal.woff2, schibsted-grotesk-latin-900-normal.woff2 | [SIL Open Font License 1.1](#licence-7c29e7b1), `Resources/Public/Themes/Halftone/Fonts/schibsted-grotesk/OFL.txt` | Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk) |
+| spectral-latin-400-italic.woff2, spectral-latin-400-normal.woff2, spectral-latin-600-italic.woff2, spectral-latin-600-normal.woff2 | [SIL Open Font License 1.1](#licence-d345c8e6), `Resources/Public/Themes/Halftone/Fonts/spectral/OFL.txt` | Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral) |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `a-ship-that-unloads-itself.DxPAhSIU_ZBuzgW.avif` | content a-ship-that-unloads-itself | Gordon Leggett | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | <https://commons.wikimedia.org/wiki/File:2024-09-11_HAPPINESS_BULKER_-_IMO_9919515_%E2%80%93_Port_Angeles_WA_USA.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `bois-raquet-in-december.B0frRAwR_Z23E6Ko.avif` | content bois-raquet-in-december | Trougnouf (Benoit Brummer) | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | <https://commons.wikimedia.org/wiki/File:Bois_Raquet,_in_the_High_Fens_%E2%80%93_Eifel_Nature_Park_(DSCF6655).jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `flinders-street-1927.3twNvh--_Z1pOqAW.avif` | content flinders-street-1927 | Victoria State Transport Authority, restored by Adam Cuerden | [PDM-1.0](https://creativecommons.org/publicdomain/mark/1.0/) | <https://commons.wikimedia.org/wiki/File:Flinders_Street_Station,_Melbourne,_at_the_intersection_of_Swanston_Street_and_Flinders_Street,_1927_-_Glass_plate.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `kreiensen-1963.3fdzIFn2_YrOHx.avif` | content kreiensen-1963 | Michael Gäbler | [CC-BY-3.0](https://creativecommons.org/licenses/by/3.0/) | <https://commons.wikimedia.org/wiki/File:Railway_station_Kreiensen_1963.JPG> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `lightning-over-the-mole.DJH9n5a1_ZBgwkX.avif` | content lightning-over-the-mole | Maxime Raynal from France | [CC-BY-2.0](https://creativecommons.org/licenses/by/2.0/) | <https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `one-island-two-directions.246eQL0p_Z1tGW4l.avif` | content one-island-two-directions | Diliff | [CC-BY-3.0](https://creativecommons.org/licenses/by/3.0/) | <https://commons.wikimedia.org/wiki/File:Clapham_Common_Tube_Station_Platforms_-_Oct_2007.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `portrait-arun-pelletier.BxNa0O_I_Z22rkFy.avif` | content portrait-arun-pelletier | ondelva | [MIT](https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE) | ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs) | none (drawn by the theme, converted to WebP) |
+| `portrait-dessie-okonkwo.BcXtl6xA_1ybiyR.avif` | content portrait-dessie-okonkwo | ondelva | [MIT](https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE) | ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs) | none (drawn by the theme, converted to WebP) |
+| `portrait-linnea-holm.BTCiv1t8_26npVt.avif` | content portrait-linnea-holm | ondelva | [MIT](https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE) | ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs) | none (drawn by the theme, converted to WebP) |
+| `portrait-mira-halvorsen.Drfgryuy_2jqLjU.avif` | content portrait-mira-halvorsen | ondelva | [MIT](https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE) | ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs) | none (drawn by the theme, converted to WebP) |
+| `portrait-rafael-viana.C7RPumJR_gXzXb.avif` | content portrait-rafael-viana | ondelva | [MIT](https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE) | ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs) | none (drawn by the theme, converted to WebP) |
+| `portrait-soo-jin-pae.C8CfYMFy_Z1QOODG.avif` | content portrait-soo-jin-pae | ondelva | [MIT](https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE) | ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs) | none (drawn by the theme, converted to WebP) |
+| `seven-hundred-and-fifty-kilovolts.C6hVdl2__Z1vE541.avif` | content seven-hundred-and-fifty-kilovolts | Novoklimov | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | <https://commons.wikimedia.org/wiki/File:High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `stratford-1935.Dpbjxcm1_22wGW8.avif` | content stratford-1935 | George Everett Marsh Jr. | [PDM-1.0](https://creativecommons.org/publicdomain/mark/1.0/) | <https://commons.wikimedia.org/wiki/File:Dust_storm_approaching_Stratford,_Texas.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-catamaran-at-panormitis.C1zf-k7b_2eo8Lg.avif` | content the-catamaran-at-panormitis | Jebulon | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | <https://commons.wikimedia.org/wiki/File:Dodekanisos_express_Panormitis.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-cranes-at-kieldrecht.B2o1QLGo_1Iabnx.avif` | content the-cranes-at-kieldrecht | Trougnouf (Benoit Brummer) | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | <https://commons.wikimedia.org/wiki/File:Container_cranes_at_the_MPET-_MSC_PSA_European_Terminal_in_Port_of_Antwerp_(Kieldrecht,_Belgium)_during_the_sunset_civil_twilight_(DSCF3901).jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-line-past-doel.BSFHhDIL_2i0uwJ.avif` | content the-line-past-doel | Trougnouf (Benoit Brummer) | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | <https://commons.wikimedia.org/wiki/File:Railway_and_the_Doel_nuclear_power_station_cooling_tower_during_sunset_civil_twilight_in_Kieldrecht,_Belgium_(DSCF3913).jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-lion-and-the-lighthouse.BmNQ47QL_1KCK5e.avif` | content the-lion-and-the-lighthouse | Julian Herzog | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | <https://commons.wikimedia.org/wiki/File:Lindau_Harbor_Lake_Constance_MS_Schwaben_01.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-platform-built-at-home.DG-snKZS_Z1w6Ymz.avif` | content the-platform-built-at-home | Divulgação Petrobras / ABr | [CC-BY-3.0-BR](https://creativecommons.org/licenses/by/3.0/br/deed.en) | <https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil).jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-ridge-at-khongoryn-els.ComFQ1dM_2sulBj.avif` | content the-ridge-at-khongoryn-els | Bernard Gagnon | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | <https://commons.wikimedia.org/wiki/File:Khongoryn_Els_14.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-roots-of-a-coast.BFbOLZDi_Z1IzRpF.avif` | content the-roots-of-a-coast | NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey. Story by Kasha Patel. | [PDM-1.0](https://creativecommons.org/publicdomain/mark/1.0/) | <https://commons.wikimedia.org/wiki/File:Guineabissau_oli_2018137_lrg.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-spiral-at-brusio.Bfq0uEz6_ZSu7IP.avif` | content the-spiral-at-brusio | Kabelleger / David Gubler | [CC-BY-3.0](https://creativecommons.org/licenses/by/3.0/) | <https://commons.wikimedia.org/wiki/File:RhB_ABe_4-4_III_Kreisviadukt_Brusio.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-turbine-hall-at-kachlet.CObyYwyL_1pvijl.avif` | content the-turbine-hall-at-kachlet | High Contrast | [CC-BY-3.0-DE](https://creativecommons.org/licenses/by/3.0/de/deed.en) | <https://commons.wikimedia.org/wiki/File:Turbinenhaus,_Laufwasserkraftwerk_Kachlet.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-water-that-cools-it.SOsis0YX_ZoxHUx.avif` | content the-water-that-cools-it | Vasily Iakovlev | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | <https://commons.wikimedia.org/wiki/File:Reftinsky_reservoir_of_Sverdlovsk_region.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+| `the-windmill-and-the-tower.C0SU10CN_ZA9nAU.avif` | content the-windmill-and-the-tower | Trougnouf (Benoit Brummer) | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | <https://commons.wikimedia.org/wiki/File:De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3859).jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
+
 <a id="tpl-quiet-pages"></a>
 
 ## Quiet Pages
 
 - Source: <https://github.com/xocothemes/quietpages>, tag `v3.0.1`, commit `dfaf8e31cd1755fcb9b54fab6f96173d92c710c1`
 - Licence: MIT, Copyright (c) 2026 Andrei Alba
+- Used in: `Resources/Private/Themes/QuietPages/`, `Resources/Public/Themes/QuietPages/`, `Resources/Private/Fixtures/QuietPages/`, `Resources/Private/Forms/QuietPages/`, `Resources/Private/Data/Sites/quiet-pages.json`
 
 ### Licence text (MIT)
 
@@ -1116,12 +1502,43 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| Geist-Variable.woff2, GeistMono-Variable.woff2 | [SIL Open Font License 1.1](#licence-25f58600), `Resources/Public/Themes/QuietPages/Fonts/OFL-Geist.txt` | Copyright (c) 2023 Vercel, in collaboration with basement.studio |
+| newsreader-latin-ext-italic.woff2, newsreader-latin-ext.woff2, newsreader-latin-italic.woff2, newsreader-latin.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/QuietPages/Fonts/OFL-Newsreader.txt` | Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader) |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `about.CzfB2WbA_Z1c8pcO.webp` | content cover-library | Trnava University | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/sd8uJsf4XM4> | none (as published) |
+| `binding-thread.xqNxOmhq_28vdxg.webp` | content thread | Dane Deaner | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/JNpmCYZID68> | cropped by the template author |
+| `cover.CMwM0q0m_Z1tHSM6.webp` | content cover-harbour | Philippe BONTEMPS | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/j9sWBE4jeWQ> | none (as published) |
+| `cover.C_NuESTM_qlwzd.webp` | content cover-column | Brett Jordan | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/LtDiekEGH0Y> | none (as published) |
+| `cover.Cm5PxJC__1AohWa.webp` | content cover-walk | Jon Flobrant | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/_r19nfvS3wY> | none (as published) |
+| `cover.D3ncYwyv_WwvBk.webp` | content cover-pen | Aaron Burden | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/y02jEX_B0O0> | none (as published) |
+| `cover.D3rL5dqR_Z14efCY.webp` | content cover-screens | Azwedo L.LC | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/Q7gIMX0Uf3Y> | logo on the cup retouched out (third-party trademark), re-encoded as WebP |
+| `cover.DO-sRHQV_Zy5Q2O.webp` | content cover-desk | Daniil Komov | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/kGckUUhBJC8> | none (as published) |
+| `cover.a2uDgr_Q_Hgrvj.webp` | content cover-bindery | Dane Deaner | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/JNpmCYZID68> | none (as published) |
+| `elena-march.CIdtdOlG_Z222ITP.webp` | content portrait-elena | webconsulting (AI-generated) | generated | Build/Templates/quiet-pages/image-prompts.json (elena-march) | converted from PNG to WebP (per-image edits in image-prompts.json) |
+| `figure-chair.webp` | content figure-chair | webconsulting (AI-generated) | generated | Build/Templates/quiet-pages/image-prompts.json (figure-chair) | converted from PNG to WebP (per-image edits in image-prompts.json) |
+| `figure-quay.webp` | content figure-quay | webconsulting (AI-generated) | generated | Build/Templates/quiet-pages/image-prompts.json (figure-quay) | converted from PNG to WebP (per-image edits in image-prompts.json) |
+| `figure-sewing-frame.webp` | content figure-sewing-frame | webconsulting (AI-generated) | generated | Build/Templates/quiet-pages/image-prompts.json (figure-sewing-frame) | converted from PNG to WebP (per-image edits in image-prompts.json) |
+| `figure-towpath.webp` | content figure-towpath | webconsulting (AI-generated) | generated | Build/Templates/quiet-pages/image-prompts.json (figure-towpath) | converted from PNG to WebP (per-image edits in image-prompts.json) |
+| `hero-mist.cj0qzTaS_ZAw9q5.webp` | content opening-hills | webconsulting (AI-generated) | generated | Build/Templates/quiet-pages/image-prompts.json (opening-hills) | converted from PNG to WebP (per-image edits in image-prompts.json) |
+| `mira-iwasaki.CCQEjttq_ZxzRLv.webp` | content portrait-mira | webconsulting (AI-generated) | generated | Build/Templates/quiet-pages/image-prompts.json (mira-iwasaki) | converted from PNG to WebP (per-image edits in image-prompts.json) |
+| `printed-page.Bnx4Gam-_1wneAk.webp` | content printed-page | Brett Jordan | [Unsplash](https://unsplash.com/license) | <https://unsplash.com/photos/LtDiekEGH0Y> | cropped by the template author |
+| `samuel-okafor.BBOIWS0a_Z2pVE42.webp` | content portrait-samuel | webconsulting (AI-generated) | generated | Build/Templates/quiet-pages/image-prompts.json (samuel-okafor) | converted from PNG to WebP (per-image edits in image-prompts.json) |
+
 <a id="tpl-yoga-fitness"></a>
 
 ## Yoga Fitness
 
 - Source: <https://github.com/Scintillaweb/Yoga-Fitness>, no tag, commit `e39096020ae7a04f1699dd9df114d5b964caf8ae`
 - Licence: MIT, Copyright (c) 2026 Scintillaweb
+- Used in: `Resources/Private/Themes/YogaFitness/`, `Resources/Public/Themes/YogaFitness/`, `Resources/Private/Fixtures/YogaFitness/`, `Resources/Private/Forms/YogaFitness/`, `Resources/Private/Data/Sites/yoga-fitness.json`
 
 ### Licence text (MIT)
 
@@ -1638,6 +2055,58 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
+### Fonts
+
+| Files | Licence | Copyright |
+|---|---|---|
+| 160bc54d9b8fd94c.woff2, 43d7d59c8ae4be2c.woff2, d0af4a32285ac127.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/YogaFitness/Fonts/OFL-InstrumentSerif.txt` | Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) |
+
+### Images and media
+
+| File | Role | Author | Licence | Source | Changes |
+|---|---|---|---|---|---|
+| `avatar-01.webp` | content avatar-1 | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (avatar-1) | PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped) |
+| `avatar-02.webp` | content avatar-2 | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (avatar-2) | PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped) |
+| `avatar-03.webp` | content avatar-3 | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (avatar-3) | PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped) |
+| `band-classes.webp` | content band-classes | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (band-classes) | PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped) |
+| `band-coaches.webp` | content band-coaches | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (band-coaches) | PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped) |
+| `band-credits.webp` | content band-credits | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (band-credits) | PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped) |
+| `band-memberships.webp` | content band-memberships | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (band-memberships) | PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped) |
+| `band-retreats.webp` | content band-retreats | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (band-retreats) | PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped) |
+| `blog-01.webp` | content blog-01 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/660599 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `blog-02.webp` | content blog-02 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1127997 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `blog-03.webp` | content blog-03 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1223742 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `blog-04.webp` | content blog-04 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1223745 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `blog-05.webp` | content blog-05 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/956878 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `blog-06.webp` | content blog-06 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/780205 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `class-breathwork.webp` | content class-breathwork | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1058656 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `class-hatha.webp` | content class-hatha | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1067181 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `class-power.webp` | content class-power | Q000024 via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1622675 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `class-prenatal.webp` | content class-prenatal | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/711905 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `class-vinyasa.webp` | content class-vinyasa | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1344475 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `class-yin.webp` | content class-yin | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/661341 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `coach-01.webp` | content coach-maya | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (coach-maya) | PNG 1024 × 1536 cropped to 900 × 1200 and converted to WebP (cwebp -q 82, metadata stripped) |
+| `coach-02.webp` | content coach-02 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1391675 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `coach-03.webp` | content coach-sofia | webconsulting (AI-generated) | generated | Build/Templates/yoga-fitness/image-prompts.json (coach-sofia) | PNG 1024 × 1536 cropped to 900 × 1200 and converted to WebP (cwebp -q 82, metadata stripped) |
+| `coach-04.webp` | content coach-04 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1094338 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `cta-coast.webp` | content cta-coast | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/7904 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `focus-seated.webp` | content focus-seated | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1084638 via Scintillaweb/Yoga-Fitness@e390960 public/images/focus-seated.webp (copied unchanged) | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `gallery-01.webp` | content gallery-01 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1338804 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `gallery-02.webp` | content gallery-02 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1002100 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `gallery-03.webp` | content gallery-03 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/493352 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `gallery-04.webp` | content gallery-04 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/949488 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `page-404.webp` | content page-404 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/6169 (crop of retreat-03) via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `page-blog.webp` | content page-blog | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/820708 (crop of yoga-meditation) via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `page-contact.webp` | content page-contact | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1058656 (crop of class-breathwork) via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `retreat-01.webp` | content retreat-01 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1179715 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `retreat-02.webp` | content retreat-02 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1349125 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `retreat-03.webp` | content retreat-03 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/6169 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `story-01.webp` | content story-01 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1344434 via Scintillaweb/Yoga-Fitness@e390960 public/images/story-01.webp (copied unchanged) | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `story-02.webp` | content story-02 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1199720 via Scintillaweb/Yoga-Fitness@e390960 public/images/story-02.webp (copied unchanged) | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `story-03.webp` | content story-03 | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/915196 via Scintillaweb/Yoga-Fitness@e390960 public/images/story-03.webp (copied unchanged) | cropped, resized and converted to WebP by Scintillaweb for the template |
+| `yoga-hero.webp` | content yoga-hero | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/1175713 via Scintillaweb/Yoga-Fitness@e390960 | cropped, darkened at the top, resized and converted to WebP by Scintillaweb for the template |
+| `yoga-meditation.webp` | content yoga-meditation | CC0-Photographers via pxhere.com | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | pxhere.com/en/photo/820708 via Scintillaweb/Yoga-Fitness@e390960 | cropped, resized and converted to WebP by Scintillaweb for the template |
+
 ## Licence texts
 
 Full texts of the font and asset licences referenced above, each once.
@@ -1689,6 +2158,467 @@ new environment.
 writer or other person who contributed to the Font Software.
 
 PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+### SIL Open Font License 1.1 <a id="licence-b6b934ac"></a>
+
+```text
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+### SIL Open Font License 1.1 <a id="licence-f25ec76f"></a>
+
+```text
+Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+### SIL Open Font License 1.1 <a id="licence-7c29e7b1"></a>
+
+```text
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+### SIL Open Font License 1.1 <a id="licence-d345c8e6"></a>
+
+```text
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+### SIL Open Font License 1.1 <a id="licence-25f58600"></a>
+
+```text
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of the Font Software, to use, study, copy, merge, embed, modify,
 redistribute, and sell modified and unmodified copies of the Font

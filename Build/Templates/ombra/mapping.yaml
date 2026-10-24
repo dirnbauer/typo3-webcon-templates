@@ -1,0 +1,672 @@
+# Ombra — mapping for `ddev typo3 webcon-templates:import ombra`.
+# Schema: Documentation/Developer/Importer.md. Source: snapshot/pages/index.html
+# (xocothemes/ombra @3d005a7, MIT, Copyright (c) 2026 Andrei Alba; the copy lives in
+# snapshot/content/src/config/home.ts and site.ts). Every section of the one-pager is mapped,
+# in source order, onto the shared archetypes of Build/Data/archetypes.json.
+#
+# Identity scrub (contract §2): the Michelin stars SVG and every star claim, the real
+# restaurants (Mugaritz, Etxebarri) and the real composer (Luis Tinoco) are rewritten below;
+# the Milan phone and house@ombra.rest live only in the brand settings, replaced by fictional
+# data (Configuration/Sets/TemplateOmbra/settings.yaml). Headlines whose accent is a
+# <span class="display-italic"> (not <em>) are written as literal values in the template's own
+# words, with the *accent* and | line-break markers of contract §4.
+schema: 1
+template: ombra
+route: /
+rootUid: 7010
+locale: en-GB
+websiteTitle: Ombra
+
+strip:
+  drop:
+    - '.brand-stars'                 # Michelin stars artwork (trademark), never shipped
+    - 'form.reservation-form'        # mailto form → EXT:form definition Forms/Ombra/reservation.form.yaml
+
+# Upstream's in-page anchors. The one-pager keeps its sections' ids (#concept, #menu, #chef,
+# #interior, #reserve), so the hero's "Reserve a seat" stays in-page on home.
+links:
+  anchors:
+    '#top': '{{page:home}}'
+    '#reserve': '{{page:home}}#reserve'
+    '#concept': '{{page:home}}#concept'
+    '#menu': '{{page:menu}}'
+    '#chef': '{{page:chef}}'
+    '#interior': '{{page:sala}}'
+
+text:
+  curlyQuotes: true
+  replace:
+    - {from: 'Wed - Sat', to: 'Wed – Sat'}
+    - {from: 'EUR', to: '€'}
+    - {from: 'Albarino', to: 'Albariño'}
+    - {from: 'Rias Baixas', to: 'Rías Baixas'}
+    - {from: 'Mencia', to: 'Mencía'}
+  regex:
+    - {pattern: '/ - /', to: ' — '}
+  deny: ['Mugaritz', 'Etxebarri', 'Tinoco', 'ombra.rest', '4477 0014', 'vercel.app']
+
+layout:
+  header: 'body header.site-header'
+  footer: 'body footer.site-footer'
+
+css:
+  mode: plain
+  routes: ['/']
+  # Upstream's inline script set html.reveal-ready and .reveal.is-visible; the shared runtime
+  # (Documentation/Developer/JavaScript.md, module "reveal") sets [data-tpl-reveal-state]
+  # "out" | "in" only when it armed an element, so nothing is hidden if a module fails, under
+  # reduced motion, in the Visual Editor or without JavaScript. Specific rules first.
+  replace:
+    - {from: '.reveal-ready .reveal.is-visible{', to: '.reveal[data-tpl-reveal-state="in"]{'}
+    - {from: '.reveal-ready .reveal{', to: '.reveal[data-tpl-reveal-state]{'}
+    - {from: '.reveal-ready ', to: ''}
+
+# Theme chrome → Resources/Private/Language/Themes/ombra.xlf (domain webcon_templates.themes.ombra).
+# The importer owns the whole file: frontend chrome first, then the backend wording of the
+# theme set (CType titles, variants, tones, backend layouts), all English (contract §8).
+labels:
+  skip.link: 'a.skip-link'
+  header.home: {select: 'header a.brand', attr: aria-label}
+  header.navigation: {select: 'header nav.nav-links', attr: aria-label}
+  header.reserve: 'header nav.nav-links a.button-link'
+  menu.toggle: 'header summary.mobile-nav__toggle'
+  menu.navigation: {select: 'header nav.mobile-nav__panel', attr: aria-label}
+  menu.notes: {select: 'aside.menu-aside', attr: aria-label}
+  menu.pairing: {source: 'Pairing', note: 'Visually hidden prefix of a course''s pairing (the ember line on the right).'}
+  form.title: {source: 'Request a table', note: 'Eyebrow over the reservation form (upstream form > p.label-eyebrow).'}
+  form.confirm: {source: 'Fields marked * are required. At a real counter every request is confirmed personally within 24 hours.', note: 'Muted line under the request button (upstream form > p:last-child): explains the required mark and keeps upstream''s promise as what a real counter would do (the form''s StaticText is the one demo notice).'}
+  form.thanks: {source: 'Thank you.', note: 'Headline of the confirmation that replaces the reservation form.'}
+  form.again: {source: 'Request another table'}
+  footer.visit: 'footer .footer-col:nth-child(2) > p.label-eyebrow'
+  footer.hours: 'footer .footer-col:nth-child(3) > p.label-eyebrow'
+  footer.elsewhere: 'footer .footer-col:nth-child(4) > p.label-eyebrow'
+  footer.instagram: 'footer .footer-col li:nth-child(1) a'
+  footer.journal: 'footer .footer-col li:nth-child(2) a'
+  footer.spotify: 'footer .footer-col li:nth-child(3) a'
+  footer.signal: 'footer .footer-bottom p:last-child'
+  footer.copyright: {source: '© {year} {siteName}. All rights reserved.', note: 'ICU: year and siteName are named arguments.'}
+  footer.navigation: {source: 'Site'}
+  footer.legal: {source: 'Legal'}
+  footer.disclaimer: {source: 'A fictional restaurant: names, menus and prices are examples.'}
+  error.code: {source: '404', note: 'Oversized numeral on the error page (decorative, aria-hidden).'}
+  # Backend wording (theme set page.tsconfig and backend layouts).
+  wizard.group: {source: 'Ombra'}
+  ctype.hero: {source: 'Opening (photo or page title)'}
+  ctype.marquee: {source: 'Ingredient ticker'}
+  ctype.split: {source: 'Story with photographs'}
+  ctype.itemlist: {source: 'Tasting menu'}
+  ctype.banner: {source: 'Room photograph with notes'}
+  ctype.contact: {source: 'Reservation'}
+  ctype.faq: {source: 'Questions'}
+  variant.hero.11: {source: 'Full-bleed photograph, headline at the foot'}
+  variant.hero.14: {source: 'Page title band'}
+  variant.marquee.10: {source: 'Ingredient ticker'}
+  variant.split.10: {source: 'Concept: text, framed photograph, fire and quote'}
+  variant.split.11: {source: 'Chef: portrait, quote and timeline'}
+  variant.itemlist.10: {source: 'Six movements with pairings'}
+  variant.banner.11: {source: 'Sala: headline over the room, notes below'}
+  variant.contact.10: {source: 'Reserve: details and request form'}
+  variant.faq.10: {source: 'Question list'}
+  tone.default: {source: 'Night'}
+  tone.tone-muted: {source: 'Ember-lit surface'}
+  backendLayout.home: {source: 'Ombra: home (one-pager)'}
+  backendLayout.page: {source: 'Ombra: inner page'}
+  backendLayout.error: {source: 'Ombra: error page'}
+  backendLayout.main: {source: 'Main content'}
+
+sections:
+  hero:
+    select: 'section#top'
+    archetype: hero
+    variant: fullbleed
+    header_layout: 1
+    frame_class: default
+    fields:
+      eyebrow: '.hero-heading > p.label-eyebrow'                         # Tasting Counter — Twelve Seats
+      header: {value: 'We cook|*with the dark*|and a little fire.'}
+      lead: '.hero-copy > p'
+      cta_label: {select: '.hero-actions a', replace: [{from: ' ->', to: ''}]}   # the arrow is the skin's
+      cta_link: {select: '.hero-actions a', attr: href}
+    files:
+      image: '.hero > img.media-fill'
+
+  marquee:
+    select: 'section.marquee'
+    archetype: marquee
+    variant: ticker
+    header_layout: 100                                                   # the track's accessible name
+    drop: ['b']                                                 # the ember asterisks are the skin's
+    fields:
+      header: {select: ':scope', attr: aria-label}                       # Ombra values
+    items:
+      select: '.marquee-track > span'
+      limit: 10                                                          # upstream repeats the ten for the loop
+      fields:
+        title: ':scope'
+
+  concept:
+    select: 'section#concept'
+    archetype: split
+    variant: editorial
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: '.section-kicker .label-eyebrow'                          # 01 — Concept
+      header: {value: 'A room held together|*by heat,* by hands,|by the quiet between courses.'}
+      bodytext: {select: '.text-block', html: true}
+      caption: '.figure-detail figcaption'                               # Fig. 01 — Vessel, raku, 2026
+      quote_text: '.quote-block blockquote'
+      author: {value: 'Elia Marchetti'}
+      role: {value: 'Chef'}
+    files:
+      image: '.figure-detail img'                                        # the raku bowl (framed, 4:5)
+      images: '.fire-media img'                                          # the hearth (16:10, beside the quote)
+
+  tasting:
+    select: 'section#menu'
+    archetype: itemlist
+    variant: menu
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      eyebrow: '.section-kicker .label-eyebrow'                          # 02 — Tasting
+      header: {value: 'Six movements,|*one evening,*|written that morning.'}
+      caption: '.menu-aside > p.label-eyebrow'                           # Mise — week 47
+      note: '.menu-aside > p:last-child'                                 # €245 per guest …
+    files:
+      image: '.menu-aside img'
+    items:
+      select: 'ol.course-list > li.course'
+      fields:
+        kicker: '.course-number'                                         # I … VI
+        accent: {select: 'h3 > span.display-italic', optional: true}     # of the orchard (italic)
+        title:
+          select: 'h3'
+          # The h3 holds "First Light <span>of the orchard</span>": keep the roman part only.
+          replace:
+            - {from: ' of the orchard', to: ''}
+            - {from: ' after the storm', to: ''}
+            - {from: ' kept overnight', to: ''}
+            - {from: ' patiently', to: ''}
+            - {from: ' and cooled', to: ''}
+        text: ':scope > p'
+        value: '.pairing'                                                # Cider — Asturias, 2022
+
+  chef:
+    select: 'section#chef'
+    archetype: split
+    variant: chef
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: '.section-kicker .label-eyebrow'                          # 03 — The Chef
+      header: {value: 'Elia Marchetti.|*A quiet cook,* a patient room.'}
+      quote_text: '.chef-quote'
+    files:
+      image: '.chef-media img'
+    items:
+      select: 'ul.timeline > li'
+      fields:
+        title: 'time'                                                    # the year
+        text:
+          select: 'span'
+          # Real restaurants and the star claims are not ours to borrow (contract §2).
+          replace:
+            - {from: 'Stages at Mugaritz and Etxebarri.', to: 'Stages in the Basque hills.'}
+            - {from: 'First star. Refuses to expand.', to: 'Five years in. Refuses to expand.'}
+            - {from: 'Second star. Same twelve seats.', to: 'Ten years at the counter. Same twelve seats.'}
+
+  interior:
+    select: 'section#interior'
+    archetype: banner
+    variant: interior
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      eyebrow: '.interior-caption .label-eyebrow'                        # 04 — Sala
+      header: {value: 'Terracotta walls, *one candle,* oak older than the city.'}
+    files:
+      image: '.interior-hero > img'
+    items:
+      select: '.feature-grid > section'
+      fields:
+        title: ':scope > p.label-eyebrow'                                # Materials / Light / Sound
+        text:
+          select: ':scope > p:not(.label-eyebrow)'
+          replace:
+            - {from: 'A custom playlist by composer Luis Tinoco.', to: 'A playlist written for the room by a composer friend of the house.'}
+
+  reserve:
+    select: 'section#reserve'
+    archetype: contact
+    variant: reserve
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: '.reservation-copy > p.label-eyebrow'                     # 05 — Reserve
+      header: {value: 'Twelve seats.|*Two seatings.*|One evening at a time.'}
+      lead: '.reservation-copy > p.reveal-delay-1'
+      # The request form is an EXT:form element in the data folder (page "data" below);
+      # the contact skin renders the form it points to (Forms/Ombra/reservation.form.yaml).
+      records: {value: '{{record:data/reservation-form}}', raw: true}
+    files:
+      image: {select: 'img.reservation-bg', alt: ''}                    # the candle and the glass, a dim backdrop
+    facts:
+      select: '.reservation-facts > div'
+      fields:
+        label: ':scope > p.label-eyebrow'                                # Service / Quiet days
+        value: {select: ':scope > p:not(.label-eyebrow)', multiline: true}
+
+
+
+# Page tree. The upstream is a one-pager: home keeps every section in source order. Inner pages
+# go deeper than home and never repeat it: each opens with a hero "page" band (layout 14 = the
+# page's h1) with its own picture and new facts, then content home does not have, and ends with a
+# next step (the reservation form or a closing band with "Reserve a seat") whose eyebrow and facts
+# belong to that page. Home's numbered eyebrows (01 — Concept … 05 — Reserve) stay on home; inner
+# pages use plain ones. Pictures: no inner page reuses a photo home shows (the chef's portrait on
+# the chef's own page and the candle behind the form on Reserve are the sections those pages are
+# about); the inner pages' pictures are generated in the same grade (image-prompts.json) and ship
+# as assets.yaml `derived/` files, referenced by their fixture path.
+# One story for the menu: nothing is written ahead; each morning the kitchen writes that night's
+# six movements from what came in (home: "written that morning"); the menu page shows one evening
+# of last week. Reserve, Menu, Chef, Sala and Image credits use spare uids (root+3 … root+7), so the
+# theme set can name them in settings.yaml (header button = navigation.ctaPage, footer list =
+# navigation.footerPages). "Concept" is a link page (doktype 3) to the one-pager's section, so the
+# header keeps upstream's four entries plus the Reserve button; TYPO3 renders a link page's target
+# in place when its slug is opened, so a redirect in the data folder sends /concept to #concept.
+# One label per intent: every link to the form says "Reserve a seat" (the header button keeps
+# upstream's "Reserve").
+pages:
+  - key: home
+    route: /
+    title: Tasting counter
+    navTitle: Home
+    slug: /
+    backendLayout: WebconOmbraHome
+    backendLayoutNextLevel: WebconOmbraPage
+    description: 'Ombra is a counter for twelve behind an unmarked door in the old quarter: one menu, one season, one fire at the centre of the room. Six courses, two seatings, Wednesday to Saturday.'
+    content: [hero, marquee, concept, tasting, chef, interior, reserve]
+    children:
+      - key: concept-link
+        title: Concept
+        slug: /concept
+        doktype: 3
+        fields: {link: '{{page:home}}#concept'}
+        content: []
+      - key: menu
+        uid: 7014
+        title: The tasting menu
+        navTitle: Menu
+        slug: /menu
+        description: 'One evening of last week’s six-course tasting menu at Ombra, course by course: where each ingredient comes from, how it is cooked, the glass poured with it, and what else arrives at the counter.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: The menu
+              header: 'What the fire|*cooked last week*'
+              lead: 'There is no menu to read ahead: each morning the kitchen writes that night’s six movements from what came in. This is how they read on Saturday of last week, as they were served, over about three hours at the counter.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-pass-1d117198.webp', alt: 'A row of finished courses on the oak pass under two brass lamps, ready to go out'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Length, value: About three hours}}
+                - {fields: {label: Written, value: Each morning}}
+                - {fields: {label: Vegetarian, value: 'Every night, on request'}}
+          - key: courses
+            ctype: webcon_templates_itemlist
+            layout: 10
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              eyebrow: Six movements
+              header: 'Last week,|*course by course*'
+              caption: 'III — The Ember, kept overnight'
+              note: 'Served on Saturday of week 47, second seating. Every course is finished on the counter, in front of the guest who eats it.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-course-19eac92d.webp', alt: 'An ash-baked beetroot split open beside aged sheep’s butter on a raku plate'}
+            collections:
+              webcon_items:
+                - fields:
+                    kicker: I
+                    title: First Light
+                    accent: of the orchard
+                    text: 'Quince, raw cream, bitter almond, a whisper of smoke from the morning’s first coals.'
+                    content: '<p>The quinces come from one old tree in an orchard outside town and bake whole overnight in the cooling bread oven; the cream is skimmed that morning and never heated.</p><p><em>In the glass:</em> a dry, cloudy cider from a single orchard in Asturias, poured from a height to wake it up, as it is at home.</p>'
+                    value: 'Cider — Asturias, 2022'
+                - fields:
+                    kicker: II
+                    title: Tide
+                    accent: after the storm
+                    text: 'Day-boat langoustine, fennel pollen, the brine of its own shell reduced to glass.'
+                    content: '<p>The langoustines come in on the night boat and cook for less than a minute over vine cuttings, in their shells. The shells are roasted again, pressed and reduced until the stock sets clear.</p><p><em>In the glass:</em> an Albariño grown within sight of the sea, salty and bright, from a grower who still picks by hand.</p>'
+                    value: 'Albariño — Rías Baixas, 2021'
+                - fields:
+                    kicker: III
+                    title: The Ember
+                    accent: kept overnight
+                    text: 'Heirloom beet buried in ash since dawn, aged sheep’s butter, sourdough crust.'
+                    content: '<p>The beetroot goes into the ash at dawn and stays there all day, so it is sweet right through and smoky only at the skin. The butter is from sheep’s milk, aged for six weeks in the cellar.</p><p><em>In the glass:</em> a pale Trousseau from the Jura, served a little cool, whose red fruit meets the earth of the beet.</p>'
+                    value: 'Trousseau — Jura, 2020'
+                - fields:
+                    kicker: IV
+                    title: 'An Animal,'
+                    accent: patiently
+                    text: 'Forty-day lamb shoulder cooked beside the fire, charred allium, fermented plum.'
+                    content: '<p>The lamb comes from a flock that grazes the salt meadows up the coast. The shoulder hangs beside the fire for six hours and is turned by hand; the plums were fermented last autumn.</p><p><em>In the glass:</em> a Mencía from old vines on slate in the Bierzo, poured from a magnum opened an hour before the seating.</p>'
+                    value: 'Mencía — Bierzo, 2018'
+                - fields:
+                    kicker: V
+                    title: 'Field, Burnt'
+                    accent: and cooled
+                    text: 'Toasted grain ice, hazelnut praline, a cold pour of single-estate olive oil.'
+                    content: '<p>The grain is toasted over the embers until it smells of bread crust, steeped in milk overnight and churned that afternoon. The olive oil is poured cold, at the counter.</p><p><em>In the glass:</em> a small pour of Pedro Ximénez from Montilla, more than twenty-five years in the barrel, dark and raisined.</p>'
+                    value: 'PX — Montilla, 1998'
+                - fields:
+                    kicker: VI
+                    title: Last Word
+                    text: 'Bitter chocolate, fig leaf, salt from the cliffs at Llanes.'
+                    content: '<p>The chocolate melts over the last of the coals, the fig leaves dry in the warmth of the hearth and are ground by hand, and the salt is raked from the rocks below the cliffs.</p><p><em>In the glass:</em> the house genever, steeped with fig leaf and smoked juniper, served cold in a small stone cup.</p>'
+                    value: 'Genever — house infusion'
+          - key: pairings
+            ctype: webcon_templates_split
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Pairings
+              header: 'A glass|*for each movement*'
+              bodytext: '<p>The wine pairing follows the fire, not a map: small growers, little intervention, mostly from the Atlantic edge of Spain and the hills of the Jura. Each glass is poured with its course and explained only if you ask.</p><p>The pairing without alcohol is made in the kitchen the same week as the food: shrubs from the orchard, a cold-smoked tea, verjus, and a ferment of the plums that end up in the fourth course.</p>'
+              caption: 'The second pour, by the hearth'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-pour-8470e721.webp', alt: 'Red wine poured into a stemmed glass on the counter, the hearth glowing behind'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Wine, value: Five pours and a digestif}}
+                - {fields: {label: Without alcohol, value: Made in the kitchen}}
+          - key: around
+            ctype: textmedia
+            header_layout: 2
+            frame_class: tone-muted
+            imageorient: 26
+            fields:
+              header: 'Around the *menu*'
+              subheader: 'What the six movements do not say: the small things, and how the kitchen cooks for you.'
+              bodytext: '<ul><li><strong>Bread and butter</strong> <span>Sourdough from the morning bake, with sheep’s butter whipped with ash from the hearth.</span></li><li><strong>Between movements</strong> <span>Two or three small things that are not on the menu: whatever the week left over, never the same twice.</span></li><li><strong>Allergies</strong> <span>Tell us when you book. The kitchen can cook around most allergies if it knows two days ahead; the counter cannot be kept free of nuts, gluten or shellfish.</span></li><li><strong>Vegetarian</strong> <span>A vegetarian menu runs beside the main one every night, built from the same market.</span></li><li><strong>At the end</strong> <span>Coffee from a small roaster up the coast, and the last of the embers.</span></li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-bread-6b4aed63.webp', alt: 'Torn sourdough and a dish of ash-streaked butter on an oak board', description: 'The morning bake, with ash butter.'}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Book the menu
+              header: 'One evening,|*cooked in front of you*'
+              lead: 'Every seat faces the fire and the pass, so each course reaches you a few seconds from the coals. The menu changes every morning; the price does not.'
+              cta_label: Reserve a seat
+              cta_link: '{{page:reserve}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Tasting menu, value: '€245 per guest'}}
+                - {fields: {label: Pairings, value: "Wine €165\nWithout alcohol €85"}}
+      - key: chef
+        uid: 7015
+        title: The chef
+        navTitle: Chef
+        slug: /chef
+        description: 'How Ombra cooks: five cooks around one pass and one fire, chef Elia Marchetti’s years in wood-fire kitchens and how a dish is born, and how one week turns into six courses a night.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Our story
+              header: 'Ten years,|*one fire*'
+              lead: 'Ombra began as a supper club in a borrowed bakery, with one oven and whoever came. Ten years on it is still small on purpose: the same lane, the same twelve seats, the same cook at the pass.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-notebook-37377e91.webp', alt: 'A cook’s notebook open on the oak pass, filled with pencil sketches of plates'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Before Ombra, value: A borrowed bakery}}
+                - {fields: {label: Kitchen, value: 'Five cooks, one pass'}}
+                - {fields: {label: Growers, value: 'Fourteen, a day’s drive'}}
+          - key: kitchen
+            ctype: webcon_templates_split
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: The kitchen
+              header: 'Five cooks,|*one pass*'
+              bodytext: '<p>Elia stands at the pass. Behind him four cooks hold one station each: the fire, the cold larder, the bread and the pastry. Every course is finished on the counter in front of the guest who eats it, so the kitchen works almost in silence and talks in short calls and nods.</p><p>The fire is laid at five from split oak for heat and vine cuttings for flame, raked into three zones by seven and fed by hand all evening. At midnight it is banked under its own ash.</p><p>Fourteen growers, fishers and herders bring the food, none of them more than a day’s drive away. Most of them have eaten at the counter; a few have cooked at it.</p>'
+              caption: 'Second seating, at the pass'
+              quote_text: '“A fire has moods. The cook keeps pace with it, never the other way round.”'
+              author: Elia Marchetti
+              role: Chef
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-hands-e2e01d26.webp', alt: 'Two cooks’ hands at the pass, one wiping a plate, one setting a charred leaf with tweezers'}
+              images:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-fire-e7830194.webp', alt: 'Split oak and vine cuttings catching in the brick hearth'}
+          - key: chef
+            ctype: webcon_templates_split
+            layout: 11
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              eyebrow: Elia Marchetti
+              header: 'Learning fire|*the slow way*'
+              quote_text: '“A dish is ready when there is nothing left to take away. Usually that takes a month.”'
+              bodytext: '<p>Elia grew up in Pollenzo, in a farmhouse where the hearth was also the heating, and cooked his first meals beside his grandmother. At twenty-two he went to the Basque hills and stayed six years in two wood-fire kitchens: the first year splitting oak and carrying ash, the second watching, and only then cooking over the coals.</p><p>A dish at Ombra starts with one ingredient on its best day, a quince or a langoustine still moving. Elia cooks it plainly over the fire, then takes things away until it tastes of itself and a little smoke. It reaches the counter only when every cook in the kitchen can make it without him.</p>'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-chef-d555652c.webp', alt: 'Chef Elia Marchetti in profile, in black and white'}
+          - key: week
+            ctype: textmedia
+            header_layout: 2
+            frame_class: default
+            imageorient: 26
+            fields:
+              header: 'A week *at the counter*'
+              subheader: 'Nothing is ordered ahead. This is how a week turns into six courses a night.'
+              bodytext: '<ul><li><strong>Monday</strong> <span>The market, the boats and the orchard outside town. The kitchen buys what is most alive and orders nothing ahead.</span></li><li><strong>Tuesday</strong> <span>A quiet day. The cooks work through what came in, taste it against last week’s glasses and sketch ideas at the pass; nothing is fixed.</span></li><li><strong>Wednesday to Saturday</strong> <span>At eleven each morning the six movements are written at the pass from what arrived that day, cooked once for the kitchen at four and served at 19:30 and 21:45.</span></li><li><strong>Sunday</strong> <span>The fire is banked and the counter is oiled. Ash from the week goes into the butter for the next one.</span></li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-crates-6eac08b8.webp', alt: 'Crates of quinces, turnips, fennel and mussels at the kitchen’s back door at first light', description: 'Monday, first light, at the back door.'}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 10
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              eyebrow: From the counter
+              header: 'Pull up|*a stool*'
+              lead: 'Every seat faces the fire and the pass, so you watch each course come off the coals and meet the cook who made it.'
+              cta_label: Reserve a seat
+              cta_link: '{{page:reserve}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Fire, value: Lit at five}}
+                - {fields: {label: Every seat, value: Faces the pass}}
+      - key: sala
+        uid: 7016
+        title: The sala
+        navTitle: Sala
+        slug: /sala
+        description: 'The room at Ombra: one oak counter around the hearth, lit by flame only. What it is made of, how it sounds, how to find the unmarked door, and private evenings for the whole counter.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: The room
+              header: 'Twelve seats|*around one fire*'
+              lead: 'A single oak counter wraps around the hearth, so every guest sits on the same side of the fire and sees each course leave the coals. The room is small and warm, and quiet enough to hear the oak settle.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-niche-8194b147.webp', alt: 'A beeswax taper burning in an arched niche of the terracotta wall'}
+            collections:
+              webcon_facts:
+                - {fields: {label: Counter, value: Nine metres of oak}}
+                - {fields: {label: Light, value: Flame only}}
+                - {fields: {label: Access, value: Step-free from the lane}}
+          - key: room
+            ctype: webcon_templates_banner
+            layout: 11
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              eyebrow: From your stool
+              header: 'Oak, lime plaster|*and flame*'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-stool-af7a71bb.webp', alt: 'The curving oak counter laid for twelve, seen from a stool at its end, the hearth glowing at the centre'}
+            collections:
+              webcon_items:
+                - {fields: {title: Materials, text: 'The counter is one oak beam from a granary roof, planed by hand and oiled every Sunday; the old peg holes are still in it. The walls are three coats of lime plaster coloured with burnt sienna, so they warm with the fire. The plates are thrown for the room by a potter who fires them with wood.'}}
+                - {fields: {title: Light, text: 'The hearth is the main lamp. Each setting has one beeswax taper, lit as you sit and left to burn down through the evening, and the kitchen works under two low lamps over the pass. There is no switch in the dining room: nothing changes until the last guest leaves.'}}
+                - {fields: {title: Sound, text: 'Lime and oak swallow noise, so a conversation stays at its own place at the counter. The music is quiet strings and long pauses, played only between courses; most of the evening, the loudest thing in the room is the fire.'}}
+          - key: before
+            ctype: textmedia
+            header_layout: 2
+            frame_class: default
+            imageorient: 26
+            fields:
+              header: 'Before you *come*'
+              subheader: 'A few practical things, so the evening is only about the evening.'
+              bodytext: '<ul><li><strong>Finding the door</strong> <span>There is no sign. Look for the iron lamp halfway down the lane, climb the three steps and ring once; someone will open for you.</span></li><li><strong>Arriving</strong> <span>Each seating starts together, at 19:30 and 21:45. Come ten minutes early for a glass by the hearth; late guests join at the next course.</span></li><li><strong>What to wear</strong> <span>Whatever you are comfortable in for three hours. The seats nearest the fire are warm.</span></li><li><strong>Phones</strong> <span>Photographs are welcome, without flash. The room is kept quiet: no calls at the counter.</span></li><li><strong>Access</strong> <span>A ramp beside the steps keeps the way in step-free, and the room is on one level. Tell us if you would like a chair with arms or a seat at the end of the counter.</span></li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-door-92fcf82e.webp', alt: 'An unmarked oak door at the top of three stone steps in a cobbled lane at night, an iron lamp beside it', description: 'The door in the lane, after dark.'}
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 10
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              eyebrow: Private evenings
+              header: 'The whole counter,|*one table*'
+              lead: 'On Wednesdays and Thursdays the twelve seats can be booked as one table, with the same menu and a pairing chosen with you. Ask at least six weeks ahead and say so in the note for the kitchen.'
+              cta_label: Reserve a seat
+              cta_link: '{{page:reserve}}'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-private-cc226fb4.webp', alt: ''}
+            collections:
+              webcon_facts:
+                - {fields: {label: Guests, value: Seven to twelve}}
+                - {fields: {label: Notice, value: Six weeks or more}}
+      - key: reserve
+        uid: 7013
+        title: Reserve
+        navTitle: Reserve
+        slug: /reserve
+        description: 'Request a table at Ombra: two seatings a night, Wednesday to Saturday. How bookings, the deposit, allergies and larger groups work.'
+        content:
+          - {section: reserve, key: reserve, header_layout: 1, as: {fields: {eyebrow: Bookings}}}
+          - key: questions
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              eyebrow: Questions
+              header: 'Before|*you book*'
+              cta_label: Reserve a seat
+              cta_link: '{{page:reserve}}#reserve'
+            collections:
+              webcon_items:
+                - {fields: {title: 'When do bookings open?', content: '<p>On the first Monday of each month, at ten in the morning, for the whole of the month after. Seats that come free later go to the waiting list first.</p>'}}
+                - {fields: {title: 'How does the deposit work?', content: '<p>We take it when we confirm your table and take it off your bill on the night. It comes back in full if you cancel at least seven days before.</p>'}}
+                - {fields: {title: 'Can the kitchen cook around allergies?', content: '<p>Most of them, if it knows two days ahead: write them in the note for the kitchen. The counter shares one pass, so it cannot be kept free of nuts, gluten or shellfish.</p>'}}
+                - {fields: {title: 'Is there a vegetarian menu?', content: '<p>Yes, every night, built from the same market as the main menu. Tell us when you book so the kitchen can plan it.</p>'}}
+                - {fields: {title: 'Can we bring children?', content: '<p>Guests from twelve years up who are happy to sit for three hours are welcome. There is no separate menu for children.</p>'}}
+                - {fields: {title: 'We are more than six.', content: '<p>The form takes up to six guests. For seven to twelve, ask for a private evening of the whole counter on a Wednesday or Thursday.</p>'}}
+      - key: credits
+        uid: 7017
+        title: Image credits
+        slug: /image-credits
+        navHide: true
+        description: 'Who made the pictures on this site, how and under which licence.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: About this site
+              header: 'Image *credits*'
+              lead: 'Five images come with the Ombra template: its author made them with OpenAI’s gpt-image (each carries a C2PA manifest) and publishes them under the MIT licence. The other fourteen were generated for this demo in the same light. The cooks, the room and the dishes are fictional.'
+          - key: credits
+            ctype: textmedia
+            header_layout: 100
+            generate: imageCredits
+            fields:
+              header: Image credits
+              imagecols: 4
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 10
+            header_layout: 2
+            frame_class: tone-muted
+            fields:
+              eyebrow: Back to the counter
+              header: 'Seen the room?|*Take a seat*'
+              lead: 'Twelve seats around one fire, two seatings a night, Wednesday to Saturday.'
+              cta_label: Reserve a seat
+              cta_link: '{{page:reserve}}'
+  - key: '404'
+    uid: 7011
+    title: Page not found
+    slug: /404
+    navHide: true
+    backendLayout: WebconOmbraError
+    content:
+      - key: not-found
+        ctype: text
+        header_layout: 1
+        fields:
+          header: 'Nothing is cooking *here*'
+          bodytext: '<p>The address may have changed, or it went the way of last week’s menu. Start again at the <a href="{{page:home}}">counter</a> or <a href="{{page:reserve}}">reserve a seat</a>.</p>'
+  - key: data
+    uid: 7012
+    title: Data
+    slug: /data
+    doktype: 254
+    navHide: true
+    content:
+      # Never rendered on its own: the reserve sections point at it (records).
+      - key: reservation-form
+        ctype: form_formframework
+        header_layout: 100
+        fields:
+          header: Ombra reservation form
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ombra/reservation.form.yaml'
+      # TYPO3 renders a link page's target in place when its slug is opened (PageInformationFactory
+      # resolves doktype 3 → page), so /concept answered 200 with a copy of home. The menu links to
+      # #concept directly; this redirect sends anyone who opens the slug to the section.
+      - key: concept-redirect
+        table: sys_redirect
+        fields:
+          source_host: '*'
+          source_path: /templates/ombra/concept
+          target: '{{page:home}}#concept'
+          target_statuscode: 307
+          disable_hitcount: 1

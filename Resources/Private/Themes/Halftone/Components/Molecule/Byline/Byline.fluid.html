@@ -1,0 +1,12 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The mono folio under a story: "By Rafael Viana · 1 min" (cards), with date = "By Linnea Holm ·
+    September 18, 2026 · 2 min" (an article's head). The author is the page's author field, the
+    date its publish date (starttime), the minutes are counted from its text (ht:readingTime).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="date" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="text-muted mt-2 font-mono text-[0.6875rem] uppercase" />
+<f:variable name="minutes" value="{ht:readingTime(page: record.uid)}" />
+<p class="{class}"><f:if condition="{record.author}">{f:translate(key: 'posts.by', domain: 'webcon_templates.themes.halftone', arguments: {author: record.author})} · </f:if><f:if condition="{date} && {record.systemProperties.publishAt}">{record.systemProperties.publishAt -> f:format.date(format: 'F j, Y')} · </f:if>{f:translate(key: 'posts.minutes', domain: 'webcon_templates.themes.halftone', arguments: {minutes: minutes})}</p>
+</html>

@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quiet Pages skin of the "cta" archetype. Variants (layout): 13 subscribe = upstream's
+    SubscribePanel (#subscribe): the bordered panel with "A quieter inbox.", the lead and the
+    newsletter form the element points to (records: a Form element in the data folder; EXT:form
+    markup of the theme); it lives in the "Closing" column of the front page and slides down to
+    every page. 10 message = the 404 page (mono code, h1, lead, two buttons). Without a Form
+    element the subscribe box shows its button (cta_label / cta_link) instead.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="10"><f:render section="Message" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Subscribe" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: 'italic') -> tpl:format.lines()}</f:else></f:editMode></f:section>
+
+<f:section name="Subscribe">
+<f:variable name="form" value="" />
+<f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
+<section id="subscribe" class="relative shell mt-24 sm:mt-32"{f:if(condition: data.header, then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <quietpages:layout.anchor id="c{data.uid}" />
+    <div class="relative isolate overflow-hidden rounded-panel border border-line bg-surface px-6 py-16 text-center sm:px-12 sm:py-24">
+        <quietpages:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="serif text-section font-normal"><f:render section="Heading" arguments="{data: data}" /></quietpages:atom.heading>
+        <f:if condition="{data.lead}"><p class="mx-auto mt-4 max-w-xl text-lead text-body">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{form}">
+            <f:then><quietpages:molecule.form form="{form}" class="qp-subscribe mx-auto mt-9 max-w-md" /></f:then>
+            <f:else><f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="mt-9"><f:link.typolink parameter="{data.cta_link}" class="btn btn-primary">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></p></f:if></f:else>
+        </f:if>
+    </div>
+</section>
+</f:section>
+
+<f:section name="Message">
+<section id="c{data.uid}"{f:if(condition: data.header, then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <div class="shell flex min-h-[70svh] flex-col items-center justify-center py-24 text-center">
+        <f:if condition="{data.eyebrow}"><p class="font-mono text-sm text-muted">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+        <quietpages:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="serif mt-4 text-headline font-normal"><f:render section="Heading" arguments="{data: data}" /></quietpages:atom.heading>
+        <f:if condition="{data.lead}"><p class="mt-5 max-w-lg text-lead text-body">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="({data.cta_link.url} && {data.cta_label}) || ({data.secondary_link.url} && {data.secondary_label})">
+            <div class="mt-10 flex flex-wrap justify-center gap-3">
+                <f:if condition="{data.cta_link.url} && {data.cta_label}"><f:link.typolink parameter="{data.cta_link}" class="btn btn-primary">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></f:if>
+                <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><f:link.typolink parameter="{data.secondary_link}" class="btn btn-quiet">{data -> f:render.text(field: 'secondary_label')}</f:link.typolink></f:if>
+            </div>
+        </f:if>
+    </div>
+</section>
+</f:section>
+</html>

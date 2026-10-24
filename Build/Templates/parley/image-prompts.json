@@ -1,0 +1,127 @@
+{
+    "$comment": "Parley: the ten blog covers are regenerated (contract §2 image rules: upstream's blurred photo covers carry no credit and are the weakest link of the licence chain). One art-direction preamble so the covers sit with the author's own painterly artworks: soft-focus close-ups with one calm colour field each (round b, after the review found the first, sharply detailed set busier than upstream's blurred grid). Each cover keeps the subject, framing and dominant colour of the upstream cover it replaces, painted instead of photographed. Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/parley/<attempt>.png '<preamble> <prompt>'; the chosen attempt is copied to Build/Templates/parley/images/ and converted to WebP by the importer (assets.yaml replacement, aiGenerated true).",
+    "generator": "GPT Image 2.5 (OpenAI), nr-llm configuration image-generation, through the lab command sitepackage:llm:generate-image",
+    "preamble": "Soft-focus painterly oil painting for the cover of a calm technology blog, painted like a photograph taken with a wide-open lens: the subject is large, very close and out of focus, made of broad, softly blended brushstrokes with almost no fine detail, and one calm dominant colour field covers most of the canvas. No horizon, no landscape, no sun, no sunset, no sky gradient. Gentle diffuse daylight, quiet and minimal, subtle canvas texture. Wide landscape frame. No text, no letters, no numbers, no logos, no people, no frame, no border.",
+    "images": [
+        {
+            "name": "post-agent-memory",
+            "replaces": "assets/assets/post-agent-memory.webp",
+            "size": "1536x1024",
+            "prompt": "A large ripe lemon in the lower left corner, half cut off by the frame, soft and out of focus, on a plain pale warm-grey background with faint blurred leaf shadows in the upper left. The pale grey-white field fills most of the canvas.",
+            "alt": "Painted lemon in soft focus against a pale grey wall",
+            "attempts": [
+                "cover-memory-a",
+                "cover-memory-b"
+            ],
+            "chosen": "cover-memory-b"
+        },
+        {
+            "name": "post-agent-wrong",
+            "replaces": "assets/assets/post-agent-wrong.webp",
+            "size": "1536x1024",
+            "prompt": "Big soft folds of dark chocolate-brown silk filling the whole frame, heavily blurred, one gentle warm highlight running across a fold. Deep warm brown is the only colour field.",
+            "alt": "Painted folds of dark brown silk",
+            "attempts": [
+                "cover-wrong-a",
+                "cover-wrong-b"
+            ],
+            "chosen": "cover-wrong-b"
+        },
+        {
+            "name": "post-agentic-shift",
+            "replaces": "assets/assets/post-agentic-shift.webp",
+            "size": "1536x1024",
+            "prompt": "Lavender stems very close, violet flower heads softly out of focus against a blurred fresh green background. Soft green is the dominant colour field with loose violet dabs.",
+            "alt": "Painted lavender stems against a soft green blur",
+            "attempts": [
+                "cover-shift-a",
+                "cover-shift-b"
+            ],
+            "chosen": "cover-shift-b"
+        },
+        {
+            "name": "post-customer-requests",
+            "replaces": "assets/assets/post-customer-requests.webp",
+            "size": "1536x1024",
+            "prompt": "A blurred summer meadow of small yellow wildflowers over soft green, a resting deer only hinted far behind as a soft brown shape. Soft green is the dominant colour field with yellow dabs.",
+            "alt": "Painted meadow of yellow wildflowers with a deer resting in the grass",
+            "attempts": [
+                "cover-requests-a",
+                "cover-requests-b"
+            ],
+            "chosen": "cover-requests-b"
+        },
+        {
+            "name": "post-escalation",
+            "replaces": "assets/assets/post-escalation.webp",
+            "size": "1536x1024",
+            "prompt": "Two large monstera leaves rising from the bottom right, softly out of focus, sage and deep green, against a plain pale warm-grey wall that fills the rest of the frame.",
+            "alt": "Painted monstera leaves against a pale grey wall",
+            "attempts": [
+                "cover-escalation-a",
+                "cover-escalation-b"
+            ],
+            "chosen": "cover-escalation-b"
+        },
+        {
+            "name": "post-minimal-agent",
+            "replaces": "assets/assets/post-minimal-agent.webp",
+            "size": "1536x1024",
+            "prompt": "A soft blur of red autumn leaves in the lower centre against a plain, saturated clear blue sky that fills the frame. Clear blue is the dominant colour field.",
+            "alt": "Painted red autumn leaves against a clear blue sky",
+            "attempts": [
+                "cover-minimal-a",
+                "cover-minimal-b"
+            ],
+            "chosen": "cover-minimal-b"
+        },
+        {
+            "name": "post-onboarding",
+            "replaces": "assets/assets/post-onboarding.webp",
+            "size": "1536x1024",
+            "prompt": "A large plum right of centre, soft-focus deep magenta, the curved edge of an apricot at the lower left corner, on a plain pale grey background that fills the frame.",
+            "alt": "Painted plum and apricot on a pale grey table",
+            "attempts": [
+                "cover-onboarding-a",
+                "cover-onboarding-b"
+            ],
+            "chosen": "cover-onboarding-b"
+        },
+        {
+            "name": "post-parley-2",
+            "replaces": "assets/assets/post-parley-2.webp",
+            "size": "1536x1024",
+            "prompt": "A ridged seashell at the left edge, very close and soft, cream and apricot stripes, on plain smooth beige sand that melts into a warm beige blur filling the frame.",
+            "alt": "Painted seashell on smooth beige sand",
+            "attempts": [
+                "cover-parley2-a",
+                "cover-parley2-b"
+            ],
+            "chosen": "cover-parley2-b"
+        },
+        {
+            "name": "post-routing-layer",
+            "replaces": "assets/assets/post-routing-layer.webp",
+            "size": "1536x1024",
+            "prompt": "A billowing cream-white cloud seen so close that it fills most of the frame, softly out of focus, caramel-brown shadows in its folds, against a plain pale warm-grey ground.",
+            "alt": "Painted cream-white cloud seen up close",
+            "attempts": [
+                "cover-routing-a",
+                "cover-routing-b"
+            ],
+            "chosen": "cover-routing-b"
+        },
+        {
+            "name": "post-smaller-models",
+            "replaces": "assets/assets/post-smaller-models.webp",
+            "size": "1536x1024",
+            "prompt": "The top of a white daisy at the bottom centre, only its soft glowing petals visible and out of focus, against a plain clear sky blue that fills the frame.",
+            "alt": "Painted white daisy against a clear blue sky",
+            "attempts": [
+                "cover-smaller-a",
+                "cover-smaller-b"
+            ],
+            "chosen": "cover-smaller-b"
+        }
+    ]
+}

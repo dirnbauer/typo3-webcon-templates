@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "team" archetype, variant 14 profiles (upstream section#coaches):
+    section head with the quiet button (book a private session), then the coach cards in a row of
+    four (Molecule/Coach: portrait with profile links, name, role; on the Coaches page also
+    credentials and bio). Two cards a row on tablets and phones, as upstream.
+</f:comment>
+<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="coaches" labelledby="c{data.uid}-h">
+    <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h"><f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--line" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if></yogafitness:molecule.sectionHead>
+    <div class="coaches__grid">
+        <f:for each="{data.webcon_items}" as="item"><yogafitness:molecule.coach item="{item}" /></f:for>
+    </div>
+</yogafitness:layout.section>
+</html>

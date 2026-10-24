@@ -1,0 +1,111 @@
+{
+  "$comment": "Ombra: the replacements for the two upstream stock photos (contract §2 image rules: the hero matches a Shutterstock photo, the menu photo a Vecteezy photo; both are denylisted in Build/Data/banned.json) and the pictures of the inner pages (Menu, Chef, Sala), so no inner page reuses a photo home shows. One art-direction preamble so the new pictures sit with the author's five C2PA gpt-image photos (chef, concept, detail, interior, wine). Command: ddev typo3 sitepackage:llm:generate-image --size=<size> -o packages/webcon_templates/Build/.cache/ombra/gen/<name>-<attempt>.png '<preamble> <prompt>'; every attempt checked by eye. hero and menu: the chosen attempt is copied to Build/Templates/ombra/images/<name>.png and converted to WebP by the importer (assets.yaml replacement). The inner-page pictures: converted with cwebp -q 82 -metadata none into Build/Templates/ombra/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows, aiGenerated true, licence generated).",
+  "generator": "GPT Image 2.5 (OpenAI) via the lab command sitepackage:llm:generate-image (nr-llm configuration image-generation); the first hero and menu attempts (2026-10-24 morning) were gpt-image-2",
+  "preamble": "Editorial restaurant photograph for a fictional twelve-seat, fire-led tasting counter. Dark, smoky, low-key image: warm amber light from embers and a single candle against deep brown-black shadows (#17130f), terracotta, aged oak, raw ceramic and cast iron, soft natural texture, fine film grain, shallow depth of field, shot on a medium-format camera at night. Muted, honest colours, no gloss, no studio flash. No visible faces, no text, no logos, no labels, no brand marks.",
+  "images": [
+    {
+      "name": "hero",
+      "use": "Home: full-bleed opening (replaces the Shutterstock match)",
+      "replaces": "assets/_astro/hero.DLSKqXhp_1Gv7Kn.webp",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame, low camera at counter height, very close. One small plated course on a matte dark stoneware plate sits centre-right: a charred langoustine tail, a glossy smear of ember-roasted squash, a few bright green herb leaves and a curl of burnt onion. A dense, slow-rolling cloud of pale grey wood smoke billows up from the plate and spills over its rim, as if a glass cloche had just been lifted, and drifts across the upper middle of the frame; the smoke is lit from the right by a warm amber side light, cool grey against the warm food. Behind, far out of focus, the orange glow of a hearth's embers. The left forty percent of the frame falls into deep, almost black brown shadow with only faint smoke (space for a headline). No people, no hands.",
+      "alt": "A small plated course under a billowing curl of wood smoke, the hearth glowing behind",
+      "attempts": [
+        "hero-a",
+        "hero-b"
+      ],
+      "chosen": "hero-b",
+      "note": "hero-a (cook's hands with tweezers, gpt-image-2) was too murky as an opening: small subject in the upper right, little smoke, a near-black left half (design review 2026-10-24)."
+    },
+    {
+      "name": "menu",
+      "use": "Home: the tasting menu's mise photo (replaces the Vecteezy photo)",
+      "replaces": "assets/_astro/menu.OI912BVC_2uPfA4.webp",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame seen from slightly above. Mise en place before service on a dark slate prep counter: quinces, a bunch of fennel with its pollen, beetroot dusted with ash, a small dish of sea salt, hazelnuts, fig leaves and a few langoustines on crushed ice in a raw ceramic bowl, a folded linen cloth and a cook's knife. Lit only by a low warm light from the left, the edges falling into darkness.",
+      "alt": "Seasonal ingredients laid out before service on a dark stone prep counter",
+      "attempts": [
+        "menu-a"
+      ],
+      "chosen": "menu-a"
+    },
+    {
+      "name": "pass",
+      "use": "Menu: title band",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. Six small finished courses on raku and dark stoneware plates stand in a row on a worn oak pass, ready to go out, under two low brass lamps that pool warm light on them; a thin wisp of smoke rises from one plate, a folded linen cloth lies at the end of the row, the dark kitchen and the faint glow of a fire behind. No people, no hands."
+    },
+    {
+      "name": "course",
+      "use": "Menu: tasting list, beside the courses",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame seen from above at a slight angle. One course on a handmade raku plate on the dark oak counter: an heirloom beetroot baked in ash, split open and glistening deep red, a spoon of pale aged sheep's butter melting beside it, crumbs of dark sourdough crust and a few grey flecks of ash; a candle's warm light from the side, the rest of the counter in shadow. No people, no hands."
+    },
+    {
+      "name": "pour",
+      "use": "Menu: pairings",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. Red wine being poured from a dark unlabelled bottle into a thin stemmed glass on the oak counter, the stream of wine catching the light; only a hand and wrist in a dark linen sleeve are visible, the face and body out of frame. The open hearth glows behind, out of focus, a single tall candle burns beside the glass."
+    },
+    {
+      "name": "bread",
+      "use": "Menu: around the menu",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. A torn loaf of dark-crusted sourdough on a worn oak board, its open crumb showing, a small raku dish of pale whipped sheep's butter streaked with grey hearth ash, a short butter knife and a few crumbs, candlelight from the left, the background in deep shadow. No people, no hands."
+    },
+    {
+      "name": "notebook",
+      "use": "Chef: title band",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. A worn, ash-smudged cook's notebook lies open on an oak pass, its pages filled only with loose pencil sketches of plated dishes, circles and arrows, no letters, no words and no numbers; a short pencil, a sprig of thyme and a single quince beside it, lit by a low warm lamp. No people, no hands."
+    },
+    {
+      "name": "hands",
+      "use": "Chef: the kitchen (the pass)",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame, hands only. At the oak pass during service, one cook's hands wipe the rim of a dark plate with a folded white cloth while another pair of hands sets a charred leaf on the course with long tweezers; dark linen aprons and rolled sleeves, faces and heads out of frame. Two low warm lamps above, the glow of the fire behind."
+    },
+    {
+      "name": "fire",
+      "use": "Chef: the kitchen (the hearth being built)",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame. The hearth being lit in the late afternoon: split oak logs and bundles of dry vine cuttings stacked in a low brick hearth with an iron grill, the first flames catching in the vines, sparks and a curl of smoke rising, a cast-iron poker leaning on the brick, the dark room around it. No people, no hands."
+    },
+    {
+      "name": "crates",
+      "use": "Chef: a week at the counter",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. Wooden market crates stacked on a stone floor by a kitchen's back door at first light: quinces, purple-topped turnips, wild fennel, a crate of mussels on wet seaweed and a linen sack of hazelnuts; a cool grey dawn light falls through the open door onto the crates and mixes with the warm glow of a lamp inside. No people, no hands."
+    },
+    {
+      "name": "niche",
+      "use": "Sala: title band",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame, close-up: the wall fills the whole frame. A single beeswax taper burns in a small arched niche cut into a terracotta lime-plaster wall, wax running down its side and pooling on the niche's ledge, the hand-troweled texture of the plaster glowing warm around the flame and falling into deep shadow at the edges. No counter, no furniture, no room view, no people.",
+      "attempts": [
+        "niche-b",
+        "niche-c"
+      ],
+      "note": "niche-b showed the whole room with the counter and hearth, the same view as the stool and private pictures on the same page.",
+      "chosen": "niche-c"
+    },
+    {
+      "name": "stool",
+      "use": "Sala: the room seen from a stool",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame from the height of a seated guest. The view along a long, curving oak counter at night, seen from a stool at its end: twelve place settings with linen napkins and raku plates, a tall lit taper at each setting, the open hearth glowing at the centre of the curve, terracotta lime-plaster walls and old oak beams overhead. The room is empty, just before service. No people."
+    },
+    {
+      "name": "door",
+      "use": "Sala: before you come (finding the door)",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. An unmarked old oak door at the foot of three worn stone steps in a narrow cobbled lane at night, a single black iron lamp with a small warm flame on the wall beside it, the wet cobbles reflecting the light, dark stone walls on either side. No sign, no lettering, no house number, no people."
+    },
+    {
+      "name": "private",
+      "use": "Sala: private evenings (dim backdrop of the closing band)",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame. The oak counter laid for a private evening for twelve: a long linen runner, a row of tall lit tapers, raku plates, two dark glass carafes of red wine and small sprigs of herbs at each setting, the hearth glowing warm at one end, the rest of the room falling into darkness. No people."
+    }
+  ]
+}

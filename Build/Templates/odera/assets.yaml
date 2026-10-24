@@ -203,4 +203,161 @@ assets:
     aiGenerated: false
     generator: ''
     modifications: none
+  # Generated for the pages beyond the one-pager (image-prompts.json), shipped as derived files.
+  - source: derived/veneers.webp
+    sha256: 12cdfb55c657ee5165f211cfbbbade8254985fa68e54f41c1f80f3748c9a939f
+    kind: content
+    role: veneers
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (veneers)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A ceramist paints a thin porcelain veneer with a fine brush beside a plaster model of front teeth'
+  - source: derived/implants.webp
+    sha256: 555f95e7484b1fa194ea382efd15d0bdd0d811480f25b3df3dd642bb2580c6bf
+    kind: content
+    role: implants
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (implants)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A planning desk with a 3D jaw scan on screen, a plaster model, a surgical guide and a ceramic crown'
+  - source: derived/aligners.webp
+    sha256: a9c5e324ba1097fcf7a131a1bc99ce093f93e519cfcd60e56226c128aafefac3
+    kind: content
+    role: aligners
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (aligners)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A clear aligner in an open blue case on a linen napkin beside a cup of coffee'
+  - source: derived/whitening.webp
+    sha256: 3f478c4c93b89b60e0bba5018eab94a1f3d16a1bcb5af9ff3d34f58229f882ff
+    kind: content
+    role: whitening
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (whitening)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Clear whitening trays in a small blue case beside a round brass mirror on a stone ledge'
+  - source: derived/hygiene.webp
+    sha256: b415ed2d18bdd1f35753da4a15384bead29b143c65fce07d246362a5efde1a27
+    kind: content
+    role: hygiene
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (hygiene)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A treatment chair prepared with a blue knit blanket, headphones and polished instruments on linen'
+  - source: derived/prices.webp
+    sha256: 9edd7039be365d5f7f7b754e7d3c9e91c995e7d080dedab4c95f8c6cf9760600
+    kind: content
+    role: prices
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (prices)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A treatment plan in a cream folder on a stone desk with a fountain pen and a small blue bowl'
+  - source: derived/studio-wharf.webp
+    sha256: 9cbc1fdd966dba86cd0191abaca2578a17f58925a8c3c55951809537a115f504
+    kind: content
+    role: studio-wharf
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (studio-wharf)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A converted brick and stone warehouse on a calm harbour at golden hour, one arched window lit'
+  - source: derived/welcome.webp
+    sha256: 29e57290b08ad86bfd53e6f845e8ba7cb90cb7d7cfb1198cfa5ed7007d051a29
+    kind: content
+    role: welcome
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (welcome)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A pale oak door standing open at the top of a step-free stone ramp beside an olive tree'
+  - source: derived/journal-trial-smile.webp
+    sha256: dc434433fe169d6d124ab017ac312d76b1e72094f989d1d568be2f1bfbb8bd43
+    kind: content
+    role: journal-trial-smile
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (journal-trial-smile)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Two plaster models of upper teeth, one with longer front teeth modelled in white wax'
+  - source: derived/journal-implant-bridge.webp
+    sha256: 88b14b1983b73aab71011f99bc95b4d073350b9020c0aacd66092b54ab06267a
+    kind: content
+    role: journal-implant-bridge
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (journal-implant-bridge)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A model of a single implant with a crown beside a model of a three-tooth porcelain bridge on linen'
+  - source: derived/journal-scan.webp
+    sha256: 4d891bea350e947f15d38880215c1fcbe786efdf07058b7d04bed7cea655379a
+    kind: content
+    role: journal-scan
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (journal-scan)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'An intraoral scanner on a folded linen cloth, a 3D scan of teeth glowing on a screen behind it'
+  - source: derived/journal-veneer-care.webp
+    sha256: ec59ffefb95b9f0b43865763d75cc8a8690c443abfb9bb15cf6450eae6d7602a
+    kind: content
+    role: journal-veneer-care
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (journal-veneer-care)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A soft toothbrush, a night guard in an open blue case and floss on a stone bathroom shelf'
 denylist: []

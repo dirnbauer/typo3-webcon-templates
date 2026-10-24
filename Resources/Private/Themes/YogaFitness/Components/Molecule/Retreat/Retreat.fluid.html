@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    One retreat or workshop as upstream's article.retreat: the photo behind a dark gradient, the
+    white date badge (value = an ISO date, 2026-11-14 → "14 / Nov 2026", read as "November 14,
+    2026"), the location with the pin (kicker), title, text and the row with the price and the
+    Reserve link (its sr-only rest names the retreat).
+</f:comment>
+<f:argument name="item" type="object" />
+<article class="retreat">
+    <f:for each="{item.image}" as="image" iteration="i"><f:if condition="{i.isFirst}"><yogafitness:atom.picture image="{image}" maxWidth="800" sizes="(min-width: 1100px) 30vw, (min-width: 720px) 46vw, 92vw" /></f:if></f:for>
+    <f:if condition="{item.value}">
+        <time class="retreat__date" datetime="{item.value}"><strong aria-hidden="true">{f:format.date(date: item.value, format: 'd')}</strong><span aria-hidden="true">{f:format.date(date: item.value, format: 'M Y')}</span><span class="sr-only">{f:format.date(date: item.value, format: 'F j, Y')}</span></time>
+    </f:if>
+    <div>
+        <f:if condition="{item.kicker}"><span class="retreat__location"><yogafitness:atom.icon name="pin" size="14" /><span class="sr-only">{f:translate(key: 'retreats.location', domain: 'webcon_templates.themes.yoga_fitness')}:</span>{item -> f:render.text(field: 'kicker')}</span></f:if>
+        <h3>{item -> f:render.text(field: 'title')}</h3>
+        <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
+        <f:if condition="{item.price} || {item.link.url}">
+            <div class="retreat__row">
+                <span>{item.price}</span>
+                <f:if condition="{item.link.url}"><a class="link-arrow" href="{f:uri.typolink(parameter: item.link)}">{item.link_label}<span class="sr-only"> {item.title}</span><yogafitness:atom.icon name="arrow-up" size="14" /></a></f:if>
+            </div>
+        </f:if>
+    </div>
+</article>
+</html>

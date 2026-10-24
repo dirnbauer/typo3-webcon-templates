@@ -1,0 +1,8 @@
+<f:comment>
+    An essay's date (page property "Last updated", used as the publication date) as upstream prints
+    it: "Jun 4, 2026" on cards, "June 4, 2026" (long) on the lead story; datetime is ISO.
+</f:comment>
+<f:argument name="date" type="mixed" optional="{true}" />
+<f:argument name="long" type="bool" optional="{true}" default="{false}" />
+<f:variable name="format" value="{f:if(condition: long, then: 'F j, Y', else: 'M j, Y')}" />
+<f:if condition="{date}"><time datetime="{f:format.date(date: date, format: 'Y-m-d')}">{f:format.date(date: date, format: format)}</time></f:if>

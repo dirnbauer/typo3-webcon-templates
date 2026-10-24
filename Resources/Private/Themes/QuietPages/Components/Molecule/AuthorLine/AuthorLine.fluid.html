@@ -1,0 +1,15 @@
+<html xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The contributor of an essay, looked up by name (page property "Author") among the pages below
+    Contributors (the contributors menu): their portrait at the given size, then the slot. Without
+    a matching contributor page only the slot (the name) is printed.
+    part = "avatar" prints only the portrait, "link" only the contributor page's URL, "role" the
+    contributor's role (page subtitle), "bio" the long bio (page abstract), "first" the first name.
+</f:comment>
+<f:argument name="name" type="string" />
+<f:argument name="contributors" type="array" optional="{true}" default="{}" />
+<f:argument name="part" type="string" optional="{true}" default="avatar" />
+<f:argument name="size" type="int" optional="{true}" default="24" />
+<f:argument name="class" type="string" optional="{true}" default="size-6" />
+<f:for each="{contributors}" as="person"><f:if condition="{person.data.title} == {name}"><f:switch expression="{part}"><f:case value="link">{person.link}</f:case><f:case value="role">{person.data.subtitle}</f:case><f:case value="bio">{person.data.abstract}</f:case><f:case value="first">{name -> f:split(separator: ' ') -> f:first()}</f:case><f:defaultCase><f:for each="{person.record.media}" as="portrait" iteration="p"><f:if condition="{p.isFirst}"><quietpages:atom.avatar image="{portrait}" size="{size}" class="{class}" /></f:if></f:for></f:defaultCase></f:switch></f:if></f:for>
+</html>

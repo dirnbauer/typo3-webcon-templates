@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Header of a core element in Fernlow's section-head pattern: the header as the small dotted
+    label (h2.label; markers dropped) and the subheader as the large statement with its hand-drawn
+    underline (*words*). header_layout 1 (the 404 page) prints the header as the page's heavy h1
+    instead, the subheader as its lead.
+</f:comment>
+<f:if condition="{record.header} && {record.header_layout} != 100">
+    <f:if condition="{record.header_layout} == 1">
+        <f:then>
+            <div class="txt-title">
+                <h1 class="pg-h" id="c{record.uid}-h"><fernlow:molecule.marked record="{record}" field="header" /></h1>
+                <f:if condition="{record.subheader}"><p class="pg-lead">{record -> f:render.text(field: 'subheader')}</p></f:if>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="g4">
+                <fernlow:atom.heading level="{record.header_layout}" id="c{record.uid}-h" class="label"><f:editMode><f:then>{record -> f:render.text(field: 'header')}</f:then><f:else>{record.header -> tpl:format.plain()}</f:else></f:editMode></fernlow:atom.heading>
+                <f:if condition="{record.subheader}"><p class="statement rv" data-tpl-reveal><fernlow:molecule.marked record="{record}" field="subheader" /></p></f:if>
+            </div>
+        </f:else>
+    </f:if>
+</f:if>
+</html>

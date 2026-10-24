@@ -100,13 +100,14 @@
       "items": { "label": { "en": "Chips and steps", "de": "Chips und Schritte" }, "maxitems": 8, "fields": ["kicker", "title", "text", "image", "link_label", "link"] },
       "facts": { "label": { "en": "Facts", "de": "Fakten" }, "maxitems": 12 },
       "variants": [
-        { "value": 10, "key": "split", "label": { "en": "Split: text beside the image", "de": "Geteilt: Text neben dem Bild" }, "templates": ["odera", "atelier-ko"] },
+        { "value": 10, "key": "split", "label": { "en": "Split: text beside the image", "de": "Geteilt: Text neben dem Bild" }, "templates": ["odera", "atelier-ko", "ocra"] },
         { "value": 11, "key": "fullbleed", "label": { "en": "Full bleed: text over the image", "de": "Vollflächig: Text über dem Bild" }, "templates": ["ombra", "quiet-pages"] },
         { "value": 12, "key": "wordmark", "label": { "en": "Wordmark: giant name over the image", "de": "Wortmarke: großer Name über dem Bild" }, "templates": ["quell", "fernlow", "ocra"] },
         { "value": 13, "key": "product", "label": { "en": "Product: gallery, price and specs", "de": "Produkt: Galerie, Preis und Daten" }, "templates": ["atelier-ko"] },
-        { "value": 14, "key": "page", "label": { "en": "Page title band", "de": "Seitentitel" }, "templates": ["quell", "parley", "yoga-fitness", "atelier-ko", "ombra", "odera", "fernlow", "ocra", "quiet-pages"] },
+        { "value": 14, "key": "page", "label": { "en": "Page title band", "de": "Seitentitel" }, "templates": ["quell", "parley", "yoga-fitness", "atelier-ko", "ombra", "odera", "fernlow", "ocra", "quiet-pages", "halftone"] },
         { "value": 15, "key": "painted", "label": { "en": "Painted: artwork with app mockup", "de": "Gemalt: Bild mit App-Ansicht" }, "templates": ["parley"] },
-        { "value": 16, "key": "inset", "label": { "en": "Inset: rounded photo card", "de": "Eingerückt: abgerundete Bildkarte" }, "templates": ["yoga-fitness"] }
+        { "value": 16, "key": "inset", "label": { "en": "Inset: rounded photo card", "de": "Eingerückt: abgerundete Bildkarte" }, "templates": ["yoga-fitness"] },
+        { "value": 150, "key": "centred", "label": { "en": "Centred page title with actions", "de": "Zentrierter Seitentitel mit Aktionen" }, "templates": ["parley"] }
       ]
     },
     "marquee": {
@@ -151,7 +152,8 @@
         { "value": 12, "key": "bento", "label": { "en": "Bento: images, notes and figures", "de": "Bento: Bilder, Notizen und Zahlen" }, "templates": ["fernlow", "ocra"] },
         { "value": 13, "key": "heading", "label": { "en": "Heading only", "de": "Nur Überschrift" }, "templates": ["quell"] },
         { "value": 14, "key": "duo", "label": { "en": "Duo: two columns", "de": "Duo: zwei Spalten" }, "templates": ["quell"] },
-        { "value": 15, "key": "pillars", "label": { "en": "Pillars around a centre image", "de": "Säulen um ein Bild" }, "templates": ["yoga-fitness"] }
+        { "value": 15, "key": "pillars", "label": { "en": "Pillars around a centre image", "de": "Säulen um ein Bild" }, "templates": ["yoga-fitness"] },
+        { "value": 154, "key": "proof", "label": { "en": "Proof: quote with a key figure", "de": "Beleg: Zitat mit Kennzahl" }, "templates": ["parley"] }
       ]
     },
     "split": {
@@ -176,7 +178,7 @@
       "facts": { "label": { "en": "Facts", "de": "Fakten" }, "maxitems": 12 },
       "imageorient": [25, 26],
       "variants": [
-        { "value": 10, "key": "editorial", "label": { "en": "Editorial", "de": "Redaktionell" }, "templates": ["ombra", "quell", "atelier-ko"] },
+        { "value": 10, "key": "editorial", "label": { "en": "Editorial", "de": "Redaktionell" }, "templates": ["ombra", "quell", "atelier-ko", "parley"] },
         { "value": 11, "key": "chef", "label": { "en": "Portrait with timeline", "de": "Porträt mit Zeitleiste" }, "templates": ["ombra"] },
         { "value": 12, "key": "practice", "label": { "en": "Practice: bio with facts", "de": "Praxis: Biografie mit Fakten" }, "templates": ["quell"] },
         { "value": 13, "key": "feature-spec", "label": { "en": "Feature with specification", "de": "Merkmal mit Daten" }, "templates": ["atelier-ko"] },
@@ -204,7 +206,8 @@
         { "value": 11, "key": "treatments", "label": { "en": "Treatments with facts", "de": "Behandlungen mit Fakten" }, "templates": ["odera"] },
         { "value": 12, "key": "services", "label": { "en": "Services with photos", "de": "Leistungen mit Fotos" }, "templates": ["fernlow"] },
         { "value": 13, "key": "timeline", "label": { "en": "Timeline", "de": "Zeitleiste" }, "templates": ["quell"] },
-        { "value": 14, "key": "numbered", "label": { "en": "Numbered", "de": "Nummeriert" }, "templates": ["atelier-ko", "parley", "quiet-pages"] }
+        { "value": 14, "key": "numbered", "label": { "en": "Numbered", "de": "Nummeriert" }, "templates": ["atelier-ko", "parley", "quiet-pages"] },
+        { "value": 120, "key": "timeline-named", "label": { "en": "Timeline with the names shown", "de": "Zeitleiste mit sichtbaren Namen" }, "templates": ["quell"] }
       ]
     },
     "cards": {
@@ -222,13 +225,14 @@
       "items": { "label": { "en": "Cards", "de": "Karten" }, "maxitems": 24, "fields": ["kicker", "title", "accent", "category", "text", "value", "price", "period", "badge", "link_label", "link", "image", "tone", "featured", "facts"] },
       "variants": [
         { "value": 10, "key": "process", "label": { "en": "Process", "de": "Ablauf" }, "templates": ["odera"] },
-        { "value": 11, "key": "steps", "label": { "en": "Steps", "de": "Schritte" }, "templates": ["fernlow", "yoga-fitness"] },
+        { "value": 11, "key": "steps", "label": { "en": "Steps", "de": "Schritte" }, "templates": ["fernlow", "yoga-fitness", "odera"] },
         { "value": 12, "key": "numbered", "label": { "en": "Numbered", "de": "Nummeriert" }, "templates": ["atelier-ko"] },
         { "value": 13, "key": "feature", "label": { "en": "Features", "de": "Merkmale" }, "templates": ["atelier-ko", "parley"] },
         { "value": 14, "key": "product", "label": { "en": "Products with prices", "de": "Produkte mit Preisen" }, "templates": ["ocra"] },
         { "value": 15, "key": "tiles", "label": { "en": "Tiles", "de": "Kacheln" }, "templates": ["parley"] },
-        { "value": 16, "key": "classes", "label": { "en": "Classes with level and duration", "de": "Kurse mit Niveau und Dauer" }, "templates": ["yoga-fitness"] },
-        { "value": 17, "key": "events", "label": { "en": "Events with date badges", "de": "Termine mit Datum" }, "templates": ["yoga-fitness"] }
+        { "value": 16, "key": "classes", "label": { "en": "Classes with level and duration", "de": "Kurse mit Niveau und Dauer" }, "templates": ["yoga-fitness", "ocra"] },
+        { "value": 17, "key": "events", "label": { "en": "Events with date badges", "de": "Termine mit Datum" }, "templates": ["yoga-fitness", "ocra"] },
+        { "value": 152, "key": "feature-tiles", "label": { "en": "Feature tiles, the first one wide", "de": "Merkmal-Kacheln, die erste breit" }, "templates": ["parley"] }
       ]
     },
     "banner": {
@@ -282,7 +286,7 @@
         { "value": 11, "key": "arches", "label": { "en": "Arched portraits", "de": "Porträts im Bogen" }, "templates": ["fernlow"] },
         { "value": 12, "key": "masthead", "label": { "en": "Masthead", "de": "Impressum-Liste" }, "templates": ["halftone"] },
         { "value": 13, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["quiet-pages"] },
-        { "value": 14, "key": "profiles", "label": { "en": "Profiles with bio", "de": "Profile mit Biografie" }, "templates": ["yoga-fitness"] }
+        { "value": 14, "key": "profiles", "label": { "en": "Profiles with bio", "de": "Profile mit Biografie" }, "templates": ["yoga-fitness", "atelier-ko", "halftone"] }
       ]
     },
     "testimonials": {
@@ -339,7 +343,7 @@
         }
       },
       "variants": [
-        { "value": 10, "key": "list", "label": { "en": "List", "de": "Liste" }, "templates": ["odera", "fernlow", "parley", "yoga-fitness"] }
+        { "value": 10, "key": "list", "label": { "en": "List", "de": "Liste" }, "templates": ["odera", "fernlow", "parley", "yoga-fitness", "ombra", "atelier-ko", "ocra"] }
       ]
     },
     "pricing": {
@@ -368,9 +372,10 @@
         }
       },
       "variants": [
-        { "value": 10, "key": "notes", "label": { "en": "Notes", "de": "Notizen" }, "templates": ["fernlow"] },
-        { "value": 11, "key": "plans", "label": { "en": "Plan cards", "de": "Tarifkarten" }, "templates": ["parley"] },
-        { "value": 12, "key": "toggle", "label": { "en": "Plans with period switch", "de": "Tarife mit Umschalter" }, "templates": ["parley", "yoga-fitness"] }
+        { "value": 10, "key": "notes", "label": { "en": "Notes", "de": "Notizen" }, "templates": ["fernlow", "odera", "ocra"] },
+        { "value": 11, "key": "plans", "label": { "en": "Plan cards", "de": "Tarifkarten" }, "templates": ["parley", "ocra"] },
+        { "value": 12, "key": "toggle", "label": { "en": "Plans with period switch", "de": "Tarife mit Umschalter" }, "templates": ["parley", "yoga-fitness"] },
+        { "value": 153, "key": "comparison", "label": { "en": "Comparison table", "de": "Vergleichstabelle" }, "templates": ["parley"] }
       ]
     },
     "facts": {
@@ -402,6 +407,7 @@
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
+        "lead",
         "webcon_items"
       ],
       "items": {
@@ -455,6 +461,8 @@
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
         "lead",
         "image",
+        "images",
+        "note",
         { "palette": "actions", "fields": ["cta_label", "cta_link", "secondary_label", "secondary_link"] },
         "records",
         "webcon_items"
@@ -462,9 +470,9 @@
       "fieldOverrides": { "records": { "label": { "en": "Newsletter form", "de": "Newsletter-Formular" } } },
       "items": { "label": { "en": "Scrolling words", "de": "Laufende Wörter" }, "maxitems": 12, "fields": ["title", "accent"] },
       "variants": [
-        { "value": 10, "key": "band", "label": { "en": "Band", "de": "Band" }, "templates": ["parley", "atelier-ko"] },
+        { "value": 10, "key": "band", "label": { "en": "Band", "de": "Band" }, "templates": ["parley", "atelier-ko", "ocra", "quiet-pages"] },
         { "value": 11, "key": "image-band", "label": { "en": "Over an image", "de": "Über einem Bild" }, "templates": ["parley", "yoga-fitness"] },
-        { "value": 12, "key": "newsletter", "label": { "en": "Newsletter", "de": "Newsletter" }, "templates": ["atelier-ko", "ocra", "yoga-fitness"] },
+        { "value": 12, "key": "newsletter", "label": { "en": "Newsletter", "de": "Newsletter" }, "templates": ["atelier-ko", "ocra", "yoga-fitness", "parley"] },
         { "value": 13, "key": "subscribe", "label": { "en": "Subscribe box", "de": "Abo-Kasten" }, "templates": ["quiet-pages"] }
       ]
     },
@@ -482,13 +490,18 @@
       ],
       "variants": [
         { "value": 10, "key": "cover", "label": { "en": "Cover with cover lines", "de": "Cover mit Anrisszeilen" }, "templates": ["halftone"] },
-        { "value": 11, "key": "rundown", "label": { "en": "Rundown", "de": "Übersicht" }, "templates": ["halftone"] },
-        { "value": 12, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["parley", "quiet-pages", "yoga-fitness"] },
-        { "value": 13, "key": "lead", "label": { "en": "Lead story", "de": "Aufmacher" }, "templates": ["quiet-pages"] },
+        { "value": 11, "key": "rundown", "label": { "en": "Rundown", "de": "Übersicht" }, "templates": ["halftone", "atelier-ko"] },
+        { "value": 12, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["parley", "quiet-pages", "yoga-fitness", "quell", "atelier-ko", "ocra", "halftone"] },
+        { "value": 13, "key": "lead", "label": { "en": "Lead story", "de": "Aufmacher" }, "templates": ["quiet-pages", "halftone"] },
         { "value": 14, "key": "tiles", "label": { "en": "Section tiles", "de": "Rubrik-Kacheln" }, "templates": ["quiet-pages"] },
-        { "value": 15, "key": "featured", "label": { "en": "Featured and list", "de": "Hervorgehoben und Liste" }, "templates": ["parley"] },
-        { "value": 16, "key": "related", "label": { "en": "Related", "de": "Verwandte Beiträge" }, "templates": ["atelier-ko", "parley", "halftone", "quiet-pages", "yoga-fitness"] },
-        { "value": 17, "key": "listings", "label": { "en": "Catalogue listings", "de": "Katalog" }, "templates": ["atelier-ko"] }
+        { "value": 15, "key": "featured", "label": { "en": "Featured and list", "de": "Hervorgehoben und Liste" }, "templates": ["parley", "odera", "atelier-ko", "ocra", "halftone", "yoga-fitness"] },
+        { "value": 16, "key": "related", "label": { "en": "Related", "de": "Verwandte Beiträge" }, "templates": ["atelier-ko", "parley", "halftone", "quiet-pages", "yoga-fitness", "odera", "quell", "ocra"] },
+        { "value": 17, "key": "listings", "label": { "en": "Catalogue listings", "de": "Katalog" }, "templates": ["atelier-ko"] },
+        { "value": 180, "key": "section-rows", "label": { "en": "Section index: rows with description and count", "de": "Rubrikübersicht: Zeilen mit Beschreibung und Anzahl" }, "templates": ["quiet-pages", "halftone"] },
+        { "value": 181, "key": "contributor-cards", "label": { "en": "Contributor cards", "de": "Autorenkarten" }, "templates": ["quiet-pages"] },
+        { "value": 182, "key": "contributor-list", "label": { "en": "Contributor list", "de": "Autorenliste" }, "templates": ["quiet-pages"] },
+        { "value": 183, "key": "latest", "label": { "en": "Latest: after the lead story, with section filter", "de": "Neueste: nach dem Aufmacher, mit Rubrikfilter" }, "templates": ["quiet-pages"] },
+        { "value": 184, "key": "archive", "label": { "en": "Archive with search and section filter", "de": "Archiv mit Suche und Rubrikfilter" }, "templates": ["quiet-pages"] }
       ]
     },
     "gallery": {
@@ -534,7 +547,8 @@
       "variants": [
         { "value": 10, "key": "tabs", "label": { "en": "Tabs", "de": "Reiter" }, "templates": ["parley"] },
         { "value": 11, "key": "hotspots", "label": { "en": "Image hotspots", "de": "Bild-Hotspots" }, "templates": ["yoga-fitness"] },
-        { "value": 12, "key": "schedule", "label": { "en": "Schedule by day", "de": "Plan nach Tagen" }, "templates": ["yoga-fitness"] }
+        { "value": 12, "key": "schedule", "label": { "en": "Schedule by day", "de": "Plan nach Tagen" }, "templates": ["yoga-fitness"] },
+        { "value": 151, "key": "pills", "label": { "en": "Pills over a painted panel", "de": "Pillen über einem gemalten Feld" }, "templates": ["parley"] }
       ]
     }
   }

@@ -1,0 +1,13 @@
+<f:comment>
+    Upstream's breadcrumbs (nav.breadcrumbs, white on the page band): every rootline entry links,
+    the current page is a span with aria-current. items = a MenuProcessor rootline (title, link,
+    current); a single entry (the home page) prints nothing.
+</f:comment>
+<f:argument name="items" type="array" optional="{true}" default="{}" />
+<f:if condition="{items -> f:count()} > 1">
+    <nav class="breadcrumbs" aria-label="{f:translate(key: 'breadcrumb.label', domain: 'webcon_templates.themes.yoga_fitness')}">
+        <ol>
+            <f:for each="{items}" as="item" iteration="i"><li><f:if condition="{i.isLast}"><f:then><span aria-current="page">{item.title}</span></f:then><f:else><a href="{item.link}">{item.title}</a></f:else></f:if></li></f:for>
+        </ol>
+    </nav>
+</f:if>

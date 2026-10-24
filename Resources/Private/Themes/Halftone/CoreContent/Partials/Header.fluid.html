@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Header of a core element: Halftone's section rule (font-ui, extrabold, upper case, 2px rule under it); header_layout 1 prints the page-head title size.</f:comment>
+<f:if condition="{record.header_layout} == 1">
+    <f:then><h1 id="c{record.uid}-h" class="font-ui text-[clamp(2.25rem,6vw,4rem)] leading-[0.9] font-extrabold tracking-[-0.035em] uppercase">{record -> f:render.text(field: 'header')}</h1></f:then>
+    <f:else><halftone:atom.heading level="{f:if(condition: '{record.header_layout} > 1', then: record.header_layout, else: 2)}" id="c{record.uid}-h" class="font-ui border-b-2 border-current pb-2 text-base font-extrabold uppercase">{record -> f:render.text(field: 'header')}</halftone:atom.heading></f:else>
+</f:if>
+<f:if condition="{record.subheader}"><p class="text-muted mt-3 font-mono text-xs uppercase">{record -> f:render.text(field: 'subheader')}</p></f:if>
+</html>

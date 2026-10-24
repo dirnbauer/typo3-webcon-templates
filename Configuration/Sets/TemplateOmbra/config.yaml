@@ -1,0 +1,22 @@
+# "Template: Ombra" — the fine-dining tasting counter one-pager (xocothemes/ombra @3d005a7, MIT,
+# Copyright (c) 2026 Andrei Alba), rebuilt on the shared archetypes (Architecture.md §2, §5, §11).
+# Paths, menus, robots and core content rendering come from the base set; this set names the
+# theme, its brand defaults, its form markup, its backend layouts and the content elements editors
+# may use here. The EXT:form folder Resources/Private/Forms/Ombra/ is registered by the EXT:form set
+# Configuration/Form/TemplateOmbra/config.yaml (auto-discovered, not a site set).
+name: webconsulting/webcon-templates-ombra
+label: 'Template: Ombra'
+dependencies:
+  - webconsulting/webcon-templates
+  # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
+  # seven archetypes Ombra skins, plus the child records. Listing them hides every other Content
+  # Block (Desiderio, Astryx …) from this site's wizard and record forms.
+  - webcon-templates/hero
+  - webcon-templates/marquee
+  - webcon-templates/split
+  - webcon-templates/itemlist
+  - webcon-templates/banner
+  - webcon-templates/contact
+  - webcon-templates/faq
+  - webcon-templates/item
+  - webcon-templates/fact

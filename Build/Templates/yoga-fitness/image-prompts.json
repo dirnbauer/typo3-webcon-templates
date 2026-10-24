@@ -1,0 +1,58 @@
+{
+  "$comment": "Yoga Fitness: replacements for the five identifiable-face photos of the upstream (coach-01, coach-03, avatar-01..03; contract §2: no model releases, used as named fictional coaches and member social proof) and band photos for the pages beyond upstream (classes, coaches, memberships, retreats). The other pxhere photos stay (CC0). One art-direction preamble so the set reads as one shoot with upstream's photos: warm, slightly faded natural light, sand, cream and soft sea greens, real places by the coast and in bright wooden studios. Command: ddev typo3 sitepackage:llm:generate-image --size=<size> -o packages/webcon_templates/Build/.cache/yoga-fitness/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none, coach portraits cropped to 3:4, avatars resized to 240 px) into Build/Templates/yoga-fitness/images/ (replacements) or derived/ (new photos) and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true).",
+  "generator": "GPT Image 2 (OpenAI) via nr-llm, configuration image-generation",
+  "preamble": "Photorealistic candid documentary photograph for a small neighborhood yoga studio by the coast. Warm, slightly faded natural light, soft morning or late-afternoon sun, gentle film grain, muted warm palette of sand, cream, warm grey, terracotta and soft sea green, like a CC0 stock photo from a real class rather than an advertisement. Unposed, calm, honest; shallow depth of field. Any people are fictional adults, ordinary and natural, no celebrities. No text, no logos, no brand marks, no watermarks.",
+  "images": {
+    "coach-maya": {
+      "size": "1024x1536",
+      "target": "images/coach-maya.webp",
+      "prompt": "Vertical portrait of a yoga teacher in her late twenties with long wavy auburn hair, sitting on a lime-green yoga mat on a weathered wooden seaside deck with a white metal railing, in a gentle seated spinal twist, one knee bent, looking calmly sideways out to sea; charcoal sports top and grey leggings; pale overcast sky, soft diffused daylight; full body visible, framed from slightly above."
+    },
+    "coach-sofia": {
+      "size": "1024x1536",
+      "target": "images/coach-sofia.webp",
+      "prompt": "Vertical portrait of a meditation and breathwork teacher in her thirties with straight dark shoulder-length hair, sitting cross-legged in easy pose with eyes closed and hands resting in her lap, wearing a black knitted top and dark trousers, on a terracotta woven floor mat in a warm wooden studio with a tall window; warm golden morning light from the side, a bolster and a small brass singing bowl beside her; full body visible."
+    },
+    "avatar-1": {
+      "size": "1024x1024",
+      "target": "images/avatar-1.webp",
+      "prompt": "Close head-and-shoulders portrait of a smiling woman in her early thirties with curly light brown hair, outdoors at golden hour by the sea, soft warm backlight, relaxed after a class, simple sage green top; face fills the frame, centred."
+    },
+    "avatar-2": {
+      "size": "1024x1024",
+      "target": "images/avatar-2.webp",
+      "prompt": "Close head-and-shoulders portrait of a man in his forties with a short dark beard and a warm smile, in a bright wooden yoga studio, soft window light, grey t-shirt; face fills the frame, centred."
+    },
+    "avatar-3": {
+      "size": "1024x1024",
+      "target": "images/avatar-3.webp",
+      "prompt": "Close head-and-shoulders portrait of a woman in her sixties with a silver bob and laugh lines, smiling gently, outdoors in warm late-afternoon light with dune grass softly blurred behind, cream linen shirt; face fills the frame, centred."
+    },
+    "band-classes": {
+      "size": "1536x1024",
+      "target": "derived/band-classes.webp",
+      "prompt": "Wide shot of a bright wooden-floored yoga studio in the morning before class: rows of rolled-out mats in muted colours, cork blocks and folded blankets beside each mat, two students seen from behind settling onto their mats, tall windows with sheer curtains and warm sunlight raking across the floor; nobody faces the camera."
+    },
+    "band-coaches": {
+      "size": "1536x1024",
+      "target": "derived/band-coaches.webp",
+      "prompt": "Wide shot inside a sunlit wooden yoga studio: a teacher kneels beside a student in a seated forward fold and gently steadies the student's lower back with one hand; both seen from the side and slightly behind, faces turned away and not recognisable; warm window light, mats, a bolster and a strap on the floor."
+    },
+    "band-memberships": {
+      "size": "1536x1024",
+      "target": "derived/band-memberships.webp",
+      "prompt": "Wide still life by a studio wall: neatly stacked rolled yoga mats in sand, sage and terracotta, cork blocks, cotton straps, round bolsters and folded wool blankets on low wooden shelves and a pale oak floor, warm late-afternoon sun through a window casting long soft shadows; no people."
+    },
+    "band-retreats": {
+      "size": "1536x1024",
+      "target": "derived/band-retreats.webp",
+      "prompt": "Wide shot of a simple timber retreat house deck on a sea cliff at sunrise: a few yoga mats laid out facing the ocean, a linen-covered bench with folded blankets and a teapot, low mist over the water and soft pink and gold light; two tiny distant figures in silhouette at the rail, no faces."
+    },
+    "band-credits": {
+      "size": "1536x1024",
+      "target": "derived/band-credits.webp",
+      "model": "gpt-image-2.5",
+      "prompt": "Wide still life on a pale oak table by a sunny studio window: a loose fan of printed photographs of yoga by the sea and in a wooden studio (silhouettes and distant figures only, no faces), a small film camera, a linen notebook and a cup of tea, soft late-afternoon sun and long shadows, the sea blurred far behind the window. No people in the room."
+    }
+  }
+}

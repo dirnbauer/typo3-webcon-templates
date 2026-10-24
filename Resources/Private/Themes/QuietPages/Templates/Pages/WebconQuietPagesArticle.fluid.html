@@ -1,0 +1,115 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quietpages="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/QuietPages/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Backend layout WebconQuietPagesArticle: an essay, as upstream's post layout. Everything around
+    the text comes from the page properties, so an editor writes an essay as a page:
+    - title (h1), abstract (deck), author (the contributor page of that name gives portrait, role,
+      long bio and link), last updated (the date), categories (the one titled like a page below
+      Sections is the section in the breadcrumb, the others are tags, linked to the archive filtered
+      by the tag: #tag=…), media (the cover; its description is the caption with the photo credit,
+      linked to the file reference's link);
+    - the main column is the essay: core text, image and textmedia elements rendered as prose; every
+      text element with a heading (h2/h3, "show in section index") is listed in "On this page";
+    - reading time, share sheet, author note, previous/next (page order of Writing, newest first)
+      and "Keep reading" (same section, then shared tags; never the Previous/Next essay) are derived.
+    The page is the h1 owner (the elements of an essay start at h2).
+</f:comment>
+<f:layout name="QuietPages" />
+<f:section name="Main">
+<f:variable name="record" value="{currentPage.0.record}" />
+<f:variable name="sectionEntry" value="" />
+<f:for each="{record.categories}" as="category"><f:for each="{sections}" as="candidate"><f:if condition="{candidate.data.title} == {category.title}"><f:variable name="sectionEntry" value="{candidate}" /></f:if></f:for></f:for>
+<f:variable name="sectionTitle"><f:if condition="{sectionEntry}">{sectionEntry.data.title}</f:if></f:variable>
+<f:variable name="authorLink"><quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" part="link" /></f:variable>
+<f:variable name="authorRole"><quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" part="role" /></f:variable>
+<f:variable name="authorBio"><quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" part="bio" /></f:variable>
+<f:variable name="authorFirst"><quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" part="first" /></f:variable>
+<f:variable name="url"><f:uri.page pageUid="{page.id}" absolute="1" /></f:variable>
+<f:comment>Previous = the next older essay, Next = the next newer one (Writing lists them newest first).</f:comment>
+<f:variable name="found" value="0" />
+<f:variable name="older" value="" />
+<f:variable name="newer" value="" />
+<f:variable name="last" value="" />
+<f:for each="{articles}" as="entry">
+    <f:if condition="{found} == 1 && !{older}"><f:variable name="older" value="{entry}" /></f:if>
+    <f:if condition="{entry.data.uid} == {page.id}"><f:variable name="found" value="1" /><f:variable name="newer" value="{last}" /></f:if>
+    <f:variable name="last" value="{entry}" />
+</f:for>
+<div class="fixed inset-x-0 top-0 z-[60] h-0.5" aria-hidden="true"><div class="qp-progress h-full origin-left scale-x-0 bg-accent" data-progress></div></div>
+<article data-qp-essay>
+    <header>
+        <div class="shell flex flex-col items-center pb-12 pt-12 text-center sm:pt-16">
+            <quietpages:molecule.breadcrumb items="{breadcrumb}" section="{sectionEntry}" centered="{true}" />
+            <h1 class="serif rise rise-1 mt-8 max-w-4xl text-headline font-normal">{page -> f:render.text(field: 'title')}</h1>
+            <f:if condition="{record.abstract}"><p class="rise rise-2 mt-6 max-w-2xl text-lead text-body">{record.abstract}</p></f:if>
+            <div class="rise rise-3 mt-9 flex flex-col items-center gap-4">
+                <f:if condition="{record.author}">
+                    <f:variable name="byline"><quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" size="44" class="size-11" /><span class="text-sm leading-snug"><span class="block font-medium group-hover:text-accent">{record.author}</span><f:if condition="{authorRole -> f:format.trim()}"><span class="block text-muted">{authorRole -> f:format.trim()}</span></f:if></span></f:variable>
+                    <f:if condition="{authorLink -> f:format.trim()}">
+                        <f:then><a href="{authorLink -> f:format.trim()}" class="group flex items-center gap-3 text-left">{byline -> f:format.raw()}</a></f:then>
+                        <f:else><div class="flex items-center gap-3 text-left">{byline -> f:format.raw()}</div></f:else>
+                    </f:if>
+                </f:if>
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+                    <div class="meta justify-center"><quietpages:atom.date date="{record.lastUpdated}" long="{true}" /><span><quietpages:atom.readingTime page="{page.pageRecord}" /></span></div>
+                    <button type="button" class="btn btn-quiet btn-sm" aria-haspopup="dialog" aria-controls="share-sheet" data-tpl-menu-open="share-sheet" data-qp-share hidden><quietpages:atom.icon name="share" class="size-3.5" />{f:translate(key: 'article.share', domain: 'webcon_templates.themes.quiet_pages')}</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <f:for each="{record.media}" as="cover" iteration="c"><f:if condition="{c.isFirst}">
+        <figure class="shell max-w-[calc(66rem+2*var(--gutter))]">
+            <div class="media aspect-[16/9] shadow-[var(--shadow-card)]"><quietpages:atom.picture image="{cover}" maxWidth="1600" sizes="(min-width: 70rem) 66rem, 94vw" priority="{true}" /></div>
+            <f:if condition="{cover.description}"><figcaption class="mx-auto mt-4 max-w-2xl text-center text-sm text-muted"><quietpages:molecule.caption text="{cover.description}" link="{cover.link}" /></figcaption></f:if>
+        </figure>
+    </f:if></f:for>
+    <div class="shell mt-14 grid grid-cols-[minmax(0,1fr)] gap-12 sm:mt-20 xl:grid-cols-[1fr_minmax(0,42rem)_1fr]">
+        <div class="mx-auto w-full min-w-0 max-w-[42rem] xl:col-start-2" data-tpl-lightbox>
+            <div class="prose-article" data-prose>
+                <f:render.contentArea contentArea="{content.main}" />
+            </div>
+            <quietpages:organism.lightbox />
+            <f:variable name="archiveUid" value="{site.settings.all.quietPages.archivePage}" />
+            <f:variable name="archiveLink"><f:if condition="{archiveUid}"><f:uri.page pageUid="{archiveUid}" /></f:if></f:variable>
+            <f:variable name="tags"><f:for each="{record.categories}" as="category"><f:if condition="{category.title} != {sectionTitle -> f:format.trim()}"><f:variable name="tagSlug" value="{category.title -> f:format.case(mode: 'lower') -> f:replace(search: ' ', replace: '-')}" /><li><f:if condition="{archiveLink}"><f:then><a class="chip" href="{archiveLink}#tag={tagSlug -> f:format.urlencode()}"><quietpages:atom.icon name="hash" class="size-3.5 opacity-60" />{category.title}</a></f:then><f:else><span class="chip"><quietpages:atom.icon name="hash" class="size-3.5 opacity-60" />{category.title}</span></f:else></f:if></li></f:if></f:for></f:variable>
+            <f:if condition="{tags -> f:format.trim()}"><ul class="mt-12 flex flex-wrap gap-2" aria-label="{f:translate(key: 'article.tags', domain: 'webcon_templates.themes.quiet_pages')}">{tags -> f:format.raw()}</ul></f:if>
+            <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8" data-qp-share hidden>
+                <p class="text-muted">{f:translate(key: 'article.shareAsk', domain: 'webcon_templates.themes.quiet_pages')}</p>
+                <button type="button" class="btn btn-quiet btn-sm" aria-haspopup="dialog" aria-controls="share-sheet" data-tpl-menu-open="share-sheet"><quietpages:atom.icon name="share" class="size-3.5" />{f:translate(key: 'article.shareEssay', domain: 'webcon_templates.themes.quiet_pages')}</button>
+            </div>
+            <f:if condition="{authorLink -> f:format.trim()}">
+                <div class="mt-10">
+                    <aside class="flex flex-col gap-5 rounded-card bg-sunken p-6 sm:flex-row sm:p-8" aria-label="{f:translate(key: 'article.aboutAuthor', domain: 'webcon_templates.themes.quiet_pages')}">
+                        <quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" size="64" class="size-16" />
+                        <div>
+                            <p class="serif text-[1.375rem] leading-tight">{record.author}</p>
+                            <f:if condition="{authorRole -> f:format.trim()}"><p class="mt-1 text-sm text-muted">{authorRole -> f:format.trim()}</p></f:if>
+                            <f:if condition="{authorBio -> f:format.trim()}"><p class="mt-3 leading-relaxed text-body">{authorBio -> f:format.trim()}</p></f:if>
+                            <a href="{authorLink -> f:format.trim()}" class="group mt-4 inline-flex items-center gap-1.5 text-sm font-medium">{f:translate(key: 'article.moreFrom', domain: 'webcon_templates.themes.quiet_pages', arguments: {name: '{authorFirst -> f:format.trim()}'})}<quietpages:atom.icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" /></a>
+                        </div>
+                    </aside>
+                </div>
+            </f:if>
+            <f:if condition="{older} || {newer}">
+                <nav class="mt-10 grid gap-4 sm:grid-cols-2" aria-label="{f:translate(key: 'article.more', domain: 'webcon_templates.themes.quiet_pages')}">
+                    <f:if condition="{older}"><a href="{older.link}" class="adjacent group{f:if(condition: newer, else: ' sm:col-span-2')}" data-tpl-adjacent><span class="flex items-center gap-1.5 text-sm text-muted" data-tpl-adjacent><quietpages:atom.icon name="arrow-left" class="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />{f:translate(key: 'article.previous', domain: 'webcon_templates.themes.quiet_pages')}</span><span class="serif mt-2 block text-xl leading-snug" data-tpl-adjacent>{older.title}</span></a></f:if>
+                    <f:if condition="{newer}"><a href="{newer.link}" class="adjacent group sm:text-right{f:if(condition: older, then: ' sm:col-start-2', else: ' sm:col-span-2')}" data-tpl-adjacent><span class="flex items-center gap-1.5 text-sm text-muted sm:justify-end" data-tpl-adjacent>{f:translate(key: 'article.next', domain: 'webcon_templates.themes.quiet_pages')}<quietpages:atom.icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" /></span><span class="serif mt-2 block text-xl leading-snug" data-tpl-adjacent>{newer.title}</span></a></f:if>
+                </nav>
+            </f:if>
+        </div>
+        <f:variable name="toc"><f:for each="{content.main}" as="element"><f:if condition="{element.header} && {element.sectionIndex} && ({element.header_layout} == 2 || {element.header_layout} == 3)"><li><a href="#c{element.uid}" class="toc-link{f:if(condition: '{element.header_layout} == 3', then: ' pl-7')}" data-tpl-toc data-qp-toc-link="c{element.uid}">{element.header}</a></li></f:if></f:for></f:variable>
+        <f:if condition="{toc -> f:format.trim()}">
+            <aside class="hidden xl:col-start-3 xl:block">
+                <div class="sticky top-[calc(var(--header-h)+2.5rem)] ml-auto w-56">
+                    <nav aria-labelledby="toc-title" data-qp-toc>
+                        <h2 id="toc-title" class="text-sm font-medium">{f:translate(key: 'article.toc', domain: 'webcon_templates.themes.quiet_pages')}</h2>
+                        <ol class="mt-4 space-y-0.5 border-l border-line">{toc -> f:format.raw()}</ol>
+                    </nav>
+                </div>
+            </aside>
+        </f:if>
+    </div>
+</article>
+<quietpages:organism.keepReading articles="{articles}" sections="{sections}" contributors="{contributors}" current="{page.id}" section="{sectionTitle -> f:format.trim()}" older="{older.data.uid}" newer="{newer.data.uid}" />
+<quietpages:organism.shareSheet url="{url -> f:format.trim()}" title="{page.pageRecord.title}" />
+</f:section>
+</html>

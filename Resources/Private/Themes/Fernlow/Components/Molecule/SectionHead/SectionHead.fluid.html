@@ -1,0 +1,17 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The opener of most Fernlow sections (upstream div.g4): the section's name as the small dotted
+    label heading in the first column (h2.label) and the large statement beside it, spanning the
+    other three, with its hand-drawn underline (*words*). The default slot renders inside the grid
+    after them (the FAQ list). level is the record's header_layout (100 hides the label).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="id" type="string" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="squiggle" type="string" optional="{true}" default="a" />
+<div class="g4">
+    <f:if condition="{record.header}"><fernlow:atom.heading level="{level}" id="{id}" class="label">{record -> f:render.text(field: 'header')}</fernlow:atom.heading></f:if>
+    <f:if condition="{record.lead}"><p class="statement rv" data-tpl-reveal><fernlow:molecule.marked record="{record}" field="lead" squiggle="{squiggle}" /></p></f:if>
+    <f:slot />
+</div>
+</html>

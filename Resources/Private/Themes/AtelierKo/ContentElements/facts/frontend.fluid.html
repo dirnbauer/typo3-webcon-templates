@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Atelier Kō skin of the "facts" archetype, variant 10 band: upstream's spec band — a full-width
+    strip between two hairlines, two columns on phones and four from 768 px, each fact a mono label
+    over a large figure (Founded 2018, Småland, 06 pieces …), rising in turn. The header is the
+    band's accessible name ("Studio at a glance"); shown only when it is not hidden (100).
+    Directly after the home opening the band keeps upstream's tighter top margin (theme CSS).
+</f:comment>
+<f:variable name="hasHeader" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<atelierko:layout.section class="ak-band mt-24 border-y border-line md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
+    <f:if condition="{hasHeader}"><div class="shell pt-10"><atelierko:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="type-h3" /></div></f:if>
+    <f:if condition="{data.webcon_facts}">
+        <dl class="shell grid grid-cols-2 md:grid-cols-4">
+            <f:for each="{data.webcon_facts}" as="fact">
+                <div class="fact" data-tpl-reveal>
+                    <dt class="label">{fact -> f:render.text(field: 'label')}</dt>
+                    <dd class="mt-2.5 text-2xl font-medium tracking-[-0.03em] md:text-3xl"><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}" class="link">{fact -> f:render.text(field: 'value')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'value')}</f:else></f:if></dd>
+                </div>
+            </f:for>
+        </dl>
+    </f:if>
+</atelierko:layout.section>
+</html>

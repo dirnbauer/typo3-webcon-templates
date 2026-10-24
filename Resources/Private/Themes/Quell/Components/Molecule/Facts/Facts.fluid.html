@@ -1,0 +1,8 @@
+<f:comment>
+    Label/value pairs in Quell's ruled rows (page bands, project facts):
+    <dl class="…"><div><dt>…</dt><dd>…</dd></div></dl>. A fact with a link (tel:, mailto:, a page)
+    wraps its value in it; line breaks in the value stay.
+</f:comment>
+<f:argument name="facts" type="iterable" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<dl{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"') -> f:format.raw()}><f:for each="{facts}" as="fact"><div><dt>{fact -> f:render.text(field: 'label')}</dt><f:if condition="{fact.value}"><dd><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}">{fact -> f:render.text(field: 'value')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'value')}</f:else></f:if></dd></f:if></div></f:for></dl>

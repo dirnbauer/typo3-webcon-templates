@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "statement" archetype, variant 154 proof (upstream section.wdproof, "In
+    Production"): centred badge and heading, then the quote card: the client's wordmark (image,
+    grey until hover), the quote (lead), the person (first item: name, role, portrait) and the key
+    figure on the right (first fact: value and label).
+</f:comment>
+<f:variable name="person" value="" />
+<f:for each="{data.webcon_items}" as="item" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="person" value="{item}" /></f:if></f:for>
+<f:variable name="figure" value="" />
+<f:for each="{data.webcon_facts}" as="fact" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="figure" value="{fact}" /></f:if></f:for>
+<parley:layout.section class="wdproof" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <f:if condition="{data.eyebrow}"><parley:atom.badge class="badge--center">{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+    <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2 h2--center" />
+    <figure class="wdquote">
+        <div class="wdquote__card">
+            <div class="wdquote__main">
+                <f:if condition="{data.image}"><span class="wdquote__brand"><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><img class="wdquote__logo" src="{f:uri.image(image: file)}" alt="{file.alternative}" width="{file.properties.width -> f:format.number(decimals: 0)}" height="{file.properties.height -> f:format.number(decimals: 0)}" loading="lazy" decoding="async"></f:if></f:for></span></f:if>
+                <f:if condition="{data.lead}"><blockquote class="wdquote__text">{data -> f:render.text(field: 'lead')}</blockquote></f:if>
+                <f:if condition="{person}">
+                    <div class="wdquote__author">
+                        <f:for each="{person.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:image image="{file}" maxWidth="72" alt="" width="36" height="36" /></f:if></f:for>
+                        <span><span class="wdquote__name">{person -> f:render.text(field: 'title')}</span><f:if condition="{person.text}"><span class="wdquote__role">{person -> f:render.text(field: 'text')}</span></f:if></span>
+                    </div>
+                </f:if>
+            </div>
+            <f:if condition="{figure}">
+                <div class="wdquote__stat">
+                    <p class="wdquote__value">{figure -> f:render.text(field: 'value')}</p>
+                    <p class="wdquote__label">{figure -> f:render.text(field: 'label')}</p>
+                </div>
+            </f:if>
+        </div>
+    </figure>
+</parley:layout.section>
+</html>

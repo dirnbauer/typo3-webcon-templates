@@ -1,0 +1,16 @@
+# Backend layout WebconYogaFitnessHome (Architecture.md §11): the home page, one column "main" (colPos 0), rendered by
+# Resources/Private/Themes/YogaFitness/Templates/Pages/WebconYogaFitnessHome.fluid.html.
+# Imported only by the "Template: Yoga Fitness" set (Configuration/Sets/TemplateYogaFitness/page.tsconfig).
+mod.web_layout.BackendLayouts.WebconYogaFitnessHome {
+  title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/yoga_fitness.xlf:backendLayout.home
+  icon = EXT:webcon_templates/Resources/Public/Icons/Extension.svg
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      name = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/yoga_fitness.xlf:backendLayout.main
+      colPos = 0
+      identifier = main
+    }
+  }
+}

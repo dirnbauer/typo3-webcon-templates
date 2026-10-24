@@ -153,6 +153,8 @@ section.dark + section.dark::before { background: radial-gradient(circle at 3.5p
 @media (max-width: 1023px) {
   .pg-head { grid-template-columns: 1fr; align-items: start; }
 }
+/* Phones: band facts two by two instead of one tall column. */
+@media (max-width: 639px) { .pg-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; } }
 @media (max-width: 639px) {
   .pg-media { height: auto; aspect-ratio: 4 / 5; }
   .pg-media .hero-frame { top: 14px; right: 14px; bottom: 14px; left: 14px; }
@@ -235,6 +237,189 @@ section.dark + section.dark::before { background: radial-gradient(circle at 3.5p
 /* The demo note sits where upstream's credit line sat: after the send row. */
 .form > .send { order: 1; }
 .form > .credit { order: 2; }
+
+/* ------------------------------------------- pages beyond the one-pager */
+
+/* The parts upstream's one-pager never had — treatment pages, prices, the journal, the full FAQ,
+   the studio's story, the first-visit guide — set in Odera's own language: dot eyebrows, .lines
+   headlines, hairlines with the accent dot, lavender Bodoni numerals, muted captions, quiet arrow
+   links, one filled button per page at most (the closing band's). */
+
+/* A quiet arrow link (a treatment's own page, "All prices", the closing band's extra link). */
+.tx-more { margin-top: 22px; }
+.tx-more a, .fee-more a, .post-read { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 5px; border-bottom: 1px solid currentColor; font: 600 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; transition: color .3s; }
+.tx-more a svg, .fee-more a svg, .post-read svg { width: 14px; height: 14px; flex: none; transition: transform .4s var(--ease); }
+.tx-more a:hover, .fee-more a:hover { color: var(--blue); }
+.tx-more a:hover svg, .fee-more a:hover svg, .post:hover .post-read svg { transform: translateX(3px); }
+.dark .tx-more a:hover, .dark .fee-more a:hover { color: var(--blue-lt); }
+.ct-copy a { border-bottom: 1px solid currentColor; padding-bottom: 2px; font-weight: 500; transition: color .3s; }
+.ct-copy a:hover { color: var(--blue-lt); }
+@media (min-width: 1024px) { .ct-grid--info:has(.ct-act) .ct-info > .ct-copy { margin: 0 0 32px; } }
+
+/* Display lines (.lines .ln) are clipped so that they can rise into view (reveal); with only
+   upstream's .06em below the line that also cut italic descenders (y, g, p, q, f) of the new
+   closing headlines. The mask keeps upstream's tight box only while a line waits to rise. */
+html.tpl-js .lines:not([data-tpl-reveal-state="out"]) .ln { padding-bottom: .26em; margin-bottom: -.26em; }
+
+/* Text bands in a row stay one flow (one gap) only when they share a tone; a sand band next to
+   an ivory one keeps its full padding. */
+.pg--text.sand + .pg--text:not(.sand), .pg--text:not(.sand, .dark, .blue) + .pg--text.sand { padding-top: clamp(56px, 8vw, 128px); }
+
+/* A list that is a text band's only content runs in columns that leave no item alone: two
+   columns for two or four items, three for three or six. */
+@media (min-width: 768px) {
+  .pg-copy > ul:only-child:has(> li:nth-child(2):last-child), .pg-copy > ul:only-child:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .pg-copy > ul:only-child:has(> li:nth-child(3):last-child), .pg-copy > ul:only-child:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Two or more plain paragraphs (no list, no subheading) under a band head fill its width in two
+     columns instead of leaving the right half empty (articles keep their reading column). */
+  :not(.ar) > .pg--text:not(.pg--textmedia) > .pg-copy:has(> p + p):not(:has(ul, ol, h2, h3, h4)) { max-width: none; columns: 2; column-gap: clamp(32px, 5vw, 96px); }
+  :not(.ar) > .pg--text:not(.pg--textmedia) > .pg-copy:has(> p + p):not(:has(ul, ol, h2, h3, h4)) > * { margin: 0 0 1em; break-inside: avoid; }
+}
+
+/* Image credits: 24 thumbnails in rows of six (or two on phones), none left alone. */
+@media (min-width: 1024px) { .pg-thumbs:has(> li:nth-child(6n):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Steps (cards variant 11): the visit cards' head, then numbered columns under hairlines. */
+.st { padding-bottom: clamp(96px, 11vw, 168px); }
+.st-head { padding-bottom: clamp(44px, 5vw, 76px); }
+.st:not(.dark, .blue) .st-head em { color: var(--blue); }
+.st-list { display: grid; grid-template-columns: minmax(0, 1fr); list-style: none; gap: clamp(40px, 4vw, 56px) clamp(28px, 3vw, 56px); margin: 0 var(--pad); }
+@media (min-width: 768px) {
+  .st-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .st-n2, .st-n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) { .st-n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.st-step { padding-top: 26px; border-top: 1px solid var(--line); }
+.st-num { display: block; font: 400 clamp(54px, 5.4vw, 88px)/1 var(--serif); letter-spacing: -.02em; color: var(--blue); }
+.st-step h3 { margin: 22px 0 14px; font: 400 clamp(28px, 2.5vw, 38px)/1.08 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+.st-step h3 em { color: var(--blue); }
+.st-step p { max-width: 42ch; color: var(--muted); }
+.st-step dl { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 24px; }
+.st-step dt { color: var(--muted); }
+.st-step dd { margin-top: 4px; font-weight: 500; }
+.dark .st-step, .blue .st-step { border-top-color: var(--line-dk); }
+.dark .st-num, .dark .st-step h3 em, .blue .st-num { color: var(--blue-lt); }
+.dark .st-step p { color: rgba(244, 239, 230, .86); }
+.dark .st-step dt { color: var(--muted-dk); }
+
+/* Fee table (pricing variant 10): head like the treatment band's, then one group per hairline —
+   name, sentence, starting price and a quiet link on the left, the price rows on the right. */
+.fee { padding: clamp(96px, 11vw, 168px) var(--pad); }
+.fee-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px; align-items: end; }
+.fee-head .h2 { margin-top: 22px; }
+.fee-head p { max-width: 38ch; }
+.fee-head em, .fee-title em { color: var(--blue); }
+.dark .fee-head em, .dark .fee-title em { color: var(--blue-lt); }
+.fee-valid { margin-top: clamp(48px, 6vw, 88px); }
+.fee-groups { margin-top: clamp(48px, 6vw, 88px); border-bottom: 1px solid var(--line); }
+.fee-valid + .fee-groups { margin-top: 16px; }
+.fee-grp { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 28px clamp(32px, 5vw, 96px); padding: clamp(36px, 4vw, 60px) 0; border-top: 1px solid var(--line); }
+.fee-kicker { margin-bottom: 16px; }
+.fee-title { font: 400 clamp(34px, 3.4vw, 54px)/1 var(--serif); letter-spacing: -.025em; }
+.fee-text { margin-top: 16px; max-width: 36ch; font-size: 15px; line-height: 1.55; }
+.fee-from { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 24px; }
+.fee-v { font: 400 clamp(22px, 2vw, 28px)/1.1 var(--serif); letter-spacing: -.01em; }
+.fee-u { font-size: 14px; color: var(--muted); }
+.fee-p { flex-basis: 100%; margin-top: 8px; }
+.fee-more { margin-top: 26px; }
+.fee-rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.fee-rows > div:first-child { padding-top: 4px; }
+.fee-rows > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.fee-rows dt { font-size: 16px; font-weight: 500; line-height: 1.4; }
+.fee-rows dt small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.fee-rows dd { flex: none; font: 400 clamp(20px, 1.7vw, 25px)/1.2 var(--serif); text-align: right; white-space: nowrap; }
+.fee-note { margin-top: 24px; font-size: 13px; }
+.dark .fee-groups, .dark .fee-grp, .dark .fee-rows > div { border-color: var(--line-dk); }
+.dark .fee-u, .dark .fee-rows dt small { color: var(--muted-dk); }
+@media (max-width: 1023px) { .fee-head, .fee-grp { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 479px) { .fee-rows > div { gap: 16px; } .fee-rows dd { font-size: 19px; } }
+
+/* FAQ with topics: the heading column lists the topics and stays in view beside the long list. */
+.faq-lead { margin-top: 24px; max-width: 34ch; }
+.faq-act { margin-top: 32px; }
+.faq-act .sl { margin-left: 10px; }
+.faq-idx { margin-top: clamp(32px, 4vw, 48px); }
+.faq-idx ul { margin-top: 12px; border-top: 1px solid var(--line); }
+.faq-idx a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; transition: color .3s, padding .4s var(--ease); }
+.faq-idx a:hover { color: var(--blue); padding-left: 6px; }
+.faq--groups .faq-list { border-top: 0; }
+.faq-grp { padding: 48px 0 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.faq-list > .faq-grp:first-child { padding-top: 6px; }
+@media (min-width: 1024px) {
+  .faq--groups .faq-side { position: sticky; top: calc(var(--hh) + 32px); align-self: start; }
+  .faq-idx ul { max-width: 300px; }
+}
+@media (max-width: 1023px) { .faq-idx ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
+
+/* Journal and related pages (posts): cards with the cover, a muted meta line, a Bodoni title that
+   links the whole card, and the abstract; the journal opens with its newest article large. */
+.posts { padding: clamp(96px, 11vw, 168px) var(--pad); }
+.posts-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px; align-items: end; margin-bottom: clamp(44px, 5vw, 76px); }
+.posts-head .h2 { margin-top: 22px; }
+.posts-head em { color: var(--blue); }
+.posts-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; margin-bottom: clamp(32px, 4vw, 56px); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.posts-top p { max-width: 46ch; }
+.posts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(48px, 5vw, 72px) clamp(24px, 2.6vw, 40px); }
+@media (min-width: 768px) { .posts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.post { position: relative; display: flex; flex-direction: column; }
+.post-media { aspect-ratio: 4 / 3; }
+.post-media img { transition: transform 1.2s var(--ease); }
+.post:hover .post-media img { transform: scale(1.03); }
+.post-txt { padding-top: 22px; }
+.post-h { margin-top: 12px; font: 400 clamp(26px, 2.2vw, 34px)/1.12 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.post-h a { transition: color .3s; }
+.post-h a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.post-h a:focus-visible { outline: 0; }
+.post:has(.post-h a:focus-visible) { outline: 2px solid var(--blue); outline-offset: 8px; }
+.post:hover .post-h a { color: var(--blue); }
+.post-abs { margin-top: 12px; max-width: 44ch; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.post--lead { grid-column: 1 / -1; padding-bottom: clamp(48px, 5vw, 72px); border-bottom: 1px solid var(--line); }
+.post--lead .post-media { aspect-ratio: 3 / 2; }
+.post--lead .post-h { font-size: clamp(36px, 4.4vw, 66px); line-height: 1.02; letter-spacing: -.025em; }
+.post--lead .post-abs { font-size: 17px; max-width: 40ch; }
+.post-read { margin-top: 28px; }
+@media (min-width: 1024px) {
+  .post--lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 72px); align-items: end; }
+  .post--lead .post-txt { padding: 0 0 6px; }
+}
+@media (max-width: 1023px) { .posts-head { grid-template-columns: minmax(0, 1fr); } }
+
+/* Journal article (backend layout WebconOderaArticle): head from the page properties, then the
+   text as a reading column — each heading on the left, its text on the right — on a 4/7 grid. */
+.ar-head { padding: clamp(48px, 6vw, 104px) var(--pad) 0; }
+.ar-head > .dot a { border-bottom: 1px solid transparent; transition: border-color .3s, color .3s; }
+.ar-head > .dot a:hover { color: var(--blue); border-bottom-color: currentColor; }
+.ar-h { margin-top: 22px; max-width: 17ch; font: 400 clamp(48px, 7vw, 116px)/.95 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+.ar-row, .ar-lede, .ar .pg--text { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 96px); }
+.ar-row { row-gap: 24px; align-items: start; margin-top: clamp(36px, 4vw, 60px); padding-top: 26px; border-top: 1px solid var(--line); }
+.ar-facts.pg-facts { margin-top: 0; padding-top: 0; border-top: 0; grid-template-columns: repeat(2, max-content); gap: 18px 44px; }
+.ar-facts.pg-facts dd { font-size: clamp(20px, 1.7vw, 24px); }
+.ar-dek { font: italic 400 clamp(24px, 2.4vw, 36px)/1.22 var(--serif); letter-spacing: -.01em; max-width: 30ch; }
+.ar-cover { margin-top: clamp(44px, 5vw, 80px); }
+.ar-media { height: min(72vh, 720px); background: #cfc4b2; }
+.ar-cover .pg-caption { text-align: right; }
+.ar-lede { padding-top: clamp(56px, 6vw, 104px); }
+.ar-lede p { grid-column: 2; max-width: 36em; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; font-weight: 500; }
+.ar .pg--text { align-items: start; padding-top: clamp(44px, 5vw, 72px); padding-bottom: clamp(44px, 5vw, 72px); }
+.ar .pg--text + .pg--text { padding-top: 0; }
+.ar .pg--text > .pg-head { display: block; margin: 0; }
+.ar .pg--text > .pg-head .h2 { font-size: clamp(30px, 3vw, 46px); line-height: 1.06; }
+.ar .pg--text > .pg-copy, .ar .pg--text > .pg-split { grid-column: 2; }
+.ar .pg-copy { max-width: 62ch; font-size: 18px; line-height: 1.7; }
+.ar .pg-copy li { font-size: 16px; }
+.ar .pg-split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.ar .pg-split--left .pg-figures { order: 0; }
+.ar .pg-figures .ph { aspect-ratio: 3 / 2; }
+@media (max-width: 767px) {
+  .ar-row, .ar-lede, .ar .pg--text { grid-template-columns: minmax(0, 1fr); }
+  .ar-lede p, .ar .pg--text > .pg-copy, .ar .pg--text > .pg-split { grid-column: 1; }
+  .ar .pg--text > .pg-head { margin-bottom: 18px; }
+  .ar-media { height: auto; aspect-ratio: 4 / 3; }
+  .ar-cover .pg-caption { text-align: left; }
+  .ar-facts.pg-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+}
 
 /* ---------------------------------------------------------------- motion */
 

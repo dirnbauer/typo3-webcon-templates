@@ -1,0 +1,2823 @@
+{
+  "slug": "atelier-ko",
+  "theme": "AtelierKo",
+  "set": "webconsulting/webcon-templates-atelier-ko",
+  "rootUid": 7040,
+  "locale": "en-US",
+  "websiteTitle": "Atelier Kō",
+  "pages": [
+    {
+      "key": "home",
+      "title": "Furniture, made by hand",
+      "slug": "/",
+      "backendLayout": "WebconAtelierKoHome",
+      "backendLayoutNextLevel": "WebconAtelierKoPage",
+      "navTitle": "Index",
+      "description": "A small catalogue of seating, tables and storage. Solid oak, ash and walnut, hand-built to order in Småland, Sweden.",
+      "content": [
+        {
+          "key": "hero",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 1,
+          "fields": {
+            "header": "Hand-carved pieces from the northern woods",
+            "lead": "A small, slow catalogue of seating, tables and storage — solid oak, ash and walnut, shaped by hand and built to outlast the room they were made for.",
+            "cta_label": "Browse the catalogue",
+            "cta_link": "{{page:catalogue}}",
+            "secondary_label": "The workshop",
+            "secondary_link": "{{page:studio}}",
+            "caption": "No. 04 — Arvid Lounge",
+            "note": "Solid walnut · 2025"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-hero-72fcc460.webp",
+                "alt": "Hand-carved sculptural walnut lounge chair in a sunlit atelier"
+              }
+            ]
+          }
+        },
+        {
+          "key": "facts",
+          "ctype": "webcon_templates_facts",
+          "colPos": 0,
+          "layout": 10,
+          "header_layout": 100,
+          "fields": {
+            "header": "Atelier Kō at a glance"
+          },
+          "collections": {
+            "webcon_facts": [
+              {
+                "fields": {
+                  "label": "Founded",
+                  "value": "2018"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Sweden",
+                  "value": "Småland"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Pieces",
+                  "value": "06"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Timbers",
+                  "value": "03"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "pieces",
+          "ctype": "webcon_templates_posts",
+          "colPos": 0,
+          "layout": 12,
+          "header_layout": 2,
+          "fields": {
+            "header": "A few pieces, close to ready",
+            "cta_label": "All six pieces",
+            "cta_link": "{{page:catalogue}}",
+            "pages": "7047,7048,7049"
+          }
+        },
+        {
+          "key": "feature",
+          "ctype": "webcon_templates_split",
+          "colPos": 0,
+          "layout": 13,
+          "header_layout": 2,
+          "fields": {
+            "header": "One plank, no hardware",
+            "bodytext": "<p>A single quarter-sawn oak plank, tapered legs, no hardware. The Monolith Bench is an exercise in restraint — every line earned, every joint hand-cut.</p>",
+            "cta_label": "See the piece",
+            "cta_link": "{{page:monolith-bench}}"
+          },
+          "files": {
+            "image": [
+              {
+                "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-monolith-1-3aec9d4e.webp",
+                "alt": ""
+              }
+            ]
+          },
+          "collections": {
+            "webcon_facts": [
+              {
+                "fields": {
+                  "label": "Dimensions",
+                  "value": "L 180 × W 36 × H 44 cm"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Finish",
+                  "value": "Raw / Unfinished"
+                }
+              },
+              {
+                "fields": {
+                  "label": "Lead time",
+                  "value": "8 Weeks"
+                }
+              },
+              {
+                "fields": {
+                  "label": "From",
+                  "value": "$1,480"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "timbers",
+          "ctype": "webcon_templates_cards",
+          "colPos": 0,
+          "layout": 13,
+          "header_layout": 2,
+          "fields": {
+            "header": "We’ve spent years learning three timbers"
+          },
+          "collections": {
+            "webcon_items": [
+              {
+                "fields": {
+                  "title": "European Oak",
+                  "kicker": "Quiet · structural",
+                  "text": "A single grade of slow-grown oak from managed forests in southern Sweden. Quarter-sawn for stability.",
+                  "link_label": "Pieces in oak",
+                  "link": "{{page:catalogue}}#material=Oak"
+                }
+              },
+              {
+                "fields": {
+                  "title": "Curved Ash",
+                  "kicker": "Resilient · sprung",
+                  "text": "A small reserve from the south coast, steam-bent over custom forms. Used only where the curve earns it.",
+                  "link_label": "Pieces in ash",
+                  "link": "{{page:catalogue}}#material=Ash"
+                }
+              },
+              {
+                "fields": {
+                  "title": "American Walnut",
+                  "kicker": "Warm · figured",
+                  "text": "Bought in single planks from a family mill in Pennsylvania. The grain decides the piece, not the reverse.",
+                  "link_label": "Pieces in walnut",
+                  "link": "{{page:catalogue}}#material=Walnut"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "children": [
+        {
+          "key": "catalogue",
+          "uid": 7043,
+          "title": "The Catalogue",
+          "slug": "/catalog",
+          "backendLayoutNextLevel": "WebconAtelierKoProduct",
+          "navTitle": "Catalogue",
+          "description": "Browse every piece in the Atelier Kō catalogue. Filter by category and material — solid oak, ash, walnut. Hand-built to order.",
+          "content": [
+            {
+              "key": "catalogue-head",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "header": "Every piece, made to order",
+                "lead": "Six pieces, three materials. Filter to find what fits your room — then we begin by selecting the board."
+              }
+            },
+            {
+              "key": "listing",
+              "ctype": "webcon_templates_posts",
+              "colPos": 0,
+              "layout": 17,
+              "header_layout": 100,
+              "fields": {
+                "header": "All pieces",
+                "pages": "7043"
+              }
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "fields": {
+                "header": "A different size,|or another timber?",
+                "lead": "Any piece, in any of our three timbers, to your dimensions.",
+                "cta_label": "Ask about a commission",
+                "cta_link": "{{page:commissions}}#topic=Custom%20commission",
+                "secondary_label": "How we work",
+                "secondary_link": "{{page:studio}}"
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2
+            }
+          ],
+          "children": [
+            {
+              "key": "oken-stool",
+              "title": "Oken Stool",
+              "slug": "/products/oken-stool",
+              "description": "Designed by our lead craftsman, the Oken Stool has wedge-tenon joints that stay stable for generations and a hand-rubbed natural wax oil finish.",
+              "content": [
+                {
+                  "key": "product",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 13,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Collection 01 — Seating",
+                    "header": "Oken Stool",
+                    "badge_text": "$320",
+                    "lead": "Designed by our lead craftsman, the Oken stool features traditional wedge-tenon joints that will remain stable for generations. Each piece is hand-finished with a natural wax oil to preserve the breathability of the wood.",
+                    "note": "Free white-glove delivery in the EU · worldwide on request",
+                    "cta_label": "Enquire about this piece",
+                    "cta_link": "{{page:commissions}}",
+                    "subheader": "Solid White Oak",
+                    "caption": "Seating"
+                  },
+                  "files": {
+                    "images": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-oken-1-87585187.webp",
+                        "alt": "The Oken Stool in solid white oak: a round seat on three legs"
+                      },
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-oken-2-65e33247.webp",
+                        "alt": "Close-up of the Oken Stool's seat edge and the grain of a leg"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Material",
+                          "value": "Oak"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Dimensions",
+                          "value": "Ø 32 × H 45 cm"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Finish",
+                          "value": "Matte Hard-Wax Oil"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Lead time",
+                          "value": "4–6 Weeks"
+                        }
+                      }
+                    ],
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Made to order",
+                          "text": "Turned, wedged and finished after you order it, from oak we set aside for your stool. Four to six weeks; we send a photograph of the board before the first cut."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Finish and care",
+                          "text": "Hard-wax oil seals the oak and lets it breathe. Wipe it with a damp cloth; once a year, rub in a thin coat of the oil we send with the stool."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Repairs, for life",
+                          "text": "If a wedge loosens or the seat is marked, send us a photograph. We repair our own pieces at cost, for as long as the workshop exists."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "layout": 16,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Pieces that sit well together",
+                    "cta_label": "All six pieces",
+                    "cta_link": "{{page:catalogue}}",
+                    "pages": "7043"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "arvid-chair",
+              "uid": 7047,
+              "title": "Arvid Chair",
+              "slug": "/products/arvid-chair",
+              "description": "A single sculpted shell of steam-bent ash, the Arvid Chair traces the silhouette of the body. Each chair is shaped over a custom form in Småland.",
+              "content": [
+                {
+                  "key": "product",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 13,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Collection 01 — Seating",
+                    "header": "Arvid Chair",
+                    "badge_text": "$840",
+                    "lead": "A single sculpted shell of steam-bent ash, the Arvid Chair traces the silhouette of the body. Each chair is shaped over a custom form and finished in our Småland workshop.",
+                    "note": "Free white-glove delivery in the EU · worldwide on request",
+                    "cta_label": "Enquire about this piece",
+                    "cta_link": "{{page:commissions}}",
+                    "subheader": "Curved Ash",
+                    "caption": "Seating"
+                  },
+                  "files": {
+                    "images": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-3-e2f01ee4.webp",
+                        "alt": "The Arvid Chair in curved ash, seen from the front in warm light"
+                      },
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-1-9055a1cd.webp",
+                        "alt": "The Arvid Chair from behind: the sculpted ash shell and splayed legs"
+                      },
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-2-7736744d.webp",
+                        "alt": "Close-up of the Arvid Chair's arm and the cut-out in its ash shell"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Material",
+                          "value": "Ash"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Dimensions",
+                          "value": "W 54 × D 56 × H 92 cm"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Finish",
+                          "value": "Soap-Treated"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Lead time",
+                          "value": "6–8 Weeks"
+                        }
+                      }
+                    ],
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Made to order",
+                          "text": "Each Arvid is steam-bent over our own form after you order it. Six to eight weeks; we send a photograph of your boards before the first cut."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Finish and care",
+                          "text": "Soap-treated ash stays pale and matt. Clean it with a soft cloth and a little soap-flake water, and re-soap it once or twice a year, as you would a wooden floor."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Repairs, for life",
+                          "text": "If a joint loosens or the shell is marked, send us a photograph. We repair our own pieces at cost, for as long as the workshop exists."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "layout": 16,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Pieces that sit well together",
+                    "cta_label": "All six pieces",
+                    "cta_link": "{{page:catalogue}}",
+                    "pages": "7043"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "low-plinth-table",
+              "uid": 7048,
+              "title": "Low Plinth Table",
+              "slug": "/products/low-plinth-table",
+              "description": "A low, generous slab of figured American walnut rests on softly chamfered legs. Quiet enough to disappear, present enough to anchor the room.",
+              "content": [
+                {
+                  "key": "product",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 13,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Collection 02 — Tables",
+                    "header": "Low Plinth Table",
+                    "badge_text": "$1,200",
+                    "lead": "A low, generous slab of figured American walnut rests on softly chamfered legs. Quiet enough to disappear, present enough to anchor the room.",
+                    "note": "Free white-glove delivery in the EU · worldwide on request",
+                    "cta_label": "Enquire about this piece",
+                    "cta_link": "{{page:commissions}}",
+                    "subheader": "American Walnut",
+                    "caption": "Tables"
+                  },
+                  "files": {
+                    "images": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-plinth-1-16155c66.webp",
+                        "alt": "The Low Plinth Table in figured walnut on chamfered legs"
+                      },
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-plinth-2-864be2e4.webp",
+                        "alt": "Close-up of the figured walnut grain of the Low Plinth Table"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Material",
+                          "value": "Walnut"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Dimensions",
+                          "value": "L 140 × W 70 × H 36 cm"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Finish",
+                          "value": "Natural Oil"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Lead time",
+                          "value": "8–10 Weeks"
+                        }
+                      }
+                    ],
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Made to order",
+                          "text": "Built after you order it, from a walnut plank chosen for its figure. Eight to ten weeks; we send photographs of the slab before we cut it to length."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Finish and care",
+                          "text": "Natural oil deepens the walnut over the first months. Wipe spills straight away and re-oil once a year with the bottle we include."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Repairs, for life",
+                          "text": "If the top is ringed or a leg works loose, send us a photograph. We repair our own pieces at cost, for as long as the workshop exists."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "layout": 16,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Pieces that sit well together",
+                    "cta_label": "All six pieces",
+                    "cta_link": "{{page:catalogue}}",
+                    "pages": "7043"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "monolith-bench",
+              "title": "Monolith Bench",
+              "slug": "/products/monolith-bench",
+              "description": "A single quarter-sawn oak plank, tapered legs, no hardware. The Monolith Bench is an exercise in restraint — every line earned, every joint hand-cut.",
+              "content": [
+                {
+                  "key": "product",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 13,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Collection 01 — Seating",
+                    "header": "Monolith Bench",
+                    "badge_text": "$1,480",
+                    "lead": "A single quarter-sawn oak plank, tapered legs, no hardware. The Monolith Bench is an exercise in restraint — every line earned, every joint hand-cut.",
+                    "note": "Free white-glove delivery in the EU · worldwide on request",
+                    "cta_label": "Enquire about this piece",
+                    "cta_link": "{{page:commissions}}",
+                    "subheader": "Quarter-sawn Oak",
+                    "caption": "Seating"
+                  },
+                  "files": {
+                    "images": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-monolith-1-3aec9d4e.webp",
+                        "alt": "The Monolith Bench: a long quarter-sawn oak plank on tapered legs"
+                      },
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-monolith-2-b56df90f.webp",
+                        "alt": "Close-up of the Monolith Bench's end, where the tapered legs meet the plank"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Material",
+                          "value": "Oak"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Dimensions",
+                          "value": "L 180 × W 36 × H 44 cm"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Finish",
+                          "value": "Raw / Unfinished"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Lead time",
+                          "value": "8 Weeks"
+                        }
+                      }
+                    ],
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Made to order",
+                          "text": "Cut from one quarter-sawn plank after you order it. Eight weeks; we send a photograph of the plank, end grain and all, before the first cut."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Finish and care",
+                          "text": "Left raw, the oak silvers slowly where light falls on it. Wipe it dry; if you would rather keep it pale, a coat of hard-wax oil can go on at any time."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Repairs, for life",
+                          "text": "The joints are hand-cut and pinned, not glued shut. If one loosens, send us a photograph; we repair our own pieces at cost, for as long as the workshop exists."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "layout": 16,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Pieces that sit well together",
+                    "cta_label": "All six pieces",
+                    "cta_link": "{{page:catalogue}}",
+                    "pages": "7043"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "halla-shelf",
+              "title": "Halla Shelf",
+              "slug": "/products/halla-shelf",
+              "description": "A patient shelf. Mounted with concealed brackets that vanish into the wall, the Halla Shelf carries books, ceramics, and afternoon light in equal measure.",
+              "content": [
+                {
+                  "key": "product",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 13,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Collection 03 — Storage",
+                    "header": "Halla Shelf",
+                    "badge_text": "$460",
+                    "lead": "A patient shelf. Mounted with concealed brackets that vanish into the wall, the Halla Shelf carries books, ceramics, and afternoon light in equal measure.",
+                    "note": "Free white-glove delivery in the EU · worldwide on request",
+                    "cta_label": "Enquire about this piece",
+                    "cta_link": "{{page:commissions}}",
+                    "subheader": "Floating Oak Shelf",
+                    "caption": "Storage"
+                  },
+                  "files": {
+                    "images": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-halla-1-fbdb968e.webp",
+                        "alt": "The Halla Shelf in oak on a white wall, on two small brackets"
+                      },
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-halla-2-12bd8620.webp",
+                        "alt": "The Halla Shelf's thin edge in raking afternoon light"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Material",
+                          "value": "Oak"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Dimensions",
+                          "value": "L 90 × D 22 × H 4 cm"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Finish",
+                          "value": "Matte Hard-Wax Oil"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Lead time",
+                          "value": "3–4 Weeks"
+                        }
+                      }
+                    ],
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Made to order",
+                          "text": "Planed and fitted to its brackets after you order it. Three to four weeks; tell us the wall it hangs on and we send the right fixings."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Finish and care",
+                          "text": "Hard-wax oil keeps the oak matt. Wipe it with a damp cloth, and re-oil the top once a year if it starts to look dry. The brackets need nothing."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Repairs, for life",
+                          "text": "If the shelf is marked or a bracket needs replacing, send us a photograph. We repair our own pieces at cost, for as long as the workshop exists."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "layout": 16,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Pieces that sit well together",
+                    "cta_label": "All six pieces",
+                    "cta_link": "{{page:catalogue}}",
+                    "pages": "7043"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "tora-desk",
+              "uid": 7049,
+              "title": "Tora Desk",
+              "slug": "/products/tora-desk",
+              "description": "A study in proportion and restraint: the Tora Desk pairs a generous walnut top with angular tapered legs and one whisper-thin drawer, with no hardware.",
+              "content": [
+                {
+                  "key": "product",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "layout": 13,
+                  "header_layout": 1,
+                  "fields": {
+                    "eyebrow": "Collection 02 — Tables",
+                    "header": "Tora Desk",
+                    "badge_text": "$1,980",
+                    "lead": "A study in proportion and restraint. The Tora Desk pairs a generous walnut surface with angular tapered legs and a single whisper-thin drawer — no hardware, only precision. Designed as a quiet architectural anchor for the workspace.",
+                    "note": "Free white-glove delivery in the EU · worldwide on request",
+                    "cta_label": "Enquire about this piece",
+                    "cta_link": "{{page:commissions}}",
+                    "subheader": "Architectural Walnut Desk",
+                    "caption": "Tables"
+                  },
+                  "files": {
+                    "images": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-tora-1-49efa1fb.webp",
+                        "alt": "The Tora Desk in walnut with angular tapered legs and a thin drawer"
+                      },
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-tora-2-f5df33de.webp",
+                        "alt": "Close-up of the Tora Desk's corner and its flush drawer front"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Material",
+                          "value": "Walnut"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Dimensions",
+                          "value": "L 130 × W 62 × H 74 cm"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Finish",
+                          "value": "Natural Oil"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Lead time",
+                          "value": "10 Weeks"
+                        }
+                      }
+                    ],
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Made to order",
+                          "text": "Built after you order it, top, legs and drawer from the same walnut boards. Ten weeks; we send photographs of the grain before the first cut."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Finish and care",
+                          "text": "Natural oil on walnut. Use a mat under a warm laptop for the first months while the oil cures, and re-oil once a year with the bottle we include."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Repairs, for life",
+                          "text": "If the drawer sticks or the top is marked, send us a photograph. We repair our own pieces at cost, for as long as the workshop exists."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "related",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "layout": 16,
+                  "header_layout": 2,
+                  "fields": {
+                    "header": "Pieces that sit well together",
+                    "cta_label": "All six pieces",
+                    "cta_link": "{{page:catalogue}}",
+                    "pages": "7043"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "studio",
+          "uid": 7045,
+          "title": "The Studio",
+          "slug": "/about",
+          "navTitle": "Studio",
+          "description": "A small workshop in Småland, Sweden, building furniture by hand from solid oak, ash and walnut. Slow, signed, and made to be repaired.",
+          "content": [
+            {
+              "key": "studio-head",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "layout": 14,
+              "header_layout": 1,
+              "fields": {
+                "header": "A small workshop, made slowly",
+                "lead": "Atelier Kō is a two-person furniture workshop in Småland, Sweden. We design and build a small catalogue of seating, tables and storage — by hand, to order, in solid wood. No factory, no veneers, no rush."
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-workshop-ea8a85c3.webp",
+                    "alt": "Sunlit Scandinavian woodworking atelier with hand tools and a half-finished chair"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "story",
+              "ctype": "webcon_templates_split",
+              "colPos": 0,
+              "layout": 10,
+              "header_layout": 2,
+              "fields": {
+                "header": "We started with one chair",
+                "bodytext": "<p>Atelier Kō began in a borrowed barn outside Växjö, with a single steam-bent ash chair — the piece that became the Arvid. Seven years later, we still work in solid wood only, still build to order, and still sign every piece on the underside before it leaves.</p><p>The catalogue is intentionally small. Six pieces, three timbers. We’d rather know a few things well than offer a hundred we don’t.</p>"
+              }
+            },
+            {
+              "key": "how",
+              "ctype": "webcon_templates_cards",
+              "colPos": 0,
+              "layout": 13,
+              "header_layout": 2,
+              "fields": {
+                "header": "How we work"
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Solid wood, always",
+                      "text": "No MDF, no veneer, no engineered cores. Every surface you see and touch is the same piece of wood, all the way through."
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "By hand, mostly",
+                      "text": "Machines mill and rough-cut. The joints, the surfaces and the finish are all worked by hand. It’s slower. It shows."
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Made to be repaired",
+                      "text": "Hard-wax oils and natural soap finishes can be re-applied at home. Joints are mechanical, not glued shut. Nothing is disposable."
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "boards",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Where the boards rest",
+                "imagecols": 2,
+                "imageorient": 0,
+                "bodytext": "<p>Behind the workshop stands an open shed of spruce slats. Every board we buy rests there before it comes inside: stacked on thin sticks so the air moves around it, the ends sealed with wax so they do not split, about a year for every inch of thickness.</p><p>When a commission comes in, we walk out and choose its boards from these stacks. You see them in photographs before we cut, or in person if you visit.</p>"
+              },
+              "frame_class": "default",
+              "header_layout": 2,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-studio-shed-a54470a2.webp",
+                    "alt": "Stacks of rough-sawn boards drying on thin sticks in an open timber shed, sun striping through the slatted wall"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-studio-endgrain-9e6872b8.webp",
+                    "alt": "The end grain of stacked oak boards resting on sticks, the growth rings lit by low sun"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "quote",
+              "ctype": "webcon_templates_testimonials",
+              "colPos": 0,
+              "layout": 13,
+              "header_layout": 100,
+              "fields": {
+                "header": "From the workshop",
+                "lead": "European oak from managed Swedish forests. Curved ash from a small reserve on the south coast. American walnut from a family mill in Pennsylvania. Three woods. No more."
+              },
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-hands-dfd34812.webp",
+                    "alt": "Close-up of a craftsman’s hands planing a piece of pale oak"
+                  }
+                ]
+              },
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "text": "“We don’t buy lumber by the pallet. Every board is chosen for the piece it will become — sometimes months before it is cut.”",
+                      "title": "Erik Lindgren",
+                      "accent": "Founder"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "stats",
+              "ctype": "webcon_templates_facts",
+              "colPos": 0,
+              "layout": 10,
+              "header_layout": 100,
+              "fields": {
+                "header": "Studio at a glance"
+              },
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Makers",
+                      "value": "02"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Boards air-drying",
+                      "value": "412"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Pieces signed",
+                      "value": "640"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Weeks lead time",
+                      "value": "4–10"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "around",
+              "ctype": "webcon_templates_cards",
+              "colPos": 0,
+              "fields": {
+                "header": "Around the workshop"
+              },
+              "layout": 13,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "The makers",
+                      "kicker": "Erik and Saga",
+                      "text": "Who draws, who cuts the joints and who answers your enquiry.",
+                      "link_label": "Meet the makers",
+                      "link": "{{page:makers}}"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Materials",
+                      "kicker": "Oak · ash · walnut",
+                      "text": "Where each timber comes from, how long it dries and how it ages in a room.",
+                      "link_label": "The three timbers",
+                      "link": "{{page:materials}}"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Visit the workshop",
+                      "kicker": "Tuesday to Friday",
+                      "text": "Sit in the pieces and choose a board for your own, by appointment.",
+                      "link_label": "Plan a visit",
+                      "link": "{{page:visit}}"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Journal",
+                      "kicker": "Notes from the bench",
+                      "text": "Reading a board, the wedged tenon and what daylight does to wood.",
+                      "link_label": "Read the journal",
+                      "link": "{{page:journal}}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "visit",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "layout": 10,
+              "header_layout": 2,
+              "fields": {
+                "header": "Visit the workshop, or begin with a piece",
+                "cta_label": "See the catalogue",
+                "cta_link": "{{page:catalogue}}",
+                "secondary_label": "Plan a visit",
+                "secondary_link": "{{page:visit}}"
+              }
+            }
+          ],
+          "children": [
+            {
+              "key": "makers",
+              "title": "The makers",
+              "slug": "/makers",
+              "description": "Atelier Kō is two people at one long bench in Småland: Erik Lindgren draws and shapes, Saga Nyström cuts the joints and mixes the finishes.",
+              "content": [
+                {
+                  "key": "page-hero",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Two pairs of hands",
+                    "lead": "Atelier Kō is two people and one long bench. Erik draws and shapes; Saga cuts the joints and finishes. Every piece passes through both of them, and both of them sign it."
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 1
+                },
+                {
+                  "key": "profiles",
+                  "ctype": "webcon_templates_team",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "The makers"
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 100,
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Erik Lindgren",
+                          "kicker": "Founder · design and shaping",
+                          "accent": "At the bench since 2018",
+                          "text": "Erik trained as a boatbuilder on the west coast before he made his first chair, the Arvid, in a borrowed barn outside Växjö. He draws every piece at full size on paper, bends the ash and carves the seats. Most enquiries are answered by him, usually in the evening and usually with a photograph of a board.",
+                          "link_label": "Notes by Erik",
+                          "link": "{{page:journal}}"
+                        },
+                        "files": {
+                          "image": [
+                            {
+                              "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-maker-erik-26b0fbf4.webp",
+                              "alt": "Erik Lindgren, a gray-bearded maker in a canvas apron, leaning on the workbench by the window"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Saga Nyström",
+                          "kicker": "Joiner · joints and finishes",
+                          "accent": "At the bench since 2021",
+                          "text": "Saga spent four years restoring church furniture in Uppsala, where she learned how joints fail after a century. She cuts every mortise and tenon by hand, mixes the soap finish and decides when a board is dry enough to use. Repairs land on her bench first.",
+                          "link_label": "The wedged tenon",
+                          "link": "{{page:journal-tenon}}"
+                        },
+                        "files": {
+                          "image": [
+                            {
+                              "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-maker-saga-143c6fc5.webp",
+                              "alt": "Saga Nyström, a maker in a canvas apron and cream sweater, holding a block plane beside the timber rack"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "signed",
+                  "ctype": "webcon_templates_split",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Signed underneath",
+                    "bodytext": "<p>Before a piece leaves the workshop, both of us sign the underside in pencil, with the year, the timber and the name of the room it was made for. It is the last thing we do and the first thing a restorer will look for.</p><p>Nobody else works on our furniture: no subcontracted joinery, no finishing shop down the road. If you write to us about a piece we made, one of the two people who made it will answer.</p>"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "closing",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Write to the bench",
+                    "lead": "Ask about a piece, a size or a timber. One of us answers within two working days.",
+                    "cta_label": "Write to us",
+                    "cta_link": "{{page:commissions}}",
+                    "secondary_label": "Plan a visit",
+                    "secondary_link": "{{page:visit}}"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "materials",
+              "title": "Materials",
+              "slug": "/materials",
+              "description": "The three timbers Atelier Kō works in, European oak, curved ash and American walnut, where each comes from and how it ages, and the three finishes.",
+              "content": [
+                {
+                  "key": "page-hero",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Three timbers, three finishes",
+                    "lead": "Everything we make is cut from one of three woods and finished in one of three ways. What each one is, where it comes from and how it will change in your room."
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 1,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-materials-head-09f2fb5e.webp",
+                        "alt": "Three planed boards of oak, ash and walnut side by side on two trestles, crossed by bars of low sun"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "oak",
+                  "ctype": "webcon_templates_split",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "European Oak",
+                    "bodytext": "<p>We buy oak as whole logs from forests within a day’s drive and have them sawn at a mill twenty minutes from the workshop. Cut across the growth rings, the boards stay flat through Swedish winters and show the silver ray fleck that oak is known for.</p>"
+                  },
+                  "layout": 13,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-oak-e81678c4.webp",
+                        "alt": "A planed board of quarter-sawn oak on a workbench, its ray fleck lit by raking sun, a curl of shaving beside it"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Origin",
+                          "value": "Kronoberg, Sweden"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Cut",
+                          "value": "Quarter-sawn"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Air-dried",
+                          "value": "2–4 years"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Ages to",
+                          "value": "Warm honey"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Pieces",
+                          "value": "Oken · Monolith · Halla",
+                          "link": "{{page:catalogue}}#material=Oak"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "ash",
+                  "ctype": "webcon_templates_split",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Curved Ash",
+                    "bodytext": "<p>Ash bends without breaking, which is why sledge runners and tool handles were made of it. Each winter we buy a small reserve from the south coast, steam it for an hour per inch of thickness and bend it over forms we built for each piece. It stays pale and takes a soap finish beautifully.</p>"
+                  },
+                  "layout": 13,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "imageorient": 25,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-ash-ff37ae1f.webp",
+                        "alt": "A thin strip of pale ash steam-bent around a wooden form and held by two clamps on a workbench"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Origin",
+                          "value": "Skåne, Sweden"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Cut",
+                          "value": "Straight-grained"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Steamed",
+                          "value": "1 hour per inch"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Ages to",
+                          "value": "Pale straw"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Pieces",
+                          "value": "Arvid Chair",
+                          "link": "{{page:catalogue}}#material=Ash"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "walnut",
+                  "ctype": "webcon_templates_split",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "American Walnut",
+                    "bodytext": "<p>The one timber we import. A family mill in Pennsylvania sends photographs of single planks, and we choose each one before it is shipped, never a mixed pallet. Walnut is the softest of our three woods and the most figured, so we let the plank decide which piece it becomes.</p>"
+                  },
+                  "layout": 13,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-walnut-bdf92b59.webp",
+                        "alt": "A wide walnut plank with one live edge on two trestles, its dark figure glowing in low sun"
+                      }
+                    ]
+                  },
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Origin",
+                          "value": "Pennsylvania, USA"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Cut",
+                          "value": "Flat-sawn, live edge"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Air-dried",
+                          "value": "3 years"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Ages to",
+                          "value": "Golden brown"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Pieces",
+                          "value": "Low Plinth · Tora",
+                          "link": "{{page:catalogue}}#material=Walnut"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "finishes",
+                  "ctype": "webcon_templates_cards",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Three finishes",
+                    "lead": "All three can be renewed at home with a cloth, and none of them seals the wood under a film that would have to be stripped."
+                  },
+                  "layout": 13,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Hard-wax oil",
+                          "kicker": "Matt · warm · renewable",
+                          "text": "Plant oils and waxes rubbed into the surface. It deepens the color, keeps water out for long enough to wipe it up and lets a scratch be oiled away.",
+                          "link_label": "Caring for oil",
+                          "link": "{{page:care}}"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Soap",
+                          "kicker": "Pale · dry to the touch",
+                          "text": "The old Scandinavian finish for floors and tables: soap flakes whisked into water. It keeps ash almost white and wears gently, a little more each year.",
+                          "link_label": "Caring for soap",
+                          "link": "{{page:care}}"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Raw",
+                          "kicker": "Untreated · silvers in light",
+                          "text": "Nothing at all. Raw oak turns soft gray where the sun falls on it and can take any finish later, which is how the Monolith Bench leaves the workshop.",
+                          "link_label": "Caring for raw wood",
+                          "link": "{{page:care}}"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "never",
+                  "ctype": "webcon_templates_split",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "What we never use",
+                    "bodytext": "<p>No veneer, no MDF and no plywood hidden under a drawer. No polyurethane lacquer, which looks new for five years and then can only be stripped, never mended. No metal fixings where a joint can do the work.</p><p>It makes our pieces heavier and slower to make. It also means any of them can be sanded, re-oiled or re-wedged by anyone with a little patience, long after we have stopped making furniture.</p>"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "closing",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Choose a timber",
+                    "lead": "Every piece in the catalogue can be made in any of the three woods.",
+                    "cta_label": "See the catalogue",
+                    "cta_link": "{{page:catalogue}}",
+                    "secondary_label": "Care guide",
+                    "secondary_link": "{{page:care}}"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "visit",
+              "title": "Visit the workshop",
+              "slug": "/visit",
+              "description": "Visit the Atelier Kō workshop near Växjö, Tuesday to Friday by appointment: sit in the pieces, walk through the drying shed and choose a board.",
+              "content": [
+                {
+                  "key": "page-hero",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Come and sit in them",
+                    "lead": "The workshop stands at the edge of a birch wood, twenty minutes from Växjö. From Tuesday to Friday we open it to visitors by appointment: sit in the chairs, run a hand over the timbers and choose a board for your own piece."
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 1,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-visit-head-2aefbe8b.webp",
+                        "alt": "The workshop seen from its open doors: a long oak workbench, three chairs along the wall and boards on a rack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "A visit at a glance"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 100,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Visiting days",
+                          "value": "Tue–Fri"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "A visit takes",
+                          "value": "90 min"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "From Växjö station",
+                          "value": "20 min"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Guests at a time",
+                          "value": "Up to 4"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "during",
+                  "ctype": "webcon_templates_cards",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "During a visit"
+                  },
+                  "layout": 13,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "The finished pieces",
+                          "kicker": "Sit · open · lift",
+                          "text": "Every piece in the catalogue stands in the workshop. Sit on the Monolith Bench, pull out the Tora Desk’s drawer, lift the Oken Stool and feel how little it weighs."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "The drying shed",
+                          "kicker": "Boards · stacks · end grain",
+                          "text": "Walk through the stacks seasoning behind the workshop and see the boards your own piece would be cut from. Bring a sketch if you have one."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "The bench",
+                          "kicker": "Work in progress",
+                          "text": "Whatever is being made that week, half-finished: joints cut but not yet wedged, a shell drying over its form. Ask about anything you see."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "finding",
+                  "ctype": "webcon_templates_split",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Finding us",
+                    "bodytext": "<p>Trains from Stockholm and Copenhagen stop in Växjö. We send the address and a map with your confirmation and can collect you from the station if you tell us your train.</p><p>There is room for two cars beside the workshop. The workshop floor is level and step-free; the drying shed is on gravel. Between November and March bring something warm: the workshop is heated, the shed is not.</p>"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "closing",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Pick a day",
+                    "lead": "Tell us when you would like to come and how many of you there are. We confirm within two working days.",
+                    "cta_label": "Book a visit",
+                    "cta_link": "{{page:commissions}}#topic=Studio%20visit",
+                    "secondary_label": "See the catalogue",
+                    "secondary_link": "{{page:catalogue}}"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "journal",
+              "title": "Journal",
+              "slug": "/journal",
+              "backendLayoutNextLevel": "WebconAtelierKoArticle",
+              "description": "Notes from the Atelier Kō workshop: how we choose a board, why a wedged tenon holds without screws, and what daylight does to oak, ash and walnut.",
+              "content": [
+                {
+                  "key": "page-hero",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Notes from the bench",
+                    "lead": "Short pieces from the workshop on the things we are asked about most: how we choose a board, why our joints hold without metal and what years of daylight do to wood."
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 1
+                },
+                {
+                  "key": "notes",
+                  "ctype": "webcon_templates_posts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Journal notes",
+                    "pages": "{{pageuid:journal}}"
+                  },
+                  "layout": 15,
+                  "frame_class": "default",
+                  "header_layout": 100
+                },
+                {
+                  "key": "closing",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "A question of your own?",
+                    "lead": "Write to us. If it is a good one, it may become the next note.",
+                    "cta_label": "Write to us",
+                    "cta_link": "{{page:commissions}}",
+                    "secondary_label": "Plan a visit",
+                    "secondary_link": "{{page:visit}}"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                }
+              ],
+              "children": [
+                {
+                  "key": "journal-board",
+                  "title": "Reading a board",
+                  "slug": "/journal/reading-a-board",
+                  "description": "How Atelier Kō chooses the plank before it draws the piece: what the end grain, the figure and the knots of a board say, and why a commission sometimes waits.",
+                  "subtitle": "How we choose the plank before we draw the piece",
+                  "abstract": "Every piece starts in the drying shed, with a board turned over in the light. What we look for in the grain, the ends and the knots, and why a commission sometimes waits a month for the right one.",
+                  "author": "Erik Lindgren",
+                  "fields": {
+                    "lastUpdated": 1789372800
+                  },
+                  "files": {
+                    "media": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-board-cd1aab46.webp",
+                        "alt": "A rough-sawn oak board marked with chalk lines and a circled knot, a folding ruler beside it",
+                        "description": "An oak board marked up in chalk: the knot is circled before anything is cut."
+                      }
+                    ]
+                  },
+                  "content": [
+                    {
+                      "key": "s1",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "The board comes first",
+                        "bodytext": "<p>Most furniture is drawn first and then cut from whatever timber is in stock. We work the other way round. When a commission comes in, we walk out to the drying shed and turn boards over until one of them fits the piece we have in mind, and sometimes the board changes the piece.</p><p>A desk top wants quiet, straight grain that will stay flat for decades. A chair seat can take a wilder figure, because it is carved and seen in smaller pieces. Knowing which is which is most of the job.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s2",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Look at the ends",
+                        "bodytext": "<p>The end of a board tells you how it was sawn. Growth rings that run straight up and down, at a right angle to the face, mean the board was quarter-sawn: it moves least as the seasons change, and in oak it shows the silver flecks of the rays. Rings that curve across the end like a smile mean a flat-sawn board, livelier on the face and more inclined to cup.</p><p>We use quarter-sawn oak for anything that has to stay flat, and flat-sawn walnut where we want the figure, cut narrow enough that it cannot cup far.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s3",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Knots and checks",
+                        "bodytext": "<p>A small sound knot in a chair leg is a weakness; the same knot in the side of a cabinet is simply where a branch once grew. We circle every knot in chalk and decide part by part. Checks, the fine cracks at the end of a drying board, are cut away: we buy every board twenty centimeters longer than we need for exactly that reason.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s4",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Why a commission waits",
+                        "bodytext": "<p>Now and then the shed has no board good enough for a piece. Then we wait for the next delivery from the mill, or for a board that is not quite dry. We tell you when that happens and send photographs of the candidates. Nobody has yet minded waiting a month for a better table.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "more",
+                      "ctype": "webcon_templates_posts",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "More from the journal",
+                        "pages": "{{pageuid:journal}}"
+                      },
+                      "layout": 11,
+                      "frame_class": "default",
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "closing",
+                      "ctype": "webcon_templates_cta",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Choose your own board",
+                        "lead": "Visitors walk through the drying shed with us and pick the planks for their piece.",
+                        "cta_label": "Plan a visit",
+                        "cta_link": "{{page:visit}}",
+                        "secondary_label": "Commissions",
+                        "secondary_link": "{{page:commissions}}"
+                      },
+                      "layout": 10,
+                      "frame_class": "default",
+                      "header_layout": 2
+                    }
+                  ]
+                },
+                {
+                  "key": "journal-tenon",
+                  "title": "The wedged tenon",
+                  "slug": "/journal/the-wedged-tenon",
+                  "description": "Why Atelier Kō joints hold without screws: how a wedged through-tenon is cut by hand, why we leave it showing and how a loose joint is mended.",
+                  "subtitle": "Why our joints hold without screws, and come apart for repair",
+                  "abstract": "A tenon through a leg, spread by a wedge of walnut, has held chairs together for centuries without glue doing the work. How it is cut, why we leave it in sight and what it means when a joint needs mending.",
+                  "author": "Saga Nyström",
+                  "fields": {
+                    "lastUpdated": 1787212800
+                  },
+                  "files": {
+                    "media": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-tenon-d0ed828b.webp",
+                        "alt": "An oak through-tenon split by a dark walnut wedge, a mallet and a chisel behind it on the bench",
+                        "description": "An oak through-tenon with its walnut wedge, left proud before the last planing."
+                      }
+                    ]
+                  },
+                  "content": [
+                    {
+                      "key": "s1",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "A joint that holds itself",
+                        "bodytext": "<p>A mortise is a hole; a tenon is the tongue that fills it. Let the mortise run right through the leg, let the tenon come out on the other side, saw a slot in its end and drive in a thin wedge, and the tenon spreads into a dovetail that cannot pull back out. Glue helps. It is not what holds the chair together.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s2",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Cut by hand",
+                        "bodytext": "<p>Machines rough out the parts. The joints are marked with a knife and a gauge, then sawn and chiseled by hand, because a tenon that fits straight from a machine still needs a second look. I aim for a fit that slides home under a mallet, not under a clamp.</p><p>The wedges are walnut, split rather than sawn so the grain runs straight, and driven across the grain of the leg so the leg cannot split.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s3",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Why we leave it showing",
+                        "bodytext": "<p>A wedged tenon could be hidden under a plug. We plane it flush and leave it in sight on the Oken Stool and the Arvid Chair, a small dark mark in the pale wood. It tells you how the piece is built, and it tells whoever repairs it in fifty years where to begin.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s4",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "When a joint needs mending",
+                        "bodytext": "<p>A very dry winter or floor heating can loosen even a good joint by a hair. A loose wedged tenon is mended by driving the wedge a little further, or by cutting a new one. Send us a photograph and we will tell you which, or do it for you at cost: there is no glue line to break and no screw to strip.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "more",
+                      "ctype": "webcon_templates_posts",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "More from the journal",
+                        "pages": "{{pageuid:journal}}"
+                      },
+                      "layout": 11,
+                      "frame_class": "default",
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "closing",
+                      "ctype": "webcon_templates_cta",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "See the joint for yourself",
+                        "lead": "The Oken Stool shows three wedged tenons on its seat.",
+                        "cta_label": "See the Oken Stool",
+                        "cta_link": "{{page:oken-stool}}",
+                        "secondary_label": "Care guide",
+                        "secondary_link": "{{page:care}}"
+                      },
+                      "layout": 10,
+                      "frame_class": "default",
+                      "header_layout": 2
+                    }
+                  ]
+                },
+                {
+                  "key": "journal-ageing",
+                  "title": "What daylight does",
+                  "slug": "/journal/what-daylight-does",
+                  "description": "How oak, ash and walnut change color in the first five years: oak warms, ash pales to straw, walnut lightens towards gold, and how to let it happen evenly.",
+                  "subtitle": "How oak, ash and walnut change in the first five years",
+                  "abstract": "Solid wood never stops changing color. Oak warms, ash pales to straw, walnut lightens towards gold. What to expect in the first years, and why we would not stop it if we could.",
+                  "author": "Erik Lindgren",
+                  "fields": {
+                    "lastUpdated": 1782979200
+                  },
+                  "files": {
+                    "media": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-ageing-2c83d997.webp",
+                        "alt": "Two offcuts of the same oak on a sunny windowsill: one freshly planed and pale, one aged to honey amber",
+                        "description": "Two offcuts of one oak board: freshly planed, and after five summers on a windowsill."
+                      }
+                    ]
+                  },
+                  "content": [
+                    {
+                      "key": "s1",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Wood keeps changing",
+                        "bodytext": "<p>A finish protects wood from water and dirt. It does not stop light. In the first months after a piece arrives, daylight starts to change the color of the surface, quickly at first and then more slowly, until after four or five years it settles into the color it will keep.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s2",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Oak warms",
+                        "bodytext": "<p>Fresh oak is pale, almost gray. Under hard-wax oil it turns honey-colored within the first year and a deep amber over the next few, the ray fleck staying lighter than the grain around it. Raw oak, like the Monolith Bench, goes the other way where the sun falls on it: a soft silver gray, like an old jetty.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s3",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Ash pales, walnut lightens",
+                        "bodytext": "<p>Soap-finished ash stays close to its first color and drifts towards pale straw. Walnut surprises people: it is the one timber that grows lighter, its cool chocolate brown slowly turning golden, sapwood and heartwood moving closer together.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "s4",
+                      "ctype": "text",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Letting it happen evenly",
+                        "bodytext": "<p>A vase left in one place for a year leaves its outline. In the first summers, move things around now and then, and turn a table a quarter when you rearrange the room. If a shadow does appear, it fades once the light reaches it again; sanding is never needed.</p>"
+                      },
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "more",
+                      "ctype": "webcon_templates_posts",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "More from the journal",
+                        "pages": "{{pageuid:journal}}"
+                      },
+                      "layout": 11,
+                      "frame_class": "default",
+                      "header_layout": 2
+                    },
+                    {
+                      "key": "closing",
+                      "ctype": "webcon_templates_cta",
+                      "colPos": 0,
+                      "fields": {
+                        "header": "Looking after a piece",
+                        "lead": "What each finish asks of you, week by week and year by year.",
+                        "cta_label": "Read the care guide",
+                        "cta_link": "{{page:care}}",
+                        "secondary_label": "Materials",
+                        "secondary_link": "{{page:materials}}"
+                      },
+                      "layout": 10,
+                      "frame_class": "default",
+                      "header_layout": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "commissions",
+          "uid": 7044,
+          "title": "Commissions",
+          "slug": "/commissions",
+          "description": "Commission a piece from Atelier Kō, ask about a size or a timber, a trade order or a visit to the workshop in Småland.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "header": "We begin with the board",
+                "lead": "Every piece is built to order in our Småland workshop. Ask about a piece in the catalogue, a size it does not come in, a trade order or a visit — one of the two of us answers, usually within two working days."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1,
+              "files": {
+                "image": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-commission-boards-17387aa3.webp",
+                    "alt": "Five rough-sawn planks of oak and walnut lean against a plaster wall in low sun, each with a blank paper tag and a chalk cross"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "process",
+              "ctype": "webcon_templates_itemlist",
+              "colPos": 0,
+              "fields": {
+                "header": "Four steps to a piece"
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Tell us about the room",
+                      "text": "The piece, the size, the light it will stand in. A sketch or a photograph with a tape measure in it helps more than a mood board."
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "We select the board",
+                      "text": "We set aside the planks for your piece and send photographs of the grain. Nothing is cut until you have seen them."
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "We build it by hand",
+                      "text": "Four to ten weeks, depending on the piece. Joints are cut, fitted and finished here; nothing is sent out."
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "It arrives in wool blankets",
+                      "text": "White-glove delivery is free in the EU and quoted worldwide. Every piece is signed on the underside before it leaves."
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "price",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "What changes the price",
+                "imageorient": 26,
+                "bodytext": "<p>A commission starts from the catalogue price of the nearest piece. Four things move it, and you see each of them in the written quote before anything is cut.</p><ul><li><strong>Size.</strong> Priced by the boards it takes, not by the centimeter.</li><li><strong>Timber.</strong> Oak and ash cost the same; walnut adds about a fifth.</li><li><strong>Finish.</strong> Oil, soap or left raw, at no extra cost.</li><li><strong>The drawing.</strong> Free. You pay nothing until you have approved it.</li></ul>"
+              },
+              "frame_class": "default",
+              "header_layout": 2,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-commission-drawing-5f4481c6.webp",
+                    "alt": "A pencil drawing of a side chair on a workbench beside a folding ruler and three wood samples in oak, ash and walnut",
+                    "description": "Every commission starts as a drawing, next to the three timbers."
+                  }
+                ]
+              }
+            },
+            {
+              "key": "before",
+              "ctype": "webcon_templates_cards",
+              "colPos": 0,
+              "fields": {
+                "header": "Before you write"
+              },
+              "layout": 13,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_items": [
+                  {
+                    "fields": {
+                      "title": "Questions",
+                      "kicker": "Ordering · timber · repairs",
+                      "text": "Stock, sizes, samples and finishes, and what happens when something needs mending, answered in a few lines each.",
+                      "link_label": "Read the questions",
+                      "link": "{{page:faq}}"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Delivery & returns",
+                      "kicker": "Free within the EU",
+                      "text": "How a piece travels from the bench to your room, and which pieces can come back within 30 days.",
+                      "link_label": "How delivery works",
+                      "link": "{{page:delivery}}"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "title": "Care guide",
+                      "kicker": "Oil · soap · raw",
+                      "text": "What each finish asks of you, week by week and year by year, and how to ask for a repair.",
+                      "link_label": "Looking after a piece",
+                      "link": "{{page:care}}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": "enquiry",
+              "ctype": "webcon_templates_contact",
+              "colPos": 0,
+              "fields": {
+                "header": "Write to us",
+                "lead": "Tell us which piece you have in mind, or start from scratch. Sizes, timbers and finishes can all be changed; prices are confirmed in writing before anything is cut.",
+                "records": "{{record:data/enquiry-form}}"
+              },
+              "layout": 12,
+              "frame_class": "default",
+              "header_layout": 2,
+              "collections": {
+                "webcon_facts": [
+                  {
+                    "fields": {
+                      "label": "Email",
+                      "value": "email@example.com",
+                      "link": "mailto:email@example.com"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Workshop",
+                      "value": "Småland, Sweden\nVisits by appointment"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Lead time",
+                      "value": "4–10 weeks"
+                    }
+                  },
+                  {
+                    "fields": {
+                      "label": "Replies",
+                      "value": "Within two working days"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "children": [
+            {
+              "key": "delivery",
+              "title": "Delivery & returns",
+              "slug": "/delivery",
+              "description": "How Atelier Kō delivers: free within the EU, wrapped in wool blankets and carried in by the makers; quoted elsewhere; catalogue pieces returnable within 30 days.",
+              "content": [
+                {
+                  "key": "page-hero",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Wrapped in wool",
+                    "lead": "Within the EU we deliver every piece ourselves, wrapped in the gray blankets we use in the workshop and carried into the room it was made for. Further afield we send it with carriers we have used for years."
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 1,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-delivery-head-19b0f1d6.webp",
+                        "alt": "A lounge chair wrapped in gray wool blankets and cotton straps, waiting by the open workshop door"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "route",
+                  "ctype": "webcon_templates_itemlist",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "From the bench to your room"
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "We send photographs",
+                          "text": "When the piece is finished and signed, you see it in photographs before it is wrapped. The balance of the price is due then, not before."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "We agree a day",
+                          "text": "We drive one route a month through Denmark, Germany and the Netherlands, and others on request. You get a two-hour window the evening before."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "We carry it in",
+                          "text": "Two of us bring the piece inside, unwrap it, set it in place and take the blankets home again. There is no packaging left for you."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "It settles in",
+                          "text": "Solid wood adjusts to a new room over the first weeks. A drawer may stick for a few days in a humid summer; it eases on its own."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "figures",
+                  "ctype": "webcon_templates_facts",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Delivery at a glance"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 100,
+                  "collections": {
+                    "webcon_facts": [
+                      {
+                        "fields": {
+                          "label": "Delivery in the EU",
+                          "value": "Free"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Everywhere else",
+                          "value": "Quoted"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Returns",
+                          "value": "30 days"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "label": "Repairs",
+                          "value": "For life"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "returns",
+                  "ctype": "webcon_templates_split",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Returns",
+                    "bodytext": "<p>A catalogue piece in its standard size and finish can come back within 30 days of delivery, unused and as it arrived. Write to us first: within the EU we collect it ourselves and refund the full price, delivery included, within ten days of collection.</p><p>Pieces made to your measurements, in another timber or with another finish are made for one room and cannot be returned. That is why you approve the drawing and photographs of the boards before anything is cut.</p><p>To the UK, Norway and Switzerland and beyond the EU, import duties and taxes are payable on arrival; we list them in the quote.</p>"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "closing",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Delivery to you",
+                    "lead": "Tell us where the piece is going. The quote includes delivery, wrapped and carried in.",
+                    "cta_label": "Write to us",
+                    "cta_link": "{{page:commissions}}",
+                    "secondary_label": "Questions",
+                    "secondary_link": "{{page:faq}}"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "care",
+              "title": "Care guide",
+              "slug": "/care",
+              "description": "How to look after Atelier Kō furniture: weekly and yearly care for oiled, soaped and raw wood, seasons and heating, and repairs for life.",
+              "content": [
+                {
+                  "key": "page-hero",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Looking after solid wood",
+                    "lead": "Solid wood asks for very little: a damp cloth, a room that is not too dry and, once a year, a fresh coat of the finish it came with. Every piece arrives with a small bottle or bag of its own finish."
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 1,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-care-head-fa458766.webp",
+                        "alt": "A tin of hard-wax oil, a folded cotton cloth and a dish of soap flakes on an oiled walnut table"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "routines",
+                  "ctype": "webcon_templates_cards",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "One routine per finish",
+                    "lead": "The finish is named on each piece’s page and on the card that travels with it."
+                  },
+                  "layout": 13,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Oiled",
+                          "kicker": "Oken · Halla · Plinth · Tora",
+                          "text": "Hard-wax oil seals the surface and lets the wood breathe. It is the easiest finish to live with and to renew."
+                        },
+                        "collections": {
+                          "facts": [
+                            {
+                              "fields": {
+                                "label": "Weekly",
+                                "value": "Dry or damp cloth"
+                              }
+                            },
+                            {
+                              "fields": {
+                                "label": "Yearly",
+                                "value": "One thin coat of oil"
+                              }
+                            },
+                            {
+                              "fields": {
+                                "label": "Spills",
+                                "value": "Wipe at once"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Soaped",
+                          "kicker": "Arvid Chair",
+                          "text": "Soap keeps ash pale, matt and dry to the touch. It wears a little faster than oil and comes back just as quickly."
+                        },
+                        "collections": {
+                          "facts": [
+                            {
+                              "fields": {
+                                "label": "Weekly",
+                                "value": "Dry cloth"
+                              }
+                            },
+                            {
+                              "fields": {
+                                "label": "Twice a year",
+                                "value": "Soap-flake foam"
+                              }
+                            },
+                            {
+                              "fields": {
+                                "label": "Stains",
+                                "value": "Soap water"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Raw",
+                          "kicker": "Monolith Bench",
+                          "text": "Raw oak has nothing on it at all. It silvers where the light falls, and every mark can be sanded out by hand."
+                        },
+                        "collections": {
+                          "facts": [
+                            {
+                              "fields": {
+                                "label": "Weekly",
+                                "value": "Dry cloth"
+                              }
+                            },
+                            {
+                              "fields": {
+                                "label": "Marks",
+                                "value": "Fine sanding pad"
+                              }
+                            },
+                            {
+                              "fields": {
+                                "label": "Later",
+                                "value": "Oil at any time"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "steps",
+                  "ctype": "webcon_templates_itemlist",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Renewing an oiled top"
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "title": "Clean it",
+                          "text": "Wipe the top with a damp cloth and a drop of soap, then let it dry for an hour."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Oil it thinly",
+                          "text": "Rub in a teaspoon of the oil we sent with a cotton cloth, along the grain, a little at a time."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Wait twenty minutes",
+                          "text": "Let it soak in. Dull patches are where the wood was thirsty; give them a second touch."
+                        }
+                      },
+                      {
+                        "fields": {
+                          "title": "Buff it off",
+                          "text": "Wipe away everything that has not soaked in with a clean cloth. Leave the top bare overnight."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "seasons",
+                  "ctype": "webcon_templates_split",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Seasons and rooms",
+                    "bodytext": "<p>Wood takes moisture from the air and gives it back, swelling a little in a humid summer and shrinking in a dry, heated winter. Our joints allow for it. What it does not like is extremes: keep pieces a meter from radiators and stoves, out of strong midday sun behind glass if you can, and the room between 40 and 60 percent humidity.</p><p>A fine crack at the end of a top in its first winter is the wood settling, not a fault. If it opens wider than a fingernail, send us a photograph.</p><p>Oily rags can heat up and catch fire as they dry: spread them flat outdoors, or keep them in a jar of water, before you throw them away.</p>"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                },
+                {
+                  "key": "closing",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Something to mend?",
+                    "lead": "Send us a photograph. We repair our own pieces at cost, for as long as the workshop exists.",
+                    "cta_label": "Ask about a repair",
+                    "cta_link": "{{page:commissions}}#topic=Repair",
+                    "secondary_label": "Questions",
+                    "secondary_link": "{{page:faq}}"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                }
+              ]
+            },
+            {
+              "key": "faq",
+              "title": "Questions",
+              "slug": "/faq",
+              "description": "Answers to the questions Atelier Kō is asked most: stock and ordering, sizes and samples, timber and finishes, delivery, returns, care and repairs.",
+              "content": [
+                {
+                  "key": "page-hero",
+                  "ctype": "webcon_templates_hero",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Questions, answered",
+                    "lead": "What people ask us before they order, and after. If yours is not here, write to us; one of the two of us answers, usually within two working days."
+                  },
+                  "layout": 14,
+                  "frame_class": "default",
+                  "header_layout": 1,
+                  "files": {
+                    "image": [
+                      {
+                        "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-faq-head-1bfa31ac.webp",
+                        "alt": "Chisels, a marking gauge, a block plane and a mallet hanging on pegs on a plaster wall in low sun"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "questions",
+                  "ctype": "webcon_templates_faq",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Before and after an order",
+                    "lead": "Grouped by topic. Open a question to read the answer."
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2,
+                  "collections": {
+                    "webcon_items": [
+                      {
+                        "fields": {
+                          "category": "Ordering",
+                          "title": "Do you keep pieces in stock?",
+                          "content": "<p>No. Every piece is made after you order it, from boards we choose for it, which is why the catalogue gives a lead time instead of a stock count. Now and then a piece made for an exhibition is for sale; we mention it in the newsletter.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Ordering",
+                          "title": "How do I order?",
+                          "content": "<p>Write to us from the piece’s page or the Commissions page. Within two working days you get a written quote, photographs of the boards we would use and a delivery month. A deposit of a third starts the work; the rest is due when the piece is finished.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Ordering",
+                          "title": "Can you change the size?",
+                          "content": "<p>Yes. Any catalogue piece can be made longer, lower or narrower within what the timber allows. We price by the boards a piece takes, and you see the change in the quote before anything is cut.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Timber and finish",
+                          "title": "Which timber should I choose?",
+                          "content": "<p>Oak if the piece has to stay flat and take daily use, ash for anything bent or light, walnut for warmth and figure. The <a href=\"{{page:materials}}\">Materials</a> page compares them.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Timber and finish",
+                          "title": "Can I have samples?",
+                          "content": "<p>We post small offcuts of all three timbers in all three finishes, free within Europe. Ask for them in your enquiry.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Timber and finish",
+                          "title": "Are the finishes safe for children?",
+                          "content": "<p>Our hard-wax oil and soap finish are both certified safe for children’s toys once cured, which takes about two weeks. Raw wood has nothing on it at all.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Delivery and returns",
+                          "title": "Where do you deliver?",
+                          "content": "<p>Throughout the EU, free and by the two of us, wrapped in wool blankets. To the UK, Norway, Switzerland and further afield we quote delivery separately. More on the <a href=\"{{page:delivery}}\">Delivery &amp; returns</a> page.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Delivery and returns",
+                          "title": "Can I return a piece?",
+                          "content": "<p>Catalogue pieces in their standard size and finish can come back within 30 days. Pieces made to your measurements cannot, which is why you approve the drawing and the boards first.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Care and repairs",
+                          "title": "Do I need to re-oil it?",
+                          "content": "<p>Once a year for oiled pieces, once or twice for soaped ones, never for raw ones. The <a href=\"{{page:care}}\">Care guide</a> has the steps.</p>"
+                        }
+                      },
+                      {
+                        "fields": {
+                          "category": "Care and repairs",
+                          "title": "What if it gets damaged?",
+                          "content": "<p>Send us a photograph. Most marks come out with a sanding pad and a little oil, and we tell you how. For anything bigger we repair our own pieces at cost, for as long as the workshop exists.</p>"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "closing",
+                  "ctype": "webcon_templates_cta",
+                  "colPos": 0,
+                  "fields": {
+                    "header": "Ask us directly",
+                    "lead": "One of the two of us answers, usually within two working days.",
+                    "cta_label": "Write to us",
+                    "cta_link": "{{page:commissions}}",
+                    "secondary_label": "Plan a visit",
+                    "secondary_link": "{{page:visit}}"
+                  },
+                  "layout": 10,
+                  "frame_class": "default",
+                  "header_layout": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "uid": 7046,
+          "title": "Image credits",
+          "slug": "/image-credits",
+          "navHide": true,
+          "description": "Who made the photographs on this site and under which licence.",
+          "content": [
+            {
+              "key": "page-hero",
+              "ctype": "webcon_templates_hero",
+              "colPos": 0,
+              "fields": {
+                "header": "Image credits",
+                "lead": "The photographs of the pieces, the workshop and the hands were made for the Atelier Kō template by its author with an AI image generator. The others, from the boards and the timbers to the tools, the journal covers and the two makers, were generated for this site. Every place, piece and person shown is fictional."
+              },
+              "layout": 14,
+              "frame_class": "default",
+              "header_layout": 1
+            },
+            {
+              "key": "credits",
+              "ctype": "textmedia",
+              "colPos": 0,
+              "fields": {
+                "header": "Photo credits",
+                "imagecols": 4,
+                "bodytext": "<p>Unless a caption says otherwise (16 of 33 images): <strong>Andrei Alba (xocothemes)</strong>, <a href=\"https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE\">MIT</a>, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build).</p>"
+              },
+              "header_layout": 100,
+              "files": {
+                "assets": [
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-hero-72fcc460.webp",
+                    "alt": "",
+                    "description": "A sculptural walnut lounge chair in a sunlit room with pale plaster walls"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-monolith-1-3aec9d4e.webp",
+                    "alt": "",
+                    "description": "The Monolith Bench: a long quarter-sawn oak plank on tapered legs"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-oken-1-87585187.webp",
+                    "alt": "",
+                    "description": "The Oken Stool in solid white oak: a round seat on three legs"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-oken-2-65e33247.webp",
+                    "alt": "",
+                    "description": "Close-up of the Oken Stool's seat edge and the grain of a leg"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-3-e2f01ee4.webp",
+                    "alt": "",
+                    "description": "The Arvid Chair in curved ash, seen from the front in warm light"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-1-9055a1cd.webp",
+                    "alt": "",
+                    "description": "The Arvid Chair from behind: the sculpted ash shell and splayed legs"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-2-7736744d.webp",
+                    "alt": "",
+                    "description": "Close-up of the Arvid Chair's arm and the cut-out in its ash shell"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-plinth-1-16155c66.webp",
+                    "alt": "",
+                    "description": "The Low Plinth Table in figured walnut on chamfered legs"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-plinth-2-864be2e4.webp",
+                    "alt": "",
+                    "description": "Close-up of the figured walnut grain of the Low Plinth Table"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-monolith-2-b56df90f.webp",
+                    "alt": "",
+                    "description": "Close-up of the Monolith Bench's end, where the tapered legs meet the plank"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-halla-1-fbdb968e.webp",
+                    "alt": "",
+                    "description": "The Halla Shelf in oak on a white wall, on two small brackets"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-halla-2-12bd8620.webp",
+                    "alt": "",
+                    "description": "The Halla Shelf's thin edge in raking afternoon light"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-tora-1-49efa1fb.webp",
+                    "alt": "",
+                    "description": "The Tora Desk in walnut with angular tapered legs and a thin drawer"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-tora-2-f5df33de.webp",
+                    "alt": "",
+                    "description": "Close-up of the Tora Desk's corner and its flush drawer front"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-workshop-ea8a85c3.webp",
+                    "alt": "",
+                    "description": "The front of the Atelier Kō workshop: lettering on a plaster wall, an open timber door and benches of tools inside"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-hands-dfd34812.webp",
+                    "alt": "",
+                    "description": "A craftsman's hands planing a board of pale oak, a curl of shaving on the wood"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-commission-boards-17387aa3.webp",
+                    "alt": "",
+                    "description": "Five rough-sawn planks of oak and walnut lean against a plaster wall in low sun, each with a blank paper tag and a chalk cross — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-commission-drawing-5f4481c6.webp",
+                    "alt": "",
+                    "description": "A pencil drawing of a side chair on a workbench beside a folding ruler and three wood samples in oak, ash and walnut — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-studio-shed-a54470a2.webp",
+                    "alt": "",
+                    "description": "Stacks of rough-sawn boards drying on thin sticks in an open timber shed, sun striping through the slatted wall — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-studio-endgrain-9e6872b8.webp",
+                    "alt": "",
+                    "description": "The end grain of stacked oak boards resting on sticks, the growth rings lit by low sun — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-materials-head-09f2fb5e.webp",
+                    "alt": "",
+                    "description": "Three planed boards of oak, ash and walnut side by side on two trestles, crossed by bars of low sun — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-oak-e81678c4.webp",
+                    "alt": "",
+                    "description": "A planed board of quarter-sawn oak on a workbench, its ray fleck lit by raking sun, a curl of shaving beside it — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-ash-ff37ae1f.webp",
+                    "alt": "",
+                    "description": "A thin strip of pale ash steam-bent around a wooden form and held by two clamps on a workbench — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-walnut-bdf92b59.webp",
+                    "alt": "",
+                    "description": "A wide walnut plank with one live edge on two trestles, its dark figure glowing in low sun — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-care-head-fa458766.webp",
+                    "alt": "",
+                    "description": "A tin of hard-wax oil, a folded cotton cloth and a dish of soap flakes on an oiled walnut table — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-visit-head-2aefbe8b.webp",
+                    "alt": "",
+                    "description": "The workshop seen from its open doors: a long oak workbench, three chairs along the wall and boards on a rack — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-delivery-head-19b0f1d6.webp",
+                    "alt": "",
+                    "description": "A lounge chair wrapped in gray wool blankets and cotton straps, waiting by the open workshop door — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-faq-head-1bfa31ac.webp",
+                    "alt": "",
+                    "description": "Chisels, a marking gauge, a block plane and a mallet hanging on pegs on a plaster wall in low sun — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-board-cd1aab46.webp",
+                    "alt": "",
+                    "description": "A rough-sawn oak board marked with chalk lines and a circled knot, a folding ruler beside it — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-tenon-d0ed828b.webp",
+                    "alt": "",
+                    "description": "An oak through-tenon split by a dark walnut wedge, a mallet and a chisel behind it on the bench — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-ageing-2c83d997.webp",
+                    "alt": "",
+                    "description": "Two offcuts of the same oak on a sunny windowsill: one freshly planed and pale, one aged to honey amber — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-maker-erik-26b0fbf4.webp",
+                    "alt": "",
+                    "description": "Erik Lindgren, a gray-bearded maker in a canvas apron, leaning on the workbench by the window — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm, a fictional person), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-maker-saga-143c6fc5.webp",
+                    "alt": "",
+                    "description": "Saga Nyström, a maker in a canvas apron and cream sweater, holding a block plane beside the timber rack — webconsulting, generated, AI-generated (GPT Image 2.5 by OpenAI via nr-llm, a fictional person), converted from PNG to WebP"
+                  }
+                ]
+              }
+            },
+            {
+              "key": "closing",
+              "ctype": "webcon_templates_cta",
+              "colPos": 0,
+              "fields": {
+                "header": "The pieces in these photographs",
+                "lead": "Six pieces, three timbers, each made to order in Småland.",
+                "cta_label": "See the catalogue",
+                "cta_link": "{{page:catalogue}}",
+                "secondary_label": "How we work",
+                "secondary_link": "{{page:studio}}"
+              },
+              "layout": 10,
+              "frame_class": "default",
+              "header_layout": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "404",
+      "uid": 7041,
+      "title": "Page not found",
+      "slug": "/404",
+      "backendLayout": "WebconAtelierKoError",
+      "navHide": true,
+      "description": "The page you’re looking for doesn’t exist or has been moved.",
+      "content": [
+        {
+          "key": "not-found",
+          "ctype": "webcon_templates_hero",
+          "colPos": 0,
+          "layout": 14,
+          "header_layout": 1,
+          "fields": {
+            "eyebrow": "Error 404",
+            "header": "This page isn’t in the catalogue",
+            "lead": "The page you’re looking for doesn’t exist, or it has been moved. The six pieces we do make are all here.",
+            "cta_label": "Back to the catalogue",
+            "cta_link": "{{page:catalogue}}",
+            "secondary_label": "Home",
+            "secondary_link": "{{page:home}}"
+          }
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "uid": 7042,
+      "title": "Data",
+      "slug": "/data",
+      "doktype": 254,
+      "navHide": true,
+      "content": [
+        {
+          "key": "newsletter",
+          "ctype": "webcon_templates_cta",
+          "colPos": 0,
+          "layout": 12,
+          "header_layout": 2,
+          "fields": {
+            "header": "New pieces, one email at a time",
+            "records": "{{record:data/newsletter-form}}"
+          }
+        },
+        {
+          "key": "newsletter-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Atelier Kō newsletter form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/AtelierKo/newsletter.form.yaml"
+            }
+          }
+        },
+        {
+          "key": "enquiry-form",
+          "ctype": "form_formframework",
+          "colPos": 0,
+          "fields": {
+            "header": "Atelier Kō enquiry form"
+          },
+          "header_layout": 100,
+          "flexform": {
+            "sDEF": {
+              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/AtelierKo/enquiry.form.yaml"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

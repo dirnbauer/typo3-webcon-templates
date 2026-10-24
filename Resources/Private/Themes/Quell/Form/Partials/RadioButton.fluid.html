@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell's pill chips (upstream fieldset.field.full > .chips): a ruled fieldset with the small dim
+    legend and one pill per option; the chosen one fills with the ink colour. The native radios
+    stay in the DOM (keyboard, the #project= module "topic").
+</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+        <fieldset class="{element.properties.containerClassAttribute}{f:if(condition: '{validationResults.errors.0}', then: ' is-invalid')}" id="{element.uniqueIdentifier}">
+            <legend>{formvh:translateElementProperty(element: element, property: 'label')}</legend>
+            <div class="chips">
+                <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
+                    <label for="{element.uniqueIdentifier}-{idIterator.index}"><f:form.radio
+                        property="{element.identifier}"
+                        id="{element.uniqueIdentifier}-{idIterator.index}"
+                        value="{value}"
+                        errorClass="is-invalid"
+                        additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                    /><span>{formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}</span></label>
+                </f:for>
+            </div>
+            <f:if condition="{validationResults.flattenedErrors}">
+                <p id="{element.uniqueIdentifier}-errors" class="status err" role="alert"><f:for each="{validationResults.errors}" as="error">{formvh:translateElementError(element: element, error: error)} </f:for></p>
+            </f:if>
+        </fieldset>
+    </f:form.validationResults>
+</formvh:renderRenderable>
+</html>

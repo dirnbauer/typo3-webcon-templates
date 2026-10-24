@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+# Template: Halftone — page TSconfig (Architecture.md §5, AddingATemplate.md step 9).
+# ---------------------------------------------------------------------------
+
+@import 'EXT:webcon_templates/Configuration/BackendLayouts/Halftone/*.tsconfig'
+
+TCEFORM.tt_content {
+  # 1. Undo the global leak guard for exactly the four archetypes Halftone skins …
+  CType.removeItems := removeFromList(webcon_templates_hero, webcon_templates_posts, webcon_templates_facts, webcon_templates_team)
+  # 2. … and offer nothing else but the core types it renders. Halftone has no forms: without
+  #    form_formframework no other extension's form definition (with real mail recipients) can be
+  #    placed on this fictional magazine.
+  CType.keepItems = webcon_templates_hero, webcon_templates_posts, webcon_templates_facts, webcon_templates_team, text, textmedia, image, header, shortcut
+
+  # Halftone's names for them.
+  CType.altLabels {
+    webcon_templates_hero = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.hero
+    webcon_templates_posts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.posts
+    webcon_templates_facts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.facts
+    webcon_templates_team = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.team
+  }
+
+  # 3. Variants (core layout): the base set keeps only 0; add exactly the ints Halftone's skins handle.
+  layout.types.webcon_templates_hero.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.hero.14
+  layout.types.webcon_templates_posts.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.posts.10
+  layout.types.webcon_templates_posts.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.posts.11
+  layout.types.webcon_templates_posts.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.posts.12
+  layout.types.webcon_templates_posts.addItems.13 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.posts.13
+  layout.types.webcon_templates_posts.addItems.15 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.posts.15
+  layout.types.webcon_templates_posts.addItems.16 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.posts.16
+  layout.types.webcon_templates_posts.addItems.180 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.posts.180
+  layout.types.webcon_templates_facts.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.facts.12
+  layout.types.webcon_templates_team.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.team.12
+  layout.types.webcon_templates_team.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.team.14
+
+  # 4. Tones: Halftone has one paper (light or dark by the reader's choice) and its plates are
+  #    drawn by the elements themselves, so the three tones are dropped and Standard reads "Paper".
+  frame_class.types.webcon_templates_hero {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.webcon_templates_posts {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.webcon_templates_facts {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.webcon_templates_team {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.text {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.textmedia {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.image {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.header {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.shortcut {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+
+  # The byline cards live in the data folder: a shortcut's record browser opens there.
+  records.types.shortcut.config.elementBrowserEntryPoints._default = 7072
+}
+
+# Article pages: core "Frontend layout" is the picture focus of the article's photograph (where a
+# plate or a card crops it); upstream's heroFocus right / center / left.
+TCEFORM.pages.layout {
+  label = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:focus.label
+  altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:focus.right
+  altLabels.1 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:focus.center
+  altLabels.2 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:focus.left
+  removeItems = 3
+}
+
+mod.wizards.newContentElement.wizardItems.webcon_templates {
+  header = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:wizard.group
+  elements.webcon_templates_hero.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.hero
+  elements.webcon_templates_posts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.posts
+  elements.webcon_templates_facts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.facts
+  elements.webcon_templates_team.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.team
+}

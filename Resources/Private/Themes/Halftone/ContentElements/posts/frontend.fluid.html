@@ -1,0 +1,199 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Halftone's stories (posts archetype): every variant prints page records — title, subtitle =
+    kicker, abstract = deck, media = the photograph with its credit, author, publish date — chosen
+    in "pages" ({data.pages}) or found below the chosen page ({directory}, newest first by date).
+      10 Cover plate      pages = the lead story, then the cover lines; header = the wordmark
+      11 Rail list        pages = the desk: "More from <desk>", its three newest but this page
+      12 Desk block       link = the desk (heading, folio: {deskStories}, closing tile: {deskPage});
+                          pages = the stories to show (none: the desk's four newest). Never the desk and
+                          its stories in one relation: core's GreedyDatabaseBackend then drops records.
+                          The rows fill up (overrides.css .ht-deskgrid): thirds, a last row of two in
+                          halves, a lone last item across the row; the desk tile is the next step.
+      13 Photo essay strip  pages = one story, on a bottom plate under "From the <desk> desk"
+      15 Desk front       pages = the desk: its plate (lead story, two cover lines), folio and the rest;
+                          link = the story to lead with ({leadStory}; none: the desk's newest)
+      16 Related reading  pages = the stories, as a rundown with thumbnails
+     180 Desk index       pages = the desks (then the colophon): one row each with its standing line
+                          and folio ({sections}, their stories one level down)
+    header_layout 1 makes the element the page's h1 (the cover's lead story, a desk front's name).
+</f:comment>
+<f:variable name="headingLevel"><f:if condition="{data.header_layout} == 1"><f:then>1</f:then><f:else>2</f:else></f:if></f:variable>
+<f:variable name="first" value="" />
+<f:for each="{data.pages}" as="chosen" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="first" value="{chosen}" /></f:if></f:for>
+<f:switch expression="{data.layout}">
+    <f:case value="10"><f:render section="Cover" arguments="{_all}" /></f:case>
+    <f:case value="11"><f:render section="Rail" arguments="{_all}" /></f:case>
+    <f:case value="12"><f:render section="DeskBlock" arguments="{_all}" /></f:case>
+    <f:case value="13"><f:render section="Essay" arguments="{_all}" /></f:case>
+    <f:case value="15"><f:render section="DeskFront" arguments="{_all}" /></f:case>
+    <f:case value="180"><f:render section="DeskIndex" arguments="{_all}" /></f:case>
+    <f:defaultCase><f:render section="Related" arguments="{_all}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Cover">
+    <f:if condition="{first}">
+        <f:variable name="photo" value="" />
+        <f:for each="{first.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><f:variable name="photo" value="{file}" /></f:if></f:for>
+        <f:variable name="kicker" value="{f:if(condition: first.subtitle, then: first.subtitle, else: '{ht:pageTitle(uid: first.pid)}')}" />
+        <halftone:organism.plate id="c{data.uid}" image="{photo}" focus="{first.layout}" priority="{true}" class="ht-band flex min-h-[38rem] flex-col justify-between gap-12 px-4 py-8 sm:min-h-[85vh] sm:py-12">
+            <f:if condition="{data.header}">
+                <f:if condition="{data.cta_link.url}">
+                    <f:then><f:link.typolink parameter="{data.cta_link}" class="font-ui text-spot max-w-wide mx-auto block w-full text-[clamp(3.25rem,12vw,8.5rem)] leading-[0.8] font-black tracking-[-0.045em] no-underline">{data -> f:render.text(field: 'header')}</f:link.typolink></f:then>
+                    <f:else><p class="font-ui text-spot max-w-wide mx-auto block w-full text-[clamp(3.25rem,12vw,8.5rem)] leading-[0.8] font-black tracking-[-0.045em]">{data -> f:render.text(field: 'header')}</p></f:else>
+                </f:if>
+            </f:if>
+            <div class="max-w-wide mx-auto w-full">
+                <halftone:molecule.plateHead kicker="{kicker}" title="{first.title}" deck="{first.abstract}" href="{f:uri.page(pageUid: first.uid)}" level="{headingLevel}" />
+                <halftone:molecule.coverLines class="mt-10 max-w-[32rem]" entries="{data.pages}" skip="1" level="{headingLevel + 1}" />
+            </div>
+        </halftone:organism.plate>
+    </f:if>
+</f:section>
+
+<f:section name="DeskFront">
+    <f:variable name="lead" value="" />
+    <f:for each="{leadStory}" as="entry" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="lead" value="{entry.record}" /></f:if></f:for>
+    <f:if condition="{lead}"><f:else><f:for each="{directory}" as="entry" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="lead" value="{entry.record}" /></f:if></f:for></f:else></f:if>
+    <f:variable name="deskTitle" value="{f:if(condition: data.header, then: data.header, else: first.title)}" />
+    <f:variable name="photo" value="" />
+    <f:if condition="{lead}"><f:for each="{lead.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><f:variable name="photo" value="{file}" /></f:if></f:for></f:if>
+    <halftone:organism.plate id="c{data.uid}" image="{photo}" focus="{lead.layout}" priority="{true}" class="ht-band ht-band--desk flex min-h-[32rem] flex-col justify-between gap-10 px-4 py-8 sm:min-h-[70vh] sm:py-12">
+        <div class="max-w-wide mx-auto w-full">
+            <div class="max-w-[32rem]">
+                <halftone:atom.heading level="{headingLevel}" class="font-ui text-spot text-[clamp(2.75rem,10vw,7rem)] leading-[0.8] font-black tracking-[-0.045em]">{data -> f:render.text(field: 'header')}</halftone:atom.heading>
+                <f:if condition="{data.lead}"><p class="font-ui mt-4 text-[0.9375rem] leading-relaxed text-[var(--on-plate-muted)]">{data -> f:render.text(field: 'lead')}</p></f:if>
+            </div>
+        </div>
+        <f:if condition="{lead}">
+            <div class="max-w-wide mx-auto w-full">
+                <f:variable name="kicker" value="{f:if(condition: lead.subtitle, then: lead.subtitle, else: deskTitle)}" />
+                <halftone:molecule.plateHead kicker="{f:if(condition: '{kicker} != {deskTitle}', then: kicker)}" title="{lead.title}" deck="{lead.abstract}" href="{f:uri.page(pageUid: lead.uid)}" level="{headingLevel + 1}" />
+                <halftone:molecule.coverLines class="mt-10 max-w-[32rem]" entries="{directory}" menu="{true}" exclude="{lead.uid}" limit="2" omitKicker="{deskTitle}" level="{headingLevel + 2}" />
+            </div>
+        </f:if>
+    </halftone:organism.plate>
+    <f:comment>The rest of the desk: every story the plate does not carry (the lead and two cover lines).</f:comment>
+    <f:variable name="others" value="0" />
+    <f:for each="{directory}" as="entry"><f:if condition="{entry.data.uid} != {lead.uid}"><f:variable name="others" value="{others + 1}" /></f:if></f:for>
+    <div class="max-w-article mx-auto px-4">
+        <p class="text-muted mt-14 border-b-2 border-current pb-2 font-mono text-xs sm:mt-20"><f:render partial="Folio" arguments="{directory: directory}" /></p>
+        <f:if condition="{others} > 2">
+            <ol class="mt-8">
+                <f:variable name="rest" value="0" />
+                <f:for each="{directory}" as="entry"><f:if condition="{entry.data.uid} != {lead.uid}">
+                    <f:if condition="{rest} >= 2"><li class="border-border border-b py-7 first:pt-0"><halftone:molecule.card record="{entry.record}" layout="row" omitKicker="{deskTitle}" /></li></f:if>
+                    <f:variable name="rest" value="{rest + 1}" />
+                </f:if></f:for>
+            </ol>
+        </f:if>
+    </div>
+</f:section>
+
+<f:section name="DeskBlock">
+    <f:variable name="desk" value="" />
+    <f:for each="{deskPage}" as="entry" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="desk" value="{entry}" /></f:if></f:for>
+    <f:variable name="deskTitle"><f:if condition="{data.header}"><f:then>{data.header}</f:then><f:else><f:if condition="{desk}">{desk.title}</f:if></f:else></f:if></f:variable>
+    <f:variable name="storyCount" value="{deskStories -> f:count()}" />
+    <f:variable name="shownCount"><f:if condition="{first}"><f:then>{data.pages -> f:count()}</f:then><f:else>{f:if(condition: '{storyCount} > 4', then: 4, else: storyCount)}</f:else></f:if></f:variable>
+    <f:variable name="tileCount" value="{f:if(condition: desk, then: 1, else: 0)}" />
+    <f:variable name="total" value="{shownCount + tileCount}" />
+    <f:comment>
+        Card sizes follow the rows overrides.css draws (6 columns from 64rem): the lead takes four, then
+        thirds; a last row of two goes in halves, a lone last item across the row (as wide as the lead).
+    </f:comment>
+    <f:variable name="halfFrom" value="{f:if(condition: '{total % 3} == 1 && {total} >= 4', then: '{total - 1}', else: 999)}" />
+    <f:variable name="wideAt" value="{f:if(condition: '{total % 3} == 0', then: total, else: 999)}" />
+    <div class="max-w-wide mx-auto px-4">
+        <section id="c{data.uid}" class="mt-14 sm:mt-20" aria-labelledby="c{data.uid}-h">
+            <f:variable name="folio"><f:if condition="{storyCount}"><f:render partial="Folio" arguments="{directory: deskStories}" /></f:if></f:variable>
+            <halftone:molecule.deskBar title="{deskTitle}" href="{f:if(condition: desk, then: desk.link)}" folio="{folio -> f:format.trim()}" level="{headingLevel}" id="c{data.uid}-h" />
+            <div class="ht-deskgrid mt-7">
+                <f:if condition="{first}">
+                    <f:then>
+                        <f:for each="{data.pages}" as="story" iteration="i">
+                            <f:render section="DeskCard" arguments="{story: story, position: i.cycle, halfFrom: halfFrom, wideAt: wideAt, deskTitle: deskTitle}" />
+                        </f:for>
+                    </f:then>
+                    <f:else>
+                        <f:for each="{deskStories}" as="entry" iteration="i"><f:if condition="{i.index} < 4">
+                            <f:render section="DeskCard" arguments="{story: entry.record, position: i.cycle, halfFrom: halfFrom, wideAt: wideAt, deskTitle: deskTitle}" />
+                        </f:if></f:for>
+                    </f:else>
+                </f:if>
+                <f:if condition="{desk}">
+                    <halftone:molecule.deskTile title="{deskTitle}" href="{desk.link}" count="{storyCount}" line="{desk.record.description}" level="{headingLevel + 1}" />
+                </f:if>
+            </div>
+        </section>
+    </div>
+</f:section>
+
+<f:section name="DeskCard">
+    <f:if condition="{position} == 1 || {position} == {wideAt}">
+        <f:then><halftone:molecule.card record="{story}" size="lead" omitKicker="{deskTitle}" /></f:then>
+        <f:else if="{position} >= {halfFrom}"><halftone:molecule.card record="{story}" size="half" omitKicker="{deskTitle}" /></f:else>
+        <f:else><halftone:molecule.card record="{story}" omitKicker="{deskTitle}" /></f:else>
+    </f:if>
+</f:section>
+
+<f:section name="Rail">
+    <f:if condition="{first}">
+        <section id="c{data.uid}" aria-labelledby="c{data.uid}-h">
+            <h2 id="c{data.uid}-h" class="border-b-2 border-current pb-2 font-mono text-xs font-semibold"><a class="hover:text-primary no-underline uppercase" href="{f:uri.page(pageUid: first.uid)}"><f:if condition="{data.header}"><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{f:translate(key: 'posts.moreFrom', domain: 'webcon_templates.themes.halftone', arguments: {desk: first.title})}</f:else></f:if></a></h2>
+            <ul class="mt-4">
+                <f:variable name="shown" value="0" />
+                <f:for each="{directory}" as="entry"><f:if condition="{entry.data.uid} != {data.pid} && {shown} < 3"><halftone:molecule.railItem record="{entry.record}" /><f:variable name="shown" value="{shown + 1}" /></f:if></f:for>
+            </ul>
+        </section>
+    </f:if>
+</f:section>
+
+<f:section name="Essay">
+    <f:if condition="{first}">
+        <f:variable name="photo" value="" />
+        <f:for each="{first.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><f:variable name="photo" value="{file}" /></f:if></f:for>
+        <f:variable name="label"><f:if condition="{data.header}"><f:then>{data.header}</f:then><f:else><f:if condition="{first.subtitle}"><f:then>{first.subtitle}</f:then><f:else>{f:translate(key: 'posts.photoEssay', domain: 'webcon_templates.themes.halftone')}</f:else></f:if></f:else></f:if></f:variable>
+        <section id="c{data.uid}" class="mt-16 sm:mt-24" aria-labelledby="c{data.uid}-h">
+            <f:comment>Where the story comes from, when that is another desk than this page: the plate closes a desk front with a story from the next desk.</f:comment>
+            <f:if condition="{first.pid} != {data.pid}">
+                <f:variable name="desk" value="{ht:pageTitle(uid: first.pid)}" />
+                <f:if condition="{desk}"><div class="mb-3 px-4"><p class="max-w-wide text-muted mx-auto font-mono text-xs uppercase"><a class="hover:text-primary no-underline" href="{f:uri.page(pageUid: first.pid)}">{f:translate(key: 'posts.fromDesk', domain: 'webcon_templates.themes.halftone', arguments: {desk: desk})}</a></p></div></f:if>
+            </f:if>
+            <halftone:organism.plate image="{photo}" focus="{first.layout}" class="ht-strip plate--bottom flex min-h-[26rem] items-end px-4 py-8 sm:min-h-[34rem] sm:py-12">
+                <div class="max-w-wide mx-auto w-full">
+                    <halftone:molecule.plateHead kicker="{label}" spot="{true}" id="c{data.uid}-h" level="{headingLevel}" title="{first.title}" deck="{first.abstract}" href="{f:uri.page(pageUid: first.uid)}" />
+                </div>
+            </halftone:organism.plate>
+        </section>
+    </f:if>
+</f:section>
+
+<f:section name="DeskIndex">
+    <f:if condition="{sections}">
+        <section id="c{data.uid}" class="max-w-wide mx-auto mt-14 px-4 sm:mt-20" aria-labelledby="c{data.uid}-h">
+            <div class="border-b-2 border-current pb-2">
+                <halftone:atom.heading level="{headingLevel}" id="c{data.uid}-h" class="font-ui text-base font-extrabold uppercase">{data -> f:render.text(field: 'header')}</halftone:atom.heading>
+            </div>
+            <ol>
+                <f:for each="{sections}" as="entry">
+                    <li class="ht-index border-border grid items-baseline gap-x-7 gap-y-1 border-b py-5">
+                        <halftone:atom.heading level="{headingLevel + 1}" class="font-ui text-[1.625rem] leading-none font-black tracking-[-0.035em] uppercase"><a class="hover:text-primary no-underline" href="{entry.link}">{entry.title}</a></halftone:atom.heading>
+                        <f:if condition="{entry.record.description}"><p class="max-w-[52ch] text-[0.9375rem] leading-relaxed">{entry.record.description}</p></f:if>
+                        <f:if condition="{entry.children}"><p class="text-muted font-mono text-xs"><f:render partial="Folio" arguments="{directory: entry.children}" /></p></f:if>
+                    </li>
+                </f:for>
+            </ol>
+        </section>
+    </f:if>
+</f:section>
+
+<f:section name="Related">
+    <f:if condition="{first}">
+        <section id="c{data.uid}" class="max-w-content mx-auto mt-16 px-4 sm:mt-20" aria-labelledby="c{data.uid}-h">
+            <halftone:atom.heading level="{headingLevel}" id="c{data.uid}-h" class="font-ui border-b-2 border-current pb-2 text-base font-extrabold uppercase"><f:if condition="{data.header}"><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{f:translate(key: 'posts.related', domain: 'webcon_templates.themes.halftone')}</f:else></f:if></halftone:atom.heading>
+            <ol><f:for each="{data.pages}" as="story"><halftone:molecule.rundownItem record="{story}" /></f:for></ol>
+        </section>
+    </f:if>
+</f:section>
+</html>

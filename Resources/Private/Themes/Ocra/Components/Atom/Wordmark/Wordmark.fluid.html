@@ -1,0 +1,21 @@
+<html xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The giant edge-to-edge wordmark (upstream p.word in the hero, p.wordmark in the footer): the
+    brand name in capitals, its leading O drawn as the citrus slice. letters wraps every letter in
+    .ch (the hero's staggered rise); without it the rest of the name is plain text (footer). The
+    width comes from CSS (36cqi of the container, upstream's fit-to-width script measured 0.36),
+    not from a script. Decorative: the page's h1 / the footer's text carry the name.
+</f:comment>
+<f:argument name="name" type="string" />
+<f:argument name="class" type="string" optional="{true}" default="word" />
+<f:argument name="letters" type="bool" optional="{true}" default="{false}" />
+<f:variable name="word" value="{name -> f:format.case(mode: 'upper') -> f:format.trim()}" />
+<f:variable name="parts" value="{word -> f:split(separator: 'O', limit: 2)}" />
+<f:if condition="{parts -> f:count()} > 1 && !{parts.0}">
+    <f:then><f:variable name="rest" value="{parts.1}" /><f:variable name="sliced" value="1" /></f:then>
+    <f:else><f:variable name="rest" value="{word}" /><f:variable name="sliced" value="0" /></f:else>
+</f:if>
+<p class="{class}" aria-hidden="true"><f:if condition="{sliced}"><ocra:atom.slice class="{f:if(condition: letters, then: 'ch')}" /></f:if><f:if condition="{letters}"><f:then><f:render section="Letters" arguments="{rest: rest}" /></f:then><f:else>{rest}</f:else></f:if></p>
+
+<f:section name="Letters"><f:variable name="length" value="{rest -> f:length()}" /><f:if condition="{length} > 0"><f:for each="{f:range(start: 1, end: length)}" as="position"><f:variable name="upto" value="{rest -> f:format.crop(maxCharacters: position, append: '', respectWordBoundaries: false, respectHtml: false)}" /><f:if condition="{position} == 1"><f:then><span class="ch">{upto}</span></f:then><f:else><f:variable name="previous" value="{position - 1}" /><f:variable name="before" value="{rest -> f:format.crop(maxCharacters: previous, append: '', respectWordBoundaries: false, respectHtml: false)}" /><span class="ch">{upto -> f:split(separator: before, limit: 2) -> f:last()}</span></f:else></f:if></f:for></f:if></f:section>
+</html>

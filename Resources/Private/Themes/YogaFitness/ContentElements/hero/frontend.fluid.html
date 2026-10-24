@@ -1,0 +1,50 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "hero" archetype.
+    16 inset: upstream's home hero (.hero-wrap > section.hero) — the rounded photo card under the
+       white header, the members row (images = avatars, first fact = "Practicing with us" /
+       "30,000+ Members"), the huge title with the double slashes between its | lines and the
+       *accent* in Instrument Serif, the lead and the glass button.
+    14 page (and any other value): upstream's page band (Organism/PageHero) with breadcrumbs
+       ({breadcrumb}, setup.typoscript), the slashed title, lead, facts as the meta row and up to
+       two buttons. An eyebrow turns it into the full-screen, centred band of the 404 page (the
+       big serif "404"). The band is the page's h1 (contract §11).
+</f:comment>
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<f:variable name="image" value="" />
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="image" value="{file}" /></f:if></f:for>
+<f:switch expression="{data.layout}">
+    <f:case value="16">
+        <div class="hero-wrap" id="c{data.uid}">
+            <section class="hero" aria-labelledby="c{data.uid}-h">
+                <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2200" sizes="100vw" priority="{true}" class="hero__bg" /></f:if>
+                <div class="container hero__inner">
+                    <f:if condition="{data.images} || {data.webcon_facts}">
+                        <div class="hero__proof">
+                            <f:if condition="{data.images}"><div class="avatars"><f:for each="{data.images}" as="avatar"><yogafitness:atom.picture image="{avatar}" maxWidth="120" sizes="36px" decorative="{true}" priority="{true}" /></f:for></div></f:if>
+                            <f:for each="{data.webcon_facts}" as="fact" iteration="f"><f:if condition="{f.isFirst}"><p>{fact.label}<strong>{fact.value}</strong></p></f:if></f:for>
+                        </div>
+                    </f:if>
+                    <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 1)}" id="c{data.uid}-h" class="hero__title"><f:render section="Words" arguments="{data: data}" /></yogafitness:atom.heading>
+                    <f:if condition="{data.lead} || {data.cta_link.url}">
+                        <div class="hero__foot">
+                            <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
+                            <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--glass" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if>
+                        </div>
+                    </f:if>
+                </div>
+            </section>
+        </div>
+    </f:case>
+    <f:defaultCase>
+        <f:variable name="full" value="{f:if(condition: data.eyebrow, then: 1, else: 0)}" />
+        <yogafitness:organism.pageHero image="{image}" breadcrumb="{breadcrumb}" full="{full}" eyebrow="{data.eyebrow}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" id="c{data.uid}">
+            <f:fragment name="title"><f:render section="Words" arguments="{data: data}" /></f:fragment>
+            <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>
+            <f:fragment name="meta"><f:for each="{data.webcon_facts}" as="fact"><span class="page-hero__fact"><span>{fact.label}</span> {fact.value}</span></f:for></f:fragment>
+            <f:fragment name="actions"><f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--light" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if><f:if condition="{data.secondary_link.url} && {data.secondary_label}"><a class="btn btn--glass" href="{f:uri.typolink(parameter: data.secondary_link)}">{data -> f:render.text(field: 'secondary_label')}</a></f:if></f:fragment>
+        </yogafitness:organism.pageHero>
+    </f:defaultCase>
+</f:switch>
+<f:section name="Words"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else><yogafitness:atom.words text="{data.header}" /></f:else></f:editMode></f:section>
+</html>

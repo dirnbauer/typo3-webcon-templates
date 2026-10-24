@@ -17,9 +17,9 @@ final class MappingLoader
     private const array TOP = ['schema', 'template', 'route', 'rootUid', 'locale', 'websiteTitle', 'set', 'strip', 'scope', 'links', 'text', 'layout', 'css', 'labels', 'sections', 'pages', 'notes'];
     private const array SECTION = ['route', 'select', 'archetype', 'ctype', 'variant', 'layout', 'colPos', 'frame_class', 'header_layout', 'imageorient', 'fields', 'files', 'items', 'facts', 'collections', 'drop', 'flexform', 'optional', 'hidden', 'notes'];
     private const array FIELD = ['select', 'attr', 'value', 'accent', 'lines', 'multiline', 'html', 'all', 'join', 'optional', 'default', 'replace', 'link', 'raw', 'map', 'parallel'];
-    private const array FILE = ['select', 'all', 'optional', 'limit', 'alt', 'title', 'description'];
+    private const array FILE = ['select', 'all', 'optional', 'limit', 'alt', 'title', 'description', 'link'];
     private const array COLLECTION = ['select', 'fields', 'files', 'facts', 'links', 'features', 'collections', 'optional', 'limit', 'values', 'tone'];
-    private const array PAGE = ['key', 'route', 'uid', 'title', 'slug', 'doktype', 'hidden', 'backendLayout', 'backendLayoutNextLevel', 'navTitle', 'navHide', 'description', 'subtitle', 'abstract', 'author', 'fields', 'content', 'children', 'notes'];
+    private const array PAGE = ['key', 'route', 'uid', 'title', 'slug', 'doktype', 'hidden', 'backendLayout', 'backendLayoutNextLevel', 'navTitle', 'navHide', 'description', 'subtitle', 'abstract', 'author', 'fields', 'files', 'content', 'children', 'notes'];
     private const array CONTENT = ['section', 'key', 'variant', 'as', 'ctype', 'table', 'layout', 'colPos', 'frame_class', 'header_layout', 'imageorient', 'hidden', 'fields', 'files', 'collections', 'flexform', 'generate'];
     private const array LABEL = ['select', 'attr', 'route', 'source', 'note'];
     private const array GENERATORS = ['imageCredits'];
@@ -271,6 +271,7 @@ final class MappingLoader
                 alt: $this->str($rule, 'alt', $w),
                 title: $this->str($rule, 'title', $w),
                 description: $this->str($rule, 'description', $w),
+                link: $this->str($rule, 'link', $w),
             );
         }
 
@@ -369,13 +370,43 @@ final class MappingLoader
         $fields = [];
         foreach (array_key_exists('fields', $data) ? $this->assoc($data['fields'], $where . '.fields') : [] as $name => $value) {
             $name = (string)$name;
-            if (preg_match('/^[a-z][a-z0-9_]*$/', $name) !== 1) {
-                throw new ImporterException(sprintf('mapping %s.fields: field names are lower_snake_case column names.', $where), 1792100431);
+            // Page columns are mostly lower_snake_case, but core's pages table has camelCase ones
+            // (lastUpdated, newUntil): same rule as the site schema's fields.
+            if (preg_match('/^[a-zA-Z][a-zA-Z0-9_]*$/', $name) !== 1) {
+                throw new ImporterException(sprintf('mapping %s.fields: field names are column names (letters, digits, _).', $where), 1792100431);
             }
             if (!is_string($value) && !is_int($value) && !is_bool($value)) {
                 throw new ImporterException(sprintf('mapping %s.fields.%s must be a scalar.', $where, $name), 1792100432);
             }
             $fields[$name] = is_bool($value) ? (int)$value : $value;
+        }
+        // Page files: a rule ('img' / {select: …}) reads the page's route; a literal list
+        // ([{src: 'EXT:…/Fixtures/…', alt, description}]) names a shipped fixture, like literal
+        // content files (e.g. a generated cover shipped as an assets.yaml `derived/…` file).
+        $fileRules = [];
+        $literalFiles = [];
+        foreach ($this->map($data, 'files', $where) as $name => $value) {
+            if (!is_array($value) || !array_is_list($value)) {
+                $fileRules[$name] = $value;
+                continue;
+            }
+            foreach ($value as $i => $file) {
+                $w = sprintf('%s.files.%s[%d]', $where, $name, $i);
+                $file = $this->assoc($file, $w);
+                $this->keys($file, ['src', 'alt', 'title', 'description'], $w);
+                $src = $this->str($file, 'src', $w) ?? '';
+                if (!str_starts_with($src, 'EXT:')) {
+                    throw new ImporterException(sprintf('mapping %s: a literal file needs src: EXT:… (a shipped fixture).', $w), 1792100441);
+                }
+                $entry = ['src' => $src];
+                foreach (['alt', 'title', 'description'] as $property) {
+                    $text = $this->str($file, $property, $w);
+                    if ($text !== null) {
+                        $entry[$property] = $text;
+                    }
+                }
+                $literalFiles[(string)$name][] = $entry;
+            }
         }
 
         return new PageRule(
@@ -386,6 +417,8 @@ final class MappingLoader
             content: $content,
             children: $children,
             fields: $fields,
+            files: $this->files($fileRules, $where . '.files'),
+            literalFiles: $literalFiles,
         );
     }
 
@@ -418,7 +451,8 @@ final class MappingLoader
                 $overrides[$literal] = $entry[$literal];
             }
         }
-        if ($section === null && !isset($overrides['ctype'])) {
+        // A record of another table (`table: sys_category` in the data folder) has no CType.
+        if ($section === null && !isset($overrides['ctype']) && in_array($overrides['table'] ?? 'tt_content', ['tt_content', null], true)) {
             throw new ImporterException(sprintf('mapping %s: literal content needs a ctype.', $where), 1792100425);
         }
 

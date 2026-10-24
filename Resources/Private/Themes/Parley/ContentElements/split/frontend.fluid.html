@@ -1,0 +1,62 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley skin of the "split" archetype. Variants (layout):
+      10 editorial    "Build your own" (upstream section.byo): badge, heading, the text and the button
+                      beside the painted screen
+      15 before-after "Lead enrichment, before and after" (upstream section.fcomp): heading with
+                      the lede and button on the right, then two columns, With Parley (left_title)
+                      on a sand card and Manual (right_title), each "title|subline"; the facts are
+                      the rows (label, value = left, detail = right) and the pixel mosaic sits under
+                      them.
+</f:comment>
+<f:switch expression="{data.layout}">
+    <f:case value="15"><f:render section="Compare" arguments="{data: data}" /></f:case>
+    <f:defaultCase><f:render section="Editorial" arguments="{data: data}" /></f:defaultCase>
+</f:switch>
+
+<f:section name="Editorial">
+<parley:layout.section class="byo{f:if(condition: '{data.imageorient} == 26 || {data.imageorient} == 18', then: ' byo--left')}" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <div class="byo__text">
+        <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+        <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" />
+        <f:if condition="{data.bodytext}"><div class="byo__lede">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+        <f:if condition="{data.cta_link.url} && {data.cta_label}"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></f:if>
+    </div>
+    <f:if condition="{data.image}"><div class="byo__media"><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><parley:atom.picture image="{file}" maxWidth="1120" sizes="(min-width: 811px) 620px, 92vw" /></f:if></f:for></div></f:if>
+</parley:layout.section>
+</f:section>
+
+<f:section name="Compare">
+<f:variable name="left" value="{data.left_title -> f:split(separator: '|')}" />
+<f:variable name="right" value="{data.right_title -> f:split(separator: '|')}" />
+<parley:layout.section class="fcomp" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
+    <f:if condition="{data.header} || {data.eyebrow} || {data.subheader}">
+        <header class="fcomp__header">
+            <div class="fcomp__heading">
+                <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+                <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" />
+            </div>
+            <f:if condition="{data.subheader} || {data.cta_label}">
+                <div class="fcomp__side">
+                    <f:if condition="{data.subheader}"><p class="fcomp__lede">{data -> f:render.text(field: 'subheader')}</p></f:if>
+                    <f:if condition="{data.cta_link.url} && {data.cta_label}"><parley:atom.button href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</parley:atom.button></f:if>
+                </div>
+            </f:if>
+        </header>
+    </f:if>
+    <div class="fcomp__cols">
+        <div class="fcol fcol--parley">
+            <h3 class="fcol__title">{left.0 -> f:format.trim()}</h3>
+            <f:if condition="{left.1}"><p class="fcol__sub">{left.1 -> f:format.trim()}</p></f:if>
+            <dl class="fcol__rows"><f:for each="{data.webcon_facts}" as="row"><div class="fcol__row"><dt>{row -> f:render.text(field: 'label')}</dt><dd>{row -> f:render.text(field: 'value')}</dd></div></f:for></dl>
+        </div>
+        <div class="fcol fcol--manual">
+            <h3 class="fcol__title">{right.0 -> f:format.trim()}</h3>
+            <f:if condition="{right.1}"><p class="fcol__sub">{right.1 -> f:format.trim()}</p></f:if>
+            <dl class="fcol__rows"><f:for each="{data.webcon_facts}" as="row"><div class="fcol__row"><dt>{row -> f:render.text(field: 'label')}</dt><dd>{row -> f:render.text(field: 'detail')}</dd></div></f:for></dl>
+        </div>
+    </div>
+    <f:if condition="{data.cta_label}"><parley:atom.mosaic name="wf" class="fcomp__mosaic" /></f:if>
+</parley:layout.section>
+</f:section>
+</html>

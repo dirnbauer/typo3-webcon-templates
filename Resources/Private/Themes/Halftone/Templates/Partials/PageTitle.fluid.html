@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Exactly one h1 per page (contract §11). The content owns it when an element prints one: a header
+    with header_layout 1 (the cover plate's lead story, a desk front's name, a core header), or a
+    hero "page" head (layout 14, always an h1 unless its header is hidden); a shortcut counts the
+    elements it shows. Otherwise the page title becomes Halftone's back-of-book page head.
+    Article templates print their own h1 (the page title on the article head) and skip this.
+</f:comment>
+<f:variable name="contentOwnsH1" value="0" />
+<f:for each="{content.main}" as="element">
+    <f:if condition="{f:render(section: 'Owns', arguments: {element: element})} == 1"><f:variable name="contentOwnsH1" value="1" /></f:if>
+    <f:if condition="{element.recordType} == 'shortcut'"><f:for each="{element.records}" as="shown"><f:if condition="{f:render(section: 'Owns', arguments: {element: shown})} == 1"><f:variable name="contentOwnsH1" value="1" /></f:if></f:for></f:if>
+</f:for>
+<f:if condition="{contentOwnsH1} == 0">
+    <halftone:organism.pageHead id="page-title">
+        <f:fragment name="heading">{page -> f:render.text(field: 'title')}</f:fragment>
+    </halftone:organism.pageHead>
+</f:if>
+
+<f:section name="Owns"><f:if condition="{element.header} && {element.header_layout} != 100"><f:if condition="{element.header_layout} == 1 || ({element.recordType} == 'webcon_templates_hero' && {element.layout} == 14)">1</f:if></f:if></f:section>
+</html>

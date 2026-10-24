@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Parley's thank-you state, set by both definitions' Confirmation finisher option
+    templateRootPaths.20: the contact panel turns into the "Thank you so much!" note of upstream's
+    thank-you page; the waitlist line shows the same note in place of the field. The message is the
+    finisher's text (the visitor's first name filled in); nothing was sent or stored.
+</f:comment>
+<f:variable name="inline" value="{f:if(condition: '{form.renderingOptions.parleyLayout} == \'inline\'', then: 1, else: 0)}" />
+<div class="{f:if(condition: inline, then: 'wl__done', else: 'cform__panel cform__done')}" id="{form.identifier}" tabindex="-1">
+    <p class="cform__thanks">{f:translate(key: 'form.thanks', domain: 'webcon_templates.themes.parley')}</p>
+    <p class="cform__message">{message -> f:sanitize.html() -> f:transform.html()}</p>
+    <a class="cform__again" href="{f:uri.page()}#{form.identifier}">{f:translate(key: '{f:if(condition: inline, then: \'form.againInline\', else: \'form.again\')}', domain: 'webcon_templates.themes.parley')}</a>
+</div>
+</html>

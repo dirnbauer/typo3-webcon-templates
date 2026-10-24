@@ -18,6 +18,7 @@
         <ul>
             <f:if condition="{data.webcon_items}"><li><f:translate key="LLL:EXT:webcon_templates/ContentBlocks/ContentElements/cta/language/labels.xlf:webcon_items.label"/>: {data.webcon_items -> f:count()}</li></f:if>
             <f:if condition="{data.image}"><li><f:translate key="LLL:EXT:webcon_templates/ContentBlocks/ContentElements/cta/language/labels.xlf:image.label"/>: {data.image -> f:count()}</li></f:if>
+            <f:if condition="{data.images}"><li><f:translate key="LLL:EXT:webcon_templates/ContentBlocks/ContentElements/cta/language/labels.xlf:images.label"/>: {data.images -> f:count()}</li></f:if>
             <f:if condition="{data.records}"><li><f:translate key="LLL:EXT:webcon_templates/ContentBlocks/ContentElements/cta/language/labels.xlf:records.label"/>: {data.records -> f:count()}</li></f:if>
         </ul>
     </div>

@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness markup of an EXT:form form (site setting form.templates.templateRootPath, key 20
+    over core). The definition's renderingOptions.formLayout picks upstream's shape:
+    card (contact): the serif title (the form's label), the required-fields note and the two-column
+       .form-grid with the actions row (.form-actions: dark button + renderingOptions.formNote);
+    subscribe (newsletter): upstream's one-row pill (.subscribe: field + dark button).
+    Extbase's hidden state fields come in a div that the theme CSS hides in both grids.
+</f:comment>
+<formvh:renderRenderable renderable="{form}">
+    <f:if condition="{form.renderingOptions.formLayout} == 'subscribe'">
+        <f:then>
+            <formvh:form object="{form}" action="{form.renderingOptions.controllerAction}" method="{form.renderingOptions.httpMethod}" id="{form.identifier}" section="{form.identifier}" enctype="{form.renderingOptions.httpEnctype}" addQueryString="{form.renderingOptions.addQueryString}" argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}" additionalParams="{form.renderingOptions.additionalParams}" additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}" class="subscribe">
+                <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage}" />
+                <f:render partial="Form/Navigation" arguments="{form: form}" />
+            </formvh:form>
+        </f:then>
+        <f:else>
+            <h2 class="form-card__title" id="{form.identifier}-title">{formvh:translateElementProperty(element: form, property: 'label')}</h2>
+            <p class="form-card__intro">{f:translate(key: 'contact.formIntro', domain: 'webcon_templates.themes.yoga_fitness')}</p>
+            <formvh:form object="{form}" action="{form.renderingOptions.controllerAction}" method="{form.renderingOptions.httpMethod}" id="{form.identifier}" section="{form.identifier}" enctype="{form.renderingOptions.httpEnctype}" addQueryString="{form.renderingOptions.addQueryString}" argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}" additionalParams="{form.renderingOptions.additionalParams}" additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}" class="form-grid" aria-labelledby="{form.identifier}-title">
+                <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage}" />
+                <f:render partial="Form/Navigation" arguments="{form: form}" />
+            </formvh:form>
+        </f:else>
+    </f:if>
+</formvh:renderRenderable>
+</html>

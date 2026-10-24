@@ -1,0 +1,33 @@
+# Brand defaults of the fictional studio (contract §2: fictional name, an @example.com e-mail,
+# invented street, no phone — from the upstream template). Editors may change them in the
+# site settings; content text lives in the database.
+webconTemplates:
+  theme:
+    name: Ocra
+    slug: ocra
+  # boot.js modules (Documentation/Developer/JavaScript.md): the phone menu dialog, "Order this"
+  # preselection (#piece=…), reveal on scroll, and Ocra's two theme modules: Ocra/motion (the
+  # slices turn and the hero photo drifts with the scroll, the floating Order pill) and Ocra/form
+  # (stepper buttons, character counter, no past dates).
+  jsModules: 'menu topic reveal Ocra/motion Ocra/form'
+  brand:
+    name: Ocra
+    tagline: 'Made by hand on the coast'
+    description: 'A small ceramics studio: a shop, Saturday classes at the wheel and commissions, all by message.'
+    email: hello@example.com
+    address: 'Via dei Vasai 12'
+    hours: "Shop: Thursday to Saturday, 10:00–18:00\nClasses: Saturdays, 10:00 and 15:00"
+  navigation:
+    # Spare uids of the Ocra block (Resources/Private/Data/Sites/ocra.json): 7063 Shop (the page
+    # with the order form: the header's Order button and the floating pill), 7064 Workshops,
+    # 7065 Commissions, 7066 Visit, 7067 Image credits (the footer's "About this site" row,
+    # setup.typoscript), 7068 Journal, 7069 Questions. Shelves, classes, gift cards and articles
+    # sit below Shop, Workshops and Journal with ordinary uids.
+    ctaPage: 7063
+    footerPages: '7063,7064,7065,7066,7068,7069'
+form:
+  templates:
+    templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/'
+    partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Partials/'
+  translation:
+    translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf'

@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>Images in Quell's photo boxes, captions in the corner as upstream.</f:comment>
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{record.image}"><div class="essay-figs"><f:for each="{record.image}" as="file"><quell:atom.photo image="{file}" reveal="{true}" maxWidth="1600" sizes="(min-width: 861px) 32vw, 92vw" /></f:for></div></f:if>
+</f:section>
+</html>

@@ -1,0 +1,34 @@
+<html xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Title band of Quell's inner pages, built from the one-pager's own parts: the work head (a
+    hairline, the giant 7rem title on the left, a bracketed label and the short text on the right),
+    a row of ruled facts like the practice meta, an optional wide photo with its caption and an
+    optional large ruled link (upstream's .send). Slots: eyebrow, heading (inline-editable text),
+    lead, facts, action. The hero archetype's "page" variant and the page templates (page title
+    fallback) both use it.
+</f:comment>
+<f:argument name="id" type="string" />
+<f:argument name="sectionId" type="string" optional="{true}" default="" />
+<f:argument name="tone" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="1" />
+<f:argument name="image" type="object" optional="{true}" />
+<f:variable name="eyebrowContent"><f:slot name="eyebrow" /></f:variable>
+<f:variable name="headingContent"><f:slot name="heading" /></f:variable>
+<f:variable name="leadContent"><f:slot name="lead" /></f:variable>
+<f:variable name="factsContent"><f:slot name="facts" /></f:variable>
+<f:variable name="actionContent"><f:slot name="action" /></f:variable>
+<quell:layout.section class="pg{f:if(condition: image, then: ' pg--media')}" tone="{tone}" id="{sectionId}" labelledby="{f:if(condition: '{level} == 100', then: '', else: id)}">
+    <div class="work-head pg-head">
+        <quell:atom.heading level="{level}" id="{id}" class="pg-h" reveal="{true}" words="{true}">{headingContent -> f:format.raw()}</quell:atom.heading>
+        <f:if condition="{eyebrowContent -> f:format.trim()} || {leadContent -> f:format.trim()}">
+            <div class="pg-side">
+                <f:if condition="{eyebrowContent -> f:format.trim()}"><p class="label">{eyebrowContent -> f:format.raw()}</p></f:if>
+                <f:if condition="{leadContent -> f:format.trim()}"><p class="small" data-tpl-reveal data-tpl-lines>{leadContent -> f:format.raw()}</p></f:if>
+            </div>
+        </f:if>
+    </div>
+    <f:if condition="{factsContent -> f:format.trim()}">{factsContent -> f:format.raw()}</f:if>
+    <f:if condition="{image}"><quell:atom.photo image="{image}" class="ph pg-media" reveal="{true}" priority="{true}" maxWidth="2400" sizes="100vw" /></f:if>
+    <f:if condition="{actionContent -> f:format.trim()}">{actionContent -> f:format.raw()}</f:if>
+</quell:layout.section>
+</html>

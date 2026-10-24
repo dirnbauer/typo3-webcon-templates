@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The thank-you state of Quiet Pages' forms (set by each definition's Confirmation finisher option
+    templateRootPaths.20): in the subscribe box the status line under the heading (upstream's
+    form status), in the contact card a short note with a way back to the empty form. The message
+    is the finisher's plain text with the visitor's name filled in, printed escaped (the definitions
+    carry no markup, so a name such as "<b>Reader</b>" stays text); nothing was sent or stored.
+</f:comment>
+<f:if condition="{form.renderingOptions.qpLayout} == 'subscribe'">
+    <f:then>
+        <div class="qp-thanks qp-thanks--inline" id="{form.identifier}" role="status" tabindex="-1">
+            <p class="serif text-2xl text-ink">{f:translate(key: 'form.thanks', domain: 'webcon_templates.themes.quiet_pages')}</p>
+            <p class="mx-auto mt-2 max-w-md text-body">{message}</p>
+        </div>
+    </f:then>
+    <f:else>
+        <div class="qp-thanks rounded-panel border border-line bg-surface p-6 sm:p-10" id="{form.identifier}" role="status" tabindex="-1">
+            <p class="serif text-3xl text-ink">{f:translate(key: 'form.thanks', domain: 'webcon_templates.themes.quiet_pages')}</p>
+            <p class="mt-4 leading-relaxed text-body">{message}</p>
+            <a class="text-link mt-6 inline-block text-sm" href="{f:uri.page()}#{form.identifier}">{f:translate(key: 'form.again', domain: 'webcon_templates.themes.quiet_pages')}</a>
+        </div>
+    </f:else>
+</f:if>
+</html>

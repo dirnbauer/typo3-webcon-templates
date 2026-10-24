@@ -1,0 +1,18 @@
+<html xmlns:parley="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Parley/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A record's marker headline (contract §4: editors type *accent* and | line breaks) the way
+    Parley writes headings: the accent is a plain <em> (grey italic in upstream's CSS), lines
+    break with <br>. field picks the column (header, left_title …); level is the record's
+    header_layout (100 = hidden, nothing rendered). In the Visual Editor the raw field stays
+    editable (f:editMode). soft: the first line is the grey "soft" display line (contact page).
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="id" type="string" optional="{true}" default="" />
+<f:argument name="field" type="string" optional="{true}" default="header" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:variable name="text" value="{record.{field}}" />
+<f:if condition="{text}">
+<parley:atom.heading level="{level}" id="{id}" class="{class}"><f:editMode><f:then>{record -> f:render.text(field: field)}</f:then><f:else>{text -> tpl:format.accent(class: '') -> tpl:format.lines()}</f:else></f:editMode></parley:atom.heading>
+</f:if>
+</html>

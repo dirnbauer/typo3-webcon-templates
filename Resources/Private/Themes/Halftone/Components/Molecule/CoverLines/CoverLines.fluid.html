@@ -1,0 +1,41 @@
+<html xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" xmlns:ht="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The signature (upstream CoverLines.astro): a column of teasers set on a plate, one label box,
+    headline and deck each, divided by a rule and a + glyph. entries are page records (title,
+    subtitle = kicker, abstract = deck), or menu items carrying them (menu, a posts element's
+    {directory}); exclude leaves one page out (the lead story the plate already carries), then skip
+    and limit pick a stretch of the rest; a kicker equal to omitKicker (the desk heading above) is
+    left out. level is one rank under the PlateHead the column follows.
+</f:comment>
+<f:argument name="entries" type="iterable" />
+<f:argument name="omitKicker" type="string" optional="{true}" default="" />
+<f:argument name="level" type="int" optional="{true}" default="2" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="menu" type="bool" optional="{true}" default="{false}" />
+<f:argument name="skip" type="int" optional="{true}" default="0" />
+<f:argument name="limit" type="int" optional="{true}" default="0" />
+<f:argument name="exclude" type="int" optional="{true}" default="0" />
+<f:variable name="end" value="{f:if(condition: limit, then: '{skip + limit}', else: 999)}" />
+<f:variable name="available" value="0" />
+<f:for each="{entries}" as="entry">
+    <f:if condition="{menu}"><f:then><f:variable name="record" value="{entry.record}" /></f:then><f:else><f:variable name="record" value="{entry}" /></f:else></f:if>
+    <f:if condition="{record.uid} != {exclude}"><f:variable name="available" value="{available + 1}" /></f:if>
+</f:for>
+<f:if condition="{available} > {skip}">
+    <ol class="cover-lines{f:if(condition: class, then: ' {class}')}" data-divider="plus">
+        <f:variable name="n" value="0" />
+        <f:for each="{entries}" as="entry">
+            <f:if condition="{menu}"><f:then><f:variable name="record" value="{entry.record}" /></f:then><f:else><f:variable name="record" value="{entry}" /></f:else></f:if>
+            <f:if condition="{record.uid} != {exclude}"><f:variable name="n" value="{n + 1}" /><f:if condition="{n} > {skip} && {n} <= {end}">
+            <f:variable name="kicker" value="{f:if(condition: record.subtitle, then: record.subtitle, else: '{ht:pageTitle(uid: record.pid)}')}" />
+            <f:variable name="showKicker" value="{f:if(condition: '{kicker} != {omitKicker}', then: 1, else: 0)}" />
+            <li class="py-5 first:pt-0 last:pb-0">
+                <f:if condition="{showKicker}"><span class="kicker">{kicker}</span></f:if>
+                <halftone:atom.heading level="{level}" class="font-ui mb-2 text-[clamp(1.35rem,3.2vw,2.1rem)] leading-[0.98] font-extrabold tracking-[-0.02em] uppercase{f:if(condition: showKicker, then: ' mt-3')}"><a class="no-underline hover:text-[var(--primary-on-plate)]" href="{f:uri.page(pageUid: record.uid)}">{record.title}</a></halftone:atom.heading>
+                <f:if condition="{record.abstract}"><p class="font-ui text-[0.8125rem] leading-relaxed text-[var(--on-plate-muted)]">{record.abstract}</p></f:if>
+            </li>
+            </f:if></f:if>
+        </f:for>
+    </ol>
+</f:if>
+</html>

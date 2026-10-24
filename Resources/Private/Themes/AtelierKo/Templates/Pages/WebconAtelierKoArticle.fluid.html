@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Backend layout WebconAtelierKoArticle: a journal note. The breadcrumb, then the head from the
+    page properties (Organism/ArticleHead: title = the page's h1, subtitle, author, date, cover,
+    abstract), so an editor writes a note as a page and the journal shows the same title, cover and
+    abstract. PAGEVIEW has no "data" variable: the page record is the breadcrumb's entry with this
+    uid (the base set gives every rootline entry its record), the journal the entry before it. The
+    text elements set as a reading column (.ak-article: heading left, text right); the related notes
+    and the closing band follow at full width.
+</f:comment>
+<f:layout name="AtelierKo" />
+<f:section name="Main">
+    <f:variable name="current" value="" />
+    <f:variable name="parent" value="" />
+    <f:variable name="previous" value="" />
+    <f:for each="{breadcrumb}" as="crumb"><f:if condition="{crumb.data.uid} == {page.id}"><f:variable name="current" value="{crumb}" /><f:variable name="parent" value="{previous}" /></f:if><f:variable name="previous" value="{crumb}" /></f:for>
+    <div class="shell ak-crumbs"><atelierko:molecule.breadcrumb items="{breadcrumb}" label="{f:translate(key: 'breadcrumb.label', domain: 'webcon_templates.themes.atelier_ko')}" /></div>
+    <atelierko:organism.articleHead record="{current.record}" parentTitle="{parent.title}">
+        <f:fragment name="title">{page -> f:render.text(field: 'title')}</f:fragment>
+    </atelierko:organism.articleHead>
+    <div class="ak-article">
+        <f:render.contentArea contentArea="{content.main}" />
+    </div>
+</f:section>
+</html>

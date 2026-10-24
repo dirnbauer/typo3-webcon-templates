@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    One member story as upstream's .story: the photo, the quote, name and role, and in the same
+    row the arrows with the counter (01 /03). Every story is in the HTML; the theme module
+    YogaFitness/stories shows one at a time (upstream swapped the text in from a JSON attribute)
+    and reveals the arrows; without JavaScript the stories stand one below the other. index and
+    total are 1-based; label is the story's accessible name ("Story 1 of 3: Priya Nair").
+</f:comment>
+<f:argument name="item" type="object" />
+<f:argument name="index" type="int" />
+<f:argument name="total" type="int" />
+<f:argument name="label" type="string" />
+<f:argument name="slide" type="string" />
+<f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
+<div class="story" role="group" aria-roledescription="{slide}" aria-label="{label}" data-tpl-story>
+    <div class="story__media">
+        <f:for each="{item.image}" as="image" iteration="i"><f:if condition="{i.isFirst}"><yogafitness:atom.picture image="{image}" maxWidth="640" sizes="(min-width: 720px) 300px, 320px" /></f:if></f:for>
+    </div>
+    <div>
+        <blockquote class="story__quote"><p>{item -> f:render.text(field: 'text')}</p></blockquote>
+        <div class="story__foot">
+            <div>
+                <p class="story__name">{item -> f:render.text(field: 'title')}</p>
+                <f:if condition="{item.accent}"><p class="story__role">{item -> f:render.text(field: 'accent')}</p></f:if>
+            </div>
+            <f:if condition="{total} > 1">
+                <div class="slider-nav">
+                    <button class="prev" type="button" aria-label="{f:translate(key: 'stories.previous', domain: domain)}" data-tpl-story-step="-1"><yogafitness:atom.icon name="arrow-left" /></button>
+                    <span class="slider-count" aria-hidden="true"><span>{f:if(condition: '{index} < 10', then: '0')}{index}</span><small>/{f:if(condition: '{total} < 10', then: '0')}{total}</small></span>
+                    <button class="next" type="button" aria-label="{f:translate(key: 'stories.next', domain: domain)}" data-tpl-story-step="1"><yogafitness:atom.icon name="arrow-right" /></button>
+                </div>
+            </f:if>
+        </div>
+    </div>
+</div>
+</html>

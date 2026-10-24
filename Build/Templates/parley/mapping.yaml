@@ -1,0 +1,1168 @@
+# Parley — mapping for `ddev typo3 webcon-templates:import parley`.
+# Schema: Documentation/Developer/Importer.md. Source: snapshot/pages/** (agnilem/parley-astro
+# @50a9056, MIT). Parley is a multi-page SaaS template: home, workflows (+ three workflow pages),
+# pricing, contact, blog (+ ten posts), waitlist (+ its thank-you note), terms and the 404 page. Every
+# upstream section is mapped onto the shared archetypes of Build/Data/archetypes.json; the
+# upstream text is kept, real third-party brand names are rewritten (text.replace below, contract
+# §2: no real brand names anywhere) and the identity scrub (text.deny) fails the import if one
+# is left. Repeated sections (the sunset call to action, the client logos) are seeded once and
+# shown on other pages through core shortcut elements, so editors change them in one place.
+# Literal collections (pricing plans, comparison table, how-it-works frames, FAQs of the inner
+# pages) are where the upstream markup does not carry the data an editor needs (the annual
+# prices, the static frames of the Lottie animations) or where an inner page goes deeper than
+# home (Odera lesson: inner pages add content, they do not repeat it).
+schema: 1
+template: parley
+route: /
+rootUid: 7050
+locale: en-US
+websiteTitle: Parley
+
+strip:
+  drop:
+    - 'a.skip-link'                     # the layout renders its own skip link
+    - '.loadmore'                       # "Load More": the blog lists every post server-side
+    - '.blog__more'
+    - '.formbtn__check'                 # JS-only form button states (EXT:form posts the form)
+    - '.formbtn__spinner'
+
+links:
+  anchors:
+    '#pricing': '{{page:home}}#pricing'
+    '#main': '{{page:home}}'
+  routes:
+    '/404': '{{page:404}}'
+
+text:
+  curlyQuotes: true
+  # Real third-party products named in the upstream copy (contract §2: fictional business, no
+  # real brand names). The sentences keep their shape; the tools become generic categories.
+  replace:
+    - {from: 'Slack, Notion, HubSpot, GitHub — all in one place.', to: 'Your chat, docs, CRM and code — all in one place.'}
+    - {from: 'Slack, Linear, Notion, GitHub and 60+ more.', to: 'Team chat, issue trackers, docs, code hosting and 60+ more.'}
+    - {from: 'How is Parley different from ChatGPT and Copilot?', to: 'How is Parley different from a chat assistant?'}
+    - {from: 'While tools like ChatGPT generate text responses', to: 'While chat assistants generate text responses'}
+    - {from: 'Connect one tool (HubSpot, Slack, or Zendesk to start)', to: 'Connect one tool (your CRM, team chat or help desk to start)'}
+    - {from: 'written back to HubSpot in your CRM’s voice', to: 'written back to your CRM in its own voice'}
+    - {from: 'to the right AE in Slack within 90 seconds', to: 'to the right AE in your team chat within 90 seconds'}
+    - {from: 'Hot leads in Slack, ready to act.', to: 'Hot leads in team chat, ready to act.'}
+    - {from: 'all inside Slack.', to: 'all inside your team chat.'}
+    - {from: '(e.g. CRMs, helpdesks, Slack, data providers)', to: '(e.g. CRMs, helpdesks, team chat, data providers)'}
+    # Upstream typos in the review quotes (a stray closing quote, a missing full stop).
+    - {from: 'than anything our team was writing manually."', to: 'than anything our team was writing manually.'}
+    - {from: 'saves me hours every week.”', to: 'saves me hours every week.'}
+    - {from: 'meetings without the usual chaos', to: 'meetings without the usual chaos.'}
+    - {from: 'Promt on the black background', to: 'Routing rules written as a prompt on a dark background'}
+  deny: ['HubSpot', 'Hub Spot', 'Slack', 'Notion', 'Zendesk', 'ChatGPT', 'Copilot', 'Gmail', 'Google', 'Zapier', 'Trello', 'OneNote', 'Clearbit', 'Astro ', 'Framer', 'startfrom']
+
+layout:
+  header: 'body > header.nav-bar'
+  footer: 'main > footer.footer'
+
+css:
+  mode: plain
+  routes: ['/']
+  # Upstream's scripts set state classes; the TYPO3 build switches the same rules with the shared
+  # runtime (radios + :has() for tabs and the billing switch, Parley/nav for the header) and
+  # overrides.css. The "not near yet" rule only delayed two painted backgrounds for upstream's
+  # lazy loader; without it the backgrounds load like any other CSS image.
+  replace:
+    - {from: '@media (scripting:enabled){.hiw__panel:not(.is-near),.plans:not(.is-near) .plan:before{background-image:none}}', to: ''}
+    - {from: '.delegation .feature.is-active .feature__desc{display:block}', to: '.delegation .feature:has(.feature__radio:checked) .feature__desc{display:block}'}
+    - {from: '.delegation .feature:not(.is-active) .feature__label', to: '.delegation .feature:not(:has(.feature__radio:checked)) .feature__label'}
+    - {from: '.delegation .feature:not(.is-active) .feature__chevron', to: '.delegation .feature:not(:has(.feature__radio:checked)) .feature__chevron'}
+    - {from: '.delegation .mock:not(.is-active){display:none}', to: '.delegation .mock.is-off{display:none}'}
+    - {from: '.mock.is-active{', to: '.mock.is-on{'}
+    - {from: '.toggle__btn.is-active{', to: '.toggle__btn:has(:checked){'}
+    - {from: '.hiw__pill.is-active{', to: '.hiw__pill:has(:checked){'}
+    - {from: '.hiw__lottie.is-active{', to: '.hiw__lottie.is-on{'}
+    - {from: '.feature__btn[aria-selected=true] .feature__chevron', to: '.feature:has(.feature__radio:checked) .feature__chevron'}
+    - {from: '.feature__btn[aria-selected=true] .feature__label', to: '.feature:has(.feature__radio:checked) .feature__label'}
+    - {from: '.feature__btn[aria-selected=true] .feature__desc', to: '.feature:has(.feature__radio:checked) .feature__desc'}
+    - {from: '.is-picking .ctable__pick svg', to: '.ctable__picker[open] .ctable__pick svg'}
+    - {from: '.is-picking .ctable__menu', to: '.ctable__picker[open] .ctable__menu'}
+    - {from: '.ctable__option.is-active', to: '.ctable__option:has(:checked)'}
+    - {from: '.nav-bar.is-over-hero', to: '.nav-bar.tpl-over-hero'}
+    - {from: '.nav-bar.is-hidden', to: '.nav-bar.tpl-hidden'}
+
+# Theme chrome → Resources/Private/Language/Themes/parley.xlf (domain webcon_templates.themes.parley).
+labels:
+  skip.link: 'a.skip-link'
+  header.home: {select: 'header .nav__brand', attr: aria-label}
+  header.navigation: {select: 'header nav.nav', attr: aria-label}
+  header.dropdown: {source: '{title} links', note: 'aria-label of a dropdown group; title = the menu entry.'}
+  header.cta: 'header .nav__cta .fbtn__label > span:first-child'
+  menu.open: {select: 'header .nav__toggle', attr: aria-label}
+  menu.close: {source: 'Close menu'}
+  menu.jump: {source: 'All pages', note: 'Phones without JavaScript: the burger is a link to the page list in the footer.'}
+  footer.social: 'footer .footer__social-label'
+  footer.navigation: {select: 'footer nav.footer__cols', attr: aria-label}
+  footer.workflows: 'footer .footer__col:nth-child(1) .footer__col-title'
+  footer.company: 'footer .footer__col:nth-child(2) .footer__col-title'
+  footer.legal: 'footer .footer__col:nth-child(3) .footer__col-title'
+  footer.copyright: {source: '© {year} {siteName}. All rights reserved.', note: 'ICU: year and siteName are named arguments.'}
+  footer.disclaimer: {source: 'A fictional product: names, numbers and reviews are examples.'}
+  social.x: {source: 'X'}
+  social.linkedin: {source: 'LinkedIn'}
+  logos.ticker: {source: 'Client logos, moving', note: 'Not read out: the moving copy repeats the static list.'}
+  testimonials.track: {source: 'Reviews, moving across', note: 'aria-label of the review row (a region).'}
+  delegation.tabs: {select: '#delegation ol.features', attr: aria-label}
+  hiw.tabs: {source: 'How it works, step by step'}
+  integrations.list: {source: 'Integrations'}
+  pause.logos: {source: 'Pause the client logos', note: 'Pause switch (checkbox) of the moving logo row on narrow screens (WCAG 2.2.2).'}
+  pause.reviews: {source: 'Pause the reviews', note: 'Pause switch (checkbox) of the moving review row.'}
+  pause.integrations: {source: 'Pause the integrations', note: 'Pause switch (checkbox) of the two moving rows of tools.'}
+  pricing.billing: {select: '.pricing__billing .toggle', attr: aria-label}
+  pricing.monthly: {source: 'Monthly'}
+  pricing.annual: {source: 'Annual'}
+  compare.feature: {select: '.ctable thead .visually-hidden', route: /pricing/}
+  compare.included: {select: '.ctable .ctable__mark--yes', attr: aria-label, route: /pricing/}
+  compare.excluded: {select: '.ctable .ctable__mark--no', attr: aria-label, route: /pricing/}
+  compare.plan: {source: 'Plan to compare'}
+  workflow.by: {source: 'Created by', note: 'Before the Parley wordmark chip and the author (note field) of a workflow page.'}
+  workflow.view: {source: 'View workflow'}
+  article.back: {select: '.article__back', route: /blog/parley-2.0-meet-the-new-agent-builder/}
+  article.posted: {source: 'Posted {date}', note: 'ICU: date is a formatted date string.'}
+  waitlist.terms: {select: '.wl__footer a', route: /waitlist/}
+  waitlist.byline: {source: 'For teams who delegate the busywork'}
+  error.code: {select: '.nf__code', route: /404}
+  error.home: {select: '.nf .fbtn__label > span:first-child', route: /404}
+  form.send: {select: '.cform__submit .fbtn__label > span:first-child', route: /contact/}
+  form.join: {select: '.wl__submit', route: /waitlist/}
+  form.thanks: {select: 'h1.wl__title', route: /thank-you/}
+  form.thanksLead: {select: '.wl__lede', route: /thank-you/}
+  form.again: {source: 'Send another message'}
+  form.againInline: {source: 'Add another address', note: 'Waitlist confirmation: back to the empty e-mail field.'}
+  form.demo: {source: 'This is a demo site: the form checks what you type, but nothing is sent or stored.'}
+  # Backend wording (theme set page.tsconfig and backend layouts), in Parley's own words.
+  wizard.group: {source: 'Parley'}
+  ctype.hero: {source: 'Opening and page titles'}
+  ctype.logos: {source: 'Logos and integrations'}
+  ctype.cards: {source: 'Feature and workflow cards'}
+  ctype.tabs: {source: 'Tabs with screens'}
+  ctype.testimonials: {source: 'What people say'}
+  ctype.pricing: {source: 'Pricing and comparison'}
+  ctype.faq: {source: 'Questions answered'}
+  ctype.cta: {source: 'Call to action and sign-up'}
+  ctype.split: {source: 'Text with image or before and after'}
+  ctype.statement: {source: 'Proof quote with a figure'}
+  ctype.contact: {source: 'Contact methods and form'}
+  ctype.posts: {source: 'Blog posts'}
+  ctype.itemlist: {source: 'Numbered sections'}
+  ctype.team: {source: 'Authors and people'}
+  variant.hero.14: {source: 'Page title: headline, lede and stats'}
+  variant.hero.15: {source: 'Painted opening: headline over the artwork'}
+  variant.hero.150: {source: 'Centred page title with button and screen'}
+  variant.logos.10: {source: 'Client strip'}
+  variant.logos.11: {source: 'Integrations, two moving rows'}
+  variant.cards.13: {source: 'Why Parley: numbered cards that open'}
+  variant.cards.15: {source: 'Workflow tiles'}
+  variant.cards.152: {source: 'Product features: one wide, three small'}
+  variant.tabs.10: {source: 'Delegation: list beside a screen'}
+  variant.tabs.151: {source: 'How it works: pills over a painted panel'}
+  variant.testimonials.12: {source: 'Moving review cards'}
+  variant.pricing.12: {source: 'Plans with monthly and annual prices'}
+  variant.pricing.153: {source: 'Comparison table'}
+  variant.faq.10: {source: 'Questions beside the heading'}
+  variant.cta.10: {source: 'Centred band (error page)'}
+  variant.cta.11: {source: 'Sunset band over the artwork'}
+  variant.cta.12: {source: 'Sign-up beside a screen (waitlist)'}
+  variant.split.10: {source: 'Text beside an image'}
+  variant.split.15: {source: 'Before and after'}
+  variant.statement.154: {source: 'Quote with a key figure'}
+  variant.contact.15: {source: 'Contact methods with the form'}
+  variant.posts.15: {source: 'Featured post, list and grid'}
+  variant.posts.16: {source: 'Related posts'}
+  variant.itemlist.14: {source: 'Numbered sections (terms)'}
+  tone.default: {source: 'Paper'}
+  tone.tone-muted: {source: 'Sand'}
+  backendLayout.home: {source: 'Parley: home'}
+  backendLayout.page: {source: 'Parley: page'}
+  backendLayout.article: {source: 'Parley: blog post'}
+  backendLayout.bare: {source: 'Parley: sign-up, no header (waitlist)'}
+  backendLayout.error: {source: 'Parley: error page'}
+  backendLayout.main: {source: 'Main content'}
+  backendLayout.related: {source: 'Related posts'}
+
+sections:
+  # ---------------------------------------------------------------------------- home
+  hero:
+    select: 'section#hero'
+    archetype: hero
+    variant: painted
+    header_layout: 1
+    fields:
+      header: {select: 'h1.hero__headline', accent: true}
+      lead: '.hero__lede'
+      cta_label: '.hero__content a.fbtn .fbtn__label > span:first-child'
+      cta_link: {select: '.hero__content a.fbtn', attr: href}
+    files:
+      image: 'img.hero__img'
+
+  logos:
+    select: 'main section.logos'
+    archetype: logos
+    variant: strip
+    header_layout: 100
+    # The moving copy (phones) is drawn by the skin from the same items; each logo ships as
+    # one SVG (mark + wordmark, assets.yaml) instead of four state files.
+    drop: ['.logos__ticker', '.logo__part--mark', 'img.logo__d']
+    fields:
+      eyebrow: '.logos__label'
+    items:
+      select: '.logos__list > li.logo'
+      fields:
+        title: {select: ':scope', attr: class, map: {logo--cloudplex: Cloudplex, logo--tytotone: Tytotone, logo--bloopglow: Bloopglow, logo--zingzap: Zingzap, logo--junotwig: Junotwig}}
+      files:
+        image: 'img.logo__h'
+
+  why:
+    select: 'section#why'
+    archetype: cards
+    variant: feature
+    header_layout: 2
+    drop: ['.wcard__mosaic']           # the pixel mosaics are drawn by the skin (Atom/Mosaic)
+    fields:
+      eyebrow: '.why__heading .badge'
+      header: {select: '.why__heading h2', lines: true, accent: true}
+      lead: '.why__lede'
+    items:
+      select: '.why-cards > article.wcard'
+      fields:
+        kicker: '.wcard__number'
+        title: 'h3.wcard__title'
+        text: '.wcard__desc'
+        featured: {select: ':scope', attr: class, map: {is-active: '1'}, optional: true}
+      files:
+        # The screens illustrate the card text (upstream marks three of four decorative): all alt "".
+        image: {select: '.wcard__img img', alt: ''}
+
+  delegation:
+    select: 'section#delegation'
+    archetype: tabs
+    variant: tabs
+    header_layout: 2
+    drop: ['img.feature__chevron']     # the orange pixel chevron is drawn inline (Atom/Icon "pixel")
+    fields:
+      eyebrow: '.delegation__heading .badge'
+      header: {value: 'Tell Parley once.|*It handles the rest.*'}
+      lead: '.delegation__lede'
+    items:
+      # The panels hold the screens; the tab labels sit in the list beside them (parallel).
+      select: '.stage > .mock'
+      fields:
+        title: {select: '.feature__label', parallel: true}
+        text: {select: '.feature__desc', parallel: true}
+      files:
+        # Each screen is its tab panel's only content, so it keeps its description (assets.yaml alt).
+        image: 'img.mock__img'
+
+  testimonials:
+    select: 'section#testimonials'
+    archetype: testimonials
+    variant: marquee
+    header_layout: 2
+    fields:
+      eyebrow: '.testimonials__header .badge'
+      # A no-break space keeps "it" from standing alone on phones (balance stops at the <br>).
+      header: {select: '.testimonials__header h2', lines: true, accent: true, replace: [{from: 'around it', to: "around\u00A0it"}]}
+      lead: '.testimonials__lede'
+    items:
+      select: 'li.tcard'
+      fields:
+        text: '.tcard__quote'
+        title: 'h5.tcard__name'
+        accent: '.tcard__role'
+      files:
+        image: 'img.tcard__avatar'
+
+  pricing:
+    select: 'section#pricing'
+    archetype: pricing
+    variant: toggle
+    header_layout: 2
+    fields:
+      eyebrow: '.pricing__heading .badge'
+      header: {select: '.pricing__heading h2', accent: true}
+      lead: '.pricing__lede'
+      period_label: {value: 'Monthly|Annual'}
+      note: '.toggle__off'
+    # The plans are literal (content refs below): upstream's markup has no annual prices.
+
+  hiw:
+    select: 'section#how-it-works'
+    archetype: tabs
+    variant: pills
+    header_layout: 2
+    fields:
+      eyebrow: '.hiw__header .badge'
+      # Upstream joins the two halves with a no-break space, not a line break.
+      header: {value: "From ask to done.\u00A0*Without the back-and-forth.*"}
+    # The three steps are literal (content refs below): their screens are the static end
+    # frames of upstream's Lottie animations (derived files, assets.yaml).
+
+  faq:
+    select: 'section#faq'
+    archetype: faq
+    variant: list
+    header_layout: 2
+    drop: ['.faq__mosaic']
+    fields:
+      eyebrow: '.faq__left .badge'
+      header: {select: '.faq__left h2', lines: true}
+      lead: '.faq__sub'
+      cta_label: '.faq__left a.fbtn .fbtn__label > span:first-child'
+      cta_link: {select: '.faq__left a.fbtn', attr: href}
+    items:
+      select: 'details.faq__item'
+      fields:
+        title: 'summary h5'
+        content: {select: '.faq__answer', html: true}
+
+  integrations:
+    select: 'section#integrations'
+    archetype: logos
+    variant: integrations
+    header_layout: 2
+    # Two moving rows, each drawn twice by the skin; the eight real brand icons are replaced by
+    # neutral glyphs (assets.yaml), named by what they connect.
+    drop: ['.int-marquee__row[data-dir="right"]', '.int-marquee__set[aria-hidden="true"]']
+    fields:
+      eyebrow: '.integrations__header .badge'
+      header: {value: 'Connect your workflow.|*Parley meets you there.*'}
+      lead: '.integrations__lede'
+    items:
+      select: '.int-marquee__set .int-tile'
+      fields:
+        title: {select: 'img', attr: alt, map: {OneNote: Notes, Notion: Docs, Trello: Boards, Linear: Issues, Loom: Video, Zapier: Automation, Google: Calendar, Slack: Chat}}
+      files:
+        image: 'img'
+
+  cta:
+    select: 'section#cta'
+    archetype: cta
+    variant: image-band
+    header_layout: 2
+    fields:
+      header: {value: 'Meet your AI partner.|*Built for real work*'}
+      lead: '.cta__lede'
+      cta_label: '.cta__content a.fbtn .fbtn__label > span:first-child'
+      cta_link: {select: '.cta__content a.fbtn', attr: href}
+    files:
+      image: 'img.cta__bg'
+
+  # ---------------------------------------------------------------------------- workflows
+  workflows-head:
+    route: /workflows/
+    select: 'header.phero'
+    archetype: hero
+    variant: page
+    header_layout: 1
+    fields:
+      eyebrow: '.badge'
+      header: {select: 'h1', lines: true, accent: true}
+      lead: '.phero__lede'
+    facts:
+      select: 'li.phero__stat'
+      fields:
+        value: 'strong'
+        label: 'span'
+
+  # The wide screen under a page title (upstream .wfhero / .wdshot): a core image element.
+  workflows-shot:
+    route: /workflows/
+    select: '.wfhero'
+    archetype: image
+    ctype: image
+    header_layout: 100
+    fields:
+      header: {value: 'Workflow screen'}
+    files:
+      image: 'img'
+
+  workflows-grid:
+    route: /workflows/
+    select: 'section.wfgrid'
+    archetype: cards
+    variant: tiles
+    header_layout: 2
+    fields:
+      header: {value: 'All workflows'}   # read by assistive technology only (the tiles have no visible heading)
+    items:
+      select: 'li.wfcard'
+      fields:
+        category: '.wfcard__tag'
+        title: 'h5.wfcard__title'
+        text: '.wfcard__desc'
+        link_label: 'a.wfcard__link'
+        link: {select: 'a.wfcard__link', attr: href}
+
+  byo:
+    route: /workflows/
+    select: 'section.byo'
+    archetype: split
+    variant: editorial
+    header_layout: 2
+    fields:
+      eyebrow: '.badge'
+      header: {value: 'Don’t see what you need? Describe it. *Parley drafts it.*'}
+      bodytext: {select: '.byo__lede', html: true}
+      cta_label: 'a.fbtn .fbtn__label > span:first-child'
+      cta_link: {select: 'a.fbtn', attr: href}
+    files:
+      image: '.byo__media img'
+
+  fcomp:
+    route: /workflows/
+    select: 'section.fcomp'
+    archetype: split
+    variant: before-after
+    header_layout: 2
+    drop: ['.fcomp__mosaic']
+    fields:
+      eyebrow: '.fcomp__heading .badge'
+      header: {value: 'Lead enrichment,|*before and after.*'}
+      subheader: '.fcomp__lede'
+      cta_label: '.fcomp__side a.fbtn .fbtn__label > span:first-child'
+      cta_link: {select: '.fcomp__side a.fbtn', attr: href}
+      left_title: {select: '.fcol--parley .fcol__title, .fcol--parley .fcol__sub', all: true, join: '|'}
+      right_title: {select: '.fcol--manual .fcol__title, .fcol--manual .fcol__sub', all: true, join: '|'}
+    facts:
+      select: '.fcol--parley .fcol__row'
+      fields:
+        label: 'dt'
+        value: 'dd h5'
+        detail: {select: '.fcol--manual .fcol__row dd h5', parallel: true}
+
+  # ---------------------------------------------------------------------------- workflow pages
+  wd1-head: &wdhead
+    route: /workflow-1/
+    select: 'header.wdhero'
+    archetype: hero
+    variant: centred
+    header_layout: 1
+    drop: ['.wdhero__chip']             # the Parley wordmark chip is theme chrome
+    fields:
+      eyebrow: ':scope > .badge'
+      header: 'h1.wdhero__title'
+      lead: '.wdhero__lede'
+      cta_label: '.wdhero__actions a.fbtn .fbtn__label > span:first-child'
+      cta_link: {select: '.wdhero__actions a.fbtn', attr: href}
+      note: {value: 'Parley Team'}
+  wd2-head: {<<: *wdhead, route: /workflow-2/}
+  wd3-head: {<<: *wdhead, route: /workflow-3/}
+
+  wd1-shot: &wdshot
+    route: /workflow-1/
+    select: '.wdshot'
+    archetype: image
+    ctype: image
+    header_layout: 100
+    fields:
+      header: {value: 'Workflow screen'}
+    files:
+      image: 'img'
+  wd2-shot: {<<: *wdshot, route: /workflow-2/}
+  wd3-shot: {<<: *wdshot, route: /workflow-3/}
+
+  wd1-product: &wdprod
+    route: /workflow-1/
+    select: 'section.wdprod'
+    archetype: cards
+    variant: feature-tiles
+    header_layout: 2
+    fields:
+      eyebrow: '.wdprod__heading .badge'
+      # lines mode walks the <em> line's text only, so the accent of the second line is restored here.
+      header:
+        select: '.wdprod__heading h2'
+        lines: true
+        replace:
+          - {from: '|nobody wants to do.', to: '|*nobody wants to do.*'}
+          - {from: '|matter the most.', to: '|*matter the most.*'}
+          - {from: '|that never empties.', to: '|*that never empties.*'}
+      lead: '.wdprod__lede'
+    items:
+      select: '.wdwide, .wdfeat__item'
+      fields:
+        title: 'h5'
+        text: '.wdwide__desc, .wdfeat__desc'
+      files:
+        image: {select: '.wdwide__media img', optional: true}
+  wd2-product: {<<: *wdprod, route: /workflow-2/}
+  wd3-product: {<<: *wdprod, route: /workflow-3/}
+
+  wd1-proof: &wdproof
+    route: /workflow-1/
+    select: 'section.wdproof'
+    archetype: statement
+    variant: proof
+    header_layout: 2
+    drop: ['.wdquote__brand img[src*="-mark-"]']   # the brand ships as one SVG (mark + wordmark)
+    fields:
+      eyebrow: ':scope > .badge'
+      header: 'h2'
+      lead: 'blockquote.wdquote__text'
+    files:
+      image: '.wdquote__brand img'
+    items:
+      select: 'figcaption.wdquote__author'
+      fields:
+        title: 'h5.wdquote__name'
+        text: '.wdquote__role'
+      files:
+        image: 'img'
+    facts:
+      select: '.wdquote__stat'
+      fields:
+        value: 'h3.wdquote__value'
+        label: 'p.wdquote__label'
+  wd2-proof: {<<: *wdproof, route: /workflow-2/}
+  wd3-proof: {<<: *wdproof, route: /workflow-3/}
+
+  # ---------------------------------------------------------------------------- pricing
+  comparison:
+    route: /pricing/
+    select: 'section.ctable'
+    archetype: pricing
+    variant: comparison
+    header_layout: 2
+    fields:
+      eyebrow: '.ctable__heading .badge'
+      header: '.ctable__heading h2'
+      lead: '.ctable__lede'
+    # Plans and rows are literal (content refs below): one plan per item, one row per feature
+    # (label = row, value = the plan's cell: text, "yes" or "no"; detail = the row's group).
+
+  # ---------------------------------------------------------------------------- contact
+  contact-head:
+    route: /contact/
+    select: 'header.phero'
+    archetype: hero
+    variant: centred
+    header_layout: 1
+    fields:
+      eyebrow: '.badge'
+      header: {value: '*Let’s talk —*|about the work|nobody wants to do'}
+      lead: '.phero__lede'
+
+  contact:
+    route: /contact/
+    select: 'section.contact'
+    archetype: contact
+    variant: methods
+    header_layout: 100
+    fields:
+      header: {value: 'Write to Parley'}
+      records: {value: '{{record:data/contact-form}}', raw: true}
+    facts:
+      select: 'li.cmethod'
+      fields:
+        label: 'h5.cmethod__title'
+        detail: '.cmethod__desc'
+        value: {select: 'a.cmethod__value', optional: true}
+        link: {select: 'a.cmethod__value', attr: href, optional: true}
+    files:
+      image: 'img.cform__bg'
+
+  # ---------------------------------------------------------------------------- blog
+  blog-head:
+    route: /blog/
+    select: 'header.blog__header'
+    archetype: hero
+    variant: page
+    header_layout: 1
+    fields:
+      eyebrow: '.badge'
+      header: 'h1'
+
+  # Article bodies (one text element each); headings become h2 (upstream jumps from h1 to
+  # h3/h4; its unstyled h3 keep their small UI-face look through .article__minor), the one post
+  # with an image and a table gets its own parts (pages below).
+  body-post-memory: &postbody
+    route: /blog/how-we-built-real-time-agent-memory/
+    select: '.article__body'
+    archetype: text
+    ctype: text
+    header_layout: 100
+    fields:
+      header: {value: 'Article text'}
+      bodytext: {select: ':scope', html: true, replace: [{from: '<h3>', to: '<h2 class="article__minor">'}, {from: '</h3>', to: '</h2>'}, {from: '<h4>', to: '<h2>'}, {from: '</h4>', to: '</h2>'}]}
+  body-post-routing: {<<: *postbody, route: /blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/}
+  body-post-shift: {<<: *postbody, route: /blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/}
+  body-post-requests: {<<: *postbody, route: /blog/managing-customer-requests-with-parley-agents/}
+  body-post-wrong: {<<: *postbody, route: /blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/}
+  body-post-escalation: {<<: *postbody, route: /blog/smarter-handoffs-enhancing-agent-to-human-escalation/}
+  body-post-onboarding: {<<: *postbody, route: /blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/}
+  body-post-smaller: {<<: *postbody, route: /blog/how-smaller-models-yield-better-results/}
+  body-post-parley2: {<<: *postbody, route: /blog/parley-2.0-meet-the-new-agent-builder/}
+  body-post-minimal-figure:
+    route: /blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/
+    select: '.article__body'
+    archetype: image
+    ctype: image
+    header_layout: 100
+    fields:
+      header: {value: 'Approval queue'}
+    files:
+      image: {select: ':scope > p > img', alt: 'A Ravenpath screen asking for approval before ten follow-up emails go out'}
+
+  # ---------------------------------------------------------------------------- waitlist, thanks
+  waitlist:
+    route: /waitlist/
+    select: '.wl__main'
+    archetype: cta
+    variant: newsletter
+    header_layout: 1
+    fields:
+      eyebrow: '.wl__launch'
+      header: 'h1.wl__title'
+      lead: '.wl__lede'
+      note: '.wl__count'
+      records: {value: '{{record:data/waitlist-form}}', raw: true}
+    files:
+      images: {select: '.wl__avatars img', all: true}
+
+  # Upstream's /thank-you page is not seeded: the waitlist form confirms in place with the same
+  # "Thank you so much!" note (labels form.thanks / form.thanksLead read it from that route), so a
+  # second page would only repeat it and stay unreachable.
+
+  # ---------------------------------------------------------------------------- terms, 404
+  terms:
+    route: /terms-conditions/
+    select: 'article.legal'
+    archetype: itemlist
+    variant: numbered
+    header_layout: 1
+    fields:
+      eyebrow: '.legal__updated'
+      header: 'h1.legal__title'
+      lead: '.legal__intro'
+    items:
+      select: 'section.legal__section'
+      fields:
+        kicker: '.legal__num'
+        title: 'h4.legal__h'
+        content:
+          select: '.legal__body'
+          html: true
+          replace:
+            - {from: '<h4>The plain-English version</h4>', to: ''}
+            - {from: '<h4>Eligibility &amp; account</h4>', to: ''}
+            - {from: '<h4>The Service &amp; acceptable use</h4>', to: ''}
+            - {from: '<h4>Your data &amp; content</h4>', to: ''}
+            - {from: '<h4>Third-party services &amp; integrations</h4>', to: ''}
+            - {from: '<h4>Intellectual property</h4>', to: ''}
+
+  not-found:
+    route: /404
+    select: 'section.nf'
+    archetype: cta
+    variant: band
+    header_layout: 1
+    fields:
+      eyebrow: '.nf__code'
+      header: 'h1.nf__title'
+      cta_label: '.fbtn__label > span:first-child'
+      cta_link: {select: 'a.fbtn', attr: href}
+    files:
+      image: {select: 'img.nf__mosaic', alt: ''}
+
+  # ---------------------------------------------------------------------------- data folder
+  # The blog authors, looked up by name on the post pages (Parley's setup.typoscript).
+  author-ethan: &author
+    route: /blog/parley-2.0-meet-the-new-agent-builder/
+    select: 'header.article__head'
+    archetype: team
+    header_layout: 100
+    fields:
+      header: {value: 'Author: Ethan Caldwell'}
+    items:
+      select: '.article__author'
+      fields:
+        title: '.article__name'
+        kicker: {value: 'Parley'}
+        accent: {select: '.article__role', replace: [{from: 'Parley • ', to: ''}]}
+      files:
+        image: 'img.article__avatar'
+  author-emily:
+    <<: *author
+    route: /blog/how-we-built-real-time-agent-memory/
+    fields:
+      header: {value: 'Author: Emily Osei'}
+  author-maya:
+    <<: *author
+    route: /blog/managing-customer-requests-with-parley-agents/
+    fields:
+      header: {value: 'Author: Maya Thornton'}
+
+pages:
+  - key: home
+    route: /
+    title: The AI agent that works with you
+    navTitle: Home
+    slug: /
+    backendLayout: WebconParleyHome
+    backendLayoutNextLevel: WebconParleyPage
+    description: 'Parley is the AI agent that works with you: it handles email, scheduling, research and multi-step workflows, so you can focus on the work only you can do.'
+    content:
+      - hero
+      - logos
+      - why
+      - delegation
+      - testimonials
+      - section: pricing
+        key: pricing
+        as:
+          collections:
+            webcon_items: &plans
+              - fields: {title: Solo, unit: $, value: '0', price: '0', period: 'Free forever', text: 'Perfect for individuals getting started with AI-powered productivity. No credit card required.', link_label: 'Get started free', link: '{{page:waitlist}}'}
+                collections:
+                  features:
+                    - {fields: {label: '1 connected workspace'}}
+                    - {fields: {label: 'Up to 5 integrations'}}
+                    - {fields: {label: '100 AI tasks / month'}}
+                    - {fields: {label: 'Basic memory (30 days)'}}
+                    - {fields: {label: 'Email + calendar workflows'}}
+                    - {fields: {label: 'Custom workflows', value: 'no'}}
+                    - {fields: {label: 'Priority support', value: 'no'}}
+                    - {fields: {label: 'Team features', value: 'no'}}
+              - fields: {title: Pro, unit: $, value: '49', price: '42', period: 'per month, billed monthly|per month, billed annually', text: 'The full Parley experience for professionals who want a true AI partner in their work.', featured: 1, link_label: 'Get started free', link: '{{page:waitlist}}'}
+                collections:
+                  features:
+                    - {fields: {label: '1 connected workspace'}}
+                    - {fields: {label: 'Up to 20 integrations'}}
+                    - {fields: {label: '1,000 AI tasks / month'}}
+                    - {fields: {label: 'Long-term memory (forever)'}}
+                    - {fields: {label: 'All workflow templates'}}
+                    - {fields: {label: 'Custom workflows & automations'}}
+                    - {fields: {label: 'Priority support'}}
+                    - {fields: {label: 'Team features', value: 'no'}}
+              - fields: {title: Teams, unit: $, value: '89', price: '76', period: 'per seat / month|per seat / month, billed annually', text: 'For growing teams that want shared intelligence, role-based access, and centralized control.', link_label: 'Talk to sales', link: '{{page:contact}}'}
+                collections:
+                  features:
+                    - {fields: {label: 'Unlimited workspaces'}}
+                    - {fields: {label: 'Unlimited integrations'}}
+                    - {fields: {label: 'Unlimited AI tasks / month'}}
+                    - {fields: {label: 'Long-term memory (forever)'}}
+                    - {fields: {label: 'All workflow templates'}}
+                    - {fields: {label: 'Custom workflows & automations'}}
+                    - {fields: {label: 'Priority support'}}
+                    - {fields: {label: 'Team features'}}
+      - section: hiw
+        key: hiw
+        as:
+          collections:
+            webcon_items:
+              - fields: {title: 'Connect your tools'}
+                files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-connect-f2c45db2.webp', alt: 'The Ravenpath integrations screen just after mail was connected: the confirmation, the mail card switched to Disconnect, four tools connected'}]}
+              - fields: {title: 'Brief & customize'}
+                files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-brief-21d81a44.webp', alt: 'The Ravenpath profile screen: a brief, the accounts Parley knows and the preferences it keeps'}]}
+              - fields: {title: 'Delegate everywhere'}
+                files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-delegate-fd5d748f.webp', alt: 'A Ravenpath task closing out a deal: five steps done, each with its time'}]}
+      - faq
+      - integrations
+      - cta
+    children:
+      # -------------------------------------------------------------------------- workflows
+      - key: workflows
+        uid: 7053
+        route: /workflows/
+        title: Workflows
+        slug: /workflows
+        description: 'Prebuilt Parley workflows for sales, support, operations and research, from lead enrichment to ticket triage, customizable without code.'
+        content:
+          - workflows-head
+          - workflows-shot
+          - workflows-grid
+          - byo
+          - fcomp
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+        children:
+          - key: wf-lead
+            route: /workflow-1/
+            title: Lead enrichment
+            slug: /workflows/lead-enrichment
+            description: {select: '.wdhero__lede'}
+            content:
+              - wd1-head
+              - wd1-shot
+              - wd1-product
+              - wd1-proof
+              - {key: logos, ctype: shortcut, header_layout: 100, fields: {header: 'Client logos (shared)', records: '{{record:home/logos}}'}}
+              - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+          - key: wf-inbound
+            route: /workflow-2/
+            title: Inbound triage
+            slug: /workflows/inbound-triage
+            description: {select: '.wdhero__lede'}
+            content:
+              - wd2-head
+              - wd2-shot
+              - wd2-product
+              - wd2-proof
+              - {key: logos, ctype: shortcut, header_layout: 100, fields: {header: 'Client logos (shared)', records: '{{record:home/logos}}'}}
+              - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+          - key: wf-ticket
+            route: /workflow-3/
+            title: Ticket triage
+            slug: /workflows/ticket-triage
+            description: {select: '.wdhero__lede'}
+            content:
+              - wd3-head
+              - wd3-shot
+              - wd3-product
+              - wd3-proof
+              - {key: logos, ctype: shortcut, header_layout: 100, fields: {header: 'Client logos (shared)', records: '{{record:home/logos}}'}}
+              - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+      # -------------------------------------------------------------------------- pricing
+      - key: pricing
+        uid: 7054
+        route: /pricing/
+        title: Pricing
+        slug: /pricing
+        description: 'Parley’s plans: Solo is free forever, Pro and Teams add integrations, long-term memory and team features. Pay monthly or save 15% annually.'
+        content:
+          - section: pricing
+            key: pricing
+            header_layout: 1
+            as:
+              collections:
+                webcon_items: *plans
+          - section: comparison
+            key: comparison
+            as:
+              collections:
+                webcon_items:
+                  - fields: {title: Solo, text: 'Ideal for AI beginners. No credit card needed.'}
+                    collections:
+                      features: &rowsSolo
+                        - {fields: {detail: 'Core features', label: 'Connected workspaces', value: 'One'}}
+                        - {fields: {detail: 'Core features', label: 'Integrations', value: 'Up to 5'}}
+                        - {fields: {detail: 'Core features', label: 'AI tasks / month', value: '100'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Memory', value: '30 days'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Shared team memory', value: 'no'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Research mode', value: 'no'}}
+                        - {fields: {detail: 'Workflows', label: 'Email + calendar workflows', value: 'yes'}}
+                        - {fields: {detail: 'Workflows', label: 'Workflow templates', value: 'Basic'}}
+                        - {fields: {detail: 'Workflows', label: 'Custom workflows', value: 'no'}}
+                        - {fields: {detail: 'Workflows', label: 'Automations', value: 'no'}}
+                        - {fields: {detail: 'Team', label: 'Team members', value: 'One'}}
+                        - {fields: {detail: 'Team', label: 'Role-based access', value: 'no'}}
+                        - {fields: {detail: 'Team', label: 'Admin dashboard', value: 'no'}}
+                        - {fields: {detail: 'Team', label: 'Centralized billing', value: 'no'}}
+                  - fields: {title: Pro, text: 'Full Parley for pros seeking a real AI partner.', featured: 1}
+                    collections:
+                      features:
+                        - {fields: {detail: 'Core features', label: 'Connected workspaces', value: 'One'}}
+                        - {fields: {detail: 'Core features', label: 'Integrations', value: 'Up to 20'}}
+                        - {fields: {detail: 'Core features', label: 'AI tasks / month', value: '1,000'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Memory', value: 'Forever'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Shared team memory', value: 'no'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Research mode', value: 'yes'}}
+                        - {fields: {detail: 'Workflows', label: 'Email + calendar workflows', value: 'yes'}}
+                        - {fields: {detail: 'Workflows', label: 'Workflow templates', value: 'All templates'}}
+                        - {fields: {detail: 'Workflows', label: 'Custom workflows', value: 'yes'}}
+                        - {fields: {detail: 'Workflows', label: 'Automations', value: 'yes'}}
+                        - {fields: {detail: 'Team', label: 'Team members', value: 'One'}}
+                        - {fields: {detail: 'Team', label: 'Role-based access', value: 'no'}}
+                        - {fields: {detail: 'Team', label: 'Admin dashboard', value: 'no'}}
+                        - {fields: {detail: 'Team', label: 'Centralized billing', value: 'no'}}
+                  - fields: {title: Teams, text: 'For teams needing shared insights'}
+                    collections:
+                      features:
+                        - {fields: {detail: 'Core features', label: 'Connected workspaces', value: 'Unlimited'}}
+                        - {fields: {detail: 'Core features', label: 'Integrations', value: 'Unlimited'}}
+                        - {fields: {detail: 'Core features', label: 'AI tasks / month', value: 'Unlimited'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Memory', value: 'Forever'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Shared team memory', value: 'yes'}}
+                        - {fields: {detail: 'Memory & AI', label: 'Research mode', value: 'yes'}}
+                        - {fields: {detail: 'Workflows', label: 'Email + calendar workflows', value: 'yes'}}
+                        - {fields: {detail: 'Workflows', label: 'Workflow templates', value: 'All templates'}}
+                        - {fields: {detail: 'Workflows', label: 'Custom workflows', value: 'yes'}}
+                        - {fields: {detail: 'Workflows', label: 'Automations', value: 'yes'}}
+                        - {fields: {detail: 'Team', label: 'Team members', value: 'Unlimited'}}
+                        - {fields: {detail: 'Team', label: 'Role-based access', value: 'yes'}}
+                        - {fields: {detail: 'Team', label: 'Admin dashboard', value: 'yes'}}
+                        - {fields: {detail: 'Team', label: 'Centralized billing', value: 'yes'}}
+          # Deeper than home: billing questions instead of the general FAQ.
+          - key: pricing-faq
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            fields:
+              eyebrow: 'Billing'
+              header: 'Questions|about paying.'
+              lead: 'Something else?'
+              cta_label: 'Talk to sales'
+              cta_link: '{{page:contact}}'
+            collections:
+              webcon_items:
+                - {fields: {title: 'What counts as an AI task?', content: '<p>One finished job Parley does for you: a drafted reply, an enriched lead, a routed ticket, a booked meeting. Reading context and asking you a question are free. Every task shows up in the log with what it cost against your monthly allowance.</p>'}}
+                - {fields: {title: 'What happens when I reach my monthly limit?', content: '<p>Nothing stops mid-run. Parley finishes what it started, tells you you are close, and queues new tasks until the next month or until you move up a plan. You never pay for tasks you did not approve.</p>'}}
+                - {fields: {title: 'How does annual billing work?', content: '<p>Pay for twelve months up front and every plan costs 15% less. You can switch from monthly to annual at any time; the months you already paid for are credited.</p>'}}
+                - {fields: {title: 'Can I change plans later?', content: '<p>Yes, in both directions and from the workspace settings. Moving up takes effect at once; moving down takes effect at the end of the billing period, and your workflows and memory stay where they are.</p>'}}
+                - {fields: {title: 'Do I need a credit card for Solo?', content: '<p>No. Solo is free for as long as you use it. Add a card only when you start a Pro or Teams plan.</p>'}}
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+      # -------------------------------------------------------------------------- contact
+      - key: contact
+        uid: 7055
+        route: /contact/
+        title: Contact
+        slug: /contact
+        description: 'Book a demo, ask a question or send a hard problem. A person at Parley answers, most under four hours, never later than one business day.'
+        content:
+          - contact-head
+          - contact
+          # Deeper than home: what happens after you write.
+          - key: contact-faq
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            fields:
+              eyebrow: 'Before you write'
+              header: 'What happens|next.'
+              lead: 'Rather see it running?'
+              cta_label: 'Join the waitlist'
+              cta_link: '{{page:waitlist}}'
+            collections:
+              webcon_items:
+                - {fields: {title: 'Who reads my message?', content: '<p>A person on the team that builds Parley, not a queue. Sales questions go to the founders, technical ones to the engineer who owns that part of the product.</p>'}}
+                - {fields: {title: 'How fast will you reply?', content: '<p>Most messages get an answer in under four hours on a working day, and never later than one business day.</p>'}}
+                - {fields: {title: 'Can I see a demo first?', content: '<p>Yes. Mention it in your message and we send you two or three times for a thirty-minute call, with a workflow from your own field running on test data.</p>'}}
+                - {fields: {title: 'Do you sign a data processing agreement?', content: '<p>Yes, for every paid plan. Ask for it in your message and we send the current version together with our security overview.</p>'}}
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+      # -------------------------------------------------------------------------- blog
+      - key: blog
+        uid: 7056
+        route: /blog/
+        title: Blog
+        slug: /blog
+        backendLayoutNextLevel: WebconParleyArticle
+        description: 'The Parley Blog: product updates, use cases, engineering notes and agent design.'
+        content:
+          - blog-head
+          - {key: posts, ctype: webcon_templates_posts, layout: 15, header_layout: 100, fields: {header: 'All posts', pages: '{{pageuid:blog}}'}}
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+        children:
+          - key: post-minimal
+            route: /blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable/
+            title: {select: 'h1.article__title'}
+            slug: /blog/the-minimal-agent-why-doing-less-makes-agents-more-reliable
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1780995600, categories: '{{record:data/cat-agent-design}}'}
+            content:
+              - {key: body, ctype: text, header_layout: 100, fields: {header: 'Why less is more, part one', bodytext: '<p>There’s a temptation, when building AI agents, to give them everything. Every tool, every permission, every possible path to a solution. It feels responsible — like you’re setting them up to succeed. In practice, it’s how you set them up to fail in ways you can’t predict.</p><p>The most reliable agents we’ve seen aren’t the most capable ones. They’re the most constrained.</p><h2>The Everything Agent Problem</h2><p>When an agent has access to ten tools, it has to decide which one to use at every step. When it has access to three, the decision space collapses — and so does the surface area for error. Teams building on Parley consistently report the same pattern. Agents with broad permissions tend to:</p><ul> <li>Produce inconsistent outputs across similar inputs</li> <li>Require significantly more human oversight</li> <li>Fail in unpredictable ways that are hard to trace back to a root cause</li> <li>Erode user trust faster after a single visible mistake</li> </ul><p>The problem isn’t intelligence. The problem is that complexity compounds. A small misjudgment at step one reshapes the context for step two — and by the end of a long chain, you’re nowhere near where you meant to be.</p><h2>Narrow Scope Is a Design Choice, Not a Limitation</h2><p>The instinct to give agents more is understandable. More feels safer. But scope isn’t a ceiling — it’s a contract.</p><p>When you define exactly what an agent does and doesn’t do, you make a promise to everyone who depends on it: users, teammates, the systems it touches. That promise is what makes an agent trustworthy. Not its raw capability.</p><p>Think of it like hiring a specialist versus a generalist for a critical task. The specialist doesn’t need to be brilliant across every domain. They need to be deeply reliable within one.</p>'}}
+              - body-post-minimal-figure
+              - {key: body-end, ctype: text, header_layout: 100, fields: {header: 'Why less is more, part two', bodytext: '<h2>Minimal vs. Maximal: A Direct Comparison</h2><table><thead><tr><th>Aspect</th><th>Minimal Agent</th><th>Maximum Agent</th></tr></thead><tbody><tr><td>Tools available</td><td>1–3, task-specific</td><td>5+, broad access</td></tr><tr><td>Failure mode</td><td>Visible, local, fixable</td><td>Silent, cascading, hard to trace</td></tr><tr><td>Debugging time</td><td>Minutes</td><td>Hours</td></tr><tr><td>User trust after error</td><td>Recoverable</td><td>Often permanent damage</td></tr><tr><td>Ideal for</td><td>Production, critical flows</td><td>Exploration, prototyping</td></tr></tbody></table><h2>How We Think About It at Parley</h2><p>When teams come to us to design their first agent, we ask them to start with one sentence: what is the one thing this agent is responsible for?</p><p>Not three things. Not “it depends.” One thing.</p><p>If the answer takes a paragraph, the scope is too wide. This agent routes incoming support requests to the right queue. This agent flags invoice discrepancies. This agent sends a follow-up 24 hours after trial start. From there, you add only what’s necessary — and nothing more.</p><h2>Less Is a Feature</h2><p>The minimal agent isn’t a stepping stone to something more powerful. For most tasks, it’s the destination.</p><p>When you need more capability, you don’t make the agent bigger. You add another agent alongside it — with its own scope, its own boundaries, its own contract. That’s how you build systems that scale without becoming systems you’re afraid to touch.</p><p>Do less. Do it well. That’s the whole idea.</p>'}}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-wrong}},{{pageuid:post-smaller}},{{pageuid:post-memory}}'}}
+          - key: post-memory
+            route: /blog/how-we-built-real-time-agent-memory/
+            title: {select: 'h1.article__title'}
+            slug: /blog/how-we-built-real-time-agent-memory
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1779958800, categories: '{{record:data/cat-engineering}}'}
+            content:
+              - {section: body-post-memory, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-routing}},{{pageuid:post-minimal}},{{pageuid:post-wrong}}'}}
+          - key: post-routing
+            route: /blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer/
+            title: {select: 'h1.article__title'}
+            slug: /blog/orchestrating-multiple-models-lessons-from-building-our-routing-layer
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1779181200, categories: '{{record:data/cat-engineering}}'}
+            content:
+              - {section: body-post-routing, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-memory}},{{pageuid:post-minimal}},{{pageuid:post-wrong}}'}}
+          - key: post-shift
+            route: /blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it/
+            title: {select: 'h1.article__title'}
+            slug: /blog/the-agentic-shift-why-2026-is-different-from-every-ai-hype-cycle-before-it
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1778144400, categories: '{{record:data/cat-ai-industry}}'}
+            content:
+              - {section: body-post-shift, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-minimal}},{{pageuid:post-memory}},{{pageuid:post-routing}}'}}
+          - key: post-requests
+            route: /blog/managing-customer-requests-with-parley-agents/
+            title: {select: 'h1.article__title'}
+            slug: /blog/managing-customer-requests-with-parley-agents
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1777021200, categories: '{{record:data/cat-use-cases}}'}
+            content:
+              - {section: body-post-requests, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-onboarding}},{{pageuid:post-minimal}},{{pageuid:post-memory}}'}}
+          - key: post-wrong
+            route: /blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong/
+            title: {select: 'h1.article__title'}
+            slug: /blog/designing-for-failure-what-happens-when-your-agent-gets-it-wrong
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1779094800, categories: '{{record:data/cat-agent-design}}'}
+            content:
+              - {section: body-post-wrong, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-minimal}},{{pageuid:post-smaller}},{{pageuid:post-memory}}'}}
+          - key: post-escalation
+            route: /blog/smarter-handoffs-enhancing-agent-to-human-escalation/
+            title: {select: 'h1.article__title'}
+            slug: /blog/smarter-handoffs-enhancing-agent-to-human-escalation
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1775120400, categories: '{{record:data/cat-product-updates}}'}
+            content:
+              - {section: body-post-escalation, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-parley2}},{{pageuid:post-minimal}},{{pageuid:post-memory}}'}}
+          - key: post-onboarding
+            route: /blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow/
+            title: {select: 'h1.article__title'}
+            slug: /blog/how-a-12-person-ops-team-automated-their-entire-onboarding-flow
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1774083600, categories: '{{record:data/cat-use-cases}}'}
+            content:
+              - {section: body-post-onboarding, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-requests}},{{pageuid:post-minimal}},{{pageuid:post-memory}}'}}
+          - key: post-smaller
+            route: /blog/how-smaller-models-yield-better-results/
+            title: {select: 'h1.article__title'}
+            slug: /blog/how-smaller-models-yield-better-results
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1779094800, categories: '{{record:data/cat-agent-design}}'}
+            content:
+              - {section: body-post-smaller, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-minimal}},{{pageuid:post-wrong}},{{pageuid:post-memory}}'}}
+          - key: post-parley2
+            route: /blog/parley-2.0-meet-the-new-agent-builder/
+            title: {select: 'h1.article__title'}
+            slug: /blog/parley-20-meet-the-new-agent-builder
+            description: {select: '.article__lede'}
+            abstract: {select: '.article__lede'}
+            author: {select: '.article__name'}
+            files:
+              media: {select: 'img.article__cover'}
+            fields: {lastUpdated: 1779094800, categories: '{{record:data/cat-product-updates}}'}
+            content:
+              - {section: body-post-parley2, key: body}
+              - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-escalation}},{{pageuid:post-minimal}},{{pageuid:post-memory}}'}}
+      # -------------------------------------------------------------------------- waitlist, thanks
+      - key: waitlist
+        uid: 7057
+        route: /waitlist/
+        title: Waitlist
+        slug: /waitlist
+        navHide: true
+        backendLayout: WebconParleyBare
+        description: 'Get early access to Parley: secure your spot and try the next generation before launch.'
+        files:
+          media: {select: '.wl__right img'}
+        content:
+          - waitlist
+      # -------------------------------------------------------------------------- terms, credits
+      - key: terms
+        uid: 7058
+        route: /terms-conditions/
+        title: Terms & Conditions
+        slug: /terms-conditions
+        navHide: true
+        description: 'The terms and conditions for using Parley, the plain-English version first.'
+        content:
+          - terms
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+      - key: credits
+        uid: 7059
+        title: Image credits
+        slug: /image-credits
+        navHide: true
+        description: Who made the artwork, screens and portraits on this site and under which licence.
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            fields:
+              eyebrow: About this site
+              header: 'Image *credits*'
+              lead: 'The paintings, product screens and portraits were made for the Parley template by its author and are published with it under the MIT licence. The blog covers were painted for this site; the people and companies are fictional.'
+          - key: credits
+            ctype: textmedia
+            header_layout: 100
+            generate: imageCredits
+            fields:
+              header: Image credits
+              imagecols: 4
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+  - key: '404'
+    uid: 7051
+    route: /404
+    title: Page not found
+    slug: /404
+    navHide: true
+    backendLayout: WebconParleyError
+    content:
+      - not-found
+  - key: data
+    uid: 7052
+    title: Data
+    slug: /data
+    doktype: 254
+    navHide: true
+    content:
+      # Never rendered on their own: the contact and waitlist sections point at the forms.
+      - key: contact-form
+        ctype: form_formframework
+        header_layout: 100
+        fields:
+          header: Parley contact form
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml'
+      - key: waitlist-form
+        ctype: form_formframework
+        header_layout: 100
+        fields:
+          header: Parley waitlist form
+        flexform:
+          sDEF:
+            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml'
+      - author-ethan
+      - author-emily
+      - author-maya
+      # Blog categories (sys_category), set on the post pages.
+      - {key: cat-agent-design, table: sys_category, fields: {title: 'Agent Design'}}
+      - {key: cat-engineering, table: sys_category, fields: {title: 'Engineering'}}
+      - {key: cat-ai-industry, table: sys_category, fields: {title: 'AI & Industry'}}
+      - {key: cat-use-cases, table: sys_category, fields: {title: 'Use Cases'}}
+      - {key: cat-product-updates, table: sys_category, fields: {title: 'Product Updates'}}

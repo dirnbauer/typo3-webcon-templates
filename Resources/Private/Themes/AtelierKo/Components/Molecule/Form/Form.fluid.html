@@ -1,0 +1,15 @@
+<f:comment>
+    Renders an EXT:form element inside a (cached) skin through lib.webconTemplatesForm
+    (Architecture.md §3, forms decision: never formvh:render in a skin). form is the Form element
+    (form_formframework) a section points to (records); its raw row goes to the plugin, which reads
+    the definition from the row's FlexForm itself (the Record API's pi_flexform of a form element
+    throws in the frontend, #1725892139, so it is never touched). class = the theme's form
+    context (ak-enquiry, ak-newsletter); topic wraps it for the shared "topic" module (#topic=…
+    preselects the piece).
+</f:comment>
+<f:argument name="form" type="object" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="topic" type="bool" optional="{true}" default="{false}" />
+<f:if condition="{form.recordType} == 'form_formframework'">
+<div{f:if(condition: class, then: ' class="{class -> f:format.htmlspecialchars()}"') -> f:format.raw()}{f:if(condition: topic, then: ' data-tpl-topic="topic"') -> f:format.raw()}><f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" /></div>
+</f:if>

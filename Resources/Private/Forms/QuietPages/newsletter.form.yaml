@@ -1,0 +1,60 @@
+# Quiet Pages' "A quieter inbox." sign-up (upstream: the demo form of SubscribePanel, which only
+# confirmed and sent nothing), rebuilt as an EXT:form definition per
+# Resources/Private/Forms/_shared/README.md:
+#   - prototype "standard"; the markup comes from the theme set's form.templates.* settings
+#     (Resources/Private/Themes/QuietPages/Form/): one rounded field with the button inside it
+#   - core honeypot on, one Confirmation finisher, nothing mailed or stored
+identifier: quietPagesNewsletter
+label: 'Quiet Pages: newsletter'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: Subscribe
+  # Read by the theme's Form template: the field and its button in one rounded box (upstream).
+  qpLayout: subscribe
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thanks. You’re on the list. This is a demo site, so nothing was stored and no letter will arrive; a real magazine would send one every other Sunday.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/QuietPages/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: signup
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: email
+        type: Email
+        label: 'Email address'
+        properties:
+          containerClassAttribute: qp-subscribe-field
+          labelClassAttribute: sr-only
+          elementClassAttribute: qp-subscribe-input
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            maxlength: 160
+            placeholder: you@example.com
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: qp-subscribe-note
+          text: 'Free, and one click to leave.'
