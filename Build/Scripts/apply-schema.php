@@ -40,9 +40,23 @@ use TYPO3\CMS\Core\Database\Schema\SchemaMigrator;
 use TYPO3\CMS\Core\Database\Schema\SqlReader;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-require '/var/www/html/vendor/autoload.php';
+// Works both in a standalone extension checkout and inside a Composer project.
+$directory = __DIR__;
+do {
+    $autoload = $directory . '/vendor/autoload.php';
+    $parent = dirname($directory);
+    if (is_file($autoload)) {
+        break;
+    }
+    $directory = $parent;
+} while ($directory !== dirname($directory));
+
+if (!is_file($autoload)) {
+    throw new \RuntimeException('Composer autoload.php was not found. Run composer install first.');
+}
+$classLoader = require $autoload;
 SystemEnvironmentBuilder::run(0, SystemEnvironmentBuilder::REQUESTTYPE_CLI);
-$container = Bootstrap::init(new \Composer\Autoload\ClassLoader());
+$container = Bootstrap::init($classLoader);
 
 /** Additive only: never "change", which would rewrite existing columns. */
 const SAFE_GROUPS = ['create_table', 'add'];
