@@ -1,6 +1,11 @@
 # Ocra's letter sign-up (upstream: the Formgong form in section.letter): the e-mail and the
 # button in one white pill (theme CSS places the send button inside the field's pill) and the
-# consent box. Honeypot on, one Confirmation finisher, nothing mailed or stored.
+# consent box. Honeypot on, the finishers below (store, mail, confirm).
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7926),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7926, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: ocraLetter
 label: 'Ocra: one letter per firing'
 type: Form
@@ -12,6 +17,23 @@ renderingOptions:
     enable: true
     formElementToUse: Honeypot
 finishers:
+  -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7926
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Ocra: letter sign-up {email}'
+      recipients:
+        forms@example.com: 'Ocra (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Ocra website'
+      replyToRecipients:
+        '{email}': ''
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Letter sign-up'
   -
     identifier: Confirmation
     options:
@@ -57,9 +79,8 @@ renderables:
           -
             identifier: NotEmpty
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
-          ocraStyle: sr
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We keep what you send for 3 months, then delete it. <a href="t3://page?uid=101">Privacy policy</a>'

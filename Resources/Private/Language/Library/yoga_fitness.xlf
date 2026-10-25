@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="webcon_templates_library_yoga_fitness" original="EXT:webcon_templates/Resources/Private/Language/Library/yoga_fitness.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment>
+        <source>Opening photo or page band</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment>
+        <source>Renders the page band that opens an inner page: a warm photo behind the title, set in lines with slashes and one accented word in Instrument Serif, a short lead, a row of facts such as day, time and length, and up to two buttons. It is the page’s h1; the home variant is the rounded photo card with the members’ faces. Use it for: the top of a class, coach, retreat or event page, any new inner page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment>
+        <source>The **photo band** that opens a page: title, lead and facts such as day, time and length, with a **Book a Free Class** button. Ideal for *a new class page*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment>
+        <source>page band | opening | hero | page title | class page | photo band | headline | key facts | book a free class | h1 || page header | intro band | top of page | title photo | first screen | cover | lead text | breadcrumbs | call to action | booking button | event page | coach page | retreat page | yoga for moms | postnatal class | course intro | landing page | welcome | headline photo | section opener</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment>
+        <source>Openings</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment>
+        <source>Practice pillars</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment>
+        <source>Renders the studio’s pillars: a heading and lead, then numbered pillars in two columns around a square photo, each with a title in Instrument Serif and a short text, and a dark button under the first column. Use it for: the studio’s approach, the habits of a first month, what a class is built on.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment>
+        <source>**Numbered pillars** in two columns around a **square photo**, each with a serif title and a short text, and one button. Ideal for *what your practice is built on*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment>
+        <source>pillars | approach | principles | values | numbered list | square photo | philosophy | habits | first month | practice || our approach | method | beliefs | mission | studio values | how we teach | ethos | six points | guidelines | rules | foundations | numbered points | two columns | serif titles | promise | why us | about the studio | beginner habits | consistency | routine</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment>
+        <source>Openings</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.title">
+      <segment>
+        <source>Photo beside text</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.description">
+      <segment>
+        <source>Renders a rounded photo beside text: a small eyebrow, the heading with an accented word, a lead line, rich text, an optional member quote, facts as dashed rows and a quiet arrow link. The photo sits left or right, and a portrait keeps the 3:4 coach format. Use it for: introducing a class or a coach, a retreat house, what to bring, babies welcome.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.short">
+      <segment>
+        <source>A **rounded photo beside text** with an eyebrow, a member quote and **facts as rows**, the photo on the left or the right. Ideal for *introducing a class, a coach or a room*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.keywords">
+      <segment>
+        <source>photo beside text | split | image and text | class details | quote | facts | what to expect | what to bring | introduction | babies welcome || media and text | two columns | side by side | portrait photo | caption | rich text | blockquote | member quote | details list | dashed rows | about | coach profile | room | retreat house | arrow link | text block | story | info rows | left or right | feature</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.group">
+      <segment>
+        <source>Classes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.title">
+      <segment>
+        <source>Classes, steps and retreats</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.description">
+      <segment>
+        <source>Renders three kinds of cards: class cards with photo, level tag, duration and intensity; steps beside the heading in bordered cells; or retreat and event cards with a photo behind a dark gradient, a date badge, the place, a price and a Reserve link. Use it for: the class overview, how a first visit works, courses, workshops, events and retreats.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.short">
+      <segment>
+        <source>**Event cards with a date badge**, place, price and a Reserve link, or class cards and steps. Ideal for *a new course, a workshop or a sunrise flow on the pier*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.keywords">
+      <segment>
+        <source>events | retreats | workshops | date badge | class cards | steps | courses | dates | reserve | sunrise flow || event cards | calendar | upcoming | weekend | course dates | price | location | photo cards | class overview | level | duration | intensity | first visit | how it works | postnatal course | pier | beginners workshop | timeline | program | trips</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.group">
+      <segment>
+        <source>Classes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.title">
+      <segment>
+        <source>Focus areas or weekly schedule</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.description">
+      <segment>
+        <source>Renders either the weekly schedule, one tab per day with a timetable of time, class, coach, length, level and a Reserve link and a note under the table, or the focus areas on the ink band: tabs beside a photo with hotspots. Use it for: the timetable, a holiday week or any special week, the body areas a class works on.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.short">
+      <segment>
+        <source>A **weekly timetable** with one tab per day and a **Reserve** link for every class, or focus areas with hotspots on a photo. Ideal for *a holiday week*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.keywords">
+      <segment>
+        <source>schedule | timetable | weekly schedule | tabs | days | class times | reserve | holiday week | focus areas | hotspots || calendar | week plan | opening times | class list | day tabs | booking | coach | duration | level | special hours | christmas week | new year | morning classes | studio hours | body areas | poses | tabbed content | agenda | program | times</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.group">
+      <segment>
+        <source>Classes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.title">
+      <segment>
+        <source>Coaches</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.description">
+      <segment>
+        <source>Renders the coaches as 3:4 portrait cards in a row of four, softly desaturated until hover, each with the name in Instrument Serif, the role, credentials, a short bio and round profile links, under a heading with a quiet button. Use it for: the coaching team, a new coach, the coaches of one class.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.short">
+      <segment>
+        <source>**Coach portraits** with role, credentials and a **short bio**, plus round links to their profiles. Ideal for *a new coach or the people who teach one class*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.keywords">
+      <segment>
+        <source>coaches | teachers | team | portraits | instructors | bio | credentials | new coach | profile | people || yoga teachers | staff | faces | about us | trainers | roles | qualifications | social links | instagram | introduction | who teaches | physiotherapist | postnatal coach | teacher cards | experience | biography | team members | meet the team | studio team | specialists</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.group">
+      <segment>
+        <source>Studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.title">
+      <segment>
+        <source>Memberships</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.description">
+      <segment>
+        <source>Renders plan cards: the name and a badge, a short description, the price per period, a list of features with check marks and a choose button; the featured plan is the ink card. When a plan has a yearly price, the head shows a Monthly / Yearly switch. Use it for: memberships, class passes, private coaching, course fees.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.short">
+      <segment>
+        <source>**Plan cards** with price, features and a choose button, the **featured** one in ink, and a monthly or yearly switch when you need it. Ideal for *class passes or memberships*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.keywords">
+      <segment>
+        <source>pricing | memberships | class pass | plans | prices | 5-class pass | drop-in | monthly | yearly | featured plan || price cards | tariffs | packages | costs | fees | subscription | ten-class pass | single class | per class | billing switch | save | unlimited | private coaching | features | check list | choose plan | offer | best value | gift card | rates</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.group">
+      <segment>
+        <source>Book a class</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.title">
+      <segment>
+        <source>Member stories</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.description">
+      <segment>
+        <source>Renders member stories one at a time: a photo, the quote, the member’s name and a line such as a job or a baby’s age, with arrows and a counter; without JavaScript every story stands below the other. Use it for: what members say, stories after a course, the mothers of the Tuesday class.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.short">
+      <segment>
+        <source>**Member stories** one at a time, each with a **photo, a quote and a name**, and arrows to the next one. Ideal for *what members say after a course*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.keywords">
+      <segment>
+        <source>stories | testimonials | reviews | quotes | members | slider | carousel | experiences | feedback | social proof || member stories | voices | kind words | before and after | results | trust | recommendations | photo quote | arrows | one at a time | mothers | postnatal stories | community | transformation | references | word of mouth | comments | opinions | success stories | ratings</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.group">
+      <segment>
+        <source>Members</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.title">
+      <segment>
+        <source>Moments on the mat</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.description">
+      <segment>
+        <source>Renders a photo wall: the first photo two rows tall, the others in a grid, each with its title as a glass tag, and a mist note with a link to the studio’s Instagram. Use it for: snapshots from classes, a season of sunrise flows, the rooms of the studio, a retreat weekend.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.short">
+      <segment>
+        <source>A **photo wall** with one tall photo, **glass tags** as captions and a note with the studio’s Instagram link. Ideal for *a season of sunrise flows on the pier*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.keywords">
+      <segment>
+        <source>gallery | photos | photo wall | moments | images | snapshots | instagram | masonry | captions | sunrise || picture gallery | photo grid | impressions | community photos | studio photos | pier | outdoor yoga | beach | album | collage | tags | mosaic | memories | events | retreat photos | rooms | social media | visual | behind the scenes | atmosphere</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.group">
+      <segment>
+        <source>Studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment>
+        <source>Questions</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment>
+        <source>Renders questions beside the heading: heading, lead and a dark button on the left, the questions on the right as native details elements with a round plus that turns into a cross, the first one open; every answer reads without JavaScript. Use it for: beginner questions, class and booking questions, the FAQ page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment>
+        <source>**Questions that open** to short answers beside the heading, the **first one open**, every answer readable without JavaScript. Ideal for *what beginners ask after their first class*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment>
+        <source>faq | questions | answers | beginners | accordion | first class | help | expandable | new to yoga | sore muscles || frequently asked questions | q and a | details | collapsible | toggle | beginner questions | first month | how often | sanskrit | final rest | booking questions | information | support | practical tips | newcomers | starting yoga | open and close | plus icon | answers list | before class</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment>
+        <source>Members</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment>
+        <source>Journal articles</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment>
+        <source>Renders journal cards for the chosen pages, each with the page image, its topic, the reading time and the title: a row of three to keep reading, a row with a Read All Articles button, or the journal with the newest article large and the topics above the rest. Use it for: read next at the end of a page, articles for beginners, the journal.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment>
+        <source>**Journal cards** for the articles you choose, with image, topic and **reading time**, in a row of three. Ideal for *read next at the end of a class page*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment>
+        <source>journal | articles | blog | read next | posts | keep reading | related articles | cards | teasers | stories || news | magazine | article list | reading time | topics | latest articles | featured article | tips | guides | beginner articles | coach notes | archive | page teasers | link cards | recommended | more to read | editorial | updates | row of three | knowledge</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment>
+        <source>Journal</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment>
+        <source>Newsletter, studio box or closing band</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment>
+        <source>Renders either the rounded mist box with heading, lead and the newsletter form or up to two buttons, or the closing photo band with a centred heading, the lotus chip, the studio’s contact details and scrolling words that can be paused. Use it for: the next step at the end of a page, a newsletter sign-up, the closing band of the home page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment>
+        <source>A **rounded box** with heading, lead and **two buttons** or the newsletter form, or the closing photo band. Ideal for *the next step at the end of a page*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment>
+        <source>call to action | newsletter | buttons | next step | sign up | closing band | box | book a free class | reserve | secondary button || cta | subscribe | email list | contact details | marquee | scrolling words | photo band | end of page | conversion | promo box | invitation | try a class | join us | weekly email | banner | prompt | action box | final section | sunrise flow | reserve a mat</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment>
+        <source>Book a class</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment>
+        <source>Visit the studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment>
+        <source>Renders two columns: on the left the heading, the intro, the next steps as numbered rows (or the studio’s contact rows), the opening hours and an optional map card; on the right the white form card with the free class booking form, whose class a link ending in #class= preselects. Use it for: booking a free class, trying a course, the contact page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment>
+        <source>The **free class booking form** beside numbered next steps and the **opening hours**, or the contact form with the studio’s details. Ideal for *trying a course such as Yoga for Moms*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment>
+        <source>booking | free class | contact | form | book a class | trial | opening hours | next steps | reserve | visit || booking form | contact form | trial class | first class | sign up | enquiry | message | address | map | directions | get in touch | appointment | studio hours | how to book | schedule a class | request | confirmation | email | yoga for moms trial | registration</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment>
+        <source>Book a class</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

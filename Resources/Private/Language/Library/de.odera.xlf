@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="webcon_templates_library_odera" original="EXT:webcon_templates/Resources/Private/Language/Library/odera.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment state="final">
+        <source>Opening (photo or page title)</source>
+        <target>Einstieg (Foto oder Seitentitel)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment state="final">
+        <source>Renders the band that opens an inner page: the page title in Bodoni with an accented word, a short lead, a badge, a few facts in small capitals, a Book a visit button and one photo. It is the page’s h1. Use it for: the top of a treatment page, the studio, prices or journal pages, any new inner page.</source>
+        <target>Rendert das Band, mit dem eine Unterseite beginnt: den Seitentitel in Bodoni mit betontem Wort, einen kurzen Einleitungstext, ein Badge, einige Fakten in Kapitälchen, den Button „Besuch buchen“ und ein Foto. Es ist die h1 der Seite. Verwenden Sie es für: den Anfang einer Behandlungsseite, die Seiten zu Studio, Preisen oder Journal, jede neue Unterseite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment state="final">
+        <source>The **page title band** that opens an inner page: headline, lead and facts beside one photo, with a **Book a visit** button. Ideal for *a new treatment page*.</source>
+        <target>Das **Seitentitel-Band** am Anfang einer Unterseite: Überschrift, Einleitung und Fakten neben einem Foto, mit dem Button **Besuch buchen**. Ideal für *eine neue Behandlungsseite*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment state="final">
+        <source>page title | opening | hero | page band | headline | treatment page | title photo | key facts | book a visit | h1 || page header | intro band | top of page | page intro | headline photo | badge | call to action | booking button | first screen | section opener | title band | cover | page head | lead text | photo band | inner page | whitening page | treatment intro | studio page | landing</source>
+        <target>seitentitel | einstieg | hero | seitenband | überschrift | behandlungsseite | titelfoto | fakten | besuch buchen | h1 || seitenkopf | einleitungsband | seitenanfang | seiteneinstieg | überschrift mit foto | badge | handlungsaufruf | buchungsbutton | erster bildschirm | abschnittsbeginn | titelband | cover | kopfbereich | einleitungstext | fotoband | unterseite | bleaching-seite | behandlungseinstieg | studioseite | landingpage</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment state="final">
+        <source>Openings</source>
+        <target>Einstiege</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment state="final">
+        <source>Approach statement</source>
+        <target>Haltung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment state="final">
+        <source>Renders Odera’s approach section: a headline with the accent dot, a lead beside a stack of round black-and-white faces, and one large Bodoni sentence that carries a small photo inside the text and inks word by word as it scrolls. Use it for: the studio’s approach, a rule the practice keeps, one sentence worth reading slowly.</source>
+        <target>Rendert Oderas Haltungs-Abschnitt: eine Überschrift mit Akzentpunkt, einen Einleitungstext neben einem Stapel runder Schwarzweiß-Porträts und einen großen Satz in Bodoni, der ein kleines Foto im Text trägt und sich beim Scrollen Wort für Wort einfärbt. Verwenden Sie es für: die Haltung des Studios, eine Regel der Praxis, einen Satz, den man langsam lesen soll.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment state="final">
+        <source>One **large Bodoni sentence** with a photo set into the text, a lead and a stack of **team faces**. Ideal for *the studio’s approach* or a rule you keep.</source>
+        <target>Ein **großer Satz in Bodoni** mit einem Foto im Text, Einleitung und einem Stapel **Team-Porträts**. Ideal für *die Haltung des Studios* oder eine feste Regel.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment state="final">
+        <source>approach | statement | philosophy | large sentence | quote | studio values | team faces | image in text | intro | manifesto || our approach | mission | belief | principle | big type | serif sentence | editorial | word fill | portraits | avatars | photo pill | lead text | about | ethos | promise | how we work | care | values | slow reading | rule</source>
+        <target>haltung | statement | philosophie | großer satz | zitat | werte | team-porträts | bild im text | einleitung | manifest || unser ansatz | mission | überzeugung | grundsatz | große schrift | serifensatz | redaktionell | wortweise einfärben | porträts | avatare | bildpille | einleitungstext | über uns | ethos | versprechen | so arbeiten wir | sorgfalt | prinzipien | langsam lesen | regel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment state="final">
+        <source>Openings</source>
+        <target>Einstiege</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment state="final">
+        <source>Treatments and prices</source>
+        <target>Behandlungen und Preise</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment state="final">
+        <source>Renders the treatment list on charcoal: each treatment with its name, an accent line, a short text, a photo, three facts such as visits, time and from-price, a link to its page and the booking options it covers, beside a sticky photo. Use it for: the treatment overview, care and hygiene visits, any list of services with their prices.</source>
+        <target>Rendert die Behandlungsliste auf Anthrazit: jede Behandlung mit Namen, Akzentzeile, kurzem Text, Foto, drei Fakten wie Termine, Dauer und Ab-Preis, einem Link zu ihrer Seite und den Buchungsoptionen, die sie umfasst, neben einem mitlaufenden Foto. Verwenden Sie es für: die Behandlungsübersicht, Pflege- und Prophylaxetermine, jede Liste von Leistungen mit Preisen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment state="final">
+        <source>A list of **treatments with photo, facts and from-prices**, each linking to its page and the **booking form**. Ideal for *the services you offer*.</source>
+        <target>Eine Liste von **Behandlungen mit Foto, Fakten und Ab-Preisen**, jede mit Link zu ihrer Seite und zum **Buchungsformular**. Ideal für *Ihre Leistungen*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment state="final">
+        <source>treatments | services | price list | treatment list | from price | facts | booking options | veneers | hygiene | whitening || service list | offer | procedures | care visits | cost | duration | visits | sticky photo | menu of services | dental treatments | implants | aligners | treatment overview | numbered list | links | details | appointment types | charcoal band | studio services | what we do</source>
+        <target>behandlungen | leistungen | preisliste | behandlungsliste | ab-preis | fakten | buchungsoptionen | veneers | prophylaxe | bleaching || leistungsliste | angebot | eingriffe | pflegetermine | kosten | dauer | termine | mitlaufendes foto | leistungsübersicht | zahnbehandlungen | implantate | aligner | behandlungsübersicht | nummerierte liste | links | details | terminarten | anthrazit-band | studioleistungen | was wir tun</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment state="final">
+        <source>Treatments</source>
+        <target>Behandlungen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.title">
+      <segment state="final">
+        <source>Photo banner</source>
+        <target>Fotobanner</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.description">
+      <segment state="final">
+        <source>Renders one full-width photo of the studio with a large headline set in lines, and a short statement with a button below it; the photo drifts slowly while the page scrolls. Use it for: a pause between two sections, the opening hours or a promise of the studio, a room worth showing.</source>
+        <target>Rendert ein bildschirmbreites Foto des Studios mit einer großen, zeilenweise gesetzten Überschrift und darunter eine kurze Aussage mit Button; das Foto gleitet beim Scrollen langsam mit. Verwenden Sie es für: eine Pause zwischen zwei Abschnitten, die Öffnungszeiten oder ein Versprechen des Studios, einen Raum, den man zeigen möchte.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.short">
+      <segment state="final">
+        <source>A **full-width studio photo** with a headline in lines and a **short statement** below. Ideal as *a pause between sections*.</source>
+        <target>Ein **bildschirmbreites Studiofoto** mit zeilenweiser Überschrift und einer **kurzen Aussage** darunter. Ideal als *Pause zwischen Abschnitten*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.keywords">
+      <segment state="final">
+        <source>photo banner | full-width photo | studio photo | big image | headline | statement | interior | lounge | break | opening hours || image band | wide image | hero image | atmosphere | room | ambience | parallax | drift | promise | quote | button | visual break | section divider | photo section | panorama | waiting room | studio space | evening | mood | picture</source>
+        <target>fotobanner | bildschirmbreites foto | studiofoto | großes bild | überschrift | aussage | interieur | lounge | pause | öffnungszeiten || bildband | breites bild | heldenbild | atmosphäre | raum | ambiente | parallaxe | mitgleiten | versprechen | zitat | button | visuelle pause | abschnittstrenner | fotoabschnitt | panorama | wartebereich | studioraum | abend | stimmung | bild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.group">
+      <segment state="final">
+        <source>Studio</source>
+        <target>Studio</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.title">
+      <segment state="final">
+        <source>Visit steps</source>
+        <target>Besuchsschritte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.description">
+      <segment state="final">
+        <source>Renders numbered steps on charcoal as framed cards, each with a photo, a badge, a short text and two facts such as length and fee; on wide screens the cards stack as the page scrolls. Use it for: how a visit works, the steps of a treatment, what happens from the first scan to the last tray.</source>
+        <target>Rendert nummerierte Schritte auf Anthrazit als gerahmte Karten, jede mit Foto, Badge, kurzem Text und zwei Fakten wie Dauer und Honorar; auf breiten Bildschirmen stapeln sich die Karten beim Scrollen. Verwenden Sie es für: den Ablauf eines Besuchs, die Schritte einer Behandlung, was vom ersten Scan bis zur letzten Schiene passiert.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.short">
+      <segment state="final">
+        <source>**Numbered steps** as framed cards with photo, badge and **two facts** each. Ideal for *how a visit or a treatment works*.</source>
+        <target>**Nummerierte Schritte** als gerahmte Karten mit Foto, Badge und je **zwei Fakten**. Ideal für *den Ablauf eines Besuchs oder einer Behandlung*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.keywords">
+      <segment state="final">
+        <source>steps | visit | process | how it works | cards | numbered | treatment steps | timeline | first visit | aftercare || stages | journey | procedure | sequence | step cards | framed cards | badge | facts | duration | fee | scan | aligners | trays | check-ins | phases | roadmap | what to expect | plan | stacking cards | guide</source>
+        <target>schritte | besuch | ablauf | so funktioniert es | karten | nummeriert | behandlungsschritte | zeitleiste | erster besuch | nachsorge || etappen | weg | vorgehen | reihenfolge | schrittkarten | gerahmte karten | badge | fakten | dauer | honorar | scan | aligner | schienen | kontrolltermine | phasen | fahrplan | was sie erwartet | plan | gestapelte karten | leitfaden</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.group">
+      <segment state="final">
+        <source>Treatments</source>
+        <target>Behandlungen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.title">
+      <segment state="final">
+        <source>Team portraits</source>
+        <target>Team-Porträts</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.description">
+      <segment state="final">
+        <source>Renders the people of the studio as black-and-white portraits that rise into place as the page scrolls, each with name, role, credentials and a short bio; on phones the row scrolls sideways. Use it for: the team, a new doctor, the hygienist patients will meet.</source>
+        <target>Rendert die Menschen des Studios als Schwarzweiß-Porträts, die beim Scrollen an ihren Platz gleiten, jeweils mit Name, Rolle, Qualifikation und kurzer Vorstellung; auf dem Telefon scrollt die Reihe seitlich. Verwenden Sie es für: das Team, eine neue Ärztin oder einen neuen Arzt, die Dentalhygienikerin, die Patienten treffen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.short">
+      <segment state="final">
+        <source>**Black-and-white portraits** with name, role, credentials and a **short bio**. Ideal for *the doctors and the hygienist*.</source>
+        <target>**Schwarzweiß-Porträts** mit Name, Rolle, Qualifikation und **kurzer Vorstellung**. Ideal für *die Ärzte und die Dentalhygienikerin*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.keywords">
+      <segment state="final">
+        <source>team | portraits | doctors | dentist | staff | people | bio | credentials | hygienist | about us || team members | faces | profile | black and white | photo | roles | qualifications | new doctor | introduction | who you meet | practice team | specialists | prosthodontist | surgeon | experience | biography | people cards | staff list | colleagues | founders</source>
+        <target>team | porträts | ärzte | zahnarzt | mitarbeiter | menschen | vorstellung | qualifikation | dentalhygienikerin | über uns || teammitglieder | gesichter | profil | schwarzweiß | foto | rollen | ausbildung | neuer arzt | kennenlernen | wen sie treffen | praxisteam | spezialisten | prothetik | chirurg | erfahrung | lebenslauf | personenkarten | mitarbeiterliste | kollegen | gründer</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.group">
+      <segment state="final">
+        <source>Studio</source>
+        <target>Studio</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.title">
+      <segment state="final">
+        <source>Patient reviews</source>
+        <target>Patientenstimmen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.description">
+      <segment state="final">
+        <source>Renders patient notes on the ultramarine band as a slider with arrows and dots: each quote with the patient’s first name and treatment, under a headline and a short lead. Use it for: reviews after a treatment, kind words about a visit, notes patients shared with permission.</source>
+        <target>Rendert Notizen von Patienten auf dem ultramarinblauen Band als Slider mit Pfeilen und Punkten: jedes Zitat mit Vornamen und Behandlung, unter einer Überschrift und einem kurzen Einleitungstext. Verwenden Sie es für: Bewertungen nach einer Behandlung, freundliche Worte zu einem Besuch, Notizen, die Patienten mit ihrer Erlaubnis teilen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.short">
+      <segment state="final">
+        <source>**Patient quotes** on the ultramarine band, a **slider** with name and treatment. Ideal for *reviews after a treatment*.</source>
+        <target>**Patientenzitate** auf dem ultramarinblauen Band, ein **Slider** mit Name und Behandlung. Ideal für *Bewertungen nach einer Behandlung*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.keywords">
+      <segment state="final">
+        <source>reviews | testimonials | patient quotes | slider | feedback | kind words | ratings | experiences | trust | social proof || patient reviews | quotes | stories | references | carousel | arrows | dots | ultramarine band | blue band | treatment reviews | whitening reviews | satisfied patients | voices | recommendations | statements | thank you notes | comments | after treatment | word of mouth | opinions</source>
+        <target>bewertungen | stimmen | patientenzitate | slider | feedback | freundliche worte | rezensionen | erfahrungen | vertrauen | sozialer beweis || patientenbewertungen | zitate | geschichten | referenzen | karussell | pfeile | punkte | ultramarin-band | blaues band | behandlungsbewertungen | bleaching-bewertungen | zufriedene patienten | erfahrungsberichte | empfehlungen | aussagen | dankesworte | kommentare | nach der behandlung | mundpropaganda | meinungen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.group">
+      <segment state="final">
+        <source>Patients</source>
+        <target>Patienten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment state="final">
+        <source>Questions</source>
+        <target>Fragen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment state="final">
+        <source>Renders a list of questions that open to their answers, built on native details elements so every answer reads without JavaScript, under a headline with an optional link to all questions. Use it for: questions before a treatment, booking and payment questions, the full FAQ page.</source>
+        <target>Rendert eine Liste von Fragen, die sich zu ihren Antworten öffnen, gebaut aus nativen details-Elementen, damit jede Antwort auch ohne JavaScript lesbar ist, unter einer Überschrift mit optionalem Link zu allen Fragen. Verwenden Sie es für: Fragen vor einer Behandlung, Fragen zu Buchung und Bezahlung, die vollständige FAQ-Seite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment state="final">
+        <source>**Questions that open** to plain answers, readable without JavaScript, with a link to **all questions**. Ideal for *what patients ask first*.</source>
+        <target>**Fragen, die sich öffnen**, mit klaren Antworten, lesbar ohne JavaScript, mit Link zu **allen Fragen**. Ideal für *das, was Patienten zuerst fragen*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment state="final">
+        <source>faq | questions | answers | accordion | expandable | help | before you book | treatment questions | payment | whitening questions || frequently asked questions | q and a | details | collapsible | toggle | patient questions | costs | insurance | pregnancy | aftercare | sensitivity | how long | safety | information | support | answers list | open and close | practical information | booking questions | all questions</source>
+        <target>faq | fragen | antworten | akkordeon | aufklappbar | hilfe | vor der buchung | behandlungsfragen | bezahlung | bleaching-fragen || häufige fragen | fragen und antworten | details | einklappbar | umschalten | patientenfragen | kosten | versicherung | schwangerschaft | nachsorge | empfindlichkeit | wie lange | sicherheit | informationen | unterstützung | antwortliste | öffnen und schließen | praktische informationen | buchungsfragen | alle fragen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment state="final">
+        <source>Patients</source>
+        <target>Patienten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment state="final">
+        <source>Booking</source>
+        <target>Buchung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment state="final">
+        <source>Renders the booking section on charcoal: a headline, a lead, the studio’s details as facts (address, hours, phone, reply time) and the booking request form from the site’s data folder; a link ending in #topic= preselects the treatment. Without a form it shows the details with a Book a visit button. Use it for: booking a visit, evening or first appointments, the end of every treatment page.</source>
+        <target>Rendert den Buchungsabschnitt auf Anthrazit: Überschrift, Einleitung, die Angaben des Studios als Fakten (Adresse, Zeiten, Telefon, Antwortzeit) und das Anfrageformular aus dem Datenordner der Site; ein Link mit #topic= wählt die Behandlung vor. Ohne Formular zeigt er die Angaben mit dem Button „Besuch buchen“. Verwenden Sie es für: einen Besuch buchen, Abend- oder Ersttermine, das Ende jeder Behandlungsseite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment state="final">
+        <source>The **booking request form** with the studio’s details: address, hours and **reply time**. Ideal for *the end of any page*.</source>
+        <target>Das **Buchungsformular** mit den Angaben des Studios: Adresse, Zeiten und **Antwortzeit**. Ideal für *das Ende jeder Seite*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment state="final">
+        <source>booking | book a visit | appointment | contact | form | request | opening hours | address | phone | reply time || reservation | enquiry | contact form | booking form | visit request | evening appointments | first visit | consultation | studio details | directions | parking | call us | email | schedule | treatment topic | next step | call to action | availability | get in touch | location</source>
+        <target>buchung | besuch buchen | termin | kontakt | formular | anfrage | öffnungszeiten | adresse | telefon | antwortzeit || reservierung | anfrageformular | kontaktformular | buchungsformular | terminanfrage | abendtermine | erstbesuch | beratung | studioangaben | anfahrt | parken | anrufen | e-mail | terminplan | behandlungsthema | nächster schritt | handlungsaufruf | verfügbarkeit | kontakt aufnehmen | standort</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment state="final">
+        <source>Book a visit</source>
+        <target>Besuch buchen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.title">
+      <segment state="final">
+        <source>Fee table</source>
+        <target>Honorartabelle</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.description">
+      <segment state="final">
+        <source>Renders fees as groups of price rows: each group with a title, a short text, its rows (item, price, detail) and a link, under a headline, a lead and a note on date, currency and tax. Use it for: what a treatment costs, membership and top-up fees, the full price list.</source>
+        <target>Rendert Honorare als Gruppen von Preiszeilen: jede Gruppe mit Titel, kurzem Text, ihren Zeilen (Leistung, Preis, Detail) und einem Link, unter Überschrift, Einleitung und einem Hinweis zu Stand, Währung und Steuer. Verwenden Sie es für: was eine Behandlung kostet, Mitgliedschafts- und Auffrischungsgebühren, die vollständige Preisliste.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.short">
+      <segment state="final">
+        <source>**Fee groups with price rows**: item, price and detail, with a **dated note**. Ideal for *what a treatment costs*.</source>
+        <target>**Honorargruppen mit Preiszeilen**: Leistung, Preis und Detail, mit einem **datierten Hinweis**. Ideal für *was eine Behandlung kostet*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.keywords">
+      <segment state="final">
+        <source>fees | prices | price list | costs | fee table | price rows | tariff | quote | whitening fees | membership || pricing | rates | charges | cost overview | price groups | from price | per tooth | session | top-up | home trays | included | tax | currency | payment | budget | estimate | price table | treatment costs | rate card | what it costs</source>
+        <target>honorare | preise | preisliste | kosten | honorartabelle | preiszeilen | tarif | kostenvoranschlag | bleaching-preise | mitgliedschaft || preisgestaltung | sätze | gebühren | kostenübersicht | preisgruppen | ab-preis | pro zahn | sitzung | auffrischung | schienen für zuhause | inklusive | steuer | währung | bezahlung | budget | schätzung | preistabelle | behandlungskosten | preisblatt | was es kostet</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.group">
+      <segment state="final">
+        <source>Treatments</source>
+        <target>Behandlungen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment state="final">
+        <source>Journal and related pages</source>
+        <target>Journal und verwandte Seiten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment state="final">
+        <source>Renders cards for pages, from each page’s image, title and abstract: the newest journal article large and the rest below, or a row of hand-picked pages under a headline. Use it for: the journal, read next at the end of an article, related treatments.</source>
+        <target>Rendert Karten für Seiten aus Bild, Titel und Kurztext jeder Seite: den neuesten Journal-Artikel groß und die übrigen darunter oder eine Reihe ausgewählter Seiten unter einer Überschrift. Verwenden Sie es für: das Journal, „Weiterlesen“ am Ende eines Artikels, verwandte Behandlungen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment state="final">
+        <source>**Page cards** with image, title and abstract: the **journal** or a row of related pages. Ideal for *read next*.</source>
+        <target>**Seitenkarten** mit Bild, Titel und Kurztext: das **Journal** oder eine Reihe verwandter Seiten. Ideal für *Weiterlesen*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment state="final">
+        <source>journal | articles | related pages | read next | blog | page cards | teasers | latest articles | posts | stories || news | magazine | article list | cards | related treatments | recommended | more to read | guides | abstract | cover image | featured article | archive | knowledge | tips | care guide | link cards | page teasers | reading list | editorial | updates</source>
+        <target>journal | artikel | verwandte seiten | weiterlesen | blog | seitenkarten | teaser | neueste artikel | beiträge | geschichten || neuigkeiten | magazin | artikelliste | karten | verwandte behandlungen | empfohlen | mehr lesen | ratgeber | kurztext | titelbild | hauptartikel | archiv | wissen | tipps | pflegeratgeber | linkkarten | seitenteaser | leseliste | redaktionell | aktuelles</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment state="final">
+        <source>Journal</source>
+        <target>Journal</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -339,8 +339,8 @@ svg.nf__mosaic rect { fill: #251f19; fill-opacity: .018; }
 .byo__lede strong { color: var(--grey-900); font-weight: 500; }
 /* A page title's painting (Security, Changelog, About): a wide strip, the way upstream crops its
    screens under a page title on tablets (.page .wfhero img), at every width. */
-.page .phero + .wfhero img { height: auto; aspect-ratio: 1240 / 440; object-fit: cover; }
-@media (width <= 810px) { .page .phero + .wfhero img { aspect-ratio: 16 / 10; } }
+.page .phero + .wfhero img, .tpl-element-preview .phero + .wfhero img { height: auto; aspect-ratio: 1240 / 440; object-fit: cover; }
+@media (width <= 810px) { .page .phero + .wfhero img, .tpl-element-preview .phero + .wfhero img { aspect-ratio: 16 / 10; } }
 /* A numbered list that is not the page's title (Security's data handling, the release notes): the
    section heading size instead of the page title's, links in ink. */
 h2.legal__title { font-weight: var(--h2-weight); font-size: var(--h2-size); line-height: var(--h2-line); letter-spacing: -.01em; text-wrap: balance; }
@@ -349,7 +349,7 @@ h2.legal__title { font-weight: var(--h2-weight); font-size: var(--h2-size); line
 .legal__num { color: var(--x-grey-500); }
 .phero__lede { text-wrap: pretty; }
 /* Tiles with a visible title (Security, About): the product-section head above them. */
-.page .wfgrid--titled { padding-top: 40px; }
+.page .wfgrid--titled, .tpl-element-preview .wfgrid--titled { padding-top: 40px; }
 .wfgrid--titled .wfgrid__header { margin-bottom: 32px; }
 .byo--left .byo__media { order: -1; }
 /* Phones stack every split the same way, text first (upstream's single "build your own" does), so
@@ -496,3 +496,46 @@ a.bcard__link:hover .bcard__media img { transform: scale(1.03); }
 .authors { padding: 40px 0; display: flex; flex-direction: column; gap: 16px; }
 .authors__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
 @media (width <= 810px) { .authors__list { grid-template-columns: 1fr; } }
+/* One or two authors: as many columns as authors, so no empty column is left in the row. */
+@media (width > 810px) {
+  .authors__list:has(> :only-child) { grid-template-columns: 1fr; }
+  .authors__list:has(> :first-child:nth-last-child(2)) { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ------------------------------------------------------------------ Visual Editor
+   Scoped with :has(ve-editable-text), so only the editing view changes: the review cards stand
+   still and wrap into rows (every card reachable, the loop's copy gone, no fading edges), and the
+   billing switch shows its raw labels and discount chip as one editable line under it. */
+.marquee:has(ve-editable-text) { -webkit-mask-image: none; mask-image: none; }
+.marquee__track:has(ve-editable-text) { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 10px; animation: none; }
+.marquee__track:has(ve-editable-text) > .tcard[aria-hidden="true"] { display: none; }
+.pricing__fields { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--grey-600); }
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) .nav-bar > .nav { padding-right: 72px; }
+
+/* The privacy note's link (form definitions, StaticText inline HTML): the note's colour, underlined
+   (the browser's blue otherwise). */
+.cform__note a, .wl__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.cform__note a:hover, .wl__note a:hover { color: var(--grey-900); }
+
+/* ------------------------------------------------------------------ element library previews
+   The Visual Editor's "+" panel previews one section without the page shell (Architecture.md §7):
+   main.tpl-element-preview stands in for upstream's .page > main.container (centred column, 20 px
+   gutters), so a section keeps the width and gutters it has on a page. */
+main.tpl-element-preview { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* Centred under the closing call to action, in the column of the page: Geist small print. */
+.pnote { padding: 8px 0 48px; }
+.pnote__in { display: grid; gap: 6px; max-width: 640px; margin: 0 auto; font-family: var(--font-ui); font-size: 13px; line-height: 1.55; text-align: center; color: var(--grey-800); }
+.pnote__in p { margin: 0; }
+.pnote__in p + p { font-size: 12px; }
+.pnote__in a { color: var(--grey-900); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--grey-400); }
+.pnote__in a:hover { text-decoration-color: currentColor; }

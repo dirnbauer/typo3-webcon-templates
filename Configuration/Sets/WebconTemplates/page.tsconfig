@@ -280,12 +280,14 @@ TCEFORM.tt_content {
 # Core content elements on template sites (text, textmedia, image, header, shortcut, form):
 # the theme and neutral core skins read frame_class as the tone (data-tpl-tone / the theme's
 # section colours) and ignore core's Layout 1-3 and frames (Ruler before, Indent, No frame …).
-# Offer exactly what they render: layout "Standard" only, the four tones. Theme sets rename the
+# Offer exactly what they render: layout "Standard" only (text also "Note", layout 90), the four tones. Theme sets rename the
 # tones with frame_class.types.<ctype>.altLabels like they do for the archetypes.
 TCEFORM.tt_content {
   layout.types.text {
     keepItems = 0
     altLabels.0 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.default
+    # "Note": one or two quiet lines in the theme's small print (CoreContent/Templates/Note)
+    addItems.90 = LLL:EXT:webcon_templates/Resources/Private/Language/labels.xlf:variant.note
   }
   frame_class.types.text {
     keepItems = default

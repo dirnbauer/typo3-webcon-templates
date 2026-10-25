@@ -290,13 +290,33 @@ sections:
 pages:
   - key: home
     route: /
-    title: Tasting counter
+    title: 'Template: Ombra (restaurant)'
     navTitle: Home
+    # The page tree names the template; menus and breadcrumbs keep the nav title, the browser
+    # title (websiteTitle: seo_title) keeps upstream's home title.
+    fields:
+      seo_title: 'Tasting counter'
     slug: /
     backendLayout: WebconOmbraHome
     backendLayoutNextLevel: WebconOmbraPage
     description: 'Ombra is a counter for twelve behind an unmarked door in the old quarter: one menu, one season, one fire at the centre of the room. Six courses, two seatings, Wednesday to Saturday.'
-    content: [hero, marquee, concept, tasting, chef, interior, reserve]
+    content:
+      - hero
+      - marquee
+      - concept
+      - tasting
+      - chef
+      - interior
+      - reserve
+      # The thank-you to the template's author, the last element above the footer: core text,
+      # variant "Note" (layout 90, CoreContent/Templates/Note), no visible heading.
+      - key: thanks
+        ctype: text
+        layout: 90
+        header_layout: 100
+        fields:
+          header: Thank you
+          bodytext: '<p>Thank you, Andrei Alba. This site is Ombra by Andrei Alba (xocothemes), shared under the <a href="https://github.com/xocothemes/ombra/blob/3d005a7eef5b9fd624e6af2861e1a32fb8997599/LICENSE">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href="https://github.com/xocothemes/ombra">Original on GitHub</a></p><p>© 2026 Andrei Alba · MIT · <a href="{{page:credits}}">Image credits and licences</a></p>'
     children:
       - key: concept-link
         title: Concept
@@ -1447,7 +1467,7 @@ pages:
             fields:
               eyebrow: About this site
               header: 'Image *credits*'
-              lead: 'Five images come with the Ombra template: its author made them with OpenAI’s gpt-image (each carries a C2PA manifest) and publishes them under the MIT licence. The other thirty-three were generated for this demo in the same light. The cooks, the growers, the room and the dishes are fictional.'
+              lead: 'Five images come with the Ombra template: its author made them with OpenAI’s gpt-image (each carries a C2PA manifest) and publishes them under the MIT licence. The other thirty-six were generated for this demo in the same light. The cooks, the growers, the room and the dishes are fictional.'
           - key: credits
             ctype: textmedia
             header_layout: 100
@@ -1494,7 +1514,7 @@ pages:
           header: Ombra reservation form
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ombra/reservation.form.yaml'
+            settings.persistenceIdentifier: '{{form:reservation}}'
       # TYPO3 renders a link page's target in place when its slug is opened (PageInformationFactory
       # resolves doktype 3 → page), so /concept answered 200 with a copy of home. The menu links to
       # #concept directly; this redirect sends anyone who opens the slug to the section.
@@ -1506,3 +1526,174 @@ pages:
           target: '{{page:home}}#concept'
           target_statuscode: 307
           disable_hitcount: 1
+
+# Element library (Visual Editor "+" panel, Architecture.md §7, AddingATemplate.md step 11a): one
+# demo record per archetype the theme set keeps, seeded into the "Element library" folder (7901),
+# in the order the panel lists them. Each is a winter example no page shows: truffle week, the
+# winter larder, a chef's table for six, the winter pairing, the longest night, December bookings,
+# allergies, the journal. Images: three generated for the library (derived/library-*.webp), the
+# rest are the site's own photos in a different role.
+library:
+  # Opening: the page title band (variant 14), the h1 of a new inner page.
+  - key: hero
+    ctype: webcon_templates_hero
+    layout: 14
+    header_layout: 1
+    frame_class: default
+    fields:
+      eyebrow: Truffle week
+      header: 'White truffle,|*shaved at the counter*'
+      lead: 'For two weeks in late November a forager from the hills brings white truffles to the back door each morning. They are weighed at the pass and shaved over three of the six movements, at the counter, in front of the guest who eats them.'
+      caption: 'The morning’s truffles, weighed at the pass'
+      cta_label: Reserve a seat
+      cta_link: '{{page:reserve}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-library-truffle-3c2438a3.webp', alt: 'A white truffle and a few shavings on a raku plate beside a truffle slicer on the oak counter'}
+    collections:
+      webcon_facts:
+        - {fields: {label: Truffle week, value: '18 – 28 November'}}
+        - {fields: {label: Supplement, value: '€95 per guest'}}
+        - {fields: {label: Shaved over, value: Three of six movements}}
+  # Ingredient ticker: the winter larder drifting between ember asterisks (header = its accessible name).
+  - key: marquee
+    ctype: webcon_templates_marquee
+    layout: 10
+    header_layout: 100
+    frame_class: default
+    fields:
+      header: Winter larder
+    collections:
+      webcon_items:
+        - {fields: {title: White Truffle}}
+        - {fields: {title: Chestnut Smoke}}
+        - {fields: {title: Blood Orange}}
+        - {fields: {title: Cardoon}}
+        - {fields: {title: Smoked Eel}}
+        - {fields: {title: Black Kale}}
+        - {fields: {title: Juniper}}
+        - {fields: {title: Salt Cod}}
+        - {fields: {title: Sheep’s Whey}}
+        - {fields: {title: Burnt Honey}}
+  # Story with photographs (editorial): the chef's table for six by the bread oven, with the quote.
+  - key: split
+    ctype: webcon_templates_split
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: The chef’s table
+      header: 'Six chairs|*by the bread oven*'
+      subheader: 'Once a month the old bread table in the kitchen is laid for six, an arm’s length from the fire and the cooks.'
+      bodytext: '<p>On the last Wednesday of each month, while the counter serves its two seatings, six guests sit at the scrubbed table where the morning’s loaves are shaped. Elia cooks for them himself: the six movements of the night and three more that are still being tried, carried straight from the hearth.</p><p>You hear every call at the pass and see each plate finished. The table seats six exactly, so it is booked as one: for a birthday, a small team or six friends who like to watch.</p>'
+      caption: 'The morning loaves, on the same table'
+      quote_text: '“Six chairs and a warm oven: that is how Ombra began, in a borrowed bakery.”'
+      author: Elia Marchetti
+      role: Chef
+      cta_label: Reserve a seat
+      cta_link: '{{page:reserve}}#occasion=Private'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-bread-6b4aed63.webp', alt: 'Torn sourdough and a dish of ash-streaked butter on an oak board'}
+      images:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-library-table-b6bf85ea.webp', alt: 'An old bread table laid for six in the kitchen beside the glowing bread oven'}
+    collections:
+      webcon_facts:
+        - {fields: {label: Evening, value: Last Wednesday of the month}}
+        - {fields: {label: Six guests, value: 'Nine movements, €330 each'}}
+  # Tasting menu: the winter pairing as the menu list, each glass with its region in ember capitals.
+  - key: itemlist
+    ctype: webcon_templates_itemlist
+    layout: 10
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      eyebrow: Winter pairing
+      header: 'Five pours|*for the cold months*'
+      lead: 'In winter the pairing turns darker and older: whites aged under their own yeast, reds from high, cold slopes, and a sherry for the chestnuts.'
+      caption: 'From the cellar under the lane'
+      note: 'Five pours and a digestif, €165 per guest, or three pours for €95. Poured from Wednesday 2 December.'
+      cta_label: Wine and pairings
+      cta_link: '{{page:wine}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-library-winter-114f2046.webp', alt: 'Five glasses of the winter pairing in a row on the oak counter, from pale gold to mahogany'}
+    collections:
+      webcon_items:
+        - {fields: {kicker: I, title: Savagnin, accent: under its veil, category: From, text: 'Aged four years under its own yeast: walnut, dried apple and salt, poured with the bread and the first cold movement.', value: 'Jura — 2019'}}
+        - {fields: {kicker: II, title: Godello, accent: on slate, category: From, text: 'Broad and saline, from old vines above the river Sil, for the langoustine and anything cooked in its shell.', value: 'Valdeorras — 2021'}}
+        - {fields: {kicker: III, title: Poulsard, accent: pale and cool, category: From, text: 'A light red served cool from the cellar, with the beetroot from the ash and the first of the truffle.', value: 'Jura — 2021'}}
+        - {fields: {kicker: IV, title: Garnacha, accent: from the high slopes, category: From, text: 'Old bush vines at nine hundred metres: dark fruit with a cold mountain edge, opened an hour before the lamb.', value: 'Sierra de Gredos — 2017'}}
+        - {fields: {kicker: V, title: Amontillado, accent: twelve years old, category: From, text: 'Dry, nutty and long, poured with the grain ice and the chestnuts roasted at the edge of the hearth.', value: 'Montilla — solera'}}
+        - {fields: {kicker: VI, title: Pear eau-de-vie, accent: from the orchard, category: From, text: 'Distilled from the orchard’s own pears and served cold in a small glass, as the fire is banked.', value: 'The house — 2024'}}
+  # Room photograph with notes: the longest night, the counter as one table, three notes below.
+  - key: banner
+    ctype: webcon_templates_banner
+    layout: 11
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      eyebrow: 21 December
+      header: 'The longest night,|*a fire until morning*'
+      lead: 'Once a year the twelve stools become one table: a single seating at seven, nine movements, and the hearth kept going until the sun comes up.'
+      cta_label: Reserve a seat
+      cta_link: '{{page:reserve}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-fire-e7830194.webp', alt: 'Oak and vine cuttings burning high in the brick hearth behind the laid counter'}
+    collections:
+      webcon_items:
+        - {fields: {title: One seating, text: 'Everyone sits down at seven and nobody hurries: the second seating is not served that night, so the evening can run as long as it likes.'}}
+        - {fields: {title: Nine movements, text: 'Three more than usual. The last is cooked in the embers after midnight and eaten with spoons at the hearth, by whoever is still there.'}}
+        - {fields: {title: Until morning, text: 'The fire is not banked. Guests who stay until eight get bread from the first bake of the new day and coffee by the coals.'}}
+  # Reservation with the request form (data folder): December bookings and the winter dates.
+  - key: contact
+    ctype: webcon_templates_contact
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Winter bookings
+      header: 'December|*at the counter*'
+      lead: 'Bookings for December open on Monday 2 November at ten. Truffle week and the longest night go first: send your request early, and say in the note if a stool by the fire matters to you.'
+      bodytext: '<p>The counter closes for the first two weeks of January and opens again on Wednesday 13 January, with the first menu of the new year.</p>'
+      records: '{{record:data/reservation-form}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-niche-8194b147.webp', alt: ''}
+    collections:
+      webcon_facts:
+        - {fields: {label: December bookings, value: "Open 2 November\nfrom 10:00"}}
+        - {fields: {label: Longest night, value: "21 December\none seating at 19:00"}}
+        - {fields: {label: Closed, value: '1 – 12 January'}}
+  # Questions: a short Q&A about allergies, in two groups.
+  - key: faq
+    ctype: webcon_templates_faq
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Allergies
+      header: 'Cooking|*around allergies*'
+      lead: 'The menu is written at eleven each morning, so the kitchen needs to know before then. Four answers from the cooks, in their own words.'
+      cta_label: Read the questions
+      cta_link: '{{page:questions}}'
+    collections:
+      webcon_items:
+        - {fields: {category: Before the evening, title: 'How far ahead should we tell you?', content: '<p>Two days, in the note for the kitchen when you book. On the evening itself the six movements are written and the mise is cut: we can leave something out, but not cook something new.</p>'}}
+        - {fields: {category: Before the evening, title: 'Can the kitchen cook without milk?', content: '<p>Yes. Olive oil from the terraces takes the place of the ash butter, the grain ice is churned with oat milk, and the raw cream of the first movement becomes a purée of roasted almonds, unless almonds are the trouble too.</p>'}}
+        - {fields: {category: At the counter, title: 'Is the room free of nuts?', content: '<p>No. Hazelnuts are roasted at the edge of the hearth every afternoon and all twelve plates leave one pass. For a severe allergy, ring us before you book: we would rather tell you honestly than on the night.</p>'}}
+        - {fields: {category: At the counter, title: 'Will the cook tell me what is on the plate?', content: '<p>Always. Every plate is finished in front of you by the cook who made it. Ask, and they will name everything on it, down to the salt.</p>'}}
+  # Journal notes: a row of the three notes (related variant), chosen by hand.
+  - key: posts
+    ctype: webcon_templates_posts
+    layout: 16
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      eyebrow: Read first
+      header: 'Three notes|*before you come*'
+      lead: 'Three notes from the people who cook and pour: where the food comes from, how the fire is kept, and why the room has twelve seats.'
+      pages: '{{pageuid:journal-sourcing}},{{pageuid:journal-fire}},{{pageuid:journal-counter}}'
+      cta_label: All notes
+      cta_link: '{{page:journal}}'

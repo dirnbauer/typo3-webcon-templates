@@ -8,12 +8,15 @@
   "pages": [
     {
       "key": "home",
-      "title": "Architecture and structure",
+      "title": "Template: Quell (architect)",
       "slug": "/",
       "backendLayout": "WebconQuellHome",
       "backendLayoutNextLevel": "WebconQuellPage",
       "navTitle": "Index",
       "description": "Mara Quell designs thin concrete shells, timber roofs and rammed earth buildings. Selected work 2009–2024, the practice, and a form to start a project.",
+      "fields": {
+        "seo_title": "Architecture and structure"
+      },
       "content": [
         {
           "key": "hero",
@@ -341,6 +344,17 @@
               }
             ]
           }
+        },
+        {
+          "key": "thanks",
+          "ctype": "text",
+          "colPos": 0,
+          "fields": {
+            "header": "Thank you",
+            "bodytext": "<p>Thank you, Formgong. This site is Quell by Formgong, shared under the <a href=\"https://github.com/formgong/quell-template/blob/v1.0.0/LICENSE\">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href=\"https://github.com/formgong/quell-template\">Original on GitHub</a></p><p>© 2026 Formgong · MIT · <a href=\"{{page:credits}}\">Image credits and licences</a></p>"
+          },
+          "layout": 90,
+          "header_layout": 100
         }
       ],
       "children": [
@@ -4307,7 +4321,7 @@
               "fields": {
                 "header": "Photo credits",
                 "imagecols": 6,
-                "bodytext": "<p>Unless a caption says otherwise (57 of 72 images): <strong>webconsulting</strong>, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP.</p>"
+                "bodytext": "<p>Unless a caption says otherwise (60 of 75 images): <strong>webconsulting</strong>, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP.</p>"
               },
               "header_layout": 100,
               "files": {
@@ -4671,6 +4685,21 @@
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-notes-band-dec78647.webp",
                     "alt": "",
                     "description": "An empty lecture room with wooden benches, a chain model and a plaster vault on the lecturer’s table, in black and white"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-library-pavilion-e91df113.webp",
+                    "alt": "",
+                    "description": "A model of a round timber pavilion on the studio table, its roof a spiral of short pale beams on a ring of slender posts, plaster shell models behind, in black and white"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-library-gym-96260602.webp",
+                    "alt": "",
+                    "description": "Inside a 1960s school gym during its retrofit: old concrete columns and beams under a row of new thin vaults with skylights, timber props still under one side bay"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-library-portrait-6dc17db6.webp",
+                    "alt": "",
+                    "description": "Lucía Ortega at the studio table, looking down at a model of a round timber pavilion, in black and white"
                   }
                 ]
               }
@@ -4731,11 +4760,498 @@
           "header_layout": 100,
           "flexform": {
             "sDEF": {
-              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/Quell/project.form.yaml"
+              "settings.persistenceIdentifier": "{{form:project}}"
             }
           }
         }
       ]
+    }
+  ],
+  "library": [
+    {
+      "key": "hero",
+      "ctype": "webcon_templates_hero",
+      "fields": {
+        "eyebrow": "[Competition entry, 2026]",
+        "header": "Pavilion in the Garden",
+        "lead": "Our entry to an open competition for a summer pavilion in a botanical garden: a round roof of short pine beams, each resting on the next, so that no piece is longer than two people can carry between the glasshouses.",
+        "cta_label": "Start a project",
+        "cta_link": "{{page:contact}}"
+      },
+      "layout": 14,
+      "frame_class": "default",
+      "header_layout": 1,
+      "files": {
+        "image": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-library-pavilion-e91df113.webp",
+            "alt": "A model of a round timber pavilion on the studio table, its roof a spiral of short pale beams on a ring of slender posts, plaster shell models behind, in black and white",
+            "description": "The entry at 1:20 on the studio table."
+          }
+        ]
+      },
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Span",
+              "value": "14 m"
+            }
+          },
+          {
+            "fields": {
+              "label": "Beams",
+              "value": "180, none over 3 m"
+            }
+          },
+          {
+            "fields": {
+              "label": "Centre post",
+              "value": "None"
+            }
+          },
+          {
+            "fields": {
+              "label": "Result",
+              "value": "Second prize"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "statement",
+      "ctype": "webcon_templates_statement",
+      "fields": {
+        "header": "[Keeping a 1960s gym]",
+        "lead": "Four steps between the town’s plan to pull an old school gym down and the first lesson under its new roof, all of them in one summer holiday.",
+        "bodytext": "<p>They work for most sports halls of the 1960s and 1970s: the frames are usually sound, and the roofs are usually the problem.</p>"
+      },
+      "layout": 14,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "kicker": "01",
+              "title": "Cores from the columns",
+              "text": "Twelve cores drilled from the 1964 columns and beams and crushed in our workshop. The frame was stronger than its drawings; only the flat roof had rusted through."
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-service-tests-92dde4e6.webp",
+                  "alt": "Concrete test cylinders and rammed-earth cubes on a shelf beside a test press, in black and white",
+                  "description": "The cores beside the press."
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "02",
+              "title": "A roof over the old plan",
+              "text": "Shallow vaults sketched over the 1964 roof plan, one between each pair of frames and tied at the top of the columns, so the old frame carries only weight."
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-service-structure-ada62b58.webp",
+                  "alt": "A shell sketched in pencil over a roof plan on tracing paper, a card model beside it, in black and white",
+                  "description": "Nine vaults over the old roof plan."
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "03",
+              "title": "One form, nine vaults",
+              "text": "The old slab sawn out in panels and lifted away, then one set of timber forms on rollers, moved along the hall from bay to bay."
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-market-forms-54509ef0.webp",
+                  "alt": "Timber formwork on props for one fold of the roof, in black and white",
+                  "description": "The form for one vault, on its props."
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "04",
+              "title": "A pour a week",
+              "text": "One vault cast every Monday and struck the next. The last went on in the third week of August; the floor came out from under its boards in September."
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-pour-a1ca97a5.webp",
+                  "alt": "Builders pouring concrete onto curved shell formwork",
+                  "description": "A Monday pour."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "split",
+      "ctype": "webcon_templates_split",
+      "fields": {
+        "eyebrow": "[2026, Braga]",
+        "header": "A fifth of the weight",
+        "subheader": "The school gym of 1964 kept its frame, its walls and its floor. Only the flat roof went, and nine shallow vaults five centimetres thin took its place.",
+        "bodytext": "<p>The town had planned to pull the gym down: the flat concrete roof, a quarter of a metre thick, had rusted through above the changing rooms, and a new hall was priced at four times the budget. The cores we drilled told a better story. The columns and beams were sound, and without the old slab they could carry far more than any new roof would ask of them.</p><p>So the slab came off in panels, and nine shallow vaults were cast between the old frames on one set of timber forms that moved along the hall. Steel ties at the top of the columns take the vaults’ thrust, skylights run along every valley, and the roof now weighs three hundred tonnes less. The pupils left in June and came back in September.</p>"
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2,
+      "files": {
+        "image": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-library-gym-96260602.webp",
+            "alt": "Inside a 1960s school gym during its retrofit: old concrete columns and beams under a row of new thin vaults with skylights, timber props still under one side bay",
+            "description": "The new vaults on the old frame, the last bay still on its props."
+          }
+        ]
+      },
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Built",
+              "value": "1964"
+            }
+          },
+          {
+            "fields": {
+              "label": "Old roof",
+              "value": "25 cm slab"
+            }
+          },
+          {
+            "fields": {
+              "label": "New roof",
+              "value": "Nine vaults, 5 cm"
+            }
+          },
+          {
+            "fields": {
+              "label": "Closed for",
+              "value": "One summer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "itemlist",
+      "ctype": "webcon_templates_itemlist",
+      "fields": {
+        "header": "Models first",
+        "lead": "Four models from the years before the Salt Store, made in a rented garage in Porto at a size two people could lift. Each one became a building, or a note."
+      },
+      "layout": 120,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "kicker": "2003",
+              "title": "Chain net",
+              "text": "A market roof, hung upside down",
+              "link": "{{page:covered-market}}"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-chain-model-b842731a.webp",
+                  "alt": "A hanging chain model and its reflection in a mirror, in black and white"
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "2005",
+              "title": "Plaster vault",
+              "text": "The Salt Store at a tenth",
+              "link": "{{page:salt-store}}"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-service-form-33dbd57f.webp",
+                  "alt": "A cloth hanging in a timber frame, filled with wet plaster to find the shape of a vault, in black and white"
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "2006",
+              "title": "Shell and slab",
+              "text": "One footprint, two thicknesses",
+              "link": "{{page:on-thickness}}"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-thickness-ca49708c.webp",
+                  "alt": "A thin plaster shell model beside a thick plaster block, in black and white"
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "2008",
+              "title": "Three shells",
+              "text": "Hypars for a bus shelter competition",
+              "link": "{{page:bus-station}}"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-models-d75aa8bc.webp",
+                  "alt": "Three plaster shell models side by side on the studio table, in black and white"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "testimonials",
+      "ctype": "webcon_templates_testimonials",
+      "fields": {
+        "header": "From the school"
+      },
+      "layout": 13,
+      "frame_class": "tone-accent",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "text": "“The town had a date for pulling our gym down. It is still standing, three hundred tonnes lighter, and the children were back in it on the first day of term.”",
+              "title": "Helena Brás",
+              "accent": "Head teacher, a secondary school in Braga, 2026"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "banner",
+      "ctype": "webcon_templates_banner",
+      "fields": {
+        "header": "Thin, on tour",
+        "caption": "Thin in its first room, Porto 2023. From March 2027 the forty models travel to a school of architecture in Seville.",
+        "cta_label": "The exhibition Thin",
+        "cta_link": "{{page:awards}}"
+      },
+      "layout": 12,
+      "frame_class": "default",
+      "header_layout": 2,
+      "files": {
+        "image": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-exhibition-19307d27.webp",
+            "alt": "White shell models on plinths and a hanging chain model in a long skylit gallery, in black and white"
+          }
+        ]
+      }
+    },
+    {
+      "key": "facts",
+      "ctype": "webcon_templates_facts",
+      "fields": {
+        "eyebrow": "[Specification]",
+        "header": "The footbridge over the Tâmega",
+        "lead": "A shallow concrete arch for walkers and bicycles, on site since September and open in spring 2027: its sizes and how it is being built."
+      },
+      "layout": 11,
+      "frame_class": "tone-muted",
+      "header_layout": 2,
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Structure",
+              "detail": "Shallow concrete arch|Arch and deck in one, in compression"
+            }
+          },
+          {
+            "fields": {
+              "label": "Span",
+              "detail": "38 m between the river walls|Rise 2.4 m, a sixteenth of the span"
+            }
+          },
+          {
+            "fields": {
+              "label": "Thickness",
+              "detail": "18 cm at the crown|45 cm where it meets the walls"
+            }
+          },
+          {
+            "fields": {
+              "label": "Deck",
+              "detail": "3.2 m wide|Walkers, bicycles and a small service vehicle"
+            }
+          },
+          {
+            "fields": {
+              "label": "Formwork",
+              "detail": "Timber falsework on two moored barges|Struck after twenty-eight days"
+            }
+          },
+          {
+            "fields": {
+              "label": "Foundations",
+              "detail": "The old quay walls, tied back into the banks|No pier in the river"
+            }
+          },
+          {
+            "fields": {
+              "label": "Client",
+              "detail": "A town council|Tâmega valley, Portugal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "contact",
+      "ctype": "webcon_templates_contact",
+      "fields": {
+        "header": "[Lecture, 3 December]",
+        "lead": "Mara Quell on the gym in Braga: how a frame from 1964 kept its columns and lost three hundred tonnes of roof. Thursday at six in the main hall, entry free. To reserve a seat, or to ask for the lecture at your own school, choose “A lecture or a visit”.",
+        "bodytext": "<p>In Portuguese with English slides, an hour with questions. The models of the nine vaults stay on the table afterwards.</p>",
+        "records": "{{record:data/project-form}}"
+      },
+      "layout": 12,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Date",
+              "value": "Thursday 3 December, 18:00"
+            }
+          },
+          {
+            "fields": {
+              "label": "Place",
+              "value": "School of architecture, Porto"
+            }
+          },
+          {
+            "fields": {
+              "label": "Entry",
+              "value": "Free, 140 seats"
+            }
+          },
+          {
+            "fields": {
+              "label": "Email",
+              "value": "studio@example.com",
+              "link": "mailto:studio@example.com"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery",
+      "ctype": "webcon_templates_gallery",
+      "fields": {
+        "eyebrow": "[Footbridge, test week]",
+        "header": "Before it meets the river",
+        "lead": "Three days in the workshop before the falsework went out to the barges: a model of the arch under sandbags, the arch drawn by hand, and the rib templates for the forms.",
+        "caption": "The model carried six times the crowd load before the first crack."
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2,
+      "files": {
+        "images": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-services-band-6cc3b8e6.webp",
+            "alt": "A plaster shell model under a load test, sandbags hanging beneath it and dial gauges at its edge, in black and white",
+            "description": "The arch at 1:10, under a crowd of sandbags."
+          },
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-drawing-963c1a6e.webp",
+            "alt": "A pencil drawing of a shell section on a drawing table by the window, in black and white",
+            "description": "The arch, by hand first."
+          },
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-note-formwork-27ce027d.webp",
+            "alt": "Curved plywood rib templates and stacked formwork boards in a workshop, in black and white",
+            "description": "Rib templates for the falsework."
+          }
+        ]
+      }
+    },
+    {
+      "key": "posts",
+      "ctype": "webcon_templates_posts",
+      "fields": {
+        "eyebrow": "[Read next]",
+        "header": "Keeping an old hall",
+        "lead": "A gym we built new in the Minho, the note on why a flat roof has to be thick, and what we do for other architects.",
+        "pages": "{{pageuid:school-gymnasium}},{{pageuid:on-thickness}},{{pageuid:services}}",
+        "cta_label": "See the work",
+        "cta_link": "{{page:work}}"
+      },
+      "layout": 16,
+      "frame_class": "default",
+      "header_layout": 2
+    },
+    {
+      "key": "team",
+      "ctype": "webcon_templates_team",
+      "fields": {
+        "eyebrow": "[At the table this year]",
+        "header": "The student",
+        "lead": "Each year one student joins the long table for six months and works on everything the four of us do, from the first walk across a site to the pours.",
+        "cta_label": "Write to the studio",
+        "cta_link": "mailto:studio@example.com"
+      },
+      "layout": 14,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "title": "Lucía Ortega",
+              "accent": "Student, September to February",
+              "kicker": "Architecture, fifth year, Seville",
+              "text": "Came for the pavilion competition and stayed for the gym in Braga. She built the 1:20 model of the entry beam by beam, and now checks the forms with Tomás before every pour.",
+              "link_label": "The four at the table",
+              "link": "{{page:people}}"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-library-portrait-6dc17db6.webp",
+                  "alt": "Lucía Ortega at the studio table, looking down at a model of a round timber pavilion, in black and white"
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   ]
 }

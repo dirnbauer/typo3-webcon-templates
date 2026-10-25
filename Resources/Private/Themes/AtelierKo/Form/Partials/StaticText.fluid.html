@@ -1,6 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>A short note (the demo notice): plain text, escaped, in upstream's muted mono caption style.</f:comment>
+<f:comment>A short note (the demo notice): inline HTML (links, emphasis; sanitised, t3:// links resolved, block tags dropped), in upstream's muted mono caption style.</f:comment>
 <formvh:renderRenderable renderable="{element}">
-    <f:if condition="{element.properties.text}"><p class="{element.properties.containerClassAttribute} mono text-[0.6875rem] uppercase tracking-[0.05em] text-muted">{formvh:translateElementProperty(element: element, property: 'text')}</p></f:if>
+    <f:if condition="{element.properties.text}"><p class="{element.properties.containerClassAttribute} mono text-[0.6875rem] uppercase tracking-[0.05em] text-muted">{formvh:translateElementProperty(element: element, property: 'text') -> f:sanitize.html() -> f:transform.html() -> f:format.stripTags(allowedTags: '<a><strong><em><b><i><br>')}</p></f:if>
 </formvh:renderRenderable>
 </html>

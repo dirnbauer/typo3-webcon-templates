@@ -3,7 +3,7 @@
     Ocra's thank-you state (upstream .fgk.is-sent .fgk-sent), set by each Ocra definition's
     Confirmation finisher (option templateRootPaths.20). The message is "headline|line|link text"
     with the visitor's name filled in (escaped here); the order form draws upstream's tick. The
-    demo note says that nothing was sent or stored; the link reloads the page at the form.
+    demo note says that nobody answers and how long the submission is kept; the link reloads the page at the form.
 </f:comment>
 <f:variable name="parts" value="{message -> f:split(separator: '|')}" />
 <div class="fgk {form.renderingOptions.ocraVariant} is-sent" id="{form.identifier}">

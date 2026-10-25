@@ -32,7 +32,7 @@
         <div class="max-w-content mx-auto px-4 pt-8">
             <div class="max-w-content">
                 <f:if condition="{standfirst}"><p class="mt-5 text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{article -> f:render.text(field: standfirstField)}</p></f:if>
-                <halftone:molecule.byline record="{article}" date="{true}" class="text-muted mt-6 font-mono text-[0.6875rem] uppercase" />
+                <halftone:molecule.byline record="{article}" date="{true}" editable="{true}" class="text-muted mt-6 font-mono text-[0.6875rem] uppercase" />
             </div>
         </div>
         <f:if condition="{photo.description}"><p class="max-w-content text-muted mx-auto px-4 pt-6 font-mono text-[0.6875rem]">{photo.description}</p></f:if>
@@ -47,7 +47,7 @@
         <div class="{shell} mx-auto px-4">
             <div class="max-w-content">
                 <f:if condition="{standfirst}"><p class="mt-5 text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{article -> f:render.text(field: standfirstField)}</p></f:if>
-                <halftone:molecule.byline record="{article}" date="{true}" class="text-muted mt-6 font-mono text-[0.6875rem] uppercase" />
+                <halftone:molecule.byline record="{article}" date="{true}" editable="{true}" class="text-muted mt-6 font-mono text-[0.6875rem] uppercase" />
             </div>
         </div>
         <f:if condition="{photo}">

@@ -3,7 +3,12 @@
 #   - prototype "standard"; Parley markup comes from the theme set's form.templates.* settings
 #     (Resources/Private/Themes/Parley/Form/), the class names below are upstream's (.cform__field,
 #     .cform__label, .cform__input) so the template CSS styles the form as it is
-#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - core honeypot on, the finishers below (store, mail, confirm), no uploads
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7925),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7925, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: parleyContact
 label: 'Parley: contact'
 type: Form
@@ -15,9 +20,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7925
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Parley: message from {first-name}'
+      recipients:
+        forms@example.com: 'Parley (demo company)'
+      senderAddress: no-reply@example.com
+      senderName: 'Parley website'
+      replyToRecipients:
+        '{work-email}': '{first-name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Contact message'
+  -
     identifier: Confirmation
     options:
-      message: 'Thanks, {first-name}. This is a demo site, so nothing was sent or stored; at a real company a person would answer within one business day.'
+      message: 'Thanks, {first-name}. This is a demo site: your message is stored for 3 months, but nobody will answer. At a real company a person would within one business day.'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/Parley/Form/Templates/Finishers/Confirmation/'
 renderables:
@@ -110,9 +132,9 @@ renderables:
               minimum: 1
               maximum: 2000
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
           containerClassAttribute: cform__note
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We store your message and contact details for 3 months, then delete them. <a href="t3://page?uid=101">Privacy policy</a>'

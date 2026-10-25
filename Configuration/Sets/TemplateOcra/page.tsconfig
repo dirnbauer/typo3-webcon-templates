@@ -86,12 +86,8 @@ TCEFORM.tt_content {
   badge_text.types.webcon_templates_hero.label = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/ocra.xlf:field.wordmark
 }
 
-# The form element offers exactly Ocra's definitions: undo the global form guard
-# (Configuration/page.tsconfig) for them and keep nothing else (other extensions' demo forms).
-TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
-  settings\.persistenceIdentifier.removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/Ocra/order.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/workshop.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/commission.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/wholesale.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/feedback.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/write.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/letter.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/giftcard.form.yaml)
-  settings\.persistenceIdentifier.keepItems = EXT:webcon_templates/Resources/Private/Forms/Ocra/order.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/workshop.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/commission.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/wholesale.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/feedback.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/write.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/letter.form.yaml,EXT:webcon_templates/Resources/Private/Forms/Ocra/giftcard.form.yaml
-}
+# The Form element offers exactly this template's definitions (form_definition records in its
+# Form data folder): Classes/Form/EventListener/TemplateFormGuard.php, not TSconfig.
 
 # The rows' and the letter's "Form" field opens the record browser in the data folder, where the
 # site's Form elements live (Content Blocks cannot narrow the shared records field to tt_content

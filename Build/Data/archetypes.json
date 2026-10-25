@@ -113,8 +113,8 @@
     "marquee": {
       "title": { "en": "Marquee", "de": "Laufband" },
       "description": {
-        "en": "Renders one line of short items that moves slowly across the page, and wraps into a static row when visitors prefer reduced motion. Use it for: an ingredient ticker, a run of short facts, keywords between two sections.",
-        "de": "Rendert eine Zeile kurzer Einträge, die langsam über die Seite läuft und bei reduzierter Bewegung als ruhige Reihe umbricht. Einsetzen für: ein Zutaten-Laufband, eine Reihe kurzer Fakten, Stichworte zwischen zwei Abschnitten."
+        "en": "Renders one line of short items, each a word or phrase with an optional accent, image and link, that moves slowly across the page and stands still when visitors prefer reduced motion; the headline names the band for screen readers. Use it for: an ingredient ticker, a run of short facts or promises, keywords between two sections. Prefer 'Logos' for a strip of client or partner logos.",
+        "de": "Rendert eine Zeile kurzer Einträge, jeder ein Wort oder eine Wendung mit optionalem Akzent, Bild und Link, die langsam über die Seite läuft und bei reduzierter Bewegung stillsteht; die Überschrift benennt das Band für Screenreader. Einsetzen für: ein Zutaten-Laufband, eine Reihe kurzer Fakten oder Versprechen, Stichworte zwischen zwei Abschnitten. Für eine Leiste mit Kunden- oder Partnerlogos besser 'Logos' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -130,8 +130,8 @@
     "statement": {
       "title": { "en": "Statement", "de": "Statement" },
       "description": {
-        "en": "Renders a short editorial statement: eyebrow, large headline, lead and optional rich text, with a few images, small notes and figures around it. Use it for: an approach or philosophy section, a studio introduction, one bold sentence between sections.",
-        "de": "Rendert ein kurzes redaktionelles Statement: Dachzeile, große Überschrift, Vorspann und optionaler Fließtext, mit einigen Bildern, kurzen Notizen und Kennzahlen. Einsetzen für: einen Abschnitt zu Haltung oder Arbeitsweise, die Vorstellung eines Studios, einen einzelnen starken Satz zwischen Abschnitten."
+        "en": "Renders a short editorial statement: eyebrow, large headline, lead and optional rich text, with a few images, small notes and figures around it. Use it for: an approach or philosophy section, a studio introduction, one bold sentence between sections. Prefer 'Split' when the text belongs beside one main image.",
+        "de": "Rendert ein kurzes redaktionelles Statement: Dachzeile, große Überschrift, Vorspann und optionaler Fließtext, mit einigen Bildern, kurzen Notizen und Kennzahlen. Einsetzen für: einen Abschnitt zu Haltung oder Arbeitsweise, die Vorstellung eines Studios, einen einzelnen starken Satz zwischen Abschnitten. Für Text neben einem Hauptbild besser 'Text und Bild' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout", "subheader"] },
@@ -159,8 +159,8 @@
     "split": {
       "title": { "en": "Split", "de": "Text und Bild" },
       "description": {
-        "en": "Renders text beside an image: headline, rich text, an optional quote with its author, and a column of points or facts, with the image on the left or right. Use it for: a concept or about section, a chef or founder portrait, a feature with its specification, a before and after comparison.",
-        "de": "Rendert Text neben einem Bild: Überschrift, Fließtext, ein optionales Zitat mit Urheber:in und eine Spalte mit Punkten oder Fakten, das Bild links oder rechts. Einsetzen für: einen Konzept- oder Über-uns-Abschnitt, das Porträt einer Köchin oder eines Gründers, ein Produktmerkmal mit Daten, einen Vorher-nachher-Vergleich."
+        "en": "Renders text beside an image: headline, rich text, an optional quote with its author, and a column of points or facts, with the image on the left or right. Use it for: a concept or about section, a chef or founder portrait, a feature with its specification, a before and after comparison. Prefer 'Statement' for a headline-led section without an image beside the text.",
+        "de": "Rendert Text neben einem Bild: Überschrift, Fließtext, ein optionales Zitat mit Urheber:in und eine Spalte mit Punkten oder Fakten, das Bild links oder rechts. Einsetzen für: einen Konzept- oder Über-uns-Abschnitt, das Porträt einer Köchin oder eines Gründers, ein Produktmerkmal mit Daten, einen Vorher-nachher-Vergleich. Für einen von der Überschrift getragenen Abschnitt ohne Bild daneben besser 'Statement' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout", "subheader"] },
@@ -189,8 +189,8 @@
     "itemlist": {
       "title": { "en": "Item list", "de": "Liste" },
       "description": {
-        "en": "Renders a vertical list of entries, each with title, optional accent, text, price or value, image and nested facts or links, next to an optional sticky image. Use it for: a tasting menu, treatments or services, a project timeline, numbered principles.",
-        "de": "Rendert eine senkrechte Liste von Einträgen mit Titel, optionalem Akzent, Text, Preis oder Wert, Bild und eingebetteten Fakten oder Links, neben einem optionalen mitlaufenden Bild. Einsetzen für: ein Degustationsmenü, Behandlungen oder Leistungen, eine Projekt-Zeitleiste, nummerierte Grundsätze."
+        "en": "Renders a vertical list of entries, each with title, optional accent, text, price or value, image and nested facts or links, next to an optional sticky image. Use it for: a tasting menu, treatments or services, a project timeline, numbered principles. Prefer 'Cards' when the entries should sit side by side in a grid.",
+        "de": "Rendert eine senkrechte Liste von Einträgen mit Titel, optionalem Akzent, Text, Preis oder Wert, Bild und eingebetteten Fakten oder Links, neben einem optionalen mitlaufenden Bild. Einsetzen für: ein Degustationsmenü, Behandlungen oder Leistungen, eine Projekt-Zeitleiste, nummerierte Grundsätze. Für Einträge nebeneinander in einem Raster besser 'Karten' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -213,8 +213,8 @@
     "cards": {
       "title": { "en": "Cards", "de": "Karten" },
       "description": {
-        "en": "Renders a grid of cards, each with title, text, optional image, price, badge and link. Use it for: process steps, features, products with prices, class or event overviews.",
-        "de": "Rendert ein Raster aus Karten, jede mit Titel, Text und optional Bild, Preis, Badge und Link. Einsetzen für: Ablaufschritte, Merkmale, Produkte mit Preisen, Kurs- oder Terminübersichten."
+        "en": "Renders a grid of cards, each with title and text plus an optional kicker, image, price with period, badge, a few fact rows and a link; single cards can be highlighted. Use it for: process steps, features, products with prices, class or event overviews. Prefer 'Item list' for longer entries read one below the other, such as a menu or a price list.",
+        "de": "Rendert ein Raster aus Karten, jede mit Titel und Text sowie optional Kicker, Bild, Preis mit Zeitraum, Badge, einigen Faktenzeilen und Link; einzelne Karten lassen sich hervorheben. Einsetzen für: Ablaufschritte, Merkmale, Produkte mit Preisen, Kurs- oder Terminübersichten. Für längere Einträge untereinander, etwa eine Speisekarte oder Preisliste, besser 'Liste' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -238,8 +238,8 @@
     "banner": {
       "title": { "en": "Banner", "de": "Banner" },
       "description": {
-        "en": "Renders one large image with a headline, short text and caption, optionally with a few notes underneath. Use it for: a full-width interior or workshop photo, a statement band between sections, a wide image with its credit.",
-        "de": "Rendert ein großes Bild mit Überschrift, kurzem Text und Bildunterschrift, optional mit einigen Notizen darunter. Einsetzen für: ein bildschirmbreites Raum- oder Werkstattfoto, ein Statement-Band zwischen Abschnitten, ein breites Bild mit Bildnachweis."
+        "en": "Renders one large image with a headline, short text, caption and an optional button, followed by a few notes if needed. Use it for: a full-width interior or workshop photo, a statement band between sections, a wide image with its credit. Prefer 'Hero' for the opening section of a page and 'Gallery' for several images.",
+        "de": "Rendert ein großes Bild mit Überschrift, kurzem Text, Bildunterschrift und optionalem Button, bei Bedarf gefolgt von einigen Notizen. Einsetzen für: ein bildschirmbreites Raum- oder Werkstattfoto, ein Statement-Band zwischen Abschnitten, ein breites Bild mit Bildnachweis. Für den Einstieg einer Seite besser 'Hero' verwenden, für mehrere Bilder 'Galerie'."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -292,8 +292,8 @@
     "testimonials": {
       "title": { "en": "Testimonials", "de": "Stimmen" },
       "description": {
-        "en": "Renders quotes from clients or readers with name, role, optional portrait and rating, as a band, a slider, a marquee or a single pull quote. Use it for: reviews, kind words, press quotes.",
-        "de": "Rendert Zitate von Kund:innen oder Lesenden mit Name, Rolle, optionalem Porträt und Bewertung, als Band, Slider, Laufband oder einzelnes Zitat. Einsetzen für: Bewertungen, freundliche Worte, Pressezitate."
+        "en": "Renders quotes from clients or readers with name, role, optional portrait and rating, as a band, a slider, a marquee or a single pull quote. Use it for: reviews, kind words, press quotes. Prefer 'Statement' for a message in your own voice rather than a named speaker's.",
+        "de": "Rendert Zitate von Kund:innen oder Lesenden mit Name, Rolle, optionalem Porträt und Bewertung, als Band, Slider, Laufband oder einzelnes Zitat. Einsetzen für: Bewertungen, freundliche Worte, Pressezitate. Für eine Botschaft in eigener Sache ohne namentlich genannte Person besser 'Statement' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -349,8 +349,8 @@
     "pricing": {
       "title": { "en": "Pricing", "de": "Preise" },
       "description": {
-        "en": "Renders prices as notes or plan cards, each with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans.",
-        "de": "Rendert Preise als Notizen oder Tarifkarten mit Name, Preis, Zeitraum, Badge und Leistungsliste, optional mit einem Monat-Jahr-Umschalter, der ohne JavaScript funktioniert. Einsetzen für: Honorare, Mitgliedschaften, Abo-Tarife."
+        "en": "Renders prices as notes, plan cards or a comparison table, each plan with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans. Prefer 'Facts' for plain label and value pairs without plans or buttons.",
+        "de": "Rendert Preise als Notizen, Tarifkarten oder Vergleichstabelle, jeder Tarif mit Name, Preis, Zeitraum, Badge und Leistungsliste, optional mit einem Monat-Jahr-Umschalter, der ohne JavaScript funktioniert. Einsetzen für: Honorare, Mitgliedschaften, Abo-Tarife. Für schlichte Paare aus Bezeichnung und Wert ohne Tarife oder Buttons besser 'Fakten' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -381,8 +381,8 @@
     "facts": {
       "title": { "en": "Facts", "de": "Fakten" },
       "description": {
-        "en": "Renders label and value pairs as a band, a specification table, a sidebar rail or large figures. Use it for: project specifications, key figures, opening hours, a by-the-numbers box.",
-        "de": "Rendert Paare aus Bezeichnung und Wert als Band, Datentabelle, Seitenleiste oder große Zahlen. Einsetzen für: Projektdaten, Kennzahlen, Öffnungszeiten, einen Kasten mit Zahlen."
+        "en": "Renders a set of facts, each a label with its value and an optional detail line and link, as a band, a specification table, a sidebar rail or large figures, with an optional lead, image and note. Use it for: project specifications, key figures, opening hours, a by-the-numbers box. Prefer 'Pricing' when the values are prices for plans that visitors choose between.",
+        "de": "Rendert eine Reihe von Fakten, jeweils Bezeichnung und Wert mit optionaler Detailzeile und Link, als Band, Datentabelle, Seitenleiste oder große Zahlen, dazu optional Vorspann, Bild und Hinweis. Einsetzen für: Projektdaten, Kennzahlen, Öffnungszeiten, einen Kasten mit Zahlen. Für Preise von Tarifen, zwischen denen Besucher:innen wählen, besser 'Preise' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -402,8 +402,8 @@
     "logos": {
       "title": { "en": "Logos", "de": "Logos" },
       "description": {
-        "en": "Renders a row of logos or wordmarks with optional links. Use it for: a client or partner strip, integrations, press mentions.",
-        "de": "Rendert eine Reihe von Logos oder Wortmarken mit optionalen Links. Einsetzen für: eine Leiste mit Kund:innen oder Partnern, Integrationen, Presseerwähnungen."
+        "en": "Renders logos or wordmarks under an optional eyebrow, headline and lead, as a single strip or an integrations grid; each logo carries its name and an optional link and category. Use it for: a client or partner strip, integrations, press mentions, memberships and certifications. Prefer 'Testimonials' for what those clients actually say.",
+        "de": "Rendert Logos oder Wortmarken unter optionaler Dachzeile, Überschrift und Vorspann, als einzelne Leiste oder als Raster von Integrationen; jedes Logo trägt seinen Namen sowie optional Link und Kategorie. Einsetzen für: eine Leiste mit Kund:innen oder Partnern, Integrationen, Presseerwähnungen, Mitgliedschaften und Zertifikate. Für das, was diese Kund:innen sagen, besser 'Stimmen' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -427,8 +427,8 @@
     "contact": {
       "title": { "en": "Contact", "de": "Kontakt" },
       "description": {
-        "en": "Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site's forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information.",
-        "de": "Rendert einen Kontakt- oder Buchungsbereich: Überschrift, Text, Adresse, Fakten wie Öffnungszeiten oder Telefonnummern, ein Bild und ein Formular-Element aus dem Formularordner der Website. Einsetzen für: Reservierungen, Terminbuchungen, Projektanfragen, Informationen zum Besuch."
+        "en": "Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site's forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information. Prefer 'Call to action' for a short closing prompt with buttons and no contact details.",
+        "de": "Rendert einen Kontakt- oder Buchungsbereich: Überschrift, Text, Adresse, Fakten wie Öffnungszeiten oder Telefonnummern, ein Bild und ein Formular-Element aus dem Formularordner der Website. Einsetzen für: Reservierungen, Terminbuchungen, Projektanfragen, Informationen zum Besuch. Für einen kurzen Abschluss mit Buttons und ohne Kontaktdaten besser 'Handlungsaufruf' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -454,8 +454,8 @@
     "cta": {
       "title": { "en": "Call to action", "de": "Handlungsaufruf" },
       "description": {
-        "en": "Renders a call to action: headline, short text and one or two buttons, optionally over an image, with scrolling words or with an embedded newsletter form. Use it for: the closing band of a page, a newsletter sign-up, a waitlist invitation.",
-        "de": "Rendert einen Handlungsaufruf: Überschrift, kurzer Text und ein oder zwei Buttons, optional über einem Bild, mit laufenden Wörtern oder einem eingebetteten Newsletter-Formular. Einsetzen für: das Schlussband einer Seite, eine Newsletter-Anmeldung, eine Einladung auf die Warteliste."
+        "en": "Renders a call to action: headline, short text and one or two buttons, optionally over an image, with a row of small avatars and a note, with scrolling words or with an embedded newsletter form. Use it for: the closing band of a page, a newsletter sign-up, a waitlist invitation. Prefer 'Contact' when the section needs an address, opening hours or a full enquiry form.",
+        "de": "Rendert einen Handlungsaufruf: Überschrift, kurzer Text und ein oder zwei Buttons, optional über einem Bild, mit einer Reihe kleiner Avatare und einem Hinweis, mit laufenden Wörtern oder einem eingebetteten Newsletter-Formular. Einsetzen für: das Schlussband einer Seite, eine Newsletter-Anmeldung, eine Einladung auf die Warteliste. Braucht der Abschnitt Adresse, Öffnungszeiten oder ein vollständiges Anfrageformular, besser 'Kontakt' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -479,8 +479,8 @@
     "posts": {
       "title": { "en": "Posts", "de": "Beiträge" },
       "description": {
-        "en": "Renders teasers for chosen pages or for the subpages of one page, from each page's title, subtitle, abstract, media, author and categories. Use it for: a magazine cover, the latest articles, related reading, a product catalogue.",
-        "de": "Rendert Teaser für gewählte Seiten oder für die Unterseiten einer Seite, aus Titel, Untertitel, Zusammenfassung, Medien, Autor:in und Kategorien jeder Seite. Einsetzen für: ein Magazin-Cover, die neuesten Artikel, weiterführende Lektüre, einen Produktkatalog."
+        "en": "Renders teasers for chosen pages or for the subpages of one page, from each page's title, subtitle, abstract, media, author and categories. Use it for: a magazine cover, the latest articles, related reading, a product catalogue. Prefer 'Cards' for hand-written teasers that do not come from pages.",
+        "de": "Rendert Teaser für gewählte Seiten oder für die Unterseiten einer Seite, aus Titel, Untertitel, Zusammenfassung, Medien, Autor:in und Kategorien jeder Seite. Einsetzen für: ein Magazin-Cover, die neuesten Artikel, weiterführende Lektüre, einen Produktkatalog. Für frei geschriebene Teaser, die nicht aus Seiten stammen, besser 'Karten' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },
@@ -507,8 +507,8 @@
     "gallery": {
       "title": { "en": "Gallery", "de": "Galerie" },
       "description": {
-        "en": "Renders a set of images with captions and credits as a grid, a masonry wall or a photo essay sequence. Use it for: project photos, a studio gallery, a photo essay.",
-        "de": "Rendert eine Bildserie mit Bildunterschriften und Nachweisen als Raster, Mauerwerk-Wand oder Fotoessay-Folge. Einsetzen für: Projektfotos, eine Studio-Galerie, einen Fotoessay."
+        "en": "Renders a set of images with captions and credits as a grid, a masonry wall or a photo essay sequence. Use it for: project photos, a studio gallery, a photo essay, impressions of a room or an event. Prefer 'Banner' for one large image with a headline.",
+        "de": "Rendert eine Bildserie mit Bildunterschriften und Nachweisen als Raster, Masonry-Wand oder Fotoessay-Folge. Einsetzen für: Projektfotos, eine Studio-Galerie, einen Fotoessay, Eindrücke von einem Raum oder einer Veranstaltung. Für ein einzelnes großes Bild mit Überschrift besser 'Banner' verwenden."
       },
       "fields": [
         { "palette": "heading", "fields": ["eyebrow", "header", "header_layout"] },

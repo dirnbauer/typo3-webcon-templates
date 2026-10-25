@@ -1,7 +1,12 @@
 # Atelier Kō's newsletter band (upstream: footer section "New pieces, one email at a time", a
 # JS-only form). The band is a "cta" element (newsletter) in the site's data folder that points at
-# this form's Form element; the theme layout prints it above every footer. Core honeypot on, one
-# Confirmation finisher, nothing mailed or stored (Resources/Private/Forms/_shared/README.md).
+# this form's Form element; the theme layout prints it above every footer. Core honeypot on, the
+# finishers below: store, mail, confirm (Resources/Private/Forms/_shared/README.md).
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7924),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7924, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: atelierkoNewsletter
 label: 'Atelier Kō: newsletter'
 type: Form
@@ -13,9 +18,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7924
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Atelier Kō: newsletter sign-up {email}'
+      recipients:
+        forms@example.com: 'Atelier Kō (demo workshop)'
+      senderAddress: no-reply@example.com
+      senderName: 'Atelier Kō website'
+      replyToRecipients:
+        '{email}': ''
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Newsletter sign-up'
+  -
     identifier: Confirmation
     options:
-      message: 'We will write when a new piece leaves the workshop. This is a demo site, so your address was not stored.'
+      message: 'We will write when a new piece leaves the workshop. This is a demo site: your address is kept for 3 months, and no letter will come.'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/AtelierKo/Form/Templates/Finishers/NewsletterConfirmation/'
 renderables:
@@ -49,9 +71,9 @@ renderables:
               minimum: 3
               maximum: 160
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
           containerClassAttribute: 'ak-note'
-          text: 'A demo: nothing is sent or stored.'
+          text: 'Your address is kept for 3 months. <a href="t3://page?uid=101">Privacy</a>'

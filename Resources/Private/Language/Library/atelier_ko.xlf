@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="webcon_templates_library_atelier_ko" original="EXT:webcon_templates/Resources/Private/Language/Library/atelier_ko.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment>
+        <source>Opening, page title or product</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment>
+        <source>Renders the head of a piece’s page: the photo gallery with its thumbnails beside the name as the page’s h1, the price in mono, a short text, the spec rows (the first is the material the catalogue filters by), the Enquire button, the delivery note and the details that open one at a time. Other variants draw the home opening beside a drifting photo or a plain page title. Use it for: a new piece in the catalogue, the top of any new page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment>
+        <source>The **product head** of a piece: gallery, name, price and **spec rows**, with an Enquire button and details that open one by one. Ideal for *a new piece in the catalogue*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment>
+        <source>product | piece | gallery | price | specification | page title | opening | enquire | made to order | bench || product page | furniture | h1 | chair | table | thumbnails | photo gallery | materials | dimensions | finish | lead time | delivery note | details | hero | page head | headline | intro | first screen | catalogue entry | new piece</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment>
+        <source>Catalogue</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment>
+        <source>Pieces from the catalogue</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment>
+        <source>Renders pieces of the catalogue as product cards, each read from its own page: the photo, the name, the short description and the price, numbered under a self-drawing rule with a quiet link beside the headline; on phones the row scrolls sideways. Other variants list the whole catalogue with category and material filters, related pieces or journal notes. Use it for: a few chosen pieces, pieces in one timber, the end of a page that should lead into the catalogue.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment>
+        <source>**Product cards** for pieces you choose, each with photo, name and **price** read from its own page. Ideal for *three pieces in one timber*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment>
+        <source>pieces | catalogue | product cards | chosen pieces | furniture | prices | oak | walnut | ash | collection || products | shop | catalog | product grid | teasers | numbered cards | picks | featured pieces | related pieces | listing | filters | category | material | journal notes | page cards | more pieces | furniture range | browse | selection | cards row</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment>
+        <source>Catalogue</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.title">
+      <segment>
+        <source>Feature or heading beside text</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.description">
+      <segment>
+        <source>Renders one large photo that unmasks upward as it scrolls in, beside a headline, a short text, a mono specification table and a button; the photo can sit on either side. The editorial variant sets the headline in five columns beside the text. Use it for: one piece or one board in detail, a timber and its figures, a short story with a heading.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.short">
+      <segment>
+        <source>One **large photo** beside a headline, a short text and a **spec table** in mono, with a button. Ideal for *one board or one piece in detail*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.keywords">
+      <segment>
+        <source>feature | spec table | specification | board | timber | photo beside text | wood | dimensions | detail | heading beside text || data sheet | wood spec | plank | lumber | moisture | thickness | origin | cut | figures | facts | image and text | split | large photo | story | editorial | product feature | text block | details table | technical data | material sheet</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.group">
+      <segment>
+        <source>Catalogue</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.title">
+      <segment>
+        <source>Figures band</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.description">
+      <segment>
+        <source>Renders a full-width band between two hairlines: four figures in a row, two on phones, each a mono label over a large number or word that rises in turn as it scrolls in; a figure can link on. The heading names the band for screen readers or shows above it. Use it for: an open day or a visit at a glance, the workshop in numbers, delivery and returns in four words.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.short">
+      <segment>
+        <source>A **band of four figures** between hairlines, each a mono label over a **large number**. Ideal for *an open day at a glance*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.keywords">
+      <segment>
+        <source>figures | numbers | at a glance | open day | facts | key figures | stats | band | visit | dates || statistics | metrics | counters | figures band | spec band | highlights | summary | overview | four facts | opening hours | entry | demonstrations | lead time | workshop in numbers | data | strip | hairlines | big numbers | short facts | quick facts</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.group">
+      <segment>
+        <source>Studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.title">
+      <segment>
+        <source>Three columns</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.description">
+      <segment>
+        <source>Renders columns under hairlines after a self-drawing rule and a headline: each column with a title, a mono label, a short text, optional spec rows such as time and place, and a quiet link; three items sit in three columns, two or four in two (four from wide screens). Use it for: an open day programme, three timbers or finishes, what a visit shows, the pages around a section.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.short">
+      <segment>
+        <source>**Columns under hairlines**, each with title, label, text and **spec rows** such as time and place. Ideal for *an open day programme*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.keywords">
+      <segment>
+        <source>columns | programme | open day | three columns | demonstrations | schedule | timbers | finishes | spec rows | links || program | agenda | timetable | events | workshop day | features | overview | how we work | cards | text columns | hairlines | labels | times | places | steam bending | joinery | drying shed | around the workshop | three points | services</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.group">
+      <segment>
+        <source>Studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment>
+        <source>Numbered steps</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment>
+        <source>Renders numbered steps under hairlines after a self-drawing rule, a headline and a lead: each step with its number in walnut mono, or a word of your own such as Week 1, a title and a short text; four in a row on wide screens, a sideways track on phones. Use it for: a care routine, how a commission or a delivery works, any sequence of four steps.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment>
+        <source>**Numbered steps** under hairlines, each with a number or a word such as *Week 1*, a title and **a short text**. Ideal for a care routine.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment>
+        <source>steps | numbered | care routine | process | how it works | walnut care | first year | sequence | timeline | guide || stages | procedure | instructions | how to | oiling | maintenance | aftercare | commission steps | delivery steps | four steps | weeks | months | checklist | routine | care guide | ordered list | phases | plan | method | order of work</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment>
+        <source>Commissions</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.title">
+      <segment>
+        <source>Photo with a pull quote</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.description">
+      <segment>
+        <source>Renders a portrait-format photo that unmasks upward as it scrolls in, beside one quotation in the large type scale, its mono signature with name and context set outside the quotation, and a short lead below a hairline; a small mono heading can open the text. Use it for: a client’s words about a piece, a maker’s rule, one sentence worth a photo.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.short">
+      <segment>
+        <source>A **portrait photo** beside **one large quotation** with its signature and a short note. Ideal for *a client’s words about a piece*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.keywords">
+      <segment>
+        <source>quote | pull quote | testimonial | client | review | photo | signature | words | commission | dining table || quotation | customer | feedback | voice | statement | blockquote | client story | kind words | reference | portrait photo | interior | home | after delivery | maker quote | founder | citation | experience | opinion | recommendation | story</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.group">
+      <segment>
+        <source>Studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment>
+        <source>Closing band or newsletter</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment>
+        <source>Renders the band that closes a page: the headline in seven columns with a short lead, and a primary and an outline button on the right. The newsletter variant centres the headline over the site’s sign-up form and is printed above every footer from the data folder. Use it for: the next step at the end of a page, an enquiry about a matching piece, a visit or a repair.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment>
+        <source>The **closing band** of a page: headline and lead beside **two buttons**. Ideal for *the next step*, such as a matching table.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment>
+        <source>closing band | call to action | next step | buttons | enquire | ending | newsletter | matching table | dining set | commission || cta | final section | page end | action band | contact prompt | sign up | email list | primary button | outline button | invitation | offer | visit | repair | see the catalogue | write to us | closing words | prompt | footer band | conversion | ask about</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment>
+        <source>Commissions</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment>
+        <source>Enquiry with form</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment>
+        <source>Renders the enquiry section after a self-drawing rule: the headline, a lead and the workshop’s details as mono rows (e-mail, run size, lead time, samples) in five columns, and from column seven the enquiry form from the site’s data folder in underlined fields; a link ending in #topic= preselects the subject. Without a form a button closes the text column. Use it for: trade orders, commissions, visits, any page that should end in a message to the bench.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment>
+        <source>The **enquiry form** beside the workshop’s details: e-mail, **lead time** and samples in mono rows. Ideal for *trade orders and commissions*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment>
+        <source>enquiry | form | contact | trade | commission | email | lead time | samples | order | message || inquiry | contact form | enquiry form | trade order | architects | interior designers | restaurants | hotels | quote | request | write to us | get in touch | details | reply time | topic | next step | business | contract furniture | bulk order | project</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment>
+        <source>Commissions</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment>
+        <source>Questions grouped by topic</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment>
+        <source>Renders questions beside a sticky heading: from column six the questions, grouped under a mono label by their group, each a native details element under hairlines with a plus mark, so every answer reads without JavaScript; the heading column holds a lead and a quiet link to all questions. Use it for: questions about one piece, sizes and timber, ordering, delivery and care.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment>
+        <source>**Questions grouped by topic** beside a sticky heading, each opening to a plain answer, with a link to **all questions**. Ideal for *questions about one piece*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment>
+        <source>questions | faq | answers | grouped | topics | sizes | bench height | care | ordering | accordion || frequently asked questions | q and a | details | expandable | collapsible | help | topic groups | dimensions | seat height | backrest | oak marks | timber | finish | delivery | returns | repairs | before you order | information | all questions | support</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment>
+        <source>Commissions</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.title">
+      <segment>
+        <source>Makers</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.description">
+      <segment>
+        <source>Renders the people of the workshop as profiles under a self-drawing rule: per person a 4:5 portrait that unmasks upward as it scrolls in, beside the role as a mono label, the name in the large heading scale, the years at the bench in walnut mono, a biography under a hairline and a quiet link; profiles alternate sides. Use it for: the two makers, a new apprentice, whoever answers the enquiries.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.short">
+      <segment>
+        <source>**Maker profiles**: a portrait beside the role, the name, the years at the bench and **a short biography**. Ideal for *a new apprentice*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.keywords">
+      <segment>
+        <source>makers | team | portrait | profile | apprentice | biography | people | craftsmen | joiner | about us || maker profiles | staff | faces | who we are | founder | cabinetmaker | woodworker | carpenter | workshop team | bio | role | years at the bench | portrait photo | introduction | new colleague | trainee | hands | craftspeople | personnel | meet the makers</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.group">
+      <segment>
+        <source>Studio</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

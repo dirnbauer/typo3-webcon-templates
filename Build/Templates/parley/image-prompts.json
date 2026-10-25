@@ -193,5 +193,41 @@
             ],
             "chosen": "story-inbox-a"
         }
+    ],
+    "libraryComment": "Generated for the element library's demo records (mapping.yaml library, Architecture.md section 7): the call notes story no page shows. Same pages preamble and command; the chosen attempt is converted with cwebp -q 82 -metadata none into Build/Templates/parley/derived/library-<name>.webp and shipped as an assets.yaml row (role library-<name>).",
+    "library": [
+        {
+            "name": "library-calls",
+            "use": "Opening and page titles (hero 14): the band under the call notes title",
+            "size": "1536x1024",
+            "prompt": "Two broad sandstone mesas facing each other across a quiet desert valley at golden hour, like two people in conversation, a band of warm light running through the gap between them, long soft shadows on the valley floor, high apricot and pink clouds. The two mesas and the valley between them run across the middle third of the canvas.",
+            "alt": "Painted desert valley at golden hour between two facing mesas, warm light in the gap",
+            "attempts": [
+                "library-calls-a"
+            ],
+            "chosen": "library-calls-a"
+        },
+        {
+            "name": "library-dusk",
+            "use": "Call to action (cta 11): the closing band behind the headline",
+            "size": "1536x1024",
+            "prompt": "Low rolling hills of tall golden grass at dusk, gentle wind lines running through the grass, the sun just below the horizon, a wide soft sky of coral, apricot and dusty pink with long thin clouds. The upper half of the canvas is calm, open sky with no strong detail.",
+            "alt": "Painted hills of golden grass under a coral sky at dusk",
+            "attempts": [
+                "library-dusk-a"
+            ],
+            "chosen": "library-dusk-a"
+        },
+        {
+            "name": "library-river",
+            "use": "Text with image (split 10): the Tytotone customer story",
+            "size": "1536x1024",
+            "prompt": "A river winding in one long, calm curve through a terracotta canyon in early morning light, seen from a high rim, the water a ribbon of pale slate-blue and cream reflecting the sky, warm mist in the lower canyon, sage scrub on the ledges. The curve of the river runs through the middle of the canvas.",
+            "alt": "Painted river winding through a terracotta canyon in morning light",
+            "attempts": [
+                "library-river-a"
+            ],
+            "chosen": "library-river-a"
+        }
     ]
 }

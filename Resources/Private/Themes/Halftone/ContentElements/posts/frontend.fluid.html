@@ -107,7 +107,7 @@
     <div class="max-w-wide mx-auto px-4">
         <section id="c{data.uid}" class="mt-14 sm:mt-20" aria-labelledby="c{data.uid}-h">
             <f:variable name="folio"><f:if condition="{storyCount}"><f:render partial="Folio" arguments="{directory: deskStories}" /></f:if></f:variable>
-            <halftone:molecule.deskBar title="{deskTitle}" href="{f:if(condition: desk, then: desk.link)}" folio="{folio -> f:format.trim()}" level="{headingLevel}" id="c{data.uid}-h" />
+            <halftone:molecule.deskBar title="{deskTitle}" href="{f:if(condition: desk, then: desk.link)}" folio="{folio -> f:format.trim()}" level="{headingLevel}" id="c{data.uid}-h"><f:if condition="{data.header}"><f:editMode>{data -> f:render.text(field: 'header')}</f:editMode></f:if></halftone:molecule.deskBar>
             <div class="ht-deskgrid mt-7">
                 <f:if condition="{first}">
                     <f:then>
@@ -162,7 +162,7 @@
             </f:if>
             <halftone:organism.plate image="{photo}" focus="{first.layout}" class="ht-strip plate--bottom flex min-h-[26rem] items-end px-4 py-8 sm:min-h-[34rem] sm:py-12">
                 <div class="max-w-wide mx-auto w-full">
-                    <halftone:molecule.plateHead kicker="{label}" spot="{true}" id="c{data.uid}-h" level="{headingLevel}" title="{first.title}" deck="{first.abstract}" href="{f:uri.page(pageUid: first.uid)}" />
+                    <halftone:molecule.plateHead kicker="{label}" spot="{true}" id="c{data.uid}-h" level="{headingLevel}" title="{first.title}" deck="{first.abstract}" href="{f:uri.page(pageUid: first.uid)}"><f:fragment name="kicker"><f:if condition="{data.header}"><f:editMode>{data -> f:render.text(field: 'header')}</f:editMode></f:if></f:fragment></halftone:molecule.plateHead>
                 </div>
             </halftone:organism.plate>
         </section>

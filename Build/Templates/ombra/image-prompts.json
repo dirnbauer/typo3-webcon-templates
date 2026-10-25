@@ -225,6 +225,24 @@
       "use": "Questions: title band",
       "size": "1024x1536",
       "prompt": "Tall portrait frame. A single place setting at the oak counter just before service: a folded linen napkin on a raku plate, a thin stemmed glass, a horn-handled knife, an unlit beeswax taper and a small brass dish of grey sea salt; the empty stools and the warm glow of the hearth softly out of focus behind. No people, no hands."
+    },
+    {
+      "name": "library-truffle",
+      "use": "Element library: opening demo record, the truffle week title band (no page uses it); model gpt-image-2.5-sunburst, 2026-10-25",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame, close at counter height. A whole white truffle, pale, knobbly and earthy, and a small heap of paper-thin truffle shavings on a small raku plate, beside a steel truffle slicer with a horn handle and a folded linen cloth on the aged oak counter; a beeswax taper burns to one side and the hearth glows softly out of focus behind. No people, no hands."
+    },
+    {
+      "name": "library-table",
+      "use": "Element library: story demo record, the chef's table for six (no page uses it); model gpt-image-2.5-sunburst, 2026-10-25",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame. A corner of the restaurant kitchen after dark: an old scrubbed pine bread table laid for six beside the arched mouth of a brick bread oven, six folded linen napkins on raku plates, thin stemmed glasses, two lit beeswax tapers, a basket of dark sourdough loaves at the end of the table; the kitchen's open hearth glowing orange in the background, copper pans hanging on the plastered wall. No people, no hands."
+    },
+    {
+      "name": "library-winter",
+      "use": "Element library: tasting menu demo record, the winter pairing (no page uses it); model gpt-image-2.5-sunburst, 2026-10-25",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. The winter wine pairing set out on the oak counter by candlelight: five small stemmed glasses in a gentle diagonal row, each holding a different wine, pale gold, deep amber, light ruby, dark garnet and mahogany brown, beside one unlabelled dark bottle and a small raku dish of roasted chestnuts; a beeswax taper and the hearth glow softly out of focus behind. No people, no hands, no labels."
     }
   ]
 }

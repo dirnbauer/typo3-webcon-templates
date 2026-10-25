@@ -3,7 +3,7 @@
 name: webcon-templates/pricing
 typeName: webcon_templates_pricing
 title: 'Pricing'
-description: 'Renders prices as notes or plan cards, each with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans.'
+description: 'Renders prices as notes, plan cards or a comparison table, each plan with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans. Prefer ''Facts'' for plain label and value pairs without plans or buttons.'
 group: webcon_templates
 prefixFields: false
 fields:

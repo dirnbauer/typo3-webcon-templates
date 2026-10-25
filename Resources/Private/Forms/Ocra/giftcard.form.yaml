@@ -1,7 +1,12 @@
 # Ocra's gift card form (beyond the one-pager; built like upstream's order form: chips, a text line
 # with a counter, two fields side by side). The card's value preselects from the fragment
-# (#card=85, JS module topic: the plans on the gift card page link there). Honeypot on, one
-# Confirmation finisher, nothing mailed, stored or charged.
+# (#card=85, JS module topic: the plans on the gift card page link there). Honeypot on, the
+# finishers below (store, mail, confirm), nothing charged.
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7926),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7926, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: ocraGiftcard
 label: 'Ocra: gift card'
 type: Form
@@ -13,6 +18,23 @@ renderingOptions:
     enable: true
     formElementToUse: Honeypot
 finishers:
+  -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7926
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Ocra: gift card request from {name}'
+      recipients:
+        forms@example.com: 'Ocra (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Ocra website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Gift card request'
   -
     identifier: Confirmation
     options:
@@ -131,9 +153,8 @@ renderables:
                   minimum: 3
                   maximum: 160
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
-          ocraStyle: sr
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We keep what you send for 3 months, then delete it. <a href="t3://page?uid=101">Privacy policy</a>'

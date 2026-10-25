@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="webcon_templates_library_short" original="EXT:webcon_templates/Resources/Private/Language/library_short.xlf">
+    <unit id="webcon_templates_hero">
+      <segment>
+        <source>A **page-opening headline** with lead, up to two buttons and one image or a small image set. Ideal for the *first screen* of a home page, a **page title band** or the head of a product page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee">
+      <segment>
+        <source>A **slowly scrolling line** of short words or phrases that stands still for visitors who prefer *reduced motion*. Ideal as a ticker of highlights, ingredients or keywords **between two sections**.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement">
+      <segment>
+        <source>A **short editorial statement** with eyebrow, large headline and lead, optionally framed by images, notes and figures. Ideal for an *approach or philosophy* section or one bold sentence between sections.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split">
+      <segment>
+        <source>A **two-column section** that sets text beside an image, left or right, with an optional quote and a column of points or facts. Ideal for an *about* section, a founder portrait or a **before-and-after** comparison.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist">
+      <segment>
+        <source>A **vertical list of entries**, each with title, text and an optional price, value or image. Ideal for a *menu*, treatments and services, a **timeline** or numbered principles.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards">
+      <segment>
+        <source>A **grid of cards**, each with title, text and an optional image, price, badge and link. Ideal for *features*, process steps, products with prices or an overview of classes and events.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner">
+      <segment>
+        <source>A **single large image** with headline, short text and caption, optionally followed by a few notes. Ideal as a *full-width photo* between sections or a wide image with its credit.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team">
+      <segment>
+        <source>A section presenting the **people behind the site**, each with portrait, name, role and a short bio plus optional profile links. Ideal for a *team page*, a masthead or a list of contributors.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials">
+      <segment>
+        <source>A collection of **client quotes** with name, role, optional portrait and rating, shown as a band, slider, marquee or single *pull quote*. Ideal for **reviews**, kind words and press quotes.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq">
+      <segment>
+        <source>A list of **expandable questions** that open to show their answers and stay readable without JavaScript. Ideal for *frequently asked questions*, booking conditions or practical information for visitors.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing">
+      <segment>
+        <source>A **price overview** as simple fee notes or plan cards, each with price, period, badge and feature list, plus an optional *monthly or annual switch*. Ideal for fees, **memberships** and subscriptions.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts">
+      <segment>
+        <source>A set of **label and value pairs** shown as a band, a specification table, a sidebar rail or large figures. Ideal for *key figures*, project specifications or opening hours at a glance.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos">
+      <segment>
+        <source>A **row of logos or wordmarks**, each with its name and an optional link. Ideal for a *client or partner strip*, an integrations grid or the press titles that have covered you.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact">
+      <segment>
+        <source>A **contact or booking section** with text, address, details such as hours and phone numbers, an image and one **embedded form**. Ideal for *reservations*, appointments, project enquiries or visiting information.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta">
+      <segment>
+        <source>A **call-to-action band** with headline, short text and one or two buttons, optionally over an image or with an embedded *newsletter form*. Ideal for the **closing section** of a page or a waitlist.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts">
+      <segment>
+        <source>A list of **page teasers**, chosen by hand or drawn from the subpages of one page, with title, abstract, image, author and categories. Ideal for the *latest articles*, related reading or a magazine cover.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery">
+      <segment>
+        <source>A **set of captioned images** shown as a grid, a masonry wall or a photo essay sequence. Ideal for *project photos*, a studio gallery or a story told in pictures.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs">
+      <segment>
+        <source>A set of **switchable tab panels**, each with title, text, image and optional rows, listed in order when JavaScript is off. Ideal for *product features*, a **weekly schedule** or practice areas.</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

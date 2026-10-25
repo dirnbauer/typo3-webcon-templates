@@ -426,8 +426,12 @@ sections:
 pages:
   - key: home
     route: /
-    title: 'Furniture, made by hand'
+    title: 'Template: Atelier Kō (furniture)'
     navTitle: Index
+    # The page tree names the template; menus and breadcrumbs keep the nav title, the browser
+    # title (websiteTitle: seo_title) keeps upstream's home title.
+    fields:
+      seo_title: 'Furniture, made by hand'
     slug: /
     backendLayout: WebconAtelierKoHome
     backendLayoutNextLevel: WebconAtelierKoPage
@@ -448,6 +452,15 @@ pages:
               - fields: {title: European Oak, kicker: 'Quiet · structural', text: 'A single grade of slow-grown oak from managed forests in southern Sweden. Quarter-sawn for stability.', link_label: Pieces in oak, link: '{{page:catalogue}}#material=Oak'}
               - fields: {title: Curved Ash, kicker: 'Resilient · sprung', text: 'A small reserve from the south coast, steam-bent over custom forms. Used only where the curve earns it.', link_label: Pieces in ash, link: '{{page:catalogue}}#material=Ash'}
               - fields: {title: American Walnut, kicker: 'Warm · figured', text: 'Bought in single planks from a family mill in Pennsylvania. The grain decides the piece, not the reverse.', link_label: Pieces in walnut, link: '{{page:catalogue}}#material=Walnut'}
+      # The thank-you to the template's author, the last element above the footer: core text,
+      # variant "Note" (layout 90, CoreContent/Templates/Note), no visible heading.
+      - key: thanks
+        ctype: text
+        layout: 90
+        header_layout: 100
+        fields:
+          header: Thank you
+          bodytext: '<p>Thank you, Andrei Alba. This site is Atelier Kō by Andrei Alba (xocothemes), shared under the <a href="https://github.com/xocothemes/atelier-ko/blob/v2.0.0/LICENSE">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href="https://github.com/xocothemes/atelier-ko">Original on GitHub</a></p><p>© 2026 Andrei Alba · MIT · <a href="{{page:credits}}">Image credits and licences</a></p>'
     children:
       - key: catalogue
         uid: 7043
@@ -1361,7 +1374,7 @@ pages:
             frame_class: default
             fields:
               header: Image credits
-              lead: 'The photographs of the pieces, the workshop and the hands were made for the Atelier Kō template by its author with an AI image generator. The others, from the boards and the timbers to the tools, the journal covers and the two makers, were generated for this site. Every place, piece and person shown is fictional.'
+              lead: 'The photographs of the six catalogue pieces, the workshop and the hands were made for the Atelier Kō template by its author with an AI image generator. The others, from the boards and the timbers to the tools, the journal covers, the two makers and their apprentice, were generated for this site. Every place, piece and person shown is fictional.'
           - key: credits
             ctype: textmedia
             header_layout: 100
@@ -1409,7 +1422,7 @@ pages:
           header: Atelier Kō newsletter form
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/AtelierKo/newsletter.form.yaml'
+            settings.persistenceIdentifier: '{{form:newsletter}}'
       - key: enquiry-form
         ctype: form_formframework
         header_layout: 100
@@ -1417,4 +1430,214 @@ pages:
           header: Atelier Kō enquiry form
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/AtelierKo/enquiry.form.yaml'
+            settings.persistenceIdentifier: '{{form:enquiry}}'
+
+# The Visual Editor's element library (Architecture.md §7): one demo record per archetype Atelier Kō
+# skins, seeded into the "Element library" folder 7904 (elementLibrary.storagePid) and copied into a
+# page when an editor picks it in the "+" panel. Each record is a complete, specific example in the
+# workshop's voice that no page shows: a new piece (the Ekdal Dining Bench) with its own product
+# head, three pieces in oak, one walnut board set aside with its spec table, the open workshop day
+# in figures and in a programme, a walnut top's first year, a client's words, a matching table,
+# trade enquiries, bench questions and an apprentice. The picker's names, groups and descriptions
+# come from Resources/Private/Language/Library/atelier_ko.xlf (+ de). Images: Atelier Kō's own,
+# plus three generated for the library (assets.yaml library-*).
+library:
+  # Catalogue: the product head (variant 13) of a piece no catalogue page shows. caption (category)
+  # and subheader (short description) are what the catalogue cards read once it sits on a piece's page.
+  - key: hero
+    ctype: webcon_templates_hero
+    layout: 13
+    header_layout: 1
+    frame_class: default
+    fields:
+      eyebrow: Collection 01 — Seating
+      header: Ekdal Dining Bench
+      subheader: Oiled Oak Dining Bench
+      caption: Seating
+      badge_text: '$1,860'
+      lead: 'A bench for the long side of a dining table: two quarter-sawn oak boards on four splayed legs, whose tenons come right up through the seat and stand just proud of it. Made to the length of your table.'
+      note: Free white-glove delivery in the EU · worldwide on request
+      cta_label: Enquire about this piece
+      cta_link: '{{page:commissions}}#topic=Custom%20commission'
+    files:
+      images:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-ekdal-72c83a3c.webp', alt: 'The Ekdal Dining Bench in oiled oak: a seat of two boards on four splayed legs, the tops of the tenons standing just proud of the seat'}
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-oak-e81678c4.webp', alt: 'A planed board of quarter-sawn oak like the Ekdal’s seat, its ray fleck lit by raking sun'}
+    collections:
+      webcon_facts:
+        - {fields: {label: Material, value: Oak}}
+        - {fields: {label: Dimensions, value: 'L 140–240 × W 34 × H 45 cm'}}
+        - {fields: {label: Finish, value: Hard-wax Oil}}
+        - {fields: {label: Lead time, value: 8 Weeks}}
+      webcon_items:
+        - fields: {title: Made to order, text: 'Cut after you order it, about fifty centimeters shorter than your table so it slides in between the legs. Eight weeks; we send a photograph of the two boards before the first cut.'}
+        - fields: {title: Seats and sizes, text: 'At 180 cm it seats three adults, at 240 cm four. Tell us the length and height of your table; we work out the bench from there and draw it for you first.'}
+        - fields: {title: Finish and care, text: 'Hard-wax oil keeps the oak matt and lets a spill be wiped away. Once a year, rub in a thin coat of the oil we send with the bench.'}
+  # Catalogue: chosen pieces, numbered (variant 12), the three pieces made in oak.
+  - key: posts
+    ctype: webcon_templates_posts
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Three pieces in oak
+      cta_label: All pieces in oak
+      cta_link: '{{page:catalogue}}#material=Oak'
+      pages: '{{pageuid:oken-stool}},{{pageuid:monolith-bench}},{{pageuid:halla-shelf}}'
+  # Catalogue: a feature with the mono spec table (variant 13), one walnut board set aside.
+  - key: split
+    ctype: webcon_templates_split
+    layout: 13
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Board 117, set aside
+      bodytext: '<p>Every commission begins with boards we take out of the stacks and tag with the client’s name. This one is a single flat-sawn walnut plank, unusually wide, bought from the mill in Pennsylvania three winters ago and brought inside six weeks before the first cut. It will become a desk for a study in Utrecht, the top and the drawer front from this one length, so the figure runs on from one into the other.</p>'
+      cta_label: Ask for your own board
+      cta_link: '{{page:commissions}}#topic=Custom%20commission'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-commission-boards-17387aa3.webp', alt: 'Rough-sawn planks of oak and walnut leaning against a plaster wall in low sun, each set aside with a paper tag and a chalk cross'}
+    collections:
+      webcon_facts:
+        - {fields: {label: Timber, value: American walnut}}
+        - {fields: {label: Cut, value: Flat-sawn}}
+        - {fields: {label: Size, value: '3.1 m × 64 cm × 54 mm'}}
+        - {fields: {label: Air-dried, value: 3 years}}
+        - {fields: {label: Moisture, value: 9 %}}
+        - {fields: {label: Set aside for, value: 'A desk, Utrecht'}}
+  # Studio: the figures band (variant 10), the open workshop day at a glance.
+  - key: facts
+    ctype: webcon_templates_facts
+    layout: 10
+    header_layout: 100
+    frame_class: default
+    fields:
+      header: The open workshop day at a glance
+    collections:
+      webcon_facts:
+        - {fields: {label: Open workshop, value: Early June, link: '{{page:visit}}'}}
+        - {fields: {label: Doors open, value: '10–16'}}
+        - {fields: {label: Entry, value: Free}}
+        - {fields: {label: Demonstrations, value: '03'}}
+  # Studio: columns under hairlines (variant 13) with spec rows, the open day's programme.
+  - key: cards
+    ctype: webcon_templates_cards
+    layout: 13
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: On the open workshop day
+      lead: 'Once a year the workshop door stays open from ten to four. Three things happen at set times; the rest of the day you can sit in every piece and ask about anything on the bench.'
+    collections:
+      webcon_items:
+        - fields: {title: Steaming an ash shell, kicker: 'Ash · steam box', text: 'Erik bends a fresh shell for an Arvid Chair over its form. He has about a minute before the ash cools and stiffens.', link_label: Pieces in ash, link: '{{page:catalogue}}#material=Ash'}
+          collections:
+            facts:
+              - {fields: {label: Time, value: '10:30'}}
+              - {fields: {label: Where, value: The steam box}}
+              - {fields: {label: Takes, value: 40 min}}
+        - fields: {title: Choosing a board, kicker: 'Shed · stacks', text: 'A walk through the drying shed: how we read the end grain, and which boards are set aside for this year’s commissions.', link_label: Reading a board, link: '{{page:journal-board}}'}
+          collections:
+            facts:
+              - {fields: {label: Time, value: '12:00'}}
+              - {fields: {label: Where, value: The drying shed}}
+              - {fields: {label: Takes, value: 30 min}}
+        - fields: {title: Wedging a tenon, kicker: 'Bench · joints', text: 'Saga cuts a through-tenon by hand and drives in the walnut wedge. Then the mallet is yours.', link_label: The wedged tenon, link: '{{page:journal-tenon}}'}
+          collections:
+            facts:
+              - {fields: {label: Time, value: '14:00'}}
+              - {fields: {label: Where, value: The long bench}}
+              - {fields: {label: Takes, value: 45 min}}
+  # Commissions (care): numbered steps (variant 14), a walnut top's first year; the kicker replaces the number.
+  - key: itemlist
+    ctype: webcon_templates_itemlist
+    layout: 14
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: A walnut top’s first year
+      lead: 'Walnut is the softest of our three timbers and the one that changes most. What a new walnut top asks of you in its first twelve months, with the bottle of oil that comes with it.'
+    collections:
+      webcon_items:
+        - fields: {kicker: Week 1, title: Leave it bare, text: 'The oil is dry to the touch but still curing. Keep vases, hot dishes and laptops off the top for a week, and wipe it only with a dry cloth.'}
+        - fields: {kicker: Month 1, title: Mind the heat, text: 'Until the oil has hardened all the way through, heat leaves pale rings. A mat or a folded cloth under a teapot or a laptop is enough.'}
+        - fields: {kicker: Month 6, title: Turn it a quarter, text: 'Walnut lightens towards gold where the light falls. Move the fruit bowl now and then, and turn the table when you rearrange the room.'}
+        - fields: {kicker: Year 1, title: The first new coat, text: 'Clean the top, rub in a teaspoon of oil along the grain, wait twenty minutes and buff off the rest. From now on, once a year is enough.'}
+  # Studio: photo with a pull quote (variant 13), a client's words two winters after delivery.
+  - key: testimonials
+    ctype: webcon_templates_testimonials
+    layout: 13
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Two winters later
+      lead: 'Clients write to us after the first year, when the wood has settled into its room. We share their notes with their permission.'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-dining-f088b550.webp', alt: 'A long walnut dining table with an oak bench along one side in a tall-windowed city apartment, late sun across the oiled top'}
+    collections:
+      webcon_items:
+        - {fields: {text: '“We asked for a walnut table for ten. Erik sent photographs of four planks and told us which one he would choose, and why. Two winters later it is still the first thing our guests touch.”', title: Henrike Vogt, accent: 'Dining table, Hamburg'}}
+  # Commissions: the closing band (variant 10), a matching table from the same boards.
+  - key: cta
+    ctype: webcon_templates_cta
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'A table from|the same boards?'
+      lead: 'Any Ekdal bench can come with a dining table cut from the same oak, so the grain matches and both age to the same honey color.'
+      cta_label: Ask about a dining set
+      cta_link: '{{page:commissions}}#topic=Custom%20commission'
+      secondary_label: See the tables
+      secondary_link: '{{page:catalogue}}#category=Tables'
+  # Commissions: the enquiry section (variant 12) for trade orders, with the site's enquiry form (data folder).
+  - key: contact
+    ctype: webcon_templates_contact
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Furnishing a whole room?
+      lead: 'For architects, restaurants and small hotels we make the same pieces in runs of six or more, from boards chosen for the whole order, so every stool matches. Tell us about the room, the number of pieces and the day it opens.'
+      records: '{{record:data/enquiry-form}}'
+    collections:
+      webcon_facts:
+        - {fields: {label: Email, value: email@example.com, link: 'mailto:email@example.com'}}
+        - {fields: {label: Smallest run, value: 6 pieces}}
+        - {fields: {label: Lead time, value: 12–16 weeks}}
+        - {fields: {label: Samples, value: Posted free in Europe}}
+  # Commissions: questions grouped by topic (variant 10), what people ask about a dining bench.
+  - key: faq
+    ctype: webcon_templates_faq
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Benches at the table
+      lead: 'What people ask when a bench takes the place of chairs along one side.'
+      cta_label: All questions
+      cta_link: '{{page:faq}}'
+    collections:
+      webcon_items:
+        - {fields: {category: Size, title: 'How long should the bench be?', content: '<p>About fifty centimeters shorter than the table top, so it slides in between the legs. Beside a 230 cm table that is a 180 cm bench: three adults, or four children who do not mind elbows.</p>'}}
+        - {fields: {category: Size, title: 'What height suits our table?', content: '<p>A 45 cm seat suits most tables of 74 to 76 cm. Tell us the height of yours and the depth of its apron, and we cut the legs to leave 28 to 30 cm between seat and top.</p>'}}
+        - {fields: {category: Living with oak, title: 'Will jeans mark the seat?', content: '<p>Rivets can draw fine pale lines in the first months, before the oil has fully hardened. They disappear with the yearly coat of oil we send with the bench; nothing needs sanding.</p>'}}
+        - {fields: {category: Living with oak, title: 'Can it have a backrest?', content: '<p>Yes: a single rail of steam-bent ash on two posts, bent over the same form as the Arvid Chair’s shell. It adds about a fifth to the price and two weeks to the making.</p>'}}
+  # Studio: maker profiles (variant 14), an apprentice who is not on the makers page (a generated
+  # portrait of a fictional person).
+  - key: team
+    ctype: webcon_templates_team
+    layout: 14
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: A third pair of hands
+      lead: 'Since August an apprentice has worked beside us at the bench, and she stays for three years. Benches and stools are back to eight weeks, and the open day has a third guide.'
+    collections:
+      webcon_items:
+        - fields: {title: Alva Sjöberg, kicker: 'Apprentice · boards and joints', accent: At the bench since 2026, text: 'Alva trained as a cabinetmaker on Öland and spent a summer mending clinker boats on the west coast, where Erik learned his trade. In her first year she prepares every board, cuts the stretchers of the benches and practices the wedged tenon on offcuts until Saga is satisfied.', link_label: Meet the makers, link: '{{page:makers}}'}
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-apprentice-adc32183.webp', alt: 'Alva Sjöberg, an apprentice in a dark canvas apron with a pencil behind her ear, arms folded beside the workbench'}

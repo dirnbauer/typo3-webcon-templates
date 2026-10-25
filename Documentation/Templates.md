@@ -11,8 +11,12 @@ All ten sites share these rules:
 - Every business, person, address, phone number and e-mail is fictional (`@example.com`, drama
   phone ranges). The footer links the lab operator's real imprint and privacy pages.
 - Every page prints `<meta name="robots" content="noindex, follow">`: the sites reproduce demo copy.
-- Forms are EXT:form definitions with a honeypot and one `Confirmation` finisher. They send,
-  store and upload nothing, and say so.
+- Forms are real EXT:form forms: a honeypot, then `StoreSubmission` (one record per submission in
+  the site's "Form data" folder), `EmailToReceiver` (example.com placeholders; the site settings
+  `webconTemplates.forms.*` set a real inbox) and the theme's `Confirmation`. Stored submissions
+  are deleted after 3 months. The definitions are `form_definition` records in the same folder,
+  editable in the Forms module, seeded from `Resources/Private/Forms/<Theme>/*.form.yaml`
+  ([Developer/Architecture.md](Developer/Architecture.md) §3, forms storage). No uploads.
 - Inner pages go deeper than home. Each opens with a title band whose facts are new, shows the
   home section it is about, adds content home does not have, and ends with a next step.
 - Upstream JavaScript (Astro islands, Lottie, Lenis, inline scroll scripts) is not shipped. The
@@ -25,8 +29,20 @@ All ten sites share these rules:
   are credited as AI-generated on each site's credits page.
 - Page counts include home and the 404 page; link pages (doktype 3) and the data folder are
   not counted (237 pages in all, 2 link pages).
-- Forms have a "this demo sends nothing" note; buttons that book something open a real form and
-  carry the choice in a `#fragment` (`#topic=`, `#occasion=`, `#class=` …), never in a query.
+- Every form ends with a privacy note in the template's voice: what is stored, for 3 months, and a
+  link to the lab operator's privacy page; confirmations say the business is fictional and nobody
+  answers. Buttons that book something open a real form and carry the choice in a `#fragment`
+  (`#topic=`, `#occasion=`, `#class=` …), never in a query.
+- The page tree names each root "Template: <Name> (<vertical>)"; menus, breadcrumbs and the
+  browser title keep the template's own home title (`nav_title`, `seo_title`).
+- Each site has an "Element library" folder (7900 + rank − 1) for the Visual Editor's "+" panel
+  and a "Form data" folder (7920 + rank − 1); a "Templates" divider (7910) sits above the ten roots
+  in the page tree. All ten libraries are written: 98 demo records, one per archetype a theme set
+  keeps, each a new example in the template's voice (counts and groups per template below).
+- Each home page ends with a quiet thank-you to the template's author above the footer (core text,
+  variant "Note", layout 90, in the theme's small print): the template's name and author, a link to
+  the MIT licence at the pinned upstream commit or tag, "Original on GitHub", the upstream
+  copyright line and a link to the image credits.
 
 | Template | Vertical | Lab URL (`/templates/…`) | Root | Pages | Locale |
 |---|---|---|---|---|---|
@@ -40,6 +56,22 @@ All ten sites share these rules:
 | [Halftone](#halftone) | photo-led news magazine | `halftone/` | 7070 | 26 (+1 link page) | en-GB |
 | [Quiet Pages](#quiet-pages) | independent journal | `quiet-pages/` | 7080 | 24 | en-GB |
 | [Yoga Fitness](#yoga-fitness) | yoga studio | `yoga-fitness/` | 7090 | 31 | en-US |
+
+**Forms per template.** Definitions (seed source → `form_definition` records), the Form data
+folder that holds the definitions and the submissions, the subject line `EmailToReceiver` sends.
+
+| Template | Form data folder | Definitions (`Resources/Private/Forms/<Theme>/`) | Mail subject |
+|---|---|---|---|
+| Odera | 7920 | `booking` (`oderaBooking`, /book and the booking sections) | "Odera: visit request from {name}" |
+| Ombra | 7921 | `reservation` (`ombraReservation`, /reserve) | "Ombra: table request from {name}" |
+| Quell | 7922 | `project` (`quellProject`, /contact) | "Quell: project enquiry from {name}" |
+| Fernlow | 7923 | `booking` (`fernlowBooking`, /book) | "Fernlow: intro call request from {name}" |
+| Atelier Kō | 7924 | `enquiry` (/commissions), `newsletter` (footer band) | "Atelier Kō: enquiry from {name}", "… newsletter sign-up {email}" |
+| Parley | 7925 | `contact` (/contact), `waitlist` (/waitlist) | "Parley: message from {first-name}", "… waitlist sign-up {email}" |
+| Ocra | 7926 | `order`, `workshop` (three steps), `commission`, `wholesale`, `feedback`, `write`, `letter`, `giftcard` | "Ocra: order request from {name}" … |
+| Halftone | 7927 | none (the folder stays empty) | — |
+| Quiet Pages | 7928 | `contact` (/contact), `newsletter` (home band) | "Quiet Pages: note from {name}", "… newsletter sign-up {email}" |
+| Yoga Fitness | 7929 | `trial` (first visit), `contact` (/contact), `newsletter` (band) | "Yoga Fitness: free class request from {name}" … |
 
 ## Odera
 
@@ -71,8 +103,23 @@ gzip). `Odera/motion` loads on demand: `reveal` and `Odera/fill` (the statement 
 word) when motion is allowed, and `Odera/pin` with `pin-hero`, `pin-track` and `pin-cards`
 (upstream's pinned hero seam, treatment track and stacking visit cards) from 1024 px.
 
-**Images.** 24: the 12 photos Formgong made with AI for the template (MIT, kept byte-identical)
-and 12 generated for the treatment, prices, studio and journal pages.
+**Images.** 26: the 12 photos Formgong made with AI for the template (MIT, kept byte-identical),
+12 generated for the treatment, prices, studio and journal pages and 2 for the element library
+(a portrait of a fictional third dentist, an evening lounge photo).
+
+**Element library** (folder 7900, `mapping.yaml` `library:`, labels
+`Resources/Private/Language/Library/odera.xlf` + de). Eleven demo records, one per archetype, in
+Odera's voice and new to the site: a page band "Gentle whitening in one visit" (hero 14), the
+whitening rule as the approach sentence (statement 10), two care visits with facts and booking
+links (itemlist 11), "Open late on Thursdays" over the evening lounge (banner 10), an aligner
+journey in three framed steps (cards 10), a third dentist, Dr. Teodor Lind (team 10), three whitening
+reviews (testimonials 10), three whitening questions (faq 10), Thursday evening bookings with the
+booking form (contact 11), whitening fees in two groups (pricing 10) and read-next cards (posts 16).
+Picker groups in Odera's words: Openings, Treatments, Studio, Patients, Book a visit, Journal.
+
+**Library, forms, pages.** 11 element library records in folder 7900. Picker groups: Openings,
+Treatments, Studio, Patients, Book a visit, Journal. Forms: `booking`; definitions and submissions
+in the Form data folder 7920. 21 pages.
 
 **Departures from upstream.**
 - The header lists Treatments, Prices, Your visit, Studio, Journal and FAQ: the inner pages
@@ -116,10 +163,17 @@ background once scrolled and closes the native `<details>` phone menu (link, out
 leaving, Escape); `topic` preselects the reservation's occasion from `#occasion=` (private
 evenings, gift vouchers). The hero entrance and the ticker are CSS.
 
-**Images.** 38: the five author photos (AI-made, MIT, kept), two generated replacements for the
+**Images.** 41 (three of them for the element library): the five author photos (AI-made, MIT, kept), two generated replacements for the
 hero and the menu photo (the originals match stock photos; both are denylisted) and 31 generated
 pictures for the inner pages in the same smoky, ember-lit grade (courses, the pass, the room, the
 lane door, growers' crates; no faces).
+
+**Library, forms, pages.** 8 element library records in folder 7901, each new to the site: white
+truffle shaved at the counter (hero 14), the winter larder ticker (marquee 10), six chairs by the
+bread oven (split 10), five pours for the cold months (itemlist 10), the longest night (banner 11),
+December at the counter with the reservation form (contact 10), cooking around allergies (faq 10)
+and three notes before you come (posts 16). Picker groups: Concept, Tasting, Sala, Reserve, Journal.
+Forms: `reservation`; definitions and submissions in the Form data folder 7921. 19 pages.
 
 **Forms.** `reservation.form.yaml` (`ombraReservation`): name, e-mail, phone, date, guests,
 seating, occasion and a note for the kitchen. Reserve and every inner page's closing band lead to
@@ -164,10 +218,18 @@ timeline fills); `Quell/header` shows the menu pill once the nav is gone, `Quell
 `Quell/lines` (line and word masks) and `reveal` only when motion is allowed. The giant names fit
 with `cqi`.
 
-**Images.** 72: the 15 author photos (AI-made, MIT) and 57 generated in their cool, overcast
+**Images.** 75 (three for the element library): the 15 author photos (AI-made, MIT) and 57 generated in their cool, overcast
 look: three or four per project page, one per note, the practice stages and the four services,
 bands for Services, People, Awards and Notes, and four black-and-white portraits of the fictional
 team.
+
+**Library, forms, pages.** 11 element library records in folder 7902, each new to the site: the
+Pavilion in the Garden (hero 14), keeping a 1960s gym (statement 14), a fifth of the weight (split
+10), models first (itemlist 120), from the school (testimonials 13), a lecture on tour (banner 12),
+the footbridge over the Tâmega (facts 11), a lecture invitation with the project form (contact 12),
+before it meets the river (gallery 10), keeping an old hall (posts 16) and the year's student (team
+14). Picker groups: Openings, Work, Practice and notes, Contact. Forms: `project`; definitions and
+submissions in the Form data folder 7922. 22 pages.
 
 **Forms.** `project.form.yaml` (`quellProject`): name, e-mail, what you are building (chips),
 where, when and the project. Project and service pages preselect the chip through `#project=`.
@@ -209,9 +271,17 @@ services photo for the row you point at, focus or tap; `Fernlow/motion` loads th
 (`Fernlow/stack`, `stack-scene`) on demand. Letter rise, badge and floating shapes are CSS; the
 curtain and drifting shapes are scroll-driven. The wordmark fits with `27.45cqi`.
 
-**Images.** 36: the 12 author photos (AI-made, MIT) and 24 generated in the same golden-hour
+**Images.** 39 (three for the element library): the 12 author photos (AI-made, MIT) and 24 generated in the same golden-hour
 interior look (the four therapists' rooms, one picture per area of work, the resources and the
 practice's rooms; no faces).
+
+**Library, forms, pages.** 11 element library records in folder 7903, each new to the site: Thursday
+evening groups (hero 14), the group room (statement 12), groups and short courses (itemlist 12), a
+first session as a couple (cards 11), who leads the group (team 11), group fees (pricing 10), after
+the group (testimonials 11), what stays private (faq 10), asking about a place with the booking form
+(contact 11), reading for grief (posts 16) and when Thursday feels too far away (cta 10). Picker
+groups: Welcome, How we help, The people, Questions and safety, Next steps. Forms: `booking`;
+definitions and submissions in the Form data folder 7923. 24 pages.
 
 **Forms.** `booking.form.yaml` (`fernlowBooking`): the topic as sticky notes and the meeting
 format as chips (radios), name, e-mail, phone, best time and a note. "Book" links on the area and
@@ -250,8 +320,16 @@ band, 12 newsletter · contact 12 enquiry. Core: text, textmedia, form. Backend 
 count ("06 pieces shown"), the empty state and `#material=` / `#category=` preselection. The
 product gallery is radio labels switched by `:has()` (no JS, arrow keys work).
 
-**Images.** 33: the author's 16 photos (AI-made, MIT) and 17 generated (studio, materials,
+**Images.** 36 (three for the element library): the author's 16 photos (AI-made, MIT) and 17 generated (studio, materials,
 journal, page heads, two portraits of fictional makers).
+
+**Library, forms, pages.** 11 element library records in folder 7904, each new to the site: the
+Ekdal Dining Bench (hero 13), three pieces in oak (posts 12), board 117 set aside (split 13), the
+open workshop day at a glance (facts 10) and in cards (cards 13), a walnut top's first year
+(itemlist 14), two winters later (testimonials 13), a table from the same boards (cta 10),
+furnishing a whole room with the enquiry form (contact 12), benches at the table (faq 10) and a new
+apprentice (team 14). Picker groups: Catalogue, Studio, Commissions. Forms: `enquiry`, `newsletter`;
+definitions and submissions in the Form data folder 7924. 22 pages.
 
 **Departures from upstream.**
 - No cart: "Add to cart" became "Enquire about this piece" (Commissions with the piece
@@ -292,13 +370,23 @@ shortcut (logos and the call to action are shared from the data folder), form. B
 **JavaScript.** `tabs toggle Parley/nav Parley/cards` (3.9 KB). On phones with JS off a twin link
 with the burger's look jumps to the footer, which links every page.
 
-**Images.** 65. From the template: 19 unchanged (art, avatars, mockups), 19 adapted (product
+**Images.** 65 on the pages, plus three generated for the element library. From the template: 19 unchanged (art, avatars, mockups), 19 adapted (product
 screens repainted with neutral labels and without real product chips, icons or e-mail domains;
 the five fictional client wordmarks joined into one SVG each; larger avatar files; the 404 mosaic
 scaled) and 3 static end frames of the Lottie animations. Made for this site: 8 neutral
 integration glyphs (the eight real brand icons never ship), 10 blog covers regenerated in the
 painted style (upstream's were uncredited photos) and 6 generated paintings for the new pages
 (Security, Changelog, About and the three customer stories).
+
+**Library, forms, pages.** 14 element library records in folder 7905, each new to the site: call
+notes as a second product line: the hero, the call tools (logos 11), three kinds of call (cards 15),
+one call, three jobs (tabs 10), reps who stopped typing (testimonials 12), forty reps, one way of
+writing up (split 10), the handover call cancelled (statement 154), per-seat pricing (pricing 12),
+where calls are kept (faq 10), the closing call to action (cta 11), a demo booking with the contact
+form (contact 15), read-next posts (posts 16), call recording terms (itemlist 14) and the hosts of a
+live session (team). Picker groups: Openings, Product tour, Customer proof, Pricing & questions, Get
+started, Company & blog. Forms: `contact`, `waitlist`; definitions and submissions in the Form data
+folder 7925. 26 pages.
 
 **Forms.** `contact.form.yaml` (`parleyContact`: first name, work e-mail, company, message) and
 `waitlist.form.yaml` (`parleyWaitlist`: e-mail), which confirms in place.
@@ -337,8 +425,16 @@ Backend layouts `WebconOcra{Home,Page,Error}`.
 steppers and text counters and moves focus after a submit; the class booking is a real three-step form whose progress is
 rendered on the server. Wordmark at `36cqi`; letters rise and slices turn in CSS.
 
-**Images.** 57: the seven author photos (AI-made, MIT, byte-identical) and 50 generated (single
+**Images.** 59 (two for the element library): the seven author photos (AI-made, MIT, byte-identical) and 50 generated (single
 pieces and shelf groups on the striped beige set, class and studio scenes, hands only).
+
+**Library, forms, pages.** 9 element library records in folder 7906, each new to the site: the raku
+weekend (hero 10), glaze-test notes (marquee 11), nothing goes to waste (statement 12), the
+breakfast set (cards 14), kids' clay afternoons (pricing 11), gifts under €40 (posts 12), booking a
+Wednesday with the workshop form (contact 13), the kiln opening (cta 10) and questions before the
+raku weekend (faq 10). Picker groups: The studio, Shelves and classes, Ask us. Forms: `order`,
+`workshop`, `commission`, `wholesale`, `feedback`, `write`, `letter`, `giftcard`; definitions and
+submissions in the Form data folder 7926. 22 pages.
 
 **Departures from upstream.**
 - AA colour tokens: muted grey a shade darker, burnt orange for orange text, ink instead of white
@@ -371,9 +467,14 @@ folder). No form element: the site has no forms. Backend layouts
 `theme-boot.js` so the stored choice applies before first paint. Reading time and desk names come
 from theme-local ViewHelpers (`Classes/Components/Halftone/ViewHelpers/`).
 
-**Images.** 25: 19 Wikimedia Commons photos (CC BY 2.0/3.0/4.0, CC0, public domain), each with a
-visible credit on its plate and a full table in the colophon, and the theme's six MIT portrait
-drawings. No generated images.
+**Images.** 26: 19 Wikimedia Commons photos (CC BY 2.0/3.0/4.0, CC0, public domain), each with a
+visible credit on its plate and a full table in the colophon, the theme's six MIT portrait
+drawings and, for the element library, one of them mirrored and recoloured. No generated images.
+
+**Library, forms, pages.** 4 element library records in folder 7907, each new to the site: one night
+on Ennerholm (hero 14), island crossings (posts 13), the island line in figures (facts 12) and a new
+desk editor (team 14). Picker groups: Copy desk, Picture desk, Masthead. Forms: none; definitions
+and submissions in the Form data folder 7927 (empty). 26 pages.
 
 **Departures from upstream.**
 - Articles are ordinary pages: kicker = `subtitle`, deck = `abstract`, standfirst =
@@ -408,9 +509,16 @@ textmedia, form. Backend layouts `WebconQuietPages{Home,Page,Article,Collection,
 dialog (`/`, Ctrl/Cmd+K) loads on first use; archive search and tags live in the fragment
 (`#q=`, `#tag=`). "Keep reading" ranks related essays in Fluid.
 
-**Images.** 18: nine Unsplash covers (credited, incl. the Dane Deaner credit upstream missed),
+**Images.** 19 (one generated for the element library): nine Unsplash covers (credited, incl. the Dane Deaner credit upstream missed),
 one Unsplash cover retouched (a café logo removed), four generated replacements (the hero mist
 and three contributor portraits that showed real people) and four generated essay figures.
+
+**Library, forms, pages.** 6 element library records in folder 7908, each new to the site: a series
+of slow letters (hero 14), a reading list on paper, thread and type (posts 12), a conversation with
+a typesetter (split 14), how an interview is edited (itemlist 14), the Sunday letter every other
+week with the newsletter form (cta 13) and the letters page with the contact form (contact 12).
+Picker groups: Openings, Writing, The magazine, Letters. Forms: `contact`, `newsletter`; definitions
+and submissions in the Form data folder 7928. 24 pages.
 
 **Departures from upstream.**
 - Every essay has its own text (upstream repeated one placeholder body), so reading times differ.
@@ -448,10 +556,19 @@ YogaFitness/stories` (5.9 KB): the phone nav, focus areas as tabs with photo hot
 slider (fades when motion is allowed) and the form preselection (`#class=`, `#topic=`). Reading
 time from a theme-local ViewHelper.
 
-**Images.** 64: 31 CC0 pxhere photos as cropped by the author, five generated replacements for
+**Images.** 67 (three generated for the element library): 31 CC0 pxhere photos as cropped by the author, five generated replacements for
 the identifiable faces (two coaches, three member avatars; originals denylisted) and 28 generated
 in the same warm, faded look (bands for the classes, coaches, retreats, schedule, about and FAQ,
 the studio, private sessions).
+
+**Library, forms, pages.** 13 element library records in folder 7909, each new to the site: Yoga for
+Moms, a postnatal course with the babies on the mat (hero 14, split 14, testimonials 11 and the free
+class with the trial form, contact 11), your first month (statement 15), November at the studio
+(cards 17), between the holidays (tabs 12), the Tuesday coaches (team 14), class passes (pricing
+12), sunrise on the pier (gallery 12), beginner questions (faq 10), before your second class (posts
+16) and Saturday at sunrise (cta 12). Picker groups: Openings, Classes, Studio, Book a class,
+Members, Journal. Forms: `trial`, `contact`, `newsletter`; definitions and submissions in the Form
+data folder 7929. 31 pages.
 
 **Forms.** Three: `trial.form.yaml` (`yogaFitnessTrial`: a free first class: name, e-mail, class,
 best time, a note for the coach) on Your First Class, which every "Try … free" button opens with

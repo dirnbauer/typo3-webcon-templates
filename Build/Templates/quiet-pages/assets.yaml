@@ -250,6 +250,21 @@ assets:
     generator: GPT Image 2.5 by OpenAI, made for this demo
     modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
     alt: 'A plain wooden chair at an oak desk by a tall window, one closed notebook and a pencil on the desk'
+  # Generated for the element library's demo records (mapping.yaml `library`, Architecture.md §7):
+  # a letterpress workshop for the typesetter interview, a photo no page uses.
+  - source: derived/library-type-case.webp
+    sha256: 2d5edb8712f3d024ac2b84777183df3db0888db9fbe5ade03d212e4fe043da33
+    kind: content
+    role: library-type-case
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quiet-pages/image-prompts.json (library-type-case)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI, made for this demo
+    modifications: 'converted from PNG to WebP (per-image edits in image-prompts.json)'
+    alt: 'A brass composing stick with a few lines of hand-set lead type on the edge of an open wooden type case, an iron hand press behind it'
   # ------------------------------------------------------------------ fonts + licence texts
   - source: assets/fonts/newsreader/newsreader-latin.woff2
     sha256: 6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101

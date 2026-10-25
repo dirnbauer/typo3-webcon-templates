@@ -475,3 +475,25 @@ html.tpl-menu-open {
     aspect-ratio: 16 / 10;
   }
 }
+
+/* ---------------------------------------------------------------- Visual Editor */
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) .site-header > .shell { padding-right: 80px; }
+
+/* The privacy note's link (form definitions, StaticText inline HTML): underlined in the caption style. */
+.ak-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* A ruled line in the catalogue's shell: body copy in the muted grey, the second line in the
+   notes' mono caps; the footer's own rule follows after one gap, not two. */
+.ak-thanks__copy p { margin: 0; }
+.ak-thanks__copy p + p { margin-top: .75rem; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .05em; text-transform: uppercase; }
+.ak-thanks__copy a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+main:has(> .ak-thanks:last-child) + footer { margin-top: 4rem; }

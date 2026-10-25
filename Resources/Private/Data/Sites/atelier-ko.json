@@ -8,12 +8,15 @@
   "pages": [
     {
       "key": "home",
-      "title": "Furniture, made by hand",
+      "title": "Template: Atelier Kō (furniture)",
       "slug": "/",
       "backendLayout": "WebconAtelierKoHome",
       "backendLayoutNextLevel": "WebconAtelierKoPage",
       "navTitle": "Index",
       "description": "A small catalogue of seating, tables and storage. Solid oak, ash and walnut, hand-built to order in Småland, Sweden.",
+      "fields": {
+        "seo_title": "Furniture, made by hand"
+      },
       "content": [
         {
           "key": "hero",
@@ -180,6 +183,17 @@
               }
             ]
           }
+        },
+        {
+          "key": "thanks",
+          "ctype": "text",
+          "colPos": 0,
+          "fields": {
+            "header": "Thank you",
+            "bodytext": "<p>Thank you, Andrei Alba. This site is Atelier Kō by Andrei Alba (xocothemes), shared under the <a href=\"https://github.com/xocothemes/atelier-ko/blob/v2.0.0/LICENSE\">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href=\"https://github.com/xocothemes/atelier-ko\">Original on GitHub</a></p><p>© 2026 Andrei Alba · MIT · <a href=\"{{page:credits}}\">Image credits and licences</a></p>"
+          },
+          "layout": 90,
+          "header_layout": 100
         }
       ],
       "children": [
@@ -2537,7 +2551,7 @@
               "colPos": 0,
               "fields": {
                 "header": "Image credits",
-                "lead": "The photographs of the pieces, the workshop and the hands were made for the Atelier Kō template by its author with an AI image generator. The others, from the boards and the timbers to the tools, the journal covers and the two makers, were generated for this site. Every place, piece and person shown is fictional."
+                "lead": "The photographs of the six catalogue pieces, the workshop and the hands were made for the Atelier Kō template by its author with an AI image generator. The others, from the boards and the timbers to the tools, the journal covers, the two makers and their apprentice, were generated for this site. Every place, piece and person shown is fictional."
               },
               "layout": 14,
               "frame_class": "default",
@@ -2550,7 +2564,7 @@
               "fields": {
                 "header": "Photo credits",
                 "imagecols": 4,
-                "bodytext": "<p>Unless a caption says otherwise (16 of 33 images): <strong>Andrei Alba (xocothemes)</strong>, <a href=\"https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE\">MIT</a>, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build).</p>"
+                "bodytext": "<p>Unless a caption says otherwise (17 of 36 images): <strong>webconsulting</strong>, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP.</p>"
               },
               "header_layout": 100,
               "files": {
@@ -2558,157 +2572,157 @@
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-hero-72fcc460.webp",
                     "alt": "",
-                    "description": "A sculptural walnut lounge chair in a sunlit room with pale plaster walls"
+                    "description": "A sculptural walnut lounge chair in a sunlit room with pale plaster walls — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-monolith-1-3aec9d4e.webp",
                     "alt": "",
-                    "description": "The Monolith Bench: a long quarter-sawn oak plank on tapered legs"
+                    "description": "The Monolith Bench: a long quarter-sawn oak plank on tapered legs — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-oken-1-87585187.webp",
                     "alt": "",
-                    "description": "The Oken Stool in solid white oak: a round seat on three legs"
+                    "description": "The Oken Stool in solid white oak: a round seat on three legs — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-oken-2-65e33247.webp",
                     "alt": "",
-                    "description": "Close-up of the Oken Stool's seat edge and the grain of a leg"
+                    "description": "Close-up of the Oken Stool's seat edge and the grain of a leg — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-3-e2f01ee4.webp",
                     "alt": "",
-                    "description": "The Arvid Chair in curved ash, seen from the front in warm light"
+                    "description": "The Arvid Chair in curved ash, seen from the front in warm light — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-1-9055a1cd.webp",
                     "alt": "",
-                    "description": "The Arvid Chair from behind: the sculpted ash shell and splayed legs"
+                    "description": "The Arvid Chair from behind: the sculpted ash shell and splayed legs — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-arvid-2-7736744d.webp",
                     "alt": "",
-                    "description": "Close-up of the Arvid Chair's arm and the cut-out in its ash shell"
+                    "description": "Close-up of the Arvid Chair's arm and the cut-out in its ash shell — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-plinth-1-16155c66.webp",
                     "alt": "",
-                    "description": "The Low Plinth Table in figured walnut on chamfered legs"
+                    "description": "The Low Plinth Table in figured walnut on chamfered legs — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-plinth-2-864be2e4.webp",
                     "alt": "",
-                    "description": "Close-up of the figured walnut grain of the Low Plinth Table"
+                    "description": "Close-up of the figured walnut grain of the Low Plinth Table — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-monolith-2-b56df90f.webp",
                     "alt": "",
-                    "description": "Close-up of the Monolith Bench's end, where the tapered legs meet the plank"
+                    "description": "Close-up of the Monolith Bench's end, where the tapered legs meet the plank — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-halla-1-fbdb968e.webp",
                     "alt": "",
-                    "description": "The Halla Shelf in oak on a white wall, on two small brackets"
+                    "description": "The Halla Shelf in oak on a white wall, on two small brackets — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-halla-2-12bd8620.webp",
                     "alt": "",
-                    "description": "The Halla Shelf's thin edge in raking afternoon light"
+                    "description": "The Halla Shelf's thin edge in raking afternoon light — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-tora-1-49efa1fb.webp",
                     "alt": "",
-                    "description": "The Tora Desk in walnut with angular tapered legs and a thin drawer"
+                    "description": "The Tora Desk in walnut with angular tapered legs and a thin drawer — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-p-tora-2-f5df33de.webp",
                     "alt": "",
-                    "description": "Close-up of the Tora Desk's corner and its flush drawer front"
+                    "description": "Close-up of the Tora Desk's corner and its flush drawer front — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-workshop-ea8a85c3.webp",
                     "alt": "",
-                    "description": "The front of the Atelier Kō workshop: lettering on a plaster wall, an open timber door and benches of tools inside"
+                    "description": "The front of the Atelier Kō workshop: lettering on a plaster wall, an open timber door and benches of tools inside — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-atelier-hands-dfd34812.webp",
                     "alt": "",
-                    "description": "A craftsman's hands planing a board of pale oak, a curl of shaving on the wood"
+                    "description": "A craftsman's hands planing a board of pale oak, a curl of shaving on the wood — Andrei Alba (xocothemes), MIT, AI-generated (Google AI image generation, made for the template by its author), unmodified (WebP as published by the template build)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-commission-boards-17387aa3.webp",
                     "alt": "",
-                    "description": "Five rough-sawn planks of oak and walnut lean against a plaster wall in low sun, each with a blank paper tag and a chalk cross — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "Five rough-sawn planks of oak and walnut lean against a plaster wall in low sun, each with a blank paper tag and a chalk cross"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-commission-drawing-5f4481c6.webp",
                     "alt": "",
-                    "description": "A pencil drawing of a side chair on a workbench beside a folding ruler and three wood samples in oak, ash and walnut — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A pencil drawing of a side chair on a workbench beside a folding ruler and three wood samples in oak, ash and walnut"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-studio-shed-a54470a2.webp",
                     "alt": "",
-                    "description": "Stacks of rough-sawn boards drying on thin sticks in an open timber shed, sun striping through the slatted wall — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "Stacks of rough-sawn boards drying on thin sticks in an open timber shed, sun striping through the slatted wall"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-studio-endgrain-9e6872b8.webp",
                     "alt": "",
-                    "description": "The end grain of stacked oak boards resting on sticks, the growth rings lit by low sun — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "The end grain of stacked oak boards resting on sticks, the growth rings lit by low sun"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-materials-head-09f2fb5e.webp",
                     "alt": "",
-                    "description": "Three planed boards of oak, ash and walnut side by side on two trestles, crossed by bars of low sun — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "Three planed boards of oak, ash and walnut side by side on two trestles, crossed by bars of low sun"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-oak-e81678c4.webp",
                     "alt": "",
-                    "description": "A planed board of quarter-sawn oak on a workbench, its ray fleck lit by raking sun, a curl of shaving beside it — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A planed board of quarter-sawn oak on a workbench, its ray fleck lit by raking sun, a curl of shaving beside it"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-ash-ff37ae1f.webp",
                     "alt": "",
-                    "description": "A thin strip of pale ash steam-bent around a wooden form and held by two clamps on a workbench — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A thin strip of pale ash steam-bent around a wooden form and held by two clamps on a workbench"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-walnut-bdf92b59.webp",
                     "alt": "",
-                    "description": "A wide walnut plank with one live edge on two trestles, its dark figure glowing in low sun — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A wide walnut plank with one live edge on two trestles, its dark figure glowing in low sun"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-care-head-fa458766.webp",
                     "alt": "",
-                    "description": "A tin of hard-wax oil, a folded cotton cloth and a dish of soap flakes on an oiled walnut table — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A tin of hard-wax oil, a folded cotton cloth and a dish of soap flakes on an oiled walnut table"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-visit-head-2aefbe8b.webp",
                     "alt": "",
-                    "description": "The workshop seen from its open doors: a long oak workbench, three chairs along the wall and boards on a rack — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "The workshop seen from its open doors: a long oak workbench, three chairs along the wall and boards on a rack"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-delivery-head-19b0f1d6.webp",
                     "alt": "",
-                    "description": "A lounge chair wrapped in gray wool blankets and cotton straps, waiting by the open workshop door — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A lounge chair wrapped in gray wool blankets and cotton straps, waiting by the open workshop door"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-faq-head-1bfa31ac.webp",
                     "alt": "",
-                    "description": "Chisels, a marking gauge, a block plane and a mallet hanging on pegs on a plaster wall in low sun — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "Chisels, a marking gauge, a block plane and a mallet hanging on pegs on a plaster wall in low sun"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-board-cd1aab46.webp",
                     "alt": "",
-                    "description": "A rough-sawn oak board marked with chalk lines and a circled knot, a folding ruler beside it — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A rough-sawn oak board marked with chalk lines and a circled knot, a folding ruler beside it"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-tenon-d0ed828b.webp",
                     "alt": "",
-                    "description": "An oak through-tenon split by a dark walnut wedge, a mallet and a chisel behind it on the bench — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "An oak through-tenon split by a dark walnut wedge, a mallet and a chisel behind it on the bench"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-journal-ageing-2c83d997.webp",
                     "alt": "",
-                    "description": "Two offcuts of the same oak on a sunny windowsill: one freshly planed and pale, one aged to honey amber — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "Two offcuts of the same oak on a sunny windowsill: one freshly planed and pale, one aged to honey amber"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-maker-erik-26b0fbf4.webp",
@@ -2719,6 +2733,21 @@
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-maker-saga-143c6fc5.webp",
                     "alt": "",
                     "description": "Saga Nyström, a maker in a canvas apron and cream sweater, holding a block plane beside the timber rack — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm, a fictional person), converted from PNG to WebP"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-ekdal-72c83a3c.webp",
+                    "alt": "",
+                    "description": "The Ekdal Dining Bench in oiled oak: a seat of two boards on four splayed legs, the tops of the tenons standing just proud of the seat"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-dining-f088b550.webp",
+                    "alt": "",
+                    "description": "A long walnut dining table with an oak bench along one side in a tall-windowed city apartment, late sun across the oiled top"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-apprentice-adc32183.webp",
+                    "alt": "",
+                    "description": "Alva Sjöberg, an apprentice in a dark canvas apron with a pencil behind her ear, arms folded beside the workbench — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm, a fictional person), converted from PNG to WebP"
                   }
                 ]
               }
@@ -2799,7 +2828,7 @@
           "header_layout": 100,
           "flexform": {
             "sDEF": {
-              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/AtelierKo/newsletter.form.yaml"
+              "settings.persistenceIdentifier": "{{form:newsletter}}"
             }
           }
         },
@@ -2813,11 +2842,519 @@
           "header_layout": 100,
           "flexform": {
             "sDEF": {
-              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/AtelierKo/enquiry.form.yaml"
+              "settings.persistenceIdentifier": "{{form:enquiry}}"
             }
           }
         }
       ]
+    }
+  ],
+  "library": [
+    {
+      "key": "hero",
+      "ctype": "webcon_templates_hero",
+      "fields": {
+        "eyebrow": "Collection 01 — Seating",
+        "header": "Ekdal Dining Bench",
+        "subheader": "Oiled Oak Dining Bench",
+        "caption": "Seating",
+        "badge_text": "$1,860",
+        "lead": "A bench for the long side of a dining table: two quarter-sawn oak boards on four splayed legs, whose tenons come right up through the seat and stand just proud of it. Made to the length of your table.",
+        "note": "Free white-glove delivery in the EU · worldwide on request",
+        "cta_label": "Enquire about this piece",
+        "cta_link": "{{page:commissions}}#topic=Custom%20commission"
+      },
+      "layout": 13,
+      "frame_class": "default",
+      "header_layout": 1,
+      "files": {
+        "images": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-ekdal-72c83a3c.webp",
+            "alt": "The Ekdal Dining Bench in oiled oak: a seat of two boards on four splayed legs, the tops of the tenons standing just proud of the seat"
+          },
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-timber-oak-e81678c4.webp",
+            "alt": "A planed board of quarter-sawn oak like the Ekdal’s seat, its ray fleck lit by raking sun"
+          }
+        ]
+      },
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Material",
+              "value": "Oak"
+            }
+          },
+          {
+            "fields": {
+              "label": "Dimensions",
+              "value": "L 140–240 × W 34 × H 45 cm"
+            }
+          },
+          {
+            "fields": {
+              "label": "Finish",
+              "value": "Hard-wax Oil"
+            }
+          },
+          {
+            "fields": {
+              "label": "Lead time",
+              "value": "8 Weeks"
+            }
+          }
+        ],
+        "webcon_items": [
+          {
+            "fields": {
+              "title": "Made to order",
+              "text": "Cut after you order it, about fifty centimeters shorter than your table so it slides in between the legs. Eight weeks; we send a photograph of the two boards before the first cut."
+            }
+          },
+          {
+            "fields": {
+              "title": "Seats and sizes",
+              "text": "At 180 cm it seats three adults, at 240 cm four. Tell us the length and height of your table; we work out the bench from there and draw it for you first."
+            }
+          },
+          {
+            "fields": {
+              "title": "Finish and care",
+              "text": "Hard-wax oil keeps the oak matt and lets a spill be wiped away. Once a year, rub in a thin coat of the oil we send with the bench."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "posts",
+      "ctype": "webcon_templates_posts",
+      "fields": {
+        "header": "Three pieces in oak",
+        "cta_label": "All pieces in oak",
+        "cta_link": "{{page:catalogue}}#material=Oak",
+        "pages": "{{pageuid:oken-stool}},{{pageuid:monolith-bench}},{{pageuid:halla-shelf}}"
+      },
+      "layout": 12,
+      "frame_class": "default",
+      "header_layout": 2
+    },
+    {
+      "key": "split",
+      "ctype": "webcon_templates_split",
+      "fields": {
+        "header": "Board 117, set aside",
+        "bodytext": "<p>Every commission begins with boards we take out of the stacks and tag with the client’s name. This one is a single flat-sawn walnut plank, unusually wide, bought from the mill in Pennsylvania three winters ago and brought inside six weeks before the first cut. It will become a desk for a study in Utrecht, the top and the drawer front from this one length, so the figure runs on from one into the other.</p>",
+        "cta_label": "Ask for your own board",
+        "cta_link": "{{page:commissions}}#topic=Custom%20commission"
+      },
+      "layout": 13,
+      "frame_class": "default",
+      "header_layout": 2,
+      "files": {
+        "image": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-commission-boards-17387aa3.webp",
+            "alt": "Rough-sawn planks of oak and walnut leaning against a plaster wall in low sun, each set aside with a paper tag and a chalk cross"
+          }
+        ]
+      },
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Timber",
+              "value": "American walnut"
+            }
+          },
+          {
+            "fields": {
+              "label": "Cut",
+              "value": "Flat-sawn"
+            }
+          },
+          {
+            "fields": {
+              "label": "Size",
+              "value": "3.1 m × 64 cm × 54 mm"
+            }
+          },
+          {
+            "fields": {
+              "label": "Air-dried",
+              "value": "3 years"
+            }
+          },
+          {
+            "fields": {
+              "label": "Moisture",
+              "value": "9 %"
+            }
+          },
+          {
+            "fields": {
+              "label": "Set aside for",
+              "value": "A desk, Utrecht"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "facts",
+      "ctype": "webcon_templates_facts",
+      "fields": {
+        "header": "The open workshop day at a glance"
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 100,
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Open workshop",
+              "value": "Early June",
+              "link": "{{page:visit}}"
+            }
+          },
+          {
+            "fields": {
+              "label": "Doors open",
+              "value": "10–16"
+            }
+          },
+          {
+            "fields": {
+              "label": "Entry",
+              "value": "Free"
+            }
+          },
+          {
+            "fields": {
+              "label": "Demonstrations",
+              "value": "03"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "cards",
+      "ctype": "webcon_templates_cards",
+      "fields": {
+        "header": "On the open workshop day",
+        "lead": "Once a year the workshop door stays open from ten to four. Three things happen at set times; the rest of the day you can sit in every piece and ask about anything on the bench."
+      },
+      "layout": 13,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "title": "Steaming an ash shell",
+              "kicker": "Ash · steam box",
+              "text": "Erik bends a fresh shell for an Arvid Chair over its form. He has about a minute before the ash cools and stiffens.",
+              "link_label": "Pieces in ash",
+              "link": "{{page:catalogue}}#material=Ash"
+            },
+            "collections": {
+              "facts": [
+                {
+                  "fields": {
+                    "label": "Time",
+                    "value": "10:30"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Where",
+                    "value": "The steam box"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Takes",
+                    "value": "40 min"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "title": "Choosing a board",
+              "kicker": "Shed · stacks",
+              "text": "A walk through the drying shed: how we read the end grain, and which boards are set aside for this year’s commissions.",
+              "link_label": "Reading a board",
+              "link": "{{page:journal-board}}"
+            },
+            "collections": {
+              "facts": [
+                {
+                  "fields": {
+                    "label": "Time",
+                    "value": "12:00"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Where",
+                    "value": "The drying shed"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Takes",
+                    "value": "30 min"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "title": "Wedging a tenon",
+              "kicker": "Bench · joints",
+              "text": "Saga cuts a through-tenon by hand and drives in the walnut wedge. Then the mallet is yours.",
+              "link_label": "The wedged tenon",
+              "link": "{{page:journal-tenon}}"
+            },
+            "collections": {
+              "facts": [
+                {
+                  "fields": {
+                    "label": "Time",
+                    "value": "14:00"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Where",
+                    "value": "The long bench"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Takes",
+                    "value": "45 min"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "itemlist",
+      "ctype": "webcon_templates_itemlist",
+      "fields": {
+        "header": "A walnut top’s first year",
+        "lead": "Walnut is the softest of our three timbers and the one that changes most. What a new walnut top asks of you in its first twelve months, with the bottle of oil that comes with it."
+      },
+      "layout": 14,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "kicker": "Week 1",
+              "title": "Leave it bare",
+              "text": "The oil is dry to the touch but still curing. Keep vases, hot dishes and laptops off the top for a week, and wipe it only with a dry cloth."
+            }
+          },
+          {
+            "fields": {
+              "kicker": "Month 1",
+              "title": "Mind the heat",
+              "text": "Until the oil has hardened all the way through, heat leaves pale rings. A mat or a folded cloth under a teapot or a laptop is enough."
+            }
+          },
+          {
+            "fields": {
+              "kicker": "Month 6",
+              "title": "Turn it a quarter",
+              "text": "Walnut lightens towards gold where the light falls. Move the fruit bowl now and then, and turn the table when you rearrange the room."
+            }
+          },
+          {
+            "fields": {
+              "kicker": "Year 1",
+              "title": "The first new coat",
+              "text": "Clean the top, rub in a teaspoon of oil along the grain, wait twenty minutes and buff off the rest. From now on, once a year is enough."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "testimonials",
+      "ctype": "webcon_templates_testimonials",
+      "fields": {
+        "header": "Two winters later",
+        "lead": "Clients write to us after the first year, when the wood has settled into its room. We share their notes with their permission."
+      },
+      "layout": 13,
+      "frame_class": "default",
+      "header_layout": 2,
+      "files": {
+        "image": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-dining-f088b550.webp",
+            "alt": "A long walnut dining table with an oak bench along one side in a tall-windowed city apartment, late sun across the oiled top"
+          }
+        ]
+      },
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "text": "“We asked for a walnut table for ten. Erik sent photographs of four planks and told us which one he would choose, and why. Two winters later it is still the first thing our guests touch.”",
+              "title": "Henrike Vogt",
+              "accent": "Dining table, Hamburg"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "cta",
+      "ctype": "webcon_templates_cta",
+      "fields": {
+        "header": "A table from|the same boards?",
+        "lead": "Any Ekdal bench can come with a dining table cut from the same oak, so the grain matches and both age to the same honey color.",
+        "cta_label": "Ask about a dining set",
+        "cta_link": "{{page:commissions}}#topic=Custom%20commission",
+        "secondary_label": "See the tables",
+        "secondary_link": "{{page:catalogue}}#category=Tables"
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2
+    },
+    {
+      "key": "contact",
+      "ctype": "webcon_templates_contact",
+      "fields": {
+        "header": "Furnishing a whole room?",
+        "lead": "For architects, restaurants and small hotels we make the same pieces in runs of six or more, from boards chosen for the whole order, so every stool matches. Tell us about the room, the number of pieces and the day it opens.",
+        "records": "{{record:data/enquiry-form}}"
+      },
+      "layout": 12,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Email",
+              "value": "email@example.com",
+              "link": "mailto:email@example.com"
+            }
+          },
+          {
+            "fields": {
+              "label": "Smallest run",
+              "value": "6 pieces"
+            }
+          },
+          {
+            "fields": {
+              "label": "Lead time",
+              "value": "12–16 weeks"
+            }
+          },
+          {
+            "fields": {
+              "label": "Samples",
+              "value": "Posted free in Europe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "faq",
+      "ctype": "webcon_templates_faq",
+      "fields": {
+        "header": "Benches at the table",
+        "lead": "What people ask when a bench takes the place of chairs along one side.",
+        "cta_label": "All questions",
+        "cta_link": "{{page:faq}}"
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "category": "Size",
+              "title": "How long should the bench be?",
+              "content": "<p>About fifty centimeters shorter than the table top, so it slides in between the legs. Beside a 230 cm table that is a 180 cm bench: three adults, or four children who do not mind elbows.</p>"
+            }
+          },
+          {
+            "fields": {
+              "category": "Size",
+              "title": "What height suits our table?",
+              "content": "<p>A 45 cm seat suits most tables of 74 to 76 cm. Tell us the height of yours and the depth of its apron, and we cut the legs to leave 28 to 30 cm between seat and top.</p>"
+            }
+          },
+          {
+            "fields": {
+              "category": "Living with oak",
+              "title": "Will jeans mark the seat?",
+              "content": "<p>Rivets can draw fine pale lines in the first months, before the oil has fully hardened. They disappear with the yearly coat of oil we send with the bench; nothing needs sanding.</p>"
+            }
+          },
+          {
+            "fields": {
+              "category": "Living with oak",
+              "title": "Can it have a backrest?",
+              "content": "<p>Yes: a single rail of steam-bent ash on two posts, bent over the same form as the Arvid Chair’s shell. It adds about a fifth to the price and two weeks to the making.</p>"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "team",
+      "ctype": "webcon_templates_team",
+      "fields": {
+        "header": "A third pair of hands",
+        "lead": "Since August an apprentice has worked beside us at the bench, and she stays for three years. Benches and stools are back to eight weeks, and the open day has a third guide."
+      },
+      "layout": 14,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "title": "Alva Sjöberg",
+              "kicker": "Apprentice · boards and joints",
+              "accent": "At the bench since 2026",
+              "text": "Alva trained as a cabinetmaker on Öland and spent a summer mending clinker boats on the west coast, where Erik learned his trade. In her first year she prepares every board, cuts the stretchers of the benches and practices the wedged tenon on offcuts until Saga is satisfied.",
+              "link_label": "Meet the makers",
+              "link": "{{page:makers}}"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/AtelierKo/atelier-ko-library-apprentice-adc32183.webp",
+                  "alt": "Alva Sjöberg, an apprentice in a dark canvas apron with a pencil behind her ear, arms folded beside the workbench"
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   ]
 }

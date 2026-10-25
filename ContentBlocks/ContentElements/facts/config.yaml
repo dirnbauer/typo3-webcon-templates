@@ -3,7 +3,7 @@
 name: webcon-templates/facts
 typeName: webcon_templates_facts
 title: 'Facts'
-description: 'Renders label and value pairs as a band, a specification table, a sidebar rail or large figures. Use it for: project specifications, key figures, opening hours, a by-the-numbers box.'
+description: 'Renders a set of facts, each a label with its value and an optional detail line and link, as a band, a specification table, a sidebar rail or large figures, with an optional lead, image and note. Use it for: project specifications, key figures, opening hours, a by-the-numbers box. Prefer ''Pricing'' when the values are prices for plans that visitors choose between.'
 group: webcon_templates
 prefixFields: false
 fields:

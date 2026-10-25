@@ -3,7 +3,7 @@
 name: webcon-templates/banner
 typeName: webcon_templates_banner
 title: 'Banner'
-description: 'Renders one large image with a headline, short text and caption, optionally with a few notes underneath. Use it for: a full-width interior or workshop photo, a statement band between sections, a wide image with its credit.'
+description: 'Renders one large image with a headline, short text, caption and an optional button, followed by a few notes if needed. Use it for: a full-width interior or workshop photo, a statement band between sections, a wide image with its credit. Prefer ''Hero'' for the opening section of a page and ''Gallery'' for several images.'
 group: webcon_templates
 prefixFields: false
 fields:

@@ -34,7 +34,8 @@ async function load(name) {
 
 async function boot() {
     const html = document.documentElement.classList;
-    const editing = Boolean(window.veInfo);
+    // The Visual Editor, and the element library's previews (<html class="tpl-preview">), show the still state.
+    const editing = Boolean(window.veInfo) || html.contains('tpl-preview');
     html.add('tpl-js');
     html.toggle('tpl-edit', editing);
     if (document.readyState === 'loading') await new Promise((resolve) => document.addEventListener('DOMContentLoaded', resolve, { once: true }));

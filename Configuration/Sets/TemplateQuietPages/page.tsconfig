@@ -65,12 +65,8 @@ TCEFORM.tt_content {
   frame_class.types.form_formframework.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf:tone.default
 }
 
-# The form element offers exactly Quiet Pages' definitions: undo the global form guard
-# (Configuration/page.tsconfig) for them and keep nothing else (other extensions' demo forms).
-TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
-  settings\.persistenceIdentifier.removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/QuietPages/newsletter.form.yaml, EXT:webcon_templates/Resources/Private/Forms/QuietPages/contact.form.yaml)
-  settings\.persistenceIdentifier.keepItems = EXT:webcon_templates/Resources/Private/Forms/QuietPages/newsletter.form.yaml, EXT:webcon_templates/Resources/Private/Forms/QuietPages/contact.form.yaml
-}
+# The Form element offers exactly this template's definitions (form_definition records in its
+# Form data folder): Classes/Form/EventListener/TemplateFormGuard.php, not TSconfig.
 
 # The "Form" field of the subscribe box and of the contact section opens the record browser in the
 # data folder, where the site's Form elements live (the skins render only a Form element).

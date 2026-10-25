@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    The assets every theme layout loads (Themes/<Theme>/Templates/Layouts/<Theme>.fluid.html,
+    contract §9/§10), derived from the theme name: the built theme.css, the shared module loader
+    and, for themes with a colour switch (the module "theme" or "<Theme>/theme"), the classic
+    theme-boot.js that applies the stored colour scheme before the first paint. A theme whose
+    layout loads more overrides this partial with Themes/<Theme>/Templates/Partials/PreviewAssets.fluid.html.
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-{settings.slug}" href="EXT:webcon_templates/Resources/Public/Themes/{settings.theme}/Css/theme.css" />
+<f:variable name="modules" value="{settings.jsModules -> f:split(separator: ' ')}" />
+<f:if condition="{f:contains(value: 'theme', subject: modules)} || {f:contains(value: '{settings.theme}/theme', subject: modules)}">
+    <f:asset.script identifier="webcon-templates-theme-boot" priority="1" src="EXT:webcon_templates/Resources/Public/Js/theme-boot.js" data-tpl-theme-key="tpl-theme-{settings.slug}" />
+</f:if>
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+</html>

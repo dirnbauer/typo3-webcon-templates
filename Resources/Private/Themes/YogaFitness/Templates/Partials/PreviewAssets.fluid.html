@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness' element library preview assets (overrides Fallback/Preview/Partials/PreviewAssets):
+    the neutral set (theme.css, the shared module loader; Yoga Fitness has no colour switch, so no
+    theme-boot.js) plus upstream's SVG sprite the layout renders once per page (Organism/Sprite).
+    Every icon of the skins <use>s it (the retreat pin, the class card's clock and level bars, the
+    coach's profile links, the arrows, the FAQ plus, the plan checks, the closing band's lotus), so
+    without it a preview shows empty circles and no icons.
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-{settings.slug}" href="EXT:webcon_templates/Resources/Public/Themes/{settings.theme}/Css/theme.css" />
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+<yogafitness:organism.sprite />
+</html>

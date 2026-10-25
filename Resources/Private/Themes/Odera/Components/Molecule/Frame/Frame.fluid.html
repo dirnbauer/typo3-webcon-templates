@@ -1,6 +1,9 @@
 <f:comment>
     The thin white frame inside a photo with one or two corner labels (upstream .hero-frame).
     text is a badge field such as "Esthetic dental studio|N° 27 — Est. 2014". Decorative.
+    The default slot replaces the labels with one raw, inline-editable label (the caller passes
+    f:render.text output inside f:editMode, so the frontend keeps the two corner labels).
 </f:comment>
 <f:argument name="text" type="string" />
-<div class="hero-frame" aria-hidden="true">{text -> tpl:format.lines(wrap: 'span', class: 'lbl')}</div>
+<f:variable name="editable"><f:slot /></f:variable>
+<div class="hero-frame" aria-hidden="true"><f:if condition="{editable -> f:format.trim()}"><f:then><span class="lbl">{editable -> f:format.raw()}</span></f:then><f:else>{text -> tpl:format.lines(wrap: 'span', class: 'lbl')}</f:else></f:if></div>

@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="webcon_templates_library_parley" original="EXT:webcon_templates/Resources/Private/Language/Library/parley.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment state="final">
+        <source>Opening and page titles</source>
+        <target>Einstieg und Seitentitel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment state="final">
+        <source>Renders the title band that opens a new Parley page: a pill badge, the headline with a grey italic second line, the lede and up to three stat chips on the right, an orange button, and a wide painting below. It is the page’s h1. Use it for: the top of a workflow, feature, customers or company page.</source>
+        <target>Rendert das Titelband, mit dem eine neue Parley-Seite beginnt: ein Badge, die Überschrift mit grauer kursiver zweiter Zeile, den Einleitungstext und bis zu drei Kennzahl-Chips rechts, einen orangefarbenen Button und darunter ein breites Gemälde. Es ist die h1 der Seite. Verwenden Sie es für: den Anfang einer Workflow-, Funktions-, Kunden- oder Unternehmensseite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment state="final">
+        <source>The **page title band** of a new page: headline with a grey italic line, lede, **stat chips** and a button above a wide painting. Ideal for *a new workflow page*.</source>
+        <target>Das **Seitentitel-Band** einer neuen Seite: Überschrift mit grauer kursiver Zeile, Einleitung, **Kennzahl-Chips** und ein Button über einem breiten Gemälde. Ideal für *eine neue Workflow-Seite*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment state="final">
+        <source>page title | opening | hero | headline | stats | workflow page | lede | painting | h1 | page header || title band | top of page | intro | key figures | stat chips | badge | subtitle | header band | first screen | section opener | cover | page head | lead text | artwork | feature page | product page | landing | numbers | banner | page intro</source>
+        <target>seitentitel | einstieg | hero | überschrift | kennzahlen | workflow-seite | einleitung | gemälde | h1 | seitenkopf || titelband | seitenanfang | intro | eckdaten | kennzahl-chips | badge | untertitel | kopfband | erster bildschirm | abschnittsbeginn | cover | kopfbereich | einleitungstext | kunstwerk | funktionsseite | produktseite | landingpage | zahlen | banner | seiteneinstieg</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment state="final">
+        <source>Openings</source>
+        <target>Einstiege</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.title">
+      <segment state="final">
+        <source>Logos and integrations</source>
+        <target>Logos und Integrationen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.description">
+      <segment state="final">
+        <source>Renders the integrations band in its “Integrations, two moving rows” variant: a badge, a centred headline with a grey italic second line and a lede, then two rows of tool tiles drifting in opposite directions, with a pause switch below. The client strip variant shows grey customer wordmarks instead. Use it for: the tools a workflow connects to, the customers who use Parley.</source>
+        <target>Rendert das Integrationsband in der Variante „Integrationen, zwei laufende Reihen“: ein Badge, eine zentrierte Überschrift mit grauer kursiver zweiter Zeile und einen Einleitungstext, darunter zwei Reihen mit Tool-Kacheln, die gegenläufig wandern, und einen Pause-Schalter. Die Variante Kundenleiste zeigt stattdessen graue Kundenlogos. Verwenden Sie es für: die Tools, mit denen ein Workflow verbunden ist, die Kunden, die Parley nutzen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.short">
+      <segment state="final">
+        <source>Two **moving rows of tool tiles** under a centred headline, with a pause switch. Switch to the **client strip** for customer wordmarks. Ideal for *the tools a workflow connects*.</source>
+        <target>Zwei **laufende Reihen mit Tool-Kacheln** unter einer zentrierten Überschrift, mit Pause-Schalter. Die **Kundenleiste** zeigt stattdessen Kundenlogos. Ideal für *die Tools, die ein Workflow verbindet*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.keywords">
+      <segment state="final">
+        <source>integrations | logos | tools | connected apps | client logos | marquee | tool tiles | customers | partners | stack || apps | connectors | tech stack | moving rows | ticker | wordmarks | brand strip | trusted by | logo wall | sync | ecosystem | add-ons | plugins | software | crm | calendar | video calls | call stack | icons | compatibility</source>
+        <target>integrationen | logos | tools | verbundene apps | kundenlogos | laufband | tool-kacheln | kunden | partner | stack || apps | konnektoren | tech-stack | laufende reihen | ticker | wortmarken | markenleiste | vertraut von | logowand | synchronisierung | ökosystem | erweiterungen | plugins | software | crm | kalender | videocalls | anruf-stack | icons | kompatibilität</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.group">
+      <segment state="final">
+        <source>Product tour</source>
+        <target>Produkttour</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.title">
+      <segment state="final">
+        <source>Feature and workflow cards</source>
+        <target>Funktions- und Workflow-Karten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.description">
+      <segment state="final">
+        <source>Renders Parley’s cards in their tiles variant: a badge, headline and lede above a grid of tiles, each with a small group tag, a title, a short text and a link with a chevron. The other variants are the numbered “Why Parley” cards that open and the product features with one wide card. Use it for: workflow templates, features, principles, promises.</source>
+        <target>Rendert Parleys Karten in der Kachel-Variante: Badge, Überschrift und Einleitung über einem Raster aus Kacheln, jede mit kleiner Gruppen-Markierung, Titel, kurzem Text und einem Link mit Pfeil. Die anderen Varianten sind die nummerierten, aufklappenden „Why Parley“-Karten und die Produktmerkmale mit einer breiten Karte. Verwenden Sie es für: Workflow-Vorlagen, Funktionen, Grundsätze, Versprechen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.short">
+      <segment state="final">
+        <source>A grid of **workflow tiles** with a group tag, title, text and link, under a badge, headline and lede. Ideal for *templates, features or promises*.</source>
+        <target>Ein Raster aus **Workflow-Kacheln** mit Gruppen-Markierung, Titel, Text und Link, unter Badge, Überschrift und Einleitung. Ideal für *Vorlagen, Funktionen oder Versprechen*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.keywords">
+      <segment state="final">
+        <source>cards | tiles | workflows | templates | features | grid | use cases | benefits | why parley | principles || feature cards | workflow tiles | card grid | overview | tags | categories | link cards | services | capabilities | numbered cards | product features | highlights | promises | values | modules | catalogue | solutions | playbook | note templates | teasers</source>
+        <target>karten | kacheln | workflows | vorlagen | funktionen | raster | anwendungsfälle | vorteile | warum parley | grundsätze || funktionskarten | workflow-kacheln | kartenraster | überblick | tags | kategorien | linkkarten | leistungen | fähigkeiten | nummerierte karten | produktmerkmale | highlights | versprechen | werte | module | katalog | lösungen | playbook | notizvorlagen | teaser</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.group">
+      <segment state="final">
+        <source>Product tour</source>
+        <target>Produkttour</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.title">
+      <segment state="final">
+        <source>Tabs with screens</source>
+        <target>Reiter mit Bildschirmansichten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.description">
+      <segment state="final">
+        <source>Renders a tabbed product tour: in the delegation variant a badge, headline and lede, then a vertical list of features with the orange pixel chevron, the open one showing its description, beside the product screen it switches; it works without JavaScript. The how-it-works variant puts white pills over a painted panel. Use it for: the steps of a workflow, what happens before, during and after a task, a feature tour.</source>
+        <target>Rendert eine Produkttour mit Reitern: in der Variante Delegation Badge, Überschrift und Einleitung, dann eine senkrechte Liste von Funktionen mit dem orangefarbenen Pixel-Pfeil, die offene mit ihrer Beschreibung, neben der Bildschirmansicht, die sie umschaltet; sie funktioniert ohne JavaScript. Die Variante „So funktioniert es“ setzt weiße Pillen über ein gemaltes Feld. Verwenden Sie es für: die Schritte eines Workflows, was vor, während und nach einer Aufgabe geschieht, eine Funktionstour.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.short">
+      <segment state="final">
+        <source>A **list of features beside a product screen**: pick one and its screen and description open. Switch to **pills over a painting** for how it works. Ideal for *a feature tour*.</source>
+        <target>Eine **Funktionsliste neben einer Bildschirmansicht**: Wählen Sie einen Punkt, und Ansicht und Beschreibung öffnen sich. Mit **Pillen über einem Gemälde** zeigt es den Ablauf. Ideal für *eine Funktionstour*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.keywords">
+      <segment state="final">
+        <source>tabs | screens | product tour | features | screenshots | how it works | steps | delegation | demo | walkthrough || tab list | switcher | app screen | mockup | ui screens | feature list | step by step | process | flow | guided tour | pills | panels | call stages | tour | interface | preview | product screens | onboarding steps | stages | capabilities tour</source>
+        <target>reiter | bildschirme | produkttour | funktionen | screenshots | so funktioniert es | schritte | delegation | demo | rundgang || reiterliste | umschalter | app-ansicht | mockup | oberfläche | funktionsliste | schritt für schritt | ablauf | prozess | geführte tour | pillen | panels | gesprächsphasen | tour | benutzeroberfläche | vorschau | produktansichten | onboarding-schritte | phasen | funktionsrundgang</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.group">
+      <segment state="final">
+        <source>Product tour</source>
+        <target>Produkttour</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.title">
+      <segment state="final">
+        <source>What people say</source>
+        <target>Kundenstimmen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.description">
+      <segment state="final">
+        <source>Renders the reviews band: a badge, a centred headline with a grey italic second line and a lede, then review cards drifting across the full width, each with the quote, a round portrait, the name and the role; it pauses on hover and has a pause switch. Use it for: customer reviews, quotes from a launch, feedback on one workflow.</source>
+        <target>Rendert das Band mit Kundenstimmen: Badge, zentrierte Überschrift mit grauer kursiver zweiter Zeile und Einleitung, darunter Bewertungskarten, die über die ganze Breite wandern, jede mit Zitat, rundem Porträt, Name und Rolle; es hält beim Darüberfahren an und hat einen Pause-Schalter. Verwenden Sie es für: Kundenbewertungen, Zitate zu einem Launch, Rückmeldungen zu einem Workflow.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.short">
+      <segment state="final">
+        <source>**Review cards** drifting across the page, each with a quote, portrait, name and role, under a centred headline. Ideal for *what customers say about one workflow*.</source>
+        <target>**Bewertungskarten**, die über die Seite wandern, jede mit Zitat, Porträt, Name und Rolle, unter einer zentrierten Überschrift. Ideal für *Kundenstimmen zu einem Workflow*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.keywords">
+      <segment state="final">
+        <source>testimonials | reviews | quotes | what people say | customer feedback | ratings | marquee cards | portraits | social proof | references || recommendations | user stories | voices | praise | endorsements | review cards | moving cards | carousel | slider | client quotes | feedback | avatars | names and roles | word of mouth | trust | happy customers | case quotes | opinions | experiences | kudos</source>
+        <target>kundenstimmen | bewertungen | zitate | was kunden sagen | kundenfeedback | rezensionen | laufende karten | porträts | social proof | referenzen || empfehlungen | erfahrungsberichte | stimmen | lob | fürsprache | bewertungskarten | wandernde karten | karussell | slider | kundenzitate | feedback | avatare | namen und rollen | mundpropaganda | vertrauen | zufriedene kunden | fallzitate | meinungen | erfahrungen | kudos</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.group">
+      <segment state="final">
+        <source>Customer proof</source>
+        <target>Referenzen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment state="final">
+        <source>Proof quote with a figure</source>
+        <target>Kundenzitat mit Kennzahl</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment state="final">
+        <source>Renders the proof card: a centred badge and headline, then one quote card with the client’s wordmark (grey until hover), the quote, the person with a small round portrait and their role, and one key figure with its label on the right. Use it for: a customer result, the proof below a workflow, one number worth remembering.</source>
+        <target>Rendert die Beleg-Karte: zentriertes Badge und Überschrift, dann eine Zitatkarte mit der Wortmarke des Kunden (grau bis zum Darüberfahren), dem Zitat, der Person mit kleinem runden Porträt und Rolle und rechts einer Kennzahl mit Beschriftung. Verwenden Sie es für: ein Kundenergebnis, den Beleg unter einem Workflow, eine Zahl, die man sich merken soll.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment state="final">
+        <source>One **customer quote with a key figure**: wordmark, quote, person and **a number that proves it**. Ideal for *the proof below a workflow*.</source>
+        <target>Ein **Kundenzitat mit Kennzahl**: Wortmarke, Zitat, Person und **eine Zahl als Beleg**. Ideal für *den Beleg unter einem Workflow*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment state="final">
+        <source>quote | key figure | proof | customer result | statistic | case quote | metric | in production | client logo | impact || blockquote | number | kpi | outcome | roi | success metric | pull quote | testimonial card | evidence | headline figure | stat | customer voice | wordmark | result | percentage | savings | time saved | benchmark | highlight number | story quote</source>
+        <target>zitat | kennzahl | beleg | kundenergebnis | statistik | fallzitat | metrik | im einsatz | kundenlogo | wirkung || blockzitat | zahl | kpi | ergebnis | roi | erfolgskennzahl | hervorgehobenes zitat | zitatkarte | nachweis | leitzahl | wert | kundenstimme | wortmarke | resultat | prozent | einsparung | zeitersparnis | benchmark | hervorgehobene zahl | geschichtenzitat</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment state="final">
+        <source>Customer proof</source>
+        <target>Referenzen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.title">
+      <segment state="final">
+        <source>Text with image or before and after</source>
+        <target>Text mit Bild oder Vorher-nachher</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.description">
+      <segment state="final">
+        <source>Renders text beside a painting or screen: a badge, a headline with a grey italic second line, rich text with lists and a button, the image on the right or, with the image position set to left, on the left. The before-and-after variant compares two columns, such as with Parley and by hand, row by row. Use it for: customer stories, a feature explained, a workflow compared with doing it manually.</source>
+        <target>Rendert Text neben einem Gemälde oder einer Bildschirmansicht: Badge, Überschrift mit grauer kursiver zweiter Zeile, formatierten Text mit Listen und einen Button, das Bild rechts oder, mit Bildposition links, links. Die Variante Vorher-nachher vergleicht zwei Spalten, etwa mit Parley und von Hand, Zeile für Zeile. Verwenden Sie es für: Kundengeschichten, eine erklärte Funktion, einen Workflow im Vergleich zur Handarbeit.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.short">
+      <segment state="final">
+        <source>**Text beside a painting**: badge, headline, rich text and a button. Or compare **before and after** in two columns. Ideal for *a customer story*.</source>
+        <target>**Text neben einem Gemälde**: Badge, Überschrift, formatierter Text und Button. Oder **vorher und nachher** in zwei Spalten vergleichen. Ideal für *eine Kundengeschichte*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.keywords">
+      <segment state="final">
+        <source>text and image | customer story | before and after | case study | split | story | comparison | image left | image right | editorial || two columns | text with picture | success story | feature explained | side by side | media and text | narrative | results | with and without | manual vs automated | about | explainer | rich text | painting | screen beside text | article block | highlights | outcome | proof story | content block</source>
+        <target>text und bild | kundengeschichte | vorher nachher | fallstudie | geteilt | geschichte | vergleich | bild links | bild rechts | redaktionell || zwei spalten | text mit bild | erfolgsgeschichte | funktion erklärt | nebeneinander | medien und text | erzählung | ergebnisse | mit und ohne | manuell vs automatisch | über uns | erklärstück | formatierter text | gemälde | ansicht neben text | artikelblock | highlights | resultat | praxisbeispiel | inhaltsblock</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.group">
+      <segment state="final">
+        <source>Customer proof</source>
+        <target>Referenzen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.title">
+      <segment state="final">
+        <source>Pricing and comparison</source>
+        <target>Preise und Vergleich</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.description">
+      <segment state="final">
+        <source>Renders Parley’s plans: a badge, headline and lede, the Monthly / Annual switch with its discount chip, then plan cards with the price, the billing line, a short text, a feature list (features marked “no” are greyed out) and a button; the featured plan sits on the painted cloud. The comparison variant draws a table of plans and features. Use it for: plans, add-ons, prices per seat.</source>
+        <target>Rendert Parleys Tarife: Badge, Überschrift und Einleitung, den Umschalter Monatlich / Jährlich mit Rabatt-Chip, dann Tarifkarten mit Preis, Abrechnungszeile, kurzem Text, Funktionsliste (als „no“ markierte Funktionen erscheinen grau) und Button; der hervorgehobene Tarif liegt auf der gemalten Wolke. Die Variante Vergleich zeichnet eine Tabelle aus Tarifen und Funktionen. Verwenden Sie es für: Tarife, Add-ons, Preise pro Platz.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.short">
+      <segment state="final">
+        <source>**Plan cards** with a **monthly / annual switch**, feature lists and a featured plan on a painted cloud. Ideal for *an add-on priced per seat*.</source>
+        <target>**Tarifkarten** mit **Umschalter monatlich / jährlich**, Funktionslisten und einem hervorgehobenen Tarif auf gemalter Wolke. Ideal für *ein Add-on mit Preis pro Platz*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.keywords">
+      <segment state="final">
+        <source>pricing | plans | prices | monthly | annual | seats | subscription | billing | compare plans | free trial || cost | fees | tiers | packages | price cards | plan cards | per seat | discount | yearly | toggle | comparison table | upgrade | enterprise | team plan | starter | add-on | rates | checkout | license | how much</source>
+        <target>preise | tarife | kosten | monatlich | jährlich | plätze | abonnement | abrechnung | tarifvergleich | testphase || gebühren | stufen | pakete | preiskarten | tarifkarten | pro platz | rabatt | jahresabo | umschalter | vergleichstabelle | upgrade | enterprise | team-tarif | einsteiger | add-on | konditionen | bezahlung | lizenz | wie viel | preisliste</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.group">
+      <segment state="final">
+        <source>Pricing &amp; questions</source>
+        <target>Preise &amp; Fragen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment state="final">
+        <source>Questions answered</source>
+        <target>Fragen und Antworten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment state="final">
+        <source>Renders the questions section: on the left a badge, the headline, a short line with a button and the pixel mosaic; on the right the questions as native disclosure rows with a dashed plus, the answers readable without JavaScript. Use it for: security and privacy questions, billing questions, anything people ask before they sign up.</source>
+        <target>Rendert den Fragenbereich: links Badge, Überschrift, eine kurze Zeile mit Button und das Pixel-Mosaik; rechts die Fragen als native Aufklappzeilen mit gestricheltem Plus, die Antworten auch ohne JavaScript lesbar. Verwenden Sie es für: Fragen zu Sicherheit und Datenschutz, Fragen zur Abrechnung, alles, was Menschen vor der Anmeldung fragen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment state="final">
+        <source>**Questions that open** beside a headline, a short line and a **button**, with the pixel mosaic. Ideal for *security, privacy or billing questions*.</source>
+        <target>**Aufklappbare Fragen** neben Überschrift, kurzer Zeile und **Button**, mit Pixel-Mosaik. Ideal für *Fragen zu Sicherheit, Datenschutz oder Abrechnung*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment state="final">
+        <source>faq | questions | answers | accordion | data residency | security questions | help | privacy | support | objections || q&amp;a | frequently asked | disclosure | expandable | knowledge base | common questions | explainer box | details | gdpr | compliance | dpa | where is my data | trust center | answers list | troubleshooting | info | clarifications | buyer questions | before you sign up | toggle list</source>
+        <target>faq | fragen | antworten | akkordeon | datenresidenz | sicherheitsfragen | hilfe | datenschutz | support | einwände || häufige fragen | fragen und antworten | aufklappen | ausklappbar | wissensdatenbank | typische fragen | erklärung | details | dsgvo | compliance | avv | wo liegen meine daten | trust center | antwortliste | problemlösung | info | klarstellungen | käuferfragen | vor der anmeldung | aufklappliste</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment state="final">
+        <source>Pricing &amp; questions</source>
+        <target>Preise &amp; Fragen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment state="final">
+        <source>Call to action and sign-up</source>
+        <target>Handlungsaufruf und Anmeldung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment state="final">
+        <source>Renders the closing band: a painting in a rounded panel, a large headline with an italic second line, the lede and an orange button. Its other variants are the centred band of the error page and the waitlist sign-up with an e-mail form and faces. Use it for: the end of a page, a trial offer, a launch.</source>
+        <target>Rendert das Abschlussband: ein Gemälde in einem abgerundeten Feld, eine große Überschrift mit kursiver zweiter Zeile, der Einleitungstext und ein orangefarbener Button. Die anderen Varianten sind das zentrierte Band der Fehlerseite und die Wartelisten-Anmeldung mit E-Mail-Formular und Gesichtern. Verwenden Sie es für: das Ende einer Seite, ein Testangebot, einen Launch.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment state="final">
+        <source>A **painted closing band** with a big headline, a lede and **one orange button**. Ideal for *the end of a page* or a free trial.</source>
+        <target>Ein **gemaltes Abschlussband** mit großer Überschrift, Einleitung und **einem orangefarbenen Button**. Ideal für *das Ende einer Seite* oder eine kostenlose Testphase.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment state="final">
+        <source>call to action | sign up | get started | try free | banner | closing band | waitlist | conversion | button | painted sunset || cta | start trial | register | join | final call | promo | signup band | offer | action band | next step | invitation | artwork band | footer cta | launch | early access | onboarding | start now | subscribe | hero band | page end</source>
+        <target>handlungsaufruf | anmelden | loslegen | kostenlos testen | banner | abschlussband | warteliste | conversion | button | gemalter sonnenuntergang || cta | testphase starten | registrieren | mitmachen | schlussaufruf | aktion | anmeldeband | angebot | aktionsband | nächster schritt | einladung | bildband | footer-cta | launch | früher zugang | onboarding | jetzt starten | abonnieren | heroband | seitenende</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment state="final">
+        <source>Get started</source>
+        <target>Loslegen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment state="final">
+        <source>Contact methods and form</source>
+        <target>Kontaktwege und Formular</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment state="final">
+        <source>Renders the contact section: a heading, then a list of contact methods on the left, each with its icon (mail, press, place), title, a short text and the address to write to, and on the right Parley’s form on a panel of painted clouds. The form is a Form element from the data folder. Use it for: demo requests, security reviews, sales and support contact.</source>
+        <target>Rendert den Kontaktbereich: eine Überschrift, dann links eine Liste von Kontaktwegen, jeder mit Symbol (Mail, Presse, Ort), Titel, kurzem Text und Adresse, rechts Parleys Formular auf einem Feld gemalter Wolken. Das Formular ist ein Formular-Element aus dem Datenordner. Verwenden Sie es für: Demo-Anfragen, Sicherheitsprüfungen, Kontakt zu Vertrieb und Support.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment state="final">
+        <source>**Contact methods with icons** and addresses beside **Parley’s form** on a panel of painted clouds. Ideal for *booking a demo* or a security review.</source>
+        <target>**Kontaktwege mit Symbolen** und Adressen neben **Parleys Formular** auf einem Feld gemalter Wolken. Ideal, um *eine Demo zu buchen* oder eine Sicherheitsprüfung anzufragen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment state="final">
+        <source>contact | form | book a demo | email | contact methods | sales | get in touch | message | support team | address || enquiry | write to us | demo request | contact form | reach us | inbox | security review | office | location | phone | talk to sales | request | feedback form | callback | mail | partnerships | press | get a quote | help desk | send message</source>
+        <target>kontakt | formular | demo buchen | e-mail | kontaktwege | vertrieb | kontakt aufnehmen | nachricht | support-team | adresse || anfrage | schreiben sie uns | demo-anfrage | kontaktformular | erreichen | posteingang | sicherheitsprüfung | büro | standort | telefon | mit vertrieb sprechen | anliegen | feedbackformular | rückruf | mail | partnerschaften | presse | angebot anfordern | helpdesk | nachricht senden</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment state="final">
+        <source>Get started</source>
+        <target>Loslegen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment state="final">
+        <source>Blog posts</source>
+        <target>Blogbeiträge</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment state="final">
+        <source>Renders blog posts as cards with the painted cover, the category and the title, read from the pages you choose (related variant, as below a post), or the whole blog as one large featured post, a dated side list and a card grid (featured variant). Use it for: related reading, a post list on a topic page, the blog.</source>
+        <target>Rendert Blogbeiträge als Karten mit gemaltem Titelbild, Kategorie und Titel, aus den Seiten, die Sie wählen (Variante „Verwandte Beiträge“, wie unter einem Beitrag), oder den ganzen Blog als großen Hauptbeitrag, datierte Seitenliste und Kartenraster (Variante „Hervorgehoben“). Verwenden Sie es für: weiterführende Lektüre, eine Beitragsliste auf einer Themenseite, den Blog.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment state="final">
+        <source>**Post cards with painted covers**, category and title, from pages you pick. Or the whole blog with a **featured post**. Ideal for *reading next*.</source>
+        <target>**Beitragskarten mit gemalten Titelbildern**, Kategorie und Titel, aus Seiten Ihrer Wahl. Oder der ganze Blog mit **Hauptbeitrag**. Ideal für *Weiterlesen*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment state="final">
+        <source>blog | posts | articles | related posts | read next | news | covers | featured post | categories | engineering notes || stories | updates | magazine | article cards | teasers | latest posts | post grid | reading list | journal | insights | resources | knowledge | blog list | recommended | announcements | product updates | guides | archive | editorial | more to read</source>
+        <target>blog | beiträge | artikel | verwandte beiträge | weiterlesen | neuigkeiten | titelbilder | hauptbeitrag | kategorien | technik-notizen || geschichten | updates | magazin | artikelkarten | teaser | neueste beiträge | beitragsraster | leseliste | journal | einblicke | ressourcen | wissen | blogliste | empfohlen | ankündigungen | produktneuigkeiten | ratgeber | archiv | redaktionell | mehr lesen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment state="final">
+        <source>Company &amp; blog</source>
+        <target>Unternehmen &amp; Blog</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.title">
+      <segment state="final">
+        <source>Authors and people</source>
+        <target>Autoren und Personen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.description">
+      <segment state="final">
+        <source>Renders a row of people in the style of the blog’s byline: a badge, headline and lede, then each person with a small round portrait, the name and the company with their role. In the data folder the same element holds the blog’s authors. Use it for: the hosts of a session, the authors of a guide, the people behind a workflow.</source>
+        <target>Rendert eine Reihe von Personen im Stil der Autorenzeile des Blogs: Badge, Überschrift und Einleitung, dann jede Person mit kleinem runden Porträt, Name sowie Firma und Rolle. Im Datenordner enthält dasselbe Element die Autorinnen und Autoren des Blogs. Verwenden Sie es für: die Gastgeber einer Session, die Autoren eines Leitfadens, die Menschen hinter einem Workflow.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.short">
+      <segment state="final">
+        <source>**People as bylines**: a small round portrait, the name and the role, under a badge and headline. Ideal for *the hosts of a live session* or a guide’s authors.</source>
+        <target>**Personen als Autorenzeilen**: kleines rundes Porträt, Name und Rolle, unter Badge und Überschrift. Ideal für *die Gastgeber einer Live-Session* oder die Autoren eines Leitfadens.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.keywords">
+      <segment state="final">
+        <source>authors | people | team | hosts | speakers | bylines | portraits | writers | contributors | experts || staff | members | presenters | webinar | live session | profiles | names and titles | avatars | who we are | colleagues | editors | guest | panel | crew | faces | biography | roles | moderators | about the authors | humans</source>
+        <target>autoren | personen | team | gastgeber | sprecher | autorenzeilen | porträts | schreibende | mitwirkende | fachleute || mitarbeitende | mitglieder | vortragende | webinar | live-session | profile | namen und titel | avatare | wer wir sind | kollegen | redaktion | gast | podium | crew | gesichter | biografie | rollen | moderation | über die autoren | menschen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.group">
+      <segment state="final">
+        <source>Company &amp; blog</source>
+        <target>Unternehmen &amp; Blog</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment state="final">
+        <source>Numbered sections</source>
+        <target>Nummerierte Abschnitte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment state="final">
+        <source>Renders a document in numbered sections: a date badge, the headline, an intro, then each section with its large number, a title and rich text, and a button at the end. Use it for: terms, a recording or data addendum, release notes, a policy in plain English.</source>
+        <target>Rendert ein Dokument in nummerierten Abschnitten: ein Datums-Badge, die Überschrift, eine Einleitung, dann jeden Abschnitt mit großer Nummer, Titel und formatiertem Text, und am Ende einen Button. Verwenden Sie es für: Bedingungen, einen Zusatz zu Aufnahmen oder Daten, Versionshinweise, eine Richtlinie in klarer Sprache.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment state="final">
+        <source>A document in **numbered sections**, each with title and text, under a **date badge** and intro. Ideal for *terms, policies or release notes*.</source>
+        <target>Ein Dokument in **nummerierten Abschnitten**, jeder mit Titel und Text, unter einem **Datums-Badge** und Einleitung. Ideal für *Bedingungen, Richtlinien oder Versionshinweise*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment state="final">
+        <source>terms | numbered sections | legal | policy | release notes | addendum | conditions | changelog | recording terms | document || terms and conditions | legal text | clauses | agreement | rules | consent | privacy policy | updated date | sections | numbered list | contract | fine print | guidelines | plain english | articles | versions | releases | compliance text | code of conduct | statement</source>
+        <target>bedingungen | nummerierte abschnitte | rechtliches | richtlinie | versionshinweise | zusatzvereinbarung | konditionen | changelog | aufnahmebedingungen | dokument || agb | rechtstext | klauseln | vereinbarung | regeln | einwilligung | datenschutzerklärung | stand | abschnitte | nummerierte liste | vertrag | kleingedrucktes | leitlinien | klare sprache | paragrafen | versionen | releases | compliance-text | verhaltenskodex | erklärung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment state="final">
+        <source>Company &amp; blog</source>
+        <target>Unternehmen &amp; Blog</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

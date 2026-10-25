@@ -355,13 +355,35 @@ sections:
 pages:
   - key: home
     route: /
-    title: 'Counselling and psychotherapy, in the room or online'
+    title: 'Template: Fernlow (therapy)'
     navTitle: Home
+    # The page tree names the template; menus and breadcrumbs keep the nav title, the browser
+    # title (websiteTitle: seo_title) keeps upstream's home title.
+    fields:
+      seo_title: 'Counselling and psychotherapy, in the room or online'
     slug: /
     backendLayout: WebconFernlowHome
     backendLayoutNextLevel: WebconFernlowPage
     description: {select: 'meta[name="description"]', attr: content}
-    content: [hero, about, help, how, team, fees, voices, faq, book]
+    content:
+      - hero
+      - about
+      - help
+      - how
+      - team
+      - fees
+      - voices
+      - faq
+      - book
+      # The thank-you to the template's author, the last element above the footer: core text,
+      # variant "Note" (layout 90, CoreContent/Templates/Note), no visible heading.
+      - key: thanks
+        ctype: text
+        layout: 90
+        header_layout: 100
+        fields:
+          header: Thank you
+          bodytext: '<p>Thank you, Formgong. This site is Fernlow by Formgong, shared under the <a href="https://github.com/formgong/fernlow-template/blob/v1.0.0/LICENSE">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href="https://github.com/formgong/fernlow-template">Original on GitHub</a></p><p>© 2026 Formgong · MIT · <a href="{{page:credits}}">Image credits and licences</a></p>'
     children:
       - key: help
         uid: 7034
@@ -1989,7 +2011,7 @@ pages:
             fields:
               eyebrow: About this site
               header: 'Image *credits*'
-              lead: 'Twelve photos on this site were made for the Fernlow template and are published with it under the MIT licence; twenty-four more were generated for the inner pages in the same light. The people and rooms are fictional.'
+              lead: 'Twelve photos on this site were made for the Fernlow template and are published with it under the MIT licence; twenty-seven more were generated for the inner pages and the element library in the same light. The people and rooms are fictional.'
           - key: credits
             ctype: textmedia
             header_layout: 100
@@ -2040,7 +2062,7 @@ pages:
           header: Fernlow intro call form
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Fernlow/booking.form.yaml'
+            settings.persistenceIdentifier: '{{form:booking}}'
       # The safety note, kept once: the area pages, the FAQ, resources and the accessibility page show
       # it through a shortcut (records), so its wording is edited in one place.
       - key: safety-note
@@ -2060,3 +2082,218 @@ pages:
             - {fields: {title: 'If you or someone else is in danger', accent: 'Call your local emergency number straight away.'}}
             - {fields: {title: 'If you don’t feel safe with your thoughts', accent: 'Go to the nearest emergency department, or ask someone you trust to take you there or stay with you.'}}
             - {fields: {title: 'If it’s urgent but not an emergency', accent: 'Contact your doctor, or an out-of-hours medical service where you live.'}}
+
+# Element library (Architecture.md §7, AddingATemplate.md step 11a): one demo record per archetype
+# Fernlow keeps, in the order of CType.keepItems, seeded into the "Element library" folder (7903)
+# for the Visual Editor's "+" panel. Specific and new: the Thursday grief group (page band, group
+# room, the people who lead it, its place form), groups and short courses, a couple's first
+# session in three steps, group fees with a sliding-scale note, a calm confidentiality FAQ, words
+# from the group, read-next cards for grieving and a safety note for the nights between evenings.
+library:
+  # Opening: the page title band (variant 14), the h1 of a new inner page.
+  - key: hero
+    ctype: webcon_templates_hero
+    layout: 14
+    header_layout: 1
+    frame_class: default
+    fields:
+      eyebrow: Grief group
+      header: 'Thursday evenings, *in company*'
+      lead: 'Eight Thursday evenings for adults who are grieving, with six to eight others and two of us. You can talk or simply listen. Nobody is asked to share more than they want, and nobody is hurried along.'
+      caption: The group room, before the first evening
+      cta_label: Book a free intro call
+      cta_link: '{{page:book}}#topic=Free%20intro%20call'
+      secondary_label: About grief and loss
+      secondary_link: '{{page:grief}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-library-circle-548c99cc.webp', alt: 'A loose circle of mismatched armchairs on a marigold rug in a long brick room in evening light, a teapot, tissues and a lantern on the low table in the middle'}
+    collections:
+      webcon_facts:
+        - {fields: {value: '8', label: 'Thursday evenings, 18:30 to 20:00'}}
+        - {fields: {value: '6–8', label: 'people, the same faces each week'}}
+        - {fields: {value: '$30', label: 'an evening, less on the sliding scale'}}
+  # The practice: the new group room, with the large statement, two photos and figures.
+  - key: statement
+    ctype: webcon_templates_statement
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: The group room
+      lead: 'Some things are easier to say in a room where *everyone understands*.'
+      bodytext: '<p><strong>The old bindery at the back of the yard</strong> is now our group room: one level, its own garden door and eight chairs in a loose circle, no two of them the same.</p> <p><strong>Evenings and Saturdays only,</strong> so the individual rooms stay quiet while a group meets.</p> <p><strong>Tea, tissues and a corner to step into,</strong> if you need a minute on your own during the evening.</p>'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-library-sideboard-aab9a62a.webp', alt: 'A low oak sideboard in lamp light with a teal teapot, a row of mismatched handmade mugs, a jar of marigolds and a basket of folded blankets'}
+      images:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-garden-table-ebd6250d.webp', alt: 'A small round table in the walled garden at dusk with two cups of tea and biscuits, two wooden chairs, a teal blanket and warm string lights on the brick wall'}
+    collections:
+      webcon_facts:
+        - {fields: {value: '8', label: 'chairs, never more'}}
+        - {fields: {value: '90 min', label: 'an evening, with a break'}}
+        - {fields: {value: '2', label: 'of us in every group'}}
+        - {fields: {value: '1', label: 'level, step-free from the yard'}}
+  # What we help with: groups and short courses, one photo per row, each row preselecting a topic.
+  - key: itemlist
+    ctype: webcon_templates_itemlist
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Groups and short courses
+      lead: 'A few small, closed groups we run *alongside* one-to-one sessions, each with a clear start and end.'
+    collections:
+      webcon_items:
+        - fields: {title: Grief group, text: 'Eight Thursday evenings with six to eight others who are grieving, led by Nadia and Saskia. Talk or listen: both are welcome.', period: '8 evenings · 90 minutes', link_label: Ask about this, category: Free intro call, link: '{{page:book}}'}
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-grief-62d512cc.webp', alt: 'A wooden windowsill in evening light with a jar of marigolds, a candle burning in a glass lantern, a grey pebble and a trailing fern'}
+        - fields: {title: Couples’ workshop, text: 'Two Saturday mornings with Tomás for up to five couples: how an argument runs away, and how to pause it before it does. Nobody talks in front of the group unless they want to.', period: '2 Saturdays · 3 hours', link_label: Ask about this, category: Couples therapy, link: '{{page:book}}'}
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-couples-270c8f78.webp', alt: 'A berry velvet two-seat sofa with mustard cushions and two folded blankets, a round oak table with two cups of tea in front of it'}
+        - fields: {title: 'Sleep, gently', text: 'Four online evenings with Ivo for anyone whose mind won’t switch off at night: what keeps sleep away, and small things to try at home.', period: '4 evenings · online · 60 minutes', link_label: Ask about this, category: Online sessions, link: '{{page:book}}'}
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-bedside-3d866ea5.webp', alt: 'A bedside table at dawn with a glass of water, a closed book, a ceramic lamp and a jar of lavender, white linen and a teal blanket on the bed'}
+  # How it works: a couple's first session in three tilted step cards (the drawings, no photos).
+  - key: cards
+    ctype: webcon_templates_cards
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Couples therapy
+      header: 'Your first session *as a couple*'
+      lead: 'Seventy-five minutes with Tomás, in the room or online. This is how the first one usually goes, so neither of you walks in wondering.'
+    collections:
+      webcon_items:
+        - {fields: {badge: Before, title: A short form each, text: 'A few questions by email, filled in on your own: what brings you, and what you hope for. Your partner doesn’t see your answers.', tone: accent}}
+        - {fields: {badge: In the room, title: 'Both of you, heard', text: 'Each of you tells it your own way, without being interrupted. Tomás asks questions, slows things down and doesn’t take sides.', tone: inverse}}
+        - {fields: {badge: Afterwards, title: A plan you both agree, text: 'How often to meet, what to work on first and when each of you might have a session alone. Nothing is booked until you both say yes.', tone: muted}}
+  # Therapists: who leads the grief group (a generated portrait of a fictional counsellor who is
+  # not on the team pages, beside Nadia).
+  - key: team
+    ctype: webcon_templates_team
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Who leads the group
+      lead: 'Two of us on every group evening, so there is always *someone free* to sit with you if it gets too much.'
+    collections:
+      webcon_items:
+        - fields: {title: Saskia Marlowe, accent: 'Counsellor, groups', text: 'Joins Fernlow this autumn after nine years of running bereavement groups for a hospice. Keeps the evenings gently structured and the tea hot.', kicker: 'Person-centred counselling · Group work · English and Dutch'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-library-portrait-49690443.webp', alt: 'Portrait of Saskia Marlowe, a counsellor in her forties with curly auburn hair and a mustard cardigan, in a teal armchair'}]}
+        - fields: {title: Nadia Brennan, accent: 'Psychotherapist, founder', text: 'Co-leads the grief group and meets everyone who would like to join for a short talk first, so the first evening isn’t the first hello.', kicker: 'Integrative psychotherapy · Twenty years with grief', link: '{{page:nadia}}', link_label: 'More about Nadia'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp', alt: 'Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair'}]}
+  # Fees: group and course prices as paper notes, with the sliding-scale note below.
+  - key: pricing
+    ctype: webcon_templates_pricing
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Group fees
+      lead: 'A group place costs less than a session on your own, and the *sliding scale* goes lower still.'
+      note: '*Sliding scale.* Pay what fits between $10 and the full fee for any group or course. Tell us the amount on the intro call; no proof, no forms.|*Stopping is free.* If a group turns out not to be right for you, tell us before the next evening and nothing more is charged.'
+    collections:
+      webcon_items:
+        - fields: {title: Grief group, value: '$30', period: an evening, text: 'Eight Thursdays, paid one evening at a time.'}
+          collections:
+            features:
+              - {fields: {label: Six to eight people}}
+              - {fields: {label: Two therapists every evening}}
+              - {fields: {label: 'A short talk with Nadia first, free'}}
+        - fields: {title: Couples’ workshop, value: '$180', period: per couple, text: 'Two Saturday mornings, three hours each.'}
+          collections:
+            features:
+              - {fields: {label: Up to five couples}}
+              - {fields: {label: Notes to take home}}
+              - {fields: {label: A follow-up call a month later}}
+        - fields: {title: 'Sleep, gently', value: '$25', period: an evening, text: 'Four online evenings with Ivo.'}
+          collections:
+            features:
+              - {fields: {label: Camera on or off}}
+              - {fields: {label: Join from anywhere}}
+              - {fields: {label: One small thing to try each week}}
+  # Kind words: sample notes from the groups, in the berry slider.
+  - key: testimonials
+    ctype: webcon_templates_testimonials
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'After the *group*'
+      eyebrow: Sample words from the groups
+    collections:
+      webcon_items:
+        - {fields: {text: 'I didn’t say a word for the first two Thursdays, and nobody minded. On the third I talked about my dad for ten minutes. It felt like putting a heavy bag down.', title: Ellen R., accent: grief group}}
+        - {fields: {text: 'My friends are kind, but they had started to change the subject. Here everyone had lost someone this year too, and nobody changed the subject.', title: Marcus O., accent: grief group}}
+        - {fields: {text: 'We expected role-play and awkward circles. It was tea, a flip chart and Tomás being very calm. We argue less on Sundays now, and we stop sooner.', title: Priya and Sam, accent: couples’ workshop}}
+  # Questions: a calm confidentiality FAQ, with a link to all questions.
+  - key: faq
+    ctype: webcon_templates_faq
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: What stays private
+      lead: 'Before you tell us anything at all, what stays between us in *plain words*.'
+      cta_label: All questions
+      cta_link: '{{page:faq}}'
+    collections:
+      webcon_items:
+        - {fields: {title: 'Will my doctor or my employer find out I’m coming?', content: '<p>Not from us. We don’t contact your doctor, your employer or your family unless you ask us to. If an employer scheme pays, it learns how many sessions you had, never what you talked about.</p>'}}
+        - {fields: {title: 'What about the other people in a group?', content: '<p>On the first evening everyone agrees that what is said in the room stays in the room. First names only, and nobody is asked why they came unless they want to say.</p>'}}
+        - {fields: {title: 'Do you record online sessions?', content: '<p>No. Sessions are never recorded, by us or by the video service we use, and we ask you not to record them either. Headphones help if others are at home.</p>'}}
+        - {fields: {title: 'What happens to my notes when we finish?', content: '<p>They are kept securely for as long as the rules require, then deleted. Until then you can ask to see them and to correct anything that is wrong.</p>'}}
+  # Booking: asking about a place in the group, with the site's request form (data folder).
+  - key: contact
+    ctype: webcon_templates_contact
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Grief group
+      header: 'Ask about a *place*'
+      lead: 'Leave your details and we’ll ring you for a free, unhurried talk with Nadia or Saskia before the group begins. You don’t have to decide anything on the call.'
+      bodytext: '<p>Places in the next group go to people who have had that talk. If the timing isn’t right yet, we keep your name for the one after.</p>'
+      records: '{{record:data/booking-form}}'
+    collections:
+      webcon_facts:
+        - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+        - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+        - {fields: {label: Group evenings, value: 'Thursdays 18:30–20:00', detail: 'the group room, through the garden door'}}
+  # Pages as cards: read next for someone who is grieving (pages from two branches, no parent
+  # with its own children).
+  - key: posts
+    ctype: webcon_templates_posts
+    layout: 16
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: If you’re grieving
+      lead: 'Three pages to read before the first evening, or *instead of it*.'
+      cta_label: All resources
+      cta_link: '{{page:resources}}'
+      pages: '{{pageuid:grief}},{{pageuid:support}},{{pageuid:journal}}'
+  # Safety note: for the nights between group evenings; emergency services only, no numbers.
+  - key: cta
+    ctype: webcon_templates_cta
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Between evenings
+      header: 'When Thursday feels *too far away*'
+      lead: 'Grief can be loudest late at night, or on a date that matters. The group meets once a week; for anything that can’t wait until then, please reach out now.'
+      note: 'Missing an evening is fine. Let us know if you can, and your chair stays in the circle.'
+      cta_label: How we keep sessions safe
+      cta_link: '{{page:access}}'
+    collections:
+      webcon_items:
+        - {fields: {title: 'If you or someone else is in danger', accent: 'Call your local emergency number straight away.'}}
+        - {fields: {title: 'If you’re worried you won’t stay safe tonight', accent: 'Go to the nearest emergency department, or ask someone you trust to take you there and stay with you.'}}
+        - {fields: {title: 'If it can wait until morning', accent: 'Email Saskia or your therapist. One of us replies within a working day.'}}

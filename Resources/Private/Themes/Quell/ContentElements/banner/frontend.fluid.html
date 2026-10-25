@@ -11,8 +11,8 @@
     <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}">
         <f:variable name="caption" value="{f:if(condition: data.caption, then: data.caption, else: file.description)}" />
         <f:if condition="{data.cta_link.url}">
-            <f:then><a class="wide-link" href="{f:uri.typolink(parameter: data.cta_link)}"{f:if(condition: data.cta_label, then: ' aria-label="{data.cta_label -> f:format.htmlspecialchars()}"') -> f:format.raw()}><quell:atom.photo image="{file}" caption="{caption}" reveal="{true}" maxWidth="2400" sizes="100vw" /></a></f:then>
-            <f:else><quell:atom.photo image="{file}" caption="{caption}" reveal="{true}" maxWidth="2400" sizes="100vw" /></f:else>
+            <f:then><a class="wide-link" href="{f:uri.typolink(parameter: data.cta_link)}"{f:if(condition: data.cta_label, then: ' aria-label="{data.cta_label -> f:format.htmlspecialchars()}"') -> f:format.raw()}><quell:atom.photo image="{file}" caption="{caption}" reveal="{true}" maxWidth="2400" sizes="100vw"><f:fragment name="caption"><f:if condition="{data.caption}"><f:editMode>{data -> f:render.text(field: 'caption')}</f:editMode></f:if></f:fragment></quell:atom.photo></a></f:then>
+            <f:else><quell:atom.photo image="{file}" caption="{caption}" reveal="{true}" maxWidth="2400" sizes="100vw"><f:fragment name="caption"><f:if condition="{data.caption}"><f:editMode>{data -> f:render.text(field: 'caption')}</f:editMode></f:if></f:fragment></quell:atom.photo></f:else>
         </f:if>
     </f:if></f:for>
 </quell:layout.section>

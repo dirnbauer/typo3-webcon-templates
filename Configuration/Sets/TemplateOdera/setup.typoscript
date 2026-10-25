@@ -36,12 +36,13 @@ page.headerData.7000.value = <link rel="icon" href="data:image/svg+xml,%3Csvg xm
 # The footer lists every page below the root in page-tree order, including those hidden from the
 # header menu (New patients, Team, Image credits), instead of the base set's fixed uid list
 # (navigation.footerPages): the pages beyond the block's spare uids get ordinary uids, which differ
-# between installations. The 404 page and the data folder (root+1, root+2) stay out.
+# between installations. The 404 page, the data folder and the element library folder (root+1,
+# root+2, 7900) stay out.
 page.10.dataProcessing.20 {
   if >
   special = directory
   special.value >
   special.value.data = site:rootPageId
   includeNotInMenu = 1
-  excludeUidList = 7001,7002
+  excludeUidList = 7001,7002,7900
 }

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="webcon_templates_library_ombra" original="EXT:webcon_templates/Resources/Private/Language/Library/ombra.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment state="final">
+        <source>Opening (photo or page title)</source>
+        <target>Einstieg (Foto oder Seitentitel)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment state="final">
+        <source>Renders the band that opens an inner page: the page title in Cormorant with an ember italic accent, a short lead, a Reserve a seat button, one framed photograph with its caption and a row of facts in mono capitals; it is the page’s h1. The full-bleed variant fills the screen with a photograph under a dark veil, the headline at its foot. Use it for: the top of a menu, wine or event page, a special week, any new inner page.</source>
+        <target>Rendert das Band, mit dem eine Unterseite beginnt: den Seitentitel in Cormorant mit kursivem, glutrotem Akzent, einen kurzen Einleitungstext, den Button „Platz reservieren“, ein gerahmtes Foto mit Bildunterschrift und eine Reihe Fakten in Mono-Versalien; es ist die h1 der Seite. Die Vollbild-Variante füllt den Bildschirm mit einem Foto unter dunklem Schleier, die Überschrift am unteren Rand. Verwenden Sie es für: den Anfang einer Menü-, Wein- oder Veranstaltungsseite, eine besondere Woche, jede neue Unterseite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment state="final">
+        <source>The **page title band** that opens an inner page: headline with an ember accent, lead and facts beside one **framed photograph**. Ideal for *a special week or a new menu page*.</source>
+        <target>Das **Seitentitel-Band** am Anfang einer Unterseite: Überschrift mit glutrotem Akzent, Einleitung und Fakten neben einem **gerahmten Foto**. Ideal für *eine besondere Woche oder eine neue Menüseite*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment state="final">
+        <source>page title | opening | hero | page band | headline | framed photo | key facts | call to action | special week | h1 || page header | intro band | top of page | page intro | full-bleed photo | title band | cover | first screen | section opener | lead text | caption | ember accent | event page | menu page | truffle week | season opener | landing | inner page | photo band | announcement</source>
+        <target>seitentitel | einstieg | hero | seitenband | überschrift | gerahmtes foto | fakten | handlungsaufruf | besondere woche | h1 || seitenkopf | einleitungsband | seitenanfang | seiteneinstieg | vollbildfoto | titelband | cover | erster bildschirm | abschnittsbeginn | einleitungstext | bildunterschrift | glutroter akzent | veranstaltungsseite | menüseite | trüffelwoche | saisonauftakt | landingpage | unterseite | fotoband | ankündigung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment state="final">
+        <source>Concept</source>
+        <target>Konzept</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.title">
+      <segment state="final">
+        <source>Ingredient ticker</source>
+        <target>Zutaten-Laufband</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.description">
+      <segment state="final">
+        <source>Renders the season’s ingredients in Cormorant between ember asterisks, drifting slowly to the left in an endless line; with reduced motion they stop and wrap into centred rows. The heading is not shown: it names the line for screen readers. Use it for: the winter larder, what came in this week, a pause between two sections.</source>
+        <target>Rendert die Zutaten der Saison in Cormorant zwischen glutroten Sternchen, die in einer endlosen Zeile langsam nach links wandern; bei reduzierter Bewegung halten sie an und brechen in zentrierte Zeilen um. Die Überschrift wird nicht angezeigt: Sie benennt die Zeile für Screenreader. Verwenden Sie es für: die Wintervorräte, was diese Woche hereinkam, eine Pause zwischen zwei Abschnitten.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.short">
+      <segment state="final">
+        <source>The season’s **ingredients in one drifting line**, set in Cormorant between **ember asterisks**. Ideal for *the winter larder* or a pause between sections.</source>
+        <target>Die **Zutaten der Saison in einer wandernden Zeile**, in Cormorant zwischen **glutroten Sternchen**. Ideal für *die Wintervorräte* oder eine Pause zwischen Abschnitten.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.keywords">
+      <segment state="final">
+        <source>ingredients | ticker | marquee | season | larder | scrolling line | produce | ember asterisks | divider | winter || running text | news ticker | moving line | carousel text | ingredient list | pantry | market | harvest | seasonal produce | values | keywords | band | strip | loop | animation | separator | pause | typography | words | this week</source>
+        <target>zutaten | laufband | marquee | saison | vorräte | laufschrift | erzeugnisse | glutrote sternchen | trenner | winter || lauftext | ticker | bewegte zeile | textkarussell | zutatenliste | speisekammer | markt | ernte | saisonware | werte | stichworte | band | streifen | schleife | animation | trennlinie | pause | typografie | wörter | diese woche</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.group">
+      <segment state="final">
+        <source>Tasting</source>
+        <target>Degustation</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.title">
+      <segment state="final">
+        <source>Story with photographs</source>
+        <target>Geschichte mit Fotografien</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.description">
+      <segment state="final">
+        <source>Renders a story in Ombra’s twelve-column grid: a mono eyebrow and a Cormorant headline, the text with a lead line, facts and a button, a framed photograph with its caption, then a wide photograph beside an italic quote with its author. The chef variant sets a black-and-white portrait beside a quote and a timeline of years. Use it for: a dish, a table or a grower, the concept of the house, the chef’s story.</source>
+        <target>Rendert eine Geschichte im Zwölf-Spalten-Raster von Ombra: Eyebrow in Mono und Überschrift in Cormorant, den Text mit Einleitungszeile, Fakten und Button, ein gerahmtes Foto mit Bildunterschrift, darunter ein breites Foto neben einem kursiven Zitat mit Autor. Die Chef-Variante setzt ein Schwarzweiß-Porträt neben ein Zitat und eine Zeitleiste in Jahren. Verwenden Sie es für: ein Gericht, einen Tisch oder einen Erzeuger, das Konzept des Hauses, die Geschichte des Küchenchefs.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.short">
+      <segment state="final">
+        <source>A **story with two photographs**: text, facts and a framed picture, then a wide photo beside an **italic quote**. Ideal for *a dish, a table or the chef*.</source>
+        <target>Eine **Geschichte mit zwei Fotografien**: Text, Fakten und ein gerahmtes Bild, darunter ein breites Foto neben einem **kursiven Zitat**. Ideal für *ein Gericht, einen Tisch oder den Küchenchef*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.keywords">
+      <segment state="final">
+        <source>story | concept | photographs | quote | chef | dish | framed photo | text and image | kitchen table | timeline || editorial | narrative | about | philosophy | caption | portrait | biography | course | grower | producer | kitchen | fire | pull quote | author | facts | two images | image and text | feature | private table | house story</source>
+        <target>geschichte | konzept | fotografien | zitat | küchenchef | gericht | gerahmtes foto | text und bild | küchentisch | zeitleiste || redaktionell | erzählung | über uns | philosophie | bildunterschrift | porträt | biografie | gang | erzeuger | produzent | küche | feuer | hervorgehobenes zitat | autor | fakten | zwei bilder | bild und text | reportage | privater tisch | hausgeschichte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.group">
+      <segment state="final">
+        <source>Concept</source>
+        <target>Konzept</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment state="final">
+        <source>Tasting menu</source>
+        <target>Degustationsmenü</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment state="final">
+        <source>Renders a menu as Ombra’s numbered list: each entry with a roman numeral, a Cormorant title with an italic accent, its ingredients and, on the right in ember capitals, the pairing, a price or what a grower brings; beside it travel the menu notes with a framed photograph, a caption, the price note and a button. Use it for: the six movements of an evening, a wine pairing, vouchers, private evenings or growers with their prices.</source>
+        <target>Rendert ein Menü als nummerierte Liste von Ombra: jeder Eintrag mit römischer Ziffer, einem Titel in Cormorant mit kursivem Akzent, seinen Zutaten und rechts in glutroten Versalien der Weinbegleitung, einem Preis oder dem, was ein Erzeuger bringt; daneben laufen die Menünotizen mit gerahmtem Foto, Bildunterschrift, Preishinweis und Button mit. Verwenden Sie es für: die sechs Gänge eines Abends, eine Weinbegleitung, Gutscheine, private Abende oder Erzeuger mit ihren Preisen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment state="final">
+        <source>A **numbered menu** with roman numerals, italic accents and the **pairing in ember capitals**, beside a photo and the price note. Ideal for *six movements or a wine pairing*.</source>
+        <target>Ein **nummeriertes Menü** mit römischen Ziffern, kursiven Akzenten und der **Weinbegleitung in glutroten Versalien**, neben Foto und Preishinweis. Ideal für *sechs Gänge oder eine Weinbegleitung*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment state="final">
+        <source>tasting menu | courses | wine pairing | menu | movements | price list | pairings | roman numerals | price note | vouchers || degustation | set menu | dishes | carte | wine list | glasses | cellar | sommelier | winter pairing | vegetarian menu | growers | prices | list | numbered list | ingredients | dinner | evening menu | gift vouchers | private dining | offers</source>
+        <target>degustationsmenü | gänge | weinbegleitung | menü | sätze | preisliste | begleitungen | römische ziffern | preishinweis | gutscheine || degustation | festes menü | gerichte | speisekarte | weinkarte | gläser | keller | sommelier | winterbegleitung | vegetarisches menü | erzeuger | preise | liste | nummerierte liste | zutaten | abendessen | abendmenü | geschenkgutscheine | private dinner | angebote</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment state="final">
+        <source>Tasting</source>
+        <target>Degustation</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.title">
+      <segment state="final">
+        <source>Room photograph with notes</source>
+        <target>Raumfoto mit Notizen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.description">
+      <segment state="final">
+        <source>Renders a photograph of the room edge to edge under a dark veil, with the eyebrow, a Cormorant headline, a lead and a button over its foot, then three short notes below it, each under a mono label. Use it for: the room, an evening in the calendar such as the longest night, materials, light and sound.</source>
+        <target>Rendert ein Foto des Raums von Rand zu Rand unter einem dunklen Schleier, mit Eyebrow, einer Überschrift in Cormorant, Einleitung und Button an seinem unteren Rand, darunter drei kurze Notizen, jede unter einem Mono-Label. Verwenden Sie es für: den Raum, einen Abend im Kalender wie die längste Nacht, Materialien, Licht und Klang.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.short">
+      <segment state="final">
+        <source>The **room photographed edge to edge** with a headline over its foot and **three notes** below. Ideal for *the sala or an evening in the calendar*.</source>
+        <target>Der **Raum von Rand zu Rand fotografiert**, mit Überschrift an seinem unteren Rand und **drei Notizen** darunter. Ideal für *die Sala oder einen Abend im Kalender*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.keywords">
+      <segment state="final">
+        <source>room | sala | interior | full-width photo | notes | atmosphere | event | materials | light | longest night || dining room | space | ambience | big image | photo band | wide image | three columns | features | candles | hearth | counter | sound | design | evening | special evening | calendar | seasonal event | veil | headline over photo | mood</source>
+        <target>raum | sala | interieur | bildschirmbreites foto | notizen | atmosphäre | veranstaltung | materialien | licht | längste nacht || speiseraum | ort | ambiente | großes bild | fotoband | breites bild | drei spalten | merkmale | kerzen | feuerstelle | tresen | klang | gestaltung | abend | besonderer abend | kalender | saisonveranstaltung | schleier | überschrift auf foto | stimmung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.group">
+      <segment state="final">
+        <source>Sala</source>
+        <target>Sala</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment state="final">
+        <source>Reservation</source>
+        <target>Reservierung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment state="final">
+        <source>Renders the reservation section: a dim photograph behind, the eyebrow, a Cormorant headline, a lead, a short text and the service facts on the left, and the table request form from the site’s data folder in a framed panel on the right; a link ending in #occasion= preselects the occasion. Without a form it is a closing band with facts and a Reserve a seat button. Use it for: booking a table, winter or holiday dates, the end of every page.</source>
+        <target>Rendert den Reservierungsabschnitt: ein gedämpftes Foto im Hintergrund, links Eyebrow, Überschrift in Cormorant, Einleitung, ein kurzer Text und die Servicezeiten als Fakten, rechts das Tischanfrageformular aus dem Datenordner der Site in einem gerahmten Feld; ein Link mit #occasion= wählt den Anlass vor. Ohne Formular ist er ein Abschlussband mit Fakten und dem Button „Platz reservieren“. Verwenden Sie es für: einen Tisch reservieren, Termine im Winter oder an Feiertagen, das Ende jeder Seite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment state="final">
+        <source>The **table request form** beside the headline, a lead and the **service facts**, over a dim photograph. Ideal for *December bookings or the end of any page*.</source>
+        <target>Das **Tischanfrageformular** neben Überschrift, Einleitung und den **Servicezeiten**, über einem gedämpften Foto im Hintergrund. Ideal für *Dezember-Reservierungen oder das Ende jeder Seite*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment state="final">
+        <source>reservation | reserve a seat | booking | table request | form | seatings | service hours | contact | occasion | deposit || book a table | enquiry | booking form | request form | reservation form | dates | opening hours | availability | waiting list | phone | email | next step | call to action | closing band | winter bookings | holidays | group booking | private evening | gift voucher | get in touch</source>
+        <target>reservierung | platz reservieren | buchung | tischanfrage | formular | durchgänge | servicezeiten | kontakt | anlass | anzahlung || tisch reservieren | anfrage | buchungsformular | anfrageformular | reservierungsformular | termine | öffnungszeiten | verfügbarkeit | warteliste | telefon | e-mail | nächster schritt | handlungsaufruf | abschlussband | winterreservierungen | feiertage | gruppenbuchung | privater abend | geschenkgutschein | kontakt aufnehmen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment state="final">
+        <source>Reserve</source>
+        <target>Reservieren</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment state="final">
+        <source>Questions</source>
+        <target>Fragen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment state="final">
+        <source>Renders questions as ruled rows like the courses of the menu, each a native details element that opens to its answer with an ember plus that turns, grouped under mono labels, under a headline, a lead and a button to all questions. Every answer reads without JavaScript. Use it for: allergies and diets, bookings and deposits, children, groups and vouchers.</source>
+        <target>Rendert Fragen als linierte Zeilen wie die Gänge des Menüs, jede ein natives details-Element, das sich mit einem drehenden glutroten Plus zu seiner Antwort öffnet, gruppiert unter Mono-Labels, unter Überschrift, Einleitung und einem Button zu allen Fragen. Jede Antwort ist ohne JavaScript lesbar. Verwenden Sie es für: Allergien und Ernährungsweisen, Reservierung und Anzahlung, Kinder, Gruppen und Gutscheine.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment state="final">
+        <source>**Questions that open** to plain answers, ruled like the menu and **grouped by topic**, with a button to all questions. Ideal for *allergies and bookings*.</source>
+        <target>**Fragen, die sich öffnen**, mit klaren Antworten, liniert wie das Menü und **nach Themen gruppiert**, mit Button zu allen Fragen. Ideal für *Allergien und Reservierungen*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment state="final">
+        <source>faq | questions | answers | allergies | accordion | dietary | before you book | deposit | children | expandable || frequently asked questions | q and a | details | collapsible | gluten | nuts | dairy | vegan | vegetarian | intolerance | booking questions | cancellation | dress code | groups | gift vouchers | help | information | topics | practical | all questions</source>
+        <target>faq | fragen | antworten | allergien | akkordeon | ernährung | vor der reservierung | anzahlung | kinder | aufklappbar || häufige fragen | fragen und antworten | details | einklappbar | gluten | nüsse | milchprodukte | vegan | vegetarisch | unverträglichkeit | reservierungsfragen | stornierung | kleiderordnung | gruppen | geschenkgutscheine | hilfe | informationen | themen | praktisches | alle fragen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment state="final">
+        <source>Reserve</source>
+        <target>Reservieren</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment state="final">
+        <source>Journal notes</source>
+        <target>Journal-Notizen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment state="final">
+        <source>Renders journal notes as cards in Ombra’s dark image frames: each with its cover, the author and date in mono capitals, the title in Cormorant and the abstract; the listing sets the newest note wide, the related row shows two or three notes chosen by hand, with a headline, a lead and a button. Use it for: the journal, read next under a note, notes to read before an evening.</source>
+        <target>Rendert Journal-Notizen als Karten in den dunklen Bildrahmen von Ombra: jede mit Titelbild, Autor und Datum in Mono-Versalien, dem Titel in Cormorant und dem Kurztext; die Übersicht zeigt die neueste Notiz breit, die Reihe verwandter Notizen zwei oder drei von Hand gewählte, mit Überschrift, Einleitung und Button. Verwenden Sie es für: das Journal, „Weiterlesen“ unter einer Notiz, Notizen zum Lesen vor einem Abend.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment state="final">
+        <source>**Journal cards** with cover, author, date and abstract: the **newest note wide** or a row chosen by hand. Ideal for *read next under a note*.</source>
+        <target>**Journal-Karten** mit Titelbild, Autor, Datum und Kurztext: die **neueste Notiz breit** oder eine Reihe von Hand gewählter. Ideal für *Weiterlesen unter einer Notiz*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment state="final">
+        <source>journal | notes | articles | read next | related notes | blog | cards | teasers | stories | author || news | magazine | article list | page cards | cover image | abstract | featured note | latest notes | archive | writing | kitchen notes | growers | fire | essays | reading list | editorial | updates | link cards | more to read | diary</source>
+        <target>journal | notizen | artikel | weiterlesen | verwandte notizen | blog | karten | teaser | geschichten | autor || neuigkeiten | magazin | artikelliste | seitenkarten | titelbild | kurztext | hauptnotiz | neueste notizen | archiv | texte | küchennotizen | erzeuger | feuer | essays | leseliste | redaktionell | aktuelles | linkkarten | mehr lesen | tagebuch</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment state="final">
+        <source>Journal</source>
+        <target>Journal</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

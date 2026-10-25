@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="webcon_templates_library_fernlow" original="EXT:webcon_templates/Resources/Private/Language/Library/fernlow.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment state="final">
+        <source>Opening (wordmark or page title)</source>
+        <target>Einstieg (Wortmarke oder Seitentitel)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment state="final">
+        <source>Renders the opening of a Fernlow page: either the giant lower-case wordmark with its berry dot over the room photo, with a lead, two buttons and the turning sun badge, or the page title band with an eyebrow, the title with a hand-drawn underline, a lead, quiet buttons, a few figures and one arched photo with a tape caption. The band is the page’s h1. Use it for: the top of a new inner page, a group or course page, an area of work.</source>
+        <target>Rendert den Einstieg einer Fernlow-Seite: entweder die große kleingeschriebene Wortmarke mit dem beerenfarbenen Punkt über dem Raumfoto, mit Einleitung, zwei Buttons und dem drehenden Sonnen-Badge, oder das Seitentitel-Band mit Dachzeile, dem Titel mit handgezeichneter Unterstreichung, Einleitung, leisen Buttons, einigen Zahlen und einem Foto im Bogen mit Klebezettel. Das Band ist die h1 der Seite. Verwenden Sie es für: den Anfang einer neuen Unterseite, eine Gruppen- oder Kursseite, ein Thema der Arbeit.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment state="final">
+        <source>The **page title band** with an underlined title, lead, figures and an arched photo, or the **giant wordmark** over the room photo. Ideal for *a new group or course page*.</source>
+        <target>Das **Seitentitel-Band** mit unterstrichenem Titel, Einleitung, Zahlen und einem Foto im Bogen, oder die **große Wortmarke** über dem Raumfoto. Ideal für *eine neue Gruppen- oder Kursseite*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment state="final">
+        <source>page title | opening | wordmark | page band | headline | group page | arched photo | figures | call to action | h1 || page header | title band | top of page | first screen | hero | lead text | tape caption | room photo | sun badge | underline | course page | area page | landing | start of page | big name | logo word | quiet button | cover | page intro | section opener</source>
+        <target>seitentitel | einstieg | wortmarke | seitenband | überschrift | gruppenseite | foto im bogen | zahlen | handlungsaufruf | h1 || seitenkopf | titelband | seitenanfang | erster bildschirm | hero | einleitungstext | klebezettel | raumfoto | sonnen-badge | unterstreichung | kursseite | themenseite | landingpage | seitenbeginn | großer name | logo-schriftzug | leiser button | cover | seiteneinleitung | abschnittsbeginn</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment state="final">
+        <source>Welcome</source>
+        <target>Willkommen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment state="final">
+        <source>The practice: statement, photos and figures</source>
+        <target>Die Praxis: Aussage, Fotos und Zahlen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment state="final">
+        <source>Renders the “The practice” section: the small dotted label, one large statement with a hand-drawn underline, a photo in an arched door frame beside a wide rounded photo, a few lines with bold openings and a row of figures. A sun, a fern and a cloud drift in the margins. Use it for: introducing the practice, a new room, how groups or evenings work.</source>
+        <target>Rendert den Abschnitt „Die Praxis“: das kleine gepunktete Label, eine große Aussage mit handgezeichneter Unterstreichung, ein Foto im Türbogen neben einem breiten, abgerundeten Foto, einige Zeilen mit fettem Anfang und eine Reihe Zahlen. Eine Sonne, ein Farn und eine Wolke schweben am Rand. Verwenden Sie es für: die Vorstellung der Praxis, einen neuen Raum, wie Gruppen oder Abende ablaufen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment state="final">
+        <source>One **large statement** with a hand-drawn underline, an **arched photo** beside a wide one, a few bold-led lines and a row of figures. Ideal for *introducing a room or a way of working*.</source>
+        <target>Eine **große Aussage** mit handgezeichneter Unterstreichung, ein **Foto im Türbogen** neben einem breiten, einige Zeilen mit fettem Anfang und eine Reihe Zahlen. Ideal, um *einen Raum oder eine Arbeitsweise* vorzustellen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment state="final">
+        <source>the practice | statement | about us | group room | arched door | figures | rooms | how we work | values | access notes || practice intro | big sentence | underline | photos | wide photo | door frame | key numbers | facts row | our rooms | garden door | step-free | evenings | approach | ethos | who we are | welcome | introduction | atmosphere | drifting shapes | bold openings</source>
+        <target>die praxis | aussage | über uns | gruppenraum | türbogen | zahlen | räume | so arbeiten wir | werte | barrierefreiheit || praxisvorstellung | großer satz | unterstreichung | fotos | breites foto | türrahmen | kennzahlen | zahlenreihe | unsere räume | gartentür | stufenlos | abende | haltung | ethos | wer wir sind | willkommen | einführung | atmosphäre | schwebende formen | fette satzanfänge</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment state="final">
+        <source>Welcome</source>
+        <target>Willkommen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment state="final">
+        <source>What we help with</source>
+        <target>Wobei wir helfen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment state="final">
+        <source>Renders the fern-green services list: a label and statement, then numbered rows with title, text, session length and an “Ask about this” pill, beside a sticky photo frame that shows the photo of the row you point at. A row’s booking topic is preselected in the form. Use it for: the areas of work, groups and short courses, any list of ways in.</source>
+        <target>Rendert die farngrüne Angebotsliste: Label und Aussage, dann nummerierte Zeilen mit Titel, Text, Sitzungsdauer und dem Link „Danach fragen“, neben einem mitlaufenden Fotorahmen, der das Foto der gewählten Zeile zeigt. Das Buchungsthema einer Zeile ist im Formular vorausgewählt. Verwenden Sie es für: die Themen der Arbeit, Gruppen und kurze Kurse, jede Liste von Zugängen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment state="final">
+        <source>Numbered **rows of services** on fern green, each with length and an **Ask about this** link, beside a photo that follows the row you point at. Ideal for *groups and short courses*.</source>
+        <target>Nummerierte **Angebotszeilen** auf Farngrün, jede mit Dauer und dem Link **Danach fragen**, neben einem Foto, das der gewählten Zeile folgt. Ideal für *Gruppen und kurze Kurse*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment state="final">
+        <source>services | what we help with | groups | short courses | grief group | ask about this | session length | booking topic | areas of work | numbered rows || offer | therapy types | workshops | evening groups | couples workshop | sleep course | individual therapy | couples therapy | online sessions | anxiety | photo frame | sticky photo | fern green | list of services | ways in | topics | programmes | course list | what we offer | support options</source>
+        <target>angebote | wobei wir helfen | gruppen | kurze kurse | trauergruppe | danach fragen | sitzungsdauer | buchungsthema | themen | nummerierte zeilen || leistungen | therapieformen | workshops | abendgruppen | paar-workshop | schlafkurs | einzeltherapie | paartherapie | online-sitzungen | angst | fotorahmen | mitlaufendes foto | farngrün | angebotsliste | zugänge | schwerpunkte | programme | kursliste | was wir anbieten | unterstützung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment state="final">
+        <source>How we help</source>
+        <target>Wie wir helfen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.title">
+      <segment state="final">
+        <source>How it works: step cards</source>
+        <target>So läuft es ab: Schrittkarten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.description">
+      <segment state="final">
+        <source>Renders the pink “How it works” sheet: a label, a heavy headline with an underline and a lead, then tilted step cards in berry, cream, fern or butter, each with a tab, a flat drawing (or a photo), a title and a short text; with motion the cards lift off the stack one by one. Use it for: the steps from the first call to the first session, a couple’s first session, how a group runs.</source>
+        <target>Rendert das rosa Blatt „So läuft es ab“: Label, eine kräftige Überschrift mit Unterstreichung und eine Einleitung, dann schräge Schrittkarten in Beere, Creme, Farn oder Butter, jede mit Reiter, flacher Zeichnung (oder Foto), Titel und kurzem Text; mit Bewegung heben sich die Karten nacheinander vom Stapel. Verwenden Sie es für: die Schritte vom ersten Anruf bis zur ersten Sitzung, die erste Sitzung als Paar, den Ablauf einer Gruppe.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.short">
+      <segment state="final">
+        <source>**Tilted step cards** in berry, cream, fern and butter, each with a tab, a drawing and a few lines, under a **headline and lead**. Ideal for *what happens at a first session*.</source>
+        <target>**Schräge Schrittkarten** in Beere, Creme, Farn und Butter, jede mit Reiter, Zeichnung und wenigen Zeilen, unter **Überschrift und Einleitung**. Ideal für *den Ablauf einer ersten Sitzung*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.keywords">
+      <segment state="final">
+        <source>steps | how it works | first session | step cards | couples | process | what to expect | three steps | before and after | tilted cards || stages | journey | sequence | timeline | getting started | first appointment | couples session | intake | procedure | walkthrough | card stack | drawings | tabs | coloured cards | plan | guide | phases | path | onboarding | what happens</source>
+        <target>schritte | so läuft es ab | erste sitzung | schrittkarten | paare | ablauf | was sie erwartet | drei schritte | vorher und nachher | schräge karten || etappen | weg | reihenfolge | zeitleiste | der anfang | erster termin | paarsitzung | aufnahme | vorgehen | rundgang | kartenstapel | zeichnungen | reiter | farbige karten | plan | leitfaden | phasen | pfad | einstieg in die therapie | was passiert</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.group">
+      <segment state="final">
+        <source>How we help</source>
+        <target>Wie wir helfen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.title">
+      <segment state="final">
+        <source>Therapists</source>
+        <target>Therapeutinnen und Therapeuten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.description">
+      <segment state="final">
+        <source>Renders the therapists in arched frames on blush, butter, mint and peach, every second one set lower, each with name, role in berry, a short bio and their training behind a hairline; with a link the name opens their own page. One or two people sit side by side as wide cards. Use it for: the team, who you might see for a topic, who leads a group.</source>
+        <target>Rendert die Therapeutinnen und Therapeuten in Bögen auf Rosé, Butter, Mint und Pfirsich, jedes zweite Porträt etwas tiefer, jeweils mit Name, Rolle in Beere, kurzer Vorstellung und der Ausbildung hinter einer Haarlinie; mit Link öffnet der Name die eigene Seite. Eine oder zwei Personen stehen als breite Karten nebeneinander. Verwenden Sie es für: das Team, wen man zu einem Thema treffen könnte, wer eine Gruppe leitet.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.short">
+      <segment state="final">
+        <source>**Arched portraits** on soft colours with name, role, a **short bio** and training, every second one set lower. Ideal for *who leads a group* or who you might see.</source>
+        <target>**Porträts im Bogen** auf sanften Farben mit Name, Rolle, **kurzer Vorstellung** und Ausbildung, jedes zweite etwas tiefer. Ideal für *die Leitung einer Gruppe* oder wen Sie treffen könnten.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.keywords">
+      <segment state="final">
+        <source>therapists | team | group leaders | portraits | counsellor | psychotherapist | who you might see | bio | training | new colleague || people | staff | faces | profiles | arches | roles | qualifications | facilitator | co-lead | supervisor | founder | about the therapist | who leads | meet us | colleagues | practitioners | specialists | experience | languages | introductions</source>
+        <target>therapeuten | team | gruppenleitung | porträts | beraterin | psychotherapeutin | wen sie treffen | vorstellung | ausbildung | neue kollegin || menschen | mitarbeitende | gesichter | profile | bögen | rollen | qualifikationen | moderation | co-leitung | supervisorin | gründerin | über die therapeutin | wer leitet | kennenlernen | kollegen | fachleute | spezialisten | erfahrung | sprachen | vorstellungen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.group">
+      <segment state="final">
+        <source>The people</source>
+        <target>Die Menschen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.title">
+      <segment state="final">
+        <source>Fees: paper notes</source>
+        <target>Honorare: Papiernotizen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.description">
+      <segment state="final">
+        <source>Renders the fees on the sun sheet as tilted paper notes held by tape, the first a berry note with a torn edge: title, price with session length, a short text and dotted lines of what is included, then two ruled lines of small print with bold openings. Use it for: session fees, group and course fees, a sliding-scale or cancellation note.</source>
+        <target>Rendert die Honorare auf dem Sonnenblatt als schräge, mit Klebeband befestigte Papiernotizen, die erste eine beerenfarbene mit gerissener Kante: Titel, Preis mit Sitzungsdauer, kurzer Text und gepunktete Zeilen mit dem, was dazugehört, darunter zwei linierte Zeilen Kleingedrucktes mit fettem Anfang. Verwenden Sie es für: Sitzungshonorare, Gruppen- und Kurshonorare, einen Hinweis zum Sozialtarif oder zum Absagen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.short">
+      <segment state="final">
+        <source>Fees as **taped paper notes**: price, session length and what is included, with two lines of **small print** below. Ideal for *group fees or a sliding-scale note*.</source>
+        <target>Honorare als **aufgeklebte Papiernotizen**: Preis, Sitzungsdauer und was dazugehört, darunter zwei Zeilen **Kleingedrucktes**. Ideal für *Gruppenhonorare oder einen Hinweis zum Sozialtarif*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.keywords">
+      <segment state="final">
+        <source>fees | prices | sliding scale | group fees | costs | paper notes | small print | what it costs | lower fee | cancelling || pricing | rates | charges | price list | session fee | course fee | pay what you can | concession | reduced fee | budget | affordable | per evening | per couple | included | tape | sun sheet | payment | price notes | money | tariff</source>
+        <target>honorare | preise | sozialtarif | gruppenhonorar | kosten | papiernotizen | kleingedrucktes | was es kostet | ermäßigung | absagen || preisgestaltung | sätze | gebühren | preisliste | sitzungshonorar | kursgebühr | zahlen was möglich ist | gestaffeltes honorar | reduziertes honorar | budget | bezahlbar | pro abend | pro paar | inklusive | klebeband | sonnenblatt | bezahlung | preisnotizen | geld | tarif</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.group">
+      <segment state="final">
+        <source>How we help</source>
+        <target>Wie wir helfen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.title">
+      <segment state="final">
+        <source>Kind words</source>
+        <target>Freundliche Worte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.description">
+      <segment state="final">
+        <source>Renders the berry “Kind words” sheet: a heavy headline, an outlined tag, round arrows with a counter and the quotes in a sideways slider, each with a butter opening quote mark, a first name and what they came for. Use it for: sample reviews, words from a group, notes people shared with permission.</source>
+        <target>Rendert das beerenfarbene Blatt „Freundliche Worte“: eine kräftige Überschrift, ein umrandetes Etikett, runde Pfeile mit Zähler und die Zitate in einem seitlichen Slider, jedes mit butterfarbenem Anführungszeichen, Vornamen und Anlass. Verwenden Sie es für: Beispielstimmen, Worte aus einer Gruppe, Notizen, die Menschen mit ihrer Erlaubnis teilen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.short">
+      <segment state="final">
+        <source>**Short quotes** on the berry sheet in a **sideways slider** with arrows and a counter, each with a first name and context. Ideal for *words shared after a group*.</source>
+        <target>**Kurze Zitate** auf dem beerenfarbenen Blatt in einem **seitlichen Slider** mit Pfeilen und Zähler, jedes mit Vornamen und Anlass. Ideal für *Worte nach einer Gruppe*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.keywords">
+      <segment state="final">
+        <source>kind words | reviews | testimonials | quotes | slider | group members | feedback | experiences | sample reviews | voices || stories | carousel | arrows | counter | berry sheet | thank you | client words | what people say | references | recommendations | comments | after the group | shared with permission | word of mouth | trust | notes | impressions | first names | opinions | praise</source>
+        <target>freundliche worte | bewertungen | stimmen | zitate | slider | gruppenmitglieder | rückmeldungen | erfahrungen | beispielstimmen | erfahrungsberichte || geschichten | karussell | pfeile | zähler | beerenblatt | danke | worte von klienten | was andere sagen | referenzen | empfehlungen | kommentare | nach der gruppe | mit erlaubnis geteilt | mundpropaganda | vertrauen | notizen | eindrücke | vornamen | meinungen | lob</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.group">
+      <segment state="final">
+        <source>The people</source>
+        <target>Die Menschen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment state="final">
+        <source>Questions</source>
+        <target>Fragen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment state="final">
+        <source>Renders questions that open to their answers under the dotted label and a statement, with a round blush plus that turns into a butter cross; the answers read without JavaScript. Questions with a topic get topic headings and an in-page index. Use it for: questions about an area of work, confidentiality, money, the full FAQ page.</source>
+        <target>Rendert Fragen, die sich zu ihren Antworten öffnen, unter dem gepunkteten Label und einer Aussage, mit einem runden rosa Plus, das zum butterfarbenen Kreuz wird; die Antworten sind ohne JavaScript lesbar. Fragen mit Thema erhalten Zwischenüberschriften und ein Inhaltsverzeichnis. Verwenden Sie es für: Fragen zu einem Thema der Arbeit, zur Schweigepflicht, zum Geld, die vollständige FAQ-Seite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment state="final">
+        <source>**Questions that open** to short, calm answers, readable without JavaScript, with an optional **link to all questions**. Ideal for *confidentiality and other things people are shy to ask*.</source>
+        <target>**Fragen, die sich öffnen**, mit kurzen, ruhigen Antworten, lesbar ohne JavaScript, mit optionalem **Link zu allen Fragen**. Ideal für *Schweigepflicht und alles, was man sich kaum zu fragen traut*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment state="final">
+        <source>questions | faq | confidentiality | privacy | answers | what stays private | notes and records | accordion | all questions | calm answers || frequently asked questions | q and a | secrecy | data protection | discretion | recordings | group rules | employer | doctor | records | expandable | details | open and close | help | before you start | worries | trust | information | plain words | topics</source>
+        <target>fragen | faq | schweigepflicht | privatsphäre | antworten | was vertraulich bleibt | notizen und unterlagen | akkordeon | alle fragen | ruhige antworten || häufige fragen | fragen und antworten | verschwiegenheit | datenschutz | diskretion | aufnahmen | gruppenregeln | arbeitgeber | hausarzt | unterlagen | aufklappbar | details | öffnen und schließen | hilfe | bevor sie anfangen | sorgen | vertrauen | informationen | klare worte | themen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment state="final">
+        <source>Questions and safety</source>
+        <target>Fragen und Sicherheit</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment state="final">
+        <source>Booking</source>
+        <target>Buchung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment state="final">
+        <source>Renders the peach booking sheet ruled like writing paper: a label, a heavy headline with an underline, a lead, a few lines, how to reach us and the garden drawing beside the request form in its envelope; a link ending in #topic= preselects the topic. Without a form it is the closing band with the berry button. Use it for: the booking form, asking about a group place, the end of every page.</source>
+        <target>Rendert das pfirsichfarbene Buchungsblatt, liniert wie Briefpapier: Label, eine kräftige Überschrift mit Unterstreichung, Einleitung, einige Zeilen, „So erreichen Sie uns“ und die Gartenzeichnung neben dem Anfrageformular im Umschlag; ein Link mit #topic= wählt das Thema vor. Ohne Formular ist es das Abschlussband mit dem beerenfarbenen Button. Verwenden Sie es für: das Anfrageformular, die Frage nach einem Gruppenplatz, das Ende jeder Seite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment state="final">
+        <source>The **request form** in its envelope on peach writing paper, with a lead and **how to reach us**; without a form, the closing band. Ideal for *the end of every page*.</source>
+        <target>Das **Anfrageformular** im Umschlag auf pfirsichfarbenem Briefpapier, mit Einleitung und **so erreichen Sie uns**; ohne Formular das Abschlussband. Ideal für *das Ende jeder Seite*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment state="final">
+        <source>booking | intro call | request form | contact | book a free intro call | group place | how to reach us | phone | email | form || appointment | enquiry | get in touch | call us | write to us | sign up | waiting list | reply time | envelope | closing band | next step | free call | topic | preselect | availability | arrange a time | contact form | reach out | message | register interest</source>
+        <target>buchung | erstgespräch | anfrageformular | kontakt | kostenloses erstgespräch | gruppenplatz | so erreichen sie uns | telefon | e-mail | formular || termin | anfrage | kontakt aufnehmen | anrufen | schreiben | anmelden | warteliste | antwortzeit | umschlag | abschlussband | nächster schritt | kostenloser anruf | thema | vorauswahl | verfügbarkeit | zeit vereinbaren | kontaktformular | melden | nachricht | interesse anmelden</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment state="final">
+        <source>Next steps</source>
+        <target>Nächste Schritte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment state="final">
+        <source>Pages as cards (areas, therapists, resources, read next)</source>
+        <target>Seiten als Karten (Themen, Teamseiten, Lesestoff, Weiterlesen)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment state="final">
+        <source>Renders pages as cards: each page’s photo in an arch, its subtitle on a butter tape note, the title as the link, the abstract and a quiet “Read more”. Either the subpages of a chosen page (the areas of work, the resources) in a staggered row, or hand-picked pages as wide “Read next” rows. Use it for: read next at the end of a page, the areas or articles overview, the other therapists.</source>
+        <target>Rendert Seiten als Karten: das Foto jeder Seite im Bogen, ihren Untertitel auf einem butterfarbenen Klebezettel, den Titel als Link, den Kurztext und ein leises „Weiterlesen“. Entweder die Unterseiten einer gewählten Seite (die Themen der Arbeit, der Lesestoff) in versetzter Reihe oder ausgewählte Seiten als breite Weiterlesen-Zeilen. Verwenden Sie es für: Weiterlesen am Ende einer Seite, die Übersicht der Themen oder Artikel, die übrigen Teamseiten.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment state="final">
+        <source>**Page cards** in arches with a tape note, title and abstract, as a staggered row or as wide **Read next** rows. Ideal for *what to read before a first session*.</source>
+        <target>**Seitenkarten** im Bogen mit Klebezettel, Titel und Kurztext, als versetzte Reihe oder als breite **Weiterlesen**-Zeilen. Ideal für *Lesestoff vor einer ersten Sitzung*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment state="final">
+        <source>read next | pages as cards | resources | articles | areas of work | other team pages | page cards | related pages | reading | abstract || teasers | links | cards | arches | tape note | overview | directory | subpages | more to read | further reading | guides | blog | short reads | recommended | similar pages | next page | reading list | page overview | topic pages | read more</source>
+        <target>weiterlesen | seiten als karten | lesestoff | artikel | themen der arbeit | weitere teamseiten | seitenkarten | verwandte seiten | lesen | kurztext || teaser | links | karten | bögen | klebezettel | übersicht | verzeichnis | unterseiten | mehr lesen | weiterführende texte | ratgeber | blog | kurze texte | empfohlen | ähnliche seiten | nächste seite | leseliste | seitenübersicht | themenseiten | mehr dazu</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment state="final">
+        <source>Next steps</source>
+        <target>Nächste Schritte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment state="final">
+        <source>Safety note</source>
+        <target>Sicherheitshinweis</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment state="final">
+        <source>Renders the safety note: a calm mint sheet with a dotted label and a cream card with a berry heart, a plain heading, a lead, the steps as ruled lines (what is happening, what to do), a closing line and a quiet button. It is not a booking band. Use it for: what to do if it can’t wait, a note between group evenings, pointing to emergency services.</source>
+        <target>Rendert den Sicherheitshinweis: ein ruhiges mintgrünes Blatt mit gepunktetem Label und einer cremefarbenen Karte mit beerenfarbenem Herz, einer schlichten Überschrift, Einleitung, den Schritten als linierte Zeilen (was passiert, was zu tun ist), einer Schlusszeile und einem leisen Button. Es ist kein Buchungsband. Verwenden Sie es für: was zu tun ist, wenn es nicht warten kann, einen Hinweis zwischen Gruppenabenden, den Verweis auf den Notruf.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment state="final">
+        <source>A calm **mint safety note**: what to do if it can’t wait, as ruled steps that point to **emergency services**, and a quiet button. Ideal for *pages about hard times*.</source>
+        <target>Ein ruhiger **mintgrüner Sicherheitshinweis**: was zu tun ist, wenn es nicht warten kann, als Schritte, die auf den **Notruf** verweisen, und ein leiser Button. Ideal für *Seiten über schwere Zeiten*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment state="final">
+        <source>safety note | emergency | crisis | urgent help | not an emergency service | if it can’t wait | emergency number | emergency department | safeguarding | hard nights || danger | help now | out of hours | urgent | safety | mint sheet | heart | steps | warning | wellbeing | support | care | hard times | between sessions | between evenings | doctor | what to do | safety plan | notice | reassurance</source>
+        <target>sicherheitshinweis | notfall | krise | dringende hilfe | kein notdienst | wenn es nicht warten kann | notrufnummer | notaufnahme | schutz | schwere nächte || gefahr | sofort hilfe | außerhalb der zeiten | dringend | sicherheit | mintblatt | herz | schritte | warnung | wohlbefinden | unterstützung | fürsorge | schwere zeiten | zwischen den sitzungen | zwischen den abenden | ärztin | was tun | sicherheitsplan | hinweis | beruhigung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment state="final">
+        <source>Questions and safety</source>
+        <target>Fragen und Sicherheit</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

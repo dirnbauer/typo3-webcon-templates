@@ -26,36 +26,13 @@ TCEFORM.tt_content {
   CType.removeItems := addToList(webcon_templates_tabs)
 }
 
-# Form guard. EXT:form's allowedExtensionPaths is install-wide, so the form element of
-# every site would offer the template sites' demo definitions (their confirmation says
-# nothing was sent: a real enquiry would be dropped silently). Hide every webcon_templates
-# definition here; a theme set re-adds its own with
-#   TCEFORM.tt_content.pi_flexform.form_formframework.sDEF.settings\.persistenceIdentifier {
-#     removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/<Theme>/<name>.form.yaml)
-#     keepItems = EXT:webcon_templates/Resources/Private/Forms/<Theme>/<name>.form.yaml
-#   }
-# (data-structure key form_formframework, verified with FormEngine). check-consistency.php
-# fails when a definition under Resources/Private/Forms/<Theme>/ is missing here.
-TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/AtelierKo/enquiry.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/AtelierKo/newsletter.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Fernlow/booking.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ombra/reservation.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Quell/project.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/QuietPages/newsletter.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/QuietPages/contact.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/order.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/workshop.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/commission.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/wholesale.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/feedback.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/write.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/letter.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Ocra/giftcard.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/YogaFitness/contact.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/YogaFitness/newsletter.form.yaml)
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/YogaFitness/trial.form.yaml)
-}
+# Form guard. The template form definitions are form_definition records in each template's
+# "Form data" folder (7920-7929, seeded from Resources/Private/Forms/<Theme>/*.form.yaml), so
+# their identifiers are record uids that differ per installation: TSconfig cannot list them.
+# Classes/Form/EventListener/TemplateFormGuard.php filters the Form element's definition select
+# instead (a template site offers its own folder's definitions, every other site everything but
+# template definitions). Do not add settings\.persistenceIdentifier.keepItems here or in a theme
+# set: it would hide the records (check-consistency.php fails on it).
+
+# Stored form submissions (StoreSubmission finisher) are read-only records: never created by hand.
+mod.web_list.deniedNewTables := addToList(webcon_templates_submission)

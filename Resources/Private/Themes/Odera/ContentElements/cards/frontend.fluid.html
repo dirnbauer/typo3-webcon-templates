@@ -33,7 +33,7 @@
                         <f:if condition="{item.facts}"><odera:molecule.facts facts="{item.facts}" /></f:if>
                     </div>
                     <f:if condition="{solid} == 1"><odera:atom.icon name="mark" /></f:if>
-                    <f:if condition="{item.badge}"><odera:atom.tab>{item.badge}</odera:atom.tab></f:if>
+                    <f:if condition="{item.badge}"><odera:atom.tab>{item -> f:render.text(field: 'badge')}</odera:atom.tab></f:if>
                 </article>
             </f:for>
         </div>

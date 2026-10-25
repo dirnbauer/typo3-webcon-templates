@@ -495,6 +495,47 @@ assets:
     generator: OpenAI GPT Image
     modifications: converted from PNG to WebP
     alt: 'One place setting at the counter before service: napkin, raku plate, glass and taper'
+  # Generated for the element library's demo records (mapping.yaml `library`, Architecture.md §7):
+  # the truffle week band, the chef's table by the bread oven and the winter pairing; no page uses them.
+  - source: derived/library-truffle.webp
+    sha256: 3c2438a3bb0ef2f92806d9bee0a173552680fed94edae08f1c46b94a100ed1fc
+    kind: content
+    role: library-truffle
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (library-truffle)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A white truffle and a few shavings on a raku plate beside a truffle slicer on the oak counter'
+  - source: derived/library-table.webp
+    sha256: b6bf85ea4d93bf2dfd828de03fe5ddedc5bf25631a624aba88f9f935f160b49c
+    kind: content
+    role: library-table
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (library-table)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'An old bread table laid for six in the kitchen beside the glowing bread oven'
+  - source: derived/library-winter.webp
+    sha256: 114f2046c18156fe895d81abdda5942ec024035662d74dfecf16c617f4647a14
+    kind: content
+    role: library-winter
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (library-winter)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Five glasses of the winter pairing in a row on the oak counter, from pale gold to mahogany'
   # Fonts: @fontsource packages bundled by the Astro build (self-hosted, OFL-1.1).
   - source: assets/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2
     sha256: 8048ac209bec741e1c29cd0cfac5aac1c0c2ba8c3ddbd4a58fa9bd92ef5c63c2

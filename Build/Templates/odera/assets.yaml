@@ -360,4 +360,32 @@ assets:
     generator: GPT Image 2.5 by OpenAI via nr-llm
     modifications: 'converted from PNG to WebP'
     alt: 'A soft toothbrush, a night guard in an open blue case and floss on a stone bathroom shelf'
+  # Generated for the element library's demo records (mapping.yaml `library`, Architecture.md §7):
+  # a portrait of a fictional dentist who is not on the team pages, and a lounge photo no page uses.
+  - source: derived/library-portrait.webp
+    sha256: 0bcb5f9fdebaea6dd373f2a0c68766a2ae144fa951fdae936214de53c27cfe4d
+    kind: content
+    role: library-portrait
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (library-portrait)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Black-and-white portrait of Dr. Teodor Lind'
+  - source: derived/library-lounge.webp
+    sha256: 8976efa8f1d3a01315b8b6f0e1a1b7a89084f35e85bf66485d4afb933077ac93
+    kind: content
+    role: library-lounge
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/odera/image-prompts.json (library-lounge)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A linen armchair by an arched window of the lounge, the harbour in evening light outside'
 denylist: []

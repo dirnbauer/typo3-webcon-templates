@@ -3,8 +3,13 @@
 #   - prototype "standard"; Ombra markup comes from the theme set's form.templates.* settings
 #     (Resources/Private/Themes/Ombra/Form/), the class names below are upstream's
 #     (.form-field--full, .label-eyebrow) so the template CSS styles the form as it is
-#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - core honeypot on, the finishers below (store, mail, confirm), no uploads
 #   - fields, labels, options and the kitchen note's placeholder are upstream's own
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7921),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7921, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: ombraReservation
 label: 'Ombra: request a table'
 type: Form
@@ -16,9 +21,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7921
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Ombra: table request from {name}'
+      recipients:
+        forms@example.com: 'Ombra (demo restaurant)'
+      senderAddress: no-reply@example.com
+      senderName: 'Ombra website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Table request'
+  -
     identifier: Confirmation
     options:
-      message: 'Your request is with us, {name}. This is a demo site, so nothing was sent or stored; a real counter would confirm it personally within 24 hours.'
+      message: 'Your request is with us, {name}. This is a demo site: it is stored for 3 months, but no one will confirm it. A real counter would, personally, within 24 hours.'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/Ombra/Form/Templates/Finishers/Confirmation/'
 renderables:
@@ -156,9 +178,9 @@ renderables:
               minimum: 0
               maximum: 1500
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
           containerClassAttribute: 'form-field--full form-demo'
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'Your request (name, contact details, date and notes) is kept for 3 months, then deleted. <a href="t3://page?uid=101">Privacy policy</a>'

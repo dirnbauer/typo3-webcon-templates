@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Core text, variant "Note" (layout 90; base set tt_content.text.templateName): one or two quiet
+    lines, e.g. the thank-you to a template's author above the footer. Neutral fallback; every theme
+    draws its own in CoreContent/Templates/Note.fluid.html, in its small print. The header is never
+    printed (the note has no heading, so a page keeps its one h1 and its outline).
+</f:comment>
+<f:if condition="{record.bodytext}"><div id="c{record.uid}" class="tpl-core tpl-core--note" data-tpl-tone="{record.frame_class}"><div class="tpl-core__text">{record -> f:render.text(field: 'bodytext')}</div></div></f:if>
+</html>

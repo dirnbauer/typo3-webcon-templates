@@ -29,3 +29,11 @@ form:
     partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Odera/Form/Partials/'
   translation:
     translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/odera.xlf'
+# Visual Editor "+" panel (Architecture.md §7): this template's "Element library" folder (seeded from the
+# site definition's library list), only this extension's elements, only those with a demo record, in
+# the template's own words (Resources/Private/Language/Library/odera.xlf + de).
+elementLibrary:
+  storagePid: 7900
+  hosts: webcon_templates
+  onlySeeded: true
+  labels: 'EXT:webcon_templates/Resources/Private/Language/Library/odera.xlf'

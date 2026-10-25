@@ -49,6 +49,15 @@ final class TextFilter implements TemplateFilter
             $pages[] = $this->page($page, $document, $context);
         }
         $pages = $this->fillGenerated($pages, $context);
+        $library = [];
+        foreach ($context->mapping->library as $ref) {
+            $entry = $ref->section !== null ? $this->section($ref, $document, $context, 'library') : $this->literal($ref, $context);
+            if ($entry !== null) {
+                // A library record has no column: the seeder puts it into the library folder.
+                unset($entry['colPos']);
+                $library[] = $entry;
+            }
+        }
 
         $site = [
             'slug' => $context->template->slug,
@@ -59,6 +68,9 @@ final class TextFilter implements TemplateFilter
             'websiteTitle' => $context->mapping->websiteTitle !== '' ? $context->mapping->websiteTitle : $context->template->theme,
             'pages' => $pages,
         ];
+        if ($library !== []) {
+            $site['library'] = $library;
+        }
         $this->scrub($site, '', $context);
         $this->validate($site, $context);
         $document->siteData = $site;
@@ -66,7 +78,7 @@ final class TextFilter implements TemplateFilter
         $json = self::json($site);
         $path = 'Resources/Private/Data/Sites/' . $context->template->slug . '.json';
         $action = $context->writer->write($path, $json, OutputWriter::DATA, $this->id());
-        $context->report->note($this->id(), sprintf('%s: %s (%d pages, %d content elements)', $path, $action, count($context->mapping->allPages()), $this->countContent($pages)));
+        $context->report->note($this->id(), sprintf('%s: %s (%d pages, %d content elements%s)', $path, $action, count($context->mapping->allPages()), $this->countContent($pages), $library === [] ? '' : sprintf(', %d library records', count($library))));
     }
 
     /**

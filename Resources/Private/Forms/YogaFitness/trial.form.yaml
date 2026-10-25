@@ -3,11 +3,16 @@
 # free-class buttons to the pricing section; this definition follows the same pattern as the two
 # upstream ones (Resources/Private/Forms/_shared/README.md):
 #   - prototype "standard"; markup from the theme set's form.templates.* settings (card layout,
-#     upstream's .field classes), core honeypot on, one Confirmation finisher, nothing mailed,
-#     stored or uploaded
+#     upstream's .field classes), core honeypot on, the finishers below (store, mail, confirm),
+#     no uploads
 #   - the class options are keys without spaces, so a link to …/first-visit#class=yin-restore
 #     (class pages, the timetable's Reserve buttons; a fragment, so no cHash) preselects the class
 #     (shared JS module "topic", wrapper data-tpl-topic="class" in the contact skin's booking variant)
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7929),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7929, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: yogaFitnessTrial
 label: 'Reserve Your Spot'
 type: Form
@@ -21,9 +26,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7929
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Yoga Fitness: free class request from {name}'
+      recipients:
+        forms@example.com: 'Yoga Fitness (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Yoga Fitness website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Free class request'
+  -
     identifier: Confirmation
     options:
-      message: 'Thank you, {name}! This is a demo form and is not connected to a booking system, so nothing was sent or stored. A real studio would confirm your free class by email within one working day.'
+      message: 'Thank you, {name}! This is a demo studio: your request is stored for 3 months, but no class is booked. A real studio would confirm your free class by email within one working day.'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/YogaFitness/Form/Templates/Finishers/Confirmation/'
 renderables:
@@ -114,9 +136,9 @@ renderables:
               minimum: 0
               maximum: 2000
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
           containerClassAttribute: 'field field--full form-demo'
-          text: 'This is a demo studio: nothing you send here is stored or passed on.'
+          text: 'We keep your details for 3 months, then delete them. <a href="t3://page?uid=101">Privacy policy</a>'

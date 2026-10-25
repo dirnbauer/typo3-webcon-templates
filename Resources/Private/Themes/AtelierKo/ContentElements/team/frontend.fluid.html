@@ -9,6 +9,8 @@
 </f:comment>
 <f:variable name="hasHeader" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
 <f:variable name="level" value="{f:if(condition: hasHeader, then: 3, else: 2)}" />
+<f:comment>Below a shown heading and lead the first profile keeps a gap (the makers page hides its heading, so its first profile opens the section).</f:comment>
+<f:variable name="firstGap" value="{f:if(condition: hasHeader, then: ' mt-12 md:mt-14')}" />
 <atelierko:layout.section class="ak-team shell mt-24 md:mt-36" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
     <f:if condition="{hasHeader}">
         <div class="rule" data-tpl-reveal="line"></div>
@@ -16,7 +18,7 @@
         <f:if condition="{data.lead}"><p class="type-body mt-6 max-w-[52ch]" data-tpl-reveal>{data -> f:render.text(field: 'lead')}</p></f:if>
     </f:if>
     <f:for each="{data.webcon_items}" as="item" iteration="i">
-        <article class="ak-maker grid items-center gap-10 md:grid-cols-12 md:gap-12{f:if(condition: i.isFirst, else: ' mt-24 md:mt-36')}">
+        <article class="ak-maker grid items-center gap-10 md:grid-cols-12 md:gap-12{f:if(condition: i.isFirst, then: firstGap, else: ' mt-24 md:mt-36')}">
             <f:if condition="{item.image}">
                 <div class="md:col-span-5{f:if(condition: i.isEven, then: ' md:order-last md:col-start-8')}">
                     <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 38vw, 92vw" priority="{i.isFirst}" /></f:if></f:for></div></div>

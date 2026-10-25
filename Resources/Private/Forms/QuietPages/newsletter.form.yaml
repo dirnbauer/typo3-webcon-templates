@@ -3,7 +3,12 @@
 # Resources/Private/Forms/_shared/README.md:
 #   - prototype "standard"; the markup comes from the theme set's form.templates.* settings
 #     (Resources/Private/Themes/QuietPages/Form/): one rounded field with the button inside it
-#   - core honeypot on, one Confirmation finisher, nothing mailed or stored
+#   - core honeypot on, the finishers below (store, mail, confirm)
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7928),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7928, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: quietPagesNewsletter
 label: 'Quiet Pages: newsletter'
 type: Form
@@ -17,9 +22,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7928
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Quiet Pages: newsletter sign-up {email}'
+      recipients:
+        forms@example.com: 'Quiet Pages (demo magazine)'
+      senderAddress: no-reply@example.com
+      senderName: 'Quiet Pages website'
+      replyToRecipients:
+        '{email}': ''
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Newsletter sign-up'
+  -
     identifier: Confirmation
     options:
-      message: 'Thanks. You’re on the list. This is a demo site, so nothing was stored and no letter will arrive; a real magazine would send one every other Sunday.'
+      message: 'Thanks. You’re on the list. This is a demo site: your address is kept for 3 months and no letter will arrive; a real magazine would send one every other Sunday.'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/QuietPages/Form/Templates/Finishers/Confirmation/'
 renderables:
@@ -57,4 +79,4 @@ renderables:
         label: ''
         properties:
           containerClassAttribute: qp-subscribe-note
-          text: 'Free, and one click to leave.'
+          text: 'Free, and one click to leave. Your address is kept for 3 months. <a href="t3://page?uid=101">Privacy</a>'

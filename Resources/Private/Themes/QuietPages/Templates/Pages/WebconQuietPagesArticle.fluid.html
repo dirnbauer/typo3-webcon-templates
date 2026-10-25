@@ -40,10 +40,10 @@
         <div class="shell flex flex-col items-center pb-12 pt-12 text-center sm:pt-16">
             <quietpages:molecule.breadcrumb items="{breadcrumb}" section="{sectionEntry}" centered="{true}" />
             <h1 class="serif rise rise-1 mt-8 max-w-4xl text-headline font-normal">{page -> f:render.text(field: 'title')}</h1>
-            <f:if condition="{record.abstract}"><p class="rise rise-2 mt-6 max-w-2xl text-lead text-body">{record.abstract}</p></f:if>
+            <f:if condition="{record.abstract}"><p class="rise rise-2 mt-6 max-w-2xl text-lead text-body">{record -> f:render.text(field: 'abstract')}</p></f:if>
             <div class="rise rise-3 mt-9 flex flex-col items-center gap-4">
                 <f:if condition="{record.author}">
-                    <f:variable name="byline"><quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" size="44" class="size-11" /><span class="text-sm leading-snug"><span class="block font-medium group-hover:text-accent">{record.author}</span><f:if condition="{authorRole -> f:format.trim()}"><span class="block text-muted">{authorRole -> f:format.trim()}</span></f:if></span></f:variable>
+                    <f:variable name="byline"><quietpages:molecule.authorLine name="{record.author}" contributors="{contributors}" size="44" class="size-11" /><span class="text-sm leading-snug"><span class="block font-medium group-hover:text-accent">{record -> f:render.text(field: 'author')}</span><f:if condition="{authorRole -> f:format.trim()}"><span class="block text-muted">{authorRole -> f:format.trim()}</span></f:if></span></f:variable>
                     <f:if condition="{authorLink -> f:format.trim()}">
                         <f:then><a href="{authorLink -> f:format.trim()}" class="group flex items-center gap-3 text-left">{byline -> f:format.raw()}</a></f:then>
                         <f:else><div class="flex items-center gap-3 text-left">{byline -> f:format.raw()}</div></f:else>

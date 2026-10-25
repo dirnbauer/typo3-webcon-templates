@@ -20,20 +20,53 @@ final class ReservedBlocksTest extends TestCase
     }
 
     #[Test]
-    public function placeholdersAreAscendingWithTheSentinelLast(): void
+    public function placeholdersAreAscendingWithTheLastFormDataFolderLast(): void
     {
         $uids = ReservedBlocks::placeholderUids();
         $sorted = $uids;
         sort($sorted);
         self::assertSame($sorted, $uids);
-        self::assertCount(31, $uids);
-        self::assertSame(ReservedBlocks::SENTINEL_UID, end($uids));
+        self::assertCount(31 + 10 + 1 + 10, $uids);
+        self::assertSame(7929, end($uids), 'the highest uid comes last, so AUTO_INCREMENT ends past the reservation');
         self::assertSame(7099, ReservedBlocks::SENTINEL_UID);
+        self::assertSame(array_values(array_filter($uids, static fn (int $uid): bool => $uid <= 7099)), array_slice($uids, 0, 31));
         foreach (ReservedBlocks::BLOCKS as [, $root]) {
             self::assertContains($root, $uids);
             self::assertContains($root + 1, $uids);
             self::assertContains($root + 2, $uids);
         }
+    }
+
+    #[Test]
+    public function libraryAndFormDataFoldersFollowTheRegistryOrder(): void
+    {
+        self::assertSame(7900, ReservedBlocks::libraryUid('odera'));
+        self::assertSame(7901, ReservedBlocks::libraryUid('ombra'));
+        self::assertSame(7909, ReservedBlocks::libraryUid('yoga-fitness'));
+        self::assertNull(ReservedBlocks::libraryUid('unknown'));
+        self::assertSame(7920, ReservedBlocks::formDataUid('odera'));
+        self::assertSame(7928, ReservedBlocks::formDataUid('quiet-pages'));
+        self::assertSame(7929, ReservedBlocks::formDataUid('yoga-fitness'));
+        self::assertSame(range(7920, 7929), array_values(ReservedBlocks::formDataUids()));
+        foreach (ReservedBlocks::BLOCKS as $slug => [, $root]) {
+            $library = ReservedBlocks::placeholderFor((int)ReservedBlocks::libraryUid($slug));
+            $formData = ReservedBlocks::placeholderFor((int)ReservedBlocks::formDataUid($slug));
+            self::assertSame([$root, 254, ReservedBlocks::ROLE_LIBRARY, true], [$library['pid'] ?? null, $library['doktype'] ?? null, $library['role'] ?? null, $library['hidden'] ?? null]);
+            self::assertSame([$root, 254, ReservedBlocks::ROLE_FORM_DATA, true], [$formData['pid'] ?? null, $formData['doktype'] ?? null, $formData['role'] ?? null, $formData['hidden'] ?? null]);
+        }
+    }
+
+    #[Test]
+    public function theDividerIsAVisibleRootLevelSpacer(): void
+    {
+        $divider = ReservedBlocks::placeholderFor(ReservedBlocks::DIVIDER_UID);
+        self::assertNotNull($divider);
+        self::assertSame(7910, $divider['uid']);
+        self::assertSame(0, $divider['pid']);
+        self::assertSame(199, $divider['doktype']);
+        self::assertSame('Templates', $divider['title']);
+        self::assertFalse($divider['hidden']);
+        self::assertFalse($divider['isSiteRoot']);
     }
 
     #[Test]
@@ -68,5 +101,9 @@ final class ReservedBlocksTest extends TestCase
         self::assertFalse(ReservedBlocks::isSpareUidOf('unknown', 7001));
         self::assertTrue(ReservedBlocks::inRange(7099));
         self::assertFalse(ReservedBlocks::inRange(7100));
+        self::assertTrue(ReservedBlocks::inFolderRange(7900));
+        self::assertTrue(ReservedBlocks::inFolderRange(7929));
+        self::assertFalse(ReservedBlocks::inFolderRange(7930));
+        self::assertSame([[7000, 7099], [7900, 7929]], ReservedBlocks::guardedRanges());
     }
 }

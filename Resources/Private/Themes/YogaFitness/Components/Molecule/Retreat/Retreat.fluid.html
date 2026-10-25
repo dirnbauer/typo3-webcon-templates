@@ -17,8 +17,8 @@
         <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
         <f:if condition="{item.price} || {item.link.url}">
             <div class="retreat__row">
-                <span>{item.price}</span>
-                <f:if condition="{item.link.url}"><a class="link-arrow" href="{f:uri.typolink(parameter: item.link)}">{item.link_label}<span class="sr-only"> {item.title}</span><yogafitness:atom.icon name="arrow-up" size="14" /></a></f:if>
+                <span>{item -> f:render.text(field: 'price')}</span>
+                <f:if condition="{item.link.url}"><a class="link-arrow" href="{f:uri.typolink(parameter: item.link)}">{item -> f:render.text(field: 'link_label')}<span class="sr-only"> {item.title}</span><yogafitness:atom.icon name="arrow-up" size="14" /></a></f:if>
             </div>
         </f:if>
     </div>

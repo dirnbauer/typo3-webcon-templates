@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="webcon_templates_library_quiet_pages" original="EXT:webcon_templates/Resources/Private/Language/Library/quiet_pages.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment>
+        <source>Opening or page title</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment>
+        <source>Renders the page title of an inner page in Newsreader: a small mono line above, the headline with an italic accent and a short lead below, on the journal’s plain paper; it is the page’s h1. The front-page variant sets the headline over the misty hills, with two buttons. Use it for: the top of a new page, a series or a section, the archive or the contributors page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment>
+        <source>The **page title** in Newsreader with a mono line above and a **short lead** below, the h1 of the page. Ideal for *a new series or section*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment>
+        <source>page title | opening | headline | lead | h1 | series opener | section title | page header | eyebrow | front page || page heading | title band | top of page | intro | standfirst | kicker | mono line | italic accent | misty hills | cover headline | masthead | page intro | first screen | archive title | contributors title | new page | series page | hero | serif headline | landing</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment>
+        <source>Openings</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment>
+        <source>Essays and sections</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment>
+        <source>Renders essay cards from the journal’s own pages: the cover, section and date, the title, two lines of the abstract, the contributor’s portrait and the reading time. One essay spans the row, two sit side by side, three or more in thirds. Other variants show the lead essay, the latest writing with section chips, the archive with search and filters, the section tiles or rows, and the contributor cards. Use it for: a reading list of chosen essays, keep reading at the end of a page, the essays of a section or a contributor.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment>
+        <source>**Essay cards** from the journal’s pages: cover, section, date, abstract and **the contributor’s portrait**. Ideal for *a reading list* of chosen pieces or keep reading.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment>
+        <source>essays | essay cards | reading list | keep reading | archive | latest writing | sections | contributors | read next | teasers || articles | posts | blog | magazine | cover image | abstract | reading time | author portrait | byline | section tiles | section rows | contributor cards | lead essay | search | filter | chosen pages | related essays | journal | card grid | more writing</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment>
+        <source>Writing</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.title">
+      <segment>
+        <source>Photo beside a story</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.description">
+      <segment>
+        <source>Renders a headline in Newsreader, then one photo beside a story set in the essay’s serif: paragraphs, questions in bold, a quotation and small subheadings. The photo stands left or right and fills the height of the text on wide screens. Use it for: an interview, the about page, a story that needs one picture.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.short">
+      <segment>
+        <source>**One photo beside a story** in the essay’s serif, with questions in bold and a **quotation**. Ideal for *an interview* or the about page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.keywords">
+      <segment>
+        <source>interview | story | photo beside text | about | conversation | profile | portrait of a maker | questions and answers | quotation | prose || q and a | feature | article | split | image and text | side by side | serif text | long read | craft | maker | typesetter | workshop | about us | our story | pull quote | blockquote | subheadings | one photo | photo story | essay excerpt</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.group">
+      <segment>
+        <source>Writing</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment>
+        <source>Numbered principles</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment>
+        <source>Renders a headline and a short lead above three columns, each with a mono number, a title in Newsreader and a short text; on phones the columns stack. Use it for: how the magazine works, the steps of an edit, three rules worth keeping.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment>
+        <source>**Three numbered columns**, each with a mono number, a serif title and **a short text**. Ideal for *how the magazine works* or the steps of an edit.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment>
+        <source>principles | numbered list | how we work | steps | rules | three columns | process | method | values | editing || guidelines | numbered columns | 01 02 03 | sequence | approach | house rules | standards | promises | checklist | workflow | how it works | editorial process | interview edit | mono numbers | serif titles | short texts | manifesto | ethos | commitments | practices</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment>
+        <source>The magazine</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment>
+        <source>Subscribe box or message</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment>
+        <source>Renders the bordered subscribe box: a headline in Newsreader, a short lead and the newsletter form from the site’s data folder, one rounded field with its button inside; without a form it shows one button. The message variant of the 404 page shows a mono code, a headline and two buttons. Use it for: the letter every other Sunday, a sign-up at the end of an essay, a short message with a way back.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment>
+        <source>The **subscribe box** with the newsletter form: one rounded field and its button under a **headline and a lead**. Ideal for *the letter every other Sunday*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment>
+        <source>newsletter | subscribe | sunday letter | sign-up | email | mailing list | inbox | letter | message | 404 || subscription | email sign-up | subscribe box | newsletter form | digest | updates | round-up | fortnightly letter | join | stay in touch | call to action | panel | email field | error page | not found | back to the front page | announcement | notice | opt-in | readers</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment>
+        <source>Letters</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment>
+        <source>Contact form with notes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment>
+        <source>Renders a headline and a lead, then the contact form card from the site’s data folder beside the notes: short paragraphs under small headings, a mail link with its icon and links as chips. Without a form the notes take the full width. Use it for: the contact page, the letters page, pitches and corrections.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment>
+        <source>The **contact form** beside **short notes** with a mail link and chips, under a headline and a lead. Ideal for *the letters page* or pitches.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment>
+        <source>contact | contact form | letters page | write to us | email | pitches | corrections | notes | message | reader letters || get in touch | letter to the editor | enquiry | feedback | say hello | write in | form | mail link | social links | chips | topic | reply | editors | submit a pitch | correction request | reader mail | contact page | address | send a note | correspondence</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment>
+        <source>Letters</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

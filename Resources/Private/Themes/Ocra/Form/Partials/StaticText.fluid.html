@@ -3,14 +3,14 @@
     A note inside the form: plain muted text (.fgk-note, the demo line). properties.ocraStyle "zone"
     draws it in upstream's dashed drop-zone box with the arrow icon, the label as its line and the
     text small under it (the commission form's "send sketches by e-mail", which replaces the upload).
-    "sr" keeps the note for assistive technology only: the demo line of every form, which the
-    footer says once for everyone ("… the forms send nothing").
+    "sr" keeps a note for assistive technology only. The privacy note of every form (what is
+    kept, for 3 months, with the privacy link) uses the default: plain muted text.
 </f:comment>
 <formvh:renderRenderable renderable="{element}">
     <f:if condition="{element.properties.ocraStyle} == 'zone'">
-        <f:then><div class="fgk-zone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke-linecap="round"/></svg><span>{formvh:translateElementProperty(element: element, property: 'label')}</span><f:if condition="{element.properties.text}"><small>{formvh:translateElementProperty(element: element, property: 'text')}</small></f:if></div></f:then>
-        <f:else if="{element.properties.ocraStyle} == 'sr'"><f:if condition="{element.properties.text}"><p class="fgk-sr">{formvh:translateElementProperty(element: element, property: 'text')}</p></f:if></f:else>
-        <f:else><f:if condition="{element.properties.text}"><p class="fgk-note">{formvh:translateElementProperty(element: element, property: 'text')}</p></f:if></f:else>
+        <f:then><div class="fgk-zone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke-linecap="round"/></svg><span>{formvh:translateElementProperty(element: element, property: 'label')}</span><f:if condition="{element.properties.text}"><small>{formvh:translateElementProperty(element: element, property: 'text') -> f:sanitize.html() -> f:transform.html() -> f:format.stripTags(allowedTags: '<a><strong><em><b><i><br>')}</small></f:if></div></f:then>
+        <f:else if="{element.properties.ocraStyle} == 'sr'"><f:if condition="{element.properties.text}"><p class="fgk-sr">{formvh:translateElementProperty(element: element, property: 'text') -> f:sanitize.html() -> f:transform.html() -> f:format.stripTags(allowedTags: '<a><strong><em><b><i><br>')}</p></f:if></f:else>
+        <f:else><f:if condition="{element.properties.text}"><p class="fgk-note">{formvh:translateElementProperty(element: element, property: 'text') -> f:sanitize.html() -> f:transform.html() -> f:format.stripTags(allowedTags: '<a><strong><em><b><i><br>')}</p></f:if></f:else>
     </f:if>
 </formvh:renderRenderable>
 </html>

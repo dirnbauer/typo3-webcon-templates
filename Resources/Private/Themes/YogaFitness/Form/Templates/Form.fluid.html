@@ -11,9 +11,17 @@
     <f:if condition="{form.renderingOptions.formLayout} == 'subscribe'">
         <f:then>
             <formvh:form object="{form}" action="{form.renderingOptions.controllerAction}" method="{form.renderingOptions.httpMethod}" id="{form.identifier}" section="{form.identifier}" enctype="{form.renderingOptions.httpEnctype}" addQueryString="{form.renderingOptions.addQueryString}" argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}" additionalParams="{form.renderingOptions.additionalParams}" additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}" class="subscribe">
-                <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage}" />
+                <formvh:renderRenderable renderable="{form.currentPage}">
+                    <f:for each="{form.currentPage.elements}" as="element">
+                        <f:if condition="{element.type} != 'StaticText'"><f:render partial="{element.templateName}" arguments="{element: element}" /></f:if>
+                    </f:for>
+                </formvh:renderRenderable>
                 <f:render partial="Form/Navigation" arguments="{form: form}" />
             </formvh:form>
+            <f:comment>Notes (the privacy note) go under the pill, where upstream kept its status line.</f:comment>
+            <f:for each="{form.currentPage.elements}" as="element">
+                <f:if condition="{element.type} == 'StaticText'"><f:render partial="{element.templateName}" arguments="{element: element}" /></f:if>
+            </f:for>
         </f:then>
         <f:else>
             <h2 class="form-card__title" id="{form.identifier}-title">{formvh:translateElementProperty(element: form, property: 'label')}</h2>

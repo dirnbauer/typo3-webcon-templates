@@ -6,7 +6,8 @@
     the right a photo in the arched frame of upstream's door picture with a butter tape caption,
     or, without a photo, one of the four step-card drawings on its tilted card (art 1 – 4: the
     speech bubble on berry, the two chairs on cream, the plant on fern, the path on butter);
-    below, a row of figures like the practice section's. Slots: eyebrow, heading (inline-editable headline), lead, actions, facts. The hero
+    below, a row of figures like the practice section's. Slots: eyebrow, heading (inline-editable headline), lead, actions, facts,
+    caption (the tape caption as inline-editable text in the Visual Editor, else the caption argument). The hero
     archetype's "page" variant and the page templates (page title fallback) both use it.
 </f:comment>
 <f:argument name="id" type="string" />
@@ -21,6 +22,7 @@
 <f:variable name="leadContent"><f:slot name="lead" /></f:variable>
 <f:variable name="actionsContent"><f:slot name="actions" /></f:variable>
 <f:variable name="factsContent"><f:slot name="facts" /></f:variable>
+<f:variable name="captionContent"><f:slot name="caption" /></f:variable>
 <fernlow:layout.sheet class="pg sheet{f:if(condition: image, then: ' pg--media', else: ' pg--art')}" tone="{tone}" id="{sectionId}" labelledby="{f:if(condition: '{level} == 100', then: '', else: id)}">
     <fernlow:atom.shape name="s-sun" symbol="sun" />
     <div class="pg-grid">
@@ -31,7 +33,7 @@
             <f:if condition="{actionsContent -> f:format.trim()}"><div class="hero-btns">{actionsContent -> f:format.raw()}</div></f:if>
         </div>
         <f:if condition="{image}">
-            <f:then><fernlow:atom.photo image="{image}" class="ph pg-arch" priority="{true}" maxWidth="1200" sizes="(min-width: 961px) 32vw, 80vw"><f:if condition="{caption}"><figcaption class="pic-note">{caption}</figcaption></f:if></fernlow:atom.photo></f:then>
+            <f:then><fernlow:atom.photo image="{image}" class="ph pg-arch" priority="{true}" maxWidth="1200" sizes="(min-width: 961px) 32vw, 80vw"><f:if condition="{captionContent -> f:format.trim()}"><f:then><figcaption class="pic-note">{captionContent -> f:format.raw()}</figcaption></f:then><f:else if="{caption}"><figcaption class="pic-note">{caption}</figcaption></f:else></f:if></fernlow:atom.photo></f:then>
             <f:else><div class="pg-art card c{art}" aria-hidden="true"><fernlow:atom.art name="step{art}" /></div></f:else>
         </f:if>
     </div>

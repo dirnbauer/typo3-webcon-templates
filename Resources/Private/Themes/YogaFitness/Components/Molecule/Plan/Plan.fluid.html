@@ -17,20 +17,20 @@
     <div class="plan__price">
         <f:if condition="{switch} && {item.price}">
             <f:then>
-                <span class="plan__amount" data-tpl-toggle-show="monthly">{item.unit}{item.value}</span>
-                <span class="plan__amount" data-tpl-toggle-show="yearly">{item.unit}{item.price}</span>
-                <span class="plan__per" data-tpl-toggle-show="monthly">{item.period}</span>
+                <span class="plan__amount" data-tpl-toggle-show="monthly"><f:if condition="{item.unit}">{item -> f:render.text(field: 'unit')}</f:if>{item -> f:render.text(field: 'value')}</span>
+                <span class="plan__amount" data-tpl-toggle-show="yearly"><f:if condition="{item.unit}">{item -> f:render.text(field: 'unit')}</f:if>{item -> f:render.text(field: 'price')}</span>
+                <span class="plan__per" data-tpl-toggle-show="monthly">{item -> f:render.text(field: 'period')}</span>
                 <span class="plan__per" data-tpl-toggle-show="yearly">{yearlyPer}</span>
             </f:then>
             <f:else>
-                <span class="plan__amount">{item.unit}{item.value}</span>
+                <span class="plan__amount"><f:if condition="{item.unit}">{item -> f:render.text(field: 'unit')}</f:if>{item -> f:render.text(field: 'value')}</span>
                 <f:if condition="{item.period}"><span class="plan__per">{item -> f:render.text(field: 'period')}</span></f:if>
             </f:else>
         </f:if>
     </div>
     <f:if condition="{item.features}">
         <ul class="plan__list">
-            <f:for each="{item.features}" as="feature"><li><yogafitness:atom.icon name="check" />{feature.label}</li></f:for>
+            <f:for each="{item.features}" as="feature"><li><yogafitness:atom.icon name="check" />{feature -> f:render.text(field: 'label')}</li></f:for>
         </ul>
     </f:if>
     <f:if condition="{item.link.url} && {item.link_label}"><a class="btn {f:if(condition: item.featured, then: 'btn--light', else: 'btn--line')}" href="{f:uri.typolink(parameter: item.link)}">{item -> f:render.text(field: 'link_label')}</a></f:if>

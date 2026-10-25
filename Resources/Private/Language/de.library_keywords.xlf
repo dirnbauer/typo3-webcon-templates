@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="webcon_templates_library_keywords" original="EXT:webcon_templates/Resources/Private/Language/library_keywords.xlf">
+    <unit id="webcon_templates_hero">
+      <segment state="final">
+        <source>hero | header | page header | headline | intro | title band | above the fold | header image | stage | welcome || hero section | hero banner | page title | page intro | splash | masthead | lead | eyebrow | buttons | cta buttons | hero image | image set | full bleed | wordmark | product hero | home page | first screen | opening section | jumbotron | key visual</source>
+        <target>hero | bühne | kopfbereich | seitenkopf | aufmacher | einstieg | header | headline | titelbild | startbild || hero-bereich | seitentitel | titelband | intro | begrüßung | dachzeile | vorspann | buttons | handlungsaufruf | schlüsselbild | key visual | startseite | erster bildschirm | sichtbarer bereich | vollflächig | wortmarke | produktkopf | bildserie | above the fold | eyecatcher</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee">
+      <segment state="final">
+        <source>marquee | ticker | scrolling text | running text | news ticker | moving text | text band | keywords | highlights | crawl || scrolling line | ticker tape | text marquee | continuous scroll | loop | auto scroll | moving band | word band | pills | tags | ingredients | short facts | divider | between sections | reduced motion | animated text | ribbon | strapline | slogans | usp band</source>
+        <target>laufband | laufschrift | ticker | lauftext | newsticker | textband | marquee | stichworte | highlights | bewegter text || laufzeile | endlosschleife | schleife | automatisch scrollend | wortband | pills | schlagworte | tags | zutaten | kurze fakten | trenner | zwischen abschnitten | reduzierte bewegung | animierter text | band | slogan | claims | vorteile | usp | scrolltext</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement">
+      <segment state="final">
+        <source>statement | intro | philosophy | approach | mission | manifesto | editorial text | big headline | lead text | values || mission statement | our approach | studio intro | introduction | bold sentence | key message | tagline | eyebrow | brand message | rich text | bento | triptych | pillars | notes | figures | key figure | proof | heading only | two columns | about us</source>
+        <target>statement | einleitung | philosophie | haltung | arbeitsweise | leitbild | manifest | redaktioneller text | große überschrift | werte || leitsatz | unser ansatz | studio vorstellen | vorstellung | kernbotschaft | botschaft | claim | dachzeile | vorspann | fließtext | bento | triptychon | säulen | notizen | kennzahlen | schlüsselzahl | beleg | nur überschrift | zweispaltig | über uns</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split">
+      <segment state="final">
+        <source>split | text and image | image left | image right | two column | about | side by side | media text | portrait | feature || text image | image text | split layout | half and half | founder | chef portrait | bio | quote | author | points | facts | specification | before and after | comparison | timeline | editorial | who we are | concept | story | caption</source>
+        <target>text und bild | bild links | bild rechts | zweispaltig | nebeneinander | über uns | text mit bild | porträt | split | geteilt || bild text | text bild | geteiltes layout | halb halb | gründer | koch | vita | zitat | autor | punkte | fakten | technische daten | vorher nachher | vergleich | zeitstrahl | redaktionell | wer wir sind | konzept | geschichte | bildunterschrift</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist">
+      <segment state="final">
+        <source>list | item list | menu | services | treatments | timeline | price list | numbered list | entries | steps || tasting menu | food menu | drinks | service list | offer | prices | agenda | principles | milestones | history | chronology | schedule | courses | dishes | accent | badge | sticky image | vertical list | catalogue | rows</source>
+        <target>liste | einträge | speisekarte | leistungen | behandlungen | zeitstrahl | preisliste | nummerierte liste | angebot | menü || degustationsmenü | karte | getränke | leistungsliste | dienstleistungen | preise | grundsätze | meilensteine | chronik | geschichte | ablauf | programm | gänge | gerichte | akzent | badge | mitlaufendes bild | vertikale liste | katalog | zeilen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards">
+      <segment state="final">
+        <source>cards | card grid | features | grid | tiles | steps | process | products | services | overview || feature cards | teaser cards | boxes | columns | benefits | usp | how it works | product cards | prices | badge | classes | courses | events | dates | numbered steps | feature tiles | categories | offers | highlights | card layout</source>
+        <target>karten | kartenraster | raster | kacheln | merkmale | vorteile | schritte | ablauf | produkte | übersicht || teaser-karten | boxen | spalten | leistungen | so funktioniert es | produktkarten | preise | badge | kurse | events | veranstaltungen | termine | nummerierte schritte | feature-kacheln | kategorien | angebote | highlights | features | kartenlayout | funktionen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner">
+      <segment state="final">
+        <source>banner | image band | full width image | large image | wide image | photo | statement band | image with text | picture | background image || hero image | full bleed | wide photo | interior | workshop photo | caption | credit | photo credit | headline over image | image divider | visual break | atmosphere | mood image | panorama | cover image | notes | between sections | key visual | showcase image | image strip</source>
+        <target>banner | bildband | großes bild | vollbreites bild | breites bild | foto | bild mit text | hintergrundbild | panorama | stimmungsbild || aufmacherbild | vollflächig | breites foto | interieur | werkstattfoto | bildunterschrift | bildnachweis | fotonachweis | überschrift über bild | bildtrenner | visuelle pause | atmosphäre | titelbild | coverbild | notizen | zwischen abschnitten | key visual | großfoto | bildleiste | statement-band</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team">
+      <segment state="final">
+        <source>team | people | staff | about us | portraits | employees | crew | team members | coaches | contributors || our team | meet the team | colleagues | profiles | bio | biography | headshots | roles | founders | partners | masthead | editors | authors | trainers | teachers | therapists | doctors | specialists | experts | team grid</source>
+        <target>team | mitarbeiter | menschen | über uns | porträts | personen | ansprechpartner | teammitglieder | trainer | mitwirkende || unser team | team kennenlernen | kollegen | profile | vita | lebenslauf | porträtfotos | rollen | gründer | inhaber | redaktionsteam | redaktion | autoren | coaches | lehrer | therapeuten | ärzte | fachleute | experten | teamraster</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials">
+      <segment state="final">
+        <source>testimonials | reviews | quotes | customer quotes | feedback | ratings | client voices | references | social proof | kind words || testimonial | patient feedback | customer reviews | client feedback | stars | star rating | slider | carousel | quote band | pull quote | press quotes | recommendations | endorsements | success stories | trust | portrait | name and role | guest book | what clients say | marquee quotes</source>
+        <target>kundenstimmen | stimmen | bewertungen | zitate | referenzen | testimonials | feedback | rezensionen | erfahrungen | empfehlungen || kundenzitate | kundenmeinungen | kundenfeedback | sterne | sternebewertung | slider | karussell | zitatband | großes zitat | pressezitate | pressestimmen | vertrauen | social proof | erfolgsgeschichten | porträt | name und rolle | gästebuch | was kunden sagen | laufband | lob</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq">
+      <segment state="final">
+        <source>faq | questions | answers | frequently asked questions | accordion | q and a | help | expandable | questions and answers | info || faqs | support | collapsible | details | disclosure | toggle | booking conditions | terms | practical information | policies | how to | common questions | help center | knowledge base | categories | expand | fold out | dropdown | no javascript | visitor info</source>
+        <target>faq | fragen | antworten | häufige fragen | häufig gestellte fragen | akkordeon | fragen und antworten | hilfe | aufklappbar | info || faqs | support | ausklappbar | details | klappliste | buchungsbedingungen | bedingungen | praktische infos | hinweise | regeln | anleitung | wissenswertes | hilfebereich | wissensdatenbank | kategorien | aufklappen | ausklappen | dropdown | ohne javascript | besucherinfo</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing">
+      <segment state="final">
+        <source>pricing | prices | plans | fees | price list | rates | membership | subscription | tariffs | packages || pricing table | plan cards | price cards | monthly | annual | yearly | billing toggle | period switch | features | compare plans | comparison table | badge | most popular | recommended plan | costs | offer | price per month | tiers | starter | pro</source>
+        <target>preise | preisliste | tarife | pakete | gebühren | mitgliedschaft | abo | honorar | preistabelle | kosten || preisübersicht | tarifkarten | preiskarten | monatlich | jährlich | umschalter | abrechnungszeitraum | leistungen | tarifvergleich | vergleichstabelle | badge | beliebt | empfohlen | angebot | preis pro monat | stufen | abonnement | mitgliedsbeitrag | pricing | konditionen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts">
+      <segment state="final">
+        <source>facts | key figures | numbers | stats | statistics | specifications | at a glance | data | figures | opening hours || fact sheet | spec table | specification table | technical data | label value | key value | definition list | by the numbers | counters | big numbers | kpi | metrics | sidebar | rail | details | project data | key facts | info box | dimensions | materials</source>
+        <target>fakten | kennzahlen | zahlen | statistik | technische daten | auf einen blick | daten | eckdaten | öffnungszeiten | steckbrief || datenblatt | datentabelle | spezifikation | bezeichnung wert | schlüssel wert | definitionsliste | in zahlen | zähler | große zahlen | kpi | messwerte | seitenleiste | randspalte | details | projektdaten | wichtige fakten | infobox | maße | material | facts</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos">
+      <segment state="final">
+        <source>logos | logo strip | clients | partners | brands | logo wall | integrations | press | trusted by | sponsors || logo cloud | logo grid | logo bar | client logos | partner logos | customer logos | wordmarks | as seen in | featured in | press mentions | media | references | social proof | trust | certifications | memberships | suppliers | tools | apps | categories</source>
+        <target>logos | logoleiste | kunden | partner | marken | logowand | integrationen | presse | referenzen | sponsoren || logo-wolke | logoraster | logobalken | kundenlogos | partnerlogos | wortmarken | bekannt aus | presseerwähnungen | medien | vertrauen | social proof | zertifikate | mitgliedschaften | lieferanten | werkzeuge | tools | apps | kategorien | auftraggeber | förderer</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact">
+      <segment state="final">
+        <source>contact | contact form | booking | reservation | appointment | enquiry | address | opening hours | get in touch | visit || contact us | form | book a table | book an appointment | request | inquiry | phone | email | location | directions | map | how to find us | contact details | reach us | write to us | callback | project enquiry | consultation | visiting information | form embed</source>
+        <target>kontakt | kontaktformular | buchung | reservierung | termin | anfrage | adresse | öffnungszeiten | anfahrt | besuch || kontaktieren | formular | tisch reservieren | termin buchen | terminvereinbarung | projektanfrage | telefon | e-mail | standort | wegbeschreibung | karte | kontaktdaten | erreichbarkeit | schreiben sie uns | rückruf | beratung | erstgespräch | so finden sie uns | sprechzeiten | anfahrtsinfo</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta">
+      <segment state="final">
+        <source>call to action | cta | button | newsletter | sign up | closing band | conversion | invitation | waitlist | next step || cta band | action band | buttons | subscribe | subscribe box | newsletter form | email signup | join | get started | book now | register | footer cta | final cta | banner | image band | scrolling words | prompt | lead generation | offer | contact prompt</source>
+        <target>handlungsaufruf | call to action | cta | button | newsletter | anmeldung | abschluss | einladung | warteliste | nächster schritt || cta-band | aktionsband | buttons | abonnieren | abo-box | newsletter-formular | e-mail-anmeldung | mitmachen | jetzt starten | jetzt buchen | registrieren | seitenabschluss | handlungsaufforderung | banner | bildband | laufende wörter | aufruf | leadgenerierung | angebot | kontaktaufforderung</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts">
+      <segment state="final">
+        <source>posts | blog | articles | news | teasers | latest | related | magazine | page list | subpages || blog posts | news list | article list | latest posts | related reading | read more | archive | magazine cover | lead story | featured post | rundown | section index | contributors | catalogue | product listings | categories | authors | journal | stories | page teasers</source>
+        <target>beiträge | blog | artikel | news | neuigkeiten | teaser | aktuelles | verwandte artikel | magazin | unterseiten || blogbeiträge | newsliste | artikelliste | neueste beiträge | weiterlesen | mehr lesen | archiv | titelseite | aufmacher | top-beitrag | übersicht | rubriken | autoren | katalog | produktliste | kategorien | journal | geschichten | seitenteaser | seitenliste</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery">
+      <segment state="final">
+        <source>gallery | images | photos | image grid | photo gallery | masonry | pictures | portfolio | photo essay | project photos || picture gallery | photo grid | image wall | photo wall | captions | credits | photo credits | visual story | image series | album | collage | mosaic | thumbnails | showcase | references | work | studio photos | impressions | moodboard | image set</source>
+        <target>galerie | bilder | fotos | bildergalerie | fotogalerie | bildraster | masonry | portfolio | fotoessay | projektfotos || bildergrid | fotoraster | bilderwand | fotowand | bildunterschriften | bildnachweise | fotonachweis | bildergeschichte | bildserie | album | collage | mosaik | vorschaubilder | schaufenster | referenzen | arbeiten | atelierfotos | impressionen | moodboard | bildstrecke</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs">
+      <segment state="final">
+        <source>tabs | tab panels | tabbed content | switcher | features | schedule | timetable | categories | segments | toggle || tab navigation | tab bar | pills | product features | feature tabs | weekly schedule | class schedule | timetable by day | practice areas | hotspots | image hotspots | panels | sections | switch | content tabs | horizontal tabs | rows | details | days | programme</source>
+        <target>tabs | reiter | registerkarten | tab-panels | umschalter | funktionen | stundenplan | wochenplan | kategorien | bereiche || tab-navigation | tab-leiste | pills | produktfunktionen | feature-tabs | kursplan | zeitplan | tage | tätigkeitsschwerpunkte | fachgebiete | hotspots | bild-hotspots | panels | abschnitte | umschalten | inhaltsreiter | register | zeilen | details | programm</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ocra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ocra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Core text, variant "Note" (layout 90, base set tt_content.text.templateName): one or two quiet
+    lines, here the thank-you to the template's author above the footer of the home page. Ocra:
+    a line on the paper between the letter box and the footer, at the page's gutter: Inter small print in the muted brown.
+    The header is never printed (no heading: the page keeps its one h1), the text stays editable
+    in the Visual Editor; the second paragraph is the small print line (copyright, links).
+</f:comment>
+<f:if condition="{record.bodytext}"><ocra:layout.section class="onote" id="c{record.uid}"><div class="onote-in">{record -> f:render.text(field: 'bodytext')}</div></ocra:layout.section></f:if>
+</html>

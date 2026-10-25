@@ -18,12 +18,13 @@
     <div class="hero-stick">
         <div class="hero-media">
             <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><odera:atom.picture image="{file}" maxWidth="2400" sizes="(min-width: 1024px) 100vw, 92vw" priority="{true}" /></f:if></f:for>
-            <f:if condition="{data.badge_text}"><odera:molecule.frame text="{data.badge_text}" /></f:if>
+            <f:if condition="{data.badge_text}"><odera:molecule.frame text="{data.badge_text}"><f:editMode>{data -> f:render.text(field: 'badge_text')}</f:editMode></odera:molecule.frame></f:if>
         </div>
         <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" mode="spans" class="hero-h ink" />
         <f:editMode><f:else><f:if condition="{data.header}"><div class="hero-h lite" aria-hidden="true">{data.header -> tpl:format.accent(class: '') -> tpl:format.lines(wrap: 'span', class: '')}</div></f:if></f:else></f:editMode>
-        <f:if condition="{data.subheader}"><p class="hero-run" aria-hidden="true"><f:for each="{data.subheader -> f:split(separator: ' ')}" as="word" iteration="w"><f:if condition="{w.isFirst}"><f:else><b></b></f:else></f:if>{word -> tpl:format.accent(tag: 'i', class: '')}</f:for></p></f:if>
-        <f:if condition="{data.webcon_items}"><div class="hero-tags lbl" aria-hidden="true"><f:for each="{data.webcon_items}" as="item"><span>{item.title}</span> </f:for></div></f:if>
+        <f:comment>The run and the tags only show in the pinned scene, which the Visual Editor never starts: there they stand still in the hero's top left (overrides.css), raw and editable.</f:comment>
+        <f:if condition="{data.subheader}"><p class="hero-run" aria-hidden="true"><f:editMode><f:then>{data -> f:render.text(field: 'subheader')}</f:then><f:else><f:for each="{data.subheader -> f:split(separator: ' ')}" as="word" iteration="w"><f:if condition="{w.isFirst}"><f:else><b></b></f:else></f:if>{word -> tpl:format.accent(tag: 'i', class: '')}</f:for></f:else></f:editMode></p></f:if>
+        <f:if condition="{data.webcon_items}"><div class="hero-tags lbl" aria-hidden="true"><f:for each="{data.webcon_items}" as="item"><span>{item -> f:render.text(field: 'title')}</span> </f:for></div></f:if>
         <div class="hero-foot">
             <div class="hero-where">
                 <f:if condition="{data.eyebrow}"><p class="lbl">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
@@ -38,6 +39,7 @@
 <f:section name="Page">
 <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
 <odera:organism.pageHead id="c{data.uid}-h" sectionId="c{data.uid}" tone="{data.frame_class}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" badge="{data.badge_text}">
+    <f:fragment name="badge"><f:if condition="{data.badge_text}"><f:editMode>{data -> f:render.text(field: 'badge_text')}</f:editMode></f:if></f:fragment>
     <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
     <f:fragment name="heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines(wrap: 'span', class: 'ln', inner: 'span')}</f:else></f:editMode></f:fragment>
     <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>

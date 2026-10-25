@@ -57,15 +57,23 @@
     <f:defaultCase>
         <f:variable name="leadParts" value="{data.lead -> f:split(separator: '{nl}{nl}', limit: 2)}" />
         <yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="schedule" labelledby="c{data.uid}-h" attributes="{data-tpl-tabs: ''}">
-            <yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h" lead="{false}" leadText="{leadParts.0}">
+            <f:comment>The lead is one field: its first paragraph stands under the heading, a second one under the timetable. The Visual Editor shows it whole, editable, under the heading.</f:comment>
+            <f:editMode>
+                <f:then><yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h">
                 <div class="days" data-tpl-tablist aria-label="{f:translate(key: 'schedule.days', domain: domain)}">
                     <f:for each="{data.webcon_items}" as="day" iteration="i"><a href="#c{data.uid}-d{i.index}" data-tpl-tab{f:if(condition: i.isFirst, then: ' aria-selected="true"') -> f:format.raw()}><span aria-hidden="true">{f:if(condition: day.kicker, then: day.kicker, else: day.title)}</span><span class="sr-only">{day.title}</span></a></f:for>
                 </div>
-            </yogafitness:molecule.sectionHead>
+                </yogafitness:molecule.sectionHead></f:then>
+                <f:else><yogafitness:molecule.sectionHead record="{data}" id="c{data.uid}-h" lead="{false}" leadText="{leadParts.0}">
+                <div class="days" data-tpl-tablist aria-label="{f:translate(key: 'schedule.days', domain: domain)}">
+                    <f:for each="{data.webcon_items}" as="day" iteration="i"><a href="#c{data.uid}-d{i.index}" data-tpl-tab{f:if(condition: i.isFirst, then: ' aria-selected="true"') -> f:format.raw()}><span aria-hidden="true">{f:if(condition: day.kicker, then: day.kicker, else: day.title)}</span><span class="sr-only">{day.title}</span></a></f:for>
+                </div>
+                </yogafitness:molecule.sectionHead></f:else>
+            </f:editMode>
             <div class="schedule__wrap">
                 <f:for each="{data.webcon_items}" as="day" iteration="i">
                     <div class="schedule__panel" id="c{data.uid}-d{i.index}">
-                        <h3 class="schedule__day">{day -> f:render.text(field: 'title')}</h3>
+                        <h3 class="schedule__day">{day -> f:render.text(field: 'title')}<f:comment>The short day only labels the pill: the Visual Editor shows it here, editable (the pill stays a plain switch).</f:comment><f:if condition="{day.kicker}"><f:editMode> <small class="schedule__short">{day -> f:render.text(field: 'kicker')}</small></f:editMode></f:if></h3>
                         <table class="schedule__table">
                             <caption class="sr-only">{f:translate(key: 'schedule.caption', domain: domain, arguments: {day: day.title})}</caption>
                             <thead class="sr-only"><tr><th scope="col">{f:translate(key: 'schedule.time', domain: domain)}</th><th scope="col">{f:translate(key: 'schedule.class', domain: domain)}</th><th scope="col">{f:translate(key: 'schedule.coach', domain: domain)}</th><th scope="col">{f:translate(key: 'schedule.duration', domain: domain)}</th><th scope="col">{f:translate(key: 'schedule.booking', domain: domain)}</th></tr></thead>
@@ -74,10 +82,12 @@
                                     <f:variable name="time" value="{row.label -> f:split(separator: ' ', limit: 2)}" />
                                     <f:variable name="lines" value="{row.detail -> f:split(separator: nl)}" />
                                     <tr>
-                                        <td><div class="schedule__time">{time.0}<f:if condition="{time.1}"><small>{time.1}</small></f:if></div></td>
-                                        <td><div class="schedule__class">{row.value}</div><f:if condition="{lines.2}"><span class="schedule__level">{lines.2}</span></f:if></td>
+                                        <td><div class="schedule__time"><f:editMode><f:then>{row -> f:render.text(field: 'label')}</f:then><f:else>{time.0}<f:if condition="{time.1}"><small>{time.1}</small></f:if></f:else></f:editMode></div></td>
+                                        <f:comment>detail holds coach, duration and level as lines: the Visual Editor shows it raw, in one editable cell across the coach and duration columns.</f:comment>
+                                        <f:editMode><f:then><td><div class="schedule__class">{row -> f:render.text(field: 'value')}</div></td>
+                                        <td class="schedule__coach" colspan="2">{row -> f:render.text(field: 'detail')}</td></f:then><f:else><td><div class="schedule__class">{row.value}</div><f:if condition="{lines.2}"><span class="schedule__level">{lines.2}</span></f:if></td>
                                         <td class="schedule__coach">{lines.0}</td>
-                                        <td class="schedule__coach">{lines.1}</td>
+                                        <td class="schedule__coach">{lines.1}</td></f:else></f:editMode>
                                         <td><f:if condition="{row.link.url}"><a class="btn btn--line" href="{f:uri.typolink(parameter: row.link)}">{f:translate(key: 'schedule.reserve', domain: domain)}<span class="sr-only"> {f:translate(key: 'schedule.reserveFor', domain: domain, arguments: {name: row.value, day: day.title, time: row.label})}</span></a></f:if></td>
                                     </tr>
                                 </f:for>
@@ -86,7 +96,7 @@
                     </div>
                 </f:for>
             </div>
-            <f:if condition="{leadParts.1}"><p class="schedule__note">{leadParts.1 -> f:format.trim()}</p></f:if>
+            <f:if condition="{leadParts.1}"><f:editMode><f:else><p class="schedule__note">{leadParts.1 -> f:format.trim()}</p></f:else></f:editMode></f:if>
         </yogafitness:layout.section>
     </f:defaultCase>
 </f:switch>

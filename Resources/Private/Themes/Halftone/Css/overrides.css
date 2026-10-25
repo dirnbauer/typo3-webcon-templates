@@ -299,3 +299,51 @@ body[data-tpl-template='halftone'] {
 figcaption .opacity-80 {
   opacity: 0.9;
 }
+
+/* ---------------------------------------------------------------- Element library previews */
+/* A preview (<html class="tpl-preview">, Architecture.md §7) renders one record in
+   <main class="tpl-element-preview">, with no page around it. The page head and the rail figures
+   take their measure from the page that holds them (.ht-page: the text measure; .ht-rail: the rail),
+   so the preview gives them that column; plates and byline cards bring their own. The preview is
+   as tall as the element (no min-height), and an element's top margin, which spaces it from the
+   one above on a page, gives way to the preview's own padding. */
+html.tpl-preview body[data-tpl-template='halftone'] {
+  min-height: 0;
+}
+.tpl-element-preview {
+  padding-block: 2.5rem;
+}
+.tpl-element-preview > *,
+.tpl-element-preview > .ht-byline > div > div {
+  margin-block-start: 0;
+}
+.tpl-element-preview > .ht-head,
+.tpl-element-preview > .ht-figures {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+.tpl-element-preview > .ht-head {
+  max-inline-size: calc(var(--content-width) + 2rem);
+}
+.tpl-element-preview > .ht-figures {
+  max-inline-size: calc(var(--rail-width) + 2rem);
+}
+
+/* ---------------------------------------------------------------- Visual Editor */
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) :has(> .ht-bar) { padding-right: 72px; }
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* A ruled strip in the wide measure above the footer's heavy rule: font-ui small print, the second
+   line in the colophon's mono. */
+.ht-note p { margin: 0; max-width: 72ch; }
+.ht-note p + p { margin-top: .5rem; font-family: var(--font-mono); font-size: .6875rem; }
+.ht-note a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.ht-note a:hover { color: var(--primary); }

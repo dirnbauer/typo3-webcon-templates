@@ -3,7 +3,7 @@
     Parley's thank-you state, set by both definitions' Confirmation finisher option
     templateRootPaths.20: the contact panel turns into the "Thank you so much!" note of upstream's
     thank-you page; the waitlist line shows the same note in place of the field. The message is the
-    finisher's text (the visitor's first name filled in); nothing was sent or stored. The message
+    finisher's text (the visitor's first name filled in); the submission itself is stored (StoreSubmission, 3 months) and mailed (EmailToReceiver). The message
     is printed escaped: it carries what the visitor typed, so markup in a name stays text.
 </f:comment>
 <f:variable name="inline" value="{f:if(condition: '{form.renderingOptions.parleyLayout} == \'inline\'', then: 1, else: 0)}" />

@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="webcon_templates_library_quell" original="EXT:webcon_templates/Resources/Private/Language/Library/quell.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment>
+        <source>Opening (the name over a photo, or a page title)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment>
+        <source>Renders the title band of an inner page: the page title in giant Archivo under a hairline, a bracketed label and a short text on the right, a row of ruled facts, one wide photo and, if set, the large ruled link to the next step. It is the page’s h1. The home variant splits the studio’s name into two giant words over a full-bleed photo. Use it for: the top of a project page, a competition entry, a note or any new inner page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment>
+        <source>The **page title band**: a giant title, a bracketed label, **ruled facts** and one wide photo below. Ideal for *a new project page* or a competition entry.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment>
+        <source>page title | opening | hero | title band | project page | h1 | facts | wide photo | competition entry | headline || page header | intro band | top of page | page intro | giant title | bracketed label | key figures | span | structure | first screen | section opener | cover | page head | lead text | photo band | inner page | name over photo | wordmark | next step | landing</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment>
+        <source>Openings</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment>
+        <source>Statement</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment>
+        <source>Renders a statement under a hairline: one large heading whose words rise one after the other; or two columns with a large lead, a short text and a square photo with a second photo beside it; or four numbered stages in ruled columns, each with a photo, a title and a text. Use it for: how the studio works, the steps of a project, one sentence the practice stands by.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment>
+        <source>A **large lead with a short text** beside a photo, or **four numbered stages** in ruled columns. Ideal for *how a project runs*, step by step.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment>
+        <source>statement | stages | how we work | process | numbered steps | large heading | principle | approach | four columns | method || steps | phases | workflow | sequence | lead text | big type | two columns | photo pair | ruled columns | manifesto | belief | ethos | how a project runs | retrofit steps | site to bolt | way of working | sentence | values | stage photos | heading</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment>
+        <source>Openings</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.title">
+      <segment>
+        <source>Practice or project text with photo</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.description">
+      <segment>
+        <source>Renders a project’s story on the practice grid: the header as a large statement, a standfirst, a wide photo and the text in two columns at reading size, with a bracketed label and ruled facts in the first column. The practice variant sets the facts as arrows, one large sentence, the studio photo and a short bio. Use it for: the story of a building, how a structure was found and built, the studio in a few lines.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.short">
+      <segment>
+        <source>A **project story**: large statement, standfirst, wide photo and text in two columns, with **ruled facts** beside it. Ideal for *how a building was made*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.keywords">
+      <segment>
+        <source>project story | text with photo | case study | practice | building | structure | facts | standfirst | two columns | retrofit || story | project text | write-up | description | how it was built | wide photo | large statement | ruled facts | label | about the studio | bio | narrative | editorial | article | reading text | construction | engineering | client brief | renovation | history</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.group">
+      <segment>
+        <source>Work</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment>
+        <source>Work timeline</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment>
+        <source>Renders buildings as a collage along a centre line: each with its year on the line, a photo, its name with its structure in small type, and a link to its page; with motion the line fills and the years light up as they pass the middle of the screen. The names stand under the photos, or appear on hover in the home variant. Use it for: the selected work, a period of the practice, the models and buildings of a few years.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment>
+        <source>Buildings as a **collage along a centre line**: year, photo, name and **structure**, each linking to its page. Ideal for *the selected work* or a period of it.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment>
+        <source>timeline | work | projects | buildings | years | collage | portfolio | selected work | chronology | models || project list | history | archive | centre line | year markers | photo collage | building names | structures | milestones | past work | work index | early work | case studies | sequence | dates | projects by year | references | oeuvre | list of works | showcase</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment>
+        <source>Work</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.title">
+      <segment>
+        <source>Quote</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.description">
+      <segment>
+        <source>Renders one quotation in large type across the page, its lines rising as it scrolls into view, with its source as a bracketed label below: [name, role or work, year]. The curly quotes are part of the text. Use it for: a line from the essay, a client or a head teacher on a building, a sentence from a lecture.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.short">
+      <segment>
+        <source>One **large quotation** across the page with its **source in brackets** below. Ideal for *a client’s words on a finished building*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.keywords">
+      <segment>
+        <source>quote | quotation | pull quote | testimonial | client | source | essay | voice | words | review || citation | statement | saying | line from a lecture | recommendation | feedback | head teacher | architect | large type | bracketed source | one line | reference | praise | opinion | remark | excerpt | notes | from the essay | client voice | endorsement</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.group">
+      <segment>
+        <source>Practice and notes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.title">
+      <segment>
+        <source>Wide photo</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.description">
+      <segment>
+        <source>Renders one photo across the whole page at 16:9 with its caption small in the corner (the caption field, else the image’s description); the photo rises into view as it scrolls in, and with a link the whole photo leads to that page. Use it for: a building at full width between two sections, an exhibition, a pause before the next part of the page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.short">
+      <segment>
+        <source>One **photo across the page** with a **small caption** in its corner, optionally a link. Ideal for *a pause between two sections*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.keywords">
+      <segment>
+        <source>wide photo | banner | full width | photo | caption | exhibition | building photo | image band | panorama | pause || big image | hero image | picture | visual break | section divider | photo section | 16:9 | linked photo | corner caption | architecture photo | landscape | atmosphere | interior | gallery view | exterior | wide shot | cover photo | mood | backdrop | image</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.group">
+      <segment>
+        <source>Work</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.title">
+      <segment>
+        <source>Index table</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.description">
+      <segment>
+        <source>Renders a ruled table under a hairline head with a bracketed label, a large heading and a short text: one row per entry with a dim year, a name (linked, if set) and further columns split at “|”, such as structure, place and client. Without years it becomes a specification table: a label, then its details. Use it for: an index of buildings, the specification of a structure, prizes, publications or lectures.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.short">
+      <segment>
+        <source>A **ruled table** of years, names and details, or a **specification** of labels and values. Ideal for *what a structure is made of*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.keywords">
+      <segment>
+        <source>specification | index | table | facts | data | spec table | dimensions | materials | list of buildings | awards || figures | numbers | key data | technical data | sizes | span | thickness | structure | formwork | foundations | client | publications | lectures | prizes | rows | columns | overview | register | details | engineering data</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.group">
+      <segment>
+        <source>Work</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment>
+        <source>Start a project</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment>
+        <source>Renders the enquiry section: one third for the bracketed heading, a short text and the contact lines (email, studio), two thirds for the project form from the site’s data folder, its fields set as large ruled lines with a Send row; a link ending in #project= preselects the kind of project. Without a form it is a closing band with one large ruled link to the next step. Use it for: starting a project, a lecture or a studio visit, the end of every page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment>
+        <source>The **project form** beside a short text and the **contact lines**, or one large link to the next step. Ideal for *the end of every page*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment>
+        <source>contact | start a project | enquiry | form | project form | email | lecture | studio visit | next step | send || get in touch | inquiry | contact form | request | write to us | booking | reserve a seat | site visit | address | studio | call to action | closing band | brief | commission | new project | question | message | appointment | reply | ask</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment>
+        <source>Contact</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.title">
+      <segment>
+        <source>Photos</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.description">
+      <segment>
+        <source>Renders photos in Quell’s slate boxes under a hairline head, each with its description as a muted caption in the corner: three make a collage (one large on the left, two stacked on the right), two or four sit two by two, more run in rows of three; a small dim line can close the section. Use it for: a building’s photos, a model under test, the formwork and the finished room side by side.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.short">
+      <segment>
+        <source>**Photos with muted captions**: three as a **collage**, two or four in pairs, more in rows. Ideal for *a building, its models and its site*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.keywords">
+      <segment>
+        <source>photos | gallery | collage | images | captions | models | site photos | construction | tests | building photos || pictures | photo grid | image grid | album | three photos | pairs | rows | muted captions | slate boxes | process photos | formwork | load test | workshop | details | interior | exterior | documentation | before and after | photo essay | visuals</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.group">
+      <segment>
+        <source>Work</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment>
+        <source>Pages as cards (notes, projects)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment>
+        <source>Renders pages as cards under a hairline head, each from the page’s photo, subtitle, title and abstract: the subpages of a chosen page in page order (the notes), or the chosen pages themselves, in a row of two to four so that no card stands alone, with an optional large ruled link below. Use it for: the notes, more work at the end of a project, read next at the end of a note.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment>
+        <source>**Page cards** with photo, title and abstract, in a row of **two to four**. Ideal for *more work or read next* at the end of a page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment>
+        <source>read next | more work | page cards | notes | related pages | teasers | cards | projects | essay | links || articles | posts | blog | journal | further reading | see also | recommended | subpages | page list | abstract | card row | project cards | note cards | overview | reading list | navigation | next pages | link cards | listing | index of notes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment>
+        <source>Practice and notes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.title">
+      <segment>
+        <source>People (portrait, name, role and bio)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.description">
+      <segment>
+        <source>Renders people in ruled columns, four across on wide screens: a black-and-white portrait at 4:5, the name as the column’s heading, the role as a label, the training in small dim type, a short bio and, if set, one link; a large ruled link can close the section. Use it for: the people at the table, a new engineer, this year’s student, the builders the studio brings in.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.short">
+      <segment>
+        <source>**Black-and-white portraits** in ruled columns with name, role, training and a **short bio**. Ideal for *the people a client will meet*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.keywords">
+      <segment>
+        <source>people | team | portraits | architects | engineers | bio | roles | training | student | studio || staff | colleagues | faces | profiles | black and white | who we are | members | partners | founders | credentials | qualifications | about us | introduction | biography | who you meet | practice team | new colleague | employees | crew | people cards</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.group">
+      <segment>
+        <source>Practice and notes</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -29,7 +29,7 @@
             <ol class="course-list">
                 <f:for each="{data.webcon_items}" as="item">
                     <li class="course reveal" data-tpl-reveal>
-                        <f:if condition="{item.kicker}"><span class="course-number" aria-hidden="true">{item.kicker}</span></f:if>
+                        <f:if condition="{item.kicker}"><span class="course-number" aria-hidden="true">{item -> f:render.text(field: 'kicker')}</span></f:if>
                         <h3>{item -> f:render.text(field: 'title')}<f:if condition="{item.accent}"> <span class="display-italic">{item -> f:render.text(field: 'accent')}</span></f:if></h3>
                         <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
                         <f:if condition="{item.value}"><span class="pairing"><span class="tpl-sr"><f:if condition="{item.category}"><f:then>{item.category}</f:then><f:else>{f:translate(key: 'menu.pairing', domain: 'webcon_templates.themes.ombra')}</f:else></f:if>: </span>{item -> f:render.text(field: 'value')}</span></f:if>

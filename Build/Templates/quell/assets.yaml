@@ -849,6 +849,48 @@ assets:
     generator: GPT Image 2.5 by OpenAI via nr-llm
     modifications: 'converted from PNG to WebP'
     alt: 'An empty lecture room with wooden benches, a chain model and a plaster vault on the lecturer’s table, in black and white'
+  # Generated for the element library's demo records (mapping.yaml `library`, Architecture.md §7):
+  # the model of a competition pavilion, a 1960s school gym under its new vaults, and a portrait of
+  # a fictional student who is not on the People page. No page uses them.
+  - source: derived/library-pavilion.webp
+    sha256: e91df11301826edb64e425b9dd5726a1e36363fdfbf6e5eb48f9f47eae6079ce
+    kind: content
+    role: library-pavilion
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (library-pavilion)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A model of a round timber pavilion on the studio table, its roof a spiral of short pale beams on a ring of slender posts, plaster shell models behind, in black and white'
+  - source: derived/library-gym.webp
+    sha256: 962606027d1e0aa2824a51257fefde74d6e796a34eca8695f20ba9111528aae4
+    kind: content
+    role: library-gym
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (library-gym)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Inside a 1960s school gym during its retrofit: old concrete columns and beams under a row of new thin vaults with skylights, timber props still under one side bay'
+  - source: derived/library-portrait.webp
+    sha256: 6dc17db68de7fdd7ff8356b591a935a070710ac30ef65950a67b78b7a38b70f3
+    kind: content
+    role: library-portrait
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (library-portrait)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Lucía Ortega at the studio table, looking down at a model of a round timber pavilion, in black and white'
   # The giant footer name's photo fill (background-clip: text): col-1 at 640 px, quality 60
   # (25 KB instead of 75 KB on every page); the css filter's replace points the CSS at it.
   - source: derived/giant-fill.webp

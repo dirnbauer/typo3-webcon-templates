@@ -13,6 +13,12 @@
         <target>Standard</target>
       </segment>
     </unit>
+    <unit id="variant.note">
+      <segment state="final">
+        <source>Note: one or two quiet lines</source>
+        <target>Hinweis: ein, zwei leise Zeilen</target>
+      </segment>
+    </unit>
     <unit id="page.skipToContent">
       <segment state="final">
         <source>Skip to content</source>

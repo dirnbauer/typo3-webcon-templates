@@ -2,7 +2,12 @@
 # article.row#commission). Template sites take no uploads (Forms/_shared/README.md), so upstream's
 # drop zone becomes a note in the same dashed box: sketches and photos travel by e-mail after the
 # first answer. The text area grows with its text (CSS field-sizing) and counts its characters
-# (theme module Ocra/form). Honeypot on, one Confirmation finisher, nothing mailed or stored.
+# (theme module Ocra/form). Honeypot on, the finishers below (store, mail, confirm).
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7926),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7926, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: ocraCommission
 label: 'Ocra: commission your own shape'
 type: Form
@@ -14,6 +19,23 @@ renderingOptions:
     enable: true
     formElementToUse: Honeypot
 finishers:
+  -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7926
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Ocra: commission idea from {name}'
+      recipients:
+        forms@example.com: 'Ocra (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Ocra website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Commission idea'
   -
     identifier: Confirmation
     options:
@@ -96,9 +118,8 @@ renderables:
                   minimum: 3
                   maximum: 160
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
-          ocraStyle: sr
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We keep what you send for 3 months, then delete it. <a href="t3://page?uid=101">Privacy policy</a>'

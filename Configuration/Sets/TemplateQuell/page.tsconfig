@@ -148,12 +148,8 @@ TCEFORM.tt_content {
   }
 }
 
-# The form element offers exactly Quell's definitions: undo the global form guard
-# (Configuration/page.tsconfig) for them and keep nothing else (other extensions' demo forms).
-TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
-  settings\.persistenceIdentifier.removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/Quell/project.form.yaml)
-  settings\.persistenceIdentifier.keepItems = EXT:webcon_templates/Resources/Private/Forms/Quell/project.form.yaml
-}
+# The Form element offers exactly this template's definitions (form_definition records in its
+# Form data folder): Classes/Form/EventListener/TemplateFormGuard.php, not TSconfig.
 
 # The enquiry section's "Form" field opens the record browser in the data folder, where the
 # site's Form element lives (Content Blocks cannot narrow the shared records field to tt_content

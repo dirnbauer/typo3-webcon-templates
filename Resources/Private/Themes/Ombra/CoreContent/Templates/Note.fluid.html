@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Core text, variant "Note" (layout 90, base set tt_content.text.templateName): one or two quiet
+    lines, here the thank-you to the template's author above the footer of the home page. Ombra:
+    a short band on the dark room above the footer's rule: Source Sans small print in the muted cream, the second line in the mono eyebrow caps.
+    The header is never printed (no heading: the page keeps its one h1), the text stays editable
+    in the Visual Editor; the second paragraph is the small print line (copyright, links).
+</f:comment>
+<f:if condition="{record.bodytext}"><ombra:layout.section class="note-band" tone="{record.frame_class}" id="c{record.uid}"><div class="container"><div class="note-copy">{record -> f:render.text(field: 'bodytext')}</div></div></ombra:layout.section></f:if>
+</html>

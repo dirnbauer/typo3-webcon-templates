@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Core text, variant "Note" (layout 90, base set tt_content.text.templateName): one or two quiet
+    lines, here the thank-you to the template's author above the footer of the home page. QuietPages:
+    a short paragraph in the shell after the subscribe box (colPos 1 on the home), the footer's 14 px small print in the slate grey, the second line in mono.
+    The header is never printed (no heading: the page keeps its one h1), the text stays editable
+    in the Visual Editor; the second paragraph is the small print line (copyright, links).
+</f:comment>
+<f:if condition="{record.bodytext}"><section class="qp-credit shell mt-16 sm:mt-20" id="c{record.uid}"><div class="max-w-2xl text-sm text-muted">{record -> f:render.text(field: 'bodytext')}</div></section></f:if>
+</html>

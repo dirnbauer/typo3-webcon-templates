@@ -24,6 +24,7 @@ final readonly class Mapping
      * @param array{curlyQuotes: bool, replace: list<array{from: string, to: string}>, regex: list<array{pattern: string, to: string}>, deny: list<string>} $text
      * @param array{header: ?string, footer: ?string, menu: ?string} $layout
      * @param array{mode: string, routes: list<string>, fontFaces: list<string>, replace: list<array{from: string, to: string}>, tailwindEntry: ?string, dropLayers: list<string>} $css
+     * @param list<ContentRef> $library the element library's demo records (site JSON `library`, Architecture.md section 7)
      */
     public function __construct(
         public string $template,
@@ -43,6 +44,7 @@ final readonly class Mapping
         public array $text,
         public array $layout,
         public array $css,
+        public array $library = [],
     ) {}
 
     public function section(string $key): SectionRule

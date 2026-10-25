@@ -134,6 +134,19 @@ lib.contentElement {
 }
 
 tt_content.text =< lib.contentElement
+# Core text, variant "Note" (layout 90): a small closing note in the theme's small print (the
+# thank-you line above the footer of every template home). Template "Note" from the theme's
+# CoreContent/Templates/, else the neutral Fallback/Content/Templates/Note; every other text
+# element keeps "Text".
+tt_content.text.templateName >
+tt_content.text.templateName.cObject = CASE
+tt_content.text.templateName.cObject {
+  key.field = layout
+  default = TEXT
+  default.value = Text
+  90 = TEXT
+  90.value = Note
+}
 tt_content.textmedia =< lib.contentElement
 tt_content.image =< lib.contentElement
 tt_content.header =< lib.contentElement
@@ -196,4 +209,68 @@ tt_content.webcon_templates_posts.dataProcessing.20 {
   titleField = nav_title // title
   dataProcessing.10 = record-transformation
   dataProcessing.10.table = pages
+}
+
+# ---------------------------------------------------------------------------
+# Element library preview (Architecture.md §7): the Visual Editor's "+" panel shows
+# each demo record of the site's "Element library" folder (elementLibrary.storagePid)
+# through this page type, built by Desiderio's PreviewUrlBuilder:
+#   <site base>/?type=<elementLibrary.previewTypeNum>&elPreview=<uid>&cHash=…
+# The cHash signs elPreview, and only a record in the library folder renders. One
+# shared template (Fallback/Preview/Templates/ElementPreview) takes the theme's assets
+# from the partial PreviewAssets: the neutral one derives them from the theme name
+# (theme.css, boot.js, theme-boot.js for themes with a colour switch); a theme overrides
+# it with Themes/<Theme>/Templates/Partials/PreviewAssets.fluid.html. Body tag and head
+# entries are the template's own; header, footer and navigation are left out. The
+# html class tpl-preview makes boot.js render the still state the Visual Editor shows
+# (html.tpl-edit: no scroll choreography, reveals shown).
+# ---------------------------------------------------------------------------
+elementLibraryPreview = PAGE
+elementLibraryPreview {
+  typeNum = {$elementLibrary.previewTypeNum}
+
+  config {
+    index_enable = 0
+    htmlTag.attributes.class = tpl-preview
+  }
+
+  meta.robots = noindex, nofollow
+  meta.robots.replace = 1
+
+  bodyTagCObject < page.bodyTagCObject
+
+  # page.headerData of the theme set, read from the final TypoScript (a copy here would only
+  # see the base set, whose TypoScript comes before the theme's).
+  headerData.10 = USER
+  headerData.10.userFunc = Webconsulting\WebconTemplates\Frontend\PreviewHeaderData->render
+
+  10 = FLUIDTEMPLATE
+  10 {
+    templateName = ElementPreview
+    templateRootPaths.0 = EXT:webcon_templates/Resources/Private/Fallback/Preview/Templates/
+    partialRootPaths.0 = EXT:webcon_templates/Resources/Private/Fallback/Preview/Partials/
+    partialRootPaths.10 = EXT:webcon_templates/Resources/Private/Themes/{$webconTemplates.theme.name}/Templates/Partials/
+
+    settings {
+      theme = {$webconTemplates.theme.name}
+      slug = {$webconTemplates.theme.slug}
+      jsModules = {$webconTemplates.jsModules}
+    }
+
+    dataProcessing.10 = site
+    dataProcessing.10.as = site
+
+    variables.content = CONTENT
+    variables.content {
+      table = tt_content
+      select {
+        pidInList = {$elementLibrary.storagePid}
+        uidInList.data = GP:elPreview
+        uidInList.intval = 1
+        max = 1
+      }
+      # Any change in the library folder (a seed run, an editor's edit) clears the previews.
+      stdWrap.addPageCacheTags = pageId_{$elementLibrary.storagePid}
+    }
+  }
 }

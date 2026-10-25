@@ -26,7 +26,7 @@
         <f:if condition="{data.lead}"><p class="contact-page__intro">{data -> f:render.text(field: 'lead')}</p></f:if>
         <f:if condition="{booking} && {data.webcon_facts}">
             <ol class="booking-steps">
-                <f:for each="{data.webcon_facts}" as="fact"><li><span class="booking-steps__title">{fact.label}</span><f:if condition="{fact.value}"><span class="booking-steps__text">{fact.value}</span></f:if></li></f:for>
+                <f:for each="{data.webcon_facts}" as="fact"><li><span class="booking-steps__title">{fact -> f:render.text(field: 'label')}</span><f:if condition="{fact.value}"><span class="booking-steps__text">{fact -> f:render.text(field: 'value')}</span></f:if></li></f:for>
             </ol>
         </f:if>
         <f:if condition="!{booking} && {data.webcon_facts}">
@@ -37,10 +37,10 @@
                     <li>
                         <span class="contact-list__icon"><yogafitness:atom.icon name="{icon}" /></span>
                         <div>
-                            <span class="contact-list__label">{fact.label}</span>
+                            <span class="contact-list__label">{fact -> f:render.text(field: 'label')}</span>
                             <f:if condition="{href}">
-                                <f:then><a class="contact-list__value" href="{href}">{fact.value}</a></f:then>
-                                <f:else><address class="contact-list__value">{fact.value -> f:format.nl2br()}</address></f:else>
+                                <f:then><a class="contact-list__value" href="{href}">{fact -> f:render.text(field: 'value')}</a></f:then>
+                                <f:else><address class="contact-list__value">{fact -> f:render.text(field: 'value')}</address></f:else>
                             </f:if>
                         </div>
                     </li>

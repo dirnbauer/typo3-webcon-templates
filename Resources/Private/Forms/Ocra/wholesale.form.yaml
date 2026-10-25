@@ -1,6 +1,11 @@
 # Ocra's wholesale form (upstream: the Formgong form in article.row#wholesale): choice cards with
 # upstream's line icons (theme RadioButton partial, ocraStyle opts), business name and e-mail.
-# Honeypot on, one Confirmation finisher, nothing mailed or stored.
+# Honeypot on, the finishers below (store, mail, confirm).
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7926),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7926, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: ocraWholesale
 label: 'Ocra: wholesale price list'
 type: Form
@@ -13,9 +18,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7926
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Ocra: price list request from {company}'
+      recipients:
+        forms@example.com: 'Ocra (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Ocra website'
+      replyToRecipients:
+        '{email}': '{company}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Wholesale request'
+  -
     identifier: Confirmation
     options:
-      message: 'On its way.|The price list is on its way to your inbox.|Send another request'
+      message: 'Noted.|A real studio would send the price list to your inbox now; Ocra is fictional, so none will come.|Send another request'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/Ocra/Form/Templates/Finishers/Confirmation/'
 renderables:
@@ -78,9 +100,8 @@ renderables:
               minimum: 3
               maximum: 160
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
-          ocraStyle: sr
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We keep what you send for 3 months, then delete it. <a href="t3://page?uid=101">Privacy policy</a>'

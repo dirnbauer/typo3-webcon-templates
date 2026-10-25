@@ -600,6 +600,14 @@ html:not(.pin) .tx-cta { display: flex; justify-content: center; padding: 0 var(
   .tm-grid { margin-top: clamp(20px, 5vw, 28px); }
 }
 .tm-grid:focus-visible { outline-offset: 6px; }
+/* Team with fewer than three people (a new dentist, a pair): upstream's row has three columns and
+   left the others empty. The cards keep their width and are centred under the centred headline:
+   one in the middle column, two in the middle of a four-track row. A full row is unchanged. */
+@media (min-width: 768px) {
+  .tm-grid > .tm-card:only-child { grid-column: 2; }
+  .tm-grid:has(> .tm-card:first-child:nth-last-child(2)) { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 2fr)) minmax(0, 1fr); }
+  .tm-grid > .tm-card:first-child:nth-last-child(2) { grid-column: 2; }
+}
 
 /* Reviews: upstream stacks the slides and shows one with JS. Here they are a CSS scroll-snap
    track (modules "slider" + Odera/dots); without JS every quote stands in the box. */
@@ -966,3 +974,48 @@ html.tpl-js .lines:not([data-tpl-reveal-state="out"]) .ln { padding-bottom: .26e
 @keyframes odera-rise { from { transform: translate3d(0, 18%, 0); } to { transform: none; } }
 @keyframes odera-from-left { from { transform: translate3d(-7vw, 0, 0); } to { transform: none; } }
 @keyframes odera-from-right { from { transform: translate3d(7vw, 0, 0); } to { transform: none; } }
+
+/* ---------------------------------------------------------------- Visual Editor
+   The editor never starts the pinned scenes, so every field they show stands still and stays
+   reachable. Scoped with :has(ve-editable-text), so only the editing view changes (not the
+   still state of reduced motion or the element library's previews): the hero heading keeps to
+   the ivory half (its white twin on the photo is not rendered while editing), the run and the
+   tags sit in the hero's top left, the frame label takes clicks, and the treatment index is a
+   still row above the photo track. Eyebrows sit above the display headings, whose glyph boxes
+   reach up into them. */
+p.dot:has(ve-editable-text) { position: relative; z-index: 4; }
+.hero-frame .lbl:has(ve-editable-text) { pointer-events: auto; }
+@media (min-width: 1024px) {
+  .hero-h.ink:has(ve-editable-text) { right: calc(100% - var(--seam)); clip-path: none; padding: 0 var(--pad); font-size: clamp(48px, 5.6vw, 96px); }
+}
+.hero-run:has(ve-editable-text), .hero-tags:has(ve-editable-text) { display: flex; flex-wrap: wrap; gap: 6px 18px; position: absolute; z-index: 4; left: var(--pad); right: calc(100% - var(--seam) + var(--pad)); color: var(--muted); }
+.hero-run:has(ve-editable-text) { top: calc(var(--hh) + 24px); font: 400 22px/1.2 var(--serif); }
+.hero-tags:has(ve-editable-text) { top: calc(var(--hh) + 64px); }
+@media (max-width: 1023px) {
+  .hero-run:has(ve-editable-text), .hero-tags:has(ve-editable-text) { position: relative; inset: auto; order: 0; padding: 0 var(--pad); margin-top: 12px; }
+}
+.tx-index:has(ve-editable-text) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; padding: 0 var(--pad) 40px; }
+.tx-index:has(ve-editable-text) .lbl { color: var(--muted); }
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) .hdr { padding-right: 72px; }
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* Odera's small print on the tone of the section before it (the home: charcoal after the booking
+   section, so the same-tone seam and its dot mark the step), the second line in the lbl caps. One
+   gap, not two section paddings. */
+.nt { padding: 0 var(--pad) clamp(32px, 3.4vw, 48px); }
+section.dark + section.nt.dark, section:not(.dark, .blue, .sand, .hero) + section.nt:not(.dark, .blue, .sand) { padding-top: clamp(32px, 3.4vw, 48px); }
+.nt-in { display: grid; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.nt.dark .nt-in { color: var(--muted-dk); }
+.nt-in p { margin: 0; max-width: 80ch; }
+.nt-in p + p { font-size: 12px; line-height: 1.4; letter-spacing: .16em; text-transform: uppercase; }
+.nt-in a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.nt-in a:hover { color: var(--blue); }
+.nt.dark .nt-in a:hover { color: var(--blue-lt); }

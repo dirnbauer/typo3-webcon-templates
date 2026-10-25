@@ -9,8 +9,8 @@
     </unit>
     <unit id="description">
       <segment state="final">
-        <source>Renders label and value pairs as a band, a specification table, a sidebar rail or large figures. Use it for: project specifications, key figures, opening hours, a by-the-numbers box.</source>
-        <target>Rendert Paare aus Bezeichnung und Wert als Band, Datentabelle, Seitenleiste oder große Zahlen. Einsetzen für: Projektdaten, Kennzahlen, Öffnungszeiten, einen Kasten mit Zahlen.</target>
+        <source>Renders a set of facts, each a label with its value and an optional detail line and link, as a band, a specification table, a sidebar rail or large figures, with an optional lead, image and note. Use it for: project specifications, key figures, opening hours, a by-the-numbers box. Prefer &apos;Pricing&apos; when the values are prices for plans that visitors choose between.</source>
+        <target>Rendert eine Reihe von Fakten, jeweils Bezeichnung und Wert mit optionaler Detailzeile und Link, als Band, Datentabelle, Seitenleiste oder große Zahlen, dazu optional Vorspann, Bild und Hinweis. Einsetzen für: Projektdaten, Kennzahlen, Öffnungszeiten, einen Kasten mit Zahlen. Für Preise von Tarifen, zwischen denen Besucher:innen wählen, besser &apos;Preise&apos; verwenden.</target>
       </segment>
     </unit>
     <unit id="palettes.facts_heading.label">

@@ -3,8 +3,13 @@
 # and fields. The pattern every template form keeps:
 #   - prototype "standard" (theme markup comes from the site's form.templates.* settings)
 #   - the core honeypot, enabled explicitly
-#   - one Confirmation finisher: nothing is mailed, stored or uploaded
-#   - a visible note that the demo form sends nothing
+#   - three finishers: StoreSubmission (storagePid = the template's "Form data" folder,
+#     ReservedBlocks::formDataUid(); 7920 is Odera's), EmailToReceiver (example.com
+#     placeholders only; the site settings webconTemplates.forms.* set a real inbox),
+#     Confirmation (honest: fictional business, stored for 3 months, nobody answers)
+#   - no uploads
+#   - a privacy note: what is stored, for 3 months, with the privacy link
+# The seeder writes the copy in Forms/<Theme>/ as a form_definition record into that folder.
 identifier: webconTemplatesExampleContact
 label: 'Example contact form'
 type: Form
@@ -16,9 +21,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7920
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Website message from {name}'
+      recipients:
+        forms@example.com: 'Example studio (demo)'
+      senderAddress: no-reply@example.com
+      senderName: 'Example website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Website message'
+  -
     identifier: Confirmation
     options:
-      message: 'Thank you. This is a demo site, so your message was not sent or stored anywhere.'
+      message: 'Thank you, {name}. This is a demo site: your message is stored for 3 months, but nobody will answer it.'
 renderables:
   -
     identifier: page-1
@@ -82,8 +104,8 @@ renderables:
               minimum: 10
               maximum: 4000
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We keep your message and contact details for 3 months, then delete them. <a href="t3://page?uid=101">Privacy policy</a>'

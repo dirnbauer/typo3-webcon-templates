@@ -13,8 +13,66 @@
 # Resources/Private/Forms/_shared/ is documentation (pattern, example definition,
 # reference partial) and deliberately NOT registered: allowedExtensionPaths is
 # install-wide, so a registered folder is offered in the form element of every site
-# (camino included). Theme definitions are hidden on non-template sites by the global
-# guard in Configuration/page.tsconfig (Architecture.md §3, form guard decision).
+# (camino included).
+#
+# Since 2026-10-25 the template definitions are form_definition records (TYPO3 14.2
+# database storage) in each template's "Form data" folder, seeded from
+# Resources/Private/Forms/<Theme>/*.form.yaml; no folder is registered for them any
+# more, so the Forms module lists each form once. Classes/Form/EventListener/
+# TemplateFormGuard.php keeps every site's Form element to its own definitions
+# (Architecture.md §3, forms storage decision).
+#
+# Below: the StoreSubmission finisher (one webcon_templates_submission record per
+# submission, in the folder its storagePid option names) and its form editor
+# configuration, so editors can add, see and configure it in the Forms module.
 name: webconsulting/webcon-templates-forms
 label: 'Webcon Templates: shared form configuration'
 priority: 200
+
+prototypes:
+  standard:
+    formEditor:
+      translationFiles:
+        1792100: 'EXT:webcon_templates/Resources/Private/Language/forms.xlf'
+    finishersDefinition:
+      StoreSubmission:
+        implementationClassName: Webconsulting\WebconTemplates\Form\Finisher\StoreSubmissionFinisher
+        formEditor:
+          iconIdentifier: form-finisher
+          label: finisher.StoreSubmission.label
+          predefinedDefaults:
+            options:
+              storagePid: ''
+    formElementsDefinition:
+      Form:
+        formEditor:
+          editors:
+            900:
+              selectOptions:
+                1792100:
+                  value: StoreSubmission
+                  label: finisher.StoreSubmission.label
+          propertyCollections:
+            finishers:
+              1792100:
+                identifier: StoreSubmission
+                editors:
+                  100:
+                    identifier: header
+                    templateName: Inspector-CollectionElementHeaderEditor
+                    label: finisher.StoreSubmission.label
+                  200:
+                    identifier: storagePid
+                    templateName: Inspector-Typo3WinBrowserEditor
+                    label: finisher.StoreSubmission.storagePid.label
+                    buttonLabel: finisher.StoreSubmission.storagePid.buttonLabel
+                    description: finisher.StoreSubmission.storagePid.description
+                    browsableType: pages
+                    iconIdentifier: apps-pagetree-folder-default
+                    propertyPath: options.storagePid
+                    propertyValidatorsMode: OR
+                    propertyValidators:
+                      10: Integer
+                  9999:
+                    identifier: removeButton
+                    templateName: Inspector-RemoveElementEditor

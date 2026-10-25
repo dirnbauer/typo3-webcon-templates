@@ -1,0 +1,32 @@
+{
+    "eyebrow": "Services",
+    "header": "What we offer",
+    "lead": "Three services with fixed starting prices. The final price is confirmed in writing before we begin.",
+    "note": "All prices include VAT.",
+    "cta_label": "Ask for a quote",
+    "webcon_items": [
+        {
+            "kicker": "01",
+            "title": "First consultation",
+            "accent": "free of charge",
+            "text": "We look at what you need and tell you honestly whether we are the right fit.",
+            "value": "30",
+            "unit": "min"
+        },
+        {
+            "kicker": "02",
+            "title": "Standard appointment",
+            "text": "The right length for most single tasks, with a short written summary afterwards.",
+            "price": "€90",
+            "period": "60 min"
+        },
+        {
+            "kicker": "03",
+            "title": "Extended appointment",
+            "text": "For larger tasks that are best done in one longer session.",
+            "price": "€160",
+            "period": "120 min",
+            "badge": "Most booked"
+        }
+    ]
+}

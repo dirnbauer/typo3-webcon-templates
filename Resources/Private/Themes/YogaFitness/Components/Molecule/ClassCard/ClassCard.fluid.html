@@ -23,7 +23,7 @@
             <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
             <f:if condition="{item.facts}">
                 <div class="class-card__meta">
-                    <f:for each="{item.facts}" as="fact" iteration="f"><span><yogafitness:atom.icon name="{f:if(condition: f.isFirst, then: 'clock', else: 'level')}" size="14" /><span class="sr-only">{fact.label}:</span>{fact.value}</span></f:for>
+                    <f:for each="{item.facts}" as="fact" iteration="f"><span><yogafitness:atom.icon name="{f:if(condition: f.isFirst, then: 'clock', else: 'level')}" size="14" /><span class="sr-only">{fact.label}:</span>{fact -> f:render.text(field: 'value')}</span></f:for>
                 </div>
             </f:if>
         </div>

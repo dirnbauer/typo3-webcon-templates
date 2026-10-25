@@ -3,7 +3,7 @@
 name: webcon-templates/marquee
 typeName: webcon_templates_marquee
 title: 'Marquee'
-description: 'Renders one line of short items that moves slowly across the page, and wraps into a static row when visitors prefer reduced motion. Use it for: an ingredient ticker, a run of short facts, keywords between two sections.'
+description: 'Renders one line of short items, each a word or phrase with an optional accent, image and link, that moves slowly across the page and stands still when visitors prefer reduced motion; the headline names the band for screen readers. Use it for: an ingredient ticker, a run of short facts or promises, keywords between two sections. Prefer ''Logos'' for a strip of client or partner logos.'
 group: webcon_templates
 prefixFields: false
 fields:

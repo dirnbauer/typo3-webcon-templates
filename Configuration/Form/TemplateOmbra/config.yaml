@@ -1,11 +1,10 @@
 # EXT:form set for the Ombra template (owned by the Ombra theme).
-# Registers Resources/Private/Forms/Ombra/ for its *.form.yaml definitions.
+# Registers no folder: the template's definitions are form_definition records in its
+# "Form data" folder, seeded from Resources/Private/Forms/Ombra/*.form.yaml
+# (Architecture.md §3, forms storage); a registered folder would list every form twice
+# in the Forms module.
 # Add theme-specific form configuration below if a definition needs it;
 # keep markup in the theme set's form.templates.* site settings instead.
 name: webconsulting/webcon-templates-forms-ombra
 label: 'Webcon Templates: Ombra forms'
 priority: 210
-
-persistenceManager:
-  allowedExtensionPaths:
-    7010: 'EXT:webcon_templates/Resources/Private/Forms/Ombra/'

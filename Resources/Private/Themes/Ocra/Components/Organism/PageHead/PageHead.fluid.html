@@ -17,6 +17,8 @@
 <f:variable name="leadContent"><f:slot name="lead" /></f:variable>
 <f:variable name="actionsContent"><f:slot name="actions" /></f:variable>
 <f:variable name="factsContent"><f:slot name="facts" /></f:variable>
+<f:comment>Slot "caption": the caption as inline-editable text in the Visual Editor (else the caption argument).</f:comment>
+<f:variable name="captionContent"><f:slot name="caption" /></f:variable>
 <f:variable name="hasFacts" value="{factsContent -> f:format.trim()}" />
 <ocra:layout.section class="pg{f:if(condition: '{hasFacts} || {image}', else: ' pg--plain')}" id="{sectionId}" labelledby="{f:if(condition: '{level} == 100', then: '', else: id)}">
     <header class="section-head pg-head">
@@ -28,7 +30,7 @@
     <f:if condition="{hasFacts} || {image}">
         <div class="pg-body">
             <f:if condition="{hasFacts}">{factsContent -> f:format.raw()}</f:if>
-            <f:if condition="{image}"><figure class="stage pg-stage"><ocra:atom.picture image="{image}" maxWidth="2400" sizes="(min-width: 1440px) 1400px, 96vw" priority="{true}" /><f:if condition="{caption}"><figcaption>{caption}</figcaption></f:if></figure></f:if>
+            <f:if condition="{image}"><figure class="stage pg-stage"><ocra:atom.picture image="{image}" maxWidth="2400" sizes="(min-width: 1440px) 1400px, 96vw" priority="{true}" /><f:if condition="{captionContent -> f:format.trim()}"><f:then><figcaption>{captionContent -> f:format.raw()}</figcaption></f:then><f:else if="{caption}"><figcaption>{caption}</figcaption></f:else></f:if></figure></f:if>
         </div>
     </f:if>
 </ocra:layout.section>

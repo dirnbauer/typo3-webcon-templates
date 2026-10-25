@@ -1,46 +1,45 @@
 # Template forms (EXT:form, TYPO3 14.3)
 
-Every form on a template site is an EXT:form YAML definition shipped with the
-extension. Nothing is mailed, stored or uploaded: the sites are demos of
-fictional businesses, so every form ends in a Confirmation finisher.
+Every form on a template site is a real EXT:form form: it **stores** each
+submission as a `webcon_templates_submission` record in the template's "Form
+data" sysfolder (7920–7929), **mails** it (placeholder addresses the site
+settings replace) and shows a theme confirmation. Stored submissions are deleted
+after 3 months (scheduler task "Delete old form submissions",
+`webcon-templates:forms:cleanup`), and every form says so in a privacy note.
+Decision record: `Documentation/Developer/Architecture.md` §3, forms storage.
+
+The definitions are **database records** (TYPO3 14.2 `form_definition`,
+DatabaseStorageAdapter) in the same Form data folder, so editors change them in
+the Forms module. The YAML files here are their **seed source**:
+`webcon-templates:site:seed` writes them through core's form persistence and
+skips a record an editor saved in the Forms module (unless `--force`).
 
 ## Where things go
 
 | What | Where | Owner |
 |---|---|---|
-| Definitions | `Resources/Private/Forms/<Theme>/<name>.form.yaml` | theme |
-| Folder registration | `Configuration/Form/Template<Theme>/config.yaml` (already there for all ten themes) | theme |
-| Shared config | `Configuration/Form/WebconTemplates/config.yaml` | runtime slice |
+| Seed source of the definitions | `Resources/Private/Forms/<Theme>/<name>.form.yaml` | theme |
+| Definitions (live) | `form_definition` records in the template's Form data folder, `ReservedBlocks::formDataUid()` | seeder |
+| Form element → definition | site JSON `flexform.sDEF.settings.persistenceIdentifier: '{{form:<name>}}'` (the record uid) | theme |
+| Form set | `Configuration/Form/Template<Theme>/config.yaml` (registers no folder; room for theme-only form config) | theme |
+| Shared config | `Configuration/Form/WebconTemplates/config.yaml` (StoreSubmission finisher + form editor config) | runtime slice |
 | Renderer object | `Configuration/Form/WebconTemplates/renderer.typoscript` → `lib.webconTemplatesForm` | runtime slice |
 | Theme markup | `Resources/Private/Themes/<Theme>/Form/{Templates,Partials,Layouts}/` | theme |
 | Markup switch | theme set `settings.yaml`, `form.templates.*` (below) | theme |
+| E-mail | placeholders in the definition; site settings `webconTemplates.forms.*` | integrator |
 | This pattern | `Resources/Private/Forms/_shared/` (example + reference partial; **not registered**) | runtime slice |
-| Form guard | `Configuration/page.tsconfig` hides every definition; the theme set's `page.tsconfig` offers its own again | integrator + theme |
+| Form guard | `Classes/Form/EventListener/TemplateFormGuard.php` | runtime slice |
 
-EXT:form (14.2, #109412) auto-discovers every `Configuration/Form/<Dir>/config.yaml`
-of an active extension, so each theme has its own file and parallel work never
-edits a shared one. A definition loads only when **its own folder** is listed in
-`persistenceManager.allowedExtensionPaths`; sub folders are not covered. That is
-why each theme registers `Forms/<Theme>/` itself, under its root page uid as key
-(7000, 7010, … 7090), so keys never collide. This folder (`_shared/`) is documentation
-and stays unregistered: copy the example into `Forms/<Theme>/` instead.
-
-`allowedExtensionPaths` is install-wide, so a registered definition would be offered in the
-Form element of **every** site (camino included), and a demo form drops real enquiries. Every
-new definition therefore gets a line in the global guard and is offered again by its theme
-set (`check-consistency.php` enforces both):
-
-```
-# Configuration/page.tsconfig (integrator)
-TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
-  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml)
-}
-# Configuration/Sets/TemplateOdera/page.tsconfig (theme)
-TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
-  settings\.persistenceIdentifier.removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml)
-  settings\.persistenceIdentifier.keepItems = EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml
-}
-```
+No folder of this extension is listed in `persistenceManager.allowedExtensionPaths`
+any more: a registered YAML file and its seeded record would both appear in the
+Forms module (same identifier, "duplicate"). `allowedExtensionPaths` is install-wide
+anyway, and so is the database storage: the Form element of every site would offer
+every definition. `TemplateFormGuard` filters the Form element's select instead: a
+template site offers the definitions in its own Form data folder (plus the one an
+element already uses), every other site everything except template definitions.
+TSconfig cannot do it (the values are record uids, different per installation), and
+a `keepItems` with file paths would hide the records (`check-consistency.php` fails
+on any `settings\.persistenceIdentifier.keepItems/removeItems` in the extension).
 
 ## Rendering a form in a skin
 
@@ -55,6 +54,10 @@ page cache. Use the form plugin through the shared object instead:
     data="{uid: data.uid, pid: data.pid, pi_flexform: {settings: {persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Odera/contact.form.yaml'}}}"/>
 ```
 
+- In practice every skin hands over the Form element's raw row (`data="{form}"
+  table="tt_content"`) and never names a definition; with database storage the
+  element's `settings.persistenceIdentifier` is the record uid (`{{form:<name>}}` in the
+  site JSON).
 - `lib.webconTemplatesForm` is `EXTBASEPLUGIN` Form/Formframework (the form CE's
   plugin). The first step renders with the cached page; the submit targets the
   non-cacheable `perform` action, which Extbase converts to a `USER_INT`, so
@@ -142,11 +145,22 @@ Start from [`example-contact.form.yaml`](example-contact.form.yaml):
   turns it off by accident). The honeypot field name is random per form step
   and stored in the HMAC-signed `__state`, so it works on cached pages; all
   visitors of a cached page share the name, which core accepts (Important-101562).
-- Exactly one finisher, `Confirmation`, with a `message` (plain text, sanitised
-  on output) or `contentElementUid` for a richer thank-you element. No
-  `EmailToReceiver`, `EmailToSender`, `SaveToDatabase`, `Redirect`, no
-  `FileUpload`/`ImageUpload` elements.
-- A `StaticText` note that the demo form sends nothing.
+- Three finishers, in this order:
+  1. `StoreSubmission` with `options.storagePid: <the template's Form data folder>`
+     (`ReservedBlocks::formDataUid()`; the seeder refuses any other value);
+  2. `EmailToReceiver` with `recipients: {forms@example.com: '<Brand> (demo …)'}`,
+     `senderAddress: no-reply@example.com`, `replyToRecipients: {'{email}': '{name}'}`,
+     `addHtmlPart: true`, `attachUploads: false`: only example.com placeholders in the
+     repository; the site settings `webconTemplates.forms.receiverAddress/-Name` and
+     `senderAddress/-Name` replace them (`ConfigureTemplateFormEmail`);
+  3. `Confirmation` with a `message` (plain text, sanitised on output) in the template's
+     voice that stays honest: the business is fictional, the submission is stored for
+     3 months, nobody answers.
+  No `SaveToDatabase`, `Redirect`, `EmailToSender`; no `FileUpload`/`ImageUpload` elements.
+- A `StaticText` privacy note (`privacy-note`): what is stored, "for 3 months, then
+  deleted", and `<a href="t3://page?uid=101">Privacy policy</a>` (the lab operator's
+  page). Inline HTML: the theme `StaticText` partials sanitise it, resolve `t3://` links
+  and drop block tags.
 - `NotEmpty` + `fluidAdditionalAttributes.required: required` on required
   fields; `autocomplete` tokens on personal fields; `maxlength` that matches the
   `StringLength` validator.

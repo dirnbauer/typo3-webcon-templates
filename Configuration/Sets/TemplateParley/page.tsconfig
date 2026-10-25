@@ -158,12 +158,8 @@ TCEFORM.tt_content {
   }
 }
 
-# The form element offers exactly Parley's definitions: undo the global form guard
-# (Configuration/page.tsconfig) for them and keep nothing else (other extensions' demo forms).
-TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
-  settings\.persistenceIdentifier.removeItems := removeFromList(EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml, EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml)
-  settings\.persistenceIdentifier.keepItems = EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml, EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml
-}
+# The Form element offers exactly this template's definitions (form_definition records in its
+# Form data folder): Classes/Form/EventListener/TemplateFormGuard.php, not TSconfig.
 
 # The contact section's and the sign-up's "Form" field open the record browser in the data folder,
 # where the site's Form elements live (Content Blocks cannot narrow the shared records field to

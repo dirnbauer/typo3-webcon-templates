@@ -8,12 +8,15 @@
   "pages": [
     {
       "key": "home",
-      "title": "Cover",
+      "title": "Template: Halftone (magazine)",
       "slug": "/",
       "backendLayout": "WebconHalftoneCover",
       "backendLayoutNextLevel": "WebconHalftoneDesk",
       "navTitle": "Cover",
       "description": "A newsmagazine where the picture leads: cover plates, section desks, and reporting with room to breathe.",
+      "fields": {
+        "seo_title": "Cover"
+      },
       "content": [
         {
           "key": "cover",
@@ -85,6 +88,17 @@
           },
           "layout": 180,
           "header_layout": 2
+        },
+        {
+          "key": "thanks",
+          "ctype": "text",
+          "colPos": 0,
+          "fields": {
+            "header": "Thank you",
+            "bodytext": "<p>Thank you, ondelva. This site is Halftone by ondelva, shared under the <a href=\"https://github.com/ondelva/astro-theme-halftone/blob/v1.1.2/LICENSE\">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href=\"https://github.com/ondelva/astro-theme-halftone\">Original on GitHub</a></p><p>© 2026 ondelva · MIT · <a href=\"{{page:credits-link}}\">Image credits and licences</a></p>"
+          },
+          "layout": 90,
+          "header_layout": 100
         }
       ],
       "children": [
@@ -2115,6 +2129,124 @@
           }
         }
       ]
+    }
+  ],
+  "library": [
+    {
+      "key": "hero",
+      "ctype": "webcon_templates_hero",
+      "fields": {
+        "eyebrow": "Special issue",
+        "header": "One night on Ennerholm",
+        "lead": "The 23:40 ferry is the last way onto the island, and on a surge night the last way off. Four reports from one November night: the crossing, the watch on the sea dike, the line that keeps the harbour lit and the people who stayed up for all three.",
+        "note": "4 stories · 3 desks · November 14, 2026",
+        "cta_label": "More from Transit",
+        "cta_link": "{{page:transit}}",
+        "secondary_label": "More from Power",
+        "secondary_link": "{{page:power}}"
+      },
+      "layout": 14,
+      "frame_class": "default",
+      "header_layout": 1
+    },
+    {
+      "key": "posts",
+      "ctype": "webcon_templates_posts",
+      "fields": {
+        "header": "Island crossings",
+        "pages": "{{pageuid:the-catamaran-at-panormitis}}"
+      },
+      "layout": 13,
+      "frame_class": "default",
+      "header_layout": 2
+    },
+    {
+      "key": "facts",
+      "ctype": "webcon_templates_facts",
+      "fields": {
+        "header": "The island line",
+        "lead": "One line feeds Ennerholm: from the substation behind the marsh dike, across the sound to the harbour lights."
+      },
+      "layout": 12,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "value": "60 kV",
+              "label": "on the only line to the island",
+              "detail": "Grid operator’s route file, 2026"
+            }
+          },
+          {
+            "fields": {
+              "value": "23 km",
+              "label": "from the substation to the harbour, nine of them as cable under the sound",
+              "detail": "Route file"
+            }
+          },
+          {
+            "fields": {
+              "value": "71",
+              "label": "pylons on the marsh, the last one on the dike crest",
+              "detail": "Survey, March 2026"
+            }
+          },
+          {
+            "fields": {
+              "value": "6 h 40 min",
+              "label": "without power on the surge night of January 2025, when salt water reached the cable house",
+              "detail": "Island council outage log"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "team",
+      "ctype": "webcon_templates_team",
+      "fields": {
+        "header": "Wiebke Ottsen"
+      },
+      "layout": 14,
+      "frame_class": "default",
+      "header_layout": 100,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "title": "Wiebke Ottsen",
+              "accent": "Stringer, Ennerholm",
+              "text": "Wiebke Ottsen has lived on Ennerholm for nine winters and files for Halftone when the boats or the weather make news. For this issue she rode the 23:40 eleven times and stood two surge watches on the dike."
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-library-byline-d70c1f27.webp",
+                  "alt": ""
+                }
+              ]
+            },
+            "collections": {
+              "links": [
+                {
+                  "fields": {
+                    "label": "Email",
+                    "link": "mailto:stringers@example.com"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "More from Transit",
+                    "link": "{{page:transit}}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   ]
 }

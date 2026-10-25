@@ -4,7 +4,7 @@
     in tabular black (value), what it counts (label) and, on the line below, its source (detail) —
     a description list, not a boxed sidebar, because under the body on narrow screens it prints as a list.
 </f:comment>
-<section id="c{data.uid}"{f:if(condition: '{data.header} && {data.header_layout} != 100', then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+<section id="c{data.uid}" class="ht-figures"{f:if(condition: '{data.header} && {data.header_layout} != 100', then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
     <f:if condition="{data.header} && {data.header_layout} != 100">
         <halftone:atom.heading level="{f:if(condition: '{data.header_layout} > 1', then: data.header_layout, else: 2)}" id="c{data.uid}-h" class="border-b-2 border-current pb-2 font-mono text-xs font-semibold uppercase">{data -> f:render.text(field: 'header')}</halftone:atom.heading>
     </f:if>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="webcon_templates_library_short" original="EXT:webcon_templates/Resources/Private/Language/library_short.xlf">
+    <unit id="webcon_templates_hero">
+      <segment state="final">
+        <source>A **page-opening headline** with lead, up to two buttons and one image or a small image set. Ideal for the *first screen* of a home page, a **page title band** or the head of a product page.</source>
+        <target>Ein **Seiteneinstieg mit großer Überschrift**, Vorspann, bis zu zwei Buttons und einem Bild oder einer kleinen Bildserie. Ideal für den *ersten Bildschirm* der Startseite, einen **Seitentitel** oder den Kopf einer Produktseite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee">
+      <segment state="final">
+        <source>A **slowly scrolling line** of short words or phrases that stands still for visitors who prefer *reduced motion*. Ideal as a ticker of highlights, ingredients or keywords **between two sections**.</source>
+        <target>Eine **langsam laufende Zeile** aus kurzen Wörtern oder Wendungen, die stillsteht, wenn Besucher *reduzierte Bewegung* bevorzugen. Ideal als Laufband für Highlights, Zutaten oder Stichworte **zwischen zwei Abschnitten**.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement">
+      <segment state="final">
+        <source>A **short editorial statement** with eyebrow, large headline and lead, optionally framed by images, notes and figures. Ideal for an *approach or philosophy* section or one bold sentence between sections.</source>
+        <target>Ein **kurzes redaktionelles Statement** mit Dachzeile, großer Überschrift und Vorspann, wahlweise umrahmt von Bildern, Notizen und Kennzahlen. Ideal für einen Abschnitt zu *Haltung oder Arbeitsweise* oder einen starken Satz zwischen zwei Abschnitten.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split">
+      <segment state="final">
+        <source>A **two-column section** that sets text beside an image, left or right, with an optional quote and a column of points or facts. Ideal for an *about* section, a founder portrait or a **before-and-after** comparison.</source>
+        <target>Ein **zweispaltiger Abschnitt**, der Text links oder rechts neben ein Bild stellt, mit optionalem Zitat und einer Spalte mit Punkten oder Fakten. Ideal für einen *Über-uns-Abschnitt*, ein Gründerporträt oder einen **Vorher-nachher-Vergleich**.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist">
+      <segment state="final">
+        <source>A **vertical list of entries**, each with title, text and an optional price, value or image. Ideal for a *menu*, treatments and services, a **timeline** or numbered principles.</source>
+        <target>Eine **vertikale Liste von Einträgen**, jeweils mit Titel, Text und optional Preis, Wert oder Bild. Ideal für eine *Speisekarte*, Behandlungen und Leistungen, einen **Zeitstrahl** oder nummerierte Grundsätze.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards">
+      <segment state="final">
+        <source>A **grid of cards**, each with title, text and an optional image, price, badge and link. Ideal for *features*, process steps, products with prices or an overview of classes and events.</source>
+        <target>Ein **Raster aus Karten**, jede mit Titel, Text und optional Bild, Preis, Badge und Link. Ideal für *Merkmale*, Ablaufschritte, Produkte mit Preisen oder eine Übersicht über Kurse und Termine.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner">
+      <segment state="final">
+        <source>A **single large image** with headline, short text and caption, optionally followed by a few notes. Ideal as a *full-width photo* between sections or a wide image with its credit.</source>
+        <target>Ein **großes Einzelbild** mit Überschrift, kurzem Text und Bildunterschrift, auf Wunsch gefolgt von einigen Notizen. Ideal als *bildschirmbreites Foto* zwischen Abschnitten oder als breites Bild mit Bildnachweis.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team">
+      <segment state="final">
+        <source>A section presenting the **people behind the site**, each with portrait, name, role and a short bio plus optional profile links. Ideal for a *team page*, a masthead or a list of contributors.</source>
+        <target>Ein Abschnitt, der die **Menschen hinter der Website** vorstellt, jeweils mit Porträt, Name, Rolle und kurzer Vita sowie optionalen Profil-Links. Ideal für eine *Teamseite*, die Redaktion oder eine Liste der Mitwirkenden.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials">
+      <segment state="final">
+        <source>A collection of **client quotes** with name, role, optional portrait and rating, shown as a band, slider, marquee or single *pull quote*. Ideal for **reviews**, kind words and press quotes.</source>
+        <target>Eine Sammlung von **Kundenstimmen** mit Name, Rolle, optionalem Porträt und Bewertung, als Band, Slider, Laufband oder einzelnes *großes Zitat*. Ideal für **Bewertungen**, freundliche Worte und Pressezitate.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq">
+      <segment state="final">
+        <source>A list of **expandable questions** that open to show their answers and stay readable without JavaScript. Ideal for *frequently asked questions*, booking conditions or practical information for visitors.</source>
+        <target>Eine Liste **aufklappbarer Fragen**, die ihre Antworten zeigen und auch ohne JavaScript lesbar bleiben. Ideal für *häufig gestellte Fragen*, Buchungsbedingungen oder praktische Hinweise für Besucher.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing">
+      <segment state="final">
+        <source>A **price overview** as simple fee notes or plan cards, each with price, period, badge and feature list, plus an optional *monthly or annual switch*. Ideal for fees, **memberships** and subscriptions.</source>
+        <target>Eine **Preisübersicht** als schlichte Preisnotizen oder Tarifkarten, jeweils mit Preis, Zeitraum, Badge und Leistungsliste, optional mit *Umschalter für monatlich oder jährlich*. Ideal für Honorare, **Mitgliedschaften** und Abos.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts">
+      <segment state="final">
+        <source>A set of **label and value pairs** shown as a band, a specification table, a sidebar rail or large figures. Ideal for *key figures*, project specifications or opening hours at a glance.</source>
+        <target>Eine Reihe von **Angaben aus Bezeichnung und Wert**, dargestellt als Band, Datentabelle, Seitenleiste oder große Zahlen. Ideal für *Kennzahlen*, Projektdaten oder Öffnungszeiten auf einen Blick.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos">
+      <segment state="final">
+        <source>A **row of logos or wordmarks**, each with its name and an optional link. Ideal for a *client or partner strip*, an integrations grid or the press titles that have covered you.</source>
+        <target>Eine **Reihe von Logos oder Wortmarken**, jeweils mit Namen und optionalem Link. Ideal für eine *Kunden- oder Partnerleiste*, ein Raster von Integrationen oder die Medien, die über Sie berichtet haben.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact">
+      <segment state="final">
+        <source>A **contact or booking section** with text, address, details such as hours and phone numbers, an image and one **embedded form**. Ideal for *reservations*, appointments, project enquiries or visiting information.</source>
+        <target>Ein **Kontakt- oder Buchungsbereich** mit Text, Adresse, Angaben wie Öffnungszeiten und Telefonnummern, einem Bild und einem **eingebundenen Formular**. Ideal für *Reservierungen*, Terminbuchungen, Projektanfragen oder Informationen zum Besuch.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta">
+      <segment state="final">
+        <source>A **call-to-action band** with headline, short text and one or two buttons, optionally over an image or with an embedded *newsletter form*. Ideal for the **closing section** of a page or a waitlist.</source>
+        <target>Ein **Handlungsaufruf als Band** mit Überschrift, kurzem Text und ein oder zwei Buttons, optional über einem Bild oder mit eingebundenem *Newsletter-Formular*. Ideal für den **Abschluss einer Seite** oder eine Warteliste.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts">
+      <segment state="final">
+        <source>A list of **page teasers**, chosen by hand or drawn from the subpages of one page, with title, abstract, image, author and categories. Ideal for the *latest articles*, related reading or a magazine cover.</source>
+        <target>Eine Liste von **Seiten-Teasern**, von Hand gewählt oder aus den Unterseiten einer Seite, mit Titel, Kurztext, Bild, Autor und Kategorien. Ideal für die *neuesten Artikel*, weiterführende Lektüre oder ein Magazin-Cover.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery">
+      <segment state="final">
+        <source>A **set of captioned images** shown as a grid, a masonry wall or a photo essay sequence. Ideal for *project photos*, a studio gallery or a story told in pictures.</source>
+        <target>Eine **Bildreihe mit Bildunterschriften**, dargestellt als Raster, Masonry-Wand oder Fotoessay. Ideal für *Projektfotos*, eine Studio-Galerie oder eine Geschichte in Bildern.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs">
+      <segment state="final">
+        <source>A set of **switchable tab panels**, each with title, text, image and optional rows, listed in order when JavaScript is off. Ideal for *product features*, a **weekly schedule** or practice areas.</source>
+        <target>Eine Reihe **umschaltbarer Reiter**, jeder mit Titel, Text, Bild und optionalen Zeilen, ohne JavaScript nacheinander gezeigt. Ideal für *Produktfunktionen*, einen **Wochenplan** oder Tätigkeitsschwerpunkte.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

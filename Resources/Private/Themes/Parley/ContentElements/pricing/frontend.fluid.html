@@ -35,6 +35,8 @@
                     <label class="toggle__btn"><input class="toggle__radio visually-hidden" type="radio" name="c{data.uid}-billing" value="monthly" checked>{periods.0 -> f:format.trim()}</label>
                     <label class="toggle__btn"><input class="toggle__radio visually-hidden" type="radio" name="c{data.uid}-billing" value="annual">{periods.1 -> f:format.trim()}<f:if condition="{data.note}"> <span class="toggle__off">{data.note}</span></f:if></label>
                 </fieldset>
+                <f:comment>The switch labels are halves of period_label: the Visual Editor adds the raw field and the discount chip as editable text under the switch.</f:comment>
+                <f:editMode><p class="pricing__fields">{data -> f:render.text(field: 'period_label')}<f:if condition="{data.note}"> <span class="toggle__off">{data -> f:render.text(field: 'note')}</span></f:if></p></f:editMode>
             </div>
         </f:if>
         <f:if condition="{data.webcon_items}">
@@ -44,8 +46,8 @@
                     <article class="plan{f:if(condition: plan.featured, then: ' is-featured')}" data-index="{i.index}">
                         <parley:atom.heading level="{f:if(condition: '{data.header_layout} == 1', then: 2, else: 3)}" class="plan__name">{plan -> f:render.text(field: 'title')}</parley:atom.heading>
                         <div class="plan__pricing">
-                            <p class="plan__price"><f:if condition="{plan.unit}"><span class="plan__currency">{plan.unit}</span></f:if><f:if condition="{plan.price} && {plan.price} != {plan.value}"><f:then><span class="plan__amount" data-tpl-toggle-show="monthly">{plan.value}</span><span class="plan__amount" data-tpl-toggle-show="annual">{plan.price}</span></f:then><f:else><span class="plan__amount">{plan.value}</span></f:else></f:if></p>
-                            <f:if condition="{period.1}"><f:then><p class="plan__period" data-tpl-toggle-show="monthly">{period.0 -> f:format.trim()}</p><p class="plan__period" data-tpl-toggle-show="annual">{period.1 -> f:format.trim()}</p></f:then><f:else><f:if condition="{period.0}"><p class="plan__period">{period.0 -> f:format.trim()}</p></f:if></f:else></f:if>
+                            <p class="plan__price"><f:if condition="{plan.unit}"><span class="plan__currency">{plan -> f:render.text(field: 'unit')}</span></f:if><f:if condition="{plan.price} && {plan.price} != {plan.value}"><f:then><span class="plan__amount" data-tpl-toggle-show="monthly">{plan -> f:render.text(field: 'value')}</span><span class="plan__amount" data-tpl-toggle-show="annual">{plan -> f:render.text(field: 'price')}</span></f:then><f:else><span class="plan__amount">{plan -> f:render.text(field: 'value')}</span></f:else></f:if></p>
+                            <f:if condition="{plan.period}"><f:editMode><f:then><p class="plan__period">{plan -> f:render.text(field: 'period')}</p></f:then><f:else><f:if condition="{period.1}"><f:then><p class="plan__period" data-tpl-toggle-show="monthly">{period.0 -> f:format.trim()}</p><p class="plan__period" data-tpl-toggle-show="annual">{period.1 -> f:format.trim()}</p></f:then><f:else><f:if condition="{period.0}"><p class="plan__period">{period.0 -> f:format.trim()}</p></f:if></f:else></f:if></f:else></f:editMode></f:if>
                         </div>
                         <f:if condition="{plan.text}"><p class="plan__desc">{plan -> f:render.text(field: 'text')}</p></f:if>
                         <f:if condition="{plan.features}"><ul class="plan-features"><f:for each="{plan.features}" as="feature"><f:if condition="{feature.value} == 'no'"><f:then><li class="is-off"><span class="plan-features__dot"></span>{feature -> f:render.text(field: 'label')}</li></f:then><f:else><li><span class="plan-features__dot"></span>{feature -> f:render.text(field: 'label')}</li></f:else></f:if></f:for></ul></f:if>

@@ -31,6 +31,14 @@ test('boot sets html.tpl-js, loads the named modules once and runs init(document
     assert.equal(errors.length, 1, 'one warning for the invalid token');
 });
 
+test('boot shows the still state in an element library preview (html.tpl-preview)', async () => {
+    const { document } = installDom();
+    document.documentElement.classList.add('tpl-preview');
+    const boot = await freshImport('../../Resources/Public/Js/boot.js');
+    await boot.ready;
+    assert.ok(document.documentElement.classList.contains('tpl-edit'), 'previews render like the Visual Editor: motion modules stay still');
+});
+
 test('boot marks the Visual Editor and re-runs init on reloadFrames and tpl:init', async () => {
     const dom = installDom({ veInfo: { pageId: 1 } });
     const { document, h, window } = dom;

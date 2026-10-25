@@ -14,7 +14,7 @@ use Webconsulting\WebconTemplates\Importer\ImporterException;
  */
 final class MappingLoader
 {
-    private const array TOP = ['schema', 'template', 'route', 'rootUid', 'locale', 'websiteTitle', 'set', 'strip', 'scope', 'links', 'text', 'layout', 'css', 'labels', 'sections', 'pages', 'notes'];
+    private const array TOP = ['schema', 'template', 'route', 'rootUid', 'locale', 'websiteTitle', 'set', 'strip', 'scope', 'links', 'text', 'layout', 'css', 'labels', 'sections', 'pages', 'library', 'notes'];
     private const array SECTION = ['route', 'select', 'archetype', 'ctype', 'variant', 'layout', 'colPos', 'frame_class', 'header_layout', 'imageorient', 'fields', 'files', 'items', 'facts', 'collections', 'drop', 'flexform', 'optional', 'hidden', 'notes'];
     private const array FIELD = ['select', 'attr', 'value', 'accent', 'lines', 'multiline', 'html', 'all', 'join', 'optional', 'default', 'replace', 'link', 'raw', 'map', 'parallel'];
     private const array FILE = ['select', 'all', 'optional', 'limit', 'alt', 'title', 'description', 'link'];
@@ -69,6 +69,25 @@ final class MappingLoader
             $pages[] = $this->page($this->assoc($page, 'pages[' . $i . ']'), 'pages[' . $i . ']', $sections);
         }
         $this->uniquePageKeys($pages);
+
+        // The element library's demo records: content entries like a page's (an extracted section
+        // with `as:` overrides, or literal), one per CType, seeded into the template's library folder.
+        $library = [];
+        $libraryCTypes = [];
+        foreach ($this->list($data, 'library', 'mapping') as $i => $entry) {
+            $where = 'library[' . $i . ']';
+            $ref = $this->content($entry, $where, $sections);
+            if (isset($ref->overrides['table']) || $ref->generate !== null) {
+                throw new ImporterException(sprintf('mapping %s: library entries are tt_content records without a generator.', $where), 1792100451);
+            }
+            $cType = $ref->section !== null ? ($ref->overrides['ctype'] ?? $sections[$ref->section]->ctype) : ($ref->overrides['ctype'] ?? '');
+            $cType = is_string($cType) ? $cType : '';
+            if (isset($libraryCTypes[$cType])) {
+                throw new ImporterException(sprintf('mapping %s: a second library record of %s (the picker shows one per CType).', $where, $cType), 1792100452);
+            }
+            $libraryCTypes[$cType] = true;
+            $library[] = $ref;
+        }
 
         $labels = [];
         foreach ($this->map($data, 'labels', 'mapping') as $id => $label) {
@@ -148,6 +167,7 @@ final class MappingLoader
                 'tailwindEntry' => $this->str($css, 'tailwindEntry', 'css'),
                 'dropLayers' => $this->strings($css, 'dropLayers', 'css') ?: ['utilities'],
             ],
+            library: $library,
         );
     }
 

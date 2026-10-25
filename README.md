@@ -12,7 +12,31 @@ a site JSON into a complete demo site.
 
 - Composer: `webconsulting/webcon-templates` · extension key `webcon_templates` · GPL-2.0-or-later
 - Requires PHP 8.4+, TYPO3 14.3, `friendsoftypo3/content-blocks` 2.4, `friendsoftypo3/visual-editor` 1.8,
-  EXT:form and EXT:seo
+  EXT:form and EXT:seo; optional: EXT:scheduler (retention task), `webconsulting/desiderio` 4.25+
+  (the Visual Editor's element library panel)
+
+## Features
+
+- **Ten site sets**, one per template, each with its own page templates, backend layouts, Fluid
+  component collection, skins of the shared content elements, labels (EN + DE), forms and CSS.
+  The page tree names each demo root "Template: <Name> (<vertical>)" and a "Templates" divider
+  (7910) groups them; the frontend keeps each template's own home title.
+- **Visual Editor everywhere:** every field a skin prints is editable in place; text the editing
+  view would otherwise hide (screen-reader headings, tickers, switch labels) is shown while
+  editing; the floating "+" never covers a header button.
+- **Element library** for the Visual Editor's "+" panel (with Desiderio 4.25+ installed): per
+  template an "Element library" folder (7900–7909) with one complete demo record per content
+  element the theme keeps (98 in all), previews rendered in the template's own look, and the
+  template's own names, groups, card blurbs and search keywords (`Language/Library/<snake>.xlf` +
+  `de.`). After editing those labels run `webcon-templates:library:refresh` (Architecture.md §7).
+- **Real forms** (EXT:form database storage): stored, mailed and confirmed; privacy and retention
+  below.
+- **Layouts that follow the content:** team rows with one or two people centre or widen instead of
+  leaving empty columns; a core text variant "Note" (layout 90) gives every theme a quiet small-print
+  line, used for the thank-you to each template's author at the end of every home page.
+- **Tools:** a host-side harvester, a mini importer, a DataHandler seeder with an identity map and
+  a lab overview page seeder; gates for PHPStan level 8, unit and JS tests, CSS drift, notices,
+  denylist and consistency.
 
 ## The templates
 
@@ -92,7 +116,54 @@ DataHandler only, live workspace; files are FAL-imported into `fileadmin/webcon-
 Each template owns a reserved uid block (root 7000, 7010 … 7090; root, 404 and data folder at
 +0/+1/+2). The seeder keeps an identity map, skips and reports records an editor changed, and
 refuses the Production context unless `--allow-production`. Site JSON schema:
-`Resources/Private/Data/Sites/_schema.json`.
+`Resources/Private/Data/Sites/_schema.json`. Between pages and records it seeds the template's form
+definitions (`form:<name>` in the report) into the Form data folder; a definition saved in the Forms
+module is skipped and reported like any edited record.
+
+## Forms, privacy and retention
+
+Every template form is a real EXT:form form. Its definition is a `form_definition` record (TYPO3 14.2
+database storage) in the template's "Form data" folder (7920–7929), editable in the Forms module and
+seeded from `Resources/Private/Forms/<Theme>/*.form.yaml`. Each submission:
+
+- is **stored** as a read-only `webcon_templates_submission` record in that folder (finisher
+  `StoreSubmission`; labelled values as JSON, name and e-mail for the list; never when the honeypot
+  was filled);
+- is **mailed** by `EmailToReceiver` to a placeholder (`forms@example.com`); set a real inbox per site
+  with the settings `webconTemplates.forms.receiverAddress`/`-Name` (and `senderAddress`/`-Name`),
+  e.g. `'%env(TEMPLATE_FORMS_RECEIVER)%'` in `config/sites/template-<slug>/settings.yaml`, never a
+  personal address in the repository;
+- holds only what the form asks for (no IP address, no user agent, no uploads): form identifier and
+  label, site, page, the labelled values, name and e-mail for the list view, creation time;
+- is visible only in the backend, to editors whose page mounts include the template's Form data
+  folder; it is read-only there, and deleting it (an erasure request) hands it to the next cleanup,
+  which removes it for good at once instead of waiting for the period;
+- is **deleted after 3 months**, as the privacy note of every form says (with a link to the lab
+  operator's privacy page, `t3://page?uid=101`):
+
+```bash
+ddev typo3 webcon-templates:forms:cleanup --dry-run                         # count only
+ddev typo3 webcon-templates:forms:cleanup --pids=7920,7921 --older-than="3 months"
+ddev typo3 webcon-templates:forms:schedule-cleanup                          # scheduler task, once
+```
+
+The scheduler task "Delete old form submissions" (group "Privacy & retention", daily 03:30) takes a
+comma-separated list of storage folders, a period (number + days/weeks/months/years) and a dry-run
+switch; edit them in the Scheduler module. It runs only if something calls `typo3 scheduler:run`
+(neither DDEV nor the deployed lab does today). Submissions never leave the lab: the public snapshot
+drops the table. There is no captcha: a honeypot, the 3-month retention and placeholder recipients
+keep spam harmless on demo sites. Decisions: Architecture.md §3 (forms storage, retention).
+
+## Lab overview page
+
+```bash
+ddev typo3 webcon-templates:overview:seed [--dry-run] [-v] [--parent=<uid>] [--remove] [--allow-production]
+```
+
+Lab only: seeds the "Templates" page (`/templates/`) of the lab's Desiderio site from
+`Resources/Private/Data/Overview/overview.json` with Desiderio content elements and the screenshots in
+`Resources/Private/Fixtures/Overview/` (the template sites themselves never use Desiderio). The film is
+added once `Fixtures/Overview/film/film.json` exists. Decision and details: Architecture.md §7.
 
 ## Adding a template
 

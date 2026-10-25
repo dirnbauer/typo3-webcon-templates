@@ -9,8 +9,8 @@
     </unit>
     <unit id="description">
       <segment state="final">
-        <source>Renders a grid of cards, each with title, text, optional image, price, badge and link. Use it for: process steps, features, products with prices, class or event overviews.</source>
-        <target>Rendert ein Raster aus Karten, jede mit Titel, Text und optional Bild, Preis, Badge und Link. Einsetzen für: Ablaufschritte, Merkmale, Produkte mit Preisen, Kurs- oder Terminübersichten.</target>
+        <source>Renders a grid of cards, each with title and text plus an optional kicker, image, price with period, badge, a few fact rows and a link; single cards can be highlighted. Use it for: process steps, features, products with prices, class or event overviews. Prefer &apos;Item list&apos; for longer entries read one below the other, such as a menu or a price list.</source>
+        <target>Rendert ein Raster aus Karten, jede mit Titel und Text sowie optional Kicker, Bild, Preis mit Zeitraum, Badge, einigen Faktenzeilen und Link; einzelne Karten lassen sich hervorheben. Einsetzen für: Ablaufschritte, Merkmale, Produkte mit Preisen, Kurs- oder Terminübersichten. Für längere Einträge untereinander, etwa eine Speisekarte oder Preisliste, besser &apos;Liste&apos; verwenden.</target>
       </segment>
     </unit>
     <unit id="palettes.cards_heading.label">

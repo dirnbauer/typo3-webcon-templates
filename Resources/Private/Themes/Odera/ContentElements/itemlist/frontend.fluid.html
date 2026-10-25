@@ -40,7 +40,8 @@
                 <p class="tx-count" aria-hidden="true"><span data-count>01</span><small>/ {f:format.printf(value: '%02d', arguments: {0: total})}</small></p>
                 <div class="tx-index">
                     <span class="lbl">{f:translate(key: 'treatments.index', domain: 'webcon_templates.themes.odera')}</span>
-                    <f:for each="{data.webcon_items}" as="item" iteration="i"><button type="button" aria-current="{f:if(condition: i.isFirst, then: 'true', else: 'false')}"><f:if condition="{item.kicker}"><f:then>{item.kicker}</f:then><f:else>{item.title}</f:else></f:if></button></f:for>
+                    <f:comment>The index only shows in the pinned track; the Visual Editor shows it as a still row of editable kickers (overrides.css).</f:comment>
+                    <f:for each="{data.webcon_items}" as="item" iteration="i"><f:editMode><f:then><span class="tx-idx">{item -> f:render.text(field: 'kicker')}</span></f:then><f:else><button type="button" aria-current="{f:if(condition: i.isFirst, then: 'true', else: 'false')}"><f:if condition="{item.kicker}"><f:then>{item.kicker}</f:then><f:else>{item.title}</f:else></f:if></button></f:else></f:editMode></f:for>
                 </div>
                 <f:if condition="{data.cta_link.url} && {data.cta_label}"><div class="tx-cta"><odera:atom.slant href="{f:uri.typolink(parameter: data.cta_link)}" fill="{true}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</odera:atom.slant></div></f:if>
             </div>

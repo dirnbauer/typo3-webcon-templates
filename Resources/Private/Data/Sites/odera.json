@@ -8,12 +8,15 @@
   "pages": [
     {
       "key": "home",
-      "title": "Esthetic dental studio",
+      "title": "Template: Odera (dental studio)",
       "slug": "/",
       "backendLayout": "WebconOderaHome",
       "backendLayoutNextLevel": "WebconOderaPage",
       "navTitle": "Home",
       "description": "Odera is a small esthetic dental studio for veneers, implants, clear aligners, whitening and hygiene. Unhurried appointments, clear prices and a form to request a visit.",
+      "fields": {
+        "seo_title": "Esthetic dental studio"
+      },
       "content": [
         {
           "key": "hero",
@@ -767,6 +770,18 @@
               }
             ]
           }
+        },
+        {
+          "key": "thanks",
+          "ctype": "text",
+          "colPos": 0,
+          "fields": {
+            "header": "Thank you",
+            "bodytext": "<p>Thank you, Formgong. This site is Odera by Formgong, shared under the <a href=\"https://github.com/formgong/odera-template/blob/v1.1.0/LICENSE\">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href=\"https://github.com/formgong/odera-template\">Original on GitHub</a></p><p>© 2026 Formgong · MIT · <a href=\"{{page:credits}}\">Image credits and licences</a></p>"
+          },
+          "layout": 90,
+          "frame_class": "tone-inverse",
+          "header_layout": 100
         }
       ],
       "children": [
@@ -5044,7 +5059,7 @@
               "fields": {
                 "header": "Photo credits",
                 "imagecols": 4,
-                "bodytext": "<p>Unless a caption says otherwise (12 of 24 images): <strong>Formgong</strong>, <a href=\"https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE\">MIT</a>, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published).</p>"
+                "bodytext": "<p>Unless a caption says otherwise (14 of 26 images): <strong>webconsulting</strong>, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP.</p>"
               },
               "header_layout": 100,
               "files": {
@@ -5052,122 +5067,132 @@
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-hero-37eda299.webp",
                     "alt": "",
-                    "description": "A quiet treatment room at Odera with a sculptural ivory chair in soft window light"
+                    "description": "A quiet treatment room at Odera with a sculptural ivory chair in soft window light — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-detail-74662127.webp",
                     "alt": "",
-                    "description": "A dental mirror, shade tabs and a pencil smile sketch on folded linen"
+                    "description": "A dental mirror, shade tabs and a pencil smile sketch on folded linen — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-1-ae9acd64.webp",
                     "alt": "",
-                    "description": "Black-and-white portrait of Dr. Selene Oduya"
+                    "description": "Black-and-white portrait of Dr. Selene Oduya — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-2-ff6b491e.webp",
                     "alt": "",
-                    "description": "Black-and-white portrait of Dr. Marek Antal"
+                    "description": "Black-and-white portrait of Dr. Marek Antal — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-3-3614b981.webp",
                     "alt": "",
-                    "description": "Black-and-white portrait of Hana Ferreira"
+                    "description": "Black-and-white portrait of Hana Ferreira — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-veneers-97512de9.webp",
                     "alt": "",
-                    "description": "Porcelain veneers and shade tabs on a travertine tray"
+                    "description": "Porcelain veneers and shade tabs on a travertine tray — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-implants-4b3e963f.webp",
                     "alt": "",
-                    "description": "A dentist shows a ceramic crown model to a patient"
+                    "description": "A dentist shows a ceramic crown model to a patient — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-aligners-aedf1253.webp",
                     "alt": "",
-                    "description": "A young man holds up a clear aligner and smiles"
+                    "description": "A young man holds up a clear aligner and smiles — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-whitening-740b5e04.webp",
                     "alt": "",
-                    "description": "A smiling woman checks her teeth in a round hand mirror"
+                    "description": "A smiling woman checks her teeth in a round hand mirror — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp",
                     "alt": "",
-                    "description": "A patient rests in the chair under a blue blanket while a hygienist prepares"
+                    "description": "A patient rests in the chair under a blue blanket while a hygienist prepares — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-studio-79a41862.webp",
                     "alt": "",
-                    "description": "The Odera lounge with a travertine desk, a linen sofa and an olive tree by an arched window"
+                    "description": "The Odera lounge with a travertine desk, a linen sofa and an olive tree by an arched window — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-consult-9034e97f.webp",
                     "alt": "",
-                    "description": "A dentist and a patient look at a 3D scan of teeth on a screen"
+                    "description": "A dentist and a patient look at a 3D scan of teeth on a screen — Formgong, MIT, AI-generated (ChatGPT image generation by OpenAI, made for the template by Formgong), unmodified (WebP as published)"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-veneers-12cdfb55.webp",
                     "alt": "",
-                    "description": "A ceramist paints a thin porcelain veneer with a fine brush beside a plaster model of front teeth — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A ceramist paints a thin porcelain veneer with a fine brush beside a plaster model of front teeth"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-implants-555f95e7.webp",
                     "alt": "",
-                    "description": "A planning desk with a 3D jaw scan on screen, a plaster model, a surgical guide and a ceramic crown — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A planning desk with a 3D jaw scan on screen, a plaster model, a surgical guide and a ceramic crown"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-aligners-a9c5e324.webp",
                     "alt": "",
-                    "description": "A clear aligner in an open blue case on a linen napkin beside a cup of coffee — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A clear aligner in an open blue case on a linen napkin beside a cup of coffee"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-whitening-3f478c4c.webp",
                     "alt": "",
-                    "description": "Clear whitening trays in a small blue case beside a round brass mirror on a stone ledge — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "Clear whitening trays in a small blue case beside a round brass mirror on a stone ledge"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-hygiene-b415ed2d.webp",
                     "alt": "",
-                    "description": "A treatment chair prepared with a blue knit blanket, headphones and polished instruments on linen — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A treatment chair prepared with a blue knit blanket, headphones and polished instruments on linen"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-prices-9edd7039.webp",
                     "alt": "",
-                    "description": "A treatment plan in a cream folder on a stone desk with a fountain pen and a small blue bowl — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A treatment plan in a cream folder on a stone desk with a fountain pen and a small blue bowl"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-studio-wharf-9cbc1fdd.webp",
                     "alt": "",
-                    "description": "A converted brick and stone warehouse on a calm harbour at golden hour, one arched window lit — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A converted brick and stone warehouse on a calm harbour at golden hour, one arched window lit"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-welcome-29e57290.webp",
                     "alt": "",
-                    "description": "A pale oak door standing open at the top of a step-free stone ramp beside an olive tree — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A pale oak door standing open at the top of a step-free stone ramp beside an olive tree"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-trial-smile-dc434433.webp",
                     "alt": "",
-                    "description": "Two plaster models of upper teeth, one with longer front teeth modelled in white wax — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "Two plaster models of upper teeth, one with longer front teeth modelled in white wax"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-implant-bridge-88b14b19.webp",
                     "alt": "",
-                    "description": "A model of a single implant with a crown beside a model of a three-tooth porcelain bridge on linen — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A model of a single implant with a crown beside a model of a three-tooth porcelain bridge on linen"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-scan-4d891bea.webp",
                     "alt": "",
-                    "description": "An intraoral scanner on a folded linen cloth, a 3D scan of teeth glowing on a screen behind it — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "An intraoral scanner on a folded linen cloth, a 3D scan of teeth glowing on a screen behind it"
                   },
                   {
                     "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-veneer-care-ec59ffef.webp",
                     "alt": "",
-                    "description": "A soft toothbrush, a night guard in an open blue case and floss on a stone bathroom shelf — webconsulting, AI-generated (GPT Image 2.5 by OpenAI via nr-llm), converted from PNG to WebP"
+                    "description": "A soft toothbrush, a night guard in an open blue case and floss on a stone bathroom shelf"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-library-portrait-0bcb5f9f.webp",
+                    "alt": "",
+                    "description": "Black-and-white portrait of Dr. Teodor Lind"
+                  },
+                  {
+                    "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-library-lounge-8976efa8.webp",
+                    "alt": "",
+                    "description": "A linen armchair by an arched window of the lounge, the harbour in evening light outside"
                   }
                 ]
               }
@@ -5214,11 +5239,590 @@
           "header_layout": 100,
           "flexform": {
             "sDEF": {
-              "settings.persistenceIdentifier": "EXT:webcon_templates/Resources/Private/Forms/Odera/booking.form.yaml"
+              "settings.persistenceIdentifier": "{{form:booking}}"
             }
           }
         }
       ]
+    }
+  ],
+  "library": [
+    {
+      "key": "hero",
+      "ctype": "webcon_templates_hero",
+      "fields": {
+        "eyebrow": "Whitening",
+        "header": "Gentle whitening|in *one visit*",
+        "lead": "A shade check, a gum shield and two rounds of a low-strength gel, all in one ninety-minute appointment. Most teeth end two to four shades lighter, without the sharp ache of a stronger gel.",
+        "badge_text": "Studio whitening|90 minutes · from $480",
+        "cta_label": "Book a visit",
+        "cta_link": "{{page:book}}#topic=Whitening"
+      },
+      "layout": 14,
+      "frame_class": "default",
+      "header_layout": 1,
+      "files": {
+        "image": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-whitening-3f478c4c.webp",
+            "alt": "Clear whitening trays in a small blue case beside a round brass mirror on a stone ledge"
+          }
+        ]
+      },
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Visits",
+              "value": "1"
+            }
+          },
+          {
+            "fields": {
+              "label": "Time",
+              "value": "90 minutes"
+            }
+          },
+          {
+            "fields": {
+              "label": "Shades lighter",
+              "value": "Two to four"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "statement",
+      "ctype": "webcon_templates_statement",
+      "fields": {
+        "header": "Our *whitening* rule",
+        "lead": "Whitening is the one treatment people ask for by name. We still look at the gums, the old fillings and any porcelain first, because none of those change colour.",
+        "subheader": "We whiten",
+        "bodytext": "<p>only after a hygiene visit, never over new porcelain, and with a gel strong enough to work and mild enough that you can drink your <em>coffee</em> the next morning.</p>",
+        "note": "+1"
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2,
+      "files": {
+        "image": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-whitening-740b5e04.webp",
+            "alt": "A smiling woman checks her teeth in a round hand mirror"
+          }
+        ],
+        "images": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-1-ae9acd64.webp",
+            "alt": ""
+          },
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-team-3-3614b981.webp",
+            "alt": ""
+          }
+        ]
+      }
+    },
+    {
+      "key": "itemlist",
+      "ctype": "webcon_templates_itemlist",
+      "fields": {
+        "eyebrow": "Between treatments",
+        "header": "Two visits|that *keep it*",
+        "lead": "Short appointments that look after the smile you already have. The price is where each visit starts; your quote names the exact fee.",
+        "cta_label": "Book a visit",
+        "cta_link": "{{page:book}}"
+      },
+      "layout": 11,
+      "frame_class": "tone-inverse",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "kicker": "Whitening",
+              "accent": "In the studio",
+              "title": "Gentle whitening",
+              "text": "Two rounds of a low-strength gel behind a gum shield, then a polish. Custom home trays keep the new shade.",
+              "link": "{{page:whitening}}",
+              "link_label": "Whitening in detail"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-whitening-740b5e04.webp",
+                  "alt": "A smiling woman checks her teeth in a round hand mirror"
+                }
+              ]
+            },
+            "collections": {
+              "facts": [
+                {
+                  "fields": {
+                    "label": "Visits",
+                    "value": "1"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Time",
+                    "value": "90 minutes"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "From",
+                    "value": "$480"
+                  }
+                }
+              ],
+              "links": [
+                {
+                  "fields": {
+                    "label": "Studio whitening",
+                    "detail": "Whitening",
+                    "link": "{{page:book}}#topic=Whitening"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Custom home trays",
+                    "detail": "Whitening",
+                    "link": "{{page:book}}#topic=Whitening"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "Hygiene",
+              "accent": "Twice a year",
+              "title": "Hygiene visit",
+              "text": "Fifty unhurried minutes with Hana: a gum check, a gentle clean with warm water and a polish, and one tip you can use at home.",
+              "link": "{{page:hygiene}}",
+              "link_label": "Hygiene in detail"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-hygiene-577ccc3b.webp",
+                  "alt": "A patient rests in the chair under a blue blanket while a hygienist prepares"
+                }
+              ]
+            },
+            "collections": {
+              "facts": [
+                {
+                  "fields": {
+                    "label": "Visits",
+                    "value": "Twice a year"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Time",
+                    "value": "50 minutes"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "From",
+                    "value": "$140"
+                  }
+                }
+              ],
+              "links": [
+                {
+                  "fields": {
+                    "label": "Hygiene visit",
+                    "detail": "Hygiene",
+                    "link": "{{page:book}}"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Care membership",
+                    "detail": "Hygiene",
+                    "link": "{{page:prices}}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "banner",
+      "ctype": "webcon_templates_banner",
+      "fields": {
+        "header": "Open late|on *Thursdays*",
+        "lead": "On Thursdays the studio stays open until seven. The lounge lamps are on, the kettle is warm, and the last appointment of the day never runs into anyone else’s.",
+        "cta_label": "Plan your visit",
+        "cta_link": "{{page:visit}}"
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2,
+      "files": {
+        "image": [
+          {
+            "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-library-lounge-8976efa8.webp",
+            "alt": "A linen armchair by an arched window of the lounge, the harbour in evening light outside"
+          }
+        ]
+      }
+    },
+    {
+      "key": "cards",
+      "ctype": "webcon_templates_cards",
+      "fields": {
+        "eyebrow": "Clear aligners",
+        "header": "From scan|to *last tray*",
+        "lead": "Most aligner plans take six to twelve months. You see the end result on screen before the first tray is made, and you come in every eight weeks."
+      },
+      "layout": 10,
+      "frame_class": "tone-inverse",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "kicker": "01",
+              "title": "Scan and preview",
+              "text": "A 3D scan instead of moulds. Half an hour later you watch your teeth move into place on the screen, step by step.",
+              "badge": "First visit"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-journal-scan-4d891bea.webp",
+                  "alt": "An intraoral scanner on a folded linen cloth, a 3D scan of teeth glowing on a screen behind it"
+                }
+              ]
+            },
+            "collections": {
+              "facts": [
+                {
+                  "fields": {
+                    "label": "Length",
+                    "value": "45 minutes"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Fee",
+                    "value": "Part of the plan"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "02",
+              "title": "Your first trays",
+              "text": "We fit the first set, add the small tooth-coloured grips the trays hold on to, and show you how to take them out without a fingernail.",
+              "badge": "Two weeks later"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-aligners-a9c5e324.webp",
+                  "alt": "A clear aligner in an open blue case on a linen napkin beside a cup of coffee"
+                }
+              ]
+            },
+            "collections": {
+              "facts": [
+                {
+                  "fields": {
+                    "label": "Length",
+                    "value": "30 minutes"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Wear",
+                    "value": "22 hours a day"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "kicker": "03",
+              "title": "Check-ins",
+              "text": "Every eight weeks a short visit to check the fit and hand over the next trays. Evenings on Thursdays, if work comes first.",
+              "badge": "Every 8 weeks"
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-svc-aligners-aedf1253.webp",
+                  "alt": "A young man holds up a clear aligner and smiles"
+                }
+              ]
+            },
+            "collections": {
+              "facts": [
+                {
+                  "fields": {
+                    "label": "Length",
+                    "value": "20 minutes"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Fee",
+                    "value": "Included"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "team",
+      "ctype": "webcon_templates_team",
+      "fields": {
+        "eyebrow": "New at the studio",
+        "header": "A third|*doctor*",
+        "lead": "From spring a third dentist joins the two founders, so evening appointments and aligner check-ins no longer wait three weeks."
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "title": "Dr. Teodor Lind",
+              "accent": "Restorative dentist · Aligners",
+              "kicker": "DDS · MSc in orthodontics",
+              "text": "Twelve years of fillings, crowns and aligner cases in Port Averly. Takes the Thursday evening appointments and draws every plan on paper before he scans."
+            },
+            "files": {
+              "image": [
+                {
+                  "src": "EXT:webcon_templates/Resources/Private/Fixtures/Odera/odera-library-portrait-0bcb5f9f.webp",
+                  "alt": "Black-and-white portrait of Dr. Teodor Lind"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "testimonials",
+      "ctype": "webcon_templates_testimonials",
+      "fields": {
+        "eyebrow": "Reviews",
+        "header": "After|*whitening*",
+        "lead": "Notes patients left a month after their whitening visit, shared with their permission."
+      },
+      "layout": 10,
+      "frame_class": "tone-accent",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "text": "I came in for whitening a week before my sister’s wedding. Two hours later I was on the train with trays in my bag and no ache at all.",
+              "title": "Mara L. · Whitening"
+            }
+          },
+          {
+            "fields": {
+              "text": "They told me my two front crowns would not change colour and whitened the rest to match them, instead of selling me new crowns.",
+              "title": "Jonas P. · Whitening"
+            }
+          },
+          {
+            "fields": {
+              "text": "The hygiene visit first, the whitening a week later. Slower than I wanted, and exactly why the result looks like my own teeth.",
+              "title": "Ruth A. · Hygiene and whitening"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "faq",
+      "ctype": "webcon_templates_faq",
+      "fields": {
+        "eyebrow": "Whitening questions",
+        "header": "Before you|*whiten*",
+        "cta_label": "All questions",
+        "cta_link": "{{page:faq}}"
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "title": "How long does the result last?",
+              "content": "<p>One to three years, depending on coffee, tea, red wine and smoking. A night or two with the home trays every few months keeps the shade, and a top-up session in the studio is half the price of the first.</p>"
+            }
+          },
+          {
+            "fields": {
+              "title": "Can I whiten during pregnancy?",
+              "content": "<p>We wait. There is no evidence that the gel does harm, but no study has shown it is safe either, so we book whitening for after pregnancy and breastfeeding. A hygiene visit is fine at any time.</p>"
+            }
+          },
+          {
+            "fields": {
+              "title": "What can I eat and drink straight afterwards?",
+              "content": "<p>For the first two days the enamel takes up colour more easily. Choose the “white diet”: water, milk, pasta, rice, chicken and fish. Coffee through a straw is a fair compromise.</p>"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "contact",
+      "ctype": "webcon_templates_contact",
+      "fields": {
+        "eyebrow": "Thursday evenings",
+        "header": "Book an|*evening visit*",
+        "lead": "Appointments until seven on Thursdays, for anyone who cannot leave work earlier. Tell us which treatment you have in mind and we reply within one working day with two or three times.",
+        "records": "{{record:data/booking-form}}"
+      },
+      "layout": 11,
+      "frame_class": "tone-inverse",
+      "header_layout": 2,
+      "collections": {
+        "webcon_facts": [
+          {
+            "fields": {
+              "label": "Thursdays",
+              "value": "16:00 – 19:00"
+            }
+          },
+          {
+            "fields": {
+              "label": "Call",
+              "value": "+1 555 014 0190"
+            }
+          },
+          {
+            "fields": {
+              "label": "Parking",
+              "value": "Two bays at the wharf gate"
+            }
+          },
+          {
+            "fields": {
+              "label": "We reply",
+              "value": "Within one working day"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "pricing",
+      "ctype": "webcon_templates_pricing",
+      "fields": {
+        "eyebrow": "Whitening fees",
+        "header": "What whitening|*costs*",
+        "lead": "The shade check and the gum shield are part of every whitening plan. Home trays are made from the same scan, so you can keep the shade for years.",
+        "note": "Fees from 1 September 2026, in US dollars, tax included."
+      },
+      "layout": 10,
+      "frame_class": "default",
+      "header_layout": 2,
+      "collections": {
+        "webcon_items": [
+          {
+            "fields": {
+              "title": "*Studio* whitening",
+              "text": "One appointment, two rounds of gel, a polish at the end.",
+              "link_label": "Whitening in detail",
+              "link": "{{page:whitening}}"
+            },
+            "collections": {
+              "features": [
+                {
+                  "fields": {
+                    "label": "Shade check and gum shield",
+                    "value": "Included",
+                    "detail": "with every plan"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Studio session",
+                    "value": "$480",
+                    "detail": "90 minutes"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Top-up session",
+                    "value": "$240",
+                    "detail": "within two years"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fields": {
+              "title": "*Home* trays",
+              "text": "Thin trays made from your scan, with gel for two weeks of evenings.",
+              "link_label": "All prices",
+              "link": "{{page:prices}}"
+            },
+            "collections": {
+              "features": [
+                {
+                  "fields": {
+                    "label": "Custom trays and gel",
+                    "value": "$260",
+                    "detail": "two weeks of evenings"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Trays with a studio session",
+                    "value": "$180",
+                    "detail": "booked together"
+                  }
+                },
+                {
+                  "fields": {
+                    "label": "Gel refill",
+                    "value": "$45",
+                    "detail": "four syringes"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "posts",
+      "ctype": "webcon_templates_posts",
+      "fields": {
+        "eyebrow": "Read next",
+        "header": "Before you *whiten*",
+        "pages": "{{pageuid:whitening}},{{pageuid:hygiene}},{{pageuid:journal-veneer-care}}"
+      },
+      "layout": 16,
+      "frame_class": "default",
+      "header_layout": 2
     }
   ]
 }

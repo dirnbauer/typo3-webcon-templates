@@ -158,4 +158,28 @@ final class BuildingBlocksTest extends TestCase
         self::assertSame(['/' => 'home'], $mapping->routePages());
         self::assertSame('page', $mapping->pages[0]->content[1]->variant);
     }
+
+    #[Test]
+    public function mappingReadsTheElementLibraryOnePerCType(): void
+    {
+        $data = [
+            'template' => 'demo',
+            'rootUid' => 9000,
+            'sections' => ['hero' => ['select' => '#top', 'archetype' => 'hero']],
+            'pages' => [['key' => 'home', 'route' => '/', 'title' => 'Home']],
+            'library' => [
+                ['section' => 'hero', 'as' => ['fields' => ['header' => 'Library hero']]],
+                ['key' => 'faq', 'ctype' => 'webcon_templates_faq', 'layout' => 10, 'fields' => ['header' => 'Questions']],
+            ],
+        ];
+        $mapping = (new MappingLoader())->fromArray($data, 'demo');
+        self::assertSame(['hero', 'faq'], array_map(static fn ($ref): string => $ref->key, $mapping->library));
+        self::assertSame('hero', $mapping->library[0]->section);
+        self::assertSame(10, $mapping->library[1]->overrides['layout']);
+
+        $data['library'][] = ['key' => 'faq-2', 'ctype' => 'webcon_templates_faq'];
+        $this->expectException(ImporterException::class);
+        $this->expectExceptionMessageMatches('/second library record of webcon_templates_faq/');
+        (new MappingLoader())->fromArray($data, 'demo');
+    }
 }

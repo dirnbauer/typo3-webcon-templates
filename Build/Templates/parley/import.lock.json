@@ -1,7 +1,7 @@
 {
     "note": "sha256 of every file webcon-templates:import last wrote; a file whose current sha differs was edited by hand and is not overwritten without --force.",
     "outputs": {
-        "Resources/Private/Data/Sites/parley.json": "98bb313da86f105e7065399a09d74ff91d15a2778993170f0749ee68f5da3577",
+        "Resources/Private/Data/Sites/parley.json": "489bc3766fb51d1cadc1ad835ffeefb864c51f030e33258f3eb698ae8b47baa1",
         "Resources/Private/Fixtures/Parley/parley-404-mosaic-31260c79.webp": "31260c796285dc254b6bf7a050f9465bcd5c6a85207a654ef76608fdc33b3d9d",
         "Resources/Private/Fixtures/Parley/parley-approval-queue-bb4555a0.webp": "bb4555a049ee07b294488d63072ad8ed1c3c7217f14d07072a91d1d178ee79b0",
         "Resources/Private/Fixtures/Parley/parley-author-emily-950cbf28.webp": "950cbf287c769c9e0a3ee31bf1db7f045034d6a315439bd44d6c073c5046a7d5",
@@ -30,6 +30,9 @@
         "Resources/Private/Fixtures/Parley/parley-int-issues-eb58c145.svg": "eb58c1450dd1cbd40bd7c1f652d58eb425e98812fc766318ad8174591ac4458f",
         "Resources/Private/Fixtures/Parley/parley-int-notes-0e452f37.svg": "0e452f371a3fbd74c6e672673d6c9f831cdb7a63cc6642e7bfbf329c2f021d25",
         "Resources/Private/Fixtures/Parley/parley-int-video-06dedbbb.svg": "06dedbbb08446e571b292f4e651c35f50977cd70c003c68319e8e78650843586",
+        "Resources/Private/Fixtures/Parley/parley-library-calls-259a5e23.webp": "259a5e23edf2374acc43cbe8e0d4a40a70432006444b6fa58673613df19ffd61",
+        "Resources/Private/Fixtures/Parley/parley-library-dusk-7a196c19.webp": "7a196c19b21d17483916b1eb9afa2ec5b20e3cc01f1e72888c2cc76ee22d924d",
+        "Resources/Private/Fixtures/Parley/parley-library-river-4960833c.webp": "4960833c448e6f1114c20a9beae159d7ec34422291f496c55f46c85d54dc9d03",
         "Resources/Private/Fixtures/Parley/parley-logo-bloopglow-188656d5.svg": "188656d53329e3e44da85094921a615fc46e912e8b9f831465dc4ad2af76e357",
         "Resources/Private/Fixtures/Parley/parley-logo-cloudplex-ee370d0a.svg": "ee370d0ac53583d324a5cf659e34aea9fb2fb7360b27c938aef4b608587716d9",
         "Resources/Private/Fixtures/Parley/parley-logo-junotwig-85b4ba2f.svg": "85b4ba2f5fef6274d28e0f4dade149eb204137c1af1e62945408f4112da7ca0d",

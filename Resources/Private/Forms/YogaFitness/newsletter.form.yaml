@@ -1,9 +1,14 @@
 # Yoga Fitness newsletter form (upstream: the demo subscribe form of the "A Calmer Inbox, Once a
 # Week" box, src/components/Newsletter.astro), rebuilt as an EXT:form definition per
-# Resources/Private/Forms/_shared/README.md: prototype "standard", core honeypot on, one
-# Confirmation finisher (upstream's demo message), nothing mailed or stored. The theme option
-# formLayout "subscribe" renders upstream's one-row pill (.subscribe: the e-mail field and the dark
-# Subscribe button), with the label for screen readers only.
+# Resources/Private/Forms/_shared/README.md: prototype "standard", core honeypot on, the finishers
+# below. The theme option formLayout "subscribe" renders upstream's one-row pill (.subscribe: the
+# e-mail field and the dark Subscribe button), with the label for screen readers only; the privacy
+# note goes under the pill (theme Form template, .subscribe__note).
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7929),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7929, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: yogaFitnessNewsletter
 label: 'Newsletter'
 type: Form
@@ -16,9 +21,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7929
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Yoga Fitness: newsletter sign-up {email}'
+      recipients:
+        forms@example.com: 'Yoga Fitness (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Yoga Fitness website'
+      replyToRecipients:
+        '{email}': ''
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Newsletter sign-up'
+  -
     identifier: Confirmation
     options:
-      message: 'Thanks! This demo form is not connected yet, so nothing was sent or stored.'
+      message: 'Thanks! This is a demo studio: your address is kept for 3 months, and no newsletter will come.'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/YogaFitness/Form/Templates/Finishers/Confirmation/'
 renderables:
@@ -48,3 +70,10 @@ renderables:
             options:
               minimum: 3
               maximum: 160
+      -
+        identifier: privacy-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: subscribe__note
+          text: 'We keep your email for 3 months, then delete it. <a href="t3://page?uid=101">Privacy policy</a>'

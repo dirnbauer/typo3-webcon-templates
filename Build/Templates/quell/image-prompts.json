@@ -301,6 +301,23 @@
       "name": "notes-band",
       "use": "Notes: page band",
       "prompt": "Black and white: an empty lecture room with tiered wooden benches, a hanging chain model and a plaster vault model on the lecturer's long table, a large blank blackboard behind, tall windows with soft daylight. No people, no writing."
+    },
+    {
+      "name": "library-pavilion",
+      "use": "Element library: opening (page title band) demo record, the competition pavilion (no page uses it)",
+      "prompt": "Black and white: a 1:20 competition model of a small round timber pavilion on the studio table: a low, gently domed roof made of short pale pine sticks, each resting on the next in an overlapping spiral (a reciprocal frame), carried on a ring of twelve slender posts over a plain card base with a few tiny model trees and a gravel path, soft north window light from the side, plaster shell models and rolled drawings out of focus behind. No people, no hands, no text."
+    },
+    {
+      "name": "library-gym",
+      "use": "Element library: project text demo record, the retrofit of a 1960s school gym (no page uses it)",
+      "prompt": "A 1960s school sports hall in the rainy hills of northern Portugal during its retrofit, seen from inside at floor level, symmetrical: the old board-marked concrete frame of square columns and deep edge beams kept, the heavy flat roof gone, a row of new shallow concrete vaults spanning between the old frames, the nearest vault still on pale timber formwork and props, thin steel tie rods at the top of the columns, soft grey daylight falling through long skylights along the valleys onto the worn sports floor covered with protective boards, tall old windows with green hills in drizzle beyond. No people."
+    },
+    {
+      "name": "library-portrait",
+      "use": "Element library: people demo record (a fictional student who is not on the People page)",
+      "size": "1024x1536",
+      "preamble": "portraitPreamble",
+      "prompt": "A woman in her mid-twenties, an architecture student, dark hair tied back, sleeves of a plain dark shirt rolled up, standing at the studio table and looking down thoughtfully at a small model of a round timber pavilion made of short sticks, her hands out of frame below the table edge."
     }
   ]
 }

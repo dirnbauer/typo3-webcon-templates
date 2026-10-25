@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Templates film</title>
+<!--
+  The film for the ten template sites of webcon_templates: 89 seconds at
+  1920 × 1080. A problem opener, the title, a montage of the ten home pages
+  named as the narrator says them, five signature moments, a wall of all 237
+  pages, the Visual Editor at work on three of the sites, how the extension
+  works in three quick beats, and the call to the lab.
+
+  Every motion is one paused Web Animation or a pure function of the time
+  (the aura, the grain, the counters, the cursor, the footage), so `seek(ms)`
+  puts the whole film on an exact frame: render-film.mjs steps through it at
+  30 fps in headless Chromium and ffmpeg encodes the frames. render-film.mjs
+  --stills renders single frames; through its server, #play plays the film in
+  real time and #t=33000 holds one frame.
+
+  The footage is real: capture-film-footage.mjs records it from the lab into
+  ~/.cache/webcon-templates/film/footage/ (outside the lab tree) as numbered
+  JPEG frames at 30 fps, which render-film.mjs serves at /cache/footage/;
+  a clip shows the frame that belongs to the film's time, so footage seeks as
+  exactly as everything else. Facts and copy live in FILM; the narration and
+  its timing, word by word, in audio/narration.json (generate-film-audio.mjs).
+  Every number is one of the extension's documented facts (README.md,
+  Documentation/Templates.md, Documentation/Developer/Architecture.md).
+-->
+<style>
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: block; src: url(../../Resources/Public/Themes/QuietPages/Fonts/Geist-Variable.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: block; src: url(../../Resources/Public/Themes/QuietPages/Fonts/GeistMono-Variable.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: normal; font-display: block; src: url(../../Resources/Public/Themes/QuietPages/Fonts/newsreader-latin.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: italic; font-display: block; src: url(../../Resources/Public/Themes/QuietPages/Fonts/newsreader-latin-italic.woff2) format("woff2"); }
+:root {
+  --stage: #070709;
+  --ink: #f4f1ec;
+  --muted: #aaa39b;
+  --soft: #7a746d;
+  --line: rgb(255 255 255 / 0.1);
+  --accent: #f0c38e;
+  --accent-2: #9fb4ff;
+  --ok: #86efac;
+  --frame: #141417;
+  --sans: "Geist", system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--stage); }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--stage); }
+.layer { position: absolute; inset: 0; }
+.persp { perspective: 2200px; perspective-origin: 50% 40%; }
+#aura { position: absolute; inset: 0; }
+.grain { position: absolute; inset: 0; opacity: 0.5; pointer-events: none; z-index: 40; }
+.vignette { position: absolute; inset: 0; z-index: 41; pointer-events: none; background: radial-gradient(120% 95% at 50% 45%, transparent 58%, rgb(0 0 0 / 0.5) 100%); }
+.blackout { position: absolute; inset: 0; z-index: 60; background: #000; opacity: 0; }
+
+/* Type */
+.eyebrow { font-family: var(--mono); font-size: 17px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.headline { position: absolute; inset-inline: 0; text-align: center; font-family: var(--serif); font-size: 96px; font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
+.headline em, .serif em { font-style: italic; color: var(--accent); }
+.headline span, .h2 span, .end-head span { display: inline-block; }
+.h2 { font-family: var(--serif); font-size: 68px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
+.lead { font-size: 29px; color: var(--muted); letter-spacing: -0.01em; line-height: 1.4; }
+.mono { font-family: var(--mono); }
+
+/* Glass */
+.glass { background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03)); border: 1px solid rgb(255 255 255 / 0.12); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 40px 90px -50px rgb(0 0 0 / 0.9); backdrop-filter: blur(22px) saturate(1.35); border-radius: 24px; }
+.chip { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px; border-radius: 999px; font-size: 22px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.chip b { font-family: var(--mono); font-weight: 500; color: var(--accent); font-size: 19px; }
+.chip i { width: 12px; height: 12px; border-radius: 99px; flex: none; }
+
+/* The mark: ten tiles, one per template, in its colour. */
+.mark { position: relative; display: grid; grid-template-columns: repeat(5, var(--tile, 22px)); gap: var(--gap, 7px); }
+.mark i { display: block; width: var(--tile, 22px); height: var(--tile, 22px); border-radius: calc(var(--tile, 22px) * 0.28); }
+
+/* Captions: the film autoplays muted. */
+.subtitle { position: absolute; inset-inline: 0; bottom: 26px; margin-inline: auto; width: max-content; max-width: min(1560px, calc(100% - 140px)); padding: 9px 22px 10px; border-radius: 14px; background: rgb(7 7 9 / 0.7); backdrop-filter: blur(10px); color: #f6f3ee; font-size: 28px; font-weight: 450; line-height: 1.32; letter-spacing: -0.005em; text-align: center; text-wrap: balance; opacity: 0; z-index: 50; }
+
+/* Browser frame */
+.frame { position: absolute; border-radius: 18px; background: var(--frame); border: 1px solid var(--line); overflow: hidden; box-shadow: 0 60px 140px -50px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(0 0 0 / 0.4); }
+.frame-bar { height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+.frame-bar i { width: 12px; height: 12px; border-radius: 99px; background: rgb(255 255 255 / 0.16); }
+.frame-url { margin-left: 20px; height: 26px; padding: 0 14px; border-radius: 8px; background: rgb(255 255 255 / 0.06); color: var(--muted); font-size: 15px; display: flex; align-items: center; font-family: var(--mono); white-space: nowrap; }
+.frame-tag { margin-left: auto; font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+.frame-view { position: absolute; left: 0; top: 40px; right: 0; bottom: 0; overflow: hidden; background: #fff; }
+.frame-view img, .tile img, .shot img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* 0 · Opener */
+.gallery { position: absolute; inset: 0; perspective: 1900px; perspective-origin: 50% 46%; }
+.strip { position: absolute; left: 0; top: 400px; width: 1920px; height: 440px; transform-style: preserve-3d; }
+.card { position: absolute; top: 0; width: 760px; height: 428px; border-radius: 16px; overflow: hidden; border: 1px solid rgb(255 255 255 / 0.12); background: #1a1a1d; box-shadow: 0 50px 110px -40px rgb(0 0 0 / 0.9); }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.skeleton { position: absolute; inset: 0; background: #d8d8d8; opacity: 0; }
+.skeleton b { position: absolute; display: block; background: #b9b9b9; border-radius: 3px; }
+
+/* 1 · Title */
+.title { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.title-row { display: flex; align-items: center; gap: 44px; }
+.wordmark { font-family: var(--serif); font-size: 176px; font-weight: 400; letter-spacing: -0.035em; line-height: 1; display: flex; gap: 0.22em; }
+.wordmark span { display: inline-block; }
+.wordmark em { font-style: italic; color: var(--accent); }
+.subline { font-size: 36px; font-weight: 400; color: var(--muted); letter-spacing: -0.01em; }
+.key { font-family: var(--mono); font-size: 21px; letter-spacing: 0.08em; color: var(--muted); }
+
+/* HUD: chapter, top left, from the montage to the end of "how it works". */
+.hud { position: absolute; left: 150px; top: 22px; z-index: 45; display: flex; align-items: center; gap: 22px; }
+.hud-line { display: flex; align-items: baseline; gap: 12px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+.hud-line b { color: var(--accent); font-weight: 600; }
+.hud-line em { font-style: normal; color: var(--ink); display: inline-block; }
+.hud-bars { display: flex; gap: 6px; }
+.hud-bars i { position: relative; width: 44px; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.14); overflow: hidden; }
+.hud-bars s { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+.hud-brand { position: absolute; right: 150px; top: 18px; z-index: 45; display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 26px; letter-spacing: -0.01em; }
+
+/* 2 · Montage */
+.label { position: absolute; left: 182px; bottom: 112px; z-index: 6; display: flex; align-items: center; gap: 22px; padding: 18px 28px 18px 22px; border-radius: 20px; background: rgb(10 10 12 / 0.62); backdrop-filter: blur(18px) saturate(1.3); border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8); }
+.label .n { font-family: var(--mono); font-size: 18px; color: var(--soft); letter-spacing: 0.08em; }
+.label .dot { width: 14px; height: 14px; border-radius: 99px; }
+.label .name { font-family: var(--serif); font-size: 46px; line-height: 1; letter-spacing: -0.02em; }
+.label .vert { font-size: 22px; color: var(--muted); }
+.grid-head { position: absolute; inset-inline: 0; top: 150px; text-align: center; }
+.tile { position: absolute; border-radius: 12px; overflow: hidden; background: #1a1a1d; border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 30px 70px -36px rgb(0 0 0 / 0.9); }
+.tile-name { position: absolute; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.tile-name i { width: 10px; height: 10px; border-radius: 99px; }
+
+/* 3 · Signature moments */
+.sig-copy { position: absolute; left: 150px; top: 330px; width: 560px; }
+.sig-copy .name { margin-top: 18px; font-family: var(--serif); font-size: 76px; line-height: 1; letter-spacing: -0.025em; }
+.sig-copy .what { margin-top: 22px; font-size: 30px; line-height: 1.32; color: var(--muted); }
+.sig-copy .bar { margin-top: 30px; width: 64px; height: 4px; border-radius: 4px; }
+.wall-wrap { position: absolute; inset: 0; perspective: 2000px; perspective-origin: 50% 40%; mask-image: radial-gradient(130% 100% at 50% 48%, #000 52%, transparent 92%); }
+.wall { position: absolute; left: 0; top: 0; display: grid; grid-template-columns: repeat(20, 216px); gap: 14px; transform-origin: 0 0; }
+.wall img { width: 216px; height: 135px; object-fit: cover; object-position: top; border-radius: 9px; outline: 1px solid rgb(255 255 255 / 0.08); display: block; }
+.veil { position: absolute; inset: 0; background: linear-gradient(rgb(7 7 9 / 0.92) 0, rgb(7 7 9 / 0) 150px), radial-gradient(820px 460px at 50% 50%, rgb(7 7 9 / 0.9) 0%, rgb(7 7 9 / 0.55) 62%, rgb(7 7 9 / 0.12) 100%); opacity: 0; }
+.count { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.count b { font-family: var(--serif); font-size: 300px; font-weight: 400; letter-spacing: -0.04em; line-height: 0.86; font-variant-numeric: tabular-nums lining-nums; }
+.count span { font-size: 40px; color: var(--muted); letter-spacing: -0.01em; }
+
+/* 4 · Edit on the page */
+.bullets { position: absolute; left: 1468px; top: 250px; width: 360px; display: flex; flex-direction: column; gap: 44px; }
+.bullet { display: flex; gap: 18px; align-items: flex-start; }
+.bullet .tick { position: relative; flex: none; width: 38px; height: 38px; border-radius: 99px; border: 1.5px solid rgb(255 255 255 / 0.25); }
+.bullet .tick-on { position: absolute; inset: -1.5px; border-radius: 99px; background: var(--ink); opacity: 0; display: grid; place-items: center; color: #0a0a0c; }
+.bullet .tick-on svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bullet p { font-size: 31px; font-weight: 560; letter-spacing: -0.02em; line-height: 1.15; }
+.bullet p small { display: block; margin-top: 8px; font-size: 21px; font-weight: 400; letter-spacing: -0.005em; color: var(--muted); line-height: 1.38; }
+.cursor { position: absolute; left: 0; top: 0; width: 30px; height: 36px; z-index: 30; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45)); opacity: 0; }
+.cursor svg { width: 30px; height: 36px; }
+.ripple { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 99px; border: 2px solid var(--accent); background: rgb(240 195 142 / 0.2); opacity: 0; z-index: 29; }
+.site-tag { position: absolute; z-index: 7; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgb(10 10 12 / 0.7); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / 0.12); font-size: 18px; font-weight: 500; }
+.site-tag i { width: 10px; height: 10px; border-radius: 99px; }
+
+/* 5 · How it works */
+.pkg { position: absolute; left: 150px; top: 430px; width: 480px; height: 220px; padding: 34px 36px; display: flex; flex-direction: column; gap: 14px; }
+.pkg .key { font-size: 30px; color: var(--ink); letter-spacing: 0; }
+.pkg p { font-size: 22px; color: var(--muted); line-height: 1.38; }
+.sets { position: absolute; left: 1010px; top: 196px; display: flex; flex-direction: column; gap: 12px; }
+.set { height: 56px; padding: 0 22px; border-radius: 14px; display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 500; white-space: nowrap; }
+.set i { width: 12px; height: 12px; border-radius: 99px; flex: none; }
+.set code { font-family: var(--mono); font-size: 16px; color: var(--soft); margin-left: 8px; }
+.wires { position: absolute; inset: 0; overflow: visible; }
+.wires path { fill: none; stroke: rgb(255 255 255 / 0.22); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.arch-count { position: absolute; left: 150px; top: 150px; display: flex; align-items: flex-end; gap: 30px; }
+.arch-count b { font-family: var(--serif); font-size: 230px; font-weight: 400; letter-spacing: -0.045em; line-height: 0.82; font-variant-numeric: lining-nums; }
+.arch-count span { font-size: 46px; font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; padding-bottom: 10px; }
+.arch-count span small { display: block; font-size: 25px; font-weight: 400; color: var(--muted); letter-spacing: -0.01em; margin-top: 8px; }
+.archs { position: absolute; left: 150px; top: 430px; width: 860px; display: flex; flex-wrap: wrap; gap: 12px; }
+.archs .chip { font-family: var(--mono); font-size: 20px; height: 48px; padding: 0 20px; }
+.skin { position: absolute; left: 1080px; top: 196px; width: 700px; height: 394px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.9); background: #18181b; }
+.skin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.skin-label { position: absolute; left: 1080px; top: 612px; font-size: 23px; color: var(--muted); }
+.skin-label b { color: var(--ink); font-weight: 560; }
+.code { position: absolute; left: 1080px; top: 680px; width: 700px; padding: 22px 26px; font-family: var(--mono); font-size: 19px; line-height: 32px; color: #d6d3d1; white-space: pre; }
+.code .t { color: #fbbf77; }
+.code .a { color: #9fb4ff; }
+.code .s { color: #a7f3c0; }
+.code .c { color: #78716c; }
+.pipe { position: absolute; left: 150px; top: 250px; width: 1620px; height: 320px; }
+.node { position: absolute; top: 0; height: 270px; padding: 30px 30px; display: flex; flex-direction: column; gap: 14px; }
+.node small { font-family: var(--mono); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+.node b { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.node p { font-size: 21px; color: var(--muted); line-height: 1.38; }
+.node .badge { align-self: flex-start; font-family: var(--mono); font-size: 15px; padding: 5px 11px; border-radius: 8px; color: #052e16; background: var(--ok); font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.filters span { font-family: var(--mono); font-size: 17px; padding: 7px 12px; border-radius: 8px; border: 1px solid rgb(255 255 255 / 0.14); color: var(--muted); }
+.arrow { position: absolute; top: 124px; height: 2px; background: linear-gradient(90deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.55)); transform-origin: 0 50%; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -5px; width: 12px; height: 12px; border-top: 2px solid rgb(255 255 255 / 0.55); border-right: 2px solid rgb(255 255 255 / 0.55); transform: rotate(45deg); }
+.cmds { position: absolute; left: 150px; top: 610px; display: flex; flex-direction: column; gap: 14px; }
+.cmd { font-family: var(--mono); font-size: 23px; color: #d6d3d1; padding: 14px 20px; border-radius: 12px; }
+.cmd span { color: var(--soft); }
+
+/* 6 · End */
+.end-tiles { position: absolute; inset: 0; }
+.end-copy { position: absolute; inset-inline: 0; top: 640px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
+.end-head { font-family: var(--serif); font-size: 92px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; }
+.end-head em { font-style: italic; color: var(--accent); }
+.cta { position: relative; font-family: var(--mono); font-size: 30px; color: var(--ink); letter-spacing: 0.01em; }
+.cta i { position: absolute; left: 0; right: 0; bottom: -12px; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.end-note { font-size: 24px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="aura" width="1920" height="1080"></canvas>
+</div>
+<script>
+// ---------------------------------------------------------------------------
+// Copy, facts and timing (milliseconds). Everything the film says is here.
+// ---------------------------------------------------------------------------
+const TEMPLATES = [
+  { slug: 'odera', name: 'Odera', vertical: 'Esthetic dental studio', color: '#4a57ff' },
+  { slug: 'ombra', name: 'Ombra', vertical: 'Fine-dining tasting counter', color: '#e08a36' },
+  { slug: 'quell', name: 'Quell', vertical: 'Architect and engineer portfolio', color: '#9db1c7' },
+  { slug: 'fernlow', name: 'Fernlow', vertical: 'Therapy practice', color: '#f0466b' },
+  { slug: 'atelier-ko', name: 'Atelier Kō', vertical: 'Furniture workshop and catalogue', color: '#b07a45' },
+  { slug: 'parley', name: 'Parley', vertical: 'SaaS and AI agent', color: '#f59a3c' },
+  { slug: 'ocra', name: 'Ocra', vertical: 'Ceramics studio and workshops', color: '#f6a35a' },
+  { slug: 'halftone', name: 'Halftone', vertical: 'Photo-led news magazine', color: '#ef3138' },
+  { slug: 'quiet-pages', name: 'Quiet Pages', vertical: 'Independent journal', color: '#8aa0c4' },
+  { slug: 'yoga-fitness', name: 'Yoga Fitness', vertical: 'Yoga studio', color: '#adb88c' },
+];
+const FILM = {
+  duration: 89000,
+  poster: 29600,
+  url: 'typo3-lab.webconsulting.at/templates/',
+  scenes: {
+    open: [0, 8300], title: [8300, 13300], montage: [13300, 30300], signature: [30300, 44700],
+    edit: [44700, 62300], how: [62300, 80000], end: [80000, 89000],
+  },
+  open: { first: 'Modern templates look <em>wonderful.</em>', second: 'The CMS site built from one <em>rarely does.</em>', cards: ['odera', 'ombra', 'quell', 'parley', 'halftone'] },
+  title: { first: 'Ten', second: 'templates', sub: 'Complete sites for TYPO3 v14, rebuilt from MIT originals', key: 'webcon_templates' },
+  chapters: ['The ten', 'Signature moments', 'Edit on the page', 'How it works'],
+  grid: { head: 'Ten templates, ten complete sites' },
+  signature: [
+    { clip: 'sig-odera-track', slug: 'odera', what: 'Pinned scroll scenes: the hero seam, the treatment track.', from: 0.3, speed: 2 },
+    { clip: 'sig-ombra-menu', slug: 'ombra', what: 'A dark, ember-lit tasting menu.', from: 0.4 },
+    { clip: 'sig-halftone-front', slug: 'halftone', what: 'A photo-led magazine front page.', from: 0.3 },
+    { clip: 'sig-quiet-pages-dark', slug: 'quiet-pages', what: 'A quiet journal, in light or dark.', from: 1.25 },
+    { clip: 'sig-yoga-hero', slug: 'yoga-fitness', what: 'A calm, inset photo hero that sets the pace.', from: 0.2 },
+  ],
+  // The pages of the ten sites, home and 404 included; link pages (doktype 3) only
+  // redirect and do not count (README, Documentation/Templates.md).
+  pages: { count: 237, label: 'pages in all, ready to edit' },
+  edit: {
+    // Visual Editor footage: [clip, template, from (s into the clip), film start, film end]
+    bullets: [
+      ['Type on the page', 'Headlines and text change where they sit.'],
+      ['The site’s own library', 'Its elements, each with a live preview.'],
+      ['Drag it in', 'It lands in the site’s own style.'],
+    ],
+  },
+  how: {
+    pkg: { key: 'webcon_templates', text: 'One TYPO3 v14 extension. Add a template’s set to a site, and the site looks like the original.' },
+    archetypes: ['hero', 'marquee', 'statement', 'split', 'itemlist', 'cards', 'banner', 'team', 'testimonials', 'faq', 'pricing', 'facts', 'logos', 'contact', 'cta', 'posts', 'gallery', 'tabs'],
+    skins: ['odera', 'ombra', 'quell', 'fernlow', 'parley', 'yoga-fitness'],
+    filters: ['strip', 'scope', 'assets', 'links', 'text', 'labels', 'css', 'fluid'],
+  },
+  end: { head: 'Ten templates. <em>One extension.</em>', note: 'Ten sites and 237 pages, live in the lab' },
+};
+// The footage, served by render-film.mjs from ~/.cache/webcon-templates/film/footage/.
+const FOOT = '/cache/footage/';
+
+const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+const INOUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
+const SOFT = 'cubic-bezier(0.45, 0, 0.25, 1)';
+const $ = (id) => document.getElementById(id);
+const stage = $('stage');
+const custom = [];
+const clips = [];
+const bySlug = Object.fromEntries(TEMPLATES.map((t) => [t.slug, t]));
+const check = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+
+// The aura behind everything: three soft lights whose colours follow the story.
+const AURA = [
+  [0, ['#2b2f3d', '#1c1f29', '#2c2632'], 0],
+  [1600, ['#3a3346', '#22263a', '#3a2c2a'], 0.6],
+  [4200, ['#3a3346', '#22263a', '#3a2c2a'], 0.55],
+  [6400, ['#2a2a2e', '#1d1d21', '#232327'], 0.35],
+  [8300, ['#2a2a2e', '#1d1d21', '#232327'], 0.3],
+  [9800, ['#c7863f', '#4a57ff', '#ef3138'], 0.85],
+  [13300, ['#8a6a44', '#33407a', '#5a2b2b'], 0.6],
+  [30300, ['#6a5638', '#2a3a6a', '#5a3a2a'], 0.6],
+  [39000, ['#3a3f6a', '#5a4630', '#24304a'], 0.6],
+  [44700, ['#2f4a8a', '#7a5a34', '#24304a'], 0.6],
+  [62300, ['#5a4630', '#2f3f7a', '#2c5a52'], 0.6],
+  [73900, ['#2c5a52', '#5a4630', '#3a2f6a'], 0.6],
+  [80000, ['#c7863f', '#4a57ff', '#ef3138'], 0.9],
+  [87600, ['#c7863f', '#4a57ff', '#ef3138'], 0.8],
+  [89000, ['#c7863f', '#4a57ff', '#ef3138'], 0],
+];
+
+// ---------------------------------------------------------------------------
+// Helpers (the Desiderio film's, unchanged in spirit)
+// ---------------------------------------------------------------------------
+function node(tag, cls, parent, html) {
+  const element = document.createElement(tag);
+  if (cls) element.className = cls;
+  if (html != null) element.innerHTML = html;
+  (parent ?? stage).append(element);
+  return element;
+}
+function place(element, x, y, w, h) {
+  Object.assign(element.style, { left: `${x}px`, top: `${y}px` });
+  if (w != null) element.style.width = `${w}px`;
+  if (h != null) element.style.height = `${h}px`;
+  return element;
+}
+// One paused animation per element: [t, styles, easing to the next step].
+function track(element, steps) {
+  const t0 = steps[0][0];
+  const t1 = steps[steps.length - 1][0];
+  const span = Math.max(1, t1 - t0);
+  const frames = steps.map(([t, style, easing]) => ({ ...style, offset: (t - t0) / span, easing: easing ?? 'linear' }));
+  element.animate(frames, { duration: span, delay: t0, fill: 'both' }).pause();
+}
+const pose = ({ x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1 } = {}) => `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`;
+function life(element, tIn, tOut, { from = { y: 30 }, rest = {}, exit = { y: -16 }, blur = 9, inDur = 700, outDur = 420, ease = OUT, opacity = 1 } = {}) {
+  const at = (p, b, o) => ({ opacity: o, transform: pose({ ...rest, ...p }), filter: `blur(${b}px)` });
+  const steps = [[tIn, at(from, blur, 0), ease], [tIn + inDur, at({}, 0, opacity)]];
+  if (tOut != null) steps.push([tOut - outDur, at({}, 0, opacity), INOUT], [tOut, at(exit, blur / 2, 0)]);
+  track(element, steps);
+}
+// Words (or letters) that rise in one after another; <em> stays one word group.
+function splitInto(element, html, unit) {
+  element.innerHTML = '';
+  const holder = document.createElement('div');
+  holder.innerHTML = html;
+  const spans = [];
+  const walk = (source, target, italic) => {
+    for (const child of [...source.childNodes]) {
+      if (child.nodeType === 3) {
+        const parts = unit === 'word' ? child.textContent.split(/(\s+)/) : [...child.textContent];
+        for (const part of parts) {
+          if (part === '') continue;
+          if (/^\s+$/.test(part)) { target.append(' '); continue; }
+          const span = document.createElement(italic ? 'em' : 'span');
+          if (italic) span.style.display = 'inline-block';
+          span.textContent = part;
+          target.append(span);
+          spans.push(span);
+        }
+      } else {
+        walk(child, target, child.tagName === 'EM' || italic);
+      }
+    }
+  };
+  walk(holder, element, false);
+  return spans;
+}
+function rise(spans, start, step, until, { y = 0.36, blur = 9, duration = 680 } = {}) {
+  spans.forEach((span, i) => {
+    const t = start + i * step;
+    const steps = [[t, { opacity: 0, transform: `translateY(${y}em)`, filter: `blur(${blur}px)` }, OUT], [t + duration, { opacity: 1, transform: 'translateY(0em)', filter: 'blur(0px)' }]];
+    if (until) steps.push([until[0] + i * 18, { opacity: 1, transform: 'translateY(0em)', filter: 'blur(0px)' }, INOUT], [until[1] + i * 18, { opacity: 0, transform: `translateY(${-y / 2}em)`, filter: `blur(${blur / 2}px)` }]);
+    track(span, steps);
+  });
+}
+function text(tag, cls, parent, content, start, step, until, options) {
+  const element = node(tag, cls, parent);
+  rise(splitInto(element, content, 'word'), start, step, until, options);
+  return element;
+}
+function picture(src, parent, cls) {
+  const img = document.createElement('img');
+  if (src) img.src = src;
+  img.alt = '';
+  img.decoding = 'sync';
+  if (cls) img.className = cls;
+  parent.append(img);
+  return img;
+}
+function frame(parent, x, y, w, h, url, tag = '') {
+  const box = node('div', 'frame', parent, `<div class="frame-bar"><i></i><i></i><i></i><span class="frame-url">${url}</span><span class="frame-tag">${tag}</span></div><div class="frame-view"></div>`);
+  place(box, x, y, w, h);
+  return { box, view: box.querySelector('.frame-view'), url: box.querySelector('.frame-url'), tag: box.querySelector('.frame-tag') };
+}
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (p) => 1 - Math.pow(1 - clamp(p), 4);
+const smooth = (p) => { p = clamp(p); return p * p * (3 - 2 * p); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const pad = (n, w = 4) => String(n).padStart(w, '0');
+function rng(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const S = FILM.scenes;
+
+// ---------------------------------------------------------------------------
+// Footage: an <img> that shows the clip's frame for the film's time. A clip
+// plays in windows [from, to) starting at frame f0 at `speed` (1 = real time);
+// outside its windows it keeps the nearest frame (its layer hides it).
+// ---------------------------------------------------------------------------
+let FOOTAGE = {};
+class Clip {
+  constructor(parent, name, { small = false, cls } = {}) {
+    this.name = name;
+    this.dir = `${FOOT}${name}${small ? '-small' : ''}/`;
+    this.frames = FOOTAGE[name]?.frames ?? 1;
+    this.windows = [];
+    this.img = picture('', parent, cls);
+    this.current = -1;
+    clips.push(this);
+  }
+  play(from, to, f0 = 0, speed = 1) {
+    this.windows.push([from, to, f0, speed]);
+    return this;
+  }
+  /** The clip's own time (ms) at film time t, from the window that covers t. */
+  timeAt(t) {
+    if (!this.windows.length) return 0;
+    let best = this.windows[0];
+    for (const w of this.windows) {
+      if (t >= w[0] && t < w[1]) { best = w; break; }
+      if (t >= w[1]) best = w;
+    }
+    const [from, to, f0, speed] = best;
+    return (f0 * 1000) / 30 + (clamp(t, from, to - 1) - from) * speed;
+  }
+  frameAt(t) {
+    return clamp(Math.floor((this.timeAt(t) * 30) / 1000 + 1e-6), 0, this.frames - 1);
+  }
+  update(t) {
+    const f = this.frameAt(t);
+    if (f === this.current) return null;
+    this.current = f;
+    this.img.src = `${this.dir}${pad(f)}.jpg`;
+    return this.img.decode().catch(() => {});
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The aura and the grain: functions of the time, drawn on every seek.
+// ---------------------------------------------------------------------------
+const auraCtx = $('aura').getContext('2d');
+function auraAt(t) {
+  let i = 0;
+  while (i < AURA.length - 2 && t >= AURA[i + 1][0]) i++;
+  const [t0, c0, k0] = AURA[i];
+  const [t1, c1, k1] = AURA[Math.min(i + 1, AURA.length - 1)];
+  const p = smooth((t - t0) / Math.max(1, t1 - t0));
+  return { colours: c0.map((c, j) => hex(c).map((v, n) => lerp(v, hex(c1[j])[n], p))), strength: lerp(k0, k1, p) };
+}
+custom.push((t) => {
+  const { colours, strength } = auraAt(t);
+  const s = t / 1000;
+  auraCtx.globalCompositeOperation = 'source-over';
+  auraCtx.fillStyle = '#070709';
+  auraCtx.fillRect(0, 0, 1920, 1080);
+  auraCtx.globalCompositeOperation = 'lighter';
+  [
+    [0.28 + 0.1 * Math.sin(s * 0.21), 0.36 + 0.1 * Math.cos(s * 0.17), 940],
+    [0.74 + 0.09 * Math.cos(s * 0.19 + 1), 0.3 + 0.12 * Math.sin(s * 0.15 + 2), 840],
+    [0.55 + 0.14 * Math.sin(s * 0.13 + 4), 0.82 + 0.08 * Math.cos(s * 0.23 + 1), 1030],
+  ].forEach(([x, y, r], i) => {
+    const [R, G, B] = colours[i].map(Math.round);
+    const gradient = auraCtx.createRadialGradient(x * 1920, y * 1080, 0, x * 1920, y * 1080, r);
+    gradient.addColorStop(0, `rgba(${R},${G},${B},${0.5 * strength})`);
+    gradient.addColorStop(0.45, `rgba(${R},${G},${B},${0.2 * strength})`);
+    gradient.addColorStop(1, `rgba(${R},${G},${B},0)`);
+    auraCtx.fillStyle = gradient;
+    auraCtx.fillRect(0, 0, 1920, 1080);
+  });
+  auraCtx.globalCompositeOperation = 'source-over';
+});
+const grain = node('div', 'grain');
+// ?grain=0 renders without grain (render-film.mjs --query=grain=0, for encoder tests).
+const GRAIN = Number(new URLSearchParams(location.search).get('grain') ?? 1);
+grain.style.opacity = String(0.5 * GRAIN);
+{
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const image = ctx.createImageData(256, 256);
+  const random = rng(7);
+  for (let i = 0; i < image.data.length; i += 4) {
+    const v = random() * 255;
+    image.data[i] = image.data[i + 1] = image.data[i + 2] = v;
+    image.data[i + 3] = Math.round(random() * 20);
+  }
+  ctx.putImageData(image, 0, 0);
+  grain.style.backgroundImage = `url(${canvas.toDataURL()})`;
+}
+custom.push((t) => {
+  const random = rng(Math.floor(t / 66) + 1);
+  grain.style.backgroundPosition = `${Math.floor(random() * 256)}px ${Math.floor(random() * 256)}px`;
+});
+
+function mark(parent, tile = 22, gap = 7) {
+  const element = node('div', 'mark', parent, TEMPLATES.map((t) => `<i style="background:${t.color}"></i>`).join(''));
+  element.style.setProperty('--tile', `${tile}px`);
+  element.style.setProperty('--gap', `${gap}px`);
+  return element;
+}
+
+// ---------------------------------------------------------------------------
+// Narration: lines, their real lengths and word times (narration.json).
+// ---------------------------------------------------------------------------
+let NARRATION = { lines: [] };
+/** Film time of the n-th spoken word (1-based line, 0-based word) of a line. */
+function wordAt(line, index, fallback) {
+  const l = NARRATION.lines[line - 1];
+  const w = l?.words?.[index];
+  return l && w ? l.at + w.start : fallback;
+}
+/** Film times of the words of a line that start a list item ("A", "An", "And"). */
+function itemStarts(line) {
+  const l = NARRATION.lines[line - 1];
+  if (!l?.words?.length) return [];
+  return l.words.map((w, i) => ({ ...w, i })).filter((w, i) => i === 0 || /^(A|An|And)$/.test(w.word) && !/^(A|An)$/.test(l.words[i - 1]?.word ?? '')).map((w) => l.at + w.start);
+}
+
+// ---------------------------------------------------------------------------
+// 0 · Opener (0 – 8.3 s): beautiful templates, then what a CMS usually makes of them
+// ---------------------------------------------------------------------------
+function buildOpen() {
+  const [, end] = S.open;
+  const layer = node('section', 'layer');
+  text('h1', 'headline', layer, FILM.open.first, 500, 95, [3500, 3950]).style.top = '150px';
+  text('h1', 'headline', layer, FILM.open.second, 3900, 85, [7200, 7650]).style.top = '150px';
+
+  const gallery = node('div', 'gallery', layer);
+  const strip = node('div', 'strip', gallery);
+  const drain = 4300;
+  FILM.open.cards.forEach((slug, i) => {
+    const card = node('div', 'card', strip);
+    card.style.left = `${-370 + i * 540}px`;
+    const img = picture(`${FOOT}home-${slug}/0000.jpg`, card);
+    // The generic page a CMS usually makes of it: grey boxes.
+    const skeleton = node('div', 'skeleton', card, '<b style="left:5%;top:5%;width:14%;height:5%"></b><b style="left:60%;top:6%;width:34%;height:3.5%"></b><b style="left:5%;top:17%;width:90%;height:38%;background:#c6c6c6"></b><b style="left:5%;top:61%;width:50%;height:6%"></b><b style="left:5%;top:71%;width:36%;height:4%"></b><b style="left:5%;top:82%;width:27%;height:9%;background:#a9a9a9"></b><b style="left:62%;top:61%;width:33%;height:30%"></b>');
+    const z = -Math.abs(i - 2) * 160;
+    const tIn = 300 + i * 110;
+    track(card, [
+      [tIn, { opacity: 0, transform: pose({ y: 60, z: z - 200, ry: -18 + i * 9 }), filter: 'blur(12px)' }, OUT],
+      [tIn + 1100, { opacity: 1, transform: pose({ z, ry: -18 + i * 9 }), filter: 'blur(0px)' }, 'linear'],
+      [7000, { opacity: 1, transform: pose({ x: -60, z, ry: -16 + i * 8 }), filter: 'blur(0px)' }, 'cubic-bezier(0.7, 0, 0.84, 0)'],
+      [7900, { opacity: 0, transform: pose({ x: (2 - i) * 540, y: 0, z: -900, ry: 0, s: 0.2 }), filter: 'blur(14px)' }],
+    ]);
+    const t = drain + i * 220;
+    track(img, [[t, { filter: 'grayscale(0) brightness(1) blur(0px)' }, INOUT], [t + 900, { filter: 'grayscale(1) brightness(0.7) blur(3px)' }]]);
+    track(skeleton, [[t + 250, { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, INOUT], [t + 1150, { opacity: 0.94, clipPath: 'inset(0 0% 0 0)' }]]);
+  });
+  track(strip, [[0, { transform: 'translateX(40px)' }, 'linear'], [7000, { transform: 'translateX(-60px)' }]]);
+
+  // Ten tiles gather where the cards vanished: the title's mark.
+  const m = mark(layer, 22, 7);
+  place(m, 960 - (5 * 22 + 4 * 7) / 2, 540 - (2 * 22 + 7) / 2);
+  track(m, [[7500, { opacity: 0, transform: 'scale(0.4)', filter: 'blur(8px)' }, OUT], [8200, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], [end, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], [end + 1, { opacity: 0, transform: 'scale(1)', filter: 'blur(0px)' }]]);
+}
+
+// ---------------------------------------------------------------------------
+// 1 · Title (8.3 – 13.3 s)
+// ---------------------------------------------------------------------------
+function buildTitle() {
+  const [start, end] = S.title;
+  const layer = node('section', 'layer title');
+  const key = node('div', 'key', layer, FILM.title.key);
+  const row = node('div', 'title-row', layer);
+  const m = mark(row, 34, 10);
+  const word = node('div', 'wordmark', row, `<span>${FILM.title.first}</span><em>${FILM.title.second}</em>`);
+  const sub = node('div', 'subline', layer, FILM.title.sub);
+  // The mark starts alone in the middle, where the opener left it, then
+  // slides aside for the name.
+  const markBox = m.getBoundingClientRect();
+  const dx = 960 - (markBox.left + markBox.width / 2);
+  const dy = 540 - (markBox.top + markBox.height / 2);
+  const scale0 = (5 * 22 + 4 * 7) / markBox.width;
+  track(m, [[start, { transform: `translate(${dx}px, ${dy}px) scale(${scale0})` }], [start + 500, { transform: `translate(${dx}px, ${dy}px) scale(${scale0})` }, 'cubic-bezier(0.65, 0, 0.35, 1)'], [start + 1500, { transform: 'translate(0px, 0px) scale(1)' }]]);
+  [...m.children].forEach((tile, i) => track(tile, [[start + 200 + i * 60, { transform: 'scale(1) rotate(0deg)' }, OUT], [start + 650 + i * 60, { transform: 'scale(1.18) rotate(8deg)' }, OUT], [start + 1050 + i * 60, { transform: 'scale(1) rotate(0deg)' }]]));
+  rise([...word.children], start + 1050, 220, null, { y: 0.32, blur: 14, duration: 900 });
+  life(sub, start + 1900, null, { from: { y: 16 }, blur: 6 });
+  life(key, start + 2300, null, { from: { y: -10 }, blur: 4 });
+  track(layer, [[start - 1, { opacity: 0, transform: 'scale(1)', filter: 'blur(0px)' }], [start, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], [end - 700, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, INOUT], [end, { opacity: 0, transform: 'scale(1.06)', filter: 'blur(10px)' }]]);
+}
+
+// ---------------------------------------------------------------------------
+// 2 · The ten: one cut per name the narrator says (13.3 – 30.3 s)
+// ---------------------------------------------------------------------------
+const MF = { x: 150, y: 72, w: 1620, h: 951 }; // the montage frame: 40 px bar + 1620 × 911 view
+function buildMontage() {
+  const [start, end] = S.montage;
+  const layer = node('section', 'layer persp');
+  // Cut 150 ms before each item is spoken; fall back to an even rhythm.
+  let cuts = [...itemStarts(4), ...itemStarts(5)].map((t) => t - 150);
+  if (cuts.length !== 10) cuts = TEMPLATES.map((_, i) => start + 200 + i * 1350);
+  cuts[0] = Math.max(start + 100, cuts[0]);
+  const gridAt = Math.max(cuts[9] + 1500, NARRATION.lines[4] ? NARRATION.lines[4].at + NARRATION.lines[4].duration - 300 : cuts[9] + 1700);
+
+  const { box, view, url } = frame(layer, MF.x, MF.y, MF.w, MF.h, '');
+  track(box, [
+    [start - 200, { opacity: 0, transform: pose({ y: 80, z: -200, rx: 8 }), filter: 'blur(14px)' }, OUT],
+    [start + 500, { opacity: 1, transform: pose({}), filter: 'blur(0px)' }],
+    [gridAt, { opacity: 1, transform: pose({}), filter: 'blur(0px)' }, OUT],
+    [gridAt + 350, { opacity: 0, transform: pose({}), filter: 'blur(0px)' }],
+  ]);
+  const shots = TEMPLATES.map((t, i) => {
+    const holder = node('div', 'shot', view);
+    Object.assign(holder.style, { position: 'absolute', inset: '0', overflow: 'hidden' });
+    const clip = new Clip(holder, `home-${t.slug}`);
+    const a = cuts[i];
+    const b = i < 9 ? cuts[i + 1] + 400 : gridAt + 2000;
+    clip.play(a - 400, b, 0, 1);
+    if (i > 0) track(holder, [[a - 1, { opacity: 0, transform: 'translateX(9%) scale(1.06)', filter: 'blur(10px)' }, OUT], [a + 380, { opacity: 1, transform: 'translateX(0%) scale(1)', filter: 'blur(0px)' }]]);
+    return { holder, clip, a };
+  });
+  custom.push((t) => {
+    const i = Math.max(0, cuts.findLastIndex((c) => t >= c));
+    url.textContent = `${FILM.url}${TEMPLATES[i].slug}/`;
+  });
+
+  // The name of each, lower left.
+  TEMPLATES.forEach((tpl, i) => {
+    const label = node('div', 'label', layer, `<span class="n">${pad(i + 1, 2)} / 10</span><span class="dot" style="background:${tpl.color}"></span><span class="name">${tpl.name}</span><span class="vert">${tpl.vertical}</span>`);
+    const a = cuts[i];
+    const b = i < 9 ? cuts[i + 1] : gridAt;
+    track(label, [[a + 60, { opacity: 0, transform: 'translateY(18px)', filter: 'blur(6px)' }, OUT], [a + 420, { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }], [b - 140, { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }, INOUT], [b, { opacity: 0, transform: 'translateY(-8px)', filter: 'blur(4px)' }]]);
+  });
+
+  // All ten at once: the last shot shrinks into its tile, the others join.
+  const grid = buildTiles(layer, { top: 330, w: 312, gap: 15, names: true, full: [9] });
+  grid.forEach(({ tile, name, clip, rect }, i) => {
+    clip.play(gridAt - 100, end + 100, 2, 0.3);
+    if (i === 9) {
+      const sx = rect.w / MF.w;
+      const dx0 = MF.x + MF.w / 2 - (rect.x + rect.w / 2);
+      const dy0 = MF.y + 40 + 911 / 2 - (rect.y + rect.h / 2);
+      track(tile, [[gridAt - 1, { opacity: 0, transform: `translate(${dx0}px, ${dy0}px) scale(${1 / sx})` }], [gridAt, { opacity: 1, transform: `translate(${dx0}px, ${dy0}px) scale(${1 / sx})` }, 'cubic-bezier(0.65, 0, 0.35, 1)'], [gridAt + 900, { opacity: 1, transform: 'translate(0px, 0px) scale(1)' }], [end - 380, { opacity: 1, transform: 'translate(0px, 0px) scale(1)' }, INOUT], [end, { opacity: 0, transform: 'translate(0px, -20px) scale(0.96)' }]]);
+    } else {
+      const tIn = gridAt + 350 + Math.abs(i - 9) * 45;
+      track(tile, [[tIn, { opacity: 0, transform: pose({ y: 40, z: -260, s: 0.9 }) }, OUT], [tIn + 700, { opacity: 1, transform: pose({}) }], [end - 380 + i * 8, { opacity: 1, transform: pose({}) }, INOUT], [end, { opacity: 0, transform: pose({ y: -20, s: 0.96 }) }]]);
+    }
+    life(name, gridAt + 800 + i * 40, end, { from: { y: 10 }, blur: 4, exit: { y: -10 } });
+  });
+  const head = node('div', 'grid-head', layer);
+  const h2 = node('h2', 'h2', head);
+  rise(splitInto(h2, `Ten templates, <em>ten complete sites</em>`, 'word'), gridAt + 500, 70, [end - 500, end - 120], { y: 0.4, blur: 8, duration: 620 });
+  return { cuts, gridAt };
+}
+
+/** The ten tiles in a 5 × 2 grid, each playing its home clip (small frames). */
+function buildTiles(parent, { top, w, gap, names, full = [] }) {
+  const h = Math.round((w * 9) / 16);
+  const left = (1920 - (5 * w + 4 * gap)) / 2;
+  const rowGap = names ? 64 : gap;
+  return TEMPLATES.map((tpl, i) => {
+    const rect = { x: left + (i % 5) * (w + gap), y: top + Math.floor(i / 5) * (h + rowGap), w, h };
+    const tile = place(node('div', 'tile', parent), rect.x, rect.y, w, h);
+    const clip = new Clip(tile, `home-${tpl.slug}`, { small: !full.includes(i) });
+    let name = null;
+    if (names) {
+      name = place(node('div', 'tile-name', parent, `<i style="background:${tpl.color}"></i>${tpl.name}`), rect.x + 2, rect.y + h + 16);
+    }
+    return { tile, name, clip, rect };
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 3 · Signature moments, then the wall of every page (30.3 – 44.7 s)
+// ---------------------------------------------------------------------------
+function buildSignature() {
+  const [start, end] = S.signature;
+  const layer = node('section', 'layer persp');
+  const wallAt = (NARRATION.lines[6]?.at ?? 39200) - 300;
+  const moments = FILM.signature;
+  const t0 = start + 300;
+  const each = (wallAt - t0 - 200) / moments.length;
+  const fx = 760, fy = 150, fw = 1010, fh = 40 + Math.round((1010 * 9) / 16);
+  const { box, view, url } = frame(layer, fx, fy, fw, fh, '');
+  track(box, [
+    [start, { opacity: 0, transform: pose({ x: 60, z: -160, ry: -16 }), filter: 'blur(12px)' }, OUT],
+    [start + 800, { opacity: 1, transform: pose({ ry: -6 }), filter: 'blur(0px)' }, 'linear'],
+    [wallAt - 400, { opacity: 1, transform: pose({ ry: -2 }), filter: 'blur(0px)' }, INOUT],
+    [wallAt + 100, { opacity: 0, transform: pose({ z: -300, ry: 0, s: 0.9 }), filter: 'blur(10px)' }],
+  ]);
+  moments.forEach((m, i) => {
+    const tpl = bySlug[m.slug];
+    const a = t0 + i * each;
+    const b = a + each;
+    const holder = node('div', 'shot', view);
+    Object.assign(holder.style, { position: 'absolute', inset: '0', overflow: 'hidden' });
+    const clip = new Clip(holder, m.clip);
+    clip.play(a - 300, b + 400, Math.round(m.from * 30), m.speed ?? 1);
+    if (i > 0) track(holder, [[a - 1, { opacity: 0, transform: 'translateY(6%) scale(1.04)', filter: 'blur(10px)' }, OUT], [a + 420, { opacity: 1, transform: 'translateY(0%) scale(1)', filter: 'blur(0px)' }]]);
+    const copy = node('div', 'sig-copy', layer, `<div class="eyebrow">${pad(i + 1, 2)} · ${tpl.vertical}</div><div class="name">${tpl.name}</div><div class="what">${m.what}</div><div class="bar" style="background:${tpl.color}"></div>`);
+    life(copy, a + 80, i === moments.length - 1 ? wallAt + 100 : b, { from: { y: 26 }, exit: { y: -18 }, blur: 8, inDur: 560, outDur: 300 });
+    custom.push((t) => { if (t >= a && t < b) url.textContent = `${FILM.url}${tpl.slug}/`; });
+  });
+
+  // The wall: every page of the ten sites, and the count.
+  const wrap = node('div', 'wall-wrap', layer);
+  const wall = node('div', 'wall', wrap);
+  // One thumbnail per page, in page-tree order (capture-film-footage.mjs --pages).
+  const count = Number(FOOTAGE.pages?.count) || FILM.pages.count;
+  for (let i = 0; i < FILM.pages.count; i++) picture(`${FOOT}pages-small/${pad(i % count, 3)}.jpg`, wall);
+  // 20 × 12 tiles: 4586 × 1771 px. The camera starts close on the middle and pulls back to all of them.
+  const W = 20 * 216 + 19 * 14;
+  const H = 12 * 135 + 11 * 14;
+  const at = (s, tilt) => `translate(${960 - (W * s) / 2}px, ${540 - (H * s) / 2}px) rotateX(${tilt}deg) scale(${s})`;
+  track(wall, [
+    [wallAt - 200, { opacity: 0, transform: at(1.25, 14) }, OUT],
+    [wallAt + 500, { opacity: 1, transform: at(1.12, 13) }, 'cubic-bezier(0.5, 0, 0.2, 1)'],
+    [end - 700, { opacity: 1, transform: at(0.4, 6) }, INOUT],
+    [end, { opacity: 0, transform: at(0.38, 6) }],
+  ]);
+  const veil = node('div', 'veil', layer);
+  track(veil, [[wallAt + 200, { opacity: 0 }, OUT], [wallAt + 900, { opacity: 1 }], [end - 500, { opacity: 1 }, INOUT], [end, { opacity: 0 }]]);
+  const counter = node('div', 'count', layer, `<b>0</b><span>${FILM.pages.label}</span>`);
+  track(counter, [[wallAt + 300, { opacity: 0, transform: 'scale(0.94)', filter: 'blur(12px)' }, OUT], [wallAt + 1000, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], [end - 450, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, INOUT], [end, { opacity: 0, transform: 'scale(1.03)', filter: 'blur(6px)' }]]);
+  custom.push((t) => { counter.firstChild.textContent = String(Math.round(FILM.pages.count * ease((t - wallAt - 400) / 2600))); });
+}
+
+// ---------------------------------------------------------------------------
+// 4 · Edit it on the page: the Visual Editor (44.7 – 62.3 s)
+// ---------------------------------------------------------------------------
+const EF = { x: 110, y: 120, w: 1300 }; // the editor frame: 40 px bar + 1300 × 731 view
+function buildEdit() {
+  const [start, end] = S.edit;
+  const layer = node('section', 'layer persp');
+  const vh = Math.round((EF.w * 9) / 16);
+  const { box, view, url, tag } = frame(layer, EF.x, EF.y, EF.w, 40 + vh, '', 'TYPO3 · Visual Editor');
+  view.style.background = '#1b1b1f';
+  track(box, [
+    [start, { opacity: 0, transform: pose({ y: 60, z: -140, rx: 10 }), filter: 'blur(12px)' }, OUT],
+    [start + 800, { opacity: 1, transform: pose({}), filter: 'blur(0px)' }],
+    [end - 500, { opacity: 1, transform: pose({}), filter: 'blur(0px)' }, INOUT],
+    [end, { opacity: 0, transform: pose({ y: -30, s: 0.96 }), filter: 'blur(8px)' }],
+  ]);
+
+  // The shots, timed to the narration: "Click" lands on the click in the
+  // first clip; the typing in the next two runs a little faster than life.
+  const click = wordAt(8, 7, 47364); // "Click"
+  const lib = NARRATION.lines[8] ? NARRATION.lines[8].at + 850 : 51450; // "…library"
+  const drag = NARRATION.lines[9]?.at ?? 56700; // "Drag"
+  const marks = (name) => FOOTAGE[name]?.marks ?? {};
+  const shots = [];
+  {
+    const m = marks('ve-type-atelier-ko');
+    const clickClip = (m.click ?? 2400) / 1000;
+    const a = start + 200;
+    const b = click + 1650;
+    shots.push({ name: 've-type-atelier-ko', slug: 'atelier-ko', a, b, zoom: [1.1, 560, 520], windows: [[a, click, Math.max(0, clickClip - (click - a) / 1000), 1], [click, b + 300, clickClip + 0.02, 1.35]] });
+    const q = marks('ve-type-quell');
+    const qa = b;
+    const qb = qa + 1250;
+    shots.push({ name: 've-type-quell', slug: 'quell', a: qa, b: qb, zoom: [1.28, 0, 380], windows: [[qa - 200, qb + 300, (q.type ?? 3400) / 1000 - 0.25, 1.45]] });
+    const y = marks('ve-type-yoga-fitness');
+    const ya = qb;
+    const yb = Math.max(ya + 1150, lib);
+    shots.push({ name: 've-type-yoga-fitness', slug: 'yoga-fitness', a: ya, b: yb, zoom: [1.65, 540, 330], windows: [[ya - 200, yb + 300, (y.click ?? 2300) / 1000 - 0.15, 1.5]] });
+    const library = FOOTAGE['ve-library'];
+    if (library) {
+      // Open "+", the first preview, the second preview (three cuts), then the
+      // drag from the docked preview's handle to the landing, a little faster
+      // than life.
+      const l = library.marks ?? {};
+      const s = (mark, fallback) => (l[mark] ?? fallback) / 1000;
+      const la = yb;
+      const lb = drag - 250;
+      const mid = la + 1000 + (lb - la - 1000) / 2;
+      shots.push({ name: 've-library', slug: library.slug ?? 'odera', a: la, b: lb, zoom: [1, 960, 540], windows: [
+        [la - 200, la + 1000, s('open', 2000) - 0.6, 1],
+        [la + 1000, mid, s('shown1', 12000) - 0.4, 1],
+        [mid, lb + 300, s('shown2', 20000) - 0.5, 1],
+      ] });
+      // The drag, then straight to the landing (the editor's reload is skipped).
+      const dropAt = lb + ((s('drop', 33000) - (s('drag', 30000) - 0.5)) * 1000) / 1.2;
+      shots.push({ name: 've-library', slug: library.slug ?? 'odera', a: lb, b: end + 100, zoom: [1, 960, 540], windows: [
+        [lb, dropAt, s('drag', 30000) - 0.5, 1.2],
+        [dropAt, end + 300, s('landed', 34000) - 0.15, 1],
+      ] });
+    }
+  }
+  const scale = EF.w / 1920;
+  shots.forEach((shot, i) => {
+    const holder = node('div', 'shot', view);
+    Object.assign(holder.style, { position: 'absolute', inset: '0', overflow: 'hidden' });
+    shot.clip = new Clip(holder, shot.name);
+    shot.windows.forEach(([from, to, sec, speed]) => shot.clip.play(from, to, (sec * 30), speed));
+    const [z, ox, oy] = shot.zoom;
+    shot.clip.img.style.transformOrigin = `${ox * scale}px ${oy * scale}px`;
+    track(shot.clip.img, [[shot.a - 200, { transform: `scale(${z * 0.97})` }, 'linear'], [shot.b + 300, { transform: `scale(${z})` }]]);
+    const continues = i > 0 && shots[i - 1].name === shot.name;
+    if (i > 0 && !continues) track(holder, [[shot.a - 1, { opacity: 0, filter: 'blur(8px)', transform: 'scale(1.03)' }, OUT], [shot.a + 320, { opacity: 1, filter: 'blur(0px)', transform: 'scale(1)' }]]);
+    // A shot that continues the same footage cuts in hard.
+    if (continues) track(holder, [[shot.a - 1, { opacity: 0 }], [shot.a, { opacity: 1 }]]);
+    if (!continues) {
+      const tpl = bySlug[shot.slug];
+      let until = shot.b;
+      for (let k = i + 1; k < shots.length && shots[k].name === shot.name; k++) until = shots[k].b;
+      const chip = place(node('div', 'site-tag', layer, `<i style="background:${tpl.color}"></i>${tpl.name}`), EF.x + 22, EF.y + 40 + 22);
+      track(chip, [[shot.a + 100, { opacity: 0, transform: 'translateY(8px)' }, OUT], [shot.a + 400, { opacity: 1, transform: 'translateY(0px)' }], [until - 150, { opacity: 1, transform: 'translateY(0px)' }], [until, { opacity: 0, transform: 'translateY(0px)' }]]);
+    }
+    custom.push((t) => { if (t >= shot.a && t < shot.b) url.textContent = `/typo3/module/web/edit?id=${FOOTAGE[shot.name]?.pageId ?? ''}`; });
+  });
+
+  // The pointer, drawn along the path the capture recorded (a screencast has none).
+  const cursor = node('div', 'cursor', layer, '<svg viewBox="0 0 30 36"><path d="M3 2v26l6.6-6.2 4.4 10.1 4.2-1.8-4.3-9.9h9.2z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>');
+  const ripple = node('div', 'ripple', layer);
+  custom.push((t) => {
+    const shot = shots.find((p) => t >= p.a && t < p.b);
+    const data = shot && FOOTAGE[shot.name];
+    const path = data?.pointer;
+    if (!shot || !path?.length) { cursor.style.opacity = '0'; ripple.style.opacity = '0'; return; }
+    const ms = shot.clip.timeAt(t);
+    let i = 0;
+    while (i < path.length - 1 && path[i + 1][0] <= ms) i++;
+    const [p0, x0, y0] = path[i];
+    const [p1, x1, y1] = path[Math.min(i + 1, path.length - 1)];
+    const k = p1 > p0 ? clamp((ms - p0) / (p1 - p0)) : 1;
+    const [z, ox, oy] = shot.zoom;
+    const zoom = z * lerp(0.97, 1, clamp((t - shot.a + 200) / (shot.b - shot.a + 500)));
+    const fx = ox + (lerp(x0, x1, k) - ox) * zoom;
+    const fy = oy + (lerp(y0, y1, k) - oy) * zoom;
+    const x = EF.x + fx * scale;
+    const y = EF.y + 40 + fy * scale;
+    const first = !shots[shots.indexOf(shot) - 1] || shots[shots.indexOf(shot) - 1].name !== shot.name;
+    const fade = (first ? clamp((t - shot.a) / 200) : 1) * clamp((shot.b - t) / 200 + (shots[shots.indexOf(shot) + 1]?.name === shot.name ? 1 : 0));
+    const inside = fx > 0 && fx < 1920 && fy > 0 && fy < 1080;
+    cursor.style.opacity = String(inside ? fade : 0);
+    const pressed = (data.clicks ?? []).some((c) => ms >= c && ms < c + 160) || (data.held ?? []).some(([d, u]) => ms >= d && ms < u);
+    cursor.style.transform = `translate(${x - 3}px, ${y - 2}px) scale(${pressed ? 0.86 : 1})`;
+    const last = (data.clicks ?? []).filter((c) => c <= ms).pop();
+    const since = last == null ? 1e9 : ms - last;
+    ripple.style.opacity = String(since < 650 ? 0.9 * (1 - since / 650) * fade : 0);
+    ripple.style.transform = `translate(${x}px, ${y}px) scale(${0.2 + 1.2 * ease(since / 650)})`;
+  });
+
+  const list = node('div', 'bullets', layer);
+  const spans = [[start + 400, lib], [lib, drag], [drag, end]];
+  FILM.edit.bullets.forEach(([title, sub], i) => {
+    const row = node('div', 'bullet', list, `<span class="tick"><span class="tick-on">${check}</span></span><p>${title}<small>${sub}</small></p>`);
+    life(row, start + 500 + i * 140, end, { from: { x: 30 }, exit: { y: -12 }, blur: 6 });
+    const [a] = spans[i];
+    track(row.querySelector('p'), [[start, { opacity: 0.36 }], [a, { opacity: 0.36 }, OUT], [a + 400, { opacity: 1 }], [end, { opacity: 1 }]]);
+    track(row.querySelector('.tick-on'), [[a + 200, { opacity: 0, transform: 'scale(0.5)' }, OUT], [a + 600, { opacity: 1, transform: 'scale(1)' }]]);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 5 · How it works, three beats (62.3 – 80.0 s)
+// ---------------------------------------------------------------------------
+function buildHow() {
+  const [start, end] = S.how;
+  const H = FILM.how;
+  const b2 = (NARRATION.lines[11]?.at ?? 66800) - 300;
+  const b3 = (NARRATION.lines[12]?.at ?? 73900) - 300;
+
+  // Beat 1: one extension, a set per template.
+  const one = node('section', 'layer');
+  const pkg = node('div', 'pkg glass', one, `<div class="eyebrow">One extension</div><div class="key mono">${H.pkg.key}</div><p>${H.pkg.text}</p>`);
+  life(pkg, start + 200, b2, { from: { x: -30, rx: 8 }, exit: { x: -30 }, blur: 10 });
+  const sets = node('div', 'sets', one);
+  const svgNs = 'http://www.w3.org/2000/svg';
+  const wires = document.createElementNS(svgNs, 'svg');
+  wires.setAttribute('class', 'wires');
+  wires.setAttribute('viewBox', '0 0 1920 1080');
+  wires.setAttribute('width', '1920');
+  wires.setAttribute('height', '1080');
+  one.prepend(wires);
+  TEMPLATES.forEach((tpl, i) => {
+    const set = node('div', 'set glass', sets, `<i style="background:${tpl.color}"></i>Template: ${tpl.name}<code>webconsulting/webcon-templates-${tpl.slug}</code>`);
+    const t = start + 700 + i * 120;
+    life(set, t, b2 - 120 + i * 12, { from: { x: 40 }, exit: { x: 30 }, blur: 6, inDur: 560, outDur: 360 });
+    const y = 196 + i * 68 + 28;
+    const path = document.createElementNS(svgNs, 'path');
+    path.setAttribute('d', `M 630 540 C 820 540, 820 ${y}, 1004 ${y}`);
+    path.setAttribute('pathLength', '1');
+    wires.append(path);
+    track(path, [[t - 200, { strokeDashoffset: 1, opacity: 1 }, SOFT], [t + 500, { strokeDashoffset: 0, opacity: 1 }], [b2 - 300, { strokeDashoffset: 0, opacity: 1 }], [b2, { strokeDashoffset: 0, opacity: 0 }]]);
+  });
+
+  // Beat 2: 18 shared archetypes, re-skinned, in Fluid 5.3 components.
+  const two = node('section', 'layer persp');
+  const count = node('div', 'arch-count', two, `<b>0</b><span>shared element types<small>re-skinned for every site</small></span>`);
+  life(count, b2 + 100, b3, { from: { y: 30 }, exit: { y: -20 }, blur: 10, inDur: 800 });
+  custom.push((t) => { count.firstChild.textContent = String(Math.round(H.archetypes.length * ease((t - b2 - 200) / 1300))); });
+  const archs = node('div', 'archs', two);
+  H.archetypes.forEach((name, i) => life(node('span', 'chip glass', archs, name), b2 + 700 + i * 60, b3 - 100 + i * 6, { from: { y: 16, s: 0.94 }, exit: { y: -10 }, blur: 6, inDur: 520, outDur: 340 }));
+  const skin = node('div', 'skin', two);
+  const skinAt = b2 + 900;
+  const slot = (b3 - 600 - skinAt) / H.skins.length;
+  H.skins.forEach((slug, i) => {
+    const img = picture(`${FOOT}home-${slug}/0000.jpg`, skin);
+    const t = skinAt + i * slot;
+    track(img, i === 0 ? [[0, { opacity: 1 }], [1, { opacity: 1 }]] : [[t, { opacity: 0, transform: 'scale(1.05)' }, OUT], [t + 260, { opacity: 1, transform: 'scale(1)' }]]);
+  });
+  track(skin, [[b2 + 500, { opacity: 0, transform: pose({ x: 60, z: -200, ry: -24 }), filter: 'blur(12px)' }, OUT], [b2 + 1400, { opacity: 1, transform: pose({ ry: -8 }), filter: 'blur(0px)' }, 'linear'], [b3 - 400, { opacity: 1, transform: pose({ ry: -4 }), filter: 'blur(0px)' }, INOUT], [b3, { opacity: 0, transform: pose({ y: -30, s: 0.96 }), filter: 'blur(8px)' }]]);
+  const skinLabel = node('div', 'skin-label', two, '<b>hero</b>, as six of the ten sites draw it: <span></span>');
+  life(skinLabel, b2 + 1300, b3, { from: { y: 10 }, blur: 4 });
+  custom.push((t) => { skinLabel.lastChild.textContent = bySlug[H.skins[clamp(Math.floor((t - skinAt) / slot), 0, H.skins.length - 1)]].name; });
+  const code = node('div', 'code glass', two);
+  const lines = [
+    '<span class="c">&lt;!-- Odera’s itemlist skin: a Fluid 5.3 component --&gt;</span>',
+    '<span class="t">&lt;odera:molecule.sectionHead</span>',
+    '    <span class="a">record</span>=<span class="s">"{data}"</span> <span class="a">class</span>=<span class="s">"tx-head"</span>',
+    '    <span class="a">level</span>=<span class="s">"{data.header_layout}"</span> <span class="t">/&gt;</span>',
+  ];
+  life(code, b2 + 2600, b3, { from: { y: 24, rx: -10 }, exit: { y: -16 }, blur: 8 });
+  lines.forEach((line, i) => {
+    const row = node('div', '', code, line);
+    const t = b2 + 2900 + i * 240;
+    track(row, [[t, { clipPath: 'inset(0 100% 0 0)' }, 'cubic-bezier(0.4, 0, 0.2, 1)'], [t + 480, { clipPath: 'inset(0 0% 0 0)' }]]);
+  });
+
+  // Beat 3: the mini importer and the seeder.
+  const three = node('section', 'layer persp');
+  const pipe = node('div', 'pipe', three);
+  const nodes = [
+    [0, 320, `<small>Upstream</small><b>The original</b><p>A pinned commit of the template</p><span class="badge">MIT</span>`],
+    [393, 520, `<small>Mini importer</small><b>Eight filters</b><div class="filters">${H.filters.map((f) => `<span>${f}</span>`).join('')}</div>`],
+    [986, 270, `<small>Data</small><b>Site JSON</b><p>Plus labels, WebP fixtures and theme CSS</p>`],
+    [1329, 291, `<small>Seeder</small><b>The site</b><p>DataHandler only. A second run: 0 changes</p>`],
+  ];
+  nodes.forEach(([x, w, html], i) => {
+    const card = place(node('div', 'node glass', pipe, html), x, 0, w);
+    life(card, b3 + 200 + i * 650, end, { from: { y: 30, rx: -14 }, exit: { y: -16 }, blur: 10 });
+    if (i > 0) {
+      const prev = nodes[i - 1];
+      const arrow = place(node('div', 'arrow', pipe), prev[0] + prev[1] + 14, 124, x - (prev[0] + prev[1]) - 28);
+      track(arrow, [[b3 + 50 + i * 650, { transform: 'scaleX(0)', opacity: 0 }, OUT], [b3 + 500 + i * 650, { transform: 'scaleX(1)', opacity: 1 }], [end - 400, { transform: 'scaleX(1)', opacity: 1 }], [end, { transform: 'scaleX(1)', opacity: 0 }]]);
+    }
+  });
+  [...pipe.querySelectorAll('.filters span')].forEach((chip, i) => {
+    const t = b3 + 1300 + i * 170;
+    track(chip, [[t, { color: 'rgb(170,163,155)', borderColor: 'rgba(255,255,255,0.14)', background: 'rgba(255,255,255,0)' }, OUT], [t + 260, { color: 'rgb(20,20,22)', borderColor: 'rgba(240,195,142,1)', background: 'rgba(240,195,142,1)' }]]);
+  });
+  const cmds = node('div', 'cmds', three);
+  [['ddev typo3 ', 'webcon-templates:import odera'], ['ddev typo3 ', 'webcon-templates:site:seed --template=odera']].forEach(([prefix, cmd], i) => {
+    const row = node('div', 'cmd glass', cmds, `<span>${prefix}</span>${cmd}`);
+    life(row, b3 + 1700 + i * 1500, end, { from: { y: 16 }, exit: { y: -12 }, blur: 6 });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// The chapter line, top left, from the montage to the end of "how it works".
+// ---------------------------------------------------------------------------
+function buildHud() {
+  const chapters = [S.montage, S.signature, S.edit, S.how];
+  const hud = node('div', 'hud', stage, '<div class="hud-bars"></div><div class="hud-line"><b>01</b><span>/ 04</span><em></em></div>');
+  const bars = hud.querySelector('.hud-bars');
+  chapters.forEach(() => node('i', '', bars, '<s></s>'));
+  const brand = node('div', 'hud-brand', stage, '');
+  brand.append(mark(brand, 12, 4));
+  brand.append(document.createTextNode('Ten templates'));
+  const tIn = chapters[0][0];
+  const tOut = chapters[3][1];
+  life(hud, tIn + 300, tOut, { from: { y: -10 }, exit: { y: -10 }, blur: 4 });
+  life(brand, tIn + 300, tOut, { from: { y: -10 }, exit: { y: -10 }, blur: 4 });
+  const number = hud.querySelector('b');
+  const title = hud.querySelector('em');
+  custom.push((t) => {
+    let index = chapters.findIndex(([a, b]) => t >= a && t < b);
+    if (index < 0) index = t < tIn ? 0 : 3;
+    const [a, b] = chapters[index];
+    number.textContent = pad(index + 1, 2);
+    title.textContent = FILM.chapters[index];
+    const p = clamp((t - a - 150) / 450);
+    title.style.opacity = String(index === 0 ? 1 : ease(p));
+    title.style.transform = `translateY(${index === 0 ? 0 : (1 - ease(p)) * 8}px)`;
+    [...bars.children].forEach((bar, i) => {
+      bar.firstChild.style.transform = `scaleX(${i < index ? 1 : i > index ? 0 : clamp((t - a) / (b - a))})`;
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 6 · End: the ten, the line, the lab (80.0 – 89.0 s)
+// ---------------------------------------------------------------------------
+function buildEnd() {
+  const [start, end] = S.end;
+  const layer = node('section', 'layer persp');
+  const tiles = node('div', 'end-tiles', layer);
+  buildTiles(tiles, { top: 150, w: 300, gap: 18, names: false }).forEach(({ tile, clip }, i) => {
+    clip.play(start - 200, end, 0, 0.08);
+    const tIn = start + 100 + i * 70;
+    track(tile, [[tIn, { opacity: 0, transform: pose({ y: 40, z: -200, rx: -14 }) }, OUT], [tIn + 900, { opacity: 1, transform: pose({}) }]]);
+  });
+  const copy = node('div', 'end-copy', layer);
+  const head = node('h1', 'end-head', copy);
+  rise(splitInto(head, FILM.end.head, 'word'), start + 700, 110, null, { y: 0.42, blur: 12, duration: 760 });
+  const cta = node('div', 'cta', copy, `${FILM.url}<i></i>`);
+  life(cta, start + 2600, null, { from: { y: 12 }, blur: 6 });
+  track(cta.querySelector('i'), [[start + 3100, { transform: 'scaleX(0)' }, OUT], [start + 4100, { transform: 'scaleX(1)' }]]);
+  const note = node('div', 'end-note', copy, FILM.end.note);
+  life(note, start + 3300, null, { from: { y: 10 }, blur: 4 });
+  const fade = node('div', 'blackout');
+  track(fade, [[end - 1300, { opacity: 0 }, SOFT], [end, { opacity: 1 }]]);
+}
+
+// One caption per narration line, while it is spoken.
+function subtitles() {
+  for (const line of NARRATION.lines) {
+    const caption = node('div', 'subtitle', stage, line.show);
+    const t0 = Math.max(0, line.at - 60);
+    const t1 = Math.min(FILM.duration, line.at + line.duration + 240);
+    track(caption, [[t0, { opacity: 0 }, OUT], [t0 + 180, { opacity: 1 }], [t1 - 180, { opacity: 1 }, INOUT], [t1, { opacity: 0 }]]);
+  }
+}
+
+window.POSTER_AT = FILM.poster;
+window.FILM = FILM;
+window.seek = async (t) => {
+  for (const animation of document.getAnimations()) animation.currentTime = t;
+  for (const update of custom) update(t);
+  await Promise.all(clips.map((clip) => clip.update(t)).filter(Boolean));
+};
+window.ready = (async () => {
+  try { NARRATION = await (await fetch('audio/narration.json')).json(); } catch { NARRATION = { lines: [] }; }
+  try { FOOTAGE = await (await fetch(`${FOOT}footage.json`)).json(); } catch { FOOTAGE = {}; }
+  await Promise.all(['400 176px "Newsreader"', 'italic 400 176px "Newsreader"', '500 22px "Geist"', '500 17px "Geist Mono"'].map((font) => document.fonts.load(font)));
+  buildOpen();
+  buildTitle();
+  buildMontage();
+  buildSignature();
+  buildEdit();
+  buildHow();
+  buildEnd();
+  buildHud();
+  node('div', 'vignette');
+  subtitles();
+  await document.fonts.ready;
+  await Promise.all([...document.images].filter((img) => img.src).map((img) => img.decode().catch(() => {})));
+  await window.seek(0);
+  return FILM.duration;
+})();
+const hold = location.hash.match(/^#t=(\d+)/);
+if (hold) window.ready.then(() => window.seek(Number(hold[1])));
+if (location.hash === '#play') {
+  window.ready.then((duration) => {
+    const begin = performance.now();
+    const tick = async () => { await window.seek((performance.now() - begin) % duration); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}
+</script>
+</body>
+</html>

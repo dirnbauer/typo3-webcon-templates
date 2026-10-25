@@ -3,7 +3,7 @@
 name: webcon-templates/itemlist
 typeName: webcon_templates_itemlist
 title: 'Item list'
-description: 'Renders a vertical list of entries, each with title, optional accent, text, price or value, image and nested facts or links, next to an optional sticky image. Use it for: a tasting menu, treatments or services, a project timeline, numbered principles.'
+description: 'Renders a vertical list of entries, each with title, optional accent, text, price or value, image and nested facts or links, next to an optional sticky image. Use it for: a tasting menu, treatments or services, a project timeline, numbered principles. Prefer ''Cards'' when the entries should sit side by side in a grid.'
 group: webcon_templates
 prefixFields: false
 fields:

@@ -3,9 +3,14 @@
 #   - prototype "standard"; Quell markup comes from the theme set's form.templates.* settings
 #     (Resources/Private/Themes/Quell/Form/), the class names below are upstream's (.field, .full,
 #     .chips) so the template CSS styles the form as it is: ruled fields with large type, pill chips
-#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - core honeypot on, the finishers below (store, mail, confirm), no uploads
 #   - the radios keep upstream's values, so /contact#project=Lecture%20or%20visit (JS module
 #     "topic"; a fragment, so no cHash) preselects the lecture chip
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7922),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7922, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: quellProject
 label: 'Quell: start a project'
 type: Form
@@ -17,9 +22,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7922
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Quell: project enquiry from {name}'
+      recipients:
+        forms@example.com: 'Quell (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Quell website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Project enquiry'
+  -
     identifier: Confirmation
     options:
-      message: 'Your message is with the studio, {name}. This is a demo site, so nothing was sent or stored; a real studio would reply within three working days.'
+      message: 'Your message is with the studio, {name}. This is a demo site: it is stored for 3 months, but no studio will reply. A real one would within three working days.'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/Quell/Form/Templates/Finishers/Confirmation/'
 renderables:
@@ -130,9 +152,9 @@ renderables:
               minimum: 1
               maximum: 4000
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
           containerClassAttribute: credit
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'Stored for 3 months, then deleted: your name, email and project details. <a href="t3://page?uid=101">Privacy policy</a>'

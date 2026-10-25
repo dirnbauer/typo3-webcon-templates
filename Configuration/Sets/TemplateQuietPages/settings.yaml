@@ -33,3 +33,11 @@ form:
     partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/QuietPages/Form/Partials/'
   translation:
     translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/quiet_pages.xlf'
+# Visual Editor "+" panel (Architecture.md §7): this template's "Element library" folder (seeded from the
+# site definition's library list), only this extension's elements, only those with a demo record, in
+# the template's own words (Resources/Private/Language/Library/quiet_pages.xlf + de).
+elementLibrary:
+  storagePid: 7908
+  hosts: webcon_templates
+  onlySeeded: true
+  labels: 'EXT:webcon_templates/Resources/Private/Language/Library/quiet_pages.xlf'

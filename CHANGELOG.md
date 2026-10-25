@@ -2,6 +2,71 @@
 
 ## Unreleased
 
+### Element library, real forms, thank-you notes (round of 2026-10-25)
+
+- Element library for the Visual Editor's "+" panel (Architecture.md §7): the extension registers
+  as a Desiderio library host (`ext_localconf.php`, only when desiderio is loaded); every archetype
+  has a `library.json`, a card blurb and keyword chips (`Language/library_short.xlf`,
+  `library_keywords.xlf` + de). Per template an "Element library" folder (7900–7909) with one
+  complete demo record per kept archetype from `mapping.yaml` `library:` (98 in all: Odera 11,
+  Ombra 8, Quell 11, Fernlow 11, Atelier Kō 11, Parley 14, Ocra 9, Halftone 4, Quiet Pages 6,
+  Yoga Fitness 13; 24 images, 23 of them generated, all credited) and its own picker texts
+  (`Language/Library/<snake>.xlf` + de: title, description, short, 10 keywords || 20 synonyms,
+  group). Theme sets set `elementLibrary.storagePid|hosts|onlySeeded|labels` (read by Desiderio
+  4.25.0). Preview page type 1777200001 (base set `elementLibraryPreview`, shared
+  `Fallback/Preview` template, theme `PreviewAssets` partials, `Frontend/PreviewHeaderData`).
+  `Build/Scripts/shoot-library.mjs` captures and checks every preview.
+- `webcon-templates:library:refresh` flushes exactly the `l10n` and `desiderio_library` caches
+  that keep old picker texts after a `Language/Library/*.xlf` edit (AddingATemplate.md §14).
+- Forms that work (Architecture.md §3, forms storage + retention): the 21 definitions of nine
+  templates are `form_definition` records (TYPO3 14.2 database storage) in each template's
+  "Form data" folder 7920–7929, editable in the Forms module and seeded from
+  `Resources/Private/Forms/<Theme>/*.form.yaml` (`{{form:<name>}}` in the site JSON; editor
+  changes are skipped on reseed). Every submission is stored by the new `StoreSubmission`
+  finisher in the read-only table `webcon_templates_submission` (labelled JSON values, name,
+  e-mail; never on a filled honeypot), mailed by `EmailToReceiver` (example.com placeholders,
+  site settings `webconTemplates.forms.*`) and confirmed honestly; every form carries a privacy
+  note (3 months, privacy page). `TemplateFormGuard` replaces the TSconfig form guard; the
+  theme form sets register no folder.
+- Retention: `SubmissionCleanupService`, the native scheduler task "Delete old form
+  submissions" (storage pids, period, dry run) and `webcon-templates:forms:cleanup`;
+  `webcon-templates:forms:schedule-cleanup` provisions the task (daily, 3 months, the ten
+  folders). The lab's public snapshot drops the table.
+- Page tree: roots titled "Template: <Name> (<vertical>)" (frontend unchanged: `nav_title`,
+  `seo_title`), a "Templates" divider 7910, the reserved second range 7900–7929 (library, divider,
+  form data folders), written highest uid first.
+- Visual Editor in all ten themes: every printed field editable in place (`f:render.text`, edit
+  slots in components), text the editing view would hide shown while editing (`:has(ve-editable-text)`),
+  `text-transform: none` on editables, and the header's right-hand control kept clear of the
+  floating "+" in edit mode (`html.tpl-edit:not(.tpl-preview)`).
+- Core text variant "Note" (layout 90, base set `tt_content.text.templateName`): a quiet
+  small-print line drawn by each theme's `CoreContent/Templates/Note.fluid.html` (neutral fallback
+  in `Fallback/Content`). Every home page ends with a thank-you to the template's author in it
+  (licence link at the pinned upstream ref, "Original on GitHub", upstream copyright line, image
+  credits).
+- Team layouts follow the item count: Odera centres one or two dentists under its headline, Yoga
+  Fitness turns one or two coaches into portrait-and-text cards, Parley sizes the authors' row to
+  its authors (`:has()`/`:nth-child()`, full rows unchanged).
+- Lab overview page `/templates/` on the Desiderio site (`webcon-templates:overview:seed`,
+  `Resources/Private/Data/Overview/overview.json`, screenshots and the templates film in
+  `Fixtures/Overview/`, de/zh/hu from the lab's translation memories).
+- Fixes: Fernlow keeps the space after an underlined phrase followed by punctuation (nowrap
+  `.hl-g` wrapper instead of an absolutely placed mark: "go further:what"); Ocra draws `*accents*`
+  in the split title band upright and orange and styles every form for the orange card (ink
+  labels, notes, accents and focus rings); Quiet Pages' library letter is the site's letter every
+  other Sunday; Yoga Fitness' library course is "Yoga for Moms" (US English); Parley's denylist
+  blocks `startfrom.co` links instead of the author's studio name.
+- Integration (2026-10-25, second round): one full flush, `site:seed --all` twice (second run 0
+  changes on all ten, a dry run after the file purge too), 22 unreferenced superseded files purged
+  through FAL; notices regenerated; 249 template URLs plus `/templates/` in en/de/zh/hu answer
+  200 (404 probes 404) with one h1; the element library endpoint lists exactly each theme set's
+  CTypes with the site's (German) labels and previews, 98 previews warmed; form submissions on
+  Odera and Quiet Pages stored in 7920/7928 and cleaned up; phpunit 227, PHPStan level 8,
+  consistency, denylist, `test:js` 106, `check:css` ten themes, `fluid:analyze` 0 errors in 554
+  files, `content-blocks:lint` no finding in this package.
+
+### Foundation and the ten templates (2026-10-23 to 2026-10-25)
+
 - Extension skeleton.
 - 18 shared Content Blocks archetypes (`webcon_templates_<x>`) with the child tables
   `webcon_templates_item` / `webcon_templates_fact` (two new tt_content columns,

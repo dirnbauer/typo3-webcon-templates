@@ -166,7 +166,8 @@ html:not(.tpl-js) .site-header { backdrop-filter: blur(16px); background: #17130
 .text-block .reservation-facts p { margin: 0; }
 .text-block .reservation-facts p + p { margin-top: .6rem; color: var(--foreground); }
 .text-block .text-lead { color: var(--foreground); font-size: 1.2rem; }
-.split-action { margin-top: 2.25rem; }
+/* Scoped like `.text-block p` (margin: 0), which would otherwise win and glue the button to the facts. */
+.text-block .split-action { margin-top: 2.25rem; }
 
 /* A reservation band without a form: the text on the left, facts and the button on the right. */
 .reservation--band .reservation-copy { grid-column: span 6; }
@@ -364,3 +365,36 @@ html:not(.tpl-js) .site-header { backdrop-filter: blur(16px); background: #17130
      the same columns. */
   .footer-pages nav, .footer-pages nav:first-child:not(:last-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1.25rem; }
 }
+
+/* ------------------------------------------------------------ Visual Editor
+   The ticker stands still while editing (scoped with :has(ve-editable-text), so only the editing
+   view changes): one run of ingredients wrapped in centred rows, every one of them reachable, the
+   loop's second run gone. */
+.marquee-track:has(ve-editable-text) { width: auto; flex-wrap: wrap; justify-content: center; row-gap: .5rem; white-space: normal; animation: none; padding-inline: var(--gutter); }
+.marquee-track:has(ve-editable-text) span { flex: none; }
+.marquee-track:has(ve-editable-text) .marquee-copy { display: none; }
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) .site-header .nav-grid { padding-right: 72px; }
+
+/* The privacy note's link (form definitions, StaticText inline HTML): underlined, as text links are. */
+.form-grid .form-demo a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* The dark room's small print just above the footer's rule: Source Sans in the muted cream, the
+   second line in the mono eyebrow caps. It sits in the reservation section's bottom padding. */
+.note-band { position: relative; margin-top: calc(clamp(6rem, 12vw, 10rem) * -.55); padding-block: 0 clamp(2.5rem, 4vw, 3.5rem); }
+/* After a section with the vignette (the reservation) the band keeps the vignette's dark floor, so
+   the step to the footer stays on the footer's rule. */
+.section:has(> .overlay--vignette) + .note-band { background: #100d0a; }
+.note-copy { display: grid; gap: .6rem; max-width: 46rem; font-size: .95rem; line-height: 1.6; color: var(--muted-foreground); }
+.note-copy p { margin: 0; }
+.note-copy p + p { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; }
+.note-copy a { color: var(--foreground); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; transition: text-decoration-color .2s, color .2s; }
+.note-copy a:hover { color: var(--ember); text-decoration-color: currentColor; }

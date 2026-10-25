@@ -11,7 +11,7 @@
     <f:case value="14">
         <div id="c{data.uid}" class="ht-shell ht-byline mx-auto px-4">
             <div class="max-w-content">
-                <div class="mt-7 space-y-6"><f:for each="{data.webcon_items}" as="person"><halftone:molecule.author item="{person}" role="{person.accent}" /></f:for></div>
+                <div class="mt-7 space-y-6"><f:for each="{data.webcon_items}" as="person"><halftone:molecule.author item="{person}" role="{person.accent}"><f:if condition="{person.accent}"><f:editMode>{person -> f:render.text(field: 'accent')}</f:editMode></f:if></halftone:molecule.author></f:for></div>
             </div>
         </div>
     </f:case>
@@ -31,7 +31,7 @@
                             <dd class="space-y-6">
                                 <f:for each="{data.webcon_items}" as="member">
                                     <f:variable name="parts" value="{member.accent -> f:split(separator: ', ')}" />
-                                    <f:if condition="{parts.0} == {group}"><halftone:molecule.author item="{member}" role="{parts.1}" links="{false}" /></f:if>
+                                    <f:if condition="{parts.0} == {group}"><halftone:molecule.author item="{member}" role="{parts.1}" links="{false}"><f:if condition="{member.accent}"><f:editMode>{member -> f:render.text(field: 'accent')}</f:editMode></f:if></halftone:molecule.author></f:if>
                                 </f:for>
                             </dd>
                         </div>

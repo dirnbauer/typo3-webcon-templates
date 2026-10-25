@@ -10,6 +10,10 @@ categories:
     parent: webconTemplates
   webconTemplates.legal:
     parent: webconTemplates
+  webconTemplates.elementLibrary:
+    parent: webconTemplates
+  webconTemplates.forms:
+    parent: webconTemplates
 
 settings:
   # ------------------------------------------------------------------ Theme
@@ -120,3 +124,55 @@ settings:
     type: page
     default: 101
     category: webconTemplates.legal
+
+  # ------------------------------------------------------------------ Forms
+  # E-mail of the template forms (Architecture.md §3, forms). The definitions
+  # carry safe placeholders (forms@example.com, no-reply@example.com); a value
+  # here replaces the placeholder on this site (ConfigureTemplateFormEmail),
+  # an address an editor typed in the Forms module stays. Empty sender: the
+  # installation's MAIL defaultMailFromAddress. Never commit a real personal
+  # address; '%env(NAME)%' works in a site's settings.yaml.
+  webconTemplates.forms.receiverAddress:
+    type: string
+    default: ''
+    category: webconTemplates.forms
+  webconTemplates.forms.receiverName:
+    type: string
+    default: ''
+    category: webconTemplates.forms
+  webconTemplates.forms.senderAddress:
+    type: string
+    default: ''
+    category: webconTemplates.forms
+  webconTemplates.forms.senderName:
+    type: string
+    default: ''
+    category: webconTemplates.forms
+
+  # -------------------------------------------------------- Element library
+  # The Visual Editor's "+" panel (Desiderio's element library middleware, which
+  # serves any site) reads these generic keys. Template sites load no Desiderio
+  # set, so defining them here does not collide. Each "Template: <Name>" set
+  # points them at its own library folder and label file (Architecture.md §7).
+  elementLibrary.storagePid:
+    type: int
+    default: 0
+    category: webconTemplates.elementLibrary
+  elementLibrary.previewTypeNum:
+    type: int
+    default: 1777200001
+    category: webconTemplates.elementLibrary
+  elementLibrary.hosts:
+    type: string
+    default: ''
+    category: webconTemplates.elementLibrary
+  # Read by Desiderio releases that know it (picker: only CTypes with a record in the folder).
+  elementLibrary.onlySeeded:
+    type: bool
+    default: false
+    category: webconTemplates.elementLibrary
+  # Read by Desiderio releases that know it: units <cType>.title|description|short|keywords|group.
+  elementLibrary.labels:
+    type: string
+    default: ''
+    category: webconTemplates.elementLibrary
