@@ -3,7 +3,7 @@
 name: webcon-templates/posts
 typeName: webcon_templates_posts
 title: 'Posts'
-description: 'Renders teasers for chosen pages or for the subpages of one page, from each page''s title, subtitle, abstract, media, author and categories. Use it for: a magazine cover, the latest articles, related reading, a product catalogue.'
+description: 'Renders teasers for chosen pages or for the subpages of one page, from each page''s title, subtitle, abstract, media, author and categories. Use it for: a magazine cover, the latest articles, related reading, a product catalogue. Prefer ''Cards'' for hand-written teasers that do not come from pages.'
 group: webcon_templates
 prefixFields: false
 fields:

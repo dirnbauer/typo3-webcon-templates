@@ -105,8 +105,13 @@ final class SiteDefinitionFactoryTest extends TestCase
     public function topLevelPagesBecomeRootChildrenAndSystemPagesAreAdded(): void
     {
         $root = self::create(self::site())->root;
-        self::assertSame(['book', 'imprint', '404', 'data'], array_map(static fn ($page): string => $page->key, $root->children));
-        [, , $notFound, $data] = $root->children;
+        self::assertSame(['book', 'imprint', '404', 'data', 'element-library', 'form-data'], array_map(static fn ($page): string => $page->key, $root->children));
+        [, , $notFound, $data, $library, $formData] = $root->children;
+        self::assertSame(7900, $library->uid);
+        self::assertSame(['title' => 'Element library', 'slug' => '/element-library', 'doktype' => 254, 'hidden' => 0, 'nav_hide' => 1], $library->values);
+        self::assertSame([], $library->records, 'without a library list the folder stays empty');
+        self::assertSame(7920, $formData->uid);
+        self::assertSame(['title' => 'Form data', 'slug' => '/form-data', 'doktype' => 254, 'hidden' => 0, 'nav_hide' => 1], $formData->values);
         self::assertSame(7001, $notFound->uid);
         self::assertSame(1, $notFound->values['nav_hide']);
         self::assertSame(7002, $data->uid);
@@ -120,8 +125,37 @@ final class SiteDefinitionFactoryTest extends TestCase
         $data = self::site();
         $data['pages'][] = ['key' => 'not-found', 'title' => 'Lost?', 'slug' => '/lost', 'uid' => 7001];
         $root = self::create($data)->root;
-        self::assertSame(['book', 'imprint', 'not-found', 'data'], array_map(static fn ($page): string => $page->key, $root->children));
+        self::assertSame(['book', 'imprint', 'not-found', 'data', 'element-library', 'form-data'], array_map(static fn ($page): string => $page->key, $root->children));
         self::assertSame(1, $root->children[2]->values['nav_hide'], 'the 404 page is hidden from menus by default');
+    }
+
+    #[Test]
+    public function libraryRecordsGoIntoTheLibraryFolderOnePerCType(): void
+    {
+        $data = self::site();
+        $data['library'] = [
+            ['ctype' => 'webcon_templates_hero', 'layout' => 14, 'header_layout' => 1, 'fields' => ['header' => 'Gentle whitening', 'cta_link' => '{{page:book}}']],
+            ['key' => 'questions', 'ctype' => 'webcon_templates_faq', 'collections' => ['webcon_items' => [['fields' => ['title' => 'How long does it last?']]]]],
+        ];
+        $root = self::create($data)->root;
+        $library = $root->children[4];
+        self::assertSame('element-library', $library->key);
+        self::assertSame(['hero', 'questions'], array_map(static fn ($record): string => $record->key, $library->records), 'the key defaults to the archetype name');
+        self::assertSame(['CType' => 'webcon_templates_hero', 'layout' => 14, 'header_layout' => 1, 'colPos' => 0, 'hidden' => 0, 'header' => 'Gentle whitening', 'cta_link' => '{{page:book}}'], $library->records[0]->values);
+        self::assertSame('How long does it last?', $library->records[1]->collections['webcon_items'][0]->values['title']);
+
+        $data['library'][] = ['key' => 'hero-two', 'ctype' => 'webcon_templates_hero'];
+        self::assertStringContainsString('one demo record per CType', implode("\n", self::errors($data)));
+    }
+
+    #[Test]
+    public function aScratchSiteHasNoLibrary(): void
+    {
+        $data = self::site(['slug' => '_scratch', 'rootUid' => 7100]);
+        unset($data['pages'][1]['uid']);
+        self::assertSame(['book', 'imprint'], array_map(static fn ($page): string => $page->key, self::create($data, true)->root->children));
+        $data['library'] = [['ctype' => 'text']];
+        self::assertStringContainsString('no element library', implode("\n", self::errors($data, true)));
     }
 
     /**

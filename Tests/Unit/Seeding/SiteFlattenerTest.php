@@ -55,7 +55,7 @@ final class SiteFlattenerTest extends TestCase
     public function pagesComeFirstInTreeOrderThenRecordsDepthFirst(): void
     {
         self::assertSame([
-            'page:home', 'page:about', 'page:team', 'page:book', 'page:404', 'page:data',
+            'page:home', 'page:about', 'page:team', 'page:book', 'page:404', 'page:data', 'page:element-library', 'page:form-data',
             'rec:home/hero',
             'rec:home/hero/webcon_items/a',
             'rec:home/hero/webcon_items/a/facts/0',

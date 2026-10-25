@@ -309,8 +309,12 @@ sections:
 pages:
   - key: home
     route: /
-    title: 'Handmade ceramics, order by message'
+    title: 'Template: Ocra (ceramics)'
     navTitle: Home
+    # The page tree names the template; menus and breadcrumbs keep the nav title, the browser
+    # title (websiteTitle: seo_title) keeps upstream's home title.
+    fields:
+      seo_title: 'Handmade ceramics, order by message'
     slug: /
     backendLayout: WebconOcraHome
     backendLayoutNextLevel: WebconOcraPage
@@ -335,6 +339,15 @@ pages:
       - write
       - visit
       - letter
+      # The thank-you to the template's author, the last element above the footer: core text,
+      # variant "Note" (layout 90, CoreContent/Templates/Note), no visible heading.
+      - key: thanks
+        ctype: text
+        layout: 90
+        header_layout: 100
+        fields:
+          header: Thank you
+          bodytext: '<p>Thank you, Formgong. This site is Ocra by Formgong, shared under the <a href="https://github.com/formgong/ocra-template/blob/v1.0.0/LICENSE">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href="https://github.com/formgong/ocra-template">Original on GitHub</a></p><p>© 2026 Formgong · MIT · <a href="{{page:credits}}">Image credits and licences</a></p>'
     children:
       - key: shop
         uid: 7063
@@ -1913,7 +1926,7 @@ pages:
             header_layout: 2
             fields:
               header: How they were made
-              bodytext: '<p>The template’s photos were generated for it by Formgong and are published with it under the MIT licence. The fifty pictures of the shelves, classes, journal, commission and visit pages were made by webconsulting with GPT Image 2.5 by OpenAI, in the template’s own manners: single pieces and small groups on a beige set in striped sunlight, quiet studio scenes, and hands at work. The image prompts ship with the extension.</p>'
+              bodytext: '<p>The template’s photos were generated for it by Formgong and are published with it under the MIT licence. The fifty pictures of the shelves, classes, journal, commission and visit pages, and two more for the demo elements editors pick in the Visual Editor, were made by webconsulting with GPT Image 2.5 by OpenAI, in the template’s own manners: single pieces and small groups on a beige set in striped sunlight, quiet studio scenes, and hands at work. The image prompts ship with the extension.</p>'
           - key: next
             ctype: webcon_templates_cta
             layout: 10
@@ -1950,39 +1963,207 @@ pages:
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Order form'}
-        flexform: {sDEF: {settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ocra/order.form.yaml'}}
+        flexform: {sDEF: {settings.persistenceIdentifier: '{{form:order}}'}}
       - key: workshop-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Workshop form'}
-        flexform: {sDEF: {settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ocra/workshop.form.yaml'}}
+        flexform: {sDEF: {settings.persistenceIdentifier: '{{form:workshop}}'}}
       - key: commission-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Commission form'}
-        flexform: {sDEF: {settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ocra/commission.form.yaml'}}
+        flexform: {sDEF: {settings.persistenceIdentifier: '{{form:commission}}'}}
       - key: wholesale-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Wholesale form'}
-        flexform: {sDEF: {settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ocra/wholesale.form.yaml'}}
+        flexform: {sDEF: {settings.persistenceIdentifier: '{{form:wholesale}}'}}
       - key: feedback-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Feedback form'}
-        flexform: {sDEF: {settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ocra/feedback.form.yaml'}}
+        flexform: {sDEF: {settings.persistenceIdentifier: '{{form:feedback}}'}}
       - key: write-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Write to us form'}
-        flexform: {sDEF: {settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ocra/write.form.yaml'}}
+        flexform: {sDEF: {settings.persistenceIdentifier: '{{form:write}}'}}
       - key: letter-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Letter form'}
-        flexform: {sDEF: {settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ocra/letter.form.yaml'}}
+        flexform: {sDEF: {settings.persistenceIdentifier: '{{form:letter}}'}}
       - key: gift-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Gift card form'}
-        flexform: {sDEF: {settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Ocra/giftcard.form.yaml'}}
+        flexform: {sDEF: {settings.persistenceIdentifier: '{{form:giftcard}}'}}
+
+# The Visual Editor's element library (Architecture.md §7): one demo record per archetype Ocra
+# skins, seeded into the "Element library" folder 7906 (elementLibrary.storagePid) and copied into a
+# page when an editor picks it in the "+" panel. Each record is a complete, specific example in
+# Ocra's voice that no page shows: a raku weekend, a moving band of glaze-test notes, reclaimed
+# clay, a speckled breakfast set, kids' clay afternoons, gifts under €40, a lid-off Saturday and
+# questions before the raku weekend. The picker's names, groups and descriptions come from
+# Resources/Private/Language/Library/ocra.xlf (+ de). Images: Ocra's own product shots, plus two
+# generated for the library (assets.yaml library-*).
+library:
+  # Opening: the split title band (variant 10) beside a photo, the h1 of a new inner page.
+  - key: hero
+    ctype: webcon_templates_hero
+    layout: 10
+    header_layout: 1
+    frame_class: default
+    fields:
+      eyebrow: Workshops
+      header: The raku weekend
+      lead: 'Two days in the courtyard with the small kiln. The pots come out glowing, go straight into sawdust and smoke, and are cool enough to wrap by the afternoon.'
+      cta_label: Ask for a place
+      cta_link: '{{page:home}}#write'
+      secondary_label: All classes
+      secondary_link: '{{page:workshops}}'
+      caption: 'Out of the kiln at 980 °C'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ocra/ocra-library-raku-c0949a4a.webp', alt: 'A crackle-glazed raku bowl smoking on sawdust in a steel bin, a small kiln glowing orange behind it in a stone courtyard'}
+    collections:
+      webcon_facts:
+        - {fields: {label: When, value: 'Saturday 13 and Sunday 14 March'}}
+        - {fields: {label: Price, value: '€190 a person'}}
+        - {fields: {label: Places, value: 'Eight, no experience needed'}}
+  # Orange band of facts: the moving pills, here the notes on the glaze test tiles.
+  - key: marquee
+    ctype: webcon_templates_marquee
+    layout: 11
+    header_layout: 100
+    frame_class: default
+    fields:
+      header: Glaze-test notes
+    collections:
+      webcon_items:
+        - {fields: {title: 'Tile 41: Dune over Fornace'}}
+        - {fields: {title: 'Two coats, never three'}}
+        - {fields: {title: 'Ash runs past 1240 °C'}}
+        - {fields: {title: 'More iron, darker speckle'}}
+        - {fields: {title: 'Every test fired twice'}}
+  # Studio story: the large sentence and three figures beside the turning citrus slices (no photo).
+  - key: statement
+    ctype: webcon_templates_statement
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Nothing goes to waste
+      lead: 'Every trimming, every cylinder that folds on the wheel and every bucket of slurry goes back into the clay bin. Two weeks later it is wedged and thrown again.'
+    collections:
+      webcon_facts:
+        - {fields: {value: '40 kg', label: 'reclaimed every month'}}
+        - {fields: {value: '14', label: 'days from slurry to block'}}
+        - {fields: {value: '0', label: 'bags of clay thrown away'}}
+  # Pieces with price tags: a breakfast set of four, each with its photo and the "Order this" pill.
+  - key: cards
+    ctype: webcon_templates_cards
+    layout: 14
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: The breakfast set
+      lead: 'A plate, a bowl, a mug and a milk jug, all in Speckle. €118 for the four together, or one by one from the shelf.'
+    collections:
+      webcon_items:
+        - fields: {title: Breakfast plate, text: 'Speckle glaze, 20 cm', price: '€28', link: '{{page:shop}}'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ocra/ocra-speckle-plate-05ba7b4c.webp', alt: 'A speckled oatmeal plate whose glaze darkens at the rim'}]}
+        - fields: {title: Porridge bowl, text: 'Speckle glaze, 15 cm', price: '€34', link: '{{page:shop}}'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ocra/ocra-pane-9b683cc1.webp', alt: 'A deep cream bowl with a fine dark speckle and a raw clay foot'}]}
+        - fields: {title: Morning mug, text: 'Speckle glaze, 300 ml', price: '€32', link: '{{page:shop}}'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ocra/ocra-riva-1b417bf4.webp', alt: 'A speckled oatmeal mug with a looped handle'}]}
+        - fields: {title: Milk jug, text: 'Speckle glaze, 0.2 litres', price: '€36', link: '{{page:shop}}'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ocra/ocra-latte-4e7d0214.webp', alt: 'A small speckled cream milk jug with a pulled spout and a looped handle'}]}
+  # Ways to book: three sand cards for the kids' clay afternoons, the middle one orange.
+  - key: pricing
+    ctype: webcon_templates_pricing
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: "Kids' clay afternoons"
+      lead: 'Wednesdays in the school holidays, 15:00 to 17:00, for children from six to twelve. Clay to the elbows, and everything they keep is fired.'
+    collections:
+      webcon_items:
+        - fields: {title: One child, value: '30', unit: '€', period: an afternoon, text: 'A seat at the long table, an apron and a lump of clay that becomes an animal or a pot.', link_label: Ask for a Wednesday, link: '{{page:home}}#write'}
+          collections:
+            features:
+              - {fields: {label: Two hours with one of us}}
+              - {fields: {label: Two pieces fired}}
+              - {fields: {label: Ready three weeks later}}
+        - fields: {title: Brothers and sisters, value: '50', unit: '€', period: for two, text: 'Two seats side by side. A third child joins for €20 more.', featured: 1, link_label: Ask for a Wednesday, link: '{{page:home}}#write'}
+          collections:
+            features:
+              - {fields: {label: 'Two pieces each, fired'}}
+              - {fields: {label: Aprons and tools included}}
+              - {fields: {label: Posted home for €9}}
+        - fields: {title: A birthday for eight, value: '220', unit: '€', period: for eight, text: 'The studio to yourselves on a Wednesday, with the cake at the far end of the table.', link_label: Ask for a Wednesday, link: '{{page:home}}#write'}
+          collections:
+            features:
+              - {fields: {label: One of us for every four}}
+              - {fields: {label: A pinch pot for every guest}}
+              - {fields: {label: Posted to every guest}}
+  # Shelves: three shelves of the shop as cards with their tag, and the gift card pill below.
+  - key: posts
+    ctype: webcon_templates_posts
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Gifts under €40'
+      lead: 'Three shelves where most pieces cost less than a dinner out. Not sure which? Send a card and let them choose.'
+      pages: '{{pageuid:cups}},{{pageuid:bowls}},{{pageuid:seconds}}'
+      cta_label: Gift cards
+      cta_link: '{{page:gift-cards}}'
+  # Ask us row: text with a small photo beside the "Write to us" form on the ink card (its floating
+  # labels are drawn for the dark card, as on the home page's "Write to us" row).
+  - key: contact
+    ctype: webcon_templates_contact
+    layout: 13
+    header_layout: 2
+    frame_class: tone-inverse
+    fields:
+      eyebrow: For children
+      header: Book a Wednesday
+      lead: "Tell us the child's name and age, which Wednesday suits, and anything we should know. A person answers within a working day."
+      records: '{{record:data/write-form}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ocra/ocra-library-kids-7678b2ed.webp', alt: 'Small unglazed clay animals made by children, a snail, a hedgehog and a fish, beside a pinch pot on a wooden board'}
+  # Closing row: the headline, a muted lead and two pills to the next pages.
+  - key: cta
+    ctype: webcon_templates_cta
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: The lid comes off at ten
+      lead: 'On the Saturday after each firing we open the kiln with the door open and the coffee on. Come and see the pieces before they reach the shelf.'
+      cta_label: Plan your visit
+      cta_link: '{{page:visit}}'
+      secondary_label: Kiln days
+      secondary_link: '{{page:journal-kiln}}'
+  # Questions in the sand box: four questions before the raku weekend.
+  - key: faq
+    ctype: webcon_templates_faq
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Questions
+      header: Before your raku weekend
+      lead: 'What people ask before two days at the small kiln.'
+      cta_label: All questions
+      cta_link: '{{page:faq}}'
+    collections:
+      webcon_items:
+        - {fields: {title: 'Can I eat from a raku bowl?', content: '<p>No. Raku is fired fast and cooled in sawdust, so the clay stays porous and the crackle keeps whatever goes into it. Raku pieces are for dried flowers, keys and looking at.</p>'}}
+        - {fields: {title: 'What should I wear?', content: '<p>Cotton or wool, long sleeves and closed shoes: synthetic fabric melts near the kiln. We lend gloves, leather aprons and safety glasses.</p>'}}
+        - {fields: {title: 'Do I bring my own pieces?', content: '<p>Bring two bisque pieces from a Saturday class if you have them. If not, four bowls and vases we threw for you are waiting, already bisque fired.</p>'}}
+        - {fields: {title: 'When can I take them home?', content: '<p>The same afternoon. It is the one class where nothing waits for the big kiln: a raku piece is cool enough to wrap an hour after it comes out.</p>'}}

@@ -1,6 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>A short dim note in the place of upstream's credit line (.credit): plain text, escaped.</f:comment>
+<f:comment>A short dim note in the place of upstream's credit line (.credit): inline HTML (links, emphasis), sanitised, t3:// links resolved, block tags dropped, as core's partial since 14.2.</f:comment>
 <formvh:renderRenderable renderable="{element}">
-    <f:if condition="{element.properties.text}"><p class="{element.properties.containerClassAttribute}">{formvh:translateElementProperty(element: element, property: 'text')}</p></f:if>
+    <f:if condition="{element.properties.text}"><p class="{element.properties.containerClassAttribute}">{formvh:translateElementProperty(element: element, property: 'text') -> f:sanitize.html() -> f:transform.html() -> f:format.stripTags(allowedTags: '<a><strong><em><b><i><br>')}</p></f:if>
 </formvh:renderRenderable>
 </html>

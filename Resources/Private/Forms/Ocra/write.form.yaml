@@ -1,7 +1,12 @@
 # Ocra's "Write to us" form (upstream: the Formgong form on the dark card in article.row#write):
 # floating labels that rise when a field is focused or filled (CSS only: placeholder " " and
-# :placeholder-shown; theme Field partial, ocraStyle float). Honeypot on, one Confirmation
-# finisher, nothing mailed or stored.
+# :placeholder-shown; theme Field partial, ocraStyle float). Honeypot on, the finishers below
+# (store, mail, confirm).
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7926),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7926, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: ocraWrite
 label: 'Ocra: write to us'
 type: Form
@@ -13,6 +18,23 @@ renderingOptions:
     enable: true
     formElementToUse: Honeypot
 finishers:
+  -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7926
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Ocra: message from {name}'
+      recipients:
+        forms@example.com: 'Ocra (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Ocra website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Message'
   -
     identifier: Confirmation
     options:
@@ -85,9 +107,8 @@ renderables:
               minimum: 1
               maximum: 1500
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
-          ocraStyle: sr
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We keep what you send for 3 months, then delete it. <a href="t3://page?uid=101">Privacy policy</a>'

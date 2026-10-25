@@ -6,6 +6,7 @@
     display size, the subtitle as an italic dek, the author and date on a hairline like the
     reservation's service hours, the cover (media) wide in the dark image frame with its
     description as a mono caption, and the abstract as the standfirst that opens the text.
+    Subtitle, author and abstract are page fields, inline-editable through the record.
 </f:comment>
 <f:argument name="record" type="object" />
 <f:argument name="parentTitle" type="string" optional="{true}" default="" />
@@ -17,9 +18,9 @@
     <div class="container section-grid">
         <div class="section-kicker"><f:if condition="{parentTitle}"><p class="label-eyebrow"><f:if condition="{parentLink}"><f:then><a class="article-back" href="{parentLink}">{parentTitle}</a></f:then><f:else>{parentTitle}</f:else></f:if></p></f:if></div>
         <h1 class="section-heading display page-title article-title" id="page-title">{titleContent -> f:format.raw()}</h1>
-        <f:if condition="{record.subtitle}"><p class="article-dek display-italic">{record.subtitle}</p></f:if>
+        <f:if condition="{record.subtitle}"><p class="article-dek display-italic">{record -> f:render.text(field: 'subtitle')}</p></f:if>
         <div class="reservation-facts page-facts article-facts">
-            <f:if condition="{record.author}"><div><p class="label-eyebrow">{f:translate(key: 'journal.author', domain: 'webcon_templates.themes.ombra')}</p><p>{record.author}</p></div></f:if>
+            <f:if condition="{record.author}"><div><p class="label-eyebrow">{f:translate(key: 'journal.author', domain: 'webcon_templates.themes.ombra')}</p><p>{record -> f:render.text(field: 'author')}</p></div></f:if>
             <f:if condition="{record.lastUpdated}"><div><p class="label-eyebrow">{f:translate(key: 'journal.published', domain: 'webcon_templates.themes.ombra')}</p><p><f:format.date format="j F Y">{record.lastUpdated}</f:format.date></p></div></f:if>
         </div>
         <f:if condition="{cover}">
@@ -28,7 +29,7 @@
                 <f:if condition="{cover.description}"><figcaption class="label-eyebrow">{cover.description}</figcaption></f:if>
             </figure>
         </f:if>
-        <f:if condition="{record.abstract}"><div class="text-block article-lede"><p>{record.abstract}</p></div></f:if>
+        <f:if condition="{record.abstract}"><div class="text-block article-lede"><p>{record -> f:render.text(field: 'abstract')}</p></div></f:if>
     </div>
 </header>
 </html>

@@ -13,3 +13,9 @@ services:
       - '../Classes/Seeding/Definition/*'
       - '../Classes/Seeding/Exception/*'
       - '../Classes/Seeding/Run/*'
+      # Form submissions: value objects; the scheduler task is created by the
+      # scheduler (and its parent class exists only with EXT:scheduler).
+      - '../Classes/Form/Model/*'
+      - '../Classes/Task/*'
+      - '../Classes/Overview/OverviewDefinition.php'
+      - '../Classes/Overview/OverviewReport.php'

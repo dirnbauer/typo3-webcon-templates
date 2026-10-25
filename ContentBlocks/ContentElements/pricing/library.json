@@ -1,0 +1,57 @@
+{
+    "eyebrow": "Prices",
+    "header": "Simple, fixed prices",
+    "lead": "Three options and no hidden extras. You pay after each appointment.",
+    "note": "Cancelling is free up to 48 hours before an appointment.",
+    "webcon_items": [
+        {
+            "title": "Consultation",
+            "text": "Get to know us and talk through what you need.",
+            "value": "Free",
+            "period": "30 min",
+            "features": [
+                {
+                    "label": "In person or by video"
+                },
+                {
+                    "label": "No obligation to book"
+                }
+            ]
+        },
+        {
+            "title": "Standard",
+            "text": "The right length for most single tasks.",
+            "value": "€90",
+            "period": "60 min",
+            "badge": "Most booked",
+            "featured": 1,
+            "link_label": "Book a standard appointment",
+            "features": [
+                {
+                    "label": "Written summary afterwards"
+                },
+                {
+                    "label": "Same price for every team member"
+                },
+                {
+                    "label": "Free follow-up question by email"
+                }
+            ]
+        },
+        {
+            "title": "Extended",
+            "text": "For larger tasks that are best done in one longer session.",
+            "value": "€160",
+            "period": "120 min",
+            "link_label": "Book an extended appointment",
+            "features": [
+                {
+                    "label": "Includes a short break"
+                },
+                {
+                    "label": "Written summary afterwards"
+                }
+            ]
+        }
+    ]
+}

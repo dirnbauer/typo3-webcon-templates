@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="webcon_templates_library_quiet_pages" original="EXT:webcon_templates/Resources/Private/Language/Library/quiet_pages.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment state="final">
+        <source>Opening or page title</source>
+        <target>Einstieg oder Seitentitel</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment state="final">
+        <source>Renders the page title of an inner page in Newsreader: a small mono line above, the headline with an italic accent and a short lead below, on the journal’s plain paper; it is the page’s h1. The front-page variant sets the headline over the misty hills, with two buttons. Use it for: the top of a new page, a series or a section, the archive or the contributors page.</source>
+        <target>Rendert den Seitentitel einer Unterseite in Newsreader: darüber eine kleine Zeile in Mono, die Überschrift mit kursiver Betonung und darunter einen kurzen Einleitungstext, auf dem ruhigen Papierton des Magazins; er ist die h1 der Seite. Die Variante für die Startseite setzt die Überschrift über die nebligen Hügel, mit zwei Buttons. Verwenden Sie es für: den Anfang einer neuen Seite, einer Serie oder Rubrik, das Archiv oder die Seite der Autorinnen und Autoren.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment state="final">
+        <source>The **page title** in Newsreader with a mono line above and a **short lead** below, the h1 of the page. Ideal for *a new series or section*.</source>
+        <target>Der **Seitentitel** in Newsreader mit einer Mono-Zeile darüber und einem **kurzen Einleitungstext** darunter, die h1 der Seite. Ideal für *eine neue Serie oder Rubrik*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment state="final">
+        <source>page title | opening | headline | lead | h1 | series opener | section title | page header | eyebrow | front page || page heading | title band | top of page | intro | standfirst | kicker | mono line | italic accent | misty hills | cover headline | masthead | page intro | first screen | archive title | contributors title | new page | series page | hero | serif headline | landing</source>
+        <target>seitentitel | einstieg | überschrift | einleitung | h1 | serienauftakt | rubrikentitel | seitenkopf | dachzeile | startseite || seitenüberschrift | titelband | seitenanfang | intro | vorspann | spitzmarke | mono-zeile | kursive betonung | neblige hügel | titelschlagzeile | kopfzeile | seiteneinstieg | erster bildschirm | archivtitel | autorentitel | neue seite | serienseite | hero | serifenüberschrift | landingpage</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment state="final">
+        <source>Openings</source>
+        <target>Einstiege</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment state="final">
+        <source>Essays and sections</source>
+        <target>Essays und Rubriken</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment state="final">
+        <source>Renders essay cards from the journal’s own pages: the cover, section and date, the title, two lines of the abstract, the contributor’s portrait and the reading time. One essay spans the row, two sit side by side, three or more in thirds. Other variants show the lead essay, the latest writing with section chips, the archive with search and filters, the section tiles or rows, and the contributor cards. Use it for: a reading list of chosen essays, keep reading at the end of a page, the essays of a section or a contributor.</source>
+        <target>Rendert Essaykarten aus den Seiten des Magazins: Titelbild, Rubrik und Datum, Titel, zwei Zeilen Kurztext, das Autorenporträt und die Lesezeit. Ein Essay nimmt die ganze Reihe ein, zwei stehen nebeneinander, ab drei in Dritteln. Weitere Varianten zeigen den Leitessay, die neuesten Texte mit Rubrik-Chips, das Archiv mit Suche und Filtern, die Rubriken als Kacheln oder Zeilen und die Autorenkarten. Verwenden Sie es für: eine Leseliste ausgewählter Essays, „Weiterlesen“ am Ende einer Seite, die Essays einer Rubrik oder einer Autorin.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment state="final">
+        <source>**Essay cards** from the journal’s pages: cover, section, date, abstract and **the contributor’s portrait**. Ideal for *a reading list* of chosen pieces or keep reading.</source>
+        <target>**Essaykarten** aus den Seiten des Magazins: Titelbild, Rubrik, Datum, Kurztext und **das Autorenporträt**. Ideal für *eine Leseliste* ausgewählter Texte oder „Weiterlesen“.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment state="final">
+        <source>essays | essay cards | reading list | keep reading | archive | latest writing | sections | contributors | read next | teasers || articles | posts | blog | magazine | cover image | abstract | reading time | author portrait | byline | section tiles | section rows | contributor cards | lead essay | search | filter | chosen pages | related essays | journal | card grid | more writing</source>
+        <target>essays | essaykarten | leseliste | weiterlesen | archiv | neueste texte | rubriken | autoren | als nächstes lesen | teaser || artikel | beiträge | blog | magazin | titelbild | kurztext | lesezeit | autorenporträt | autorenzeile | rubrikenkacheln | rubrikenzeilen | autorenkarten | leitessay | suche | filter | ausgewählte seiten | verwandte essays | journal | kartenraster | mehr texte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment state="final">
+        <source>Writing</source>
+        <target>Texte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.title">
+      <segment state="final">
+        <source>Photo beside a story</source>
+        <target>Foto neben einem Text</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.description">
+      <segment state="final">
+        <source>Renders a headline in Newsreader, then one photo beside a story set in the essay’s serif: paragraphs, questions in bold, a quotation and small subheadings. The photo stands left or right and fills the height of the text on wide screens. Use it for: an interview, the about page, a story that needs one picture.</source>
+        <target>Rendert eine Überschrift in Newsreader, darunter ein Foto neben einem Text in der Serifenschrift der Essays: Absätze, Fragen in Fett, ein Zitat und kleine Zwischenüberschriften. Das Foto steht links oder rechts und füllt auf breiten Bildschirmen die Höhe des Textes. Verwenden Sie es für: ein Interview, die Seite „Über uns“, eine Geschichte, die ein einziges Bild braucht.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.short">
+      <segment state="final">
+        <source>**One photo beside a story** in the essay’s serif, with questions in bold and a **quotation**. Ideal for *an interview* or the about page.</source>
+        <target>**Ein Foto neben einem Text** in der Serifenschrift der Essays, mit Fragen in Fett und einem **Zitat**. Ideal für *ein Interview* oder die Seite „Über uns“.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.keywords">
+      <segment state="final">
+        <source>interview | story | photo beside text | about | conversation | profile | portrait of a maker | questions and answers | quotation | prose || q and a | feature | article | split | image and text | side by side | serif text | long read | craft | maker | typesetter | workshop | about us | our story | pull quote | blockquote | subheadings | one photo | photo story | essay excerpt</source>
+        <target>interview | geschichte | foto neben text | über uns | gespräch | porträt | werkstattbesuch | fragen und antworten | zitat | fließtext || reportage | artikel | split | bild und text | nebeneinander | serifenschrift | langer text | handwerk | macherin | schriftsetzer | setzerei | werkstatt | unsere geschichte | hervorgehobenes zitat | blockzitat | zwischenüberschriften | ein foto | fotogeschichte | essayauszug | feature</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.group">
+      <segment state="final">
+        <source>Writing</source>
+        <target>Texte</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment state="final">
+        <source>Numbered principles</source>
+        <target>Nummerierte Grundsätze</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment state="final">
+        <source>Renders a headline and a short lead above three columns, each with a mono number, a title in Newsreader and a short text; on phones the columns stack. Use it for: how the magazine works, the steps of an edit, three rules worth keeping.</source>
+        <target>Rendert eine Überschrift und einen kurzen Einleitungstext über drei Spalten, jede mit einer Nummer in Mono, einem Titel in Newsreader und einem kurzen Text; auf dem Telefon stehen die Spalten untereinander. Verwenden Sie es für: wie das Magazin arbeitet, die Schritte einer Redaktion, drei Regeln, die man behalten sollte.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment state="final">
+        <source>**Three numbered columns**, each with a mono number, a serif title and **a short text**. Ideal for *how the magazine works* or the steps of an edit.</source>
+        <target>**Drei nummerierte Spalten**, jede mit Mono-Ziffer, Serifentitel und **kurzem Text**. Ideal für *die Arbeitsweise des Magazins* oder die Schritte einer Redaktion.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment state="final">
+        <source>principles | numbered list | how we work | steps | rules | three columns | process | method | values | editing || guidelines | numbered columns | 01 02 03 | sequence | approach | house rules | standards | promises | checklist | workflow | how it works | editorial process | interview edit | mono numbers | serif titles | short texts | manifesto | ethos | commitments | practices</source>
+        <target>grundsätze | nummerierte liste | so arbeiten wir | schritte | regeln | drei spalten | ablauf | methode | werte | redigieren || leitlinien | nummerierte spalten | 01 02 03 | reihenfolge | ansatz | hausregeln | standards | versprechen | checkliste | arbeitsweise | so funktioniert es | redaktioneller ablauf | interview redigieren | mono-ziffern | serifentitel | kurze texte | manifest | ethos | verpflichtungen | gepflogenheiten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment state="final">
+        <source>The magazine</source>
+        <target>Das Magazin</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment state="final">
+        <source>Subscribe box or message</source>
+        <target>Abo-Box oder Hinweis</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment state="final">
+        <source>Renders the bordered subscribe box: a headline in Newsreader, a short lead and the newsletter form from the site’s data folder, one rounded field with its button inside; without a form it shows one button. The message variant of the 404 page shows a mono code, a headline and two buttons. Use it for: the letter every other Sunday, a sign-up at the end of an essay, a short message with a way back.</source>
+        <target>Rendert die umrandete Abo-Box: eine Überschrift in Newsreader, einen kurzen Einleitungstext und das Newsletter-Formular aus dem Datenordner der Site, ein abgerundetes Feld mit dem Button darin; ohne Formular zeigt sie einen Button. Die Hinweis-Variante der 404-Seite zeigt einen Code in Mono, eine Überschrift und zwei Buttons. Verwenden Sie es für: den Brief jeden zweiten Sonntag, eine Anmeldung am Ende eines Essays, einen kurzen Hinweis mit einem Weg zurück.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment state="final">
+        <source>The **subscribe box** with the newsletter form: one rounded field and its button under a **headline and a lead**. Ideal for *the letter every other Sunday*.</source>
+        <target>Die **Abo-Box** mit dem Newsletter-Formular: ein abgerundetes Feld mit seinem Button unter einer **Überschrift und einem Einleitungstext**. Ideal für *den Sonntagsbrief* der Redaktion, alle zwei Wochen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment state="final">
+        <source>newsletter | subscribe | sunday letter | sign-up | email | mailing list | inbox | letter | message | 404 || subscription | email sign-up | subscribe box | newsletter form | digest | updates | round-up | fortnightly letter | join | stay in touch | call to action | panel | email field | error page | not found | back to the front page | announcement | notice | opt-in | readers</source>
+        <target>newsletter | abonnieren | sonntagsbrief | anmeldung | e-mail | verteiler | posteingang | brief | meldung | 404 || abonnement | e-mail-anmeldung | abo-box | newsletter-formular | übersicht | neuigkeiten | rundbrief | alle zwei wochen | mitmachen | in kontakt bleiben | handlungsaufruf | kasten | e-mail-feld | fehlerseite | nicht gefunden | zurück zur startseite | ankündigung | hinweis | einwilligung | leserschaft</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment state="final">
+        <source>Letters</source>
+        <target>Briefe</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment state="final">
+        <source>Contact form with notes</source>
+        <target>Kontaktformular mit Hinweisen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment state="final">
+        <source>Renders a headline and a lead, then the contact form card from the site’s data folder beside the notes: short paragraphs under small headings, a mail link with its icon and links as chips. Without a form the notes take the full width. Use it for: the contact page, the letters page, pitches and corrections.</source>
+        <target>Rendert eine Überschrift und einen Einleitungstext, darunter die Formularkarte aus dem Datenordner der Site neben den Hinweisen: kurze Absätze unter kleinen Zwischenüberschriften, ein Mail-Link mit Symbol und Links als Chips. Ohne Formular nehmen die Hinweise die ganze Breite ein. Verwenden Sie es für: die Kontaktseite, die Leserbriefseite, Themenvorschläge und Korrekturen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment state="final">
+        <source>The **contact form** beside **short notes** with a mail link and chips, under a headline and a lead. Ideal for *the letters page* or pitches.</source>
+        <target>Das **Kontaktformular** neben **kurzen Hinweisen** mit Mail-Link und Chips, unter einer Überschrift und einem Einleitungstext. Ideal für *die Leserbriefseite* oder Themenvorschläge.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment state="final">
+        <source>contact | contact form | letters page | write to us | email | pitches | corrections | notes | message | reader letters || get in touch | letter to the editor | enquiry | feedback | say hello | write in | form | mail link | social links | chips | topic | reply | editors | submit a pitch | correction request | reader mail | contact page | address | send a note | correspondence</source>
+        <target>kontakt | kontaktformular | leserbriefe | schreiben sie uns | e-mail | themenvorschläge | korrekturen | hinweise | nachricht | leserpost || kontakt aufnehmen | brief an die redaktion | anfrage | rückmeldung | hallo sagen | zuschrift | formular | mail-link | soziale netzwerke | chips | thema | antwort | redaktion | exposé | korrekturwunsch | leserzuschrift | kontaktseite | adresse | notiz senden | korrespondenz</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment state="final">
+        <source>Letters</source>
+        <target>Briefe</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

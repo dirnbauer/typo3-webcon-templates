@@ -21,6 +21,7 @@ use Webconsulting\WebconTemplates\Seeding\Definition\SiteDefinition;
 use Webconsulting\WebconTemplates\Seeding\Exception\SeedingException;
 use Webconsulting\WebconTemplates\Seeding\Exception\ValidationException;
 use Webconsulting\WebconTemplates\Seeding\FalImporter;
+use Webconsulting\WebconTemplates\Seeding\FormDefinitionSeeder;
 use Webconsulting\WebconTemplates\Seeding\IdentityHasher;
 use Webconsulting\WebconTemplates\Seeding\IdentityMapStore;
 use Webconsulting\WebconTemplates\Seeding\PlaceholderResolver;
@@ -33,7 +34,8 @@ use Webconsulting\WebconTemplates\Seeding\SiteFlattener;
  * in the live workspace, in three passes:
  *
  *  1. pages: create (NEW ids, reserved uids via suggestedInsertUids), adopt
- *     placeholders, update;
+ *     placeholders, update; then the template's form definitions
+ *     (form_definition records in its Form data folder, FormDefinitionSeeder);
  *  2. records and collection children: create/update, then each parent's
  *     collection list (fixture children in order, editor-added children kept);
  *  3. values whose link placeholder pointed at a record created in pass 1/2,
@@ -114,6 +116,9 @@ final class SeedRun
     /** @var array<int, true> page uids whose cache is flushed at the end */
     private array $pageUids = [];
 
+    /** @var array<string, int> form definition name => form_definition uid ({{form:<name>}}) */
+    private array $formUids = [];
+
     private ?int $lastRootLevelPage = null;
     private bool $lastRootLevelPageResolved = false;
 
@@ -133,6 +138,7 @@ final class SeedRun
         private readonly ReferenceIndex $referenceIndex,
         private readonly CacheManager $cacheManager,
         private readonly ReservationService $reservation,
+        private readonly ?FormDefinitionSeeder $forms = null,
     ) {}
 
     public function execute(): void
@@ -164,6 +170,7 @@ final class SeedRun
         }
 
         $this->pagePass();
+        $this->formPass();
         $this->recordPass();
         $this->finalPass();
         $this->finish();
@@ -210,6 +217,9 @@ final class SeedRun
             foreach (PlaceholderResolver::referencesIn([$node->values, $node->flexform ?? [], array_map(static fn (array $list): array => array_map(static fn (FileDefinition $file): string => $file->link ?? '', $list), $node->files)]) as $reference) {
                 if ($reference['type'] === PlaceholderResolver::SITE) {
                     $sites[$reference['target']] = $node->key;
+                }
+                if ($reference['type'] === PlaceholderResolver::FORM && $this->forms !== null && !isset($this->forms->files($this->slug)[$reference['target']])) {
+                    $errors[] = sprintf('%s: {{form:%s}} names no Resources/Private/Forms definition of this template', $node->key, $reference['target']);
                 }
             }
         }
@@ -340,6 +350,50 @@ final class SeedRun
             }
         }
         $this->runPass('pages', $dataMap, $restoreMap, $suggested);
+    }
+
+    /**
+     * The template's form definitions, between the pages (their Form data
+     * folder exists now) and the records (Form elements resolve
+     * {{form:<name>}} to the definitions' uids). --remove deletes them.
+     */
+    private function formPass(): void
+    {
+        if ($this->options->scratch || $this->forms === null) {
+            return;
+        }
+        // Until this site's Form elements point at database records ({{form:<name>}}), its
+        // definitions stay the registered YAML files: seeding records then would only list every
+        // form twice in the Forms module.
+        if (!$this->options->remove && !$this->usesFormRecords()) {
+            return;
+        }
+        try {
+            if ($this->options->remove) {
+                $this->forms->remove($this->slug, $this->options, $this->report);
+            } elseif ($this->site !== null) {
+                $this->formUids = $this->forms->seed($this->slug, $this->options, $this->report);
+            }
+        } catch (SeedingException $exception) {
+            $this->report->error('form pass: ' . $exception->getMessage());
+            throw $exception;
+        }
+        if ($this->report->hasErrors()) {
+            throw new SeedingException('The form pass reported errors; nothing else was written in this pass.', 1792100402);
+        }
+    }
+
+    private function usesFormRecords(): bool
+    {
+        foreach ($this->nodes as $node) {
+            foreach (PlaceholderResolver::referencesIn($node->flexform ?? []) as $reference) {
+                if ($reference['type'] === PlaceholderResolver::FORM) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     private function recordPass(): void
@@ -1086,6 +1140,7 @@ final class SeedRun
             PlaceholderResolver::PAGE, PlaceholderResolver::PAGEUID => $this->uids[SiteFlattener::pageKey($target)] ?? null,
             PlaceholderResolver::RECORD => $this->uids['rec:' . $target] ?? null,
             PlaceholderResolver::SITE => $this->siteRoots[$target] ?? null,
+            PlaceholderResolver::FORM => $this->formUids[$target] ?? null,
             default => null,
         };
     }

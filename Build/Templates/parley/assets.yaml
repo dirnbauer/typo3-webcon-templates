@@ -688,6 +688,48 @@ assets:
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
   modifications: painted for this site in the style of the template’s artworks
+# Generated for the element library's demo records (mapping.yaml `library`, Architecture.md §7): the
+# page band of the call notes title, the closing band and the customer story, three landscapes no
+# page shows (image-prompts.json "library").
+- source: derived/library-calls.webp
+  sha256: 259a5e23edf2374acc43cbe8e0d4a40a70432006444b6fa58673613df19ffd61
+  kind: content
+  role: library-calls
+  decision: keep
+  alt: Painted desert valley at golden hour between two facing mesas, warm light in the gap
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json (library-calls)
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
+- source: derived/library-dusk.webp
+  sha256: 7a196c19b21d17483916b1eb9afa2ec5b20e3cc01f1e72888c2cc76ee22d924d
+  kind: content
+  role: library-dusk
+  decision: keep
+  alt: Painted hills of golden grass under a coral sky at dusk
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json (library-dusk)
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
+- source: derived/library-river.webp
+  sha256: 4960833c448e6f1114c20a9beae159d7ec34422291f496c55f46c85d54dc9d03
+  kind: content
+  role: library-river
+  decision: keep
+  alt: Painted river winding through a terracotta canyon in morning light
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json (library-river)
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/parley-logo.webp
   sha256: 93f92a0b3ef46ab242502196d3151247f6bbf36be43fec9742613f1fd86dfbd4
   kind: chrome

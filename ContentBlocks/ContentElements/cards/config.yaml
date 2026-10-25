@@ -3,7 +3,7 @@
 name: webcon-templates/cards
 typeName: webcon_templates_cards
 title: 'Cards'
-description: 'Renders a grid of cards, each with title, text, optional image, price, badge and link. Use it for: process steps, features, products with prices, class or event overviews.'
+description: 'Renders a grid of cards, each with title and text plus an optional kicker, image, price with period, badge, a few fact rows and a link; single cards can be highlighted. Use it for: process steps, features, products with prices, class or event overviews. Prefer ''Item list'' for longer entries read one below the other, such as a menu or a price list.'
 group: webcon_templates
 prefixFields: false
 fields:

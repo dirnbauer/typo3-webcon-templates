@@ -95,6 +95,10 @@ final class SiteDefinitionFactory
         $rootData['children'] = array_merge(is_array($rootData['children'] ?? null) ? array_values($rootData['children']) : [], $topLevel);
         if (!$scratch) {
             $rootData['children'] = $this->withSystemPages($rootData['children'], $rootUid);
+            $rootData['children'][] = $this->libraryPage($slug, $data['library'] ?? null);
+            $rootData['children'][] = $this->formDataPage($slug);
+        } elseif (isset($data['library'])) {
+            $this->errors[] = '/library: a scratch site has no element library';
         }
 
         $usedUids = [$rootUid => 'root'];
@@ -161,6 +165,67 @@ final class SiteDefinitionFactory
     }
 
     /**
+     * The template's element library folder (ReservedBlocks::libraryUid(), the
+     * site's elementLibrary.storagePid): a hidden-in-menu sysfolder below the
+     * root that holds one demo record per CType, in the order of the
+     * definition's `library` list. It always exists on a template site (its
+     * placeholder becomes real when the template seeds), empty without a list.
+     * An entry is a content entry without colPos; its key defaults to the CType
+     * without the `webcon_templates_` prefix (the archetype name).
+     *
+     * @return array<string, mixed>
+     */
+    private function libraryPage(string $slug, mixed $library): array
+    {
+        $content = [];
+        $cTypes = [];
+        foreach (is_array($library) ? array_values($library) : [] as $index => $entry) {
+            if (!is_array($entry)) {
+                continue;
+            }
+            $cType = $this->string($entry['ctype'] ?? '');
+            if (isset($cTypes[$cType])) {
+                $this->errors[] = sprintf('/library/%d: a second record of %s; the picker shows one demo record per CType (first: /library/%d)', $index, $cType, $cTypes[$cType]);
+            }
+            $cTypes[$cType] = $index;
+            if (!isset($entry['key'])) {
+                $entry['key'] = str_starts_with($cType, 'webcon_templates_') ? substr($cType, strlen('webcon_templates_')) : $cType;
+            }
+            $content[] = $entry;
+        }
+
+        return [
+            'key' => ReservedBlocks::LIBRARY_PAGE_KEY,
+            'uid' => ReservedBlocks::libraryUid($slug) ?? 0,
+            'title' => ReservedBlocks::LIBRARY_TITLE,
+            'slug' => ReservedBlocks::LIBRARY_SLUG,
+            'doktype' => 254,
+            'navHide' => true,
+            'content' => $content,
+        ];
+    }
+
+    /**
+     * The template's form data folder (ReservedBlocks::formDataUid()): an empty
+     * sysfolder below the root, hidden in menus, where the template's form
+     * submissions are stored as records. The seeder never writes records there.
+     *
+     * @return array<string, mixed>
+     */
+    private function formDataPage(string $slug): array
+    {
+        return [
+            'key' => ReservedBlocks::FORM_DATA_PAGE_KEY,
+            'uid' => ReservedBlocks::formDataUid($slug) ?? 0,
+            'title' => ReservedBlocks::FORM_DATA_TITLE,
+            'slug' => ReservedBlocks::FORM_DATA_SLUG,
+            'doktype' => 254,
+            'navHide' => true,
+            'content' => [],
+        ];
+    }
+
+    /**
      * @param array<mixed> $pages
      * @param array<int, true> $claimed
      */
@@ -197,7 +262,9 @@ final class SiteDefinitionFactory
         if (!$isRoot && $uid !== null) {
             if ($scratch) {
                 $this->errors[] = sprintf('%s: a scratch site gives no page a fixed uid except the root', $where);
-            } elseif (!ReservedBlocks::isSpareUidOf($siteSlug, $uid)) {
+            } elseif (!ReservedBlocks::isSpareUidOf($siteSlug, $uid)
+                && !($key === ReservedBlocks::LIBRARY_PAGE_KEY && $uid === ReservedBlocks::libraryUid($siteSlug))
+                && !($key === ReservedBlocks::FORM_DATA_PAGE_KEY && $uid === ReservedBlocks::formDataUid($siteSlug))) {
                 $this->errors[] = sprintf('%s: uid %d is not a reserved uid of "%s" (%d-%d)', $where, $uid, $siteSlug, $rootUid + 1, $rootUid + 9);
             }
             if (isset($usedUids[$uid])) {

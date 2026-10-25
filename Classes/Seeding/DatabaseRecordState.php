@@ -245,6 +245,57 @@ final class DatabaseRecordState
         return $uid === false ? null : (int)$this->scalar($uid);
     }
 
+    /**
+     * The live default-language page sorted last below $pid (null: no child).
+     */
+    public function lastChildPageUid(int $pid): ?int
+    {
+        $queryBuilder = $this->queryBuilder('pages');
+        $queryBuilder
+            ->select('uid')
+            ->from('pages')
+            ->where(
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pid, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('sys_language_uid', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+            )
+            ->orderBy('sorting', 'DESC')
+            ->addOrderBy('uid', 'DESC')
+            ->setMaxResults(1);
+        $this->liveOnly($queryBuilder, 'pages');
+        $uid = $queryBuilder->executeQuery()->fetchOne();
+
+        return $uid === false ? null : (int)$this->scalar($uid);
+    }
+
+    /**
+     * The live default-language page sorted directly before page $uid among
+     * its siblings (null: $uid is the first one, or does not exist).
+     */
+    public function pageBefore(int $uid): ?int
+    {
+        $row = $this->row('pages', $uid);
+        if ($row === null) {
+            return null;
+        }
+        $queryBuilder = $this->queryBuilder('pages');
+        $queryBuilder
+            ->select('uid')
+            ->from('pages')
+            ->where(
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter((int)$this->scalar($row['pid'] ?? 0), Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('sys_language_uid', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+                $queryBuilder->expr()->lt('sorting', $queryBuilder->createNamedParameter((int)$this->scalar($row['sorting'] ?? 0), Connection::PARAM_INT)),
+                $queryBuilder->expr()->neq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)),
+            )
+            ->orderBy('sorting', 'DESC')
+            ->addOrderBy('uid', 'DESC')
+            ->setMaxResults(1);
+        $this->liveOnly($queryBuilder, 'pages');
+        $before = $queryBuilder->executeQuery()->fetchOne();
+
+        return $before === false ? null : (int)$this->scalar($before);
+    }
+
     public function pagesAutoIncrement(): ?int
     {
         $connection = $this->connectionPool->getConnectionForTable('pages');

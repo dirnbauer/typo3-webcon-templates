@@ -14,6 +14,8 @@ use Webconsulting\WebconTemplates\Seeding\Exception\SeedingException;
  *   {{site:<identifier>}}             → t3://page?uid=<rootPageId of that site>
  *   {{record:<pageKey>/<recordKey>}}  → <uid of that seeded record> (bare, for relation fields)
  *   {{pageuid:<key>}}                 → <uid of that page of this site> (bare, for page relations: posts `pages`)
+ *   {{form:<name>}}                   → <uid of the site's seeded form_definition record> (bare: a Form
+ *                                       element's settings.persistenceIdentifier, FormDefinitionSeeder)
  *
  * A placeholder may sit anywhere in a string (an RTE link, a typolink with a
  * #fragment). Text without a placeholder is returned untouched.
@@ -25,8 +27,9 @@ final class PlaceholderResolver
     public const string UID = 'uid';
     public const string SITE = 'site';
     public const string RECORD = 'record';
+    public const string FORM = 'form';
 
-    private const string PATTERN = '/\{\{(pageuid|page|uid|site|record):([^{}\s]*)\}\}/';
+    private const string PATTERN = '/\{\{(pageuid|page|uid|site|record|form):([^{}\s]*)\}\}/';
 
     private const array TARGET_PATTERNS = [
         self::PAGE => '/^[a-z0-9][a-z0-9_-]*$/',
@@ -34,10 +37,11 @@ final class PlaceholderResolver
         self::UID => '/^[1-9][0-9]*$/',
         self::SITE => '/^[A-Za-z0-9][A-Za-z0-9_.-]*$/',
         self::RECORD => '/^[a-z0-9][a-z0-9_-]*\/[a-z0-9][a-z0-9_-]*$/',
+        self::FORM => '/^[a-z0-9][a-z0-9_-]*$/',
     ];
 
     /**
-     * @return list<array{type: self::PAGE|self::PAGEUID|self::UID|self::SITE|self::RECORD, target: string, token: string}>
+     * @return list<array{type: self::PAGE|self::PAGEUID|self::UID|self::SITE|self::RECORD|self::FORM, target: string, token: string}>
      */
     public static function references(string $value): array
     {
@@ -52,7 +56,7 @@ final class PlaceholderResolver
             if (preg_match(self::TARGET_PATTERNS[$type], $target) !== 1) {
                 throw new SeedingException(sprintf('Invalid placeholder %s.', $match[0]), 1792000201);
             }
-            /** @var self::PAGE|self::PAGEUID|self::UID|self::SITE|self::RECORD $type */
+            /** @var self::PAGE|self::PAGEUID|self::UID|self::SITE|self::RECORD|self::FORM $type */
             $references[] = ['type' => $type, 'target' => $target, 'token' => $match[0]];
         }
 
@@ -81,7 +85,7 @@ final class PlaceholderResolver
             if ($uid <= 0) {
                 throw new SeedingException(sprintf('Placeholder %s resolved to uid %d.', $reference['token'], $uid), 1792000202);
             }
-            $replacements[$reference['token']] = in_array($reference['type'], [self::RECORD, self::PAGEUID], true) ? (string)$uid : 't3://page?uid=' . $uid;
+            $replacements[$reference['token']] = in_array($reference['type'], [self::RECORD, self::PAGEUID, self::FORM], true) ? (string)$uid : 't3://page?uid=' . $uid;
         }
 
         return strtr($value, $replacements);
@@ -90,7 +94,7 @@ final class PlaceholderResolver
     /**
      * Every placeholder of a nested value (strings in arrays included).
      *
-     * @return list<array{type: self::PAGE|self::PAGEUID|self::UID|self::SITE|self::RECORD, target: string, token: string}>
+     * @return list<array{type: self::PAGE|self::PAGEUID|self::UID|self::SITE|self::RECORD|self::FORM, target: string, token: string}>
      */
     public static function referencesIn(mixed $value): array
     {

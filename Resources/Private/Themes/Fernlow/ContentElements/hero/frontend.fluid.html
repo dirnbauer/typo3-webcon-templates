@@ -31,7 +31,8 @@
                     </div>
                 </f:if>
             </div>
-            <f:if condition="{data.badge_text} && {data.cta_link.url}"><fernlow:molecule.badge href="{f:uri.typolink(parameter: data.cta_link)}" text="{data.badge_text}" id="c{data.uid}-ring" /></f:if>
+            <f:comment>The ring text is SVG (no inline editing there): the Visual Editor adds the raw badge text as an editable label under the badge.</f:comment>
+            <f:if condition="{data.badge_text} && {data.cta_link.url}"><f:editMode><f:then><div class="badge-edit"><fernlow:molecule.badge href="{f:uri.typolink(parameter: data.cta_link)}" text="{data.badge_text}" id="c{data.uid}-ring" /><p class="badge-text">{data -> f:render.text(field: 'badge_text')}</p></div></f:then><f:else><fernlow:molecule.badge href="{f:uri.typolink(parameter: data.cta_link)}" text="{data.badge_text}" id="c{data.uid}-ring" /></f:else></f:editMode></f:if>
         </div>
         <fernlow:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="giant"><f:if condition="{data.subheader}"><f:then><span class="sr">{data -> f:render.text(field: 'header')}</span><f:editMode><f:then><span class="word">{data -> f:render.text(field: 'subheader')}</span></f:then><f:else><fernlow:molecule.wordmark text="{data.subheader}" /></f:else></f:editMode></f:then><f:else><span class="word">{data -> f:render.text(field: 'header')}</span></f:else></f:if></fernlow:atom.heading>
     </div>
@@ -43,6 +44,7 @@
 <f:variable name="artIndex" value="{artSeed % 4}" />
 <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
 <fernlow:organism.pageHead id="c{data.uid}-h" sectionId="c{data.uid}" tone="{data.frame_class}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" caption="{data.caption}" art="{artIndex + 1}">
+    <f:fragment name="caption"><f:if condition="{data.caption}"><f:editMode>{data -> f:render.text(field: 'caption')}</f:editMode></f:if></f:fragment>
     <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
     <f:fragment name="heading"><fernlow:molecule.marked record="{data}" field="header" /></f:fragment>
     <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>

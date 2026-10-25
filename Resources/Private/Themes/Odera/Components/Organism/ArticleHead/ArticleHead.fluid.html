@@ -6,6 +6,7 @@
     Bodoni, the subtitle as an italic dek beside the facts (author, date), the cover (media) as a
     wide framed photo with its description as a muted caption, and the abstract as the standfirst
     that opens the text column. Built from Odera's own parts (dot, .pg-h type, .pg-facts, .ph).
+    Author, subtitle and abstract are page fields, inline-editable through the record.
 </f:comment>
 <f:argument name="record" type="object" />
 <f:argument name="parentTitle" type="string" optional="{true}" default="" />
@@ -18,10 +19,10 @@
     <h1 class="ar-h" id="page-title">{titleContent -> f:format.raw()}</h1>
     <div class="ar-row">
         <dl class="pg-facts ar-facts">
-            <f:if condition="{record.author}"><div><dt class="lbl">{f:translate(key: 'journal.author', domain: 'webcon_templates.themes.odera')}</dt><dd>{record.author}</dd></div></f:if>
+            <f:if condition="{record.author}"><div><dt class="lbl">{f:translate(key: 'journal.author', domain: 'webcon_templates.themes.odera')}</dt><dd>{record -> f:render.text(field: 'author')}</dd></div></f:if>
             <f:if condition="{record.lastUpdated}"><div><dt class="lbl">{f:translate(key: 'journal.published', domain: 'webcon_templates.themes.odera')}</dt><dd><f:format.date format="j F Y">{record.lastUpdated}</f:format.date></dd></div></f:if>
         </dl>
-        <f:if condition="{record.subtitle}"><p class="ar-dek">{record.subtitle}</p></f:if>
+        <f:if condition="{record.subtitle}"><p class="ar-dek">{record -> f:render.text(field: 'subtitle')}</p></f:if>
     </div>
     <f:if condition="{cover}">
         <figure class="ar-cover">
@@ -29,6 +30,6 @@
             <f:if condition="{cover.description}"><figcaption class="pg-caption">{cover.description}</figcaption></f:if>
         </figure>
     </f:if>
-    <f:if condition="{record.abstract}"><div class="ar-lede"><p>{record.abstract}</p></div></f:if>
+    <f:if condition="{record.abstract}"><div class="ar-lede"><p>{record -> f:render.text(field: 'abstract')}</p></div></f:if>
 </header>
 </html>

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="webcon_templates_library_ocra" original="EXT:webcon_templates/Resources/Private/Language/Library/ocra.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment>
+        <source>Opening (wordmark or page title)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment>
+        <source>Renders the opening of an Ocra page: on the home page the giant OCRA wordmark with its citrus-slice O, two sand tiles and the stage photo; on inner pages the title band, or the sand box with the orange kicker, the page title, a muted lead, an ink and a sand pill and the facts, beside a photo or the orange panel with turning citrus slices. It is the page’s h1. Use it for: the top of a new shelf, class or journal page, a weekend course, any new inner page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment>
+        <source>The **page title** in a sand box with lead, pills and **key facts** beside one photo, or the giant **OCRA wordmark** of the home page. Ideal for *a new class or shelf*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment>
+        <source>page title | opening | hero | title band | headline | wordmark | key facts | photo | class page | h1 || page header | intro | top of page | sand box | citrus slices | orange panel | first screen | giant name | logo type | lead text | call to action | pill button | caption | new page | shelf page | workshop page | journal article | weekend course | raku | landing</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment>
+        <source>The studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.title">
+      <segment>
+        <source>Orange band of facts</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.description">
+      <segment>
+        <source>Renders the rounded orange band whose short facts run sideways in a loop, with a round switch at its end that stops it; hover and keyboard focus pause it, and with reduced motion it stands still. The heading names the band for screen readers. Use it for: what the studio does, glaze-test notes, news of the next firing, a few short facts between two sections.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.short">
+      <segment>
+        <source>A rounded **orange band** of short facts that **runs sideways** and stops at a tap. Ideal for *glaze-test notes* or what the studio does.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.keywords">
+      <segment>
+        <source>marquee | band | ticker | facts | moving text | orange band | pills | glaze notes | announcements | news || scrolling text | running band | ticker tape | marquee band | short facts | highlights | loop | pause button | sideways | firing news | studio facts | strip | banner | glaze tests | test tiles | one-liners | headlines | animated | motion | divider</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.group">
+      <segment>
+        <source>The studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment>
+        <source>Studio story with figures</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment>
+        <source>Renders the sand box with one large sentence and up to four figures, each a big number with a few words under it, beside the orange panel whose three citrus slices turn as the page scrolls, or beside a photo instead. The heading is hidden and names the section. Use it for: about the studio, how a piece is made, reclaimed clay, the four glazes, a story told in numbers.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment>
+        <source>One **large sentence** with **three figures** in a sand box, beside turning **citrus slices** or a photo. Ideal for *the studio’s story* in numbers.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment>
+        <source>story | about | figures | numbers | statement | studio | citrus slices | big sentence | facts | how it is made || about us | our story | key figures | stats | statistics | counters | making of | process | reclaimed clay | recycling | glazes | kiln | orange panel | sand box | bento | intro text | values | craft | handmade | in numbers</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment>
+        <source>The studio</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.title">
+      <segment>
+        <source>Pieces, past work or dates</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.description">
+      <segment>
+        <source>Renders the shop’s pieces under a huge centred heading: each photo in a rounded frame with an orange price tag, the name, a muted line for glaze and size, and the quiet Order this pill that opens the order form with the piece chosen; or the classes with price, facts and a link; or dated rows with the seats left. Use it for: a new shelf, a set, past commissions, class dates, firing days.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.short">
+      <segment>
+        <source>**Pieces with price tags**, four a row, each with its photo and an **Order this** pill that fills in the form. Ideal for *a set or a new shelf*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.keywords">
+      <segment>
+        <source>pieces | products | shop | price tags | ceramics | order | catalogue | set | dates | classes || product grid | items | shelf | for sale | price | order this | buy | tableware | mugs | bowls | plates | vases | breakfast set | past commissions | portfolio | class cards | events | seats left | firing days | schedule</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.group">
+      <segment>
+        <source>Shelves and classes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.title">
+      <segment>
+        <source>Prices (ways to book or a price guide)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.description">
+      <segment>
+        <source>Renders ways to book as rounded sand cards, up to three a row: a title, the price large with a muted period, a short text, the features between hairlines and a quiet button, the featured card in orange; or the price guide, rows of prices between hairlines in a sand box with a note below. Use it for: class and group prices, gift cards, kids’ afternoons, a price guide for commissions.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.short">
+      <segment>
+        <source>**Ways to book** as sand cards with a **large price**, three features and a button, one of them orange. Ideal for *class prices* or gift cards.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.keywords">
+      <segment>
+        <source>prices | pricing | ways to book | price cards | packages | class prices | kids class | gift cards | price guide | fees || cost | tariffs | plans | offers | groups | birthday party | rates | children | per person | featured plan | price list | price table | vouchers | private evening | commission prices | per piece | how much | booking options | features | compare</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.group">
+      <segment>
+        <source>Shelves and classes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment>
+        <source>Pages as cards (shelves, journal, read next)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment>
+        <source>Renders the pages you pick, or their subpages, as cards drawn like pieces: the page’s photo with its subtitle as the orange tag, the title, the abstract and a quiet cue; the shelves three a row under a huge heading, the journal with the newest article large, or a row of two or three to read next, with an optional sand pill below. Use it for: the shop’s shelves, a gift guide, the journal, read next.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment>
+        <source>**Page cards** with photo, orange tag and abstract: the **shop’s shelves**, the journal or read next. Ideal for *a gift guide* that points to shelves.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment>
+        <source>shelves | page cards | journal | read next | categories | articles | teasers | gift guide | collections | blog || shop sections | product categories | related pages | more to read | stories | news | page teasers | cover photo | subtitle tag | abstract | link cards | latest article | featured article | gifts | under 40 | overview | navigation cards | archive | recommended | reading list</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment>
+        <source>Shelves and classes</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment>
+        <source>Ask us (form row or visit)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment>
+        <source>Renders one Ask us row: the text half with an optional small photo, the orange number line, the heading and a muted lead, beside the rounded card with one of the site’s forms in sand, ink or orange; consecutive rows alternate sides. Or the visit block: a photo beside the sand box with a large heading and the hours. Use it for: an order, class or commission form, write to us, the studio’s hours and address.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment>
+        <source>A **form row**: heading, lead and a small photo beside one of the site’s **forms** on a sand, ink or orange card. Ideal for *bookings by message*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment>
+        <source>contact | form | ask us | booking | enquiry | order form | write to us | message | visit | opening hours || contact form | request | inquiry | reservation | book a class | commission form | wholesale | feedback | form card | get in touch | send a message | sign up | address | hours | directions | location | studio visit | kids class booking | email | reply within a day</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment>
+        <source>Ask us</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment>
+        <source>Letter sign-up or closing row</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment>
+        <source>Renders a short closing row on the paper: a large headline, a muted lead and up to two pills, the ink one and the quiet sand one; or the orange letter block with a large headline and the sign-up form in its white pill. Use it for: the next step at the end of a page, a kiln opening, the gift cards, the letter that goes out with each firing.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment>
+        <source>A **closing row** with a large headline, a lead and **two pills** to the next pages, or the orange letter sign-up. Ideal for *the end of a page*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment>
+        <source>call to action | closing row | next step | newsletter | letter | sign up | buttons | end of page | invitation | pills || cta | bottom band | final section | subscribe | mailing list | email updates | firing letter | two buttons | link row | teaser | visit us | open day | kiln opening | gift cards | see the shop | headline | prompt | wrap-up | footer band | follow</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment>
+        <source>Ask us</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment>
+        <source>Questions and answers</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment>
+        <source>Renders questions in a rounded sand box: the kicker, the heading, a muted lead and a quiet sand pill on the left, the questions on the right as rows between hairlines that open with a plus; questions with a group get an orange group heading and an in-page list of the groups. Without the box the list sits on the paper. Use it for: questions before a class or a weekend course, care and shipping, all questions.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment>
+        <source>**Questions that open** with a plus, in a sand box beside the heading, optionally in **orange groups**. Ideal for *what people ask before a class*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment>
+        <source>faq | questions | answers | accordion | help | before your class | care | shipping | raku | questions page || frequently asked | q and a | expandable | details | plus sign | groups | categories | topics | support | info | what to wear | food safe | returns | dishwasher | how long | class questions | weekend course | firing | common questions | ask</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment>
+        <source>Ask us</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

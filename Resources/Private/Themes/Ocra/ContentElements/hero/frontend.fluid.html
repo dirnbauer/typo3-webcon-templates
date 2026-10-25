@@ -42,6 +42,7 @@
 <f:section name="Page">
 <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
 <ocra:organism.pageHead id="c{data.uid}-h" sectionId="c{data.uid}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" caption="{data.caption}">
+    <f:fragment name="caption"><f:if condition="{data.caption}"><f:editMode>{data -> f:render.text(field: 'caption')}</f:editMode></f:if></f:fragment>
     <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
     <f:fragment name="heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:fragment>
     <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>
@@ -53,6 +54,7 @@
 <f:section name="Split">
 <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="bandImage" value="{file}" /></f:if></f:for>
 <ocra:organism.pageSplit id="c{data.uid}-h" sectionId="c{data.uid}" level="{f:if(condition: '{data.header_layout} == 100', then: 100, else: 1)}" image="{bandImage}" caption="{data.caption}">
+    <f:fragment name="caption"><f:if condition="{data.caption}"><f:editMode>{data -> f:render.text(field: 'caption')}</f:editMode></f:if></f:fragment>
     <f:fragment name="eyebrow"><f:if condition="{data.eyebrow}">{data -> f:render.text(field: 'eyebrow')}</f:if></f:fragment>
     <f:fragment name="heading"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></f:fragment>
     <f:fragment name="lead"><f:if condition="{data.lead}">{data -> f:render.text(field: 'lead')}</f:if></f:fragment>

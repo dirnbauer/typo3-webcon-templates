@@ -277,5 +277,125 @@
         <target>Wird in jeder Fußzeile verlinkt, auch site-übergreifend. Standard: Datenschutzerklärung des Lab-Betreibers (Seite 101).</target>
       </segment>
     </unit>
+    <unit id="categories.webconTemplates.forms">
+      <segment state="final">
+        <source>Form e-mail</source>
+        <target>Formular-E-Mail</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.forms.receiverAddress">
+      <segment state="final">
+        <source>Receiver e-mail address</source>
+        <target>Empfänger-E-Mail-Adresse</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.forms.receiverAddress">
+      <segment state="final">
+        <source>Replaces the placeholder recipient (forms@example.com) of the template forms on this site. Empty: the placeholder stays (the lab's mail catcher gets it). Never a real personal address in the repository; use '%env(NAME)%'.</source>
+        <target>Ersetzt den Platzhalter-Empfänger (forms@example.com) der Template-Formulare auf dieser Site. Leer: der Platzhalter bleibt (das Postfach-Abfangsystem des Labs erhält die Mail). Nie eine echte persönliche Adresse im Repository; '%env(NAME)%' verwenden.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.forms.receiverName">
+      <segment state="final">
+        <source>Receiver name</source>
+        <target>Empfängername</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.forms.receiverName">
+      <segment state="final">
+        <source>Shown with the receiver address. Empty: the address itself.</source>
+        <target>Wird mit der Empfängeradresse angezeigt. Leer: die Adresse selbst.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.forms.senderAddress">
+      <segment state="final">
+        <source>Sender e-mail address</source>
+        <target>Absender-E-Mail-Adresse</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.forms.senderAddress">
+      <segment state="final">
+        <source>Replaces the placeholder sender (no-reply@example.com). Empty: the installation's default sender (MAIL defaultMailFromAddress), else the placeholder. Use a domain the mail transport may send for.</source>
+        <target>Ersetzt den Platzhalter-Absender (no-reply@example.com). Leer: der Standardabsender der Installation (MAIL defaultMailFromAddress), sonst der Platzhalter. Eine Domain verwenden, für die der Mailversand senden darf.</target>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.forms.senderName">
+      <segment state="final">
+        <source>Sender name</source>
+        <target>Absendername</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.forms.senderName">
+      <segment state="final">
+        <source>Replaces the definition's sender name. Empty: the definition's own.</source>
+        <target>Ersetzt den Absendernamen der Definition. Leer: der Name aus der Definition.</target>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.elementLibrary">
+      <segment state="final">
+        <source>Element library</source>
+        <target>Elementbibliothek</target>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.storagePid">
+      <segment state="final">
+        <source>Element library folder</source>
+        <target>Ordner der Elementbibliothek</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.storagePid">
+      <segment state="final">
+        <source>Page uid of this template's "Element library" sysfolder (7900 + the template's rank: Odera 7900 … Yoga Fitness 7909), seeded by webcon-templates:site:seed from the site definition's library list. The Visual Editor's "+" panel lists its records, and only records in this folder render through the preview page type.</source>
+        <target>Seiten-UID des Ordners „Element library“ dieses Templates (7900 + Rang des Templates: Odera 7900 … Yoga Fitness 7909), befüllt von webcon-templates:site:seed aus der library-Liste der Site-Definition. Das „+“-Panel des Visual Editors listet seine Datensätze; nur Datensätze in diesem Ordner werden über den Vorschau-Seitentyp gerendert.</target>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.previewTypeNum">
+      <segment state="final">
+        <source>Preview page type</source>
+        <target>Seitentyp der Vorschau</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.previewTypeNum">
+      <segment state="final">
+        <source>typeNum of the page that renders one element library record on its own, with the template's CSS, fonts and scripts but without header, footer or navigation. Keep the default unless another extension uses it.</source>
+        <target>typeNum der Seite, die genau einen Datensatz der Elementbibliothek für sich rendert, mit CSS, Schriften und Skripten des Templates, aber ohne Kopf, Fuß und Navigation. Nur ändern, wenn eine andere Extension den Standardwert belegt.</target>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.hosts">
+      <segment state="final">
+        <source>Element providers</source>
+        <target>Element-Anbieter</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.hosts">
+      <segment state="final">
+        <source>Comma-separated extension keys whose elements the picker lists. Template sites list only their own: webcon_templates.</source>
+        <target>Kommagetrennte Extension-Keys, deren Elemente die Auswahl zeigt. Template-Sites zeigen nur ihre eigenen: webcon_templates.</target>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.onlySeeded">
+      <segment state="final">
+        <source>Only elements with a demo record</source>
+        <target>Nur Elemente mit Demo-Datensatz</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.onlySeeded">
+      <segment state="final">
+        <source>List and search only the element types that have a record in the library folder, so the picker offers exactly the elements this template styles.</source>
+        <target>Liste und Suche zeigen nur die Elementtypen, die einen Datensatz im Bibliotheksordner haben – die Auswahl bietet also genau die Elemente, die dieses Template gestaltet.</target>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.labels">
+      <segment state="final">
+        <source>Element labels of this site</source>
+        <target>Elementbeschriftungen dieser Site</target>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.labels">
+      <segment state="final">
+        <source>An XLIFF file (EXT:…/x.xlf, plus a German de.x.xlf twin) whose units &lt;cType&gt;.title, .description, .short, .keywords and .group replace the shared labels in this site's picker, in the template's own words.</source>
+        <target>Eine XLIFF-Datei (EXT:…/x.xlf, dazu ein deutsches de.x.xlf), deren Einheiten &lt;cType&gt;.title, .description, .short, .keywords und .group die gemeinsamen Beschriftungen in der Auswahl dieser Site ersetzen – in den Worten des Templates.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

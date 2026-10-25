@@ -53,7 +53,9 @@ text:
     - {from: 'saves me hours every week.”', to: 'saves me hours every week.'}
     - {from: 'meetings without the usual chaos', to: 'meetings without the usual chaos.'}
     - {from: 'Promt on the black background', to: 'Routing rules written as a prompt on a dark background'}
-  deny: ['HubSpot', 'Hub Spot', 'Slack', 'Notion', 'Zendesk', 'ChatGPT', 'Copilot', 'Gmail', 'Google', 'Zapier', 'Trello', 'OneNote', 'Clearbit', 'Astro ', 'Framer', 'startfrom']
+  # 'startfrom.co': no link to the upstream's marketplace; the name itself stays allowed for the
+  # home page's thank-you to its author, Alex Prokhorov (Startfrom).
+  deny: ['HubSpot', 'Hub Spot', 'Slack', 'Notion', 'Zendesk', 'ChatGPT', 'Copilot', 'Gmail', 'Google', 'Zapier', 'Trello', 'OneNote', 'Clearbit', 'Astro ', 'Framer', 'startfrom.co']
 
 layout:
   header: 'body > header.nav-bar'
@@ -699,8 +701,12 @@ sections:
 pages:
   - key: home
     route: /
-    title: The AI agent that works with you
+    title: 'Template: Parley (SaaS)'
     navTitle: Home
+    # The page tree names the template; menus and breadcrumbs keep the nav title, the browser
+    # title (websiteTitle: seo_title) keeps upstream's home title.
+    fields:
+      seo_title: 'The AI agent that works with you'
     slug: /
     backendLayout: WebconParleyHome
     backendLayoutNextLevel: WebconParleyPage
@@ -763,6 +769,15 @@ pages:
       - faq
       - integrations
       - cta
+      # The thank-you to the template's author, the last element above the footer: core text,
+      # variant "Note" (layout 90, CoreContent/Templates/Note), no visible heading.
+      - key: thanks
+        ctype: text
+        layout: 90
+        header_layout: 100
+        fields:
+          header: Thank you
+          bodytext: '<p>Thank you, Alex Prokhorov. This site is Parley by Alex Prokhorov (Startfrom), shared under the <a href="https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href="https://github.com/agnilem/parley-astro">Original on GitHub</a></p><p>© 2026 Alex Prokhorov · MIT · <a href="{{page:credits}}">Image credits and licences</a></p>'
     children:
       # -------------------------------------------------------------------------- workflows
       - key: workflows
@@ -1350,15 +1365,15 @@ pages:
             fields:
               eyebrow: About this site
               header: 'Image *credits*'
-              lead: 'The paintings, product screens and portraits were made for the Parley template by its author and are published with it under the MIT licence. The blog covers and the landscapes of the customer stories, security, release notes and about pages were painted for this site; the people and companies are fictional.'
+              lead: 'The paintings, product screens and portraits were made for the Parley template by its author and are published with it under the MIT licence. The blog covers, the landscapes of the customer stories, security, release notes and about pages and three landscapes of the editors’ element library were painted for this site; the people and companies are fictional.'
           - key: credits
             ctype: textmedia
             header_layout: 100
             generate: imageCredits
             fields:
               header: Image credits
-              # 65 images: five columns fill every row on wide screens.
-              imagecols: 5
+              # 68 images (65 + the element library's three): four columns fill every row on wide screens.
+              imagecols: 4
           - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
   - key: '404'
     uid: 7051
@@ -1384,7 +1399,7 @@ pages:
           header: Parley contact form
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Parley/contact.form.yaml'
+            settings.persistenceIdentifier: '{{form:contact}}'
       - key: waitlist-form
         ctype: form_formframework
         header_layout: 100
@@ -1392,7 +1407,7 @@ pages:
           header: Parley waitlist form
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml'
+            settings.persistenceIdentifier: '{{form:waitlist}}'
       - author-ethan
       - author-emily
       - author-maya
@@ -1402,3 +1417,283 @@ pages:
       - {key: cat-ai-industry, table: sys_category, fields: {title: 'AI & Industry'}}
       - {key: cat-use-cases, table: sys_category, fields: {title: 'Use Cases'}}
       - {key: cat-product-updates, table: sys_category, fields: {title: 'Product Updates'}}
+
+# Element library (Visual Editor "+" panel, Architecture.md §7, AddingATemplate.md step 11a): one demo
+# record per CType of the theme set, seeded into the "Element library" folder (7905). The story is a
+# feature no page shows: "Call notes", Parley's meeting-notes agent for sales calls (a title band, the
+# call stack, note templates, before/during/after tabs, reviews, a customer story, the proof, seat
+# prices, data-residency questions, a closing band, demo contact, related posts, recording terms
+# and the hosts of a live session). Three paintings were made for it (assets.yaml library-*).
+library:
+  # Opening: the page title band (variant 14) with stat chips, a button and a wide painting.
+  - key: hero
+    ctype: webcon_templates_hero
+    layout: 14
+    header_layout: 1
+    frame_class: default
+    fields:
+      eyebrow: Call notes
+      header: 'Every sales call,|*written up before you hang up.*'
+      lead: Parley joins the call as a quiet note-taker, writes the summary in your team’s format and fills the CRM while you say goodbye. The follow-up waits in your queue for one look and a yes.
+      cta_label: Try call notes
+      cta_link: '{{page:waitlist}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-library-calls-259a5e23.webp', alt: ''}
+    collections:
+      webcon_facts:
+        - {fields: {value: 4 min, label: to the CRM}}
+        - {fields: {value: '11', label: fields filled}}
+        - {fields: {value: '0', label: notes typed}}
+  # The call stack: two moving rows of tool tiles (neutral glyphs, named by what they connect).
+  - key: logos
+    ctype: webcon_templates_logos
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Call stack
+      header: 'Works where you call.|*Writes where you sell.*'
+      lead: Video calls, the meeting calendar, the deal pipeline and team chat. Parley listens where the call takes place and writes back to the tools your reps open every morning.
+    collections:
+      webcon_items:
+        - fields: {title: Video calls}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-video-06dedbbb.svg', alt: ''}]}
+        - fields: {title: Meeting calendar}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-calendar-3c446a09.svg', alt: ''}]}
+        - fields: {title: Deal pipeline}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-boards-144c3009.svg', alt: ''}]}
+        - fields: {title: Shared notes}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-notes-0e452f37.svg', alt: ''}]}
+        - fields: {title: Team chat}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-chat-74d9473e.svg', alt: ''}]}
+        - fields: {title: Proposal docs}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-docs-6e00e04d.svg', alt: ''}]}
+        - fields: {title: Follow-up sequences}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-automation-3c075785.svg', alt: ''}]}
+        - fields: {title: Support tickets}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-int-issues-eb58c145.svg', alt: ''}]}
+  # Note templates: the titled tiles (variant 15) on the sand band.
+  - key: cards
+    ctype: webcon_templates_cards
+    layout: 15
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      eyebrow: Note templates
+      header: 'Three kinds of call.|*Three kinds of notes.*'
+      lead: Parley picks the template from the calendar invite and the deal stage. Change a template in plain words and every rep’s notes follow it from the next call on.
+    collections:
+      webcon_items:
+        - {fields: {category: Discovery, title: First call notes, text: 'Pain, budget, timeline and who else decides, in the order your playbook asks for them. Anything still unanswered becomes a question for the next call.', link_label: Try this template, link: '{{page:waitlist}}'}}
+        - {fields: {category: Demo, title: Demo recap, text: 'Which features landed, which objections came up and what the buyer asked to see again, each with the minute it happened.', link_label: Try this template, link: '{{page:waitlist}}'}}
+        - {fields: {category: Renewal, title: Renewal check-in, text: 'Usage, open tickets and how the champion sounded, handed to customer success with a draft plan for the next ninety days.', link_label: Try this template, link: '{{page:waitlist}}'}}
+  # Before, during, after: the delegation tabs (variant 10) with three product screens.
+  - key: tabs
+    ctype: webcon_templates_tabs
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Before, during, after
+      header: 'One call.|*Three jobs done.*'
+      lead: Parley prepares the call, listens while you talk and closes the loop afterwards. Every step shows what it did, and it waits wherever the decision is yours.
+    collections:
+      webcon_items:
+        - fields: {title: Briefed before you dial, text: 'Five minutes before the call: who joins, what they bought, what they asked last time and the one question still open.'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-profile-d63f8052.webp', alt: 'The Ravenpath profile screen: Acme Corp as a VIP account, the on-call contact and the last context Parley keeps'}]}
+        - fields: {title: Logged as you hang up, text: 'The notes go to the CRM, the deal moves to its next stage and the team channel gets a two-line update, each step with its time.'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-hiw-delegate-fd5d748f.webp', alt: 'A Ravenpath task closing out the Acme deal: call notes logged, the deal moved, a contract generated and sent, the update posted'}]}
+        - fields: {title: Follow-ups wait for your yes, text: 'Recap e-mails are drafted in your voice and held in one queue. Edit a line, approve them one by one or send the batch.'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-mock-approval-7c71c071.webp', alt: 'The Ravenpath inbox asking for approval before twelve drafted follow-up e-mails go out'}]}
+  # Reviews of call notes: the moving review cards (variant 12).
+  - key: testimonials
+    ctype: webcon_templates_testimonials
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Call notes reviews
+      header: 'Reps who stopped|*typing during calls*'
+      lead: What sales, marketing and operations leads told us after their first month with call notes, shared with their permission.
+    collections:
+      webcon_items:
+        - fields: {text: 'My reps stopped typing while the customer talks. The notes are in the CRM before the next call starts, and every one of them reads the same way.', title: Daniel M., accent: 'Head of Sales, Bloopglow'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-daniel-1bc26199.webp', alt: ''}]}
+        - fields: {text: 'For the first time we hear our customers’ own words. Every objection from last quarter’s calls, sorted, went straight into the brief for our next campaign.', title: Sophie K., accent: 'VP Marketing, Tytotone'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-sophie-eee3b7d1.webp', alt: ''}]}
+        - fields: {text: 'Our CRM finally knows what was said on a call. Eleven fields, filled the same way by every rep, without a single reminder from me.', title: Paul M., accent: 'Operations Director, ZingZap'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-paul-0505d80f.webp', alt: ''}]}
+        - fields: {text: 'I take investor and customer calls back to back. Parley keeps the threads apart and tells me what I promised to whom.', title: James R., accent: 'CEO, CloudPlex'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-james-eefebc2e.webp', alt: ''}]}
+  # A customer story: text beside a painting (variant 10).
+  - key: split
+    ctype: webcon_templates_split
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: 'Tytotone · Sales'
+      header: 'Forty reps,|*one way of writing up a call.*'
+      bodytext: '<p>Tytotone’s forty account executives each kept notes their own way: some in the CRM, some in a notebook, some nowhere. Handovers to customer success lost half of what the buyer had said.</p><p>With call notes, every call ends with the same eleven fields filled and a recap the rep approves in one tap. Customer success reads a deal’s history in five minutes instead of booking a handover call.</p><ul><li><strong>9 of 10 calls</strong> written up within five minutes</li><li><strong>No handover calls</strong> since the second month</li></ul>'
+      cta_label: Compare the plans
+      cta_link: '{{page:pricing}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-library-river-4960833c.webp', alt: ''}
+  # The proof card (variant 154): one customer, one quote, one figure.
+  - key: statement
+    ctype: webcon_templates_statement
+    layout: 154
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Call notes in production
+      header: 'The handover call,|cancelled for good'
+      lead: Customer success used to sit in on the last sales call just to hear what was promised. Now we read the notes, every promise is in there with the minute it was made, and onboarding starts where sales left off.
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-junotwig-85b4ba2f.svg', alt: Junotwig}
+    collections:
+      webcon_items:
+        - fields: {title: Emily C., text: 'Head of Client Success, Junotwig'}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-emily-762a69ba.webp', alt: ''}]}
+      webcon_facts:
+        - {fields: {value: 5 min, label: to read a deal’s history}}
+  # Seat prices for the add-on (variant 12): the Team plan is the featured card.
+  - key: pricing
+    ctype: webcon_templates_pricing
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Call notes pricing
+      header: 'Priced per seat.|*Not per minute.*'
+      lead: Add call notes to any Parley plan. Every recorded minute is included; you pay for the people who take the calls.
+      period_label: 'Monthly|Annual'
+      note: '-15%'
+    collections:
+      webcon_items:
+        - fields: {title: Rep, unit: $, value: '19', price: '16', period: 'per seat / month|per seat / month, billed annually', text: 'For one seller who wants every call written up, hands-free.', link_label: Start with one seat, link: '{{page:waitlist}}'}
+          collections:
+            features:
+              - {fields: {label: Unlimited recorded calls}}
+              - {fields: {label: Notes written to your CRM}}
+              - {fields: {label: Follow-up drafts}}
+              - {fields: {label: Three note templates}}
+              - {fields: {label: Custom CRM fields, value: 'no'}}
+              - {fields: {label: Shared call library, value: 'no'}}
+              - {fields: {label: Coaching moments, value: 'no'}}
+        - fields: {title: Team, unit: $, value: '39', price: '33', period: 'per seat / month|per seat / month, billed annually', text: 'The same notes from every rep, and a call library to learn from.', featured: 1, link_label: Try Team free for 14 days, link: '{{page:waitlist}}'}
+          collections:
+            features:
+              - {fields: {label: Unlimited recorded calls}}
+              - {fields: {label: Notes written to your CRM}}
+              - {fields: {label: Follow-up drafts}}
+              - {fields: {label: Unlimited note templates}}
+              - {fields: {label: Custom CRM fields}}
+              - {fields: {label: Shared call library}}
+              - {fields: {label: Coaching moments}}
+        - fields: {title: Enterprise, unit: $, value: '59', price: '50', period: 'per seat / month|per seat / month, billed annually', text: 'For revenue teams with a security review and several CRMs.', link_label: Talk to sales, link: '{{page:contact}}'}
+          collections:
+            features:
+              - {fields: {label: Everything in Team}}
+              - {fields: {label: Two or more CRMs}}
+              - {fields: {label: EU or US data residency}}
+              - {fields: {label: Single sign-on and SCIM}}
+              - {fields: {label: Audit log export}}
+              - {fields: {label: Retention you set}}
+              - {fields: {label: A named workflow specialist}}
+  # Data residency questions (variant 10) on the sand band.
+  - key: faq
+    ctype: webcon_templates_faq
+    layout: 10
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      eyebrow: Data residency
+      header: 'Where your calls|*are kept.*'
+      lead: Need it in writing?
+      cta_label: Ask for the DPA
+      cta_link: '{{page:contact}}'
+    collections:
+      webcon_items:
+        - {fields: {title: 'Where are recordings and transcripts stored?', content: '<p>In the region your workspace lives in, the EU or the US, chosen when you set it up. Recordings, transcripts, notes and their backups stay in that region and are encrypted at rest.</p>'}}
+        - {fields: {title: 'Can we move a workspace from the US to the EU?', content: '<p>Yes. Ask from the workspace settings and we copy everything to the new region over a weekend, check it with you and then delete the old copy. Your calls keep being written up in the meantime.</p>'}}
+        - {fields: {title: 'Does transcription happen outside our region?', content: '<p>No. Transcription and summaries run on model endpoints inside your region, and the providers behind them may neither keep the audio nor train on it.</p>'}}
+        - {fields: {title: 'How long do you keep a recording?', content: '<p>Thirty days, then only the notes stay. On Enterprise you set the period yourself, from zero days (notes only) to two years.</p>'}}
+  # The closing band over a new painting (variant 11).
+  - key: cta
+    ctype: webcon_templates_cta
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Your next call,|*already written up.*'
+      lead: Connect your calendar, invite Parley to one call this week and read the notes before the next one starts. Your first twenty calls are on us.
+      cta_label: Try call notes free
+      cta_link: '{{page:waitlist}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-library-dusk-7a196c19.webp', alt: ''}
+  # Demo contact (variant 15): three ways in and the site's contact form (data folder).
+  - key: contact
+    ctype: webcon_templates_contact
+    layout: 15
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Book a call notes demo
+      records: '{{record:data/contact-form}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-contact-clouds-a64167b6.webp', alt: ''}
+    collections:
+      webcon_facts:
+        - {fields: {label: Sales demos, detail: 'Thirty minutes with one of your own recorded calls, written up live. Bring a call you don’t mind us hearing.', value: demo@example.com, link: 'mailto:demo@example.com'}}
+        - {fields: {label: Security reviews, detail: 'Questionnaires, the DPA and the list of subprocessors, answered by the engineer who owns them.', value: security@example.com, link: 'mailto:security@example.com'}}
+        - {fields: {label: Demo room, detail: 'Thursdays from 2 to 5 pm at 100 Example Street, Suite 200. Bring a laptop and leave with your first workflow running.'}}
+  # Related posts (variant 16): three posts chosen by hand.
+  - key: posts
+    ctype: webcon_templates_posts
+    layout: 16
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: Read before your next call
+      pages: '{{pageuid:post-memory}},{{pageuid:post-escalation}},{{pageuid:post-requests}}'
+  # Numbered sections (variant 14): the recording terms of call notes.
+  - key: itemlist
+    ctype: webcon_templates_itemlist
+    layout: 14
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Effective November 1, 2026
+      header: Call recording terms
+      lead: The plain-English rules for recording calls with Parley. They add to our terms and conditions; where the two differ, these apply to recorded calls.
+      cta_label: Read the full terms
+      cta_link: '{{page:terms}}'
+    collections:
+      webcon_items:
+        - {fields: {kicker: '01', title: Consent comes first, content: '<p>Parley announces itself when it joins and posts a short notice in the meeting chat. Where everyone on a call has to agree to a recording, you ask before you start, and Parley stops recording as soon as anyone declines.</p>'}}
+        - {fields: {kicker: '02', title: What is recorded, content: '<p>The audio and the meeting chat of the calls you invite Parley to, nothing else. Shared screens are not recorded, and Parley never joins a call it was not invited to.</p>'}}
+        - {fields: {kicker: '03', title: Who owns the notes, content: '<p>You do. Recordings, transcripts and notes are your content under the terms. We process them to write your notes and never to train models.</p>'}}
+        - {fields: {kicker: '04', title: How long it is kept, content: '<p>Recordings are deleted after thirty days unless your plan sets another period. Notes stay until you delete them or the deal they belong to.</p>'}}
+  # People (Standard): the hosts of a live session, as bylines.
+  - key: team
+    ctype: webcon_templates_team
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: 'Live session · November 12'
+      header: 'Call notes, live.|*Meet your hosts.*'
+      lead: Forty minutes on notes your whole team can read. Bring a recorded call and watch it become a recap, eleven CRM fields and a follow-up.
+    collections:
+      webcon_items:
+        - fields: {title: Maya Thornton, kicker: Host, accent: Content Strategist}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-maya-d829448d.webp', alt: ''}]}
+        - fields: {title: Emily Osei, kicker: Templates, accent: Senior Technical Writer}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-emily-950cbf28.webp', alt: ''}]}
+        - fields: {title: Ethan Caldwell, kicker: Q&A, accent: Content Strategist}
+          files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-author-ethan-73bad12c.webp', alt: ''}]}

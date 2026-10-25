@@ -23,7 +23,11 @@
         "phpstan/phpstan": "^2",
         "phpunit/phpunit": "^12.4 || ^13.0",
         "saschaegerer/phpstan-typo3": "^3.1",
+        "typo3/cms-scheduler": "^14.3",
         "typo3/testing-framework": "^9.5"
+    },
+    "suggest": {
+        "typo3/cms-scheduler": "Runs the \"Delete old form submissions\" task (stored form submissions are deleted after 3 months); without it use webcon-templates:forms:cleanup"
     },
     "autoload": {
         "psr-4": {

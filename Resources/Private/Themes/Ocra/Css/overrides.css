@@ -10,7 +10,7 @@
    orange is ink, as on upstream's own letter block (6.2:1). The orange surfaces are unchanged. */
 :root { --muted: #71675d; --orange-text: #a84a0f; }
 .info .num, .section-head .pg-kicker { color: var(--orange-text); }
-:is(.section-head, .visit, .pg-words, .info) em { color: var(--orange-text); }
+:is(.section-head, .visit, .pg-words, .pgs-box, .info) em { color: var(--orange-text); }
 .band, .price { color: var(--ink); }
 /* The band's dots are decoration: white as upstream, so the band keeps its light look. */
 .band-track p span::before { color: #fff; }
@@ -60,13 +60,15 @@
   .pill, .nav-menu { transition: none; }
 }
 
-/* Headlines: no orphan word; an accent (*word*) is the orange, upright. */
+/* Headlines: no orphan word; an accent (*word*) is the orange, upright, in every title band too:
+   the inner pages' band (.pg-head is a .section-head) and the sand box beside the photo (.pgs-box),
+   which drew it as black italic. */
 .section-head :is(h1, h2), .visit h2, .letter h2, .pg-h, .info :is(h2, h3, h4), main :is(h2, h3) { text-wrap: balance; }
 /* Body copy: no one-word last line where the browser can avoid it; short blocks (the story
    sentence, figure labels, thumbnail captions) are balanced, which pretty cannot always fix. */
 main :is(p, li, dd, figcaption), .foot p { text-wrap: pretty; }
 .split .words > p, .facts dd, .visit dd, .pgs-facts dd, .pg-thumbs figcaption, .fgk-box span { text-wrap: balance; }
-:is(.section-head, .visit, .letter, .pg-words, .info) em { font-style: normal; }
+:is(.section-head, .visit, .letter, .pg-words, .pgs-box, .info) em { font-style: normal; }
 
 /* ---------- Header ---------- */
 .nav a:is([aria-current="page"], .is-active) { background: var(--sand); }
@@ -479,6 +481,24 @@ figure.pgs-media img { position: absolute; inset: 0; width: 100%; height: 100%; 
 .fgk-chip:has(input:focus-visible), .fgk-opt:has(input:focus-visible), .fgk-face input:focus-visible + svg { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: none; }
 .fgk-fl::after { height: 2px; }
 
+/* ---------- Forms on the orange card (contact row, tone "Orange") ---------- */
+/* Upstream's forms are drawn for sand (muted labels, orange accents) or, the floating-label one,
+   for the ink card (white text): on the orange both measured below 3:1 ("Write to us" was white
+   on orange). On the orange every form is ink, as upstream's letter block is (6.2:1): ink labels,
+   notes and status lines, ink accents (checked chips turn ink with paper text), ink focus rings,
+   white fields and buttons stay. */
+.card.orange .fgk { --fgk-muted: var(--ink); --fgk-accent: var(--ink); --fgk-line: rgba(30, 26, 22, .3); }
+.card.orange .fgk-float { --fgk-ink: var(--ink); color: var(--ink); }
+.card.orange .fgk-fl :is(input, textarea) { color: var(--ink) !important; border-bottom-color: rgba(30, 26, 22, .45) !important; }
+.card.orange .fgk-fl span, .card.orange .fgk-fl :is(input, textarea):is(:focus, :not(:placeholder-shown)) + span { color: var(--ink); }
+.card.orange .fgk-fl::after { background: var(--ink); }
+.card.orange :is(.fgk-note, .fgk-status, .fgk-status.err, .fgk-sent .fgk-small) { color: var(--ink); }
+.card.orange .fgk-status.err { font-weight: 600; }
+.card.orange .fgk-host .fgk-ghost { color: var(--ink); border-color: rgba(30, 26, 22, .45); }
+.card.orange :is(.fgk-chip:has(input:checked), .fgk-face input:checked + svg) { color: var(--paper); }
+.card.orange .fgk :where(input, select, textarea):focus-visible { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.card.orange .fgk-float button[type=submit]:hover { background: var(--paper); }
+
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1000px) {
   .pgs { grid-template-columns: 1fr; }
@@ -523,3 +543,31 @@ figure.pgs-media img { position: absolute; inset: 0; width: 100%; height: 100%; 
   .foot-end { display: grid; gap: 8px; }
   .err .pg-copy p { font-size: 17px; }
 }
+
+/* ---------------------------------------------------------------- Visual Editor
+   Scoped with :has(ve-editable-text), so only the editing view changes: headings that only screen
+   readers get (the wordmark hero's h1, the bento's h2) show as a plain line, so they can be edited,
+   and the band stands still with one run of its facts, wrapped (every fact reachable). */
+.band-track:has(ve-editable-text) { width: auto; animation: none; }
+.band-track:has(ve-editable-text) > p { flex-wrap: wrap; row-gap: 8px; white-space: normal; padding: 0 84px 0 24px; }
+.band-track:has(ve-editable-text) > p[aria-hidden="true"] { display: none; }
+.sr:has(ve-editable-text) { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; margin: 0 0 12px; font-size: 20px; line-height: 1.3; }
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) header.top { padding-right: 72px; }
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* A line on the paper between the last block and the footer, at the page's gutter: Inter small
+   print in the muted brown, links in ink. */
+.onote { margin: clamp(28px, 3.4vw, 44px) var(--gut) 0; }
+.onote-in { display: grid; gap: 6px; max-width: 72ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.onote-in p { margin: 0; }
+.onote-in p + p { font-size: 12px; }
+.onote-in a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(30, 26, 22, .3); }
+.onote-in a:hover { color: var(--orange-text); text-decoration-color: currentColor; }

@@ -9,8 +9,8 @@
     </unit>
     <unit id="description">
       <segment state="final">
-        <source>Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site&apos;s forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information.</source>
-        <target>Rendert einen Kontakt- oder Buchungsbereich: Überschrift, Text, Adresse, Fakten wie Öffnungszeiten oder Telefonnummern, ein Bild und ein Formular-Element aus dem Formularordner der Website. Einsetzen für: Reservierungen, Terminbuchungen, Projektanfragen, Informationen zum Besuch.</target>
+        <source>Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site&apos;s forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information. Prefer &apos;Call to action&apos; for a short closing prompt with buttons and no contact details.</source>
+        <target>Rendert einen Kontakt- oder Buchungsbereich: Überschrift, Text, Adresse, Fakten wie Öffnungszeiten oder Telefonnummern, ein Bild und ein Formular-Element aus dem Formularordner der Website. Einsetzen für: Reservierungen, Terminbuchungen, Projektanfragen, Informationen zum Besuch. Für einen kurzen Abschluss mit Buttons und ohne Kontaktdaten besser &apos;Handlungsaufruf&apos; verwenden.</target>
       </segment>
     </unit>
     <unit id="palettes.contact_heading.label">

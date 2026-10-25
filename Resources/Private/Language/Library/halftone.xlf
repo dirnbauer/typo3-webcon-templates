@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="webcon_templates_library_halftone" original="EXT:webcon_templates/Resources/Private/Language/Library/halftone.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment>
+        <source>Page head</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment>
+        <source>Renders the standing head of a page outside the desks: the label box in mono capitals, the title in heavy upper-case grotesque, one standfirst in Spectral, a mono folio that counts what follows and up to two mono links as a way on. It is the page’s h1. Use it for: the colophon, a special issue, a corrections or letters page, the 404, any new back-of-book page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment>
+        <source>The **standing head** of a page outside the desks: label box, upper-case title, one **standfirst** and a mono folio. Ideal for *a special issue* or the colophon.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment>
+        <source>page head | page title | standfirst | label box | folio | back of book | colophon | special issue | h1 | headline || title | heading | intro | lede | display title | upper case | page opener | opening | corrections | letters | 404 | not found | about page | way on | dossier | issue head | section head | top of page | summary line | first screen</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment>
+        <source>Copy desk</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment>
+        <source>Stories (cover, desk, rail, related)</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment>
+        <source>Renders stories from their pages: the photograph with its plate credit, the kicker, title and deck, the byline and the date. Seven ways: the cover plate with the wordmark and cover lines, a desk front, a desk block, a photo essay strip that puts one story on a plate, the rail’s “More from” list, related reading with thumbnails and the desk index. Use it for: the cover, a desk front, a photo essay that closes a desk, the rail and the foot of an article.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment>
+        <source>**Stories on a plate**: the photograph with its credit, kicker, title and deck, as the cover, a desk front, a **photo essay strip** or related reading. Ideal for *closing a desk*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment>
+        <source>stories | photo essay | cover | desk front | cover lines | related reading | more from | plate | desk index | articles || story cards | teasers | photo strip | photograph | plate credit | kicker | deck | publish date | lead story | front page | wordmark | section front | desk block | rail list | rundown | latest stories | read next | picture story | magazine | story count</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment>
+        <source>Picture desk</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.title">
+      <segment>
+        <source>By the numbers</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.description">
+      <segment>
+        <source>Renders figures in heavy tabular numerals under a mono heading on a black rule: each value with what it counts and, in small mono below, its source. It is a description list, so under the text on phones it reads as a list, not a boxed sidebar. Use it for: the rail of a report, the numbers behind a story, a power line, a harbour or a storm in figures.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.short">
+      <segment>
+        <source>**Figures in heavy numerals**, each with what it counts and its **source** in mono. Ideal for *the rail of a report* or the numbers behind a story.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.keywords">
+      <segment>
+        <source>by the numbers | figures | numbers | statistics | data | source | rail | key figures | fact box | sidebar || facts | values | counts | tabular numbers | numerals | sources | citation | measurements | kilovolts | kilometres | dates | rating | rail figures | fact check | research | evidence | infobox | stats | totals | at a glance</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_facts.group">
+      <segment>
+        <source>Copy desk</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.title">
+      <segment>
+        <source>Contributors</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.description">
+      <segment>
+        <source>Renders contributors with a square portrait plate, the name in bold with the role beside it, a short bio and profile links in mono. Two ways: the byline card that closes an article (kept in the data folder and shown through a shortcut) and the colophon’s masthead, grouped by title. Use it for: the byline of a new writer or stringer, a guest contributor, the masthead.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.short">
+      <segment>
+        <source>A **byline card** with portrait plate, name, role, short bio and **profile links**, or the colophon’s masthead grouped by title. Ideal for *a new writer or stringer*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.keywords">
+      <segment>
+        <source>contributors | byline | byline card | author | masthead | portrait | bio | writer | stringer | correspondent || authors | reporter | editor | photographer | picture editor | staff | people | profile | profile links | email | role | team | about the author | credits | who wrote this | contributor card | colophon list | names | guest writer | portrait plate</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.group">
+      <segment>
+        <source>Masthead</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -393,3 +393,45 @@ assets:
     generator: GPT Image 2.5 by OpenAI via nr-llm, a fictional person
     modifications: 'converted from PNG to WebP'
     alt: 'Saga Nyström, a maker in a canvas apron and cream sweater, holding a block plane beside the timber rack'
+  # Generated for the element library's demo records (mapping.yaml `library`, Architecture.md §7): a
+  # new piece no catalogue page shows, a client's dining room and an apprentice who is not on the
+  # makers page (a fictional person).
+  - source: derived/library-ekdal.webp
+    sha256: 72c83a3c05fa72f4f22e327865d39f90545ff8cdbf71818948d18b8d6babac50
+    kind: content
+    role: library-ekdal
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (library-ekdal)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'The Ekdal Dining Bench in oiled oak: a seat of two boards on four splayed legs, the tops of the tenons standing just proud of the seat'
+  - source: derived/library-dining.webp
+    sha256: f088b550ec5cc4e49ad6255411c2cc4456ab5dd40285fa347d7aa1ee861eabf7
+    kind: content
+    role: library-dining
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (library-dining)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A long walnut dining table with an oak bench along one side in a tall-windowed city apartment, late sun across the oiled top'
+  - source: derived/library-apprentice.webp
+    sha256: adc32183999af6269b311654d3e08d5d6591db33f5315a18a45e0a57129a760b
+    kind: content
+    role: library-apprentice
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/atelier-ko/image-prompts.json (library-apprentice)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm, a fictional person
+    modifications: 'converted from PNG to WebP'
+    alt: 'Alva Sjöberg, an apprentice in a dark canvas apron with a pencil behind her ear, arms folded beside the workbench'

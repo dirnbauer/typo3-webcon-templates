@@ -1,7 +1,9 @@
 <f:comment>
     Upstream's section kicker: a filled label box (.kicker; on a plate it comes off the plate
     palette), spot = the red box of a standing rubric ("Photo essay"). Prints nothing when empty.
+    The default slot replaces the text (an inline-editable field in the Visual Editor).
 </f:comment>
 <f:argument name="text" type="string" optional="{true}" default="" />
 <f:argument name="spot" type="bool" optional="{true}" default="{false}" />
-<f:if condition="{text}"><span class="kicker{f:if(condition: spot, then: ' kicker--spot')}">{text}</span></f:if>
+<f:variable name="slotted"><f:slot /></f:variable>
+<f:if condition="{slotted -> f:format.trim()}"><f:then><span class="kicker{f:if(condition: spot, then: ' kicker--spot')}">{slotted -> f:format.raw()}</span></f:then><f:else if="{text}"><span class="kicker{f:if(condition: spot, then: ' kicker--spot')}">{text}</span></f:else></f:if>

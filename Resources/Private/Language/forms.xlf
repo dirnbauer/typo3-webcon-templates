@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="forms">
+    <unit id="submission">
+      <segment>
+        <source>Form submission</source>
+      </segment>
+    </unit>
+    <unit id="submission.description">
+      <segment>
+        <source>One submitted form of a template site, stored by the "Store submission" finisher. Read-only; deleted automatically after the retention period ("Delete old form submissions" task).</source>
+      </segment>
+    </unit>
+    <unit id="submission.crdate">
+      <segment>
+        <source>Received</source>
+      </segment>
+    </unit>
+    <unit id="submission.form_identifier">
+      <segment>
+        <source>Form identifier</source>
+      </segment>
+    </unit>
+    <unit id="submission.form_label">
+      <segment>
+        <source>Form</source>
+      </segment>
+    </unit>
+    <unit id="submission.site_identifier">
+      <segment>
+        <source>Site</source>
+      </segment>
+    </unit>
+    <unit id="submission.page_uid">
+      <segment>
+        <source>Sent from page</source>
+      </segment>
+    </unit>
+    <unit id="submission.name">
+      <segment>
+        <source>Name</source>
+      </segment>
+    </unit>
+    <unit id="submission.email">
+      <segment>
+        <source>Email</source>
+      </segment>
+    </unit>
+    <unit id="submission.submitted_values">
+      <segment>
+        <source>Submitted values</source>
+      </segment>
+    </unit>
+    <unit id="submission.submitted_values.description">
+      <segment>
+        <source>Every field of the form with its label, the value as sent and, for choices, the label the visitor saw.</source>
+      </segment>
+    </unit>
+    <unit id="submission.tabs.values">
+      <segment>
+        <source>Values</source>
+      </segment>
+    </unit>
+    <unit id="finisher.StoreSubmission.label">
+      <segment>
+        <source>Store submission</source>
+      </segment>
+    </unit>
+    <unit id="finisher.StoreSubmission.storagePid.label">
+      <segment>
+        <source>Storage folder</source>
+      </segment>
+    </unit>
+    <unit id="finisher.StoreSubmission.storagePid.description">
+      <segment>
+        <source>The sysfolder that keeps the submissions of this form (a template's "Form data" folder, 7920–7929). The "Delete old form submissions" task removes them after the retention period.</source>
+      </segment>
+    </unit>
+    <unit id="finisher.StoreSubmission.storagePid.buttonLabel">
+      <segment>
+        <source>Choose folder</source>
+      </segment>
+    </unit>
+    <unit id="task.title">
+      <segment>
+        <source>Delete old form submissions</source>
+      </segment>
+    </unit>
+    <unit id="task.description">
+      <segment>
+        <source>Deletes stored form submissions of the template sites for good once they are older than the retention period, and purges submissions an editor deleted. Idempotent: a second run deletes nothing.</source>
+      </segment>
+    </unit>
+    <unit id="task.storagePids">
+      <segment>
+        <source>Storage folders (page uids, comma-separated)</source>
+      </segment>
+    </unit>
+    <unit id="task.storagePids.description">
+      <segment>
+        <source>The sysfolders that hold submissions, e.g. the ten "Form data" folders 7920, 7921, …, 7929. Only whole numbers.</source>
+      </segment>
+    </unit>
+    <unit id="task.retention">
+      <segment>
+        <source>Keep submissions for</source>
+      </segment>
+    </unit>
+    <unit id="task.retentionAmount">
+      <segment>
+        <source>Retention period</source>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit">
+      <segment>
+        <source>Unit</source>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit.days">
+      <segment>
+        <source>days</source>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit.weeks">
+      <segment>
+        <source>weeks</source>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit.months">
+      <segment>
+        <source>months</source>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit.years">
+      <segment>
+        <source>years</source>
+      </segment>
+    </unit>
+    <unit id="task.dryRun">
+      <segment>
+        <source>Count only (dry run): report what would be deleted, delete nothing</source>
+      </segment>
+    </unit>
+    <unit id="task.error.storagePids">
+      <segment>
+        <source>Storage folders: "{value}" is not a page uid. Enter whole numbers separated by commas, e.g. 7920, 7921.</source>
+      </segment>
+    </unit>
+    <unit id="task.error.retention">
+      <segment>
+        <source>Retention period: enter a whole number of at least 1.</source>
+      </segment>
+    </unit>
+    <unit id="task.information">
+      <segment>
+        <source>Folders {pids}; older than {period}{dryRun, select, yes {; count only} other {}}</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

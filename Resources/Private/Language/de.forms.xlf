@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="forms">
+    <unit id="submission">
+      <segment state="final">
+        <source>Form submission</source>
+        <target>Formulareingang</target>
+      </segment>
+    </unit>
+    <unit id="submission.description">
+      <segment state="final">
+        <source>One submitted form of a template site, stored by the "Store submission" finisher. Read-only; deleted automatically after the retention period ("Delete old form submissions" task).</source>
+        <target>Ein abgeschicktes Formular einer Template-Site, gespeichert vom Finisher „Eingang speichern“. Nur lesbar; wird nach Ablauf der Aufbewahrungsfrist automatisch gelöscht (Aufgabe „Alte Formulareingänge löschen“).</target>
+      </segment>
+    </unit>
+    <unit id="submission.crdate">
+      <segment state="final">
+        <source>Received</source>
+        <target>Eingegangen</target>
+      </segment>
+    </unit>
+    <unit id="submission.form_identifier">
+      <segment state="final">
+        <source>Form identifier</source>
+        <target>Formular-Kennung</target>
+      </segment>
+    </unit>
+    <unit id="submission.form_label">
+      <segment state="final">
+        <source>Form</source>
+        <target>Formular</target>
+      </segment>
+    </unit>
+    <unit id="submission.site_identifier">
+      <segment state="final">
+        <source>Site</source>
+        <target>Site</target>
+      </segment>
+    </unit>
+    <unit id="submission.page_uid">
+      <segment state="final">
+        <source>Sent from page</source>
+        <target>Gesendet von Seite</target>
+      </segment>
+    </unit>
+    <unit id="submission.name">
+      <segment state="final">
+        <source>Name</source>
+        <target>Name</target>
+      </segment>
+    </unit>
+    <unit id="submission.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-Mail</target>
+      </segment>
+    </unit>
+    <unit id="submission.submitted_values">
+      <segment state="final">
+        <source>Submitted values</source>
+        <target>Gesendete Werte</target>
+      </segment>
+    </unit>
+    <unit id="submission.submitted_values.description">
+      <segment state="final">
+        <source>Every field of the form with its label, the value as sent and, for choices, the label the visitor saw.</source>
+        <target>Jedes Feld des Formulars mit seiner Beschriftung, dem gesendeten Wert und bei Auswahlfeldern der Beschriftung, die Besucher gesehen haben.</target>
+      </segment>
+    </unit>
+    <unit id="submission.tabs.values">
+      <segment state="final">
+        <source>Values</source>
+        <target>Werte</target>
+      </segment>
+    </unit>
+    <unit id="finisher.StoreSubmission.label">
+      <segment state="final">
+        <source>Store submission</source>
+        <target>Eingang speichern</target>
+      </segment>
+    </unit>
+    <unit id="finisher.StoreSubmission.storagePid.label">
+      <segment state="final">
+        <source>Storage folder</source>
+        <target>Speicherordner</target>
+      </segment>
+    </unit>
+    <unit id="finisher.StoreSubmission.storagePid.description">
+      <segment state="final">
+        <source>The sysfolder that keeps the submissions of this form (a template's "Form data" folder, 7920–7929). The "Delete old form submissions" task removes them after the retention period.</source>
+        <target>Der Ordner, der die Eingänge dieses Formulars aufnimmt (der Ordner „Form data“ eines Templates, 7920–7929). Die Aufgabe „Alte Formulareingänge löschen“ entfernt sie nach Ablauf der Aufbewahrungsfrist.</target>
+      </segment>
+    </unit>
+    <unit id="finisher.StoreSubmission.storagePid.buttonLabel">
+      <segment state="final">
+        <source>Choose folder</source>
+        <target>Ordner wählen</target>
+      </segment>
+    </unit>
+    <unit id="task.title">
+      <segment state="final">
+        <source>Delete old form submissions</source>
+        <target>Alte Formulareingänge löschen</target>
+      </segment>
+    </unit>
+    <unit id="task.description">
+      <segment state="final">
+        <source>Deletes stored form submissions of the template sites for good once they are older than the retention period, and purges submissions an editor deleted. Idempotent: a second run deletes nothing.</source>
+        <target>Löscht gespeicherte Formulareingänge der Template-Sites endgültig, sobald sie älter als die Aufbewahrungsfrist sind, und entfernt Eingänge, die Redakteure gelöscht haben. Wiederholbar: ein zweiter Lauf löscht nichts.</target>
+      </segment>
+    </unit>
+    <unit id="task.storagePids">
+      <segment state="final">
+        <source>Storage folders (page uids, comma-separated)</source>
+        <target>Speicherordner (Seiten-UIDs, durch Kommas getrennt)</target>
+      </segment>
+    </unit>
+    <unit id="task.storagePids.description">
+      <segment state="final">
+        <source>The sysfolders that hold submissions, e.g. the ten "Form data" folders 7920, 7921, …, 7929. Only whole numbers.</source>
+        <target>Die Ordner mit Formulareingängen, z. B. die zehn Ordner „Form data“ 7920, 7921, …, 7929. Nur ganze Zahlen.</target>
+      </segment>
+    </unit>
+    <unit id="task.retention">
+      <segment state="final">
+        <source>Keep submissions for</source>
+        <target>Eingänge aufbewahren für</target>
+      </segment>
+    </unit>
+    <unit id="task.retentionAmount">
+      <segment state="final">
+        <source>Retention period</source>
+        <target>Aufbewahrungsfrist</target>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit">
+      <segment state="final">
+        <source>Unit</source>
+        <target>Einheit</target>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit.days">
+      <segment state="final">
+        <source>days</source>
+        <target>Tage</target>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit.weeks">
+      <segment state="final">
+        <source>weeks</source>
+        <target>Wochen</target>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit.months">
+      <segment state="final">
+        <source>months</source>
+        <target>Monate</target>
+      </segment>
+    </unit>
+    <unit id="task.retentionUnit.years">
+      <segment state="final">
+        <source>years</source>
+        <target>Jahre</target>
+      </segment>
+    </unit>
+    <unit id="task.dryRun">
+      <segment state="final">
+        <source>Count only (dry run): report what would be deleted, delete nothing</source>
+        <target>Nur zählen (Probelauf): melden, was gelöscht würde, nichts löschen</target>
+      </segment>
+    </unit>
+    <unit id="task.error.storagePids">
+      <segment state="final">
+        <source>Storage folders: "{value}" is not a page uid. Enter whole numbers separated by commas, e.g. 7920, 7921.</source>
+        <target>Speicherordner: „{value}“ ist keine Seiten-UID. Bitte ganze Zahlen, durch Kommas getrennt, eingeben, z. B. 7920, 7921.</target>
+      </segment>
+    </unit>
+    <unit id="task.error.retention">
+      <segment state="final">
+        <source>Retention period: enter a whole number of at least 1.</source>
+        <target>Aufbewahrungsfrist: bitte eine ganze Zahl ab 1 eingeben.</target>
+      </segment>
+    </unit>
+    <unit id="task.information">
+      <segment state="final">
+        <source>Folders {pids}; older than {period}{dryRun, select, yes {; count only} other {}}</source>
+        <target>Ordner {pids}; älter als {period}{dryRun, select, yes {; nur zählen} other {}}</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

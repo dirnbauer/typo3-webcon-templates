@@ -1,5 +1,5 @@
 {
-  "$comment": "Odera: images generated for the pages beyond the one-pager (treatment details, prices, journal, studio, new patients). The twelve upstream WebP stay as they are (contract §2). One art-direction preamble so the set reads as one shoot with upstream's photos: golden window light, travertine, linen, olive branches and one cobalt accent; nobody shown is a member of the team (their faces are the upstream portraits). Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/odera/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none; credited as "converted from PNG to WebP") into Build/Templates/odera/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true).",
+  "$comment": "Odera: images generated for the pages beyond the one-pager (treatment details, prices, journal, studio, new patients). The twelve upstream WebP stay as they are (contract §2). One art-direction preamble so the set reads as one shoot with upstream's photos: golden window light, travertine, linen, olive branches and one cobalt accent; nobody shown is a member of the team (their faces are the upstream portraits). Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/odera/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none; credited as \"converted from PNG to WebP\") into Build/Templates/odera/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true).",
   "generator": "GPT Image 2.5 (OpenAI) via nr-llm, configuration image-generation",
   "size": "1536x1024",
   "preamble": "Photorealistic editorial photograph for Odera, a small and calm esthetic dental studio in a converted harbour warehouse. Warm golden late-afternoon window light with soft long shadows; travertine stone walls and surfaces, natural linen, ivory and cream fabrics, pale oak and an olive branch; exactly one deep ultramarine-cobalt accent such as a glazed ceramic vase, bowl, case or blanket. Muted warm palette of ivory, sand, warm brown and charcoal. Quiet, unhurried, minimal composition with shallow depth of field, as if shot on a medium-format camera. Any people are fictional adults in natural poses; studio staff wear dark brown scrubs. No text, no lettering, no numbers, no logos, no brand marks, no clinical blue-white hospital look.",
@@ -65,6 +65,18 @@
       "name": "journal-veneer-care",
       "use": "Journal: Looking after veneers (cover)",
       "prompt": "An evening bathroom shelf in travertine: a soft-bristled toothbrush in a glass, a clear night guard in an open cobalt case, a small spool of floss and a little round mirror, a sprig of olive, warm lamp light."
+    },
+    {
+      "name": "library-lounge",
+      "use": "Element library: photo banner demo record (no page uses it)",
+      "prompt": "A window bay of the waiting lounge in early evening light: a linen armchair turned towards a tall arched window, a small travertine side table with a carafe of water and one cobalt glass, a potted olive tree, the harbour softly out of focus outside. No people."
+    },
+    {
+      "name": "library-portrait",
+      "use": "Element library: team demo record (a fictional dentist who is not on the team pages)",
+      "size": "1024x1536",
+      "preamble": "none (portrait style of the upstream team portraits instead)",
+      "prompt": "Black-and-white studio portrait photograph, chest-up, of a fictional dentist in his mid-forties with short greying hair and a trimmed beard, a calm warm smile, wearing a plain dark crew-neck knit sweater, against a plain dark charcoal seamless backdrop, soft window light from the left, fine film grain, medium-format look, vertical 2:3 framing with space above the head. No text, no logos, no jewellery, no glasses."
     }
   ]
 }

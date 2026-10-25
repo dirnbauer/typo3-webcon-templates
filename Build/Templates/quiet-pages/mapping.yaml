@@ -380,13 +380,32 @@ sections:
 pages:
   - key: home
     route: /
-    title: An independent magazine on writing, design, and the slow web
+    title: 'Template: Quiet Pages (journal)'
     navTitle: Home
+    # The page tree names the template; menus and breadcrumbs keep the nav title, the browser
+    # title (websiteTitle: seo_title) keeps upstream's home title.
+    fields:
+      seo_title: 'An independent magazine on writing, design, and the slow web'
     slug: /
     backendLayout: WebconQuietPagesHome
     backendLayoutNextLevel: WebconQuietPagesPage
     description: {select: 'meta[name="description"]', attr: content}
-    content: [hero, lead, latest, tiles, subscribe]
+    content:
+      - hero
+      - lead
+      - latest
+      - tiles
+      - subscribe
+      # The thank-you to the template's author, the last element above the footer: core text,
+      # variant "Note" (layout 90, CoreContent/Templates/Note), no visible heading.
+      - key: thanks
+        ctype: text
+        colPos: 1
+        layout: 90
+        header_layout: 100
+        fields:
+          header: Thank you
+          bodytext: '<p>Thank you, Andrei Alba. This site is Quiet Pages by Andrei Alba (xocothemes), shared under the <a href="https://github.com/xocothemes/quietpages/blob/v3.0.1/LICENSE">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href="https://github.com/xocothemes/quietpages">Original on GitHub</a></p><p>© 2026 Andrei Alba · MIT · <a href="{{page:credits}}">Image credits and licences</a></p>'
     children:
       # ------------------------------------------------------------------ Writing + the essays
       - key: writing
@@ -731,7 +750,7 @@ pages:
             fields:
               eyebrow: About this site
               header: Image credits
-              lead: The essays' covers are photographs from Unsplash, credited to their photographers. The misty landscape, the contributors' portraits and the pictures inside four essays were generated for this demo; the people are fictional.
+              lead: The essays' covers are photographs from Unsplash, credited to their photographers. The misty landscape, the contributors' portraits, the pictures inside four essays and the letterpress workshop of the element library were generated for this demo; the people are fictional.
           - key: credits
             ctype: textmedia
             header_layout: 100
@@ -762,7 +781,7 @@ pages:
           header: Quiet Pages newsletter
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/QuietPages/newsletter.form.yaml'
+            settings.persistenceIdentifier: '{{form:newsletter}}'
       - key: contact-form
         ctype: form_formframework
         header_layout: 100
@@ -770,7 +789,7 @@ pages:
           header: Quiet Pages contact form
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/QuietPages/contact.form.yaml'
+            settings.persistenceIdentifier: '{{form:contact}}'
       # Sections and tags of the essays (sys_category). A section page lists the essays whose
       # category has the section page's title; the remaining categories are shown as tags.
       - {key: cat-sections, table: sys_category, fields: {title: Sections, description: 'The five sections of the magazine. A category here must have the same title as its page under Sections.'}}
@@ -788,3 +807,83 @@ pages:
       - {key: tag-process, table: sys_category, fields: {title: Process, parent: '{{record:data/cat-tags}}'}}
       - {key: tag-web, table: sys_category, fields: {title: Web, parent: '{{record:data/cat-tags}}'}}
       - {key: tag-books, table: sys_category, fields: {title: Books, parent: '{{record:data/cat-tags}}'}}
+
+# The Visual Editor's element library (Architecture.md §7): one demo record per archetype Quiet
+# Pages skins, seeded into the "Element library" folder 7908 (elementLibrary.storagePid) and copied
+# into a page when an editor picks it in the "+" panel. Each record is a complete, specific example
+# in the journal's voice that no page shows: the opening of a series on slow letters, a reading list
+# on paper, thread and type, an interview with a typesetter, how an interview is edited, the
+# letter every other Sunday, the letters page. The picker's names, groups and descriptions come from
+# Resources/Private/Language/Library/quiet_pages.xlf (+ de). Images: the essays' own covers, plus
+# one generated for the library (assets.yaml library-type-case).
+library:
+  # Opening: the page title (variant 14), the h1 of a new inner page; here a new series.
+  - key: hero
+    ctype: webcon_templates_hero
+    layout: 14
+    header_layout: 1
+    frame_class: default
+    fields:
+      eyebrow: A series in twelve letters
+      header: 'Slow *letters*'
+      lead: "Once a month one of us writes a letter by hand and posts it to a reader we have never met. The replies take weeks to arrive, and we print the best of them here a season later, stamps and all."
+  # Essays: a hand-picked reading list (grid, three chosen essays in thirds).
+  - key: posts
+    ctype: webcon_templates_posts
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Paper, thread *and type*'
+      lead: Three pieces about the slow parts of making a page, for an evening with the lamp on.
+      cta_label: Browse the archive
+      cta_link: '{{page:writing}}'
+      pages: '{{pageuid:narrow-column}},{{pageuid:bookbinder}},{{pageuid:quiet-craft}}'
+  # Story: an interview with a typesetter, the photo on the right (generated workshop photo).
+  - key: split
+    ctype: webcon_templates_split
+    layout: 14
+    header_layout: 2
+    imageorient: 25
+    frame_class: default
+    fields:
+      header: 'A conversation with *a typesetter*'
+      bodytext: '<p>Ines Halvorsen has set type by hand for thirty-one years, in a basement print shop below a bakery. We spent an afternoon at her case and came away with ink on our sleeves.</p><p><strong>What does a typesetter actually do?</strong> I pick letters out of the case one at a time and line them up in a stick, upside down and back to front. A page of this magazine would take me two days. People are usually surprised it is not longer.</p><p><strong>Do you still count in points?</strong> I count in everything. Points for the type, picas for the measure, thin spaces between the words. The numbers are only a way of making the page sit still.</p><blockquote><p>Spacing is the part nobody sees. It is also the part everybody feels.</p></blockquote><h3>One rule above the case</h3><p>Set it, read it, set it again. A line that looks right in the stick can still be wrong on paper, and the paper is always right.</p>'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/QuietPages/quiet-pages-library-type-case-2d5edb87.webp', alt: 'A brass composing stick with a few lines of hand-set lead type on the edge of an open wooden type case, an iron hand press behind it'}
+  # Principles: three numbered columns, here how the magazine edits an interview.
+  - key: itemlist
+    ctype: webcon_templates_itemlist
+    layout: 14
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'How we edit *an interview*'
+      lead: Every conversation we print starts as two hours of tape and ends as a few thousand words the speaker recognises as their own.
+    collections:
+      webcon_items:
+        - {fields: {kicker: '01', title: Transcribe all of it, text: 'Every word goes into the first draft, the pauses and the coffee orders too. Cutting starts only once nothing is missing.'}}
+        - {fields: {kicker: '02', title: Keep their sentences, text: 'We cut, but we do not rewrite. If a line is not how the speaker talks, it stays out, however neat it reads.'}}
+        - {fields: {kicker: '03', title: Send it back, text: 'The person we spoke to reads the edit before anyone else and may change anything. Most change a word or two.'}}
+  # Subscribe box: the letter every other Sunday (as the site and its form promise), with the site's newsletter form (data folder).
+  - key: cta
+    ctype: webcon_templates_cta
+    layout: 13
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'The *Sunday* letter'
+      lead: "Every other Sunday, one letter from the editors: the newest essay, three things worth reading slowly, and a photograph from a contributor's notebook."
+      records: '{{record:data/newsletter-form}}'
+  # Contact: the letters page, the site's contact form beside the notes.
+  - key: contact
+    ctype: webcon_templates_contact
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Write to *the letters page*'
+      lead: "Each season we print a handful of readers' letters, lightly edited and always with the writer's permission. Answer an essay, correct us, or tell us what we missed."
+      bodytext: '<h3>What we print</h3><p>Letters of up to three hundred words that answer something we published, or something we should have. We shorten them; we never change what they say.</p><h3>Your name</h3><p>Your first name and your town, or only your initials if you ask. Never your email address.</p><h3>By email</h3><p><a href="mailto:letters@example.com">letters@example.com</a></p><h3>Answering an essay?</h3><ul><li><a href="{{page:essays}}">Essays</a></li><li><a href="{{page:interviews}}">Interviews</a></li><li><a href="{{page:field-notes}}">Field Notes</a></li></ul>'
+      records: '{{record:data/contact-form}}'

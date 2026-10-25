@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow's element library preview assets (overrides Fallback/Preview/Partials/PreviewAssets): the
+    neutral set (theme.css, the shared module loader; Fernlow has no colour switch, so no
+    theme-boot.js) plus upstream's inline SVG sprite the layout renders once per page (Partials/Sprite).
+    The step-card drawings, the floating sun, fern, cloud and leaf shapes, the safety note's heart
+    and the arrows all <use> its symbols, so without it a preview shows empty drawings and no icons.
+</f:comment>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+<f:asset.css identifier="webcon-templates-{settings.slug}" href="EXT:webcon_templates/Resources/Public/Themes/{settings.theme}/Css/theme.css" />
+<f:asset.script identifier="webcon-templates-boot" type="module" src="EXT:webcon_templates/Resources/Public/Js/boot.js" />
+<f:render partial="Sprite" />
+</html>

@@ -36,3 +36,11 @@ form:
     partialRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Quell/Form/Partials/'
   translation:
     translationFile: 'EXT:webcon_templates/Resources/Private/Language/Themes/quell.xlf'
+# Visual Editor "+" panel (Architecture.md §7): this template's "Element library" folder (seeded from the
+# site definition's library list), only this extension's elements, only those with a demo record, in
+# the template's own words (Resources/Private/Language/Library/quell.xlf + de).
+elementLibrary:
+  storagePid: 7902
+  hosts: webcon_templates
+  onlySeeded: true
+  labels: 'EXT:webcon_templates/Resources/Private/Language/Library/quell.xlf'

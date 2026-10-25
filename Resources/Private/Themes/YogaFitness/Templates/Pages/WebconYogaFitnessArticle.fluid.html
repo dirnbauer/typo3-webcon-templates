@@ -22,13 +22,14 @@
     <f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
     <f:variable name="minutes" value="{yf:readingTime(page: page.id)}" />
     <article>
-        <yogafitness:organism.pageHero image="{cover}" breadcrumb="{breadcrumb}" plain="{true}" lead="{record.abstract}">
+        <yogafitness:organism.pageHero image="{cover}" breadcrumb="{breadcrumb}" plain="{true}">
             <f:fragment name="title">{page -> f:render.text(field: 'title')}</f:fragment>
+            <f:fragment name="lead"><f:if condition="{record.abstract}">{record -> f:render.text(field: 'abstract')}</f:if></f:fragment>
             <f:fragment name="meta">
                 <f:if condition="{topic}"><span class="tag tag--glass">{topic}</span></f:if>
                 <f:if condition="{record.lastUpdated}"><span><yogafitness:atom.icon name="calendar" size="14" /><time datetime="{f:format.date(date: record.lastUpdated, format: 'Y-m-d')}">{f:format.date(date: record.lastUpdated, format: 'F j, Y')}</time></span></f:if>
                 <span><yogafitness:atom.icon name="clock" size="14" />{f:translate(key: 'journal.minutes', domain: domain, arguments: {minutes: minutes})}</span>
-                <f:if condition="{record.author}"><span>{f:translate(key: 'article.by', domain: domain, arguments: {author: record.author})}</span></f:if>
+                <f:if condition="{record.author}"><span><f:editMode><f:then>{record -> f:render.text(field: 'author')}</f:then><f:else>{f:translate(key: 'article.by', domain: domain, arguments: {author: record.author})}</f:else></f:editMode></span></f:if>
             </f:fragment>
         </yogafitness:organism.pageHero>
         <div class="article container">

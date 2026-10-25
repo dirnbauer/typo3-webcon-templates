@@ -1,0 +1,802 @@
+{
+    "_note": "The lab's Templates overview page (/templates/ on the Desiderio site), seeded by webcon-templates:overview:seed. Desiderio content elements only. Files: names or globs below Resources/Private/Fixtures/Overview/; film:<key> reads Fixtures/Overview/film/film.json; \"slot\": true leaves an entry out until its file exists. Links: {{anchor:<key>}}, {{page:<slug>}}, {{template:<slug>}}. Every English text needs de/zh/hu entries in the lab's site_package translation memories (docs/content/seeding.md). Facts come from README.md, Documentation/Templates.md and Documentation/Developer/*.md.",
+    "site": "desiderio",
+    "page": {
+        "slug": "/templates",
+        "parent": "/features",
+        "after": "/features/astryx",
+        "fields": {
+            "title": "Site templates: ten finished sites for TYPO3 v14",
+            "nav_title": "Site templates",
+            "seo_title": "",
+            "abstract": "Ten MIT site templates, rebuilt for TYPO3 v14 with Fluid 5.3 components and 18 shared content elements. Each one runs as a demo site in this lab.",
+            "description": "Ten site templates for TYPO3 v14, each a live demo site. Fluid 5.3 components, 18 shared content elements, inline editing and little JavaScript.",
+            "tx_desiderio_h1_sronly": 1
+        }
+    },
+    "content": [
+        {
+            "key": "hero",
+            "ctype": "desiderio_hero",
+            "fields": {
+                "variant": "split",
+                "badge_text": "10 site templates",
+                "header": "Ten finished websites, rebuilt for TYPO3 v14",
+                "subheadline": "Each template is a demo site with 19 to 31 pages, its own look and content you can edit. One extension holds all ten.",
+                "primary_button_text": "See the templates",
+                "primary_button_link": "{{anchor:templates}}",
+                "primary_button_variant": "default",
+                "secondary_button_text": "Read the details",
+                "secondary_button_link": "{{anchor:technical}}",
+                "image_position": "right",
+                "overlay_opacity": "0.5"
+            },
+            "files": {
+                "hero_image": [
+                    {
+                        "src": "templates-contact-sheet-*.webp",
+                        "alt": "The home pages of all ten templates side by side, from the dental studio Odera to the yoga studio Yoga Fitness.",
+                        "title": "The ten template sites",
+                        "description": "Live screenshots from the TYPO3 v14 lab."
+                    }
+                ]
+            }
+        },
+        {
+            "key": "film",
+            "ctype": "desiderio_featurevideo",
+            "slot": true,
+            "fields": {
+                "eyebrow": "Film",
+                "header": "The ten templates in one film",
+                "description": "<p>An 89-second tour of all ten demo sites, recorded in this TYPO3 v14 lab. Every site is rebuilt from a public original under the MIT licence. This permissive open-source licence lets anyone use, copy, change and share the work, commercially too. The copyright notice and licence text must stay with it.</p><p>Six originals are Astro themes and four are plain HTML pages. Both build to static HTML and CSS, so our importer turns them into Fluid components without a JavaScript framework.</p>",
+                "video_url": ""
+            },
+            "files": {
+                "video_file": [
+                    {
+                        "src": "film:mp4",
+                        "alt": "film:alt",
+                        "title": "The ten templates in one film",
+                        "autoplay": 1
+                    }
+                ],
+                "poster": [
+                    {
+                        "src": "film:poster",
+                        "alt": "film:posterAlt|alt",
+                        "title": "The ten templates in one film"
+                    }
+                ],
+                "captions_file": [
+                    {
+                        "src": "film:vtt",
+                        "slot": true
+                    }
+                ]
+            }
+        },
+        {
+            "key": "film-transcript",
+            "ctype": "desiderio_accordion",
+            "fields": {
+                "header": "What the film says",
+                "allow_multiple": 1
+            },
+            "collections": {
+                "desiderio_accordion_items": [
+                    {
+                        "fields": {
+                            "title": "Read the transcript",
+                            "open_by_default": 0,
+                            "content": "<p><strong>0:00</strong> Modern site templates look wonderful.</p><p><strong>0:03</strong> The CMS sites built from them rarely do.</p><p><strong>0:08</strong> So we rebuilt ten of them, for TYPO3.</p><p><strong>0:13</strong> A dental studio. A tasting counter. An architect. A therapy practice. A furniture workshop.</p><p><strong>0:21</strong> An AI product. A potter's studio. A news magazine. A journal. And a yoga studio.</p><p><strong>0:30</strong> Each one keeps what made its original special.</p><p><strong>0:39</strong> 237 pages in all, ready to edit.</p><p><strong>0:45</strong> And all of it is TYPO3. Click a headline, and type.</p><p><strong>0:50</strong> Open the element library: the site's own elements, with previews.</p><p><strong>0:56</strong> Drag one in, and it arrives in the site's own style.</p><p><strong>1:02</strong> One extension, with a site set per template.</p><p><strong>1:06</strong> 18 shared element types, re-skinned for every site, in Fluid 5.3 components.</p><p><strong>1:13</strong> A mini importer reads each MIT-licensed original. A seeder builds the site.</p><p><strong>1:20</strong> Ten templates. One extension. Explore all ten, live, in the lab.</p>"
+                        }
+                    },
+                    {
+                        "fields": {
+                            "title": "Words from the film, explained",
+                            "open_by_default": 0,
+                            "content": "<p><strong>MIT-licensed:</strong> published under the MIT licence. Anyone may use, copy, change and share the work, commercially too. The copyright notice and licence text must stay with every copy.</p><p><strong>Astro:</strong> a static site builder. What it builds is plain HTML and CSS.</p><p><strong>Fluid 5.3 components:</strong> Fluid is TYPO3's template engine. Its components are reusable building blocks, such as a button or a card.</p><p><strong>Site set:</strong> TYPO3's packaged configuration for a site. Each template is one site set.</p><p><strong>Seeder:</strong> the command that builds each demo site's pages and content.</p>"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "key": "jump",
+            "ctype": "desiderio_contenthighlight",
+            "fields": {
+                "header": "Sources, licences and how it is built",
+                "content": "<p><a href=\"{{anchor:choice-intro}}\">Sources and licences</a> · <a href=\"{{anchor:tech-architecture}}\">Architecture</a> · <a href=\"{{anchor:tech-components}}\">Fluid components</a> · <a href=\"{{anchor:tech-labels}}\">Labels</a> · <a href=\"{{anchor:tech-importer}}\">Importer</a> · <a href=\"{{anchor:tech-seeder}}\">Seeder</a> · <a href=\"{{anchor:tech-images}}\">Images and licences</a> · <a href=\"{{anchor:tech-js}}\">JavaScript</a> · <a href=\"{{anchor:tech-gates}}\">Quality gates</a> · <a href=\"{{anchor:tech-new}}\">Template 11</a> · <a href=\"{{anchor:tech-footprint}}\">Footprint</a> · <a href=\"{{anchor:thanks}}\">Thanks</a></p>",
+                "variant": "bordered",
+                "alignment": "center",
+                "link": "{{anchor:technical}}",
+                "link_text": "Read the details"
+            }
+        },
+        {
+            "key": "templates",
+            "ctype": "desiderio_blogteasers",
+            "fields": {
+                "header": "Ten templates, ten kinds of business",
+                "subheadline": "Each card opens the live demo site. Every business, person and phone number on them is made up.",
+                "columns": "2"
+            },
+            "collections": {
+                "desiderio_blogteasers_posts": [
+                    {
+                        "fields": {
+                            "category": "Dental studio",
+                            "meta": "21 pages",
+                            "title": "Odera",
+                            "excerpt": "<p>An editorial serif site for a two-dentist studio: treatments with an index, a statement that inks word by word and a booking form.</p>",
+                            "link": "{{template:odera}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-odera-*.webp", "alt": "Odera home page: the headline Smiles, planned by hand beside a dental chair in warm light." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "Restaurant",
+                            "meta": "19 pages",
+                            "title": "Ombra",
+                            "excerpt": "<p>A dark, ember-lit site for a twelve-seat tasting counter: the menu by movement, wine pairings, private dining and a reservation form.</p>",
+                            "link": "{{template:ombra}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-ombra-*.webp", "alt": "Ombra home page: a dark hero with smoke over a plate and the headline We cook with the dark and a little fire." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "Architecture",
+                            "meta": "22 pages",
+                            "title": "Quell",
+                            "excerpt": "<p>A concrete-and-shadow portfolio for an architect-engineer: a timeline of eight buildings, a page per project and a project enquiry form.</p>",
+                            "link": "{{template:quell}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-quell-*.webp", "alt": "Quell home page: the giant name Mara Quell split over a concrete vault in cold light." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "Therapy practice",
+                            "meta": "24 pages",
+                            "title": "Fernlow",
+                            "excerpt": "<p>A warm counselling practice: a giant wordmark, tilted colour sheets, a page per therapist and per topic, fees and a free intro call.</p>",
+                            "link": "{{template:fernlow}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-fernlow-*.webp", "alt": "Fernlow home page: the lower-case wordmark fernlow over a sunny counselling room with plants." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "Furniture workshop",
+                            "meta": "22 pages",
+                            "title": "Atelier Kō",
+                            "excerpt": "<p>A quiet catalogue of six hand-carved pieces: a filterable catalogue, product pages with galleries and specs, and enquiries instead of a cart.</p>",
+                            "link": "{{template:atelier-ko}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-atelier-ko-*.webp", "alt": "Atelier Kō home page: the headline Hand-carved pieces from the northern woods beside a wooden lounge chair." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "Software product",
+                            "meta": "26 pages",
+                            "title": "Parley",
+                            "excerpt": "<p>A landing site for an AI agent product: painted desert art behind product screens, pricing with a toggle, customer stories and a blog.</p>",
+                            "link": "{{template:parley}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-parley-*.webp", "alt": "Parley home page: the headline The AI agent that works with you on a painted desert landscape." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "Ceramics studio",
+                            "meta": "22 pages",
+                            "title": "Ocra",
+                            "excerpt": "<p>A sunny ceramics studio that sells by message: kiln pieces with price tags, a class booking in three steps and eight forms.</p>",
+                            "link": "{{template:ocra}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-ocra-*.webp", "alt": "Ocra home page: the giant wordmark OCRA with an orange slice as its O, above buttons for the shop and classes." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "News magazine",
+                            "meta": "26 pages",
+                            "title": "Halftone",
+                            "excerpt": "<p>A photo-led news magazine: a dark cover, four desks, 19 articles in three formats and a light and dark switch.</p>",
+                            "link": "{{template:halftone}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-halftone-*.webp", "alt": "Halftone cover: the red wordmark above article headlines over a photo of port cranes at dusk." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "Online journal",
+                            "meta": "24 pages",
+                            "title": "Quiet Pages",
+                            "excerpt": "<p>A calm independent journal on writing and design: essays with covers, sections, contributors, a dark mode and a search dialog.</p>",
+                            "link": "{{template:quiet-pages}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-quiet-pages-*.webp", "alt": "Quiet Pages home page: a serif headline about writing, design and the slow web over a misty forest." }]
+                        }
+                    },
+                    {
+                        "fields": {
+                            "category": "Yoga studio",
+                            "meta": "31 pages",
+                            "title": "Yoga Fitness",
+                            "excerpt": "<p>A calm yoga studio: classes with a free first lesson, a weekly timetable, coaches, memberships, retreats and a journal.</p>",
+                            "link": "{{template:yoga-fitness}}"
+                        },
+                        "files": {
+                            "image": [{ "src": "templates-home-yoga-fitness-*.webp", "alt": "Yoga Fitness home page: a meditating figure in tall grass with the words Ground, Soften, Rise." }]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "key": "inner-pages",
+            "ctype": "desiderio_gallery",
+            "fields": {
+                "header": "Inner pages go deeper than home",
+                "subheadline": "Each inner page adds facts the home page does not have and ends with a next step.",
+                "columns": "4"
+            },
+            "collections": {
+                "desiderio_gallery_items": [
+                    {
+                        "fields": { "title": "Odera: a treatment page", "description": "Porcelain veneers: who they suit, the steps, time and price, aftercare and a booking form with the topic chosen.", "link": "" },
+                        "files": { "image": [{ "src": "templates-inner-odera-veneers-*.webp", "alt": "Odera treatment page Porcelain veneers with a short summary beside a photo of a dentist's tray.", "title": "Odera: a treatment page", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": { "title": "Ombra: the tasting menu", "description": "One section per movement of the menu, with the producer, the technique and the glass beside it.", "link": "" },
+                        "files": { "image": [{ "src": "templates-inner-ombra-menu-*.webp", "alt": "Ombra menu page: the headline What the fire cooked last week on a dark page with a photo of the kitchen.", "title": "Ombra: the tasting menu", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": { "title": "Quell: a project page", "description": "The Salt Store: key facts, the story, a gallery, what it is made of and more work.", "link": "" },
+                        "files": { "image": [{ "src": "templates-inner-quell-salt-store-*.webp", "alt": "Quell project page Salt Store with key facts in a row above a photo of a concrete barrel vault.", "title": "Quell: a project page", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": { "title": "Fernlow: a therapist page", "description": "Nadia Brennan: how she works, her training and the others at the practice, then a booking band.", "link": "" },
+                        "files": { "image": [{ "src": "templates-inner-fernlow-therapist-*.webp", "alt": "Fernlow therapist page with the name Nadia Brennan, a short bio and her portrait in a garden room.", "title": "Fernlow: a therapist page", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": { "title": "Atelier Kō: a product page", "description": "The Oken Stool: price, material, dimensions, finish and lead time, with an enquiry instead of a cart.", "link": "" },
+                        "files": { "image": [{ "src": "templates-inner-atelier-ko-stool-*.webp", "alt": "Atelier Kō product page Oken Stool with price, specification rows and an enquiry button beside a photo of the stool.", "title": "Atelier Kō: a product page", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": { "title": "Parley: pricing", "description": "Three plans with a monthly and annual switch, a comparison table and questions about paying.", "link": "" },
+                        "files": { "image": [{ "src": "templates-inner-parley-pricing-*.webp", "alt": "Parley pricing page with three plan cards and a monthly and annual switch.", "title": "Parley: pricing", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": { "title": "Halftone: an article", "description": "A report with kicker, standfirst, byline, date, reading time and a credited photo.", "link": "" },
+                        "files": { "image": [{ "src": "templates-inner-halftone-article-*.webp", "alt": "Halftone article The cranes at Kieldrecht with its standfirst above a photo of container cranes.", "title": "Halftone: an article", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": { "title": "Quiet Pages: an essay", "description": "An essay with its author, reading time, a table of contents and related essays.", "link": "" },
+                        "files": { "image": [{ "src": "templates-inner-quiet-pages-essay-*.webp", "alt": "Quiet Pages essay The grammar of good buttons with author, date and a cover photo of screens.", "title": "Quiet Pages: an essay", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    }
+                ]
+            }
+        },
+        {
+            "key": "choice-intro",
+            "ctype": "desiderio_headersection",
+            "fields": {
+                "eyebrow": "Sources",
+                "header": "Which templates we chose, and why",
+                "subheadline": "Not only Astro: six originals are Astro themes, four are plain HTML pages. All ten are MIT-licensed, from five authors on GitHub.",
+                "variant": "center"
+            }
+        },
+        {
+            "key": "choice-sources",
+            "ctype": "desiderio_datatable",
+            "fields": {
+                "header": "Where each template comes from",
+                "show_header_row": 1,
+                "show_caption": 1,
+                "caption_text": "Each upstream is pinned to one commit, built on 24 October 2026. Pictures for pages the originals lack were generated in this lab and are marked as AI-generated."
+            },
+            "collections": {
+                "desiderio_datatable_column_definitions": [
+                    { "fields": { "column_label": "Template", "column_align": "left" } },
+                    { "fields": { "column_label": "Business", "column_align": "left" } },
+                    { "fields": { "column_label": "Built with", "column_align": "left" } },
+                    { "fields": { "column_label": "Copyright (MIT)", "column_align": "left" } },
+                    { "fields": { "column_label": "Images", "column_align": "left" } }
+                ],
+                "desiderio_datatable_rows": [
+                    { "fields": { "row_label": "Odera" }, "collections": { "cells": [{ "fields": { "value": "Dental studio" } }, { "fields": { "value": "Plain HTML" } }, { "fields": { "value": "Copyright (c) 2026 Formgong" } }, { "fields": { "value": "The author's AI images" } }] } },
+                    { "fields": { "row_label": "Ombra" }, "collections": { "cells": [{ "fields": { "value": "Restaurant" } }, { "fields": { "value": "Astro 7.1.0" } }, { "fields": { "value": "Copyright (c) 2026 Andrei Alba" } }, { "fields": { "value": "The author's AI images, new hero and menu photo" } }] } },
+                    { "fields": { "row_label": "Quell" }, "collections": { "cells": [{ "fields": { "value": "Architecture" } }, { "fields": { "value": "Plain HTML" } }, { "fields": { "value": "Copyright (c) 2026 Formgong" } }, { "fields": { "value": "The author's AI images" } }] } },
+                    { "fields": { "row_label": "Fernlow" }, "collections": { "cells": [{ "fields": { "value": "Therapy practice" } }, { "fields": { "value": "Plain HTML" } }, { "fields": { "value": "Copyright (c) 2026 Formgong" } }, { "fields": { "value": "The author's AI images" } }] } },
+                    { "fields": { "row_label": "Atelier Kō" }, "collections": { "cells": [{ "fields": { "value": "Furniture workshop" } }, { "fields": { "value": "Astro 7.2.2, Tailwind 4.3.3" } }, { "fields": { "value": "Copyright (c) 2026 Andrei Alba" } }, { "fields": { "value": "The author's AI images" } }] } },
+                    { "fields": { "row_label": "Parley" }, "collections": { "cells": [{ "fields": { "value": "Software product" } }, { "fields": { "value": "Astro 7.3.2" } }, { "fields": { "value": "Copyright (c) 2026 Alex Prokhorov" } }, { "fields": { "value": "The author's paintings, neutral icons for real brands" } }] } },
+                    { "fields": { "row_label": "Ocra" }, "collections": { "cells": [{ "fields": { "value": "Ceramics studio" } }, { "fields": { "value": "Plain HTML" } }, { "fields": { "value": "Copyright (c) 2026 Formgong" } }, { "fields": { "value": "The author's AI images" } }] } },
+                    { "fields": { "row_label": "Halftone" }, "collections": { "cells": [{ "fields": { "value": "News magazine" } }, { "fields": { "value": "Astro 7.3.3, Tailwind 4.3.3" } }, { "fields": { "value": "Copyright (c) 2026 ondelva" } }, { "fields": { "value": "19 Wikimedia photos, credited" } }] } },
+                    { "fields": { "row_label": "Quiet Pages" }, "collections": { "cells": [{ "fields": { "value": "Online journal" } }, { "fields": { "value": "Astro 7.4.1, Tailwind 4.3.3" } }, { "fields": { "value": "Copyright (c) 2026 Andrei Alba" } }, { "fields": { "value": "Unsplash photos, credited; new hero and portraits" } }] } },
+                    { "fields": { "row_label": "Yoga Fitness" }, "collections": { "cells": [{ "fields": { "value": "Yoga studio" } }, { "fields": { "value": "Astro 7.3.5" } }, { "fields": { "value": "Copyright (c) 2026 Scintillaweb" } }, { "fields": { "value": "CC0 photos from pxhere, new portraits" } }] } }
+                ]
+            }
+        },
+        {
+            "key": "choice-steps",
+            "ctype": "desiderio_companymilestones",
+            "fields": {
+                "header": "How we chose them",
+                "subheadline": "The search ran on 23 October 2026, in four steps. Beauty came first, then the licence."
+            },
+            "collections": {
+                "desiderio_companymilestones_milestones": [
+                    { "fields": { "year": "3 tracks", "title": "Search widely", "description": "<p>In parallel: Astro themes, including all 557 free ones on astro.build; other free template collections; lists curated by designers.</p>" } },
+                    { "fields": { "year": "45 of 94", "title": "Score for beauty", "description": "<p>Of about 94 candidates, the 45 most promising were photographed on desktop and mobile and scored.</p>" } },
+                    { "fields": { "year": "7/10", "title": "Check the licence", "description": "<p>Each template scoring 7 or more had its licence read from the actual files, images and fonts included.</p>" } },
+                    { "fields": { "year": "3 judges", "title": "Rank the finalists", "description": "<p>A visual designer, an art director and a TYPO3 product owner ranked them. Look-alikes were dropped.</p>" } }
+                ]
+            }
+        },
+        {
+            "key": "choice-why",
+            "ctype": "desiderio_contentcolumns",
+            "fields": {
+                "header": "Why these sources",
+                "columns": "3"
+            },
+            "collections": {
+                "desiderio_contentcolumns_items": [
+                    { "fields": { "content": "<p><strong>Why Astro and plain HTML.</strong> In our search, the free designs that scored highest came from small studios publishing Astro themes or plain HTML. Both build to static HTML and CSS, which the importer turns into Fluid components cleanly. React-heavy Next.js templates and Framer or Webflow exports need more rework, and builder terms often forbid redistribution.</p>" } },
+                    { "fields": { "content": "<p><strong>What we left out.</strong> Paid themes from commercial shops, such as Lexington Themes, are licensed for use, not for redistribution. So they cannot ship in an extension. Others fell out because their licence forbids derivatives, their photos may not be passed on, or their copy or design had an unclear origin.</p>" } },
+                    { "fields": { "content": "<p><strong>Four from one studio.</strong> Odera, Quell, Fernlow and Ocra come from Formgong, a young studio. Its READMEs say each template is made with its own generator from one source design, and the photos with ChatGPT image generation. The MIT licence is clear, and every upstream is pinned to one commit with its licence archived.</p>" } }
+                ]
+            }
+        },
+        {
+            "key": "choice-licences",
+            "ctype": "desiderio_datatable",
+            "fields": {
+                "header": "Which licences apply",
+                "show_header_row": 1,
+                "show_caption": 1,
+                "caption_text": "Every licence text and every name is in THIRD_PARTY_NOTICES.md, which ships with the extension."
+            },
+            "collections": {
+                "desiderio_datatable_column_definitions": [
+                    { "fields": { "column_label": "What", "column_align": "left" } },
+                    { "fields": { "column_label": "Licence", "column_align": "left" } },
+                    { "fields": { "column_label": "What it means here", "column_align": "left" } }
+                ],
+                "desiderio_datatable_rows": [
+                    { "fields": { "row_label": "The templates" }, "collections": { "cells": [{ "fields": { "value": "MIT" } }, { "fields": { "value": "Design, markup and CSS: use, copy, change and share, also commercially; keep the notice." } }] } },
+                    { "fields": { "row_label": "This extension" }, "collections": { "cells": [{ "fields": { "value": "GPL-2.0-or-later" } }, { "fields": { "value": "Like TYPO3. MIT code may be combined into it; its notices travel in THIRD_PARTY_NOTICES.md." } }] } },
+                    { "fields": { "row_label": "The authors' images" }, "collections": { "cells": [{ "fields": { "value": "MIT" } }, { "fields": { "value": "Pictures by Formgong, Andrei Alba and Alex Prokhorov, and Halftone's drawn portraits." } }] } },
+                    { "fields": { "row_label": "Halftone's photos" }, "collections": { "cells": [{ "fields": { "value": "CC BY 2.0, 3.0 or 4.0, CC0, public domain" } }, { "fields": { "value": "19 Wikimedia Commons photos, credited where they appear." } }] } },
+                    { "fields": { "row_label": "Quiet Pages' photos" }, "collections": { "cells": [{ "fields": { "value": "Unsplash licence" } }, { "fields": { "value": "A credit for each photo." } }] } },
+                    { "fields": { "row_label": "Yoga Fitness' photos" }, "collections": { "cells": [{ "fields": { "value": "CC0 1.0" } }, { "fields": { "value": "From pxhere." } }] } },
+                    { "fields": { "row_label": "Generated images" }, "collections": { "cells": [{ "fields": { "value": "Made in this lab" } }, { "fields": { "value": "OpenAI's GPT Image, for new pages and replaced pictures; marked as AI-generated." } }] } },
+                    { "fields": { "row_label": "Fonts" }, "collections": { "cells": [{ "fields": { "value": "SIL Open Font License 1.1" } }, { "fields": { "value": "Self-hosted with their licence texts." } }] } },
+                    { "fields": { "row_label": "Icons" }, "collections": { "cells": [{ "fields": { "value": "ISC and MIT" } }, { "fields": { "value": "Lucide (ISC) and Bootstrap Icons (MIT), inlined in Quiet Pages." } }] } }
+                ]
+            }
+        },
+        {
+            "key": "when",
+            "ctype": "desiderio_usecasegrid",
+            "fields": {
+                "eyebrow": "Use cases",
+                "header": "When a template is the right start",
+                "subheadline": "The templates are demo sites for made-up businesses. They are a start, not a finished client site."
+            },
+            "collections": {
+                "desiderio_usecasegrid_items": [
+                    {
+                        "fields": {
+                            "title": "Show a client a working site",
+                            "description": "<p>Open the template for their sector in the meeting. The client clicks through real pages, forms and menus instead of a mock-up.</p>",
+                            "link": ""
+                        }
+                    },
+                    {
+                        "fields": {
+                            "title": "Start a small business site",
+                            "description": "<p>A practice, restaurant, studio or shop gets its page tree, forms and layout on day one. You replace the copy and the photos.</p>",
+                            "link": ""
+                        }
+                    },
+                    {
+                        "fields": {
+                            "title": "Learn TYPO3 v14 from working code",
+                            "description": "<p>Site sets, PAGEVIEW, Fluid 5.3 components and Content Blocks work together in ten real themes.</p>",
+                            "link": ""
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "key": "features",
+            "ctype": "desiderio_featurecards",
+            "fields": {
+                "eyebrow": "In every template",
+                "header": "What each template includes",
+                "subheadline": "All ten share the same parts, so you learn one structure."
+            },
+            "collections": {
+                "desiderio_featurecards_items": [
+                    { "fields": { "title": "A full page tree", "description": "<p>19 to 31 pages per site, from home to image credits and a 404 page. Inner pages add facts home does not show.</p>" } },
+                    { "fields": { "title": "Forms that send nothing", "description": "<p>EXT:form definitions with a honeypot and a confirmation. They send, store and upload nothing, and say so on the page.</p>" } },
+                    { "fields": { "title": "JavaScript under 6 KB", "description": "<p>Every page reads in full without JavaScript. Small modules add menus, sliders and tabs, at most 6 KB gzip per site.</p>" } },
+                    { "fields": { "title": "Accessibility fixes", "description": "<p>Colour tokens raised to WCAG AA contrast, visible focus rings and pause controls for moving content.</p>" } },
+                    { "fields": { "title": "Credits for every image", "description": "<p>Each site lists where its pictures come from on its own credits page. Generated pictures are marked as such.</p>" } },
+                    { "fields": { "title": "Fictional data only", "description": "<p>Every business, person, address, phone number and email is made up. Search engines are asked not to index the pages.</p>" } }
+                ]
+            }
+        },
+        {
+            "key": "why",
+            "ctype": "desiderio_featurechecklist",
+            "fields": {
+                "eyebrow": "Why it works",
+                "header": "Ten designs, one content model"
+            },
+            "collections": {
+                "desiderio_featurechecklist_items": [
+                    { "fields": { "title": "One extension, ten sites", "description_text": "All ten templates ship as site sets in one extension. Add a set to a site, and the site looks like the original." } },
+                    { "fields": { "title": "Two new columns in total", "description_text": "18 shared content elements are re-skinned per site, so ten templates added only two tt_content columns." } },
+                    { "fields": { "title": "Each site keeps its own words", "description_text": "Editors see the template's names for elements, variants and tones, and no element of the other sites." } },
+                    { "fields": { "title": "Rebuilt, not wrapped", "description_text": "No Astro, React or Lottie runtime. Upstream class names and markup stay, so the original CSS still fits." } },
+                    { "fields": { "title": "Repeatable from source", "description_text": "An importer turns a pinned upstream into data, and a seeder turns that data into a site. A second run changes nothing." } }
+                ]
+            }
+        },
+        {
+            "key": "editing",
+            "ctype": "desiderio_featurealternating",
+            "fields": {
+                "header": "Edit the templates on the page",
+                "subheadline": "Every template works with the Visual Editor. Editors change text, rich text, variants and tones where they see them."
+            },
+            "collections": {
+                "desiderio_featurealternating_items": [
+                    {
+                        "fields": {
+                            "title": "Type into the page",
+                            "description": "<p>Headlines, buttons and labels are text fields you edit in place. Accents keep working: type *word* for emphasis and | for a line break.</p>",
+                            "link": ""
+                        },
+                        "files": { "image": [{ "src": "templates-ve-inline-*.webp", "alt": "Visual Editor on the Atelier Kō home page: the hero headline is selected for typing, with the element's toolbar above it.", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": {
+                            "title": "Format rich text in place",
+                            "description": "<p>Body text opens CKEditor's toolbar right on the page. The essay keeps its own fonts while you write.</p>",
+                            "link": ""
+                        },
+                        "files": { "image": [{ "src": "templates-ve-richtext-*.webp", "alt": "Visual Editor on a Quiet Pages essay: a paragraph in edit mode with the CKEditor toolbar for bold, italic, links and lists.", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "fields": {
+                            "title": "Switch variant and tone",
+                            "description": "<p>The field settings use each template's own names. On Odera the tones are Ivory, Sand, Charcoal and Ultramarine.</p>",
+                            "link": ""
+                        },
+                        "files": { "image": [{ "src": "templates-ve-fields-*.webp", "alt": "Visual Editor on Odera: field settings of a card section with the variant Visit steps: framed cards and the tone Charcoal.", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    },
+                    {
+                        "slot": true,
+                        "fields": {
+                            "title": "Add elements from the library",
+                            "description": "<p>The plus button opens the template's element library, with a preview of each element. Dragged onto the page, an element arrives with demo content.</p>",
+                            "link": ""
+                        },
+                        "files": { "image": [{ "src": "templates-ve-library-*.webp", "alt": "Visual Editor on a template page with the element library open: the template's elements as preview cards.", "description": "Live screenshot from the TYPO3 v14 lab." }] }
+                    }
+                ]
+            }
+        },
+        {
+            "key": "technical",
+            "ctype": "desiderio_headersection",
+            "fields": {
+                "eyebrow": "For developers",
+                "header": "How the templates are built",
+                "subheadline": "The details behind the ten sites, from the extension layout to the numbers we measured.",
+                "variant": "center"
+            }
+        },
+        {
+            "key": "tech-architecture",
+            "ctype": "desiderio_benefitcards",
+            "fields": {
+                "eyebrow": "Architecture",
+                "header": "One extension, one set per template",
+                "subheadline": "The templates are site sets on a shared base set. Nothing they add shows up on other sites.",
+                "columns": "3"
+            },
+            "collections": {
+                "desiderio_benefitcards_items": [
+                    { "fields": { "icon": "folder", "title": "One extension", "description": "<p>webcon_templates holds all ten templates. It does not depend on Desiderio or Astryx and loads none of their CSS.</p>", "link": "" } },
+                    { "fields": { "icon": "layers", "title": "A set per template", "description": "<p>Each template is a site set on a hidden base set. The base brings PAGEVIEW, menus and core content rendering.</p>", "link": "" } },
+                    { "fields": { "icon": "component", "title": "18 archetypes, ten skins", "description": "<p>Hero, cards, FAQ, pricing and 14 more content elements are shared. Each template brings its own Fluid skin for them.</p>", "link": "" } },
+                    { "fields": { "icon": "tag", "title": "Variants and tones", "description": "<p>Variants use core's layout field, tones use frame_class. Each template names both in its own words.</p>", "link": "" } },
+                    { "fields": { "icon": "database", "title": "Two shared columns", "description": "<p>Child items live in two tables behind the columns webcon_items and webcon_facts. That is the whole schema change.</p>", "link": "" } },
+                    { "fields": { "icon": "shield-check", "title": "Leak guards", "description": "<p>Page TSconfig hides the template elements and forms on every other site. A template site offers only its own.</p>", "link": "" } }
+                ]
+            }
+        },
+        {
+            "key": "tech-components",
+            "ctype": "desiderio_contentgrid",
+            "fields": {
+                "header": "Fluid 5.3 component collections",
+                "columns": "3"
+            },
+            "collections": {
+                "desiderio_contentgrid_items": [
+                    { "fields": { "title": "One collection per template", "content": "<p>Each template registers a component collection with its own prefix, such as <code>odera:</code> or <code>quell:</code>, from atoms to layouts.</p>", "link": "" } },
+                    { "fields": { "title": "Typed arguments", "content": "<p>Every component declares its arguments with <code>f:argument</code>. Fluid 5 rejects an argument a component does not declare.</p>", "link": "" } },
+                    { "fields": { "title": "Upstream markup kept", "content": "<p>Class names and nesting stay as upstream wrote them. Astro's scope hashes become stable <code>data-tpl-*</code> names.</p>", "link": "" } }
+                ]
+            }
+        },
+        {
+            "key": "tech-components-code",
+            "ctype": "desiderio_codeblock",
+            "fields": {
+                "header": "A skin calls its template's components",
+                "language": "html",
+                "filename": "Themes/Odera/ContentElements/faq/frontend.fluid.html (shortened)",
+                "code": "<html xmlns:f=\"http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers\"\n      xmlns:odera=\"http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Odera/ComponentCollection\"\n      data-namespace-typo3-fluid=\"true\">\n<odera:layout.section class=\"faq\" tone=\"{data.frame_class}\" id=\"c{data.uid}\" anchor=\"faq\">\n    <div class=\"faq-side\">\n        <odera:molecule.headline record=\"{data}\" id=\"c{data.uid}-h\" level=\"{data.header_layout}\" mode=\"lines\" class=\"h2 lines\" />\n    </div>\n    <div class=\"faq-list\">\n        <f:for each=\"{data.webcon_items}\" as=\"question\">\n            <details>\n                <summary>{question -> f:render.text(field: 'title')}</summary>\n                {question -> f:render.text(field: 'content')}\n            </details>\n        </f:for>\n    </div>\n</odera:layout.section>\n</html>"
+            }
+        },
+        {
+            "key": "tech-labels",
+            "ctype": "desiderio_contentgrid",
+            "fields": {
+                "header": "Labels in XLIFF 2.0 with ICU",
+                "columns": "3"
+            },
+            "collections": {
+                "desiderio_contentgrid_items": [
+                    { "fields": { "title": "XLIFF 2.0", "content": "<p>Every label file uses XLIFF 2.0 with one segment per unit. German files sit next to the English ones.</p>", "link": "" } },
+                    { "fields": { "title": "ICU MessageFormat", "content": "<p>Plurals and placeholders use ICU, such as {count, plural, one {# course} other {# courses}}. TYPO3 v14 formats them when f:translate gets named arguments.</p>", "link": "" } },
+                    { "fields": { "title": "There is no ICU 2.1", "content": "<p>XLIFF 2.1 exists but adds nothing TYPO3 reads, and Unicode MessageFormat 2 is not supported. The templates use ICU MessageFormat 1.</p>", "link": "" } },
+                    { "fields": { "title": "One domain per template", "content": "<p>Interface labels of a template live in its own domain, for example webcon_templates.themes.odera.</p>", "link": "" } },
+                    { "fields": { "title": "Stable ids", "content": "<p>Each unit has a stable id of the form component.role, for example faq.topics in Odera.</p>", "link": "" } },
+                    { "fields": { "title": "Content stays in the database", "content": "<p>Headlines and body text are seeded records that editors change. XLIFF holds only the interface text.</p>", "link": "" } }
+                ]
+            }
+        },
+        {
+            "key": "tech-importer",
+            "ctype": "desiderio_featuretimeline",
+            "fields": {
+                "header": "The mini importer and its filters",
+                "subheadline": "A harvest on the host, then a chain of filters in DDEV. Each filter can run again, and a file edited by hand is never overwritten."
+            },
+            "collections": {
+                "desiderio_featuretimeline_items": [
+                    { "fields": { "step": "1", "title": "Harvest", "description": "<p><code>harvest.mjs</code> builds the pinned upstream in a throwaway container and copies its pages, CSS, fonts and images into a snapshot.</p>" } },
+                    { "fields": { "step": "2", "title": "Strip and scope", "description": "<p>Framework runtime, analytics and third-party form endpoints are removed. Astro's scope hashes become <code>data-tpl-*</code> names.</p>" } },
+                    { "fields": { "step": "3", "title": "Assets and links", "description": "<p>Images become WebP files of at most 350 KB, each checked against a licence row. Internal links become page placeholders.</p>" } },
+                    { "fields": { "step": "4", "title": "Text and labels", "description": "<p>Section text becomes the site JSON. Interface strings become XLIFF units with ICU placeholders.</p>" } },
+                    { "fields": { "step": "5", "title": "CSS and Fluid", "description": "<p>Upstream CSS becomes the theme stylesheet. On request, first Fluid drafts are written once and never overwritten.</p>" } }
+                ]
+            }
+        },
+        {
+            "key": "tech-seeder",
+            "ctype": "desiderio_featurenumbered",
+            "fields": {
+                "header": "A DataHandler seeder with an identity map",
+                "subheadline": "It turns a site JSON into a complete demo site. A second run changes nothing."
+            },
+            "collections": {
+                "desiderio_featurenumbered_items": [
+                    { "fields": { "title": "Reserved uids", "description": "<p>Each template owns ten page uids between 7000 and 7099. Root, 404 page and data folder take the first three.</p>" } },
+                    { "fields": { "title": "A sentinel at 7099", "description": "<p>One pass creates placeholders for all ten blocks and a sentinel at 7099, so new pages never land inside a block.</p>" } },
+                    { "fields": { "title": "An identity map", "description": "<p>sys_registry keeps one map per site, with two hashes per record: what was seeded and what was written.</p>" } },
+                    { "fields": { "title": "Editors win", "description": "<p>A record an editor changed is skipped and reported. Only <code>--force</code> writes over it.</p>" } },
+                    { "fields": { "title": "DataHandler only", "description": "<p>Pages, content and file references go through DataHandler in the live workspace. FAL's own API adds the files.</p>" } },
+                    { "fields": { "title": "Safe by default", "description": "<p>A lock keeps two runs apart, and the Production context needs <code>--allow-production</code>.</p>" } }
+                ]
+            }
+        },
+        {
+            "key": "tech-images",
+            "ctype": "desiderio_featurestats",
+            "fields": {
+                "header": "Images and licences",
+                "description": "Every shipped file has a licence row, and fonts are self-hosted with their OFL texts. Each site credits its pictures on its own page."
+            },
+            "collections": {
+                "desiderio_featurestats_items": [
+                    { "fields": { "value": "10", "label": "MIT upstreams", "description_text": "Each template is pinned to a commit, with its licence text in the notices." } },
+                    { "fields": { "value": "250", "label": "Generated images", "description_text": "Made for nine of the templates. No pictured person is real." } },
+                    { "fields": { "value": "19", "label": "Wikimedia photos", "description_text": "Halftone's photos: CC BY, CC0 or public domain, each with a visible credit." } },
+                    { "fields": { "value": "0", "label": "Real brands", "description_text": "Stock matches, real faces and brand logos were replaced or removed." } }
+                ]
+            }
+        },
+        {
+            "key": "tech-js",
+            "ctype": "desiderio_datatable",
+            "fields": {
+                "header": "JavaScript: at most 6 KB per site",
+                "show_header_row": 1,
+                "show_caption": 1,
+                "caption_text": "Loader, modules and imports, gzip, as every visitor downloads them. Motion parts load on demand on top. Limits: 1 KB per module, 6 KB per site."
+            },
+            "collections": {
+                "desiderio_datatable_column_definitions": [
+                    { "fields": { "column_label": "Template", "column_align": "left" } },
+                    { "fields": { "column_label": "Site bundle", "column_align": "right" } },
+                    { "fields": { "column_label": "What it does", "column_align": "left" } }
+                ],
+                "desiderio_datatable_rows": [
+                    { "fields": { "row_label": "Halftone" }, "collections": { "cells": [{ "fields": { "value": "1.8 KB" } }, { "fields": { "value": "Light and dark switch" } }] } },
+                    { "fields": { "row_label": "Ombra" }, "collections": { "cells": [{ "fields": { "value": "3.5 KB" } }, { "fields": { "value": "Header, reveal, occasion preselection" } }] } },
+                    { "fields": { "row_label": "Quell" }, "collections": { "cells": [{ "fields": { "value": "3.7 KB" } }, { "fields": { "value": "Menu pill, line masks on demand" } }] } },
+                    { "fields": { "row_label": "Parley" }, "collections": { "cells": [{ "fields": { "value": "3.9 KB" } }, { "fields": { "value": "Tabs, pricing toggle, phone menu" } }] } },
+                    { "fields": { "row_label": "Fernlow" }, "collections": { "cells": [{ "fields": { "value": "4.8 KB" } }, { "fields": { "value": "Photo picker, slider, card stack on demand" } }] } },
+                    { "fields": { "row_label": "Ocra" }, "collections": { "cells": [{ "fields": { "value": "5.2 KB" } }, { "fields": { "value": "Menu, reveal, quantity steppers" } }] } },
+                    { "fields": { "row_label": "Odera" }, "collections": { "cells": [{ "fields": { "value": "5.4 KB" } }, { "fields": { "value": "Menu, slider, pinned scenes on demand" } }] } },
+                    { "fields": { "row_label": "Atelier Kō" }, "collections": { "cells": [{ "fields": { "value": "5.4 KB" } }, { "fields": { "value": "Catalogue filter with a live count" } }] } },
+                    { "fields": { "row_label": "Quiet Pages" }, "collections": { "cells": [{ "fields": { "value": "5.9 KB" } }, { "fields": { "value": "Dark mode, archive filter, search dialog" } }] } },
+                    { "fields": { "row_label": "Yoga Fitness" }, "collections": { "cells": [{ "fields": { "value": "5.9 KB" } }, { "fields": { "value": "Tabs, photo hotspots, stories slider" } }] } }
+                ]
+            }
+        },
+        {
+            "key": "tech-gates",
+            "ctype": "desiderio_featurelist",
+            "fields": {
+                "eyebrow": "Quality gates",
+                "header": "Checks before a template counts as done",
+                "subheadline": "Every template passed the same gates, and every change runs them again.",
+                "shadcn_layout": "two-columns"
+            },
+            "collections": {
+                "desiderio_featurelist_items": [
+                    { "fields": { "icon": "code", "title": "Code", "description": "<p>PHPStan at level 8 without a baseline, unit tests, a consistency check for every name and a check for banned strings.</p>" } },
+                    { "fields": { "icon": "file-code", "title": "Assets", "description": "<p>JavaScript tests with the size budgets, a check that every theme stylesheet is current, and the licence notices.</p>" } },
+                    { "fields": { "icon": "search", "title": "Every page", "description": "<p>A crawl of all 237 pages: status 200, exactly one h1, noindex and no error output.</p>" } },
+                    { "fields": { "icon": "shield-check", "title": "Accessibility and leaks", "description": "<p>axe on every home page at 1440 and 390 pixels finds nothing serious. No other site offers a template element.</p>" } }
+                ]
+            }
+        },
+        {
+            "key": "tech-gates-code",
+            "ctype": "desiderio_codeblock",
+            "fields": {
+                "header": "Run the gates in the lab",
+                "language": "bash",
+                "filename": "terminal",
+                "code": "ddev exec vendor/bin/phpunit -c packages/webcon_templates/Build/phpunit/UnitTests.xml\nddev exec vendor/bin/phpstan analyse -c packages/webcon_templates/phpstan.neon --memory-limit=2G\nddev exec php packages/webcon_templates/Build/Scripts/check-consistency.php\nddev exec php packages/webcon_templates/Build/Scripts/build-notices.php --check\nddev exec php packages/webcon_templates/Build/Scripts/check-banned.php\n(cd packages/webcon_templates && npm run test:js && npm run check:css)\nddev typo3 content-blocks:lint\nddev typo3 fluid:analyze --json\nddev typo3 webcon-templates:site:seed --all   # a second run reports 0 changes"
+            }
+        },
+        {
+            "key": "tech-new",
+            "ctype": "desiderio_howtosteps",
+            "fields": {
+                "header": "How to add template 11",
+                "description": "<p>The recipe in AddingATemplate.md lists every step, with every trap found while building the ten.</p>"
+            },
+            "collections": {
+                "desiderio_howtosteps_items": [
+                    { "fields": { "title": "Pin and harvest", "content": "<p>Pick an MIT template, pin its commit in <code>upstream.json</code> and run <code>harvest.mjs</code>. The snapshot holds no JavaScript.</p>" } },
+                    { "fields": { "title": "Map sections and licences", "content": "<p><code>mapping.yaml</code> maps each section to an archetype. <code>assets.yaml</code> gives every file a licence row.</p>" } },
+                    { "fields": { "title": "Import", "content": "<p>Run <code>webcon-templates:import</code> until the dry run reports no error. It writes the site JSON, labels, images and CSS.</p>" } },
+                    { "fields": { "title": "Build the theme", "content": "<p>Add the component collection, the archetype skins, the page templates, CSS fixes and small JavaScript modules.</p>" } },
+                    { "fields": { "title": "Add set, site and uids", "content": "<p>Create the theme set and the site configuration. The ten uid blocks fill 7000 to 7099, so template 11 needs a new one.</p>" } },
+                    { "fields": { "title": "Seed and verify", "content": "<p>Seed twice; the second run must report 0 changes. Then run the gates and compare with the original at 1440 and 390 pixels.</p>" } }
+                ]
+            }
+        },
+        {
+            "key": "tech-footprint",
+            "ctype": "desiderio_datatable",
+            "fields": {
+                "header": "Footprint, measured in this lab",
+                "show_header_row": 1,
+                "show_caption": 1,
+                "caption_text": "Measured on 25 October 2026 after one full cache flush, with all ten templates and 237 pages installed."
+            },
+            "collections": {
+                "desiderio_datatable_column_definitions": [
+                    { "fields": { "column_label": "What", "column_align": "left" } },
+                    { "fields": { "column_label": "With the templates", "column_align": "right" } },
+                    { "fields": { "column_label": "For comparison", "column_align": "left" } }
+                ],
+                "desiderio_datatable_rows": [
+                    { "fields": { "row_label": "TCA schema cache" }, "collections": { "cells": [{ "fields": { "value": "288.3 MB" } }, { "fields": { "value": "267.0 MB before the extension" } }] } },
+                    { "fields": { "row_label": "Content Blocks cache" }, "collections": { "cells": [{ "fields": { "value": "12.5 MB" } }, { "fields": { "value": "12.0 MB before the extension" } }] } },
+                    { "fields": { "row_label": "tt_content columns" }, "collections": { "cells": [{ "fields": { "value": "942" } }, { "fields": { "value": "940 before the extension" } }] } },
+                    { "fields": { "row_label": "TypoScript per template site" }, "collections": { "cells": [{ "fields": { "value": "5.8 MB" } }, { "fields": { "value": "Desiderio site: 8.7 MB" } }] } },
+                    { "fields": { "row_label": "Memory, uncached home page" }, "collections": { "cells": [{ "fields": { "value": "61 MB" } }, { "fields": { "value": "Desiderio home: 71 MB" } }] } }
+                ]
+            }
+        },
+        {
+            "key": "thanks",
+            "ctype": "desiderio_benefitcards",
+            "fields": {
+                "eyebrow": "Thank you",
+                "header": "Made possible by five authors",
+                "subheadline": "Ten finished designs exist because their authors shared them under MIT. Each card links to the sources and their licences.",
+                "columns": "3"
+            },
+            "collections": {
+                "desiderio_benefitcards_items": [
+                    { "fields": { "icon": "heart", "title": "Thank you, Formgong", "description": "<p>For four complete art directions, from a dental studio to a ceramics studio, each with its own photos.</p><p><a href=\"https://github.com/formgong/odera-template\">Odera</a> (<a href=\"https://github.com/formgong/odera-template/blob/4c14c0d995250348f0c07b6b7e73e676dc2e529c/LICENSE\">MIT</a>) · <a href=\"https://github.com/formgong/quell-template\">Quell</a> (<a href=\"https://github.com/formgong/quell-template/blob/2395865aead15bd9daa5eeaa944e974afa5dc95d/LICENSE\">MIT</a>) · <a href=\"https://github.com/formgong/fernlow-template\">Fernlow</a> (<a href=\"https://github.com/formgong/fernlow-template/blob/ffd4f9fa5129134e98fa5dad6042fd8555f616a0/LICENSE\">MIT</a>) · <a href=\"https://github.com/formgong/ocra-template\">Ocra</a> (<a href=\"https://github.com/formgong/ocra-template/blob/be13b0d90d4690a56e8c81e2bc166e11a4f7f0db/LICENSE\">MIT</a>)</p>", "link": "" } },
+                    { "fields": { "icon": "heart", "title": "Thank you, Andrei Alba", "description": "<p>For three print-like sites from xocothemes: a restaurant, a furniture workshop and a journal.</p><p><a href=\"https://github.com/xocothemes/ombra\">Ombra</a> (<a href=\"https://github.com/xocothemes/ombra/blob/3d005a7eef5b9fd624e6af2861e1a32fb8997599/LICENSE\">MIT</a>) · <a href=\"https://github.com/xocothemes/atelier-ko\">Atelier Kō</a> (<a href=\"https://github.com/xocothemes/atelier-ko/blob/787c4aea68d3e28d117abfa8dfd3c174e903197d/LICENSE\">MIT</a>) · <a href=\"https://github.com/xocothemes/quietpages\">Quiet Pages</a> (<a href=\"https://github.com/xocothemes/quietpages/blob/dfaf8e31cd1755fcb9b54fab6f96173d92c710c1/LICENSE\">MIT</a>)</p>", "link": "" } },
+                    { "fields": { "icon": "heart", "title": "Thank you, Alex Prokhorov", "description": "<p>For Parley from Startfrom, a port of his own Framer design, shared under MIT with its paintings.</p><p><a href=\"https://github.com/agnilem/parley-astro\">Parley</a> (<a href=\"https://github.com/agnilem/parley-astro/blob/50a90560601c815081e31679e32a59a2b9ec33df/LICENSE\">MIT</a>)</p>", "link": "" } },
+                    { "fields": { "icon": "heart", "title": "Thank you, ondelva", "description": "<p>For the free edition of Halftone, a photo magazine that credits every photo with its source and licence.</p><p><a href=\"https://github.com/ondelva/astro-theme-halftone\">Halftone</a> (<a href=\"https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE\">MIT</a>)</p>", "link": "" } },
+                    { "fields": { "icon": "heart", "title": "Thank you, Scintillaweb", "description": "<p>For Yoga Fitness, a calm studio site whose README lists the source of every photo.</p><p><a href=\"https://github.com/Scintillaweb/Yoga-Fitness\">Yoga Fitness</a> (<a href=\"https://github.com/Scintillaweb/Yoga-Fitness/blob/e39096020ae7a04f1699dd9df114d5b964caf8ae/LICENSE\">MIT</a>)</p>", "link": "" } },
+                    { "fields": { "icon": "heart", "title": "Thank you, photographers and type designers", "description": "<p>Wikimedia Commons contributors, Unsplash and pxhere photographers and the OFL font authors completed the sites. Their names are on each site's credits page and in THIRD_PARTY_NOTICES.md.</p>", "link": "" } }
+                ]
+            }
+        },
+        {
+            "key": "faq",
+            "ctype": "desiderio_faq",
+            "fields": {
+                "header": "Questions before you use a template",
+                "subheadline": "Requirements, licences, forms and the demo data."
+            },
+            "collections": {
+                "desiderio_faq_items": [
+                    { "fields": { "question": "Do the templates need Desiderio?", "answer": "<p>No. The extension builds on TYPO3 v14, Content Blocks, the Visual Editor and EXT:form. It loads no Desiderio or Astryx CSS, components or TypoScript.</p>" } },
+                    { "fields": { "question": "Which TYPO3 and PHP versions do they need?", "answer": "<p>TYPO3 v14.3 and PHP 8.4 or newer, with Content Blocks 2.4 and Visual Editor 1.8. This lab runs them on PHP 8.5.</p>" } },
+                    { "fields": { "question": "Can I use a template for client work?", "answer": "<p>The upstream templates are MIT-licensed, and the extension is GPL-2.0-or-later. Images keep their own licences, listed on each site's credits page. Replace the demo copy before you launch.</p>" } },
+                    { "fields": { "question": "Do the forms send anything?", "answer": "<p>No. Each form has a honeypot and one confirmation step. It sends, stores and uploads nothing and says so. Add your own finishers for a real site.</p>" } },
+                    { "fields": { "question": "Why are the demo sites not indexed?", "answer": "<p>They reproduce demo copy from the upstream templates. Every page prints noindex, follow, so search engines skip the pages but follow their links.</p>" } },
+                    { "fields": { "question": "Does a template change my other sites?", "answer": "<p>No. A global page TSconfig hides the template elements and forms on every site without a template set. A template site offers only its own elements.</p>" } },
+                    { "fields": { "question": "How many database columns does it add?", "answer": "<p>Two on tt_content, webcon_items and webcon_facts, plus two tables for child items. The 18 shared content elements reuse existing columns.</p>" } },
+                    { "fields": { "question": "Where do I get the extension?", "answer": "<p>It runs in this lab and is not on Packagist or public on GitHub yet. Book a call if you want to use it.</p>" } }
+                ]
+            }
+        },
+        {
+            "key": "next",
+            "ctype": "desiderio_categorycards",
+            "fields": {
+                "eyebrow": "Next steps",
+                "header": "Where to go from here",
+                "subheadline": "Open a demo site, or compare the templates with the two design systems in this lab.",
+                "columns": "3"
+            },
+            "collections": {
+                "desiderio_categorycards_items": [
+                    { "fields": { "title": "Open Odera", "count": "Template", "description": "<p>The pilot template. Its header takes you through 21 pages, from treatments to booking.</p>", "link": "{{template:odera}}" } },
+                    { "fields": { "title": "Desiderio", "count": "Design system", "description": "<p>244 content elements and 15 theme presets, for sites that need more than one look.</p>", "link": "{{page:/features/desiderio}}" } },
+                    { "fields": { "title": "Astryx for TYPO3", "count": "Design system", "description": "<p>Meta's design system as 250 content elements and 25 themes, rendered by Fluid.</p>", "link": "{{page:/features/astryx}}" } }
+                ]
+            }
+        },
+        {
+            "key": "cta",
+            "ctype": "desiderio_ctabanner",
+            "fields": {
+                "header": "Use a template for your next client site",
+                "description": "<p>The extension is not public yet. In a call we show you the templates and how a site is set up from one.</p>",
+                "cta_text": "Book a call",
+                "cta_link": "{{page:/desiderio-powermail/callback}}",
+                "bg_style": "primary"
+            }
+        }
+    ]
+}

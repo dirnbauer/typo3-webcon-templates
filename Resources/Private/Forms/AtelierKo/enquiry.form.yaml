@@ -4,10 +4,15 @@
 #   - prototype "standard"; the markup comes from the theme set's form.templates.* settings
 #     (Resources/Private/Themes/AtelierKo/Form/), the classes below are upstream's form classes
 #     (.field-label, .field: underlined fields without boxes)
-#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - core honeypot on, the finishers below (store, mail, confirm), no uploads
 #   - the topic keys are the pieces' names and four enquiry kinds (trade, visit, repair, custom), so a product page's
 #     "#topic=Arvid%20Chair" and the footer's "#topic=Trade" preselect them (shared JS module
 #     "topic"; a fragment, so no cHash)
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7924),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7924, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: atelierkoEnquiry
 label: 'Atelier Kō: enquiry'
 type: Form
@@ -19,9 +24,26 @@ renderingOptions:
     formElementToUse: Honeypot
 finishers:
   -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7924
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Atelier Kō: enquiry from {name}'
+      recipients:
+        forms@example.com: 'Atelier Kō (demo workshop)'
+      senderAddress: no-reply@example.com
+      senderName: 'Atelier Kō website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Enquiry'
+  -
     identifier: Confirmation
     options:
-      message: 'Your enquiry is with us, {name}. This is a demo site, so nothing was sent or stored; a real workshop would answer within two working days, with photographs of the boards it would use.'
+      message: 'Your enquiry is with us, {name}. This is a demo site: it is stored for 3 months, but no workshop will answer. A real one would within two working days, with photographs of the boards it would use.'
       templateRootPaths:
         20: 'EXT:webcon_templates/Resources/Private/Themes/AtelierKo/Form/Templates/Finishers/Confirmation/'
 renderables:
@@ -130,9 +152,9 @@ renderables:
               minimum: 1
               maximum: 2000
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
           containerClassAttribute: 'ak-note'
-          text: 'A demo: nothing is sent or stored.'
+          text: 'Kept for 3 months, then deleted. <a href="t3://page?uid=101">Privacy</a>'

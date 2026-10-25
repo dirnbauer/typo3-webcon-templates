@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:atelierko="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/AtelierKo/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Core text, variant "Note" (layout 90, base set tt_content.text.templateName): one or two quiet
+    lines, here the thank-you to the template's author above the footer of the home page. AtelierKo:
+    a ruled line in the catalogue's shell, body copy in the muted grey, the second line in the mono caps of the notes.
+    The header is never printed (no heading: the page keeps its one h1), the text stays editable
+    in the Visual Editor; the second paragraph is the small print line (copyright, links).
+</f:comment>
+<f:if condition="{record.bodytext}"><atelierko:layout.section class="ak-thanks shell mt-20 md:mt-28" tone="{record.frame_class}" id="c{record.uid}"><div class="rule"></div><div class="ak-thanks__copy type-body mt-6 max-w-[80ch] text-muted">{record -> f:render.text(field: 'bodytext')}</div></atelierko:layout.section></f:if>
+</html>

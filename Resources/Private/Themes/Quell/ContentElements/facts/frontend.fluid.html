@@ -7,7 +7,8 @@
     (structure, place, client). A fact with a link links its label (the index: each building's
     project page). Without a value the first column stays empty, so a specification table (label,
     then detail columns) keeps the index's columns; when no fact has a value the table drops the
-    first column (index--spec).
+    first column (index--spec). In the Visual Editor the detail is one raw, editable cell across the
+    detail columns ("structure|place").
 </f:comment>
 <f:variable name="spec" value="1" />
 <f:for each="{data.webcon_facts}" as="fact"><f:if condition="{fact.value}"><f:variable name="spec" value="0" /></f:if></f:for>
@@ -23,7 +24,7 @@
                 <li class="ix-row" data-tpl-reveal>
                     <span class="ix-y"><f:if condition="{fact.value}">{fact -> f:render.text(field: 'value')}</f:if></span>
                     <span class="ix-n"><f:if condition="{fact.link.url}"><f:then><f:link.typolink parameter="{fact.link}">{fact -> f:render.text(field: 'label')}</f:link.typolink></f:then><f:else>{fact -> f:render.text(field: 'label')}</f:else></f:if></span>
-                    <f:if condition="{fact.detail}"><f:for each="{fact.detail -> f:split(separator: '|')}" as="part"><span class="ix-d">{part -> f:format.trim()}</span> </f:for></f:if>
+                    <f:if condition="{fact.detail}"><f:editMode><f:then><span class="ix-d">{fact -> f:render.text(field: 'detail')}</span></f:then><f:else><f:for each="{fact.detail -> f:split(separator: '|')}" as="part"><span class="ix-d">{part -> f:format.trim()}</span> </f:for></f:else></f:editMode></f:if>
                 </li>
             </f:for>
         </ol>

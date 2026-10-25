@@ -39,7 +39,7 @@
 <f:variable name="hasHeading" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
 <f:variable name="cardLevel" value="{f:if(condition: '{hasHeading} == 1', then: 3, else: 2)}" />
 <section class="shell" id="c{data.uid}"{f:if(condition: '{hasHeading} == 1', then: ' aria-labelledby="c{data.uid}-h"', else: ' aria-label="{headerText -> f:format.htmlspecialchars()}"') -> f:format.raw()}>
-    <f:if condition="{hasHeading} == 1"><quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" lead="{data.lead}" href="{ctaHref}" label="{data.cta_label}" class="mb-12 flex flex-wrap items-end justify-between gap-6"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment></quietpages:molecule.headRow></f:if>
+    <f:if condition="{hasHeading} == 1"><quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" lead="{data.lead}" href="{ctaHref}" label="{data.cta_label}" class="mb-12 flex flex-wrap items-end justify-between gap-6"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment><f:fragment name="lead"><f:if condition="{data.lead}"><f:editMode>{data -> f:render.text(field: 'lead')}</f:editMode></f:if></f:fragment><f:fragment name="label"><f:if condition="{data.cta_label}"><f:editMode>{data -> f:render.text(field: 'cta_label')}</f:editMode></f:if></f:fragment></quietpages:molecule.headRow></f:if>
     <f:variable name="cards"><f:render section="Cards" arguments="{data: data, directory: directory, articles: articles, sections: sections, contributors: contributors, here: here, skip: 0, limit: 999, wideFirst: 0, level: cardLevel, size: 'card'}" /></f:variable>
     <f:comment>The columns follow the number of essays: one essay across the row, two side by side, three or more in thirds (no lone card beside empty space).</f:comment>
     <f:variable name="count" value="{cards -> f:split(separator: 'data-tpl-filter-item') -> f:count()}" />
@@ -78,7 +78,7 @@
 <f:comment>---------------------------------------------------------------- 183 latest</f:comment>
 <f:section name="Latest">
 <section class="shell mt-28 sm:mt-36" id="c{data.uid}" aria-labelledby="c{data.uid}-h" data-tpl-filter>
-    <quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" href="{ctaHref}" label="{data.cta_label}"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment></quietpages:molecule.headRow>
+    <quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" href="{ctaHref}" label="{data.cta_label}"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment><f:fragment name="lead"><f:if condition="{data.lead}"><f:editMode>{data -> f:render.text(field: 'lead')}</f:editMode></f:if></f:fragment><f:fragment name="label"><f:if condition="{data.cta_label}"><f:editMode>{data -> f:render.text(field: 'cta_label')}</f:editMode></f:if></f:fragment></quietpages:molecule.headRow>
     <div class="segmented mt-8" role="group" aria-label="{f:translate(key: 'latest.filter', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-filter-controls hidden>
         <button type="button" aria-pressed="true" data-tpl-filter-chip="">{f:translate(key: 'latest.all', domain: 'webcon_templates.themes.quiet_pages')}</button>
         <f:for each="{sections}" as="section"><button type="button" aria-pressed="false" data-tpl-filter-chip="{section.data.title -> f:format.case(mode: 'lower') -> f:replace(search: ' ', replace: '-')}">{section.title}</button></f:for>
@@ -136,7 +136,7 @@
 <f:comment>---------------------------------------------------------------- 14 tiles</f:comment>
 <f:section name="Tiles">
 <section class="mt-28 sm:mt-36" id="c{data.uid}" aria-labelledby="c{data.uid}-h" data-tpl-sections>
-    <quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" lead="{data.lead}" href="{ctaHref}" label="{data.cta_label}" class="shell flex flex-wrap items-end justify-between gap-6"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment></quietpages:molecule.headRow>
+    <quietpages:molecule.headRow id="c{data.uid}-h" level="{data.header_layout}" lead="{data.lead}" href="{ctaHref}" label="{data.cta_label}" class="shell flex flex-wrap items-end justify-between gap-6"><f:fragment name="heading"><f:render section="Heading" arguments="{data: data}" /></f:fragment><f:fragment name="lead"><f:if condition="{data.lead}"><f:editMode>{data -> f:render.text(field: 'lead')}</f:editMode></f:if></f:fragment><f:fragment name="label"><f:if condition="{data.cta_label}"><f:editMode>{data -> f:render.text(field: 'cta_label')}</f:editMode></f:if></f:fragment></quietpages:molecule.headRow>
     <ul class="section-tiles mt-10" tabindex="0" aria-label="{f:translate(key: 'tiles.region', domain: 'webcon_templates.themes.quiet_pages')}" data-tpl-sections>
         <f:for each="{directory}" as="entry"><li data-tpl-sections>
             <a href="{entry.link}" class="group block" data-tpl-sections>

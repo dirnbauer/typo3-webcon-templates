@@ -561,8 +561,12 @@ sections:
 pages:
   - key: home
     route: /
-    title: 'Yoga classes, breathwork & mindful movement'
+    title: 'Template: Yoga Fitness (yoga studio)'
     navTitle: Home
+    # The page tree names the template; menus and breadcrumbs keep the nav title, the browser
+    # title (websiteTitle: seo_title) keeps upstream's home title.
+    fields:
+      seo_title: 'Yoga classes, breathwork & mindful movement'
     slug: /
     backendLayout: WebconYogaFitnessHome
     backendLayoutNextLevel: WebconYogaFitnessPage
@@ -657,6 +661,15 @@ pages:
       - journal
       - newsletter
       - get-started
+      # The thank-you to the template's author, the last element above the footer: core text,
+      # variant "Note" (layout 90, CoreContent/Templates/Note), no visible heading.
+      - key: thanks
+        ctype: text
+        layout: 90
+        header_layout: 100
+        fields:
+          header: Thank you
+          bodytext: '<p>Thank you, Scintillaweb. This site is Yoga Fitness by Scintillaweb, shared under the <a href="https://github.com/Scintillaweb/Yoga-Fitness/blob/e39096020ae7a04f1699dd9df114d5b964caf8ae/LICENSE">MIT licence</a> and rebuilt for TYPO3 v14 in the lab. <a href="https://github.com/Scintillaweb/Yoga-Fitness">Original on GitHub</a></p><p>© 2026 Scintillaweb · MIT · <a href="{{page:credits}}">Image credits and licences</a></p>'
     children:
       - key: classes
         title: Classes
@@ -2254,21 +2267,21 @@ pages:
         fields: {header: 'Yoga Fitness newsletter form'}
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/YogaFitness/newsletter.form.yaml'
+            settings.persistenceIdentifier: '{{form:newsletter}}'
       - key: contact-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Yoga Fitness message form'}
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/YogaFitness/contact.form.yaml'
+            settings.persistenceIdentifier: '{{form:contact}}'
       - key: trial-form
         ctype: form_formframework
         header_layout: 100
         fields: {header: 'Yoga Fitness free class booking form'}
         flexform:
           sDEF:
-            settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/YogaFitness/trial.form.yaml'
+            settings.persistenceIdentifier: '{{form:trial}}'
       # Journal topics (the article's category; its tags are the page keywords).
       - {key: topics, table: sys_category, fields: {title: 'Journal topics', description: 'The topic of a journal article: shown on its card, in its head and as the topic list of the journal.'}}
       - {key: topic-habits, table: sys_category, fields: {title: Habits, parent: '{{record:data/topics}}'}}
@@ -2277,3 +2290,322 @@ pages:
       - {key: topic-recovery, table: sys_category, fields: {title: Recovery, parent: '{{record:data/topics}}'}}
       - {key: topic-lifestyle, table: sys_category, fields: {title: Lifestyle, parent: '{{record:data/topics}}'}}
       - {key: topic-mobility, table: sys_category, fields: {title: Mobility, parent: '{{record:data/topics}}'}}
+
+# Element library (Architecture.md §7, AddingATemplate.md step 11a): one demo record per archetype the
+# theme set keeps, in panel order, each a specific example no page shows. The thread is the owner's
+# own example, Yoga for Moms (a postnatal course with the babies on the mat, Tuesdays at 10:00), plus
+# a sunrise flow on the pier, a beginner's first month, a new coach and class passes. Three
+# generated photos (library-mums, library-pier, library-coach); the rest are the template's fixtures.
+library:
+  # Opening: the page band (variant 14), the h1 of a new class page.
+  - key: hero
+    ctype: webcon_templates_hero
+    layout: 14
+    header_layout: 1
+    frame_class: default
+    fields:
+      header: 'Yoga for|*Moms*'
+      lead: 'A postnatal flow for the first year after birth, with your baby on a blanket at the top of your mat. Feeds, naps and diaper changes halfway through are part of the plan, not an interruption.'
+      cta_label: Book a Free Class
+      cta_link: '{{page:first-visit}}#book'
+      secondary_label: See the Timetable
+      secondary_link: '{{page:schedule-link}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-library-mums-a0b3dd7e.webp', alt: 'Four mothers on mats in a sunlit studio by the sea, their babies lying on knitted blankets at the top of each mat'}
+    collections:
+      webcon_facts:
+        - {fields: {label: Tuesdays, value: '10:00 am'}}
+        - {fields: {label: Course, value: Six weeks}}
+        - {fields: {label: Babies, value: 6 weeks to crawling}}
+  # Practice pillars: six habits for a beginner's first month around a square photo.
+  - key: statement
+    ctype: webcon_templates_statement
+    layout: 15
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Your First|*Month*'
+      lead: 'Most people decide in their first four weeks whether yoga is for them. These are the six habits we suggest at the front desk, and the ones members who stayed say helped most.'
+      cta_label: Book a Free Class
+      cta_link: '{{page:first-visit}}#book'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-studio-cubbies-a288c19f.webp', alt: 'Wooden cubbies with folded towels and rolled mats by the entrance, shoes on the rack below'}
+    collections:
+      webcon_items:
+        - {fields: {title: Come Twice a Week, text: 'Two classes a week is enough to feel a difference by week three, and few enough to keep up.'}}
+        - {fields: {title: Keep the Same Slots, text: 'Book the same two times every week. A habit with a fixed hour survives a busy month.'}}
+        - {fields: {title: Rest Is a Pose, text: 'Child’s pose is always allowed. Coming back to the breath counts as practice, not as giving up.'}}
+        - {fields: {title: Tell Your Coach, text: 'One sentence before class about a stiff knee or a short night changes the whole hour.'}}
+        - {fields: {title: Try Three Styles, text: 'Hatha, Yin and one flow class in the first month. Most people are surprised which one they keep.'}}
+        - {fields: {title: Book Before You Leave, text: 'Reserve your next class on the way out, while the calm still feels obvious.'}}
+  # Photo beside text: babies welcome, beside the portrait photo of the quiet room (right).
+  - key: split
+    ctype: webcon_templates_split
+    layout: 14
+    header_layout: 2
+    frame_class: tone-muted
+    imageorient: 25
+    fields:
+      eyebrow: Yoga for Moms
+      header: 'Babies|*Welcome*'
+      subheader: 'Bring the baby, not a babysitter.'
+      bodytext: '<p>Lay your baby on a blanket at the top of your mat, within reach of your hands. We practice in the quiet room, where the heating is turned up and the lamps stay low, and we pause whenever someone needs feeding or changing.</p><p>The hour works gently on the pelvic floor, the deep core and the shoulders that carry a baby all day. No jumps, no crunches and nothing that asks you to be who you were before.</p>'
+      caption: 'The quiet room, ten minutes before the Tuesday class.'
+      quote_text: 'Theo slept through the first half and fed through the second. Nobody minded, least of all me.'
+      author: Jess Moreno
+      role: 'With Theo, 4 months'
+      cta_label: Book a Free Class
+      cta_link: '{{page:first-visit}}#book'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-studio-quiet-628576f9.webp', alt: 'The quiet room: bolsters, blankets and cushions on the floor under a glowing paper lamp'}
+    collections:
+      webcon_facts:
+        - {fields: {label: Babies, value: From 6 weeks to crawling}}
+        - {fields: {label: Bring, value: A blanket and a spare diaper}}
+        - {fields: {label: Strollers, value: Parked in the hallway}}
+        - {fields: {label: Changing table, value: In the quiet room}}
+  # Events: three dated cards (variant 17) outside the timetable.
+  - key: cards
+    ctype: webcon_templates_cards
+    layout: 17
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'November at|the *Studio*'
+      lead: 'Small mornings outside the timetable: a flow on the pier, a new course for mothers and babies and a workshop for complete beginners. Places are few, so reserve early.'
+      cta_label: Ask About Events
+      cta_link: '{{page:contact}}#topic=Retreats%20%26%20workshops'
+    collections:
+      webcon_items:
+        - fields:
+            title: Sunrise Flow on the Pier
+            kicker: 'Harbor pier, by the boathouse'
+            value: '2026-11-07'
+            text: 'Forty-five minutes of slow sun salutations on the boards as the light comes up, then coffee from the kiosk. We bring the mats and blankets.'
+            price: 'Free for members, $18 drop-in'
+            link_label: Reserve
+            link: '{{page:contact}}#topic=Retreats%20%26%20workshops'
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-library-pier-fd8757c4.webp', alt: 'A small class side-bending on mats on a wooden pier at sunrise, sailboats on the calm bay behind them'}
+        - fields:
+            title: 'Yoga for Moms: Winter Course'
+            kicker: The quiet room
+            value: '2026-11-10'
+            text: 'Six Tuesday mornings at 10:00 for you and your baby, from six weeks old to crawling. Tea, blankets and a changing table included.'
+            price: '$120 for six weeks'
+            link_label: Reserve
+            link: '{{page:contact}}#topic=Retreats%20%26%20workshops'
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-library-mums-a0b3dd7e.webp', alt: 'Four mothers on mats in a sunlit studio by the sea, their babies lying on knitted blankets at the top of each mat'}
+        - fields:
+            title: First Steps Workshop
+            kicker: Main studio
+            value: '2026-11-21'
+            text: 'Two hours for complete beginners: how to breathe, stand and rest, and the ten poses most classes are built from.'
+            price: '$45'
+            link_label: Reserve
+            link: '{{page:contact}}#topic=Retreats%20%26%20workshops'
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-hatha-86bc189f.webp', alt: 'A beginners’ class seated tall on folded blankets with cork blocks, facing the teacher by the window'}
+  # Weekly schedule (variant 12): the short timetable of the week between the holidays.
+  - key: tabs
+    ctype: webcon_templates_tabs
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Between the|*Holidays*'
+      lead: "From December 28 to January 3 the studio keeps a shorter timetable: mornings only, Yoga for Moms as usual on Tuesday and a sunrise flow on the pier on Saturday.\n\nThe studio closes at 1:00 pm every day this week and stays closed on New Year’s Day. Memberships pause for free while you are away; normal hours return on Monday, January 4."
+    collections:
+      webcon_items:
+        - fields: {title: 'Monday, December 28', kicker: Mon 28}
+          collections:
+            facts:
+              - {fields: {label: '08:00 am', value: Vinyasa Flow, detail: "Arjun Mehta\n60 min", link: '{{page:first-visit}}#class=vinyasa-flow'}}
+              - {fields: {label: '10:30 am', value: Yin & Restore, detail: "Walter Greene\n60 min", link: '{{page:first-visit}}#class=yin-restore'}}
+        - fields: {title: 'Tuesday, December 29', kicker: Tue 29}
+          collections:
+            facts:
+              - {fields: {label: '08:00 am', value: Breathwork Lab, detail: "Sofia Lindqvist\n45 min", link: '{{page:first-visit}}#class=breathwork-lab'}}
+              - {fields: {label: '10:00 am', value: Yoga for Moms, detail: "Nadia Okafor\n60 min\nBabies welcome", link: '{{page:first-visit}}#book'}}
+        - fields: {title: 'Wednesday, December 30', kicker: Wed 30}
+          collections:
+            facts:
+              - {fields: {label: '08:00 am', value: Power & Balance, detail: "Arjun Mehta\n60 min\nIntermediate", link: '{{page:first-visit}}#class=power-balance'}}
+              - {fields: {label: '10:30 am', value: Hatha Foundations, detail: "Maya Collins\n75 min\nBeginner", link: '{{page:first-visit}}#class=hatha-foundations'}}
+        - fields: {title: 'Thursday, December 31', kicker: Thu 31}
+          collections:
+            facts:
+              - {fields: {label: '08:00 am', value: Vinyasa Flow, detail: "Arjun Mehta\n60 min", link: '{{page:first-visit}}#class=vinyasa-flow'}}
+              - {fields: {label: '10:00 am', value: Yin & Restore, detail: "Walter Greene\n60 min", link: '{{page:first-visit}}#class=yin-restore'}}
+        - fields: {title: 'Saturday, January 2', kicker: Sat 2}
+          collections:
+            facts:
+              - {fields: {label: '07:15 am', value: Sunrise Flow on the Pier, detail: "Sofia Lindqvist\n45 min\nAll levels", link: '{{page:contact}}#topic=Retreats%20%26%20workshops'}}
+              - {fields: {label: '10:00 am', value: Hatha Foundations, detail: "Maya Collins\n75 min\nBeginner", link: '{{page:first-visit}}#class=hatha-foundations'}}
+  # Coaches: the new postnatal coach (generated portrait) beside Maya, who teaches Prenatal Care next door.
+  - key: team
+    ctype: webcon_templates_team
+    layout: 14
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      header: 'Your Tuesday|*Coaches*'
+      lead: 'From November, Yoga for Moms has a coach of its own: a pelvic floor physiotherapist who has worked with new mothers for eleven years. Maya still looks in after Prenatal Care next door.'
+      cta_label: Book a Private Session
+      cta_link: '{{page:contact}}#topic=Private%20sessions'
+    collections:
+      webcon_items:
+        - fields:
+            title: Nadia Okafor
+            accent: Postnatal & Pelvic Floor
+            kicker: 'Women’s health physiotherapist · RYT 500'
+            text: 'Eleven years in postnatal clinics before she trained as a yoga teacher. Leads the Tuesday class, checks your tummy muscles after birth on request and never says “bounce back”.'
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-library-coach-3479e2fb.webp', alt: 'Nadia Okafor kneeling on a mat in the studio, a folded baby blanket and a bolster beside her'}
+          collections:
+            links:
+              - {fields: {label: Nadia on Instagram, value: Instagram, link: 'https://www.instagram.com/'}}
+        - fields:
+            title: Maya Collins
+            accent: Prenatal & Hatha
+            kicker: 'Teaches Prenatal Care next door'
+            text: 'Many mothers in the Tuesday class first met Maya halfway through their pregnancy. She looks in after her own class and still knows every baby’s name.'
+            link: '{{page:coach-maya}}'
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-coach-maya-cbbfb103.webp', alt: 'Maya Collins in a gentle seated twist on a mat on a seaside deck'}
+          collections:
+            links:
+              - {fields: {label: Maya on Instagram, value: Instagram, link: 'https://www.instagram.com/'}}
+              - {fields: {label: Maya on YouTube, value: YouTube, link: 'https://www.youtube.com/'}}
+  # Memberships: class passes (no yearly price, so no switch), the 5-class pass featured.
+  - key: pricing
+    ctype: webcon_templates_pricing
+    layout: 12
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      header: 'Class|*Passes*'
+      lead: 'For seasons that do not fit a membership: buy a pass, book any group class and use it at your own pace. Passes are personal, and they never renew on their own.'
+    collections:
+      webcon_items:
+        - fields: {title: Single Class, text: 'One class of any style, booked up to seven days ahead.', value: '26', unit: '$', period: '/ class', featured: '0', link_label: Buy a Single Class, link: '{{page:contact}}#topic=Memberships'}
+          collections:
+            features:
+              - {fields: {label: Any group class}}
+              - {fields: {label: 'Mats, blocks and towels included'}}
+              - {fields: {label: Valid for 30 days}}
+        - fields: {title: 5-Class Pass, text: 'Five classes for a gentle start or a busy season.', value: '115', unit: '$', period: '/ 5 classes', badge: Most chosen, featured: '1', link_label: Buy the 5-Class Pass, link: '{{page:contact}}#topic=Memberships'}
+          collections:
+            features:
+              - {fields: {label: 'Five classes at $23 each'}}
+              - {fields: {label: Sunrise flows on the pier included}}
+              - {fields: {label: Valid for 10 weeks}}
+        - fields: {title: 10-Class Pass, text: 'For a steady habit without a monthly plan.', value: '210', unit: '$', period: '/ 10 classes', featured: '0', link_label: Buy the 10-Class Pass, link: '{{page:contact}}#topic=Memberships'}
+          collections:
+            features:
+              - {fields: {label: 'Ten classes at $21 each'}}
+              - {fields: {label: Share it with one friend}}
+              - {fields: {label: Valid for 5 months}}
+  # Member stories: mothers from Prenatal Care who now come with their babies.
+  - key: testimonials
+    ctype: webcon_templates_testimonials
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'From Bump|to *Baby*'
+      lead: 'Mothers who came to Prenatal Care during pregnancy and now come back on Tuesdays, with the baby on a blanket beside the mat.'
+    collections:
+      webcon_items:
+        - fields: {text: 'I joined Prenatal Care at 22 weeks for my back. Eight months later I am on the same mat on Tuesdays, and Ivy watches the ceiling fan as if it were television.', title: Ana Petrova, accent: 'With Ivy, 4 months'}
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-prenatal-3955cc97.webp', alt: 'Pregnant woman sitting cross-legged in tall golden grass'}
+        - fields: {text: 'The first hour in weeks that was about my body and not only the baby’s, with the baby right there. I cried in the final rest, and nobody made a fuss.', title: Grace Holloway, accent: 'With Sam, 3 months'}
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-library-mums-a0b3dd7e.webp', alt: 'Four mothers on mats in a sunlit studio by the sea, their babies lying on knitted blankets at the top of each mat'}
+        - fields: {text: 'Four of us met in Prenatal Care. Now the babies come too, and the coffee afterwards takes longer than the class.', title: Leah Moretti, accent: 'With Noor, 7 months'}
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-band-prenatal-eeccf1c2.webp', alt: 'Three expectant mothers seated on bolsters in a loose circle, hands resting on their bellies'}
+  # Moments on the mat: a season of sunrise flows on the pier (the generated pier photo tall).
+  - key: gallery
+    ctype: webcon_templates_gallery
+    layout: 12
+    header_layout: 2
+    frame_class: tone-muted
+    fields:
+      header: 'Sunrise on|the *Pier*'
+      lead: 'Saturdays from May to October, and on clear winter mornings when enough of you ask. A few frames from this season’s early starts.'
+      caption: 'Saturdays at sunrise. Bring a warm layer, we bring the mats.'
+    files:
+      images:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-library-pier-fd8757c4.webp', alt: 'A small class side-bending on mats on a wooden pier at sunrise, sailboats on the calm bay behind them', title: 'Saturday, first light'}
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-class-power-b00c515a.webp', alt: 'Woman balancing in boat pose on a seaside deck at sunrise', title: Boat pose at the railing}
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-retreat-02-f014c348.webp', alt: 'Silhouette in tree pose with arms raised against an orange sky', title: Arms up for the sun}
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/YogaFitness/yoga-fitness-focus-seated-20af621d.webp', alt: 'Woman seated cross-legged on a mat in the dunes, facing the sea with her back to the camera', title: Before the others arrive}
+  # Questions: what beginners ask after the free class.
+  - key: faq
+    ctype: webcon_templates_faq
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Beginner|*Questions*'
+      lead: 'What newcomers ask after the free class, when the second one starts to feel like a decision.'
+      cta_label: Book a Free Class
+      cta_link: '{{page:first-visit}}#book'
+    collections:
+      webcon_items:
+        - {fields: {title: 'How often should I come in my first month?', content: '<p>Twice a week is the sweet spot. Once a week works too, but the second class in a week is where the poses start to feel familiar instead of new. A 5-class pass covers your first weeks without a membership.</p>'}}
+        - {fields: {title: 'Is it normal to be sore the next day?', content: '<p>A little, yes: mostly the hips, the backs of the legs and the shoulders. It fades within two days. Sharp pain is different: stop, and tell your coach which pose it was.</p>'}}
+        - {fields: {title: 'Do I need to learn the Sanskrit names?', content: '<p>No. Coaches say “downward dog” long before “adho mukha svanasana”, and most use the English names only. You will pick up a few without trying.</p>'}}
+        - {fields: {title: 'Can I leave before the final rest?', content: '<p>You can, but try not to: the last five minutes are where the class settles in. If you have to go, rest on your mat for a minute first and leave quietly by the side door.</p>'}}
+  # Journal articles: keep reading (variant 16), three articles for the week after the first class.
+  - key: posts
+    ctype: webcon_templates_posts
+    layout: 16
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Before Your|*Second Class*'
+      lead: 'Three short reads from the coaches for the week after your first class.'
+      pages: '{{pageuid:post-beginner}},{{pageuid:post-rest}},{{pageuid:post-consistent}}'
+  # Studio box (variant 12) with two buttons: the Saturday sunrise flow on the pier.
+  - key: cta
+    ctype: webcon_templates_cta
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Saturday|at *Sunrise*'
+      lead: 'Meet at the boathouse end of the pier fifteen minutes before sunrise. Bring a warm layer and a thermos; we bring the mats, the blankets and a coach who checked the weather at five.'
+      cta_label: Reserve a Mat
+      cta_link: '{{page:contact}}#topic=Retreats%20%26%20workshops'
+      secondary_label: See the Timetable
+      secondary_link: '{{page:schedule-link}}'
+  # Free class booking (variant 11) for Yoga for Moms, with the booking form of the data folder.
+  - key: contact
+    ctype: webcon_templates_contact
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      header: 'Try Yoga for|*Moms*, Free'
+      lead: 'Your first Tuesday is on us. Pick “Help me choose” in the form and tell us your baby’s age in the notes, and we will keep a mat for you near the door.'
+      records: '{{record:data/trial-form}}'
+    collections:
+      webcon_facts:
+        - {fields: {label: Tell us about your baby, value: 'Age and anything we should know, in the notes. Most mothers start after the six-week check, a little later after a cesarean.'}}
+        - {fields: {label: We confirm by email, value: 'Within one working day, with the date of your first Tuesday and what to bring.'}}
+        - {fields: {label: 'Arrive at 9:45', value: 'Park the stroller in the hallway, have a cup of tea and meet Nadia before class.'}}

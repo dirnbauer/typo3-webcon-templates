@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="webcon_templates_library_ocra" original="EXT:webcon_templates/Resources/Private/Language/Library/ocra.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment state="final">
+        <source>Opening (wordmark or page title)</source>
+        <target>Einstieg (Wortmarke oder Seitentitel)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment state="final">
+        <source>Renders the opening of an Ocra page: on the home page the giant OCRA wordmark with its citrus-slice O, two sand tiles and the stage photo; on inner pages the title band, or the sand box with the orange kicker, the page title, a muted lead, an ink and a sand pill and the facts, beside a photo or the orange panel with turning citrus slices. It is the page’s h1. Use it for: the top of a new shelf, class or journal page, a weekend course, any new inner page.</source>
+        <target>Rendert den Einstieg einer Ocra-Seite: auf der Startseite die riesige OCRA-Wortmarke mit dem Zitrusscheiben-O, zwei sandfarbene Kacheln und das Bühnenfoto; auf Unterseiten das Titelband oder die Sandbox mit orangefarbener Dachzeile, Seitentitel, gedämpftem Einleitungstext, einer dunklen und einer sandfarbenen Pille und den Fakten, neben einem Foto oder dem orangefarbenen Feld mit drehenden Zitrusscheiben. Es ist die h1 der Seite. Verwenden Sie es für: den Anfang eines neuen Regals, Kurses oder Journal-Artikels, einen Wochenendkurs, jede neue Unterseite.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment state="final">
+        <source>The **page title** in a sand box with lead, pills and **key facts** beside one photo, or the giant **OCRA wordmark** of the home page. Ideal for *a new class or shelf*.</source>
+        <target>Der **Seitentitel** in einer Sandbox mit Einleitung, Pillen und **Eckdaten** neben einem Foto, oder die riesige **OCRA-Wortmarke** der Startseite. Ideal für *einen neuen Kurs oder ein neues Regal*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment state="final">
+        <source>page title | opening | hero | title band | headline | wordmark | key facts | photo | class page | h1 || page header | intro | top of page | sand box | citrus slices | orange panel | first screen | giant name | logo type | lead text | call to action | pill button | caption | new page | shelf page | workshop page | journal article | weekend course | raku | landing</source>
+        <target>seitentitel | einstieg | hero | titelband | überschrift | wortmarke | eckdaten | foto | kursseite | h1 || seitenkopf | einleitung | seitenanfang | sandbox | zitrusscheiben | orangefarbenes feld | erster bildschirm | riesiger name | schriftzug | einleitungstext | handlungsaufruf | pillen-button | bildunterschrift | neue seite | regalseite | workshopseite | journal-artikel | wochenendkurs | raku | landingpage</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment state="final">
+        <source>The studio</source>
+        <target>Das Studio</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.title">
+      <segment state="final">
+        <source>Orange band of facts</source>
+        <target>Orangefarbenes Faktenband</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.description">
+      <segment state="final">
+        <source>Renders the rounded orange band whose short facts run sideways in a loop, with a round switch at its end that stops it; hover and keyboard focus pause it, and with reduced motion it stands still. The heading names the band for screen readers. Use it for: what the studio does, glaze-test notes, news of the next firing, a few short facts between two sections.</source>
+        <target>Rendert das abgerundete orangefarbene Band, dessen kurze Fakten in einer Schleife seitwärts laufen, mit einem runden Schalter am Ende, der es anhält; Maus und Tastaturfokus pausieren es, bei reduzierter Bewegung steht es still. Die Überschrift benennt das Band für Screenreader. Verwenden Sie es für: was das Studio macht, Notizen aus Glasurtests, Neues zum nächsten Brand, ein paar kurze Fakten zwischen zwei Abschnitten.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.short">
+      <segment state="final">
+        <source>A rounded **orange band** of short facts that **runs sideways** and stops at a tap. Ideal for *glaze-test notes* or what the studio does.</source>
+        <target>Ein abgerundetes **orangefarbenes Band** mit kurzen Fakten, das **seitwärts läuft** und auf Knopfdruck anhält. Ideal für *Notizen aus Glasurtests* oder das, was das Studio macht.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.keywords">
+      <segment state="final">
+        <source>marquee | band | ticker | facts | moving text | orange band | pills | glaze notes | announcements | news || scrolling text | running band | ticker tape | marquee band | short facts | highlights | loop | pause button | sideways | firing news | studio facts | strip | banner | glaze tests | test tiles | one-liners | headlines | animated | motion | divider</source>
+        <target>laufband | band | ticker | fakten | bewegter text | orangefarbenes band | pillen | glasurnotizen | ankündigungen | neuigkeiten || lauftext | laufendes band | tickerband | marquee | kurze fakten | höhepunkte | schleife | pausenknopf | seitwärts | brandneuigkeiten | studiofakten | streifen | banner | glasurtests | testkacheln | einzeiler | schlagzeilen | animiert | bewegung | trenner</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_marquee.group">
+      <segment state="final">
+        <source>The studio</source>
+        <target>Das Studio</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment state="final">
+        <source>Studio story with figures</source>
+        <target>Studiogeschichte mit Zahlen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment state="final">
+        <source>Renders the sand box with one large sentence and up to four figures, each a big number with a few words under it, beside the orange panel whose three citrus slices turn as the page scrolls, or beside a photo instead. The heading is hidden and names the section. Use it for: about the studio, how a piece is made, reclaimed clay, the four glazes, a story told in numbers.</source>
+        <target>Rendert die Sandbox mit einem großen Satz und bis zu vier Zahlen, jede groß mit ein paar Worten darunter, neben dem orangefarbenen Feld, dessen drei Zitrusscheiben sich beim Scrollen drehen, oder stattdessen neben einem Foto. Die Überschrift ist unsichtbar und benennt den Abschnitt. Verwenden Sie es für: über das Studio, wie ein Stück entsteht, recycelten Ton, die vier Glasuren, eine Geschichte in Zahlen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment state="final">
+        <source>One **large sentence** with **three figures** in a sand box, beside turning **citrus slices** or a photo. Ideal for *the studio’s story* in numbers.</source>
+        <target>Ein **großer Satz** mit **drei Zahlen** in einer Sandbox, neben drehenden **Zitrusscheiben** oder einem Foto. Ideal für *die Geschichte des Studios* in Zahlen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment state="final">
+        <source>story | about | figures | numbers | statement | studio | citrus slices | big sentence | facts | how it is made || about us | our story | key figures | stats | statistics | counters | making of | process | reclaimed clay | recycling | glazes | kiln | orange panel | sand box | bento | intro text | values | craft | handmade | in numbers</source>
+        <target>geschichte | über uns | zahlen | kennzahlen | statement | studio | zitrusscheiben | großer satz | fakten | so entsteht es || unsere geschichte | eckdaten | statistik | zähler | entstehung | herstellung | ablauf | recycelter ton | wiederverwertung | glasuren | brennofen | orangefarbenes feld | sandbox | bento | einleitungstext | werte | handwerk | handgemacht | in zahlen | töpferei</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment state="final">
+        <source>The studio</source>
+        <target>Das Studio</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.title">
+      <segment state="final">
+        <source>Pieces, past work or dates</source>
+        <target>Stücke, Arbeiten oder Termine</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.description">
+      <segment state="final">
+        <source>Renders the shop’s pieces under a huge centred heading: each photo in a rounded frame with an orange price tag, the name, a muted line for glaze and size, and the quiet Order this pill that opens the order form with the piece chosen; or the classes with price, facts and a link; or dated rows with the seats left. Use it for: a new shelf, a set, past commissions, class dates, firing days.</source>
+        <target>Rendert die Stücke des Shops unter einer riesigen zentrierten Überschrift: jedes Foto in einem abgerundeten Rahmen mit orangefarbenem Preisschild, Name, einer gedämpften Zeile zu Glasur und Größe und der dezenten Pille „Order this“, die das Bestellformular mit dem gewählten Stück öffnet; oder die Kurse mit Preis, Fakten und Link; oder Terminzeilen mit den freien Plätzen. Verwenden Sie es für: ein neues Regal, ein Set, frühere Auftragsarbeiten, Kurstermine, Brenntage.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.short">
+      <segment state="final">
+        <source>**Pieces with price tags**, four a row, each with its photo and an **Order this** pill that fills in the form. Ideal for *a set or a new shelf*.</source>
+        <target>**Stücke mit Preisschild**, vier pro Reihe, jedes mit Foto und der Pille **Order this**, die das Formular vorausfüllt. Ideal für *ein Set oder ein neues Regal*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.keywords">
+      <segment state="final">
+        <source>pieces | products | shop | price tags | ceramics | order | catalogue | set | dates | classes || product grid | items | shelf | for sale | price | order this | buy | tableware | mugs | bowls | plates | vases | breakfast set | past commissions | portfolio | class cards | events | seats left | firing days | schedule</source>
+        <target>stücke | produkte | shop | preisschilder | keramik | bestellen | katalog | set | termine | kurse || produktraster | artikel | regal | zu verkaufen | preis | order this | kaufen | geschirr | becher | schalen | teller | vasen | frühstücksset | auftragsarbeiten | portfolio | kurskarten | veranstaltungen | freie plätze | brenntage | terminplan</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.group">
+      <segment state="final">
+        <source>Shelves and classes</source>
+        <target>Regale und Kurse</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.title">
+      <segment state="final">
+        <source>Prices (ways to book or a price guide)</source>
+        <target>Preise (Buchungsarten oder Preisübersicht)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.description">
+      <segment state="final">
+        <source>Renders ways to book as rounded sand cards, up to three a row: a title, the price large with a muted period, a short text, the features between hairlines and a quiet button, the featured card in orange; or the price guide, rows of prices between hairlines in a sand box with a note below. Use it for: class and group prices, gift cards, kids’ afternoons, a price guide for commissions.</source>
+        <target>Rendert Buchungsarten als abgerundete Sandkarten, bis zu drei pro Reihe: Titel, groß der Preis mit gedämpftem Zeitraum, ein kurzer Text, die Leistungen zwischen Haarlinien und ein dezenter Button, die hervorgehobene Karte in Orange; oder die Preisübersicht, Preiszeilen zwischen Haarlinien in einer Sandbox mit einer Anmerkung darunter. Verwenden Sie es für: Kurs- und Gruppenpreise, Gutscheine, Kindernachmittage, eine Preisübersicht für Auftragsarbeiten.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.short">
+      <segment state="final">
+        <source>**Ways to book** as sand cards with a **large price**, three features and a button, one of them orange. Ideal for *class prices* or gift cards.</source>
+        <target>**Buchungsarten** als Sandkarten mit **großem Preis**, drei Leistungen und einem Button, eine davon in Orange. Ideal für *Kurspreise* oder Gutscheine.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.keywords">
+      <segment state="final">
+        <source>prices | pricing | ways to book | price cards | packages | class prices | kids class | gift cards | price guide | fees || cost | tariffs | plans | offers | groups | birthday party | rates | children | per person | featured plan | price list | price table | vouchers | private evening | commission prices | per piece | how much | booking options | features | compare</source>
+        <target>preise | preisgestaltung | buchungsarten | preiskarten | pakete | kurspreise | kinderkurs | gutscheine | preisübersicht | gebühren || kosten | angebote | pläne | gruppen | geburtstagsfeier | tarife | kinder | pro person | empfohlenes paket | preisliste | preistabelle | geschenkkarten | privatabend | auftragspreise | pro stück | wie viel | buchungsoptionen | leistungen | vergleich | töpferkurs</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.group">
+      <segment state="final">
+        <source>Shelves and classes</source>
+        <target>Regale und Kurse</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment state="final">
+        <source>Pages as cards (shelves, journal, read next)</source>
+        <target>Seiten als Karten (Regale, Journal, Weiterlesen)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment state="final">
+        <source>Renders the pages you pick, or their subpages, as cards drawn like pieces: the page’s photo with its subtitle as the orange tag, the title, the abstract and a quiet cue; the shelves three a row under a huge heading, the journal with the newest article large, or a row of two or three to read next, with an optional sand pill below. Use it for: the shop’s shelves, a gift guide, the journal, read next.</source>
+        <target>Rendert die gewählten Seiten oder ihre Unterseiten als Karten im Stil der Stücke: das Foto der Seite mit ihrem Untertitel als orangefarbenem Schild, Titel, Kurztext und einem dezenten Hinweis; die Regale zu dritt unter einer riesigen Überschrift, das Journal mit dem neuesten Artikel groß oder eine Reihe von zwei oder drei Seiten zum Weiterlesen, darunter optional eine sandfarbene Pille. Verwenden Sie es für: die Regale des Shops, einen Geschenkeratgeber, das Journal, Weiterlesen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment state="final">
+        <source>**Page cards** with photo, orange tag and abstract: the **shop’s shelves**, the journal or read next. Ideal for *a gift guide* that points to shelves.</source>
+        <target>**Seitenkarten** mit Foto, orangefarbenem Schild und Kurztext: die **Regale des Shops**, das Journal oder Weiterlesen. Ideal für *einen Geschenkeratgeber*, der auf Regale verweist.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment state="final">
+        <source>shelves | page cards | journal | read next | categories | articles | teasers | gift guide | collections | blog || shop sections | product categories | related pages | more to read | stories | news | page teasers | cover photo | subtitle tag | abstract | link cards | latest article | featured article | gifts | under 40 | overview | navigation cards | archive | recommended | reading list</source>
+        <target>regale | seitenkarten | journal | weiterlesen | kategorien | artikel | teaser | geschenkeratgeber | kollektionen | blog || shopbereiche | produktkategorien | verwandte seiten | mehr lesen | geschichten | neuigkeiten | seitenteaser | titelfoto | untertitel-schild | kurztext | linkkarten | neuester artikel | hauptartikel | geschenke | unter 40 | übersicht | navigationskarten | archiv | empfohlen | leseliste</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment state="final">
+        <source>Shelves and classes</source>
+        <target>Regale und Kurse</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment state="final">
+        <source>Ask us (form row or visit)</source>
+        <target>Fragen Sie uns (Formularzeile oder Besuch)</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment state="final">
+        <source>Renders one Ask us row: the text half with an optional small photo, the orange number line, the heading and a muted lead, beside the rounded card with one of the site’s forms in sand, ink or orange; consecutive rows alternate sides. Or the visit block: a photo beside the sand box with a large heading and the hours. Use it for: an order, class or commission form, write to us, the studio’s hours and address.</source>
+        <target>Rendert eine „Fragen Sie uns“-Zeile: die Texthälfte mit optionalem kleinem Foto, der orangefarbenen Nummernzeile, der Überschrift und einem gedämpften Einleitungstext, neben der abgerundeten Karte mit einem der Formulare der Website in Sand, Tinte oder Orange; aufeinanderfolgende Zeilen wechseln die Seite. Oder den Besuchsblock: ein Foto neben der Sandbox mit großer Überschrift und den Öffnungszeiten. Verwenden Sie es für: ein Bestell-, Kurs- oder Auftragsformular, „Schreiben Sie uns“, Öffnungszeiten und Adresse des Studios.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment state="final">
+        <source>A **form row**: heading, lead and a small photo beside one of the site’s **forms** on a sand, ink or orange card. Ideal for *bookings by message*.</source>
+        <target>Eine **Formularzeile**: Überschrift, Einleitung und ein kleines Foto neben einem der **Formulare** der Website auf einer sandfarbenen, dunklen oder orangefarbenen Karte. Ideal für *Buchungen per Nachricht*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment state="final">
+        <source>contact | form | ask us | booking | enquiry | order form | write to us | message | visit | opening hours || contact form | request | inquiry | reservation | book a class | commission form | wholesale | feedback | form card | get in touch | send a message | sign up | address | hours | directions | location | studio visit | kids class booking | email | reply within a day</source>
+        <target>kontakt | formular | fragen sie uns | buchung | anfrage | bestellformular | schreiben sie uns | nachricht | besuch | öffnungszeiten || kontaktformular | reservierung | kurs buchen | auftragsformular | großhandel | feedback | formularkarte | kontakt aufnehmen | nachricht senden | anmeldung | adresse | zeiten | anfahrt | standort | studiobesuch | kinderkurs buchen | e-mail | rückmeldung | antwort binnen eines werktags | bestellung per nachricht</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment state="final">
+        <source>Ask us</source>
+        <target>Fragen Sie uns</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment state="final">
+        <source>Letter sign-up or closing row</source>
+        <target>Brief-Anmeldung oder Schlusszeile</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment state="final">
+        <source>Renders a short closing row on the paper: a large headline, a muted lead and up to two pills, the ink one and the quiet sand one; or the orange letter block with a large headline and the sign-up form in its white pill. Use it for: the next step at the end of a page, a kiln opening, the gift cards, the letter that goes out with each firing.</source>
+        <target>Rendert eine kurze Schlusszeile auf dem Papier: eine große Überschrift, einen gedämpften Einleitungstext und bis zu zwei Pillen, die dunkle und die dezente sandfarbene; oder den orangefarbenen Brief-Block mit großer Überschrift und dem Anmeldeformular in seiner weißen Pille. Verwenden Sie es für: den nächsten Schritt am Ende einer Seite, eine Ofenöffnung, die Gutscheine, den Brief, der mit jedem Brand verschickt wird.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment state="final">
+        <source>A **closing row** with a large headline, a lead and **two pills** to the next pages, or the orange letter sign-up. Ideal for *the end of a page*.</source>
+        <target>Eine **Schlusszeile** mit großer Überschrift, Einleitung und **zwei Pillen** zu den nächsten Seiten, oder die orangefarbene Brief-Anmeldung. Ideal für *das Ende einer Seite*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment state="final">
+        <source>call to action | closing row | next step | newsletter | letter | sign up | buttons | end of page | invitation | pills || cta | bottom band | final section | subscribe | mailing list | email updates | firing letter | two buttons | link row | teaser | visit us | open day | kiln opening | gift cards | see the shop | headline | prompt | wrap-up | footer band | follow</source>
+        <target>handlungsaufruf | schlusszeile | nächster schritt | newsletter | brief | anmelden | buttons | seitenende | einladung | pillen || cta | abschlussband | letzter abschnitt | abonnieren | verteiler | e-mail-neuigkeiten | brief zum brand | zwei buttons | linkzeile | teaser | besuchen sie uns | tag der offenen tür | ofenöffnung | gutscheine | zum shop | überschrift | aufforderung | abschluss | fußband | folgen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment state="final">
+        <source>Ask us</source>
+        <target>Fragen Sie uns</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment state="final">
+        <source>Questions and answers</source>
+        <target>Fragen und Antworten</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment state="final">
+        <source>Renders questions in a rounded sand box: the kicker, the heading, a muted lead and a quiet sand pill on the left, the questions on the right as rows between hairlines that open with a plus; questions with a group get an orange group heading and an in-page list of the groups. Without the box the list sits on the paper. Use it for: questions before a class or a weekend course, care and shipping, all questions.</source>
+        <target>Rendert Fragen in einer abgerundeten Sandbox: links Dachzeile, Überschrift, gedämpfter Einleitungstext und eine dezente sandfarbene Pille, rechts die Fragen als Zeilen zwischen Haarlinien, die sich mit einem Plus öffnen; Fragen mit einer Gruppe erhalten eine orangefarbene Gruppenüberschrift und eine Sprungliste der Gruppen. Ohne Box steht die Liste auf dem Papier. Verwenden Sie es für: Fragen vor einem Kurs oder Wochenendkurs, Pflege und Versand, alle Fragen.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment state="final">
+        <source>**Questions that open** with a plus, in a sand box beside the heading, optionally in **orange groups**. Ideal for *what people ask before a class*.</source>
+        <target>**Fragen, die sich öffnen**, mit einem Plus in einer Sandbox neben der Überschrift, optional in **orangefarbenen Gruppen**. Ideal für *das, was Leute vor einem Kurs fragen*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment state="final">
+        <source>faq | questions | answers | accordion | help | before your class | care | shipping | raku | questions page || frequently asked | q and a | expandable | details | plus sign | groups | categories | topics | support | info | what to wear | food safe | returns | dishwasher | how long | class questions | weekend course | firing | common questions | ask</source>
+        <target>faq | fragen | antworten | akkordeon | hilfe | vor dem kurs | pflege | versand | raku | fragenseite || häufige fragen | fragen und antworten | aufklappbar | details | pluszeichen | gruppen | kategorien | themen | support | infos | was anziehen | lebensmittelecht | rückgabe | spülmaschine | wie lange | kursfragen | wochenendkurs | brand | oft gefragt | nachfragen</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment state="final">
+        <source>Ask us</source>
+        <target>Fragen Sie uns</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,892 @@
+{
+  "voice": "George",
+  "delivery": {
+    "stability": 0.62,
+    "similarity_boost": 0.78,
+    "style": 0.18,
+    "speed": 0.9
+  },
+  "musicAt": 0,
+  "music": {
+    "take": "plan-2",
+    "kind": "composition plan",
+    "length": 89051
+  },
+  "lines": [
+    {
+      "at": 700,
+      "say": "Modern site templates look wonderful.",
+      "show": "Modern site templates look wonderful.",
+      "file": "voice-01.mp3",
+      "duration": 2456,
+      "words": [
+        {
+          "word": "Modern",
+          "start": 70,
+          "end": 418
+        },
+        {
+          "word": "site",
+          "start": 499,
+          "end": 778
+        },
+        {
+          "word": "templates",
+          "start": 813,
+          "end": 1335
+        },
+        {
+          "word": "look",
+          "start": 1370,
+          "end": 1521
+        },
+        {
+          "word": "wonderful.",
+          "start": 1567,
+          "end": 2183
+        }
+      ],
+      "heard": "Modern site templates look wonderful."
+    },
+    {
+      "at": 3900,
+      "say": "The CMS sites built from them rarely do.",
+      "show": "The CMS sites built from them rarely do.",
+      "file": "voice-02.mp3",
+      "duration": 3004,
+      "words": [
+        {
+          "word": "The",
+          "start": 35,
+          "end": 151
+        },
+        {
+          "word": "CMS",
+          "start": 221,
+          "end": 743
+        },
+        {
+          "word": "sites",
+          "start": 778,
+          "end": 1068
+        },
+        {
+          "word": "built",
+          "start": 1138,
+          "end": 1393
+        },
+        {
+          "word": "from",
+          "start": 1428,
+          "end": 1556
+        },
+        {
+          "word": "them",
+          "start": 1602,
+          "end": 1730
+        },
+        {
+          "word": "rarely",
+          "start": 1811,
+          "end": 2159
+        },
+        {
+          "word": "do.",
+          "start": 2229,
+          "end": 2694
+        }
+      ],
+      "heard": "the CMS sites built from them rarely do."
+    },
+    {
+      "at": 8700,
+      "say": "So we rebuilt ten of them, for typo three.",
+      "show": "So we rebuilt ten of them, for TYPO3.",
+      "file": "voice-03.mp3",
+      "duration": 3161,
+      "words": [
+        {
+          "word": "So",
+          "start": 35,
+          "end": 209
+        },
+        {
+          "word": "we",
+          "start": 279,
+          "end": 383
+        },
+        {
+          "word": "rebuilt",
+          "start": 476,
+          "end": 906
+        },
+        {
+          "word": "ten",
+          "start": 952,
+          "end": 1149
+        },
+        {
+          "word": "of",
+          "start": 1196,
+          "end": 1254
+        },
+        {
+          "word": "them,",
+          "start": 1300,
+          "end": 1567
+        },
+        {
+          "word": "for",
+          "start": 1649,
+          "end": 1765
+        },
+        {
+          "word": "typo",
+          "start": 1811,
+          "end": 2159
+        },
+        {
+          "word": "three.",
+          "start": 2241,
+          "end": 2775
+        }
+      ],
+      "heard": "so we rebuilt 10 of them for TYPO3."
+    },
+    {
+      "at": 13400,
+      "say": "A dental studio. A tasting counter. An architect. A therapy practice. A furniture workshop.",
+      "show": "A dental studio. A tasting counter. An architect. A therapy practice. A furniture workshop.",
+      "file": "voice-04.mp3",
+      "duration": 7288,
+      "words": [
+        {
+          "word": "A",
+          "start": 12,
+          "end": 93
+        },
+        {
+          "word": "dental",
+          "start": 186,
+          "end": 522
+        },
+        {
+          "word": "studio.",
+          "start": 592,
+          "end": 1382
+        },
+        {
+          "word": "A",
+          "start": 1509,
+          "end": 1602
+        },
+        {
+          "word": "tasting",
+          "start": 1683,
+          "end": 2101
+        },
+        {
+          "word": "counter.",
+          "start": 2171,
+          "end": 2763
+        },
+        {
+          "word": "An",
+          "start": 2891,
+          "end": 3053
+        },
+        {
+          "word": "architect.",
+          "start": 3123,
+          "end": 3855
+        },
+        {
+          "word": "A",
+          "start": 4052,
+          "end": 4145
+        },
+        {
+          "word": "therapy",
+          "start": 4226,
+          "end": 4644
+        },
+        {
+          "word": "practice.",
+          "start": 4690,
+          "end": 5387
+        },
+        {
+          "word": "A",
+          "start": 5584,
+          "end": 5666
+        },
+        {
+          "word": "furniture",
+          "start": 5759,
+          "end": 6235
+        },
+        {
+          "word": "workshop.",
+          "start": 6269,
+          "end": 7024
+        }
+      ],
+      "heard": "a dental studio, a tasting counter, an architect, a therapy practice, a furniture workshop,"
+    },
+    {
+      "at": 21100,
+      "say": "An AI product. A potter's studio. A news magazine. A journal. And a yoga studio.",
+      "show": "An AI product. A potter's studio. A news magazine. A journal. And a yoga studio.",
+      "file": "voice-05.mp3",
+      "duration": 7053,
+      "words": [
+        {
+          "word": "An",
+          "start": 12,
+          "end": 163
+        },
+        {
+          "word": "AI",
+          "start": 244,
+          "end": 546
+        },
+        {
+          "word": "product.",
+          "start": 639,
+          "end": 1254
+        },
+        {
+          "word": "A",
+          "start": 1382,
+          "end": 1463
+        },
+        {
+          "word": "potter's",
+          "start": 1544,
+          "end": 1904
+        },
+        {
+          "word": "studio.",
+          "start": 1939,
+          "end": 2647
+        },
+        {
+          "word": "A",
+          "start": 2810,
+          "end": 2891
+        },
+        {
+          "word": "news",
+          "start": 2995,
+          "end": 3239
+        },
+        {
+          "word": "magazine.",
+          "start": 3286,
+          "end": 3971
+        },
+        {
+          "word": "A",
+          "start": 4203,
+          "end": 4296
+        },
+        {
+          "word": "journal.",
+          "start": 4389,
+          "end": 4934
+        },
+        {
+          "word": "And",
+          "start": 5132,
+          "end": 5294
+        },
+        {
+          "word": "a",
+          "start": 5364,
+          "end": 5387
+        },
+        {
+          "word": "yoga",
+          "start": 5457,
+          "end": 5759
+        },
+        {
+          "word": "studio.",
+          "start": 5805,
+          "end": 6490
+        }
+      ],
+      "heard": "an AI product, a potter's studio, a news magazine, a journal, and a yoga studio."
+    },
+    {
+      "at": 30700,
+      "say": "Each one keeps what made its original special.",
+      "show": "Each one keeps what made its original special.",
+      "file": "voice-06.mp3",
+      "duration": 3161,
+      "words": [
+        {
+          "word": "Each",
+          "start": 23,
+          "end": 267
+        },
+        {
+          "word": "one",
+          "start": 337,
+          "end": 546
+        },
+        {
+          "word": "keeps",
+          "start": 592,
+          "end": 848
+        },
+        {
+          "word": "what",
+          "start": 882,
+          "end": 1022
+        },
+        {
+          "word": "made",
+          "start": 1091,
+          "end": 1300
+        },
+        {
+          "word": "its",
+          "start": 1324,
+          "end": 1440
+        },
+        {
+          "word": "original",
+          "start": 1474,
+          "end": 1881
+        },
+        {
+          "word": "special.",
+          "start": 1950,
+          "end": 2624
+        }
+      ],
+      "heard": "Each one keeps what made its original special."
+    },
+    {
+      "at": 39200,
+      "say": "Two hundred and thirty-seven pages in all, ready to edit.",
+      "show": "237 pages in all, ready to edit.",
+      "file": "voice-07.mp3",
+      "duration": 3944,
+      "words": [
+        {
+          "word": "Two",
+          "start": 35,
+          "end": 244
+        },
+        {
+          "word": "hundred",
+          "start": 313,
+          "end": 557
+        },
+        {
+          "word": "and",
+          "start": 592,
+          "end": 662
+        },
+        {
+          "word": "thirty-seven",
+          "start": 708,
+          "end": 1370
+        },
+        {
+          "word": "pages",
+          "start": 1440,
+          "end": 1823
+        },
+        {
+          "word": "in",
+          "start": 1869,
+          "end": 1939
+        },
+        {
+          "word": "all,",
+          "start": 2009,
+          "end": 2368
+        },
+        {
+          "word": "ready",
+          "start": 2531,
+          "end": 2775
+        },
+        {
+          "word": "to",
+          "start": 2844,
+          "end": 2902
+        },
+        {
+          "word": "edit.",
+          "start": 2984,
+          "end": 3541
+        }
+      ],
+      "heard": "237 pages in all, ready to edit."
+    },
+    {
+      "at": 45100,
+      "say": "And all of it is typo three. Click a headline, and type.",
+      "show": "And all of it is TYPO3. Click a headline, and type.",
+      "file": "voice-08.mp3",
+      "duration": 4258,
+      "words": [
+        {
+          "word": "And",
+          "start": 12,
+          "end": 174
+        },
+        {
+          "word": "all",
+          "start": 244,
+          "end": 406
+        },
+        {
+          "word": "of",
+          "start": 453,
+          "end": 499
+        },
+        {
+          "word": "it",
+          "start": 569,
+          "end": 650
+        },
+        {
+          "word": "is",
+          "start": 720,
+          "end": 801
+        },
+        {
+          "word": "typo",
+          "start": 848,
+          "end": 1207
+        },
+        {
+          "word": "three.",
+          "start": 1289,
+          "end": 1904
+        },
+        {
+          "word": "Click",
+          "start": 2264,
+          "end": 2508
+        },
+        {
+          "word": "a",
+          "start": 2554,
+          "end": 2577
+        },
+        {
+          "word": "headline,",
+          "start": 2647,
+          "end": 3204
+        },
+        {
+          "word": "and",
+          "start": 3228,
+          "end": 3390
+        },
+        {
+          "word": "type.",
+          "start": 3460,
+          "end": 3959
+        }
+      ],
+      "heard": "And all of it is typo 3. Click a headline and type."
+    },
+    {
+      "at": 50600,
+      "say": "Open the element library: the site's own elements, with previews.",
+      "show": "Open the element library: the site's own elements, with previews.",
+      "file": "voice-09.mp3",
+      "duration": 4780,
+      "words": [
+        {
+          "word": "Open",
+          "start": 12,
+          "end": 325
+        },
+        {
+          "word": "the",
+          "start": 372,
+          "end": 441
+        },
+        {
+          "word": "element",
+          "start": 511,
+          "end": 813
+        },
+        {
+          "word": "library:",
+          "start": 882,
+          "end": 1533
+        },
+        {
+          "word": "the",
+          "start": 1660,
+          "end": 1765
+        },
+        {
+          "word": "site's",
+          "start": 1834,
+          "end": 2171
+        },
+        {
+          "word": "own",
+          "start": 2241,
+          "end": 2485
+        },
+        {
+          "word": "elements,",
+          "start": 2554,
+          "end": 3077
+        },
+        {
+          "word": "with",
+          "start": 3111,
+          "end": 3274
+        },
+        {
+          "word": "previews.",
+          "start": 3344,
+          "end": 4145
+        }
+      ],
+      "heard": "Open the element library, the site's own elements, with previews."
+    },
+    {
+      "at": 56700,
+      "say": "Drag one in, and it arrives in the site's own style.",
+      "show": "Drag one in, and it arrives in the site's own style.",
+      "file": "voice-10.mp3",
+      "duration": 3709,
+      "words": [
+        {
+          "word": "Drag",
+          "start": 23,
+          "end": 360
+        },
+        {
+          "word": "one",
+          "start": 441,
+          "end": 604
+        },
+        {
+          "word": "in,",
+          "start": 639,
+          "end": 848
+        },
+        {
+          "word": "and",
+          "start": 871,
+          "end": 998
+        },
+        {
+          "word": "it",
+          "start": 1068,
+          "end": 1138
+        },
+        {
+          "word": "arrives",
+          "start": 1161,
+          "end": 1544
+        },
+        {
+          "word": "in",
+          "start": 1579,
+          "end": 1637
+        },
+        {
+          "word": "the",
+          "start": 1672,
+          "end": 1741
+        },
+        {
+          "word": "site's",
+          "start": 1776,
+          "end": 2078
+        },
+        {
+          "word": "own",
+          "start": 2148,
+          "end": 2368
+        },
+        {
+          "word": "style.",
+          "start": 2450,
+          "end": 3065
+        }
+      ],
+      "heard": "Drag one in and it arrives in the site's own style."
+    },
+    {
+      "at": 62700,
+      "say": "One extension, with a site set per template.",
+      "show": "One extension, with a site set per template.",
+      "file": "voice-11.mp3",
+      "duration": 3605,
+      "words": [
+        {
+          "word": "One",
+          "start": 23,
+          "end": 232
+        },
+        {
+          "word": "extension,",
+          "start": 267,
+          "end": 1068
+        },
+        {
+          "word": "with",
+          "start": 1196,
+          "end": 1382
+        },
+        {
+          "word": "a",
+          "start": 1416,
+          "end": 1451
+        },
+        {
+          "word": "site",
+          "start": 1521,
+          "end": 1846
+        },
+        {
+          "word": "set",
+          "start": 1881,
+          "end": 2136
+        },
+        {
+          "word": "per",
+          "start": 2218,
+          "end": 2334
+        },
+        {
+          "word": "template.",
+          "start": 2368,
+          "end": 3053
+        }
+      ],
+      "heard": "One extension with a site set per template"
+    },
+    {
+      "at": 66800,
+      "say": "Eighteen shared element types, re-skinned for every site, in Fluid five point three components.",
+      "show": "18 shared element types, re-skinned for every site, in Fluid 5.3 components.",
+      "file": "voice-12.mp3",
+      "duration": 6713,
+      "words": [
+        {
+          "word": "Eighteen",
+          "start": 23,
+          "end": 522
+        },
+        {
+          "word": "shared",
+          "start": 615,
+          "end": 998
+        },
+        {
+          "word": "element",
+          "start": 1068,
+          "end": 1405
+        },
+        {
+          "word": "types,",
+          "start": 1440,
+          "end": 1950
+        },
+        {
+          "word": "re-skinned",
+          "start": 2113,
+          "end": 2682
+        },
+        {
+          "word": "for",
+          "start": 2728,
+          "end": 2833
+        },
+        {
+          "word": "every",
+          "start": 2902,
+          "end": 3170
+        },
+        {
+          "word": "site,",
+          "start": 3239,
+          "end": 3704
+        },
+        {
+          "word": "in",
+          "start": 3901,
+          "end": 4029
+        },
+        {
+          "word": "Fluid",
+          "start": 4110,
+          "end": 4447
+        },
+        {
+          "word": "five",
+          "start": 4516,
+          "end": 4772
+        },
+        {
+          "word": "point",
+          "start": 4807,
+          "end": 4992
+        },
+        {
+          "word": "three",
+          "start": 5039,
+          "end": 5271
+        },
+        {
+          "word": "components.",
+          "start": 5317,
+          "end": 6118
+        }
+      ],
+      "heard": "18 shared element types, reskinned for every site, in fluid 5.3 components."
+    },
+    {
+      "at": 73900,
+      "say": "A mini importer reads each MIT-licensed original. A seeder builds the site.",
+      "show": "A mini importer reads each MIT-licensed original. A seeder builds the site.",
+      "file": "voice-13.mp3",
+      "duration": 6087,
+      "words": [
+        {
+          "word": "A",
+          "start": 35,
+          "end": 128
+        },
+        {
+          "word": "mini",
+          "start": 209,
+          "end": 488
+        },
+        {
+          "word": "importer",
+          "start": 557,
+          "end": 1115
+        },
+        {
+          "word": "reads",
+          "start": 1207,
+          "end": 1509
+        },
+        {
+          "word": "each",
+          "start": 1591,
+          "end": 1823
+        },
+        {
+          "word": "MIT-licensed",
+          "start": 1916,
+          "end": 2972
+        },
+        {
+          "word": "original.",
+          "start": 3019,
+          "end": 3715
+        },
+        {
+          "word": "A",
+          "start": 4075,
+          "end": 4156
+        },
+        {
+          "word": "seeder",
+          "start": 4261,
+          "end": 4621
+        },
+        {
+          "word": "builds",
+          "start": 4702,
+          "end": 5027
+        },
+        {
+          "word": "the",
+          "start": 5074,
+          "end": 5155
+        },
+        {
+          "word": "site.",
+          "start": 5201,
+          "end": 5689
+        }
+      ],
+      "heard": "A mini importer reads each MIT-licensed original. A seeder builds the site."
+    },
+    {
+      "at": 81000,
+      "say": "Ten templates. One extension. Explore all ten, live, in the lab.",
+      "show": "Ten templates. One extension. Explore all ten, live, in the lab.",
+      "file": "voice-14.mp3",
+      "duration": 5277,
+      "words": [
+        {
+          "word": "Ten",
+          "start": 12,
+          "end": 302
+        },
+        {
+          "word": "templates.",
+          "start": 383,
+          "end": 1126
+        },
+        {
+          "word": "One",
+          "start": 1289,
+          "end": 1498
+        },
+        {
+          "word": "extension.",
+          "start": 1533,
+          "end": 2287
+        },
+        {
+          "word": "Explore",
+          "start": 2554,
+          "end": 3088
+        },
+        {
+          "word": "all",
+          "start": 3123,
+          "end": 3274
+        },
+        {
+          "word": "ten,",
+          "start": 3344,
+          "end": 3796
+        },
+        {
+          "word": "live,",
+          "start": 3959,
+          "end": 4272
+        },
+        {
+          "word": "in",
+          "start": 4296,
+          "end": 4377
+        },
+        {
+          "word": "the",
+          "start": 4423,
+          "end": 4493
+        },
+        {
+          "word": "lab.",
+          "start": 4540,
+          "end": 4969
+        }
+      ],
+      "heard": "10 templates, 1 extension. Explore all 10. Live in the lab."
+    }
+  ]
+}

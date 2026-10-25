@@ -2,14 +2,17 @@
 <f:comment>
     The desk bar over a block of stories on the cover: the desk name (linked to its front) and the
     folio that counts what the desk has filed ("5 stories · August – September"), on a 2px rule.
+    The default slot replaces the title text (the element's header, inline-editable in the Visual Editor).
 </f:comment>
 <f:argument name="title" type="string" />
 <f:argument name="href" type="string" optional="{true}" default="" />
 <f:argument name="folio" type="string" optional="{true}" default="" />
 <f:argument name="level" type="int" optional="{true}" default="2" />
 <f:argument name="id" type="string" optional="{true}" default="" />
+<f:variable name="titleContent"><f:slot /></f:variable>
+<f:variable name="titleText"><f:if condition="{titleContent -> f:format.trim()}"><f:then>{titleContent -> f:format.raw()}</f:then><f:else>{title}</f:else></f:if></f:variable>
 <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b-2 border-current pb-2">
-    <halftone:atom.heading level="{level}" id="{id}" class="font-ui text-base font-extrabold uppercase"><f:if condition="{href}"><f:then><a class="no-underline" href="{href}">{title}</a></f:then><f:else>{title}</f:else></f:if></halftone:atom.heading>
+    <halftone:atom.heading level="{level}" id="{id}" class="font-ui text-base font-extrabold uppercase"><f:if condition="{href}"><f:then><a class="no-underline" href="{href}">{titleText -> f:format.raw()}</a></f:then><f:else>{titleText -> f:format.raw()}</f:else></f:if></halftone:atom.heading>
     <f:if condition="{folio}"><span class="text-muted font-mono text-xs">{folio}</span></f:if>
 </div>
 </html>

@@ -391,6 +391,24 @@ assets:
   alt: ''
   title: ''
   description: ''
+# Element library (mapping.yaml `library`, Architecture.md §7): the byline card's contributor is
+# not on the masthead, so she gets a plate of her own, made from the theme's Linnea Holm plate
+# (mirrored, the background turned to a dusky rose; the silhouette is the theme's drawing).
+- source: derived/library-byline.webp
+  sha256: d70c1f279a11eb54fb7ef96b05c9ba0cb6fa0a0d30e6213814b23b8f474c02df
+  kind: content
+  role: library-byline
+  decision: keep
+  author: ondelva
+  licence: MIT
+  licenceUrl: https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE
+  origin: ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs, portrait-linnea-holm)
+  aiGenerated: false
+  generator: ''
+  modifications: mirrored and the background recoloured by webconsulting, converted to WebP
+  alt: ''
+  title: ''
+  description: ''
 - source: assets/_astro/fonts/1320f1282db19898.woff2
   sha256: cf8daee3b83c1e662196c6e34e444bc41344d54bfeb4fb5351e197de6ce94539
   kind: font

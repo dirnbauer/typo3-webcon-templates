@@ -45,7 +45,9 @@ changed module ships together with a touched `boot.js` (or a cache flush).
 `boot.js` then
 
 1. adds `html.tpl-js` at once (CSS that needs JS goes under `.tpl-js`) and
-   `html.tpl-edit` when the page runs inside the Visual Editor (`window.veInfo`);
+   `html.tpl-edit` when the page runs inside the Visual Editor (`window.veInfo`) or is an
+   element library preview (`<html class="tpl-preview">`, Architecture.md §7), so motion
+   modules stay still there;
 2. imports every listed module in parallel and calls its `init(document)`;
    a failing module logs and leaves the others running;
 3. re-runs every `init()` when the Visual Editor posts `ve_reloadFrames`

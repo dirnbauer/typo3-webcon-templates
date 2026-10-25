@@ -38,7 +38,7 @@
             <f:if condition="{data.webcon_items}">
                 <div class="marquee" aria-hidden="true">
                     <div class="marquee__track">
-                        <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6}" as="round"><f:for each="{data.webcon_items}" as="word"><span>{word.title}<f:if condition="{word.accent}"> <em class="serif">{word.accent}</em></f:if><i class="slash"></i></span></f:for></f:for>
+                        <f:editMode><f:then><f:for each="{data.webcon_items}" as="word"><span>{word -> f:render.text(field: 'title')}<f:if condition="{word.accent}"> <em class="serif">{word -> f:render.text(field: 'accent')}</em></f:if><i class="slash"></i></span></f:for></f:then><f:else><f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6}" as="round"><f:for each="{data.webcon_items}" as="word"><span>{word.title}<f:if condition="{word.accent}"> <em class="serif">{word.accent}</em></f:if><i class="slash"></i></span></f:for></f:for></f:else></f:editMode>
                     </div>
                 </div>
                 <label class="marquee__pause"><input class="marquee__switch" type="checkbox" aria-label="{f:translate(key: 'marquee.pause', domain: domain)}" /><span class="marquee__pause-icon" aria-hidden="true"></span></label>

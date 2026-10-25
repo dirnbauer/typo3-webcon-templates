@@ -460,6 +460,8 @@ dialog.menu[open] { animation: quell-fade .35s var(--ease); }
 
 /* Upstream wrote the gap above the short text inline (style="margin-top:1rem"). */
 .contact .c-lead { margin-top: 1rem; }
+/* The text field (a div, so upstream's p + p gap misses it) keeps the same gap above and below. */
+.contact .c-copy, .contact .c-copy + .c-lines { margin-top: 1rem; }
 .contact .intro-c > * { max-width: 30ch; }
 .contact .c-lines a { display: inline-block; line-height: 24px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .3s; }
 .contact .c-lines a:hover { text-decoration-color: currentColor; }
@@ -576,6 +578,14 @@ a.send:hover .arr { transform: translateX(.3em); }
 .people--n3 .persons { --cols: 3; }
 .person { display: flex; flex-direction: column; gap: .5rem; padding-top: .8rem; border-top: 1px solid var(--line); }
 .person-ph { aspect-ratio: 4 / 5; margin-bottom: .7rem; }
+/* One person ("this year's student") would stand alone in a row of four: the portrait takes the
+   head's first third and the name, role, training and bio stand beside it in the heading's column. */
+@media (min-width: 861px) {
+  .people--n1 .persons { --cols: 1; }
+  .people--n1 .person { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: repeat(5, auto) 1fr; column-gap: var(--gap); row-gap: .5rem; }
+  .people--n1 .person > * { grid-column: 2; }
+  .people--n1 .person > .person-ph { grid-column: 1; grid-row: 1 / -1; margin-bottom: 0; }
+}
 .person-h { font-size: 1.9rem; font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
 .person-cred { font-size: .8125rem; line-height: 1.35; color: var(--dim-text); }
 .person-bio { max-width: 34ch; margin-top: .5rem; }
@@ -709,4 +719,44 @@ a.send:hover .arr { transform: translateX(.3em); }
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
   .persons, .people--n3 .persons { --cols: 2; }
   .posts--n2 .cards, .posts--n4 .cards { --cols: 2; }
+}
+
+/* ------------------------------------------------------------ Visual Editor
+   Scoped with :has(ve-editable-text), so only the editing view changes. Headings that only screen
+   readers get (the hero's h1, the banner's h2) show as a plain line; the badge is one raw word in the
+   hero's corner; the timeline shows its names under the photos (as on the Work page) and the years
+   and photo captions take clicks. */
+.sr:has(ve-editable-text) { position: relative; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; font-size: 1.1rem; }
+.stage > .sr:has(ve-editable-text) { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: calc(9vw + 2.5rem); color: #fff; }
+.wide > .sr:has(ve-editable-text) { padding: 0 0 .8rem; }
+.hero .word:has(ve-editable-text) { font-size: 9vw; animation: none; transform: none; }
+.year:has(ve-editable-text), .ph > .cap:has(ve-editable-text) { pointer-events: auto; }
+@media (min-width: 861px) {
+  .work:has(ve-editable-text) .item + .item { margin-top: 6.5rem; }
+  .work:has(ve-editable-text) .item h3, .work:has(ve-editable-text) .item.l h3 { position: static; max-width: none; margin-top: .8rem; font-size: 1.3rem; text-align: left; opacity: 1; transform: none; pointer-events: auto; }
+  .work:has(ve-editable-text) .item h3 small { font-size: .62em; }
+}
+.ix-d:has(ve-editable-text) { grid-column: span 2; }
+@media (max-width: 860px) { .ix-d:has(ve-editable-text) { grid-column: 2; } .index--spec .ix-d:has(ve-editable-text) { grid-column: 1; } }
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) .menu-btn { right: 72px; }
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* A row on the practice grid: a hairline and the text in the two-thirds column, in .small. */
+.qnote { display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gap); padding: 0 var(--pad) 8vh; }
+.qnote-in { grid-column: 2; display: grid; gap: .5rem; padding-top: .9rem; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; color: rgba(228, 230, 225, .72); }
+.qnote-in p { margin: 0; max-width: 62ch; }
+.qnote-in p + p { font-size: .75rem; }
+.qnote-in a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.qnote-in a:hover { text-decoration-color: currentColor; }
+@media (max-width: 760px) {
+  .qnote { grid-template-columns: 1fr; }
+  .qnote-in { grid-column: 1; }
 }

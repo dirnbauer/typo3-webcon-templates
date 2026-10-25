@@ -2,10 +2,15 @@
 # EXT:form definition per Resources/Private/Forms/_shared/README.md: prototype "standard", Ocra
 # markup from the theme set's form.templates.* settings (Resources/Private/Themes/Ocra/Form/), the
 # upstream class names come from the theme partials (.fgk, .fgk-field, .fgk-qty, .fgk-row);
-# honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded. The piece options
+# honeypot on, the finishers below (store, mail, confirm), no uploads. The piece options
 # are the pieces of the kiln section and of the shop's six shelves, in shelf order (vases, bowls,
 # plates, cups, pitchers and jars, seconds): "Order this" links preselect them (#piece=Dune%20vase,
 # JS module topic). Confirmation message: headline|line|link back to the form (theme template).
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7926),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7926, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: ocraOrder
 label: 'Ocra: order a piece'
 type: Form
@@ -17,6 +22,23 @@ renderingOptions:
     enable: true
     formElementToUse: Honeypot
 finishers:
+  -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7926
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Ocra: order request from {name}'
+      recipients:
+        forms@example.com: 'Ocra (demo studio)'
+      senderAddress: no-reply@example.com
+      senderName: 'Ocra website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Order request'
   -
     identifier: Confirmation
     options:
@@ -151,9 +173,8 @@ renderables:
               minimum: 2
               maximum: 80
       -
-        identifier: demo-note
+        identifier: privacy-note
         type: StaticText
         label: ''
         properties:
-          ocraStyle: sr
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We keep what you send for 3 months, then delete it. <a href="t3://page?uid=101">Privacy policy</a>'

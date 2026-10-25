@@ -3,7 +3,7 @@
 name: webcon-templates/statement
 typeName: webcon_templates_statement
 title: 'Statement'
-description: 'Renders a short editorial statement: eyebrow, large headline, lead and optional rich text, with a few images, small notes and figures around it. Use it for: an approach or philosophy section, a studio introduction, one bold sentence between sections.'
+description: 'Renders a short editorial statement: eyebrow, large headline, lead and optional rich text, with a few images, small notes and figures around it. Use it for: an approach or philosophy section, a studio introduction, one bold sentence between sections. Prefer ''Split'' when the text belongs beside one main image.'
 group: webcon_templates
 prefixFields: false
 fields:

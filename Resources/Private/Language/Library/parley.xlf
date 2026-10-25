@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="webcon_templates_library_parley" original="EXT:webcon_templates/Resources/Private/Language/Library/parley.xlf">
+    <unit id="webcon_templates_hero.title">
+      <segment>
+        <source>Opening and page titles</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.description">
+      <segment>
+        <source>Renders the title band that opens a new Parley page: a pill badge, the headline with a grey italic second line, the lede and up to three stat chips on the right, an orange button, and a wide painting below. It is the page’s h1. Use it for: the top of a workflow, feature, customers or company page.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.short">
+      <segment>
+        <source>The **page title band** of a new page: headline with a grey italic line, lede, **stat chips** and a button above a wide painting. Ideal for *a new workflow page*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.keywords">
+      <segment>
+        <source>page title | opening | hero | headline | stats | workflow page | lede | painting | h1 | page header || title band | top of page | intro | key figures | stat chips | badge | subtitle | header band | first screen | section opener | cover | page head | lead text | artwork | feature page | product page | landing | numbers | banner | page intro</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_hero.group">
+      <segment>
+        <source>Openings</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.title">
+      <segment>
+        <source>Logos and integrations</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.description">
+      <segment>
+        <source>Renders the integrations band in its “Integrations, two moving rows” variant: a badge, a centred headline with a grey italic second line and a lede, then two rows of tool tiles drifting in opposite directions, with a pause switch below. The client strip variant shows grey customer wordmarks instead. Use it for: the tools a workflow connects to, the customers who use Parley.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.short">
+      <segment>
+        <source>Two **moving rows of tool tiles** under a centred headline, with a pause switch. Switch to the **client strip** for customer wordmarks. Ideal for *the tools a workflow connects*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.keywords">
+      <segment>
+        <source>integrations | logos | tools | connected apps | client logos | marquee | tool tiles | customers | partners | stack || apps | connectors | tech stack | moving rows | ticker | wordmarks | brand strip | trusted by | logo wall | sync | ecosystem | add-ons | plugins | software | crm | calendar | video calls | call stack | icons | compatibility</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_logos.group">
+      <segment>
+        <source>Product tour</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.title">
+      <segment>
+        <source>Feature and workflow cards</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.description">
+      <segment>
+        <source>Renders Parley’s cards in their tiles variant: a badge, headline and lede above a grid of tiles, each with a small group tag, a title, a short text and a link with a chevron. The other variants are the numbered “Why Parley” cards that open and the product features with one wide card. Use it for: workflow templates, features, principles, promises.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.short">
+      <segment>
+        <source>A grid of **workflow tiles** with a group tag, title, text and link, under a badge, headline and lede. Ideal for *templates, features or promises*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.keywords">
+      <segment>
+        <source>cards | tiles | workflows | templates | features | grid | use cases | benefits | why parley | principles || feature cards | workflow tiles | card grid | overview | tags | categories | link cards | services | capabilities | numbered cards | product features | highlights | promises | values | modules | catalogue | solutions | playbook | note templates | teasers</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cards.group">
+      <segment>
+        <source>Product tour</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.title">
+      <segment>
+        <source>Tabs with screens</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.description">
+      <segment>
+        <source>Renders a tabbed product tour: in the delegation variant a badge, headline and lede, then a vertical list of features with the orange pixel chevron, the open one showing its description, beside the product screen it switches; it works without JavaScript. The how-it-works variant puts white pills over a painted panel. Use it for: the steps of a workflow, what happens before, during and after a task, a feature tour.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.short">
+      <segment>
+        <source>A **list of features beside a product screen**: pick one and its screen and description open. Switch to **pills over a painting** for how it works. Ideal for *a feature tour*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.keywords">
+      <segment>
+        <source>tabs | screens | product tour | features | screenshots | how it works | steps | delegation | demo | walkthrough || tab list | switcher | app screen | mockup | ui screens | feature list | step by step | process | flow | guided tour | pills | panels | call stages | tour | interface | preview | product screens | onboarding steps | stages | capabilities tour</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_tabs.group">
+      <segment>
+        <source>Product tour</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.title">
+      <segment>
+        <source>What people say</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.description">
+      <segment>
+        <source>Renders the reviews band: a badge, a centred headline with a grey italic second line and a lede, then review cards drifting across the full width, each with the quote, a round portrait, the name and the role; it pauses on hover and has a pause switch. Use it for: customer reviews, quotes from a launch, feedback on one workflow.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.short">
+      <segment>
+        <source>**Review cards** drifting across the page, each with a quote, portrait, name and role, under a centred headline. Ideal for *what customers say about one workflow*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.keywords">
+      <segment>
+        <source>testimonials | reviews | quotes | what people say | customer feedback | ratings | marquee cards | portraits | social proof | references || recommendations | user stories | voices | praise | endorsements | review cards | moving cards | carousel | slider | client quotes | feedback | avatars | names and roles | word of mouth | trust | happy customers | case quotes | opinions | experiences | kudos</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_testimonials.group">
+      <segment>
+        <source>Customer proof</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment>
+        <source>Proof quote with a figure</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment>
+        <source>Renders the proof card: a centred badge and headline, then one quote card with the client’s wordmark (grey until hover), the quote, the person with a small round portrait and their role, and one key figure with its label on the right. Use it for: a customer result, the proof below a workflow, one number worth remembering.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment>
+        <source>One **customer quote with a key figure**: wordmark, quote, person and **a number that proves it**. Ideal for *the proof below a workflow*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment>
+        <source>quote | key figure | proof | customer result | statistic | case quote | metric | in production | client logo | impact || blockquote | number | kpi | outcome | roi | success metric | pull quote | testimonial card | evidence | headline figure | stat | customer voice | wordmark | result | percentage | savings | time saved | benchmark | highlight number | story quote</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment>
+        <source>Customer proof</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.title">
+      <segment>
+        <source>Text with image or before and after</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.description">
+      <segment>
+        <source>Renders text beside a painting or screen: a badge, a headline with a grey italic second line, rich text with lists and a button, the image on the right or, with the image position set to left, on the left. The before-and-after variant compares two columns, such as with Parley and by hand, row by row. Use it for: customer stories, a feature explained, a workflow compared with doing it manually.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.short">
+      <segment>
+        <source>**Text beside a painting**: badge, headline, rich text and a button. Or compare **before and after** in two columns. Ideal for *a customer story*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.keywords">
+      <segment>
+        <source>text and image | customer story | before and after | case study | split | story | comparison | image left | image right | editorial || two columns | text with picture | success story | feature explained | side by side | media and text | narrative | results | with and without | manual vs automated | about | explainer | rich text | painting | screen beside text | article block | highlights | outcome | proof story | content block</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_split.group">
+      <segment>
+        <source>Customer proof</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.title">
+      <segment>
+        <source>Pricing and comparison</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.description">
+      <segment>
+        <source>Renders Parley’s plans: a badge, headline and lede, the Monthly / Annual switch with its discount chip, then plan cards with the price, the billing line, a short text, a feature list (features marked “no” are greyed out) and a button; the featured plan sits on the painted cloud. The comparison variant draws a table of plans and features. Use it for: plans, add-ons, prices per seat.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.short">
+      <segment>
+        <source>**Plan cards** with a **monthly / annual switch**, feature lists and a featured plan on a painted cloud. Ideal for *an add-on priced per seat*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.keywords">
+      <segment>
+        <source>pricing | plans | prices | monthly | annual | seats | subscription | billing | compare plans | free trial || cost | fees | tiers | packages | price cards | plan cards | per seat | discount | yearly | toggle | comparison table | upgrade | enterprise | team plan | starter | add-on | rates | checkout | license | how much</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_pricing.group">
+      <segment>
+        <source>Pricing &amp; questions</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.title">
+      <segment>
+        <source>Questions answered</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.description">
+      <segment>
+        <source>Renders the questions section: on the left a badge, the headline, a short line with a button and the pixel mosaic; on the right the questions as native disclosure rows with a dashed plus, the answers readable without JavaScript. Use it for: security and privacy questions, billing questions, anything people ask before they sign up.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.short">
+      <segment>
+        <source>**Questions that open** beside a headline, a short line and a **button**, with the pixel mosaic. Ideal for *security, privacy or billing questions*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.keywords">
+      <segment>
+        <source>faq | questions | answers | accordion | data residency | security questions | help | privacy | support | objections || q&amp;a | frequently asked | disclosure | expandable | knowledge base | common questions | explainer box | details | gdpr | compliance | dpa | where is my data | trust center | answers list | troubleshooting | info | clarifications | buyer questions | before you sign up | toggle list</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_faq.group">
+      <segment>
+        <source>Pricing &amp; questions</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.title">
+      <segment>
+        <source>Call to action and sign-up</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.description">
+      <segment>
+        <source>Renders the closing band: a painting in a rounded panel, a large headline with an italic second line, the lede and an orange button. Its other variants are the centred band of the error page and the waitlist sign-up with an e-mail form and faces. Use it for: the end of a page, a trial offer, a launch.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.short">
+      <segment>
+        <source>A **painted closing band** with a big headline, a lede and **one orange button**. Ideal for *the end of a page* or a free trial.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.keywords">
+      <segment>
+        <source>call to action | sign up | get started | try free | banner | closing band | waitlist | conversion | button | painted sunset || cta | start trial | register | join | final call | promo | signup band | offer | action band | next step | invitation | artwork band | footer cta | launch | early access | onboarding | start now | subscribe | hero band | page end</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_cta.group">
+      <segment>
+        <source>Get started</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment>
+        <source>Contact methods and form</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment>
+        <source>Renders the contact section: a heading, then a list of contact methods on the left, each with its icon (mail, press, place), title, a short text and the address to write to, and on the right Parley’s form on a panel of painted clouds. The form is a Form element from the data folder. Use it for: demo requests, security reviews, sales and support contact.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment>
+        <source>**Contact methods with icons** and addresses beside **Parley’s form** on a panel of painted clouds. Ideal for *booking a demo* or a security review.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment>
+        <source>contact | form | book a demo | email | contact methods | sales | get in touch | message | support team | address || enquiry | write to us | demo request | contact form | reach us | inbox | security review | office | location | phone | talk to sales | request | feedback form | callback | mail | partnerships | press | get a quote | help desk | send message</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment>
+        <source>Get started</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.title">
+      <segment>
+        <source>Blog posts</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.description">
+      <segment>
+        <source>Renders blog posts as cards with the painted cover, the category and the title, read from the pages you choose (related variant, as below a post), or the whole blog as one large featured post, a dated side list and a card grid (featured variant). Use it for: related reading, a post list on a topic page, the blog.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.short">
+      <segment>
+        <source>**Post cards with painted covers**, category and title, from pages you pick. Or the whole blog with a **featured post**. Ideal for *reading next*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.keywords">
+      <segment>
+        <source>blog | posts | articles | related posts | read next | news | covers | featured post | categories | engineering notes || stories | updates | magazine | article cards | teasers | latest posts | post grid | reading list | journal | insights | resources | knowledge | blog list | recommended | announcements | product updates | guides | archive | editorial | more to read</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_posts.group">
+      <segment>
+        <source>Company &amp; blog</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.title">
+      <segment>
+        <source>Authors and people</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.description">
+      <segment>
+        <source>Renders a row of people in the style of the blog’s byline: a badge, headline and lede, then each person with a small round portrait, the name and the company with their role. In the data folder the same element holds the blog’s authors. Use it for: the hosts of a session, the authors of a guide, the people behind a workflow.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.short">
+      <segment>
+        <source>**People as bylines**: a small round portrait, the name and the role, under a badge and headline. Ideal for *the hosts of a live session* or a guide’s authors.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.keywords">
+      <segment>
+        <source>authors | people | team | hosts | speakers | bylines | portraits | writers | contributors | experts || staff | members | presenters | webinar | live session | profiles | names and titles | avatars | who we are | colleagues | editors | guest | panel | crew | faces | biography | roles | moderators | about the authors | humans</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_team.group">
+      <segment>
+        <source>Company &amp; blog</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.title">
+      <segment>
+        <source>Numbered sections</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.description">
+      <segment>
+        <source>Renders a document in numbered sections: a date badge, the headline, an intro, then each section with its large number, a title and rich text, and a button at the end. Use it for: terms, a recording or data addendum, release notes, a policy in plain English.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.short">
+      <segment>
+        <source>A document in **numbered sections**, each with title and text, under a **date badge** and intro. Ideal for *terms, policies or release notes*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.keywords">
+      <segment>
+        <source>terms | numbered sections | legal | policy | release notes | addendum | conditions | changelog | recording terms | document || terms and conditions | legal text | clauses | agreement | rules | consent | privacy policy | updated date | sections | numbered list | contract | fine print | guidelines | plain english | articles | versions | releases | compliance text | code of conduct | statement</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_itemlist.group">
+      <segment>
+        <source>Company &amp; blog</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

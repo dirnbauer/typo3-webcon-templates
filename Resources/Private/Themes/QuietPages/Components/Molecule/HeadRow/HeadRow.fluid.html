@@ -2,7 +2,8 @@
 <f:comment>
     The head of a home section (upstream "Latest writing" / "Browse by section"): the serif section
     heading (slot "heading"), an optional muted lead below it, and a quiet text link with an arrow
-    on the right ("View the archive →").
+    on the right ("View the archive →"). Slots "lead" and "label" replace the lead and the link text
+    (inline-editable fields in the Visual Editor).
 </f:comment>
 <f:argument name="id" type="string" />
 <f:argument name="level" type="int" optional="{true}" default="2" />
@@ -11,11 +12,13 @@
 <f:argument name="label" type="string" optional="{true}" default="" />
 <f:argument name="class" type="string" optional="{true}" default="flex flex-wrap items-end justify-between gap-6" />
 <f:variable name="heading"><f:slot name="heading" /></f:variable>
+<f:variable name="leadContent"><f:slot name="lead" /></f:variable>
+<f:variable name="labelContent"><f:slot name="label" /></f:variable>
 <div class="{class}">
     <f:if condition="{lead}">
-        <f:then><div><quietpages:atom.heading level="{level}" id="{id}" class="serif text-section font-normal">{heading -> f:format.raw()}</quietpages:atom.heading><p class="mt-3 max-w-md text-body">{lead}</p></div></f:then>
+        <f:then><div><quietpages:atom.heading level="{level}" id="{id}" class="serif text-section font-normal">{heading -> f:format.raw()}</quietpages:atom.heading><p class="mt-3 max-w-md text-body"><f:if condition="{leadContent -> f:format.trim()}"><f:then>{leadContent -> f:format.raw()}</f:then><f:else>{lead}</f:else></f:if></p></div></f:then>
         <f:else><quietpages:atom.heading level="{level}" id="{id}" class="serif text-section font-normal">{heading -> f:format.raw()}</quietpages:atom.heading></f:else>
     </f:if>
-    <f:if condition="{href} && {label}"><a href="{href}" class="group inline-flex items-center gap-1.5 text-sm font-medium">{label}<quietpages:atom.icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" /></a></f:if>
+    <f:if condition="{href} && {label}"><a href="{href}" class="group inline-flex items-center gap-1.5 text-sm font-medium"><f:if condition="{labelContent -> f:format.trim()}"><f:then>{labelContent -> f:format.raw()}</f:then><f:else>{label}</f:else></f:if><quietpages:atom.icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" /></a></f:if>
 </div>
 </html>

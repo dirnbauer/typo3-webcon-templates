@@ -2,7 +2,7 @@
 <f:comment>A static text of a definition (the demo note) as upstream's quiet .form-note line, in the element's container class.</f:comment>
 <formvh:renderRenderable renderable="{element}">
     <div class="{element.properties.containerClassAttribute}">
-        <f:if condition="{element.properties.text}"><p class="form-note">{formvh:translateElementProperty(element: element, property: 'text')}</p></f:if>
+        <f:if condition="{element.properties.text}"><p class="form-note">{formvh:translateElementProperty(element: element, property: 'text') -> f:sanitize.html() -> f:transform.html() -> f:format.stripTags(allowedTags: '<a><strong><em><b><i><br>')}</p></f:if>
     </div>
 </formvh:renderRenderable>
 </html>

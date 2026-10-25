@@ -21,3 +21,11 @@ webconTemplates:
     # 7074 Transit, 7075 Power, 7076 Land, 7077 Colophon, 7078 Picture credits (a link to the
     # colophon's credits). The footer's "More" list: Colophon and Picture credits.
     footerPages: '7077,7078'
+# Visual Editor "+" panel (Architecture.md §7): this template's "Element library" folder (seeded from the
+# site definition's library list), only this extension's elements, only those with a demo record, in
+# the template's own words (Resources/Private/Language/Library/halftone.xlf + de).
+elementLibrary:
+  storagePid: 7907
+  hosts: webcon_templates
+  onlySeeded: true
+  labels: 'EXT:webcon_templates/Resources/Private/Language/Library/halftone.xlf'

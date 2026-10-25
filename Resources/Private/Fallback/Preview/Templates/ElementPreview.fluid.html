@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Element library preview (base set elementLibraryPreview, Architecture.md §7): exactly one record
+    of the site's library folder, rendered by the theme's own skin, with the theme's assets
+    (partial PreviewAssets: the neutral one below, or the theme's override in
+    Themes/<Theme>/Templates/Partials/) and body tag, without header, footer or navigation.
+    {content} is the CONTENT object's output (already rendered HTML).
+</f:comment>
+<f:render partial="PreviewAssets" arguments="{settings: settings, site: site}" />
+<main id="main-content" class="tpl-element-preview">
+    <f:format.raw>{content}</f:format.raw>
+</main>
+</html>

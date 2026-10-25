@@ -25,6 +25,11 @@
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "#/$defs/page" }
+    },
+    "library": {
+      "description": "Demo records of the Visual Editor element library (Architecture.md section 7): seeded in this order into the template's \"Element library\" sysfolder (7900 + section 2 rank - 1, the site's elementLibrary.storagePid), at most one record per CType. The picker maps each CType to its record and copies it into the page.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/libraryEntry" }
     }
   },
   "$defs": {
@@ -89,7 +94,7 @@
       }
     },
     "flexform": {
-      "description": "Sheet => field => value for pi_flexform, e.g. { \"sDEF\": { \"settings.persistenceIdentifier\": \"EXT:…/contact.form.yaml\" } }.",
+      "description": "Sheet => field => value for pi_flexform, e.g. { \"sDEF\": { \"settings.persistenceIdentifier\": \"{{form:contact}}\" } } (the uid of the seeded form_definition record of Resources/Private/Forms/<Theme>/contact.form.yaml).",
       "type": "object",
       "additionalProperties": {
         "type": "object",
@@ -106,6 +111,25 @@
         "table": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
         "ctype": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
         "colPos": { "type": "integer", "minimum": 0 },
+        "layout": { "type": "integer", "minimum": 0 },
+        "frame_class": { "type": "string" },
+        "header_layout": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "imageorient": { "type": "integer", "minimum": 0 },
+        "hidden": { "type": "boolean" },
+        "fields": { "$ref": "#/$defs/fields" },
+        "files": { "$ref": "#/$defs/files" },
+        "collections": { "$ref": "#/$defs/collections" },
+        "flexform": { "$ref": "#/$defs/flexform" }
+      }
+    },
+    "libraryEntry": {
+      "description": "A tt_content record of the element library folder; key defaults to the CType without the webcon_templates_ prefix (the archetype name).",
+      "type": "object",
+      "required": ["ctype"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "ctype": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
         "layout": { "type": "integer", "minimum": 0 },
         "frame_class": { "type": "string" },
         "header_layout": { "type": "integer", "minimum": 0, "maximum": 100 },

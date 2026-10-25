@@ -32,6 +32,8 @@ final class SiteSeeder
         private readonly ReferenceIndex $referenceIndex,
         private readonly CacheManager $cacheManager,
         private readonly ReservationService $reservation,
+        // Nullable: a dependency-injection container compiled before this argument existed still builds the seeder.
+        private readonly ?FormDefinitionSeeder $forms = null,
     ) {}
 
     /**
@@ -96,6 +98,7 @@ final class SiteSeeder
             $this->referenceIndex,
             $this->cacheManager,
             $this->reservation,
+            $this->forms,
         ))->execute();
     }
 }

@@ -9,8 +9,8 @@
     </unit>
     <unit id="description">
       <segment state="final">
-        <source>Renders prices as notes or plan cards, each with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans.</source>
-        <target>Rendert Preise als Notizen oder Tarifkarten mit Name, Preis, Zeitraum, Badge und Leistungsliste, optional mit einem Monat-Jahr-Umschalter, der ohne JavaScript funktioniert. Einsetzen für: Honorare, Mitgliedschaften, Abo-Tarife.</target>
+        <source>Renders prices as notes, plan cards or a comparison table, each plan with name, price, period, badge and a feature list, with an optional monthly and annual switch that works without JavaScript. Use it for: fees, memberships, subscription plans. Prefer &apos;Facts&apos; for plain label and value pairs without plans or buttons.</source>
+        <target>Rendert Preise als Notizen, Tarifkarten oder Vergleichstabelle, jeder Tarif mit Name, Preis, Zeitraum, Badge und Leistungsliste, optional mit einem Monat-Jahr-Umschalter, der ohne JavaScript funktioniert. Einsetzen für: Honorare, Mitgliedschaften, Abo-Tarife. Für schlichte Paare aus Bezeichnung und Wert ohne Tarife oder Buttons besser &apos;Fakten&apos; verwenden.</target>
       </segment>
     </unit>
     <unit id="palettes.pricing_heading.label">

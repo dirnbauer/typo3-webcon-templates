@@ -196,6 +196,23 @@
 .coach h3 a:hover, .coach:has(.coach__photo:hover) h3 a { text-decoration-color: currentColor; }
 .coach__photo { display: block; width: 100%; height: 100%; }
 .coach .coach__bio + .coach__about { margin-top: 10px; }
+/* One or two coaches (upstream's row holds four, two below 1101 px): each coach takes two tracks as
+   a portrait-and-text card, a lone coach the whole row. The card is a subgrid, so the portrait keeps
+   the width of a coach in a full row and the text starts on the next track. Full rows unchanged. */
+.coaches__grid > .coach:only-child { grid-column: 1 / -1; }
+@media (width > 1100px) {
+  .coaches__grid > .coach:is(:first-child:nth-last-child(2), :nth-child(2):last-child) { grid-column: span 2; }
+}
+.coaches__grid > .coach:only-child { display: grid; grid-template-columns: subgrid; grid-template-rows: repeat(4, auto) 1fr; row-gap: 0; }
+.coaches__grid > .coach:only-child > .coach__media { grid-column: 1; grid-row: 1 / -1; }
+.coaches__grid > .coach:only-child > :not(.coach__media) { grid-column: 2 / -1; max-width: 56ch; }
+.coaches__grid > .coach:only-child > h3 { margin-top: 0; }
+@media (width > 1100px) {
+  .coaches__grid > .coach:is(:first-child:nth-last-child(2), :nth-child(2):last-child) { display: grid; grid-template-columns: subgrid; grid-template-rows: repeat(4, auto) 1fr; row-gap: 0; }
+  .coaches__grid > .coach:is(:first-child:nth-last-child(2), :nth-child(2):last-child) > .coach__media { grid-column: 1; grid-row: 1 / -1; }
+  .coaches__grid > .coach:is(:first-child:nth-last-child(2), :nth-child(2):last-child) > :not(.coach__media) { grid-column: 2 / -1; }
+  .coaches__grid > .coach:is(:first-child:nth-last-child(2), :nth-child(2):last-child) > h3 { margin-top: 0; }
+}
 
 /* Photo beside text (split variant 14, pages beyond upstream): upstream's rounded photo and
    type, the photo left (or right), the facts as the dashed opening-hours rows. */
@@ -243,3 +260,40 @@
    1.2em), which lifts the pill a little in the centred box; the EXT:form version reserves the same
    room, so the pill sits where upstream's does. */
 .newsletter__form:has(> .subscribe) { padding-bottom: calc(12px + var(--fs-xs) * 1.2); }
+/* The privacy note of the newsletter form takes that status line itself (the Form template
+   renders notes after the pill): no reserved room then, the note in upstream's quiet line. */
+.newsletter__form:has(> .subscribe__note) { padding-bottom: 0; }
+.subscribe__note .form-note { margin: 12px 0 0; padding-left: 18px; line-height: 1.2; }
+.form-note a { text-decoration: underline; text-underline-offset: 2px; }
+.form-note a:hover { color: var(--color-ink); }
+
+/* ---------------------------------------------------------------- Visual Editor
+   Scoped with :has(ve-editable-text), so only the editing view changes: the closing band's ticker
+   stands still with one run of words (wrapping, every word reachable), the pose list opens every
+   area's text, and the timetable shows the day's name (visually hidden on the page, the pills
+   name the day) with the short day beside it. */
+.marquee__track:has(ve-editable-text) { display: flex; flex-wrap: wrap; animation: none; white-space: normal; padding-inline: var(--gutter); }
+.tpl-js .focus__tabs:has(ve-editable-text) .focus__tab .focus__tab-text { grid-template-rows: 1fr; margin-top: 6px; }
+.tpl-js .schedule__day:has(ve-editable-text) { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; margin: 0 0 8px; font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; font-weight: 400; }
+.schedule__short { margin-left: .5em; font-size: .6em; color: var(--color-muted); }
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) .site-header > .container { padding-right: 72px; }
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* A line in the container between the closing photo band and the footer: Inter Tight small print
+   in the stone grey, a hairline under it, then the footer's columns. */
+.section-note { padding: 40px 0 0; }
+.section-note + * { margin-top: 0; }
+.note__copy { display: grid; gap: 6px; padding-bottom: 32px; border-bottom: 1px solid var(--color-line); font-size: var(--fs-small); line-height: 1.6; color: var(--color-stone); }
+.note__copy p { margin: 0; max-width: 72ch; }
+.note__copy p + p { font-size: var(--fs-xs); }
+.note__copy a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line); }
+.note__copy a:hover { text-decoration-color: currentColor; }
+main:has(> .section-note:last-child) + .site-footer { padding-top: 48px; }

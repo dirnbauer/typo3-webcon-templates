@@ -3,7 +3,7 @@
 name: webcon-templates/contact
 typeName: webcon_templates_contact
 title: 'Contact'
-description: 'Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site''s forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information.'
+description: 'Renders a contact or booking section: headline, text, address, facts such as hours or phone numbers, an image, and one form element from the site''s forms folder. Use it for: reservations, booking an appointment, project enquiries, visiting information. Prefer ''Call to action'' for a short closing prompt with buttons and no contact details.'
 group: webcon_templates
 prefixFields: false
 fields:

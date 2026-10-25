@@ -528,3 +528,50 @@ button.facet {
     text-align: right;
   }
 }
+
+/* ---------------------------------------------------------------- Visual Editor */
+/* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
+   text-transform: an uppercase label edited in place would be saved in capitals. Editables show
+   the field as typed. */
+ve-editable-text { text-transform: none !important; }
+/* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
+   edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
+   the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
+   the element library's previews (html.tpl-preview, which have no header). */
+html.tpl-edit:not(.tpl-preview) .site-header > .shell { padding-right: 72px; }
+
+/* The privacy note's link (form definitions, StaticText inline HTML): underlined, as text links are. */
+.qp-note a, .qp-subscribe-note a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* -------------------------------------------------------------- Photo beside a story, right */
+/* The upstream bundle (upstream.generated.css) carries its own copy of the utilities layer after the
+   recompiled one, so its base .grid-cols-[minmax(0,1fr)] wins over a responsive column rule the
+   bundle does not have. Upstream only drew the photo on the left; the right one (imageorient 25)
+   needs its wide-screen columns here, or the photo collapses to nothing. */
+@media (width >= 64rem) {
+  .lg\:grid-cols-\[minmax\(0\,42rem\)_1fr\] { grid-template-columns: minmax(0, 42rem) 1fr; }
+}
+
+/* ---------------------------------------------------------------- Element library previews */
+/* A preview (<html class="tpl-preview">, Architecture.md §7) renders one record in
+   <main class="tpl-element-preview"> with no page around it: no header to slide under, no
+   breadcrumb row above a page title. The preview is as tall as the element (no page column), the
+   padding stands in for that row, and an element's top margin, which spaces it from the one above
+   on a page, gives way to it (the front-page opening's pull under the header included). */
+html.tpl-preview body[data-tpl-template="quiet-pages"] {
+  min-height: 0;
+}
+.tpl-element-preview {
+  padding-block: 3.5rem;
+}
+.tpl-element-preview > * {
+  margin-block-start: 0;
+}
+
+/* ---------- Note (core text, variant 90): the thank-you line above the footer ---------- */
+/* A short paragraph in the shell after the subscribe box, the footer's small print; the second
+   line in mono. */
+.qp-credit p { margin: 0; }
+.qp-credit p + p { margin-top: .4rem; font-family: var(--font-mono); font-size: .75rem; }
+.qp-credit a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line-strong); }
+.qp-credit a:hover { text-decoration-color: currentColor; }

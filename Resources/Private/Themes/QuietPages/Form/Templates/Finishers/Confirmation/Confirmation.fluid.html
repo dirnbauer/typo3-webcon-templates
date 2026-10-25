@@ -4,7 +4,7 @@
     templateRootPaths.20): in the subscribe box the status line under the heading (upstream's
     form status), in the contact card a short note with a way back to the empty form. The message
     is the finisher's plain text with the visitor's name filled in, printed escaped (the definitions
-    carry no markup, so a name such as "<b>Reader</b>" stays text); nothing was sent or stored.
+    carry no markup, so a name such as "<b>Reader</b>" stays text); the submission itself is stored (StoreSubmission, 3 months) and mailed (EmailToReceiver).
 </f:comment>
 <f:if condition="{form.renderingOptions.qpLayout} == 'subscribe'">
     <f:then>

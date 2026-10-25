@@ -3,7 +3,7 @@
 name: webcon-templates/split
 typeName: webcon_templates_split
 title: 'Split'
-description: 'Renders text beside an image: headline, rich text, an optional quote with its author, and a column of points or facts, with the image on the left or right. Use it for: a concept or about section, a chef or founder portrait, a feature with its specification, a before and after comparison.'
+description: 'Renders text beside an image: headline, rich text, an optional quote with its author, and a column of points or facts, with the image on the left or right. Use it for: a concept or about section, a chef or founder portrait, a feature with its specification, a before and after comparison. Prefer ''Statement'' for a headline-led section without an image beside the text.'
 group: webcon_templates
 prefixFields: false
 fields:

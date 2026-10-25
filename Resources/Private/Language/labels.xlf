@@ -11,6 +11,14 @@
         <source>Standard</source>
       </segment>
     </unit>
+    <unit id="variant.note">
+      <notes>
+        <note>Core text, layout 90: a small closing note in the theme's small print.</note>
+      </notes>
+      <segment>
+        <source>Note: one or two quiet lines</source>
+      </segment>
+    </unit>
     <unit id="page.skipToContent">
       <segment>
         <source>Skip to content</source>

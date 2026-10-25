@@ -4,10 +4,15 @@
 #     (Resources/Private/Themes/Fernlow/Form/), the class names below are upstream's (.topics-grid
 #     and .topic sticky notes, .fields, .f, .chips, .form-note) so the template CSS styles the
 #     form as it is
-#   - core honeypot on, one Confirmation finisher, nothing mailed, stored or uploaded
+#   - core honeypot on, the finishers below (store, mail, confirm), no uploads
 #   - the topic radios keep upstream's values (data-topic), so /book#topic=Couples%20therapy
 #     ("Ask about this" links, JS module "topic"; a fragment, so no cHash) preselects the same
 #     note as upstream's script did
+# Seed source (Documentation/Developer/Architecture.md §3, forms storage): the seeder writes this
+# definition as a form_definition record into the template's "Form data" folder (7923),
+# where editors change it in the Forms module. Finishers: StoreSubmission (one record per
+# submission in 7923, deleted after 3 months), EmailToReceiver (placeholder addresses; the site
+# settings webconTemplates.forms.* replace them), Confirmation. The privacy note says so.
 identifier: fernlowBooking
 label: 'Fernlow: free intro call request'
 type: Form
@@ -18,6 +23,23 @@ renderingOptions:
     enable: true
     formElementToUse: Honeypot
 finishers:
+  -
+    identifier: StoreSubmission
+    options:
+      storagePid: 7923
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Fernlow: intro call request from {name}'
+      recipients:
+        forms@example.com: 'Fernlow (demo practice)'
+      senderAddress: no-reply@example.com
+      senderName: 'Fernlow website'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+      title: 'Intro call request'
   -
     identifier: Confirmation
     options:
@@ -163,9 +185,9 @@ renderables:
           containerClassAttribute: form-note
           text: 'This form only books a call. Share just what we need for that: your name, a way to reach you and a time that suits. Please don’t send medical or other personal details.'
       -
-        identifier: demo-note
+        identifier: retention-note
         type: StaticText
         label: ''
         properties:
           containerClassAttribute: credit
-          text: 'Demo form: nothing you enter here is sent or stored.'
+          text: 'We keep this request for 3 months, then delete it. <a href="t3://page?uid=101">Privacy policy</a>'

@@ -714,6 +714,32 @@ assets:
     generator: GPT Image 2.5 by OpenAI via nr-llm
     modifications: 'converted from PNG to WebP, metadata stripped'
     alt: 'Three small kiln cones in a lump of clay after a firing, two bent over, an orange cup behind them'
+  - source: derived/library-raku.webp
+    sha256: c0949a4ad4f4d182529fde85952e95f213c0712852a266ec2a9471ebd1ed7555
+    kind: content
+    role: library-raku
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (library-raku; Element library: opening demo record)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'A crackle-glazed raku bowl smoking on sawdust in a steel bin, a small kiln glowing orange behind it in a stone courtyard'
+  - source: derived/library-kids.webp
+    sha256: 7678b2edb01997a685be6564a6a7c06b63c98be91f569dcf01de5879ef27fec9
+    kind: content
+    role: library-kids
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: 'Build/Templates/ocra/image-prompts.json (library-kids; Element library: form row demo record)'
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP, metadata stripped'
+    alt: 'Small unglazed clay animals made by children, a snail, a hedgehog and a fish, beside a pinch pot on a wooden board'
 
   # Fonts (Astro release zip, self-hosted Google Fonts subsets) and their OFL texts.
   - source: extras/ocra-astro/public/fonts/OFL-Inter.txt

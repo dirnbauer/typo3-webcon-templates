@@ -3,7 +3,7 @@
 name: webcon-templates/cta
 typeName: webcon_templates_cta
 title: 'Call to action'
-description: 'Renders a call to action: headline, short text and one or two buttons, optionally over an image, with scrolling words or with an embedded newsletter form. Use it for: the closing band of a page, a newsletter sign-up, a waitlist invitation.'
+description: 'Renders a call to action: headline, short text and one or two buttons, optionally over an image, with a row of small avatars and a note, with scrolling words or with an embedded newsletter form. Use it for: the closing band of a page, a newsletter sign-up, a waitlist invitation. Prefer ''Contact'' when the section needs an address, opening hours or a full enquiry form.'
 group: webcon_templates
 prefixFields: false
 fields:

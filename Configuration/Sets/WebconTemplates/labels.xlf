@@ -231,5 +231,105 @@
         <source>Linked from every footer, also across sites. Default: the lab operator's privacy policy (page 101).</source>
       </segment>
     </unit>
+    <unit id="categories.webconTemplates.forms">
+      <segment>
+        <source>Form e-mail</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.forms.receiverAddress">
+      <segment>
+        <source>Receiver e-mail address</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.forms.receiverAddress">
+      <segment>
+        <source>Replaces the placeholder recipient (forms@example.com) of the template forms on this site. Empty: the placeholder stays (the lab's mail catcher gets it). Never a real personal address in the repository; use '%env(NAME)%'.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.forms.receiverName">
+      <segment>
+        <source>Receiver name</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.forms.receiverName">
+      <segment>
+        <source>Shown with the receiver address. Empty: the address itself.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.forms.senderAddress">
+      <segment>
+        <source>Sender e-mail address</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.forms.senderAddress">
+      <segment>
+        <source>Replaces the placeholder sender (no-reply@example.com). Empty: the installation's default sender (MAIL defaultMailFromAddress), else the placeholder. Use a domain the mail transport may send for.</source>
+      </segment>
+    </unit>
+    <unit id="settings.webconTemplates.forms.senderName">
+      <segment>
+        <source>Sender name</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.webconTemplates.forms.senderName">
+      <segment>
+        <source>Replaces the definition's sender name. Empty: the definition's own.</source>
+      </segment>
+    </unit>
+    <unit id="categories.webconTemplates.elementLibrary">
+      <segment>
+        <source>Element library</source>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.storagePid">
+      <segment>
+        <source>Element library folder</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.storagePid">
+      <segment>
+        <source>Page uid of this template's "Element library" sysfolder (7900 + the template's rank: Odera 7900 … Yoga Fitness 7909), seeded by webcon-templates:site:seed from the site definition's library list. The Visual Editor's "+" panel lists its records, and only records in this folder render through the preview page type.</source>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.previewTypeNum">
+      <segment>
+        <source>Preview page type</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.previewTypeNum">
+      <segment>
+        <source>typeNum of the page that renders one element library record on its own, with the template's CSS, fonts and scripts but without header, footer or navigation. Keep the default unless another extension uses it.</source>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.hosts">
+      <segment>
+        <source>Element providers</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.hosts">
+      <segment>
+        <source>Comma-separated extension keys whose elements the picker lists. Template sites list only their own: webcon_templates.</source>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.onlySeeded">
+      <segment>
+        <source>Only elements with a demo record</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.onlySeeded">
+      <segment>
+        <source>List and search only the element types that have a record in the library folder, so the picker offers exactly the elements this template styles.</source>
+      </segment>
+    </unit>
+    <unit id="settings.elementLibrary.labels">
+      <segment>
+        <source>Element labels of this site</source>
+      </segment>
+    </unit>
+    <unit id="settings.description.elementLibrary.labels">
+      <segment>
+        <source>An XLIFF file (EXT:…/x.xlf, plus a German de.x.xlf twin) whose units &lt;cType&gt;.title, .description, .short, .keywords and .group replace the shared labels in this site's picker, in the template's own words.</source>
+      </segment>
+    </unit>
   </file>
 </xliff>
