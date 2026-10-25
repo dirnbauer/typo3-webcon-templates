@@ -9,10 +9,11 @@ label: 'Template: Yoga Fitness'
 dependencies:
   - webconsulting/webcon-templates
   # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
-  # twelve archetypes Yoga Fitness skins, plus the child records. Listing them hides every other
+  # thirteen archetypes Yoga Fitness skins, plus the child records. Listing them hides every other
   # Content Block (Desiderio, Astryx …) from this site's wizard and record forms.
   - webcon-templates/hero
   - webcon-templates/statement
+  - webcon-templates/split
   - webcon-templates/cards
   - webcon-templates/tabs
   - webcon-templates/team

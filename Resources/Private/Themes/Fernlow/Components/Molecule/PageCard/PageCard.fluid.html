@@ -1,0 +1,30 @@
+<html xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A page as a card (the areas of work, the resources, "Read next"), drawn like a therapist of the
+    team section: the page's media in an arched frame, its subtitle on a butter tape note ("Worry,
+    panic, sleep", "4 min read"), the title as the card's one link (stretched over the whole card,
+    so the card is one target with one name), the abstract in the muted ink, the author of an
+    article, and a quiet cue (aria-hidden; the title names the link). wide = "Read next" and "The
+    others at Fernlow": the photo beside the text, the subtitle as a small berry line above the
+    title (a tape note would cover the small photo). page is
+    a pages record (Record API); the photo is decorative, the title names it. The card rises into
+    view (reveal, motion only).
+</f:comment>
+<f:argument name="page" type="object" />
+<f:argument name="href" type="string" />
+<f:argument name="id" type="string" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<f:argument name="wide" type="bool" optional="{true}" default="{false}" />
+<f:variable name="cover" value="" />
+<f:for each="{page.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<article class="page-card rv{f:if(condition: wide, then: ' page-card--wide')}" aria-labelledby="{id}" data-tpl-reveal>
+    <f:if condition="{cover}"><figure class="ph page-card-ph"><fernlow:atom.picture image="{cover}" maxWidth="1200" sizes="{f:if(condition: wide, then: '(min-width: 961px) 20vw, 40vw', else: '(min-width: 961px) 30vw, (min-width: 641px) 46vw, 80vw')}" decorative="{true}" /><f:if condition="{page.subtitle} && !{wide}"><span class="pic-note">{page.subtitle}</span></f:if></figure></f:if>
+    <div class="page-card-text">
+        <f:if condition="{page.subtitle} && {wide}"><p class="page-card-kicker">{page.subtitle}</p></f:if>
+        <fernlow:atom.heading level="{level}" id="{id}" class="page-card-h"><a href="{href}">{page.title}</a></fernlow:atom.heading>
+        <f:if condition="{page.abstract}"><p class="page-card-abs">{page.abstract}</p></f:if>
+        <f:if condition="{page.author}"><p class="page-card-by">{f:translate(key: 'posts.by', domain: 'webcon_templates.themes.fernlow', arguments: {author: page.author})}</p></f:if>
+        <span class="page-card-cue" aria-hidden="true">{f:translate(key: 'posts.more', domain: 'webcon_templates.themes.fernlow')} <fernlow:atom.icon name="arrow" size="18" /></span>
+    </div>
+</article>
+</html>

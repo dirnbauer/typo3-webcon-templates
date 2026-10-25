@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:quell="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Quell/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Quell skin of the "team" archetype (beyond the one-pager: the People page), variant 14 profiles,
+    set in the vocabulary of the practice stages: Quell's hairline head (Molecule/SubHead), then one
+    ruled column per person: the portrait (image, 4:5, black and white like the studio photos), the
+    name (title) as the column heading, the role (accent) as the label, the credentials (kicker) in
+    the small dim type of the facts, the bio (text) and, if set, one link (link, link_label). Four
+    across from 1100 px, two by two on tablets, one under the other on phones. Any other variant
+    renders the same columns.
+</f:comment>
+<f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="count">{data.webcon_items -> f:count()}</f:variable>
+<quell:layout.section class="people people--n{count}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: visible, then: 'c{data.uid}-h')}" label="{data.header}">
+    <f:if condition="{visible} || {data.eyebrow} || {data.lead}"><quell:molecule.subHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" /></f:if>
+    <f:if condition="{data.webcon_items}">
+        <ul class="persons" role="list">
+            <f:for each="{data.webcon_items}" as="person" iteration="i">
+                <li class="person" data-tpl-reveal>
+                    <f:for each="{person.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><quell:atom.photo image="{file}" class="ph person-ph" tag="div" maxWidth="1200" sizes="(min-width: 1100px) 24vw, (min-width: 561px) 46vw, 92vw" /></f:if></f:for>
+                    <h3 class="person-h" id="c{data.uid}-n{i.cycle}">{person -> f:render.text(field: 'title')}</h3>
+                    <f:if condition="{person.accent}"><p class="label person-role">{person -> f:render.text(field: 'accent')}</p></f:if>
+                    <f:if condition="{person.kicker}"><p class="person-cred">{person -> f:render.text(field: 'kicker')}</p></f:if>
+                    <f:if condition="{person.text}"><p class="small person-bio">{person -> f:render.text(field: 'text')}</p></f:if>
+                    <f:if condition="{person.link.url} && {person.link_label}"><p class="person-link"><f:link.typolink parameter="{person.link}">{person -> f:render.text(field: 'link_label')}</f:link.typolink></p></f:if>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+    <f:if condition="{data.cta_link.url} && {data.cta_label}"><div class="posts-act"><quell:molecule.send href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</quell:molecule.send></div></f:if>
+</quell:layout.section>
+</html>

@@ -457,7 +457,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-agent-wrong.webp
   sha256: cb5fe8a759d02aae5228e40728a82085a886ef3d02ad71f382931360e9ce9a99
   kind: content
@@ -471,7 +471,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-agentic-shift.webp
   sha256: a7d7759e8b97d7a859a91992739e5c3556a8ad54d25803b28227e68f22f3bff4
   kind: content
@@ -485,7 +485,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-customer-requests.webp
   sha256: 3b91d8cc2987201523604ff19cbad9cabf2f004975616a972a0b0afefb36263e
   kind: content
@@ -499,7 +499,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-escalation.webp
   sha256: 20da6972cba85f4b7efe6abae60ae34e63c32e2365d9e35bd3448374f66103f6
   kind: content
@@ -513,7 +513,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-minimal-agent.webp
   sha256: 86fda879a56a2dc4225ea6e8d529648bb1f6c97644b7f00afd62bfd3debb15b1
   kind: content
@@ -527,7 +527,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-onboarding.webp
   sha256: 77c357f62212ee04c52b012f0eae84d051a167f98f36b48e293afbe32caa8567
   kind: content
@@ -541,7 +541,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-parley-2.webp
   sha256: 3b5be5b7655c5ceab15b7b03c603ae33ae784ef2fc3e2d386350ac2725043ed1
   kind: content
@@ -555,7 +555,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-routing-layer.webp
   sha256: 7021da2618cd37e15ee1adecea22932255e24e90de6de395b76a8d4fc3dcce83
   kind: content
@@ -569,7 +569,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/post-smaller-models.webp
   sha256: c387eeab6b991fea6936f59bcc2689ee843ad8fcf8066401eef9b5243a9141a4
   kind: content
@@ -583,7 +583,7 @@ assets:
   origin: Build/Templates/parley/image-prompts.json
   aiGenerated: true
   generator: GPT Image 2.5 (OpenAI)
-  modifications: painted for this site in the style of the template’s artworks, a soft-focus close-up like the blurred photo it replaces
+  modifications: painted for this site in the style of the template’s artworks
 - source: derived/hiw-connect.webp
   sha256: f2c45db28abb6992c7176bccb5561241c7f76a03d2559b045ede7cf3ba4dcea8
   kind: content
@@ -608,6 +608,86 @@ assets:
   alt: 'A Ravenpath task closing out a deal: five steps done, each with its time'
   origin: agnilem/parley-astro@50a9056 public/assets/hiw-3.json
   modifications: the closing scene of the template’s task animation as a still picture; the e-mail address in step four repainted with an example.com one
+# Generated additions of the finishing round: one painting for each page added then (Security &
+# privacy, Changelog, About) and one for each of the three customer stories (image-prompts.json "pages").
+- source: derived/page-security.webp
+  sha256: 8168c7b41abd456ff0f6a50924ab75408fbc0816b373ecc093643c400d84389b
+  kind: content
+  role: page-security
+  decision: keep
+  alt: Painted sandstone butte standing like a fortress over a quiet desert plain
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
+- source: derived/page-changelog.webp
+  sha256: aec90172c0ef68f3a0257cac36f19ab8f798be4a5c3123184677bc5fc67d75b6
+  kind: content
+  role: page-changelog
+  decision: keep
+  alt: Painted sand dunes with long wind ripples at first light
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
+- source: derived/page-about.webp
+  sha256: 1a0d60b9249a5e848173ab4149bb6ba9fb5ae38d9d31bbfb5b345ffb3ec70e4b
+  kind: content
+  role: page-about
+  decision: keep
+  alt: Painted desert valley at dusk with a small adobe studio, its windows lit
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
+- source: derived/story-sales.webp
+  sha256: c39aeeaa0cce22ede97f5a9d5249dac67bbd7db644582911e55df5d709be18d3
+  kind: content
+  role: story-sales
+  decision: keep
+  alt: Painted coastal road curving along sea cliffs at golden hour
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
+- source: derived/story-onboarding.webp
+  sha256: 3ee5a421c2c87f284633defd50493aa9d62ab3cc5b7429cb4f7052b56c66566f
+  kind: content
+  role: story-onboarding
+  decision: keep
+  alt: Painted rows of young trees on terraced hills in morning light
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
+- source: derived/story-inbox.webp
+  sha256: d5826ea9f2d263bd0f2b8b01e66b03214a3b86702ec9f427b067c6f8ebc633b5
+  kind: content
+  role: story-inbox
+  decision: keep
+  alt: Painted still lake mirroring pink evening clouds below a line of mesas
+  licence: generated
+  licenceUrl: ''
+  author: webconsulting
+  origin: Build/Templates/parley/image-prompts.json
+  aiGenerated: true
+  generator: GPT Image 2.5 (OpenAI)
+  modifications: painted for this site in the style of the template’s artworks
 - source: assets/assets/parley-logo.webp
   sha256: 93f92a0b3ef46ab242502196d3151247f6bbf36be43fec9742613f1fd86dfbd4
   kind: chrome
@@ -647,6 +727,24 @@ assets:
   role: pro-cloud
   decision: keep
   alt: ''
+# Phone copies of the two painted CSS backgrounds (the how-it-works panel, the Pro plan card), so
+# narrow screens do not download the 2048 px / 746 px originals (overrides.css swaps them in).
+- source: derived/canyon-phone.webp
+  sha256: b0d71ada87f39a70d7b27a10386b1ec979d18fc65261e21c8758a5d3f36a9bec
+  kind: chrome
+  role: canyon-phone
+  decision: keep
+  alt: ''
+  target: Resources/Public/Themes/Parley/Images/canyon-phone.webp
+  modifications: scaled to 1024 px wide for phones
+- source: derived/pro-cloud-phone.webp
+  sha256: b2bf81a5edaaabb1c8335f95800426b02d6edf13180216d640c33db1e86a498e
+  kind: chrome
+  role: pro-cloud-phone
+  decision: keep
+  alt: ''
+  target: Resources/Public/Themes/Parley/Images/pro-cloud-phone.webp
+  modifications: scaled to 480 px wide for phones
 - source: assets/assets/tcard-cloud.webp
   sha256: 8c42c32b7c31c3056601571fc2a3921441dbc682a2b319d452360295a2364a65
   kind: chrome

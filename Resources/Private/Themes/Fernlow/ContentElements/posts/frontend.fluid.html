@@ -1,0 +1,40 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "posts" archetype (upstream is a one-pager; built from its team section):
+    pages as cards, each a Molecule/PageCard: the page's media in an arched frame on blush, butter,
+    mint or peach, its subtitle on a butter tape note, the title as the card's one link, the
+    abstract and a quiet cue. The pages come from the element's "pages" field: their subpages
+    ({directory}: the areas of work, the resources) or, when the chosen pages have none, the chosen
+    pages themselves ({data.pages}: "Read next"). Variants (layout):
+    12 grid = the label and statement of every Fernlow section, then the cards in arches, every
+       second one set lower like the therapists (columns follow the number of pages: two for two
+       or four, three otherwise, so no card stands alone; on phones a scroll-snap track, the
+       list inside a focusable, labelled region, so it scrolls by keyboard and stays a list).
+    16 related = "Read next": the same head, then two or three cards as wide rows (photo beside
+       the text), no track.
+</f:comment>
+<f:variable name="entries" value="{f:if(condition: directory, then: directory, else: data.pages)}" />
+<f:variable name="count" value="{entries -> f:count()}" />
+<f:variable name="fromDirectory" value="{f:if(condition: directory, then: 1, else: 0)}" />
+<f:variable name="related" value="{f:if(condition: '{data.layout} == 16', then: 1, else: 0)}" />
+<f:variable name="cols"><f:switch expression="{count}"><f:case value="1">1</f:case><f:case value="2">2</f:case><f:case value="4">2</f:case><f:defaultCase>3</f:defaultCase></f:switch></f:variable>
+<f:variable name="track" value="{f:if(condition: '!{related} && {count} > 2', then: 1, else: 0)}" />
+<f:variable name="shown" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="trackLabel"><f:if condition="{shown}"><f:then>{f:translate(key: 'posts.track', domain: 'webcon_templates.themes.fernlow', arguments: {title: '{data.header -> tpl:format.plain()}'})}</f:then><f:else>{f:translate(key: 'posts.trackPlain', domain: 'webcon_templates.themes.fernlow')}</f:else></f:if></f:variable>
+<fernlow:layout.sheet class="reads sheet{f:if(condition: related, then: ' reads--next')}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: shown, then: 'c{data.uid}-h')}">
+    <f:if condition="{shown} || {data.lead}"><fernlow:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" /></f:if>
+    <f:if condition="{count}">
+        <f:variable name="listClass">leaves leaves--c{cols -> f:format.trim()} leaves--n{count}{f:if(condition: related, then: ' leaves--rows')}{f:if(condition: track, then: ' leaves--track')}</f:variable>
+        <f:if condition="{track}">
+            <f:then><div class="leaves-scroll" role="region" tabindex="0" aria-label="{trackLabel -> f:format.trim()}"><ul class="{listClass}"><f:render section="Cards" arguments="{entries: entries, data: data, fromDirectory: fromDirectory, related: related}" /></ul></div></f:then>
+            <f:else><ul class="{listClass}"><f:render section="Cards" arguments="{entries: entries, data: data, fromDirectory: fromDirectory, related: related}" /></ul></f:else>
+        </f:if>
+    </f:if>
+    <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="reads-act"><fernlow:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" variant="quiet" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</fernlow:atom.button></p></f:if>
+</fernlow:layout.sheet>
+
+<f:section name="Cards"><f:for each="{entries}" as="entry" iteration="i"><li class="leaf"><f:if condition="{fromDirectory} == 1">
+    <f:then><f:if condition="{entry.record}"><fernlow:molecule.pageCard page="{entry.record}" href="{entry.link}" id="c{data.uid}-p{i.cycle}" level="{f:if(condition: '{data.header_layout} == 100', then: 2, else: 3)}" wide="{related}" /></f:if></f:then>
+    <f:else><fernlow:molecule.pageCard page="{entry}" href="{f:uri.page(pageUid: entry.uid)}" id="c{data.uid}-p{i.cycle}" level="{f:if(condition: '{data.header_layout} == 100', then: 2, else: 3)}" wide="{related}" /></f:else>
+</f:if></li></f:for></f:section>
+</html>

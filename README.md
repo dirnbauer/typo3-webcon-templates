@@ -19,17 +19,17 @@ a site JSON into a complete demo site.
 | Template | Vertical | Upstream (pinned) | Licence | Pages |
 |---|---|---|---|---|
 | Odera | esthetic dental studio | [formgong/odera-template](https://github.com/formgong/odera-template) v1.1.0 | MIT | 21 |
-| Ombra | fine-dining tasting counter | [xocothemes/ombra](https://github.com/xocothemes/ombra) `3d005a7` | MIT | 7 |
-| Quell | architect and engineer portfolio | [formgong/quell-template](https://github.com/formgong/quell-template) v1.0.0 | MIT | 19 |
-| Fernlow | therapy practice | [formgong/fernlow-template](https://github.com/formgong/fernlow-template) v1.0.0 | MIT | 8 |
+| Ombra | fine-dining tasting counter | [xocothemes/ombra](https://github.com/xocothemes/ombra) `3d005a7` | MIT | 19 |
+| Quell | architect and engineer portfolio | [formgong/quell-template](https://github.com/formgong/quell-template) v1.0.0 | MIT | 22 |
+| Fernlow | therapy practice | [formgong/fernlow-template](https://github.com/formgong/fernlow-template) v1.0.0 | MIT | 24 |
 | Atelier Kō | furniture workshop and catalogue | [xocothemes/atelier-ko](https://github.com/xocothemes/atelier-ko) v2.0.0 | MIT | 22 |
-| Parley | SaaS / AI agent | [agnilem/parley-astro](https://github.com/agnilem/parley-astro) `50a9056` | MIT | 22 |
+| Parley | SaaS / AI agent | [agnilem/parley-astro](https://github.com/agnilem/parley-astro) `50a9056` | MIT | 26 |
 | Ocra | ceramics studio and workshops | [formgong/ocra-template](https://github.com/formgong/ocra-template) v1.0.0 | MIT | 22 |
 | Halftone | photo-led news magazine | [ondelva/astro-theme-halftone](https://github.com/ondelva/astro-theme-halftone) v1.1.2 (free) | MIT | 26 |
 | Quiet Pages | independent journal | [xocothemes/quietpages](https://github.com/xocothemes/quietpages) v3.0.1 | MIT | 24 |
-| Yoga Fitness | yoga studio | [Scintillaweb/Yoga-Fitness](https://github.com/Scintillaweb/Yoga-Fitness) `e390960` | MIT | 15 |
+| Yoga Fitness | yoga studio | [Scintillaweb/Yoga-Fitness](https://github.com/Scintillaweb/Yoga-Fitness) `e390960` | MIT | 31 |
 
-Pages = seeded demo pages including home and the 404 page (186 in all). Images keep their own
+Pages = seeded demo pages including home and the 404 page (237 in all; link pages not counted). Images keep their own
 licences (author-made MIT images, Wikimedia CC BY/CC0/public domain, Unsplash, pxhere CC0) or
 were generated for these demos; real faces, stock matches and brand logos were replaced. Fonts
 are self-hosted with their OFL texts. Everything is listed in

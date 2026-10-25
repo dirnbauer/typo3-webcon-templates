@@ -1,8 +1,9 @@
 {
-  "$comment": "Quell: images generated for the pages beyond the one-pager (the eight project pages, the four notes, the practice stages, the studio and the contact page). The fifteen upstream WebP stay as they are (contract §2). One art-direction preamble so the set reads as one shoot with upstream's photos: cool overcast daylight or blue dusk, weathered board-marked concrete, pale pine and rammed earth for the buildings; black and white with window light for the studio, the models and the drawings. Every building, place and person is fictional. Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/quell/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 80 -metadata none; credited as \"converted from PNG to WebP\") into Build/Templates/quell/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true).",
+  "$comment": "Quell: images generated for the pages beyond the one-pager (the eight project pages, the four notes, the practice stages, the studio and the contact page). The fifteen upstream WebP stay as they are (contract §2). One art-direction preamble so the set reads as one shoot with upstream's photos: cool overcast daylight or blue dusk, weathered board-marked concrete, pale pine and rammed earth for the buildings; black and white with window light for the studio, the models and the drawings. Every building, place and person is fictional. Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/quell/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 80 -metadata none; credited as \"converted from PNG to WebP\") into Build/Templates/quell/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true). Round two (open findings, 2026-10-24): thirteen more for the Services, People and Awards and publications pages under Practice and the Notes band; the four portraits of the People page use portraitPreamble (black and white, fictional people, 1024x1536) instead of the preamble.",
   "generator": "GPT Image 2.5 (OpenAI) via nr-llm, configuration image-generation",
   "size": "1536x1024",
   "preamble": "Photorealistic photograph for Mara Quell, a small fictional studio of architects and structural engineers in Porto that builds thin concrete shells, timber gridshells and rammed-earth walls. A calm, monumental architecture-magazine look: soft overcast daylight or blue dusk, a cool muted palette of blue-grey, slate, bone white, weathered board-marked concrete and pale pine, light haze, generous empty sky or deep shadow, precise verticals as if shot on a large-format camera with a tilt-shift lens. Studio, model and drawing photographs are black and white with soft window light and fine grain. Every building, place and person is fictional; people, where present, are small unposed adults seen from a distance or from behind, never recognisable. No text, no lettering, no numbers, no logos, no signs, no watermarks.",
+  "portraitPreamble": "Black and white portrait photograph for Mara Quell, a small fictional studio of architects and structural engineers in Porto, taken in the same shoot as the studio photographs: soft north window light, fine film grain, a calm unposed moment at work, the studio's white plaster and card shell models and drawing tables softly out of focus behind. The person is fictional and not a likeness of any real person; an ordinary adult with a natural face, plain dark working clothes, no jewellery, no logos. Vertical waist-up composition with room above the head. No text, no lettering, no numbers, no logos, no signs, no watermarks.",
   "images": [
     {
       "name": "salt-formwork",
@@ -227,6 +228,79 @@
       "name": "chain-model",
       "use": "Home: How we work",
       "prompt": "Black and white: a hanging chain model in a studio, many fine chains suspended from a square timber board forming an inverted vault, a mirror on the table below reflecting the upright shape, soft window light. No people."
+    },
+    {
+      "name": "services-band",
+      "use": "Services: page band",
+      "prompt": "Black and white: a load test of a large white plaster shell model on a long timber studio table, small canvas sandbags hanging beneath it on fine strings, two dial gauges on steel stands touching its edge, tall windows behind. No people."
+    },
+    {
+      "name": "service-architecture",
+      "use": "Services: architecture and structure",
+      "prompt": "Black and white: a white plaster model of a small house with a thin vaulted roof set into a site model of stacked card contour layers with tiny model trees, on a drawing table by a window. No people."
+    },
+    {
+      "name": "service-structure",
+      "use": "Services: structure for other architects",
+      "prompt": "Black and white: a roof plan on translucent tracing paper laid over another drawing, a structural grid and the curve of a shell sketched over it in soft pencil, a scale ruler, a pencil and a small card model of the roof beside it, seen from above at an angle. No people, no writing."
+    },
+    {
+      "name": "service-form",
+      "use": "Services: form-finding and models",
+      "prompt": "Black and white: a form-finding model on a studio bench: a square timber frame with a sagging cloth filled with wet white plaster, hardening into a thin vault, a plaster-spattered bucket and a spatula beside it. No people."
+    },
+    {
+      "name": "service-tests",
+      "use": "Services: tests and second opinions",
+      "prompt": "Black and white: a corner of a small materials workshop: rows of grey concrete test cylinders and pale rammed-earth test cubes on a steel shelf, one cube split open, a small hydraulic test press beside the shelf, window light. No people."
+    },
+    {
+      "name": "people-band",
+      "use": "People: page band",
+      "prompt": "Black and white: four dark coats and four white site helmets hanging on wooden pegs by the studio's door, four pairs of muddy site boots on the concrete floor below, a rolled drawing leaning against the wall, soft window light. No people."
+    },
+    {
+      "name": "portrait-mara",
+      "use": "People: Mara Quell",
+      "preamble": "portrait",
+      "size": "1024x1536",
+      "prompt": "A woman in her late fifties with short white hair brushed back, a black wool coat over a dark sweater, standing by a tall studio window and looking down at a small plaster vault model she holds in both hands, a faint thoughtful smile."
+    },
+    {
+      "name": "portrait-ines",
+      "use": "People: Inês Morgado",
+      "preamble": "portrait",
+      "size": "1024x1536",
+      "prompt": "A woman in her late thirties with dark hair tied back loosely, a plain grey shirt with rolled sleeves, leaning on a drawing table with a pencil in one hand, looking towards the camera with a calm direct gaze."
+    },
+    {
+      "name": "portrait-tomas",
+      "use": "People: Tomás Ferraz",
+      "preamble": "portrait",
+      "size": "1024x1536",
+      "prompt": "A man in his mid forties with a short greying beard and round glasses, a dark knitted jumper with the sleeves pushed up, sitting at a table covered in hand calculations, turning to look past the camera, a slide rule and a pencil beside him."
+    },
+    {
+      "name": "portrait-yasmin",
+      "use": "People: Yasmin Alaoui",
+      "preamble": "portrait",
+      "size": "1024x1536",
+      "prompt": "A woman in her early thirties with shoulder-length curly dark hair, a black turtleneck, holding a short piece of pine lattice with a bolted joint and turning it in the light, looking at it closely."
+    },
+    {
+      "name": "awards-band",
+      "use": "Awards and publications: page band",
+      "prompt": "Black and white: a small stack of plain bound journals and a slim essay with a blank pale cover on a studio table beside a thin white plaster shell model and a pair of reading glasses, soft window light. No text on any cover, no people."
+    },
+    {
+      "name": "exhibition",
+      "use": "Awards and publications: the exhibition",
+      "prompt": "Black and white: an exhibition of white plaster and card shell models on slender white plinths of different heights in a long gallery with a polished concrete floor and soft skylight, a hanging chain model in the middle of the room. No people."
+    },
+    {
+      "name": "notes-band",
+      "use": "Notes: page band",
+      "prompt": "Black and white: an empty lecture room with tiered wooden benches, a hanging chain model and a plaster vault model on the lecturer's long table, a large blank blackboard behind, tall windows with soft daylight. No people, no writing."
     }
   ]
 }

@@ -25,10 +25,11 @@ webconTemplates:
     founded: '2009'
   navigation:
     # Spare uids of the Quell block (Resources/Private/Data/Sites/quell.json):
-    # 7023 Work, 7024 Practice, 7025 Notes, 7026 Contact, 7027 Image credits; the footer starts
-    # with the home page ("Index"), so its links fill even rows of two on phones.
+    # 7023 Work, 7024 Practice, 7028 Services, 7029 People, 7025 Notes, 7026 Contact, 7027 Image
+    # credits; the footer starts with the home page ("Index"), so its eight links fill even rows of
+    # two on phones.
     ctaPage: 7026
-    footerPages: '7020,7023,7024,7025,7026,7027'
+    footerPages: '7020,7023,7024,7028,7029,7025,7026,7027'
 form:
   templates:
     templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Quell/Form/Templates/'

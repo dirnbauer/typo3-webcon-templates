@@ -9,7 +9,7 @@ label: 'Template: Ombra'
 dependencies:
   - webconsulting/webcon-templates
   # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
-  # seven archetypes Ombra skins, plus the child records. Listing them hides every other Content
+  # eight archetypes Ombra skins, plus the child records. Listing them hides every other Content
   # Block (Desiderio, Astryx …) from this site's wizard and record forms.
   - webcon-templates/hero
   - webcon-templates/marquee
@@ -18,5 +18,6 @@ dependencies:
   - webcon-templates/banner
   - webcon-templates/contact
   - webcon-templates/faq
+  - webcon-templates/posts
   - webcon-templates/item
   - webcon-templates/fact

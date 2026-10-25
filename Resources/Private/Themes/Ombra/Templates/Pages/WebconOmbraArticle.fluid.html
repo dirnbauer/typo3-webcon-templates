@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Backend layout WebconOmbraArticle: a journal note. Its head comes from the page properties
+    (title, subtitle, abstract, author, last updated, media: the page as a record, which the base
+    set's breadcrumb carries for every rootline entry; PAGEVIEW has no "data" variable), so an
+    editor writes a note as a page and the journal listing shows the same title, cover and abstract.
+    The page owns the h1; its text elements start at h2 and set as one reading column. Related
+    notes and the closing band follow at full width.
+</f:comment>
+<f:layout name="Ombra" />
+<f:section name="Main">
+    <f:comment>The current page is the rootline entry with this uid, the journal the one before it.</f:comment>
+    <f:variable name="current" value="" />
+    <f:variable name="parent" value="" />
+    <f:variable name="previous" value="" />
+    <f:for each="{breadcrumb}" as="crumb"><f:if condition="{crumb.data.uid} == {page.id}"><f:variable name="current" value="{crumb}" /><f:variable name="parent" value="{previous}" /></f:if><f:variable name="previous" value="{crumb}" /></f:for>
+    <div class="article">
+        <ombra:organism.articleHead record="{current.record}" parentTitle="{parent.title}" parentLink="{parent.link}">
+            <f:fragment name="title">{page -> f:render.text(field: 'title')}</f:fragment>
+        </ombra:organism.articleHead>
+        <f:render.contentArea contentArea="{content.main}" />
+    </div>
+</f:section>
+</html>

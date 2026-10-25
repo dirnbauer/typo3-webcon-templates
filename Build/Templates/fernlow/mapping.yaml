@@ -106,6 +106,11 @@ labels:
   footer.disclaimer: {source: 'A fictional practice: names, reviews and prices are examples.'}
   footer.copyright: {source: '© {year} {siteName}', note: 'ICU: year and siteName are named arguments.'}
   error.code: {source: '404', note: 'Oversized numeral on the error page (decorative, aria-hidden).'}
+  posts.more: {source: 'Read more', note: 'Quiet cue on a page card (areas of work, resources, read next) and its arrow; aria-hidden, the card title is the link.'}
+  posts.track: {source: '{title}, scroll sideways for more', note: 'aria-label of a row of page cards that scrolls sideways on phones; ICU named argument title = the section label.'}
+  posts.by: {source: 'By {author}', note: 'Byline of an article card; ICU named argument author = the page author.'}
+  posts.trackPlain: {source: 'Pages, scroll sideways for more', note: 'The same label when the section shows no heading.'}
+  faq.topics: {source: 'Topics', note: 'Heading of the in-page topic links beside a grouped question list (the FAQ page).'}
   # Backend wording (theme set page.tsconfig and backend layouts).
   wizard.group: {source: 'Fernlow'}
   ctype.hero: {source: 'Opening (wordmark or page title)'}
@@ -117,6 +122,8 @@ labels:
   ctype.testimonials: {source: 'Kind words'}
   ctype.faq: {source: 'Questions'}
   ctype.contact: {source: 'Booking'}
+  ctype.posts: {source: 'Pages as cards (areas, therapists, resources, read next)'}
+  ctype.cta: {source: 'Safety note'}
   variant.hero.12: {source: 'Wordmark over the room photo'}
   variant.hero.14: {source: 'Page title band'}
   variant.statement.12: {source: 'Statement with photos, notes and figures'}
@@ -127,6 +134,9 @@ labels:
   variant.testimonials.11: {source: 'Review slider'}
   variant.faq.10: {source: 'Question list'}
   variant.contact.11: {source: 'Booking: intro and request form'}
+  variant.posts.12: {source: 'Cards in arches, every second one lower'}
+  variant.posts.16: {source: 'Read next: wide cards, photo beside text'}
+  variant.cta.10: {source: 'Safety note: mint sheet with three steps'}
   tone.default: {source: 'Own colour (paper, fern, pink, sun, berry or peach)'}
   tone.tone-muted: {source: 'Sun'}
   tone.tone-inverse: {source: 'Fern'}
@@ -381,13 +391,22 @@ pages:
                 - {fields: {value: '3', label: 'ways to meet: the room, video or phone'}}
                 - {fields: {value: '1', label: 'therapist, from the first session to the last'}}
           - help
+          - key: areas
+            ctype: webcon_templates_posts
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: A closer look
+              lead: 'Six pages that *go further*: what each can feel like, how we work with it and who you might see.'
+              pages: '{{pageuid:help}}'
           - key: other-topics
             ctype: textmedia
             header_layout: 2
             fields:
               header: Other things people bring
-              subheader: 'The five above are where most people start. These come up *just as often*, on their own or underneath something else.'
-              bodytext: '<ul><li><strong>Grief and loss</strong>A death, a separation, a diagnosis, a move away from everything you knew. Grief rarely keeps to a timetable, and it doesn’t have to here.</li><li><strong>Big changes</strong>A new baby, children leaving home, retirement, a new country. Good changes can unsettle you too.</li><li><strong>Work and burnout</strong>Dreading Mondays, never quite switching off, or a job that has slowly taken over everything else.</li><li><strong>Family patterns</strong>The same row at every holiday, a parent who needs more care, the things nobody in the family talks about.</li><li><strong>Self-esteem</strong>A harsh inner voice, comparing yourself with everyone, finding it hard to say no.</li><li><strong>A late diagnosis</strong>Making sense of an ADHD or autism diagnosis in adult life, and of the years before it. We adapt how sessions run, not only what we talk about.</li></ul>'
+              subheader: 'These come up *just as often*, on their own or underneath something else.'
+              bodytext: '<ul><li><strong>Big changes</strong>A new baby, children leaving home, retirement, a new country. Good changes can unsettle you too.</li><li><strong>Family patterns</strong>The same row at every holiday, a parent who needs more care, the things nobody in the family talks about.</li><li><strong>Self-esteem</strong>A harsh inner voice, comparing yourself with everyone, finding it hard to say no.</li><li><strong>A late diagnosis</strong>Making sense of an ADHD or autism diagnosis in adult life, and of the years before it. We adapt how sessions run, not only what we talk about.</li></ul>'
             files:
               assets:
                 - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-garden-1c2d345b.webp', alt: 'An empty oak bench in a small walled garden, with ferns and marigolds in terracotta pots and a teal watering can on the brick path', description: 'The garden behind the practice'}
@@ -399,6 +418,579 @@ pages:
               subheader: 'We’d rather say so now than after a waiting list. These need a different service, and we’ll gladly help you *find one* on the intro call.'
               bodytext: '<ul><li><strong>Crisis and emergencies</strong>We can’t respond to urgent situations or watch messages out of hours. If you or someone else is in danger, call your local emergency number.</li><li><strong>Diagnosis and medication</strong>We don’t diagnose or prescribe. Your doctor or a psychiatrist can, and we can work alongside them.</li><li><strong>Children and teenagers</strong>We see adults from 18. For younger people a specialist service is the better fit.</li><li><strong>Reports for court or work</strong>We don’t write assessments or legal reports. Sessions stay between you and your therapist.</li></ul>'
           - book
+        children:
+          # One page per area of work (upstream lists them as the services rows and "other things
+          # people bring"): a band with a photo of its own and new figures, what it can feel like,
+          # how we work with it (a toned sheet), who you might see (their pages linked), questions,
+          # the shared safety note (a shortcut to the data folder) and a closing band whose button
+          # preselects the matching topic of the booking form (#topic=, a fragment: no cHash).
+          - key: anxiety
+            title: Anxiety and stress
+            slug: /what-we-help-with/anxiety-and-stress
+            subtitle: 'Worry, panic, sleep'
+            abstract: 'Racing thoughts, panic and bad nights. Something to try on the hard days, and time to understand where it comes from.'
+            description: 'Help with anxiety, worry, panic and stress at Fernlow: what it can feel like, how sessions work with it, who you might see, and a free intro call.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-anxiety-eed1dfd9.webp', alt: 'A mustard velvet armchair with a teal blanket by an open window at first light, linen curtains lifting, a cup of tea on an oak stool and a fern beside it'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: What we help with
+                  header: 'When worry *won’t switch off*'
+                  lead: 'A racing mind at three in the morning, a tight chest before a meeting, plans cancelled because going feels like too much. Anxiety is common and it can ease. You don’t have to wait until it’s unbearable to talk about it.'
+                  caption: 'A quiet corner, first thing'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Anxiety%20and%20stress'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-anxiety-eed1dfd9.webp', alt: 'A mustard velvet armchair with a teal blanket by an open window at first light, linen curtains lifting, a cup of tea on an oak stool and a fern beside it'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: 'Weekly', label: 'to begin with, often fortnightly later on'}}
+                    - {fields: {value: 'Evenings', label: 'and Saturday mornings, so work can stay as it is'}}
+                    - {fields: {value: 'Camera off', label: 'is fine online, if being seen is the hard part'}}
+              - key: feel
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: What it can feel like
+                  subheader: 'Anxiety shows up in the body as much as in the mind, and it rarely *looks the same* twice.'
+                  bodytext: '<ul><li><strong>Racing thoughts</strong>Going over the same worry again and again, or jumping from one what-if to the next, often at night.</li><li><strong>In your body</strong>A tight chest, a fast heart, a churning stomach, shallow breathing. Real sensations, even when nothing is wrong.</li><li><strong>Avoiding things</strong>Turning down invitations, putting off calls, taking the long way round. It helps for a day and makes the next time harder.</li><li><strong>Never quite resting</strong>Tired but wired, short with the people you love, finding it hard to enjoy the good parts of the week.</li></ul>'
+              - key: work
+                ctype: text
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  header: How we work with it
+                  subheader: 'Something to try on the hard days, and time to understand *where it comes from*.'
+                  bodytext: '<ul><li><strong>Mapping it out</strong>When does the worry start, what makes it louder, what already helps a little? The first sessions draw that picture together.</li><li><strong>Things to try</strong>Small, practical ways to slow your breathing, steady your thoughts and get back to sleep. You choose which ones to keep.</li><li><strong>Looking underneath</strong>Anxiety often has a history. When you’re ready, we look at the patterns behind it, at your pace.</li><li><strong>Taking stock</strong>Every few weeks we look back together at what has changed, and agree what comes next.</li></ul>'
+              - key: who
+                ctype: webcon_templates_team
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Who you might see
+                  lead: 'Both of them see people with anxiety every week. Ask for one by name, or let us *suggest someone* after the intro call.'
+                collections:
+                  webcon_items:
+                    - fields: {title: Ruth Adeyemi, accent: Counsellor, text: 'Works mostly with anxiety and stress, often in the evenings. You’ll usually leave the first session with one small thing to try.', link: '{{page:ruth}}', link_label: 'More about Ruth'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp', alt: 'Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat'}]}
+                    - fields: {title: Nadia Brennan, accent: 'Psychotherapist, founder', text: 'When worry is tied up with an old pattern or a loss, Nadia takes the longer view and is happy to go slowly.', link: '{{page:nadia}}', link_label: 'More about Nadia'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp', alt: 'Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair'}]}
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: Questions about anxiety
+                  lead: 'Asked on almost every intro call, so here they are *in writing*.'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Do I need a diagnosis to come?', content: '<p>No. You don’t need a diagnosis or a referral. If worry is getting in the way of your days, that’s reason enough to call.</p>'}}
+                    - {fields: {title: 'Can you help with panic attacks?', content: '<p>Yes. Panic is frightening but common, and together we can make attacks less frightening and less frequent. If you’ve never had chest pain or breathlessness checked by a doctor, it’s worth doing that as well.</p>'}}
+                    - {fields: {title: 'Will you give me exercises to do at home?', content: '<p>Only if you’d like some. Some people find a short practice between sessions helpful; others prefer to keep the work in the room.</p>'}}
+                    - {fields: {title: 'What if I’m too anxious to come in?', content: '<p>Start online or by phone, with the camera off if you like. Plenty of people move to the room later, and some never do.</p>'}}
+              - key: safety
+                ctype: shortcut
+                header_layout: 100
+                fields:
+                  header: Safety note
+                  records: '{{record:data/safety-note}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Talk it through *first*'
+                  lead: 'A free fifteen-minute call by phone or video. Tell us a little about what’s going on and ask anything you like. There’s no pressure to book.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Anxiety%20and%20stress'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: lowmood
+            title: Low mood
+            slug: /what-we-help-with/low-mood
+            subtitle: 'Flat, tired, stuck'
+            abstract: 'When everything feels grey and heavy. Small steps you can manage, alongside your doctor if you like.'
+            description: 'Help with low mood at Fernlow: what it can feel like, how sessions work with it, working alongside your doctor, who you might see, and a free intro call.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-low-mood-57d091a3.webp', alt: 'A small kitchen table by an open window in morning sun, with a bowl of clementines, a teal mug, toast and a jar of marigolds'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: What we help with
+                  header: 'When the days *feel grey*'
+                  lead: 'Getting up feels like a lot. Things you used to enjoy have gone quiet, and it’s hard to explain why. Low mood can creep in slowly or arrive after something hard, and it can lift. Talking is one of the things that helps.'
+                  caption: Breakfast by the open window
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Individual%20therapy'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-low-mood-57d091a3.webp', alt: 'A small kitchen table by an open window in morning sun, with a bowl of clementines, a teal mug, toast and a jar of marigolds'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: '7:00', label: 'the earliest session, online with Ivo'}}
+                    - {fields: {value: '20:00', label: 'the latest, in the room or online'}}
+                    - {fields: {value: 'No', label: 'referral or diagnosis needed to start'}}
+              - key: feel
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: What it can feel like
+                  subheader: 'Low mood isn’t quite the same as sadness, and it doesn’t always have *a clear reason*.'
+                  bodytext: '<ul><li><strong>Flat and far away</strong>Things that used to matter don’t seem to, and good news lands with a thud.</li><li><strong>Tired all the time</strong>Sleeping a lot or hardly at all, and waking without the energy the day asks for.</li><li><strong>A harsh inner voice</strong>Blaming yourself for feeling this way, and for not being able to snap out of it.</li><li><strong>Pulling back</strong>Fewer messages answered, fewer plans made. Being with people feels like hard work.</li></ul>'
+              - key: work
+                ctype: text
+                header_layout: 2
+                frame_class: tone-accent
+                fields:
+                  header: How we work with it
+                  subheader: 'Small steps you can manage, and room to understand *how you got here*.'
+                  bodytext: '<ul><li><strong>Starting gently</strong>The first sessions are about what life is like right now. You don’t have to explain everything, or explain it well.</li><li><strong>Small steps</strong>Together we find one or two things that are still possible on a low day, and build from there.</li><li><strong>Making sense of it</strong>Low mood often has roots: a loss, a long stretch of stress, an old way of talking to yourself. We look at them when you’re ready.</li><li><strong>Alongside your doctor</strong>If you take medication or are thinking about it, we can work alongside your doctor. We don’t prescribe.</li></ul>'
+              - key: who
+                ctype: webcon_templates_team
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Who you might see
+                  lead: 'Two people who are *good company* on a heavy day.'
+                collections:
+                  webcon_items:
+                    - fields: {title: Nadia Brennan, accent: 'Psychotherapist, founder', text: 'Twenty years of sitting with people through hard seasons. She won’t rush you, and she won’t give up on you either.', link: '{{page:nadia}}', link_label: 'More about Nadia'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp', alt: 'Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair'}]}
+                    - fields: {title: Ivo Lindqvist, accent: 'Therapist, online sessions', text: 'For the mornings that are hardest: Ivo sees people online from seven, so a session can come before the day does.', link: '{{page:ivo}}', link_label: 'More about Ivo'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp', alt: 'Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk'}]}
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Questions about low mood
+                  lead: 'Small questions that can feel *quite big* on a low day.'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'How do I know if it’s low mood or depression?', content: '<p>You don’t need to know, and we don’t need a label to start working together. We don’t diagnose. If you think you might be depressed, talk to your doctor as well, who can look at the whole picture.</p>'}}
+                    - {fields: {title: 'What if I don’t have the energy to come?', content: '<p>Then we start where you are: online, by phone, at a time of day you can manage. Some sessions will be harder than others, and that’s fine.</p>'}}
+                    - {fields: {title: 'Can I come if something specific happened?', content: '<p>Yes. A low patch often follows a loss, a break-up, a job ending or a long illness. You can start with that, or with how things are now.</p>'}}
+                    - {fields: {title: 'What if I start to feel worse?', content: '<p>Tell your therapist. Sometimes things feel heavier before they ease, and you’ll talk it through together. If you ever feel unsafe, don’t wait for the next session: the note below says where to go.</p>'}}
+              - key: safety
+                ctype: shortcut
+                header_layout: 100
+                fields:
+                  header: Safety note
+                  records: '{{record:data/safety-note}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'One small step: *a call*'
+                  lead: 'Fifteen free minutes by phone or video, at a time of day that suits you. You can keep it short, and you don’t have to know what to say.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Individual%20therapy'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: couples
+            title: Couples therapy
+            slug: /what-we-help-with/couples-therapy
+            subtitle: 'For the two of you'
+            abstract: 'For couples stuck in the same argument or drifting apart, whether you hope to stay together or to part well.'
+            description: 'Couples therapy at Fernlow: what brings couples here, how sessions with both of you work, one-to-one sessions now and then, and a free intro call.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-couples-270c8f78.webp', alt: 'A berry velvet two-seat sofa with mustard cushions and two folded blankets, a round oak table with two cups of tea in front of it'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: What we help with
+                  header: 'Two people, *one room*'
+                  lead: 'The same row on repeat. Silences that last for days. Or simply the sense that you’ve become flatmates. Couples therapy is a place to slow down and hear each other again, whether you hope to stay together or to part well.'
+                  caption: 'Two cups, one sofa'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Couples%20therapy'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-couples-270c8f78.webp', alt: 'A berry velvet two-seat sofa with mustard cushions and two folded blankets, a round oak table with two cups of tea in front of it'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: 'Any', label: 'couple: married or not, of any gender, over 18'}}
+                    - {fields: {value: 'Now and then', label: 'a session for each of you on your own'}}
+                    - {fields: {value: '1', label: 'therapist for the couple, never on one side'}}
+              - key: feel
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: What brings couples here
+                  subheader: 'Most couples wait years before they call. You don’t have to wait for *a crisis*.'
+                  bodytext: '<ul><li><strong>The same argument</strong>About money, chores, family or sex: it starts small and ends in the same place every time.</li><li><strong>Growing apart</strong>Busy with work and children, you talk about logistics and little else.</li><li><strong>After trust is broken</strong>An affair, a secret, a promise not kept. Hard to get past, and hard to talk about without it turning into a fight.</li><li><strong>A big decision</strong>Moving, a baby, caring for a parent, or whether to stay together at all.</li></ul>'
+              - key: work
+                ctype: text
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  header: How we work with couples
+                  subheader: 'Both of you are heard, and *nobody* is put on trial.'
+                  bodytext: '<ul><li><strong>The first session</strong>Together, about what brings you here and what each of you hopes for. Tomás doesn’t take sides, even when he’s invited to.</li><li><strong>One to one, now and then</strong>Each of you may have a session alone, to say what is hard to say in front of the other.</li><li><strong>Slowing it down</strong>You practise pausing an argument before it runs away, and listening for what your partner actually means.</li><li><strong>Endings, too</strong>If you decide to part, sessions can help you do it with less damage, especially when children are involved.</li></ul>'
+              - key: who
+                ctype: webcon_templates_team
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Who you’ll see
+                  lead: 'Couples sessions at Fernlow are with *Tomás*, in English or Portuguese.'
+                collections:
+                  webcon_items:
+                    - fields: {title: Tomás Ferreira, accent: Couples therapist, text: 'Ten years with couples and families, nine before that teaching six-year-olds. Patient, direct and quietly funny, which helps more often than you’d think.', link: '{{page:tomas}}', link_label: 'More about Tomás'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp', alt: 'Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window'}]}
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: Questions about couples therapy
+                  lead: What couples often ask before the first session.
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'What if my partner doesn’t want to come?', content: '<p>Come on your own to begin with. Individual sessions about a relationship can change a lot, and some partners join later.</p>'}}
+                    - {fields: {title: 'Will you tell us whether to stay together?', content: '<p>No. That’s your decision. Our job is to help you both see clearly enough to make it.</p>'}}
+                    - {fields: {title: 'Do you see couples online?', content: '<p>Yes, together on one screen or each from your own. Many couples with busy weeks meet online one week and in the room the next.</p>'}}
+                    - {fields: {title: 'Is what I say alone kept from my partner?', content: '<p>We agree the rules at the start. Usually we don’t keep secrets that would make the work together impossible, and we talk through exactly what that means before any one-to-one session.</p>'}}
+              - key: safety
+                ctype: shortcut
+                header_layout: 100
+                fields:
+                  header: Safety note
+                  records: '{{record:data/safety-note}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Book a call *together*'
+                  lead: 'One of you can book the free intro call, or both of you can join it. Fifteen minutes by phone or video to see whether it feels right.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Couples%20therapy'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: grief
+            title: Grief and loss
+            slug: /what-we-help-with/grief-and-loss
+            subtitle: 'In your own time'
+            abstract: 'After a death, a separation or a loss nobody else sees. No schedule to keep, and no pressure to move on.'
+            description: 'Help with grief and loss at Fernlow: what grief can feel like, how sessions work with it, who you might see, and a free intro call when you are ready.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-grief-62d512cc.webp', alt: 'A wooden windowsill in evening light with a jar of marigolds, a candle burning in a glass lantern, a grey pebble and a trailing fern'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: What we help with
+                  header: 'Grief keeps *its own time*'
+                  lead: 'A death, a diagnosis, a pregnancy that ended, a relationship, a home, a version of your life. Grief comes in many shapes, and there’s no schedule you should be on. A session is an hour to carry it with someone else.'
+                  caption: Marigolds on the sill
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Individual%20therapy'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-grief-62d512cc.webp', alt: 'A wooden windowsill in evening light with a jar of marigolds, a candle burning in a glass lantern, a grey pebble and a trailing fern'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: 'Weeks', label: 'after a loss or years later: any time is right'}}
+                    - {fields: {value: 'Any', label: 'loss counts, including the ones others don’t see'}}
+                    - {fields: {value: '20 years', label: 'of Nadia’s work with people who are grieving'}}
+              - key: feel
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: What grief can feel like
+                  subheader: 'It rarely follows the neat stages people talk about. More often it *comes in waves*.'
+                  bodytext: '<ul><li><strong>Waves</strong>Fine for a week, then undone by a song in a shop. Both are normal.</li><li><strong>Numbness</strong>Getting through the practical side on autopilot, and wondering why you don’t feel more.</li><li><strong>Anger and guilt</strong>At the person, at the doctors, at yourself. Feelings that seem out of place often belong to grief.</li><li><strong>Alone with it</strong>Friends who stopped asking, a family that grieves differently, a loss nobody else knew about.</li></ul>'
+              - key: work
+                ctype: text
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: How we work with grief
+                  subheader: 'We don’t try to move you on. We help you *find a way* to carry it.'
+                  bodytext: '<ul><li><strong>Telling the story</strong>Often the first sessions are about the person or the life you’ve lost, and what happened. You choose how much.</li><li><strong>The days you dread</strong>Anniversaries, birthdays, the first holidays, clearing a room. We plan for them together.</li><li><strong>What’s unfinished</strong>Things not said, questions without answers, a relationship that was complicated. They can be spoken about here.</li><li><strong>Looking ahead</strong>When it feels possible, and not before, we think about what comes next.</li></ul>'
+              - key: who
+                ctype: webcon_templates_team
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Who you might see
+                  lead: 'One of us for grief that is *yours alone*, one for a loss a family shares.'
+                collections:
+                  webcon_items:
+                    - fields: {title: Nadia Brennan, accent: 'Psychotherapist, founder', text: 'Has worked with grief for twenty years, including losses that are hard to name. Comfortable with tears, and with not knowing what to say.', link: '{{page:nadia}}', link_label: 'More about Nadia'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp', alt: 'Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair'}]}
+                    - fields: {title: Tomás Ferreira, accent: Couples therapist, text: 'When a loss changes a couple or a whole family, Tomás helps people grieve side by side rather than alone.', link: '{{page:tomas}}', link_label: 'More about Tomás'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp', alt: 'Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window'}]}
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Questions about grief
+                  lead: 'The things people are often *shy to ask*.'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Is it too soon to come?', content: '<p>There’s no too soon and no too late. Some people come in the first weeks, others years later, when something stirs it up again.</p>'}}
+                    - {fields: {title: 'Is it normal to feel this way?', content: '<p>Almost always, yes. Grief can be louder, longer and stranger than people expect. Saying it out loud to someone who isn’t shocked often helps.</p>'}}
+                    - {fields: {title: 'Can I bring photos or things that belonged to them?', content: '<p>Of course. Some people bring a photo, a letter or a piece of music to a session.</p>'}}
+                    - {fields: {title: 'My loss wasn’t a death. Can I still come?', content: '<p>Yes. A separation, infertility, a diagnosis, leaving a country, losing work you loved: all of these can bring grief.</p>'}}
+              - key: safety
+                ctype: shortcut
+                header_layout: 100
+                fields:
+                  header: Safety note
+                  records: '{{record:data/safety-note}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'When you’re ready, *we’re here*'
+                  lead: 'A free fifteen-minute call by phone or video. You don’t need to tell us everything, only enough to see whether we can help.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Individual%20therapy'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: burnout
+            title: Burnout and work stress
+            navTitle: Burnout
+            slug: /what-we-help-with/burnout
+            subtitle: 'Running on empty'
+            abstract: 'When work has taken over everything else and rest no longer helps. You don’t have to quit first.'
+            description: 'Help with burnout and work stress at Fernlow: what it can feel like, how sessions work with it, early and late appointments, employer schemes, and a free intro call.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-burnout-139e52cb.webp', alt: 'A striped mustard deckchair with a teal blanket in a walled garden, a glass of water on the brick path, ferns and marigolds in terracotta pots'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: What we help with
+                  header: 'Running on *empty*'
+                  lead: 'You used to like your job, or at least cope with it. Now Sunday evenings are dreaded, rest doesn’t restore you and small things feel huge. Burnout builds slowly, and recovering takes more than a long weekend. It can be done, and you don’t have to quit first.'
+                  caption: A deckchair in the garden
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Anxiety%20and%20stress'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-burnout-139e52cb.webp', alt: 'A striped mustard deckchair with a teal blanket in a walled garden, a glass of water on the brick path, ferns and marigolds in terracotta pots'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: '8:00', label: 'the first session in the room, before work'}}
+                    - {fields: {value: 'Saturday', label: 'mornings until two, for the weeks that are full'}}
+                    - {fields: {value: 'Invoice', label: 'straight to an employer scheme, if yours pays'}}
+              - key: feel
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: What it can feel like
+                  subheader: 'Burnout isn’t weakness. It’s what happens when too much is asked of you *for too long*.'
+                  bodytext: '<ul><li><strong>Exhausted</strong>Tired in a way sleep doesn’t fix, and falling ill as soon as you stop.</li><li><strong>Detached</strong>Going through the motions at work, cynical about things you used to care about.</li><li><strong>Slower than you were</strong>Reading the same email three times, forgetting things, taking longer over everything.</li><li><strong>No off switch</strong>Checking messages in bed, thinking about work on holiday, guilt whenever you rest.</li></ul>'
+              - key: work
+                ctype: text
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  header: How we work with it
+                  subheader: 'First some breathing room, then a look at *what keeps it going*.'
+                  bodytext: '<ul><li><strong>Steadying</strong>Sleep, food, a little movement and real breaks. Unglamorous, and the place to start.</li><li><strong>Boundaries</strong>What you can say no to, what to ask for at work, and how to switch off in the evening.</li><li><strong>What drives it</strong>Perfectionism, people-pleasing, a fear of letting anyone down. We look at the habits that make rest feel impossible.</li><li><strong>Going back, or not</strong>A return after time off, a different role or a different job. Your decision, made with a clearer head.</li></ul>'
+              - key: who
+                ctype: webcon_templates_team
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Who you might see
+                  lead: 'Two of us with times that *fit around* a working week.'
+                collections:
+                  webcon_items:
+                    - fields: {title: Ruth Adeyemi, accent: Counsellor, text: 'Sees many people who are burnt out, often in the evenings and on Saturdays, so sessions don’t add to the pressure.', link: '{{page:ruth}}', link_label: 'More about Ruth'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp', alt: 'Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat'}]}
+                    - fields: {title: Ivo Lindqvist, accent: 'Therapist, online sessions', text: 'By video or phone from seven, for anyone who would rather fit a session in before the day begins.', link: '{{page:ivo}}', link_label: 'More about Ivo'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp', alt: 'Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk'}]}
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: tone-accent
+                fields:
+                  header: Questions about burnout
+                  lead: 'What people ask *between meetings*.'
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Do I need to be off work to come?', content: '<p>No. Many people come while they are still working. If your doctor has signed you off, sessions can help you use the time well and plan your return.</p>'}}
+                    - {fields: {title: 'Will you contact my employer?', content: '<p>Never without your say-so. If your employer pays through a scheme, they receive an invoice with the number of sessions and nothing about what you talk about.</p>'}}
+                    - {fields: {title: 'Is burnout the same as depression?', content: '<p>They can overlap and feel alike. We don’t diagnose, and you don’t need a label to start. If you’re worried about your health, talk to your doctor too.</p>'}}
+                    - {fields: {title: 'How long does it take to recover?', content: '<p>Longer than most people hope: usually months rather than weeks. The first changes, in sleep and in how a Sunday evening feels, often come quite early.</p>'}}
+              - key: safety
+                ctype: shortcut
+                header_layout: 100
+                fields:
+                  header: Safety note
+                  records: '{{record:data/safety-note}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Fifteen minutes, *off the clock*'
+                  lead: 'A free call by phone or video, at a time that suits your working week, early mornings and evenings included.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Anxiety%20and%20stress'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: online
+            title: Online sessions
+            slug: /what-we-help-with/online-sessions
+            subtitle: 'Video or phone'
+            abstract: 'Video or phone, from wherever you feel comfortable. What you need, and what stays the same as in the room.'
+            description: 'Online therapy at Fernlow by video or phone: what you need, how sessions work, privacy, switching between online and the room, and a free intro call.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-online-de32fcd5.webp', alt: 'An attic room under a skylight with a laptop on a small oak desk, its screen turned away, earphones, a teal mug and a mustard cushion on the chair'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: What we help with
+                  header: 'Therapy from *your own chair*'
+                  lead: 'Video or phone, from home, a parked car at lunchtime or a friend’s spare room. Online sessions are the same length and the same fee as sessions in the room, and you can switch between the two whenever you like.'
+                  caption: Camera optional
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Online%20sessions'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-online-de32fcd5.webp', alt: 'An attic room under a skylight with a laptop on a small oak desk, its screen turned away, earphones, a teal mug and a mustard cushion on the chair'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: 'Video', label: 'or phone: you choose, session by session'}}
+                    - {fields: {value: '4', label: 'of us see people online, Ivo only online'}}
+                    - {fields: {value: 'Off', label: 'is fine for the camera, always'}}
+              - key: need
+                ctype: textmedia
+                header_layout: 2
+                imageorient: 26
+                fields:
+                  header: What you need
+                  subheader: 'Less than people think: a device, a signal and *somewhere private*.'
+                  bodytext: '<ul><li><strong>A quiet place</strong>Somewhere you won’t be overheard for fifty minutes. A bedroom, a parked car or a bench in the park all work.</li><li><strong>A phone or computer</strong>Any laptop, tablet or phone with a camera, or just a phone for a call. Earphones help with privacy.</li><li><strong>One private link</strong>Your therapist sends a link for each session. Nothing to install, no account to create.</li><li><strong>A plan B</strong>If the connection drops, your therapist rings your phone and the session carries on.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-phone-ed7e1334.webp', alt: 'A small round oak table on a sunny balcony full of ferns and marigolds, with a phone lying face down, coiled earphones, a cup of tea and a notebook', description: 'Earphones in, phone face down'}
+              - key: how
+                ctype: text
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  header: How it works
+                  subheader: 'The same therapist, the same hour and the same care, *just further apart*.'
+                  bodytext: '<ul><li><strong>Before</strong>Your therapist sends the link the day before and checks which number to ring if the video fails.</li><li><strong>During</strong>Camera on or off, sitting or walking, notes or none. You decide what helps you talk.</li><li><strong>Privacy</strong>An encrypted video service, no recordings, and your therapist always takes the call from a closed room.</li><li><strong>Switching</strong>Online one week, in the room the next. Tell your therapist before the session, and that’s all.</li></ul>'
+              - key: who
+                ctype: webcon_templates_team
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Who you might see
+                  lead: 'All four of us work online. These two *do it most*.'
+                collections:
+                  webcon_items:
+                    - fields: {title: Ivo Lindqvist, accent: 'Therapist, online sessions', text: 'The one of us who works only at a distance, early mornings included. Unhurried, and at home with long pauses.', link: '{{page:ivo}}', link_label: 'More about Ivo'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp', alt: 'Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk'}]}
+                    - fields: {title: Tomás Ferreira, accent: Couples therapist, text: 'Sees couples online too, together on one screen or each from your own, in English or Portuguese.', link: '{{page:tomas}}', link_label: 'More about Tomás'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp', alt: 'Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window'}]}
+              - key: questions
+                ctype: webcon_templates_faq
+                layout: 10
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: Questions about online sessions
+                  lead: What people ask before their first session at a distance.
+                collections:
+                  webcon_items:
+                    - {fields: {title: 'Does online therapy work as well?', content: '<p>For most people and most topics, yes. What matters most is the relationship with your therapist, and that can grow over video or phone too.</p>'}}
+                    - {fields: {title: 'Can I have sessions from another country?', content: '<p>It depends on where you are: some rules limit therapy across borders. Tell us on the intro call where you’ll be, and we’ll check.</p>'}}
+                    - {fields: {title: 'What if someone walks in?', content: '<p>Say so, or simply stop talking. Your therapist will wait, or you can agree a word beforehand that means “I can’t talk now”.</p>'}}
+                    - {fields: {title: 'Can we test the connection first?', content: '<p>Yes. If you’d like, your therapist will make a two-minute test call with you before the first session.</p>'}}
+              - key: safety
+                ctype: shortcut
+                header_layout: 100
+                fields:
+                  header: Safety note
+                  records: '{{record:data/safety-note}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Try it with a *free call*'
+                  lead: 'The intro call is by phone or video anyway, so it’s a good way to find out how talking at a distance feels.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Online%20sessions'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
       - key: how
         uid: 7035
         title: How it works
@@ -442,7 +1034,7 @@ pages:
             ctype: webcon_templates_faq
             layout: 10
             header_layout: 2
-            frame_class: default
+            frame_class: tone-muted
             fields:
               header: Practical questions
               lead: The small things people wonder about before they start.
@@ -483,8 +1075,12 @@ pages:
               eyebrow: Our team
               header: 'Four rooms, four *listeners*'
               lead: 'Each of us has a room of our own at Linden Yard and a way of working that suits it. Ask for someone by name, or tell us a little on the intro call and we’ll suggest who fits.'
+              caption: Tea before the first session
               cta_label: Book a free intro call
               cta_link: '{{page:book}}'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-table-5b59c665.webp', alt: 'A long weathered oak table in a sunny brick courtyard with four mismatched mugs, a teapot, a pot of marigolds and four different wooden chairs'}
             collections:
               webcon_facts:
                 - {fields: {value: '60+', label: 'years in practice between the four of us'}}
@@ -500,17 +1096,18 @@ pages:
               lead: 'Every one of us trained for years, sees a supervisor every week and still thinks the first ten minutes of a new session matter most.'
             collections:
               webcon_items:
-                - fields: {title: Nadia Brennan, accent: 'Psychotherapist, founder', text: 'Twenty years in practice, the last eight at Fernlow, which she opened in the old print shop because she wanted rooms with daylight and a door to the garden. Works with grief, big life changes and patterns that keep coming back.', kicker: 'Integrative psychotherapy · Clinical supervisor · English'}
+                - fields: {title: Nadia Brennan, accent: 'Psychotherapist, founder', text: 'Twenty years in practice, the last eight at Fernlow, which she opened in the old print shop because she wanted rooms with daylight and a door to the garden. Works with grief, big life changes and patterns that keep coming back.', kicker: 'Integrative psychotherapy · Clinical supervisor · English', link: '{{page:nadia}}', link_label: 'More about Nadia'}
                   files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp', alt: 'Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair'}]}
-                - fields: {title: Tomás Ferreira, accent: Couples therapist, text: 'Helps couples slow down the arguments that go in circles and hear what the other person is actually saying. He sees both of you together, and each of you alone now and then. Before he trained as a therapist he taught primary school.', kicker: 'Couples and family therapy · English and Portuguese'}
+                - fields: {title: Tomás Ferreira, accent: Couples therapist, text: 'Helps couples slow down the arguments that go in circles and hear what the other person is actually saying. He sees both of you together, and each of you alone now and then. Before he trained as a therapist he taught primary school.', kicker: 'Couples and family therapy · English and Portuguese', link: '{{page:tomas}}', link_label: 'More about Tomás'}
                   files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp', alt: 'Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window'}]}
-                - fields: {title: Ruth Adeyemi, accent: Counsellor, text: 'Anxiety, stress and burnout, with practical things to try on the hard days and time to understand where they come from. She keeps the first session deliberately ordinary, and works well with people who have never talked to anyone before.', kicker: 'Person-centred counselling · Evenings and Saturdays'}
+                - fields: {title: Ruth Adeyemi, accent: Counsellor, text: 'Anxiety, stress and burnout, with practical things to try on the hard days and time to understand where they come from. She keeps the first session deliberately ordinary, and works well with people who have never talked to anyone before.', kicker: 'Person-centred counselling · Evenings and Saturdays', link: '{{page:ruth}}', link_label: 'More about Ruth'}
                   files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp', alt: 'Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat'}]}
-                - fields: {title: Ivo Lindqvist, accent: 'Therapist, online sessions', text: 'Sees clients by video and phone, early in the morning and in the evening, from a small study full of books. Calm, patient and fine with long silences. Many of his clients have never met him in the room, and that suits them well.', kicker: 'Psychodynamic therapy · Video and phone only · From 7:00'}
+                - fields: {title: Ivo Lindqvist, accent: 'Therapist, online sessions', text: 'Sees clients by video and phone, early in the morning and in the evening, from a small study full of books. Calm, patient and fine with long silences. Many of his clients have never met him in the room, and that suits them well.', kicker: 'Psychodynamic therapy · Video and phone only · From 7:00', link: '{{page:ivo}}', link_label: 'More about Ivo'}
                   files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp', alt: 'Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk'}]}
           - key: how-we-work
             ctype: text
             header_layout: 2
+            frame_class: tone-inverse
             fields:
               header: How we work
               subheader: 'What stays the same, *whoever you see*.'
@@ -530,11 +1127,301 @@ pages:
               webcon_facts:
                 - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
                 - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+        children:
+          # One page per therapist: the band with their portrait and figures of their own, how they
+          # work beside a photo of their room, their training and background on a toned sheet, and a
+          # closing band whose button preselects the topic they see most.
+          - key: nadia
+            title: Nadia Brennan
+            slug: /team/nadia-brennan
+            subtitle: Psychotherapist, founder
+            abstract: 'Twenty years a psychotherapist, founder of Fernlow, and the person to ask about grief, big changes and patterns that keep coming back.'
+            description: 'Nadia Brennan, psychotherapist and founder of Fernlow: how she works, her room by the garden door, her training and background, and how to book.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp', alt: 'Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: 'Psychotherapist, founder'
+                  header: 'Nadia *Brennan*'
+                  lead: 'Nadia has spent twenty years listening for the thing underneath what people say first. She founded Fernlow, supervises therapists from other practices, and keeps two mornings a week for people living with a loss.'
+                  caption: 'In room one, by the garden'
+                  cta_label: All four therapists
+                  cta_link: '{{page:team}}'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-nadia-95093816.webp', alt: 'Portrait of Nadia Brennan, a psychotherapist in her late fifties with a silver bob, smiling in an oak armchair'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: '20 years', label: 'in practice, eight of them at Fernlow'}}
+                    - {fields: {value: 'Room one', label: 'the one with the garden door'}}
+                    - {fields: {value: 'Mon–Thu', label: 'in the room, from 8:00 to 18:00'}}
+              - key: how
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: How Nadia works
+                  subheader: 'Integrative: a little of several approaches, chosen for *the person* in the room.'
+                  bodytext: '<ul><li><strong>Unhurried</strong>She leaves room for silence, and for the thing you nearly didn’t say.</li><li><strong>Curious about patterns</strong>If the same situation keeps coming back, in love, at work or with family, she’ll help you notice it and wonder why.</li><li><strong>Plain words</strong>No jargon. If she uses a term she explains it, and she tells you what she’s thinking when it helps.</li><li><strong>Honest about fit</strong>If someone else would suit you better, she says so and helps you find them.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-room-nadia-1dd76235.webp', alt: 'A consulting room with an oak armchair and a mustard armchair, an open teal garden door, an old cast iron column, a bookcase and ferns', description: 'Room one, door open'}
+              - key: background
+                ctype: text
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  header: Training and background
+                  subheader: 'Four years of training, twenty of practice and *a lot of listening*.'
+                  bodytext: '<ul><li><strong>Training</strong>A four-year postgraduate training in integrative psychotherapy, and later a diploma in clinical supervision.</li><li><strong>Before Fernlow</strong>Twelve years in a community counselling service and with a hospice bereavement team.</li><li><strong>Who she sees</strong>Adults on their own: grief, big changes, and the patterns that keep coming back.</li><li><strong>Outside the room</strong>A walker, a gardener and the person who planted most of the ferns in the yard.</li></ul>'
+              - key: others
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: The others at Fernlow
+                  pages: '{{pageuid:tomas}},{{pageuid:ruth}},{{pageuid:ivo}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Ask for *Nadia*'
+                  lead: 'Mention her name on the form or on the phone. If her week is full, we’ll tell you when she has a space, or suggest someone with a sooner one.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Individual%20therapy'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: tomas
+            title: Tomás Ferreira
+            slug: /team/tomas-ferreira
+            subtitle: Couples therapist
+            abstract: 'A primary school teacher turned couples and family therapist, working in English and Portuguese.'
+            description: 'Tomás Ferreira, couples and family therapist at Fernlow: how he works with couples, his room, his training and background, and how to book.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp', alt: 'Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Couples therapist
+                  header: 'Tomás *Ferreira*'
+                  lead: 'Tomás taught primary school for nine years before he trained as a therapist, and he still thinks most arguments are about not feeling heard. He sees couples and families, in English, Portuguese or a mix of both.'
+                  caption: 'In room two, by the big window'
+                  cta_label: All four therapists
+                  cta_link: '{{page:team}}'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-tomas-a0e60cc8.webp', alt: 'Portrait of Tomás Ferreira, a couples therapist in his forties with a short greying beard, standing by a window'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: '10 years', label: 'with couples and families'}}
+                    - {fields: {value: 'PT · EN', label: 'Portuguese and English, often in one session'}}
+                    - {fields: {value: 'Tue–Sat', label: 'in the room, online on Mondays'}}
+              - key: how
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: How Tomás works
+                  subheader: 'Systemic: he looks at the space *between* people as much as at each of you.'
+                  bodytext: '<ul><li><strong>Both sides heard</strong>In every session, each of you has time to say your piece without being interrupted.</li><li><strong>The pause</strong>A simple way to stop an argument before it runs away, practised in the room until it works at home.</li><li><strong>Patterns, not blame</strong>Who withdraws, who pursues, what each of you is protecting. Seen together, it’s easier to change.</li><li><strong>Families too</strong>Parents and grown-up children, siblings caring for a parent: anyone who wants to talk together.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-room-tomas-34067422.webp', alt: 'A large room with a factory window, two teal velvet armchairs facing an oak armchair across a round marigold rug, a fig tree and ferns', description: 'Room two, set for three'}
+              - key: background
+                ctype: text
+                header_layout: 2
+                frame_class: tone-accent
+                fields:
+                  header: Training and background
+                  subheader: 'A teacher first, which shows in *how patiently* he explains.'
+                  bodytext: '<ul><li><strong>Training</strong>A degree in psychology, then a three-year training in couples and family therapy.</li><li><strong>Before Fernlow</strong>Nine years teaching six- to eight-year-olds, then five years in a family counselling service.</li><li><strong>Languages</strong>He grew up between Lisbon and Wrenfield, and works in either language, or both.</li><li><strong>Outside the room</strong>Plays the cavaquinho badly and cooks for too many people on Sundays.</li></ul>'
+              - key: others
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: The others at Fernlow
+                  pages: '{{pageuid:nadia}},{{pageuid:ruth}},{{pageuid:ivo}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Ask for *Tomás*'
+                  lead: 'One of you can book the free intro call, or both of you can join it. Tell us if you’d like to speak Portuguese.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Couples%20therapy'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: ruth
+            title: Ruth Adeyemi
+            slug: /team/ruth-adeyemi
+            subtitle: Counsellor
+            abstract: 'Anxiety, stress and burnout, mostly in the evenings and on Saturdays, with something to try before you leave.'
+            description: 'Ruth Adeyemi, counsellor at Fernlow: how she works with anxiety, stress and burnout, her room, her training and background, and how to book.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp', alt: 'Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Counsellor
+                  header: 'Ruth *Adeyemi*'
+                  lead: 'Ruth works with anxiety, stress and burnout, mostly in the evenings and on Saturdays, so sessions fit around a working week. She likes people to go home with something to try, not only something to think about.'
+                  caption: 'On the window seat, after six'
+                  cta_label: All four therapists
+                  cta_link: '{{page:team}}'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ruth-dfa45ffa.webp', alt: 'Portrait of Ruth Adeyemi, a counsellor in her early thirties with a marigold head scarf, holding a mug on a window seat'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: '6 years', label: 'in practice, four of them at Fernlow'}}
+                    - {fields: {value: 'Room three', label: 'the small one with the lamp'}}
+                    - {fields: {value: 'Late', label: 'sessions until 20:00, and Saturday mornings'}}
+              - key: how
+                ctype: textmedia
+                header_layout: 2
+                imageorient: 25
+                fields:
+                  header: How Ruth works
+                  subheader: 'Person-centred: you lead, and she *follows closely*.'
+                  bodytext: '<ul><li><strong>An ordinary first session</strong>No questionnaires and no tests. Tea, a chair you like and a conversation.</li><li><strong>Things to try</strong>Breathing, sleep, getting through a hard meeting: small tools you can use the same day.</li><li><strong>The bigger picture</strong>Where the pressure comes from, and what makes it so hard to ease off.</li><li><strong>Plain feedback</strong>She tells you what she notices, kindly and directly.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-room-ruth-591cad3d.webp', alt: 'A small therapy room in early evening, a table lamp glowing beside a mustard armchair, a basket of blankets and a fern on the windowsill', description: 'Room three, lamp on'}
+              - key: background
+                ctype: text
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: Training and background
+                  subheader: 'A second career, chosen *on purpose*.'
+                  bodytext: '<ul><li><strong>Training</strong>A four-year diploma in person-centred counselling, with further training in anxiety and sleep.</li><li><strong>Before Fernlow</strong>Ten years in hospital administration, which is where she first saw what long stress does to people.</li><li><strong>Who she sees</strong>Many of her clients have never talked to anyone before. That’s the work she enjoys most.</li><li><strong>Outside the room</strong>Sings in a choir on Wednesdays, the one evening of the week she doesn’t work.</li></ul>'
+              - key: others
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: The others at Fernlow
+                  pages: '{{pageuid:nadia}},{{pageuid:tomas}},{{pageuid:ivo}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Ask for *Ruth*'
+                  lead: 'Evenings fill up first, so mention her name when you book. The free intro call can be at the end of your working day.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Anxiety%20and%20stress'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: ivo
+            title: Ivo Lindqvist
+            slug: /team/ivo-lindqvist
+            subtitle: 'Therapist, online'
+            abstract: 'Twenty-five years a therapist, all of his sessions by video or phone, from seven in the morning.'
+            description: 'Ivo Lindqvist, psychodynamic therapist at Fernlow who works only online: how he works, his study, his training and background, and how to book.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp', alt: 'Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: 'Therapist, online sessions'
+                  header: 'Ivo *Lindqvist*'
+                  lead: 'Ivo sees everyone by video or phone, from a small study at the edge of town. He has been a therapist for twenty-five years and moved his practice online long before it was usual.'
+                  caption: 'At his desk, early'
+                  cta_label: All four therapists
+                  cta_link: '{{page:team}}'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-team-ivo-3531abd2.webp', alt: 'Portrait of Ivo Lindqvist, a therapist in his sixties with white hair and round glasses, sitting at a wooden desk'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: '25 years', label: 'in practice'}}
+                    - {fields: {value: 'Online', label: 'only: by video or phone, never in the room'}}
+                    - {fields: {value: 'Early', label: 'mornings and evenings on weekdays'}}
+              - key: how
+                ctype: textmedia
+                header_layout: 2
+                fields:
+                  header: How Ivo works
+                  subheader: 'Psychodynamic: patient, curious about the past and *at ease with silence*.'
+                  bodytext: '<ul><li><strong>Slow and steady</strong>He doesn’t hurry to fill a pause. Often the important thing arrives just after one.</li><li><strong>Looking back</strong>How early experiences shape the way we love, work and worry, and what to do with that now.</li><li><strong>Online, properly</strong>A steady connection, a quiet study and the same attention you would get in a room.</li><li><strong>Longer work</strong>Many of his clients come for a year or more, though shorter work is possible too.</li></ul>'
+                files:
+                  assets:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-room-ivo-f252dc20.webp', alt: 'A small study lined with books in morning light, a wooden desk with a brass lamp, a notebook, folded round glasses and a cup of coffee', description: 'The study at seven'}
+              - key: background
+                ctype: text
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  header: Training and background
+                  subheader: 'Trained in two countries, and *still learning*.'
+                  bodytext: '<ul><li><strong>Training</strong>A four-year training in psychodynamic psychotherapy, and a later course in online and telephone therapy.</li><li><strong>Before Fernlow</strong>Fifteen years in a university counselling service, then a practice of his own.</li><li><strong>Who he sees</strong>People in small towns, shift workers, parents of small children and anyone who would rather stay home.</li><li><strong>Outside the room</strong>Reads crime novels in three languages and swims in the lake from May to October.</li></ul>'
+              - key: others
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: The others at Fernlow
+                  pages: '{{pageuid:nadia}},{{pageuid:tomas}},{{pageuid:ruth}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Ask for *Ivo*'
+                  lead: 'All his sessions are online, so the free intro call is a good test of how it feels. Early mornings are often still free.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Online%20sessions'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
       - key: fees
         uid: 7037
-        title: Fees
+        title: Fees and insurance
+        navTitle: Fees
         slug: /fees
-        description: 'What therapy at Fernlow costs: the free intro call, individual and couples sessions, lower-fee places, paying, receipts and cancelling.'
+        description: 'What therapy at Fernlow costs: the free intro call, individual and couples sessions, lower-fee places, paying, receipts, insurance, savings accounts, employer schemes and cancelling.'
         content:
           - key: page-hero
             ctype: webcon_templates_hero
@@ -563,7 +1450,15 @@ pages:
             fields:
               header: Paying and receipts
               subheader: 'The practical side, so it never has to take up *session time*.'
-              bodytext: '<ul><li><strong>When you pay</strong>At the end of each session, never in advance. Nothing to buy up front and nothing to sign.</li><li><strong>How you pay</strong>By card in the room, or with a payment link by email after an online session. A bank transfer works too.</li><li><strong>Receipts</strong>An itemised receipt arrives by email the same day. Some health insurers and employee schemes pay back part of the fee, and the receipt has everything they usually ask for.</li><li><strong>If money gets tight</strong>Tell your therapist. We can move to fortnightly sessions, offer one of the lower-fee places or plan a good ending together, whatever suits you best.</li></ul>'
+              bodytext: '<ul><li><strong>When you pay</strong>At the end of each session, never in advance. Nothing to buy up front and nothing to sign.</li><li><strong>How you pay</strong>By card in the room, or with a payment link by email after an online session. A bank transfer works too.</li><li><strong>Receipts</strong>An itemised receipt arrives by email the same day, with everything a health plan or an employer scheme usually asks for.</li><li><strong>If money gets tight</strong>Tell your therapist. We can move to fortnightly sessions, offer one of the lower-fee places or plan a good ending together, whatever suits you best.</li></ul>'
+          - key: insurance
+            ctype: text
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              header: Insurance and benefits
+              subheader: 'Part of the fee can often *come back to you*. This is how it usually works.'
+              bodytext: '<ul><li><strong>Health plans</strong>Many plans pay back part of the fee for therapy with a practice outside their network. Ask yours how much, for how many sessions and what they need from you.</li><li><strong>What a receipt shows</strong>The date and length of the session, the fee, and your therapist’s name and registration number. Some plans call it a superbill.</li><li><strong>Savings accounts</strong>If you have a health savings or flexible spending account, sessions can usually be paid from it. Check with your plan first.</li><li><strong>Employer schemes</strong>Some employers pay for a set number of sessions. We invoice them directly, and they learn nothing about what you talk about.</li></ul>'
           - key: money-faq
             ctype: webcon_templates_faq
             layout: 10
@@ -577,7 +1472,7 @@ pages:
                 - {fields: {title: 'Is the fee the same for every therapist?', content: '<p>Yes. Whoever you see, and whether you meet in the room or online, an individual session costs the same, and so does a couples session.</p>'}}
                 - {fields: {title: 'Who can have a lower-fee place?', content: '<p>Anyone who needs one: students, people between jobs, anyone on a tight budget. We keep a few each week, so there may be a short wait for a regular time.</p>'}}
                 - {fields: {title: 'What happens if I miss a session?', content: '<p>If you tell us at least two days before, nothing is charged. A late cancellation is charged in full, but illness and real emergencies are not, and we’ll always talk with you before sending a bill.</p>'}}
-                - {fields: {title: 'Can my employer or insurer pay?', content: '<p>Often, yes. We can invoice an employer scheme directly, and for insurers you get an itemised receipt to claim with. Ask them first how many sessions they cover.</p>'}}
+                - {fields: {title: 'Do you bill my health plan directly?', content: '<p>No, we don’t bill health plans ourselves. You pay after each session and claim back with the receipt; we’re happy to fill in a plan’s own form if it asks for one.</p>'}}
           - key: closing
             ctype: webcon_templates_contact
             layout: 11
@@ -593,12 +1488,379 @@ pages:
               webcon_facts:
                 - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
                 - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
-      - key: faq-link
-        title: FAQ
+      - key: faq
+        title: Frequently asked questions
+        navTitle: FAQ
         slug: /faq
-        doktype: 3
-        fields: {link: '{{page:home}}#faq'}
-        content: []
+        description: 'Answers to the questions people ask Fernlow most: starting out, sessions, fees and insurance, privacy and safety, and getting here.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: FAQ
+              header: 'Ask us *anything*'
+              lead: 'Every question we hear more than twice, in one place: starting out, sessions, money, privacy and getting here. If yours isn’t here, ask it on the free intro call.'
+              caption: Questions over tea
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-kitchen-695bec03.webp', alt: 'A small kitchen with a copper kettle on the counter, teal, berry and mustard mugs on an oak shelf, a jar of marigolds and a fern by the window'}
+            collections:
+              webcon_facts:
+                - {fields: {value: '5', label: 'topics, from the first call to finding the door'}}
+                - {fields: {value: '17', label: 'questions people really ask us'}}
+          - key: questions
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: All questions
+              lead: 'The answers are short on purpose. For a longer one, *just ask* on the intro call.'
+            collections:
+              webcon_items:
+                - {fields: {category: Starting out, title: 'Do I need a referral or a diagnosis?', content: '<p>Neither. You can contact us directly. If you already see a doctor or a psychiatrist, you’re welcome to mention it, but it isn’t required.</p>'}}
+                - {fields: {category: Starting out, title: 'What happens on the free intro call?', content: '<p>Fifteen minutes by phone or video. You tell us in a sentence or two what’s bringing you, we explain how we work and answer your questions. Nothing is booked until you say so.</p>'}}
+                - {fields: {category: Starting out, title: 'How soon can I start?', content: '<p>Usually within two weeks of the intro call. Evenings and Saturdays fill up first, so the wait for those can be a little longer.</p>'}}
+                - {fields: {category: Starting out, title: 'How do I choose a therapist?', content: '<p>Read about <a href="{{page:team}}">the four of us</a> and ask for someone by name if one feels right. If you’re not sure, tell us a little on the intro call and we’ll suggest who fits.</p>'}}
+                - {fields: {category: Sessions, title: 'How long is a session, and how often?', content: '<p>Fifty minutes on your own, seventy-five as a couple. Most people come weekly at first and fortnightly later on.</p>'}}
+                - {fields: {category: Sessions, title: 'How many sessions will I need?', content: '<p>It depends on you. Some people come six times, others for a year or more. You look back together with your therapist every few weeks, and you can stop whenever you want.</p>'}}
+                - {fields: {category: Sessions, title: 'What if I don’t know what to say?', content: '<p>That’s very common, and fine. Your therapist will ask a few questions, and silence is allowed too.</p>'}}
+                - {fields: {category: Sessions, title: 'Can I switch between the room and online?', content: '<p>Yes, at any time and for any reason. Tell your therapist before the session. More on the <a href="{{page:online}}">online sessions</a> page.</p>'}}
+                - {fields: {category: Fees and insurance, title: 'What does it cost?', content: '<p>The intro call is free, a session on your own is $95 and a couples session $140, paid after each session. Lower-fee places start at $55.</p>'}}
+                - {fields: {category: Fees and insurance, title: 'Can I claim some of it back?', content: '<p>Often, in part. You get an itemised receipt after every session. The <a href="{{page:fees}}">fees and insurance</a> page explains health plans, savings accounts and employer schemes.</p>'}}
+                - {fields: {category: Fees and insurance, title: 'What if I need to cancel?', content: '<p>Free with at least 48 hours’ notice. A late cancellation is charged, except for illness or a real emergency.</p>'}}
+                - {fields: {category: Privacy and safety, title: 'Is what I say confidential?', content: '<p>Yes. It stays between you and your therapist. The rare exceptions, such as a serious risk to someone’s safety, are explained in your first session and on the <a href="{{page:access}}">accessibility and safeguarding</a> page.</p>'}}
+                - {fields: {category: Privacy and safety, title: 'Do you keep notes?', content: '<p>Brief ones, stored securely and seen only by your therapist. You can ask to see them.</p>'}}
+                - {fields: {category: Privacy and safety, title: 'Is Fernlow an emergency service?', content: '<p>No. We can’t respond to urgent situations or read messages out of hours. If you or someone else is in danger, call your local emergency number.</p>'}}
+                - {fields: {category: Getting here, title: 'Where are you?', content: '<p>Linden Yard, 18 Alder Street, Wrenfield. Come to the garden door at the side of the yard; there’s no reception desk to find.</p>'}}
+                - {fields: {category: Getting here, title: 'Is the building accessible?', content: '<p>Yes: a step-free entrance, an accessible toilet and every room on one level. There is more on the <a href="{{page:access}}">accessibility and safeguarding</a> page.</p>'}}
+                - {fields: {category: Getting here, title: 'Can I bring someone with me?', content: '<p>Yes, to wait in the garden or, if you like, to join part of your first session.</p>'}}
+          - key: safety
+            ctype: shortcut
+            header_layout: 100
+            fields:
+              header: Safety note
+              records: '{{record:data/safety-note}}'
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Book
+              header: 'Still wondering about *something*?'
+              lead: 'Ask it on the free intro call: fifteen minutes by phone or video, with no obligation to book a session.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+      - key: resources
+        title: Resources
+        slug: /resources
+        description: 'Short reads from the Fernlow therapists: sleep when your mind won’t switch off, being there for someone who is struggling, and writing it down.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Resources
+              header: 'Small things to *read*'
+              lead: 'Short pieces by the four of us on the questions that come up most between sessions. They aren’t a substitute for talking to someone, but they might help in the meantime.'
+              caption: The old type cabinet
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-cabinet-b4d54130.webp', alt: 'An old wooden letterpress cabinet with many shallow drawers, ferns and a trailing plant on top, a stack of cream booklets tied with string and a teal mug'}
+            collections:
+              webcon_facts:
+                - {fields: {value: '3', label: 'short reads of three to five minutes'}}
+                - {fields: {value: 'Free', label: 'to pass on to anyone who might need them'}}
+          - key: articles
+            ctype: webcon_templates_posts
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: Articles
+              lead: 'Written by the *people you’d meet* here, in the words we use in the room.'
+              pages: '{{pageuid:resources}}'
+          - key: safety
+            ctype: shortcut
+            header_layout: 100
+            fields:
+              header: Safety note
+              records: '{{record:data/safety-note}}'
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Book
+              header: 'Reading is a start. *Talking* helps more.'
+              lead: 'If something here sounds familiar, a free fifteen-minute call is an easy next step. By phone or video, with no obligation to book.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+        children:
+          # Three short articles: a band with the cover photo and who wrote it, three text sheets
+          # (the middle one toned, a list of things to try), the safety note where the topic calls
+          # for it, the other two articles as "Read next", and the closing band.
+          - key: sleep
+            title: When your mind won’t switch off at night
+            slug: /resources/when-your-mind-wont-switch-off
+            subtitle: 4 min read
+            author: Ruth Adeyemi
+            abstract: 'Why worries get louder at 2 a.m., a few small things that help many people get back to sleep, and when it’s worth talking to someone.'
+            description: 'Ruth Adeyemi of Fernlow on night-time worry: why the night feels louder, small things to try, and when to talk to a doctor or a therapist.'
+            fields: {lastUpdated: 1792800000}
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-bedside-3d866ea5.webp', alt: 'A bedside table at dawn with a glass of water, a closed book, a ceramic lamp and a jar of lavender, white linen and a teal blanket on the bed'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Resources
+                  header: 'When your mind won’t *switch off*'
+                  lead: 'It’s two in the morning, the house is quiet and your thoughts are not. Why that happens, a few small things that help many people get back to sleep, and when it’s worth talking to someone.'
+                  caption: 'Lamp off, water close'
+                  cta_label: All resources
+                  cta_link: '{{page:resources}}'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-bedside-3d866ea5.webp', alt: 'A bedside table at dawn with a glass of water, a closed book, a ceramic lamp and a jar of lavender, white linen and a teal blanket on the bed'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: 'Ruth Adeyemi', label: 'counsellor at Fernlow, wrote this'}}
+                    - {fields: {value: '4 min', label: 'to read, ideally not at 2 a.m.'}}
+                    - {fields: {value: '4', label: 'small things to try tonight'}}
+              - key: why
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: Why nights are louder
+                  subheader: 'With nothing else to do, a tired mind goes looking for *problems to solve*.'
+                  bodytext: '<p>During the day, worries compete with everything else. At night they have the stage to themselves, and a tired brain is worse at telling a real problem from an imagined one. That’s why the thoughts at two in the morning feel so urgent, and look so different at breakfast.</p><p>Knowing this doesn’t stop the thoughts, but it can take the edge off them. You don’t have to solve anything tonight.</p>'
+              - key: try
+                ctype: text
+                header_layout: 2
+                frame_class: tone-inverse
+                fields:
+                  header: Things to try
+                  subheader: 'Small, a little boring and *surprisingly useful*.'
+                  bodytext: '<ul><li><strong>Write it down</strong>Keep a notebook by the bed. Put the worry on paper with one next step, and tell yourself it will still be there in the morning.</li><li><strong>Get up for a while</strong>If you’ve been awake for what feels like twenty minutes, go to another room with a low light and do something dull until you feel sleepy.</li><li><strong>Breathe out slowly</strong>For a few minutes, breathe out for longer than you breathe in. It tells your body that it’s safe to rest.</li><li><strong>Keep mornings steady</strong>Get up at the same time even after a bad night, and find some daylight early. It helps the next night more than a lie-in.</li></ul>'
+              - key: talk
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: When to talk to someone
+                  subheader: 'When bad nights have become *most nights*.'
+                  bodytext: '<p>If you’ve slept badly for more than a few weeks, if worry is spilling into your days, or if you rely on alcohol or pills to sleep, talk to your doctor and to someone like us. Sleep often comes back once the worries underneath it get some daytime attention.</p><p>If your thoughts at night turn to harming yourself, please don’t wait for the morning: the note below says where to go.</p>'
+              - key: safety
+                ctype: shortcut
+                header_layout: 100
+                fields:
+                  header: Safety note
+                  records: '{{record:data/safety-note}}'
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Read next
+                  pages: '{{pageuid:support}},{{pageuid:journal}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Talk it through *in daylight*'
+                  lead: 'A free fifteen-minute call by phone or video, at a time that suits you. Evening calls are possible too.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}#topic=Anxiety%20and%20stress'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: support
+            title: Being there for someone who is struggling
+            slug: /resources/being-there-for-someone
+            subtitle: 5 min read
+            author: Tomás Ferreira
+            abstract: 'When a partner, friend or parent is going through a hard time: what helps, what usually doesn’t, and how to look after yourself as well.'
+            description: 'Tomás Ferreira of Fernlow on supporting someone who is struggling: listening first, small things that help, looking after yourself, and what to do if you are worried about their safety.'
+            fields: {lastUpdated: 1792195200}
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-garden-table-ebd6250d.webp', alt: 'A small round table in the walled garden at dusk with two cups of tea and biscuits, two wooden chairs, a teal blanket and warm string lights on the brick wall'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Resources
+                  header: 'Being there for *someone*'
+                  lead: 'When a partner, a friend or a parent is going through a hard time, it’s hard to know what to say. What helps, what usually doesn’t, and how to look after yourself while you’re at it.'
+                  caption: 'Two cups, no agenda'
+                  cta_label: All resources
+                  cta_link: '{{page:resources}}'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-garden-table-ebd6250d.webp', alt: 'A small round table in the walled garden at dusk with two cups of tea and biscuits, two wooden chairs, a teal blanket and warm string lights on the brick wall'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: 'Tomás Ferreira', label: 'couples therapist at Fernlow, wrote this'}}
+                    - {fields: {value: '5 min', label: 'to read, then a cup of tea'}}
+                    - {fields: {value: '1', label: 'open question is worth ten suggestions'}}
+              - key: listen
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: Listening first
+                  subheader: 'Most people don’t need advice. They need to *feel heard*.'
+                  bodytext: '<p>When someone we love is hurting, we want to fix it. The suggestions come quickly: have you tried, you should, at least. They are meant kindly, but they can leave the other person feeling more alone.</p><p>Try asking an open question and then waiting: “How are things, really?” Let the silence sit. Say back what you heard. You don’t need the right words, only the willingness to stay.</p>'
+              - key: help
+                ctype: text
+                header_layout: 2
+                frame_class: tone-accent
+                fields:
+                  header: Small things that help
+                  subheader: 'Little and often beats *one big gesture*.'
+                  bodytext: '<ul><li><strong>Keep showing up</strong>A message that asks for no reply, a walk, a meal left at the door.</li><li><strong>Offer, don’t push</strong>Say that talking to someone can help, and offer to help find them. Then leave the decision with them.</li><li><strong>Practical help</strong>A lift to an appointment, an hour with the children, help with a form. Sometimes this is what makes room for everything else.</li><li><strong>Mind your own limits</strong>You can’t carry it all. Talk to someone yourself, and keep a little time that is only yours.</li></ul>'
+              - key: worried
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: If you’re worried about their safety
+                  subheader: 'Ask them directly. It *doesn’t put ideas* in anyone’s head.'
+                  bodytext: '<p>If you think someone might harm themselves, it’s alright to ask plainly whether they are thinking about it. Asking does not make it more likely, and being asked can come as a relief.</p><p>If they are in danger, call your local emergency number and stay with them if you can. The note below has the rest.</p>'
+              - key: safety
+                ctype: shortcut
+                header_layout: 100
+                fields:
+                  header: Safety note
+                  records: '{{record:data/safety-note}}'
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Read next
+                  pages: '{{pageuid:journal}},{{pageuid:sleep}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Support for the *supporter*'
+                  lead: 'Looking after someone is tiring. A free fifteen-minute call is a place to start talking about how you are, too.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+          - key: journal
+            title: 'Writing it down: five minutes with a notebook'
+            navTitle: Writing it down
+            slug: /resources/writing-it-down
+            subtitle: 3 min read
+            author: Nadia Brennan
+            abstract: 'Five minutes of writing can make a busy head quieter and a session more useful. A simple way to start, and how to keep it private.'
+            description: 'Nadia Brennan of Fernlow on keeping a short journal: why writing helps, a five-minute way to start, and keeping your notebook private.'
+            fields: {lastUpdated: 1791590400}
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-notebook-71a895bb.webp', alt: 'An open notebook with blank pages and a pencil on a pale oak table, a cup of tea, marigolds and a fern, long leaf shadows across the paper'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: Resources
+                  header: 'Writing *it down*'
+                  lead: 'A notebook won’t replace a conversation, but five minutes of writing can make a busy head quieter and a session more useful. A simple way to start, and what to do with the pages.'
+                  caption: 'Blank pages, no rules'
+                  cta_label: All resources
+                  cta_link: '{{page:resources}}'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-notebook-71a895bb.webp', alt: 'An open notebook with blank pages and a pencil on a pale oak table, a cup of tea, marigolds and a fern, long leaf shadows across the paper'}
+                collections:
+                  webcon_facts:
+                    - {fields: {value: 'Nadia Brennan', label: 'psychotherapist at Fernlow, wrote this'}}
+                    - {fields: {value: '3 min', label: 'to read, five a day to try'}}
+                    - {fields: {value: '3', label: 'questions to start each page'}}
+              - key: why
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: Why it helps
+                  subheader: 'Thoughts on paper are *easier to look at* than thoughts in your head.'
+                  bodytext: '<p>Writing slows thinking down to the speed of a pen. A worry that felt huge can look smaller on a page, and patterns appear that are hard to see from the inside: the same Sunday dread, the same argument, the same good days after a walk.</p><p>Many of the people we see bring a page or two to their session. It’s a good way to remember what happened in the week, and a way in when you don’t know where to begin.</p>'
+              - key: start
+                ctype: text
+                header_layout: 2
+                frame_class: tone-muted
+                fields:
+                  header: A five-minute start
+                  subheader: 'Same time, three questions and *no rules*.'
+                  bodytext: '<ul><li><strong>Same time each day</strong>After breakfast or before bed. Five minutes is enough, and a timer helps.</li><li><strong>Three questions</strong>What happened today? How did I feel about it? What do I need now?</li><li><strong>Anything goes</strong>Lists, single words, drawings. Spelling doesn’t count, and nobody else has to read it.</li><li><strong>Look back once a week</strong>Read the last seven days and circle anything you’d like to bring to a session.</li></ul>'
+              - key: private
+                ctype: text
+                header_layout: 2
+                fields:
+                  header: Keeping it private
+                  subheader: 'Your notebook is *yours*.'
+                  bodytext: '<p>Keep it somewhere you feel safe about, or use a notes app with a lock. You never have to show it to your therapist: you can read out a line, tell us about it, or leave it at home.</p><p>If writing brings up more than you can handle on your own, stop, and talk to someone you trust. Writing is meant to help, not to make a hard day harder.</p>'
+              - key: related
+                ctype: webcon_templates_posts
+                layout: 16
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: Read next
+                  pages: '{{pageuid:sleep}},{{pageuid:support}}'
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: Book
+                  header: 'Bring your *notebook*'
+                  lead: 'Or don’t. Either way, the free intro call is fifteen minutes by phone or video to see whether we can help.'
+                  cta_label: Book a free intro call
+                  cta_link: '{{page:book}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                    - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
       - key: book
         uid: 7033
         title: Book a free intro call
@@ -637,6 +1899,81 @@ pages:
               webcon_facts:
                 - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
                 - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
+      - key: access
+        uid: 7039
+        title: Accessibility and safeguarding
+        navTitle: Access and safety
+        slug: /accessibility-and-safeguarding
+        navHide: true
+        description: 'Getting to Fernlow and the rooms, the adjustments we make, how we keep what you say confidential and the rare times we would not, and what to do in a crisis.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            frame_class: default
+            fields:
+              eyebrow: Access and safety
+              header: 'Easy to reach, *safe* to be in'
+              lead: 'Therapy only works when getting here is manageable and the room feels safe. How we make the building, the sessions and the way we look after what you tell us work for as many people as we can.'
+              caption: 'The garden door, step-free'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-entrance-fdaa3e3c.webp', alt: 'A step-free garden entrance with a wide teal door standing open, a level brick path, an oak handrail on the wall and a bench with a mustard cushion'}
+            collections:
+              webcon_facts:
+                - {fields: {value: 'Step-free', label: 'from the street to every room'}}
+                - {fields: {value: '1', label: 'accessible toilet on the ground floor'}}
+                - {fields: {value: 'Quiet', label: 'room to wait in, if the garden is too much'}}
+          - key: building
+            ctype: textmedia
+            header_layout: 2
+            imageorient: 25
+            fields:
+              header: Getting here and the rooms
+              subheader: 'One level, a garden door and *no waiting room*, unless you’d like one.'
+              bodytext: '<ul><li><strong>Step-free</strong>A level brick path from Alder Street to the garden door, a wide doorway and every room on the ground floor.</li><li><strong>Getting here</strong>Two bus stops within five minutes’ walk, and two parking spaces in the yard, one of them wide. Ask, and we’ll keep it free for you.</li><li><strong>The toilet</strong>An accessible toilet on the ground floor, with grab rails and an alarm cord.</li><li><strong>Calm rooms</strong>Daylight, dimmable lamps and no fluorescent tubes. The street side is louder, so sessions happen in the rooms at the back.</li></ul>'
+            files:
+              assets:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Fernlow/fernlow-quiet-room-8b093833.webp', alt: 'A calm ground-floor room with a wide teal velvet armchair, a floor lamp, a jug of water on a low oak table and a fern by a linen blind', description: 'The quiet room'}
+          - key: adjust
+            ctype: text
+            header_layout: 2
+            frame_class: tone-inverse
+            fields:
+              header: Adjustments we make
+              subheader: 'Tell us what would help. You don’t need to *explain why*.'
+              bodytext: '<ul><li><strong>A plan before you come</strong>A short email with photos of the door and the room, who you’ll meet and what will happen.</li><li><strong>Breaks and movement</strong>Step out, stand up, walk round the garden. Online, turn the camera off whenever you like.</li><li><strong>Written summaries</strong>A few lines after each session, if remembering what was said is hard.</li><li><strong>Interpreters</strong>Sessions in English and Portuguese. For sign language and other languages, a qualified interpreter can join in the room or online.</li></ul>'
+          - key: safeguarding
+            ctype: text
+            header_layout: 2
+            fields:
+              header: Keeping you safe
+              subheader: 'What stays private, and the *rare times* it wouldn’t.'
+              bodytext: '<ul><li><strong>Confidential by default</strong>What you say stays between you and your therapist. We don’t share it with your doctor, employer or family without your permission.</li><li><strong>The exceptions</strong>If we believe you or someone else, especially a child, is at serious risk of harm, we may need to share information to keep people safe. Wherever we can, we talk to you first.</li><li><strong>Your records</strong>Brief notes, stored securely and kept only as long as the rules require. You can ask to see them at any time.</li><li><strong>If something goes wrong</strong>Tell your therapist, or write to Nadia as head of the practice. If that doesn’t resolve it, you can raise a concern with the professional body your therapist is registered with.</li></ul>'
+          - key: safety
+            ctype: shortcut
+            header_layout: 100
+            fields:
+              header: Safety note
+              records: '{{record:data/safety-note}}'
+          - key: closing
+            ctype: webcon_templates_contact
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: Book
+              header: 'Tell us *what would help*'
+              lead: 'Mention it on the form or on the free intro call, and we’ll have it ready before your first session.'
+              cta_label: Book a free intro call
+              cta_link: '{{page:book}}'
+            collections:
+              webcon_facts:
+                - {fields: {label: Call, value: '(503) 555-0147', detail: 'Mon–Fri 9:00–17:00', link: 'tel:+15035550147'}}
+                - {fields: {label: Email, value: hello@example.com, link: 'mailto:hello@example.com'}}
       - key: credits
         uid: 7038
         title: Image credits
@@ -652,14 +1989,14 @@ pages:
             fields:
               eyebrow: About this site
               header: 'Image *credits*'
-              lead: 'Most photos on this site were made for the Fernlow template and are published with it under the MIT licence; five more were generated for these inner pages. The people and rooms are fictional.'
+              lead: 'Twelve photos on this site were made for the Fernlow template and are published with it under the MIT licence; twenty-four more were generated for the inner pages in the same light. The people and rooms are fictional.'
           - key: credits
             ctype: textmedia
             header_layout: 100
             generate: imageCredits
             fields:
               header: Photo credits
-              imagecols: 4
+              imagecols: 6
           - key: closing
             ctype: webcon_templates_contact
             layout: 11
@@ -704,3 +2041,22 @@ pages:
         flexform:
           sDEF:
             settings.persistenceIdentifier: 'EXT:webcon_templates/Resources/Private/Forms/Fernlow/booking.form.yaml'
+      # The safety note, kept once: the area pages, the FAQ, resources and the accessibility page show
+      # it through a shortcut (records), so its wording is edited in one place.
+      - key: safety-note
+        ctype: webcon_templates_cta
+        layout: 10
+        header_layout: 2
+        frame_class: default
+        fields:
+          eyebrow: If it can’t wait
+          header: We’re not an emergency service
+          lead: 'Therapy works over weeks, not minutes, and we can’t answer calls or messages out of hours. If you need help now, please don’t wait for us.'
+          note: 'When things are calmer, we’re here. Get in touch, and we’ll find a time to talk.'
+          cta_label: How we keep sessions safe
+          cta_link: '{{page:access}}'
+        collections:
+          webcon_items:
+            - {fields: {title: 'If you or someone else is in danger', accent: 'Call your local emergency number straight away.'}}
+            - {fields: {title: 'If you don’t feel safe with your thoughts', accent: 'Go to the nearest emergency department, or ask someone you trust to take you there or stay with you.'}}
+            - {fields: {title: 'If it’s urgent but not an emergency', accent: 'Contact your doctor, or an out-of-hours medical service where you live.'}}

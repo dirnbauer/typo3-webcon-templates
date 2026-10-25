@@ -5,7 +5,8 @@
     and the price note) and the courses as an ordered list on the right: roman numeral (kicker,
     decorative — the list numbers itself), the course title with its italic accent, the
     ingredients and the pairing in ember capitals on the right (value, with a visually hidden
-    "Pairing" prefix). A course with notes (content: the producer, the technique, the glass) gets
+    "Pairing" prefix; an item's category replaces that word, so the same list carries prices or
+    what a grower brings). A course with notes (content: the producer, the technique, the glass) gets
     them under its ingredients; the menu notes then travel beside the longer list (sticky aside,
     overrides.css). Each course rises into view on scroll (JS module "reveal").
 </f:comment>
@@ -31,7 +32,7 @@
                         <f:if condition="{item.kicker}"><span class="course-number" aria-hidden="true">{item.kicker}</span></f:if>
                         <h3>{item -> f:render.text(field: 'title')}<f:if condition="{item.accent}"> <span class="display-italic">{item -> f:render.text(field: 'accent')}</span></f:if></h3>
                         <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
-                        <f:if condition="{item.value}"><span class="pairing"><span class="tpl-sr">{f:translate(key: 'menu.pairing', domain: 'webcon_templates.themes.ombra')}: </span>{item -> f:render.text(field: 'value')}</span></f:if>
+                        <f:if condition="{item.value}"><span class="pairing"><span class="tpl-sr"><f:if condition="{item.category}"><f:then>{item.category}</f:then><f:else>{f:translate(key: 'menu.pairing', domain: 'webcon_templates.themes.ombra')}</f:else></f:if>: </span>{item -> f:render.text(field: 'value')}</span></f:if>
                         <f:if condition="{item.content}"><div class="course-note">{item -> f:render.text(field: 'content')}</div></f:if>
                     </li>
                 </f:for>

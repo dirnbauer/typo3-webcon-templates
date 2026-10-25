@@ -22,9 +22,11 @@ webconTemplates:
   navigation:
     # Spare uids of the Fernlow block (Resources/Private/Data/Sites/fernlow.json):
     # 7033 Book a free intro call, 7034 What we help with, 7035 How it works, 7036 Team,
-    # 7037 Fees, 7038 Image credits.
+    # 7037 Fees and insurance, 7038 Image credits, 7039 Accessibility and safeguarding.
+    # The footer lists six (two even columns on phones); booking has its own footer link, FAQ
+    # and Resources are in the header.
     ctaPage: 7033
-    footerPages: '7034,7035,7036,7037,7033,7038'
+    footerPages: '7034,7035,7036,7037,7039,7038'
 form:
   templates:
     templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Fernlow/Form/Templates/'

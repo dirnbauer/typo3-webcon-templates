@@ -10,7 +10,7 @@
         <f:if condition="{record.bodytext}"><div class="essay-body essay-body--plain">{record -> f:render.text(field: 'bodytext')}</div></f:if>
         <f:if condition="{record.assets}">
             <f:if condition="{record.imagecols} >= 3">
-                <f:then><ul class="thumbs" role="list"><f:for each="{record.assets}" as="file"><li><figure><quell:atom.photo image="{file}" tag="div" maxWidth="640" sizes="(min-width: 861px) 16vw, 45vw" /><f:if condition="{file.description}"><figcaption class="small dim">{file.description}</figcaption></f:if></figure></li></f:for></ul></f:then>
+                <f:then><ul class="thumbs" role="list"><f:for each="{record.assets}" as="file"><li><figure><quell:atom.photo image="{file}" tag="div" maxWidth="640" sizes="(min-width: 1100px) 16vw, (min-width: 861px) 24vw, 32vw" /><f:if condition="{file.description}"><figcaption class="small dim">{file.description}</figcaption></f:if></figure></li></f:for></ul></f:then>
                 <f:else><div class="essay-figs"><f:for each="{record.assets}" as="file"><quell:atom.photo image="{file}" reveal="{true}" maxWidth="1600" sizes="(min-width: 861px) 64vw, 92vw" /></f:for></div></f:else>
             </f:if>
         </f:if>

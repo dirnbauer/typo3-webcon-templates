@@ -812,7 +812,8 @@ pages:
               - wd3-head
               - wd3-shot
               - wd3-product
-              - wd3-proof
+              # Upstream repeats the inbound page's heading here ("… losing leads to the queue").
+              - {section: wd3-proof, key: wd3-proof, as: {fields: {header: 'Teams that stopped drowning in the queue'}}}
               - {key: logos, ctype: shortcut, header_layout: 100, fields: {header: 'Client logos (shared)', records: '{{record:home/logos}}'}}
               - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
       # -------------------------------------------------------------------------- pricing
@@ -904,6 +905,185 @@ pages:
                 - {fields: {title: 'Can I change plans later?', content: '<p>Yes, in both directions and from the workspace settings. Moving up takes effect at once; moving down takes effect at the end of the billing period, and your workflows and memory stay where they are.</p>'}}
                 - {fields: {title: 'Do I need a credit card for Solo?', content: '<p>No. Solo is free for as long as you use it. Add a card only when you start a Pro or Teams plan.</p>'}}
           - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+      # -------------------------------------------------------------------------- customers (finishing round)
+      # Pages a SaaS site needs that upstream does not have (customers, security, changelog, about and
+      # careers), composed from Parley's own skins. Hidden from the header (upstream's four entries
+      # stay); the footer's Company column lists every page below the root (setup.typoscript).
+      - key: customers
+        title: Customers
+        slug: /customers
+        navHide: true
+        description: 'Three Parley customers on the busywork they handed over: a sales team, an operations team and a founder’s inbox, with the numbers from their first quarter.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            fields:
+              eyebrow: Customers
+              header: 'The busywork,|*handed over.*'
+              lead: 'Three teams, three kinds of work nobody wanted to do, and what changed once Parley took it on. The numbers are theirs, measured over their first quarter.'
+            collections:
+              webcon_facts:
+                - {fields: {value: '200+', label: 'businesses'}}
+                - {fields: {value: '12,000+', label: 'people'}}
+                - {fields: {value: '4.8', label: 'average review'}}
+          - {key: logos, ctype: shortcut, header_layout: 100, fields: {header: 'Client logos (shared)', records: '{{record:home/logos}}'}}
+          - key: story-bloopglow
+            ctype: webcon_templates_split
+            layout: 10
+            header_layout: 2
+            fields:
+              eyebrow: 'Bloopglow · Sales'
+              header: 'Twelve hours a week,|*back for selling.*'
+              bodytext: '<p>Bloopglow’s nine account executives spent their evenings on follow-ups and CRM notes. Deals went quiet because nobody had time to nudge them.</p><p>Parley now drafts the follow-up after every call, writes the meeting notes back to the CRM in the team’s own words and flags any deal that has been silent for five days. The team approves the drafts between meetings.</p><ul><li><strong>12 hours</strong> saved per account executive, every week</li><li><strong>Under an hour</strong> from call to follow-up</li></ul>'
+              cta_label: 'See the lead workflow'
+              cta_link: '{{page:wf-lead}}'
+            files:
+              image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-story-sales-c39aeeaa.webp', alt: ''}]
+          - key: proof
+            ctype: webcon_templates_statement
+            layout: 154
+            header_layout: 2
+            fields:
+              eyebrow: 'In their words'
+              header: 'Deals that no longer|go quiet'
+              lead: 'I used to spend Friday afternoons chasing my team’s CRM notes. Now they are written before the call has ended, and every deal that goes silent lands on my desk with a draft already attached.'
+            files:
+              image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-logo-bloopglow-188656d5.svg', alt: 'Bloopglow'}]
+            collections:
+              webcon_items:
+                - fields: {title: 'Daniel M.', text: 'Head of Sales, Bloopglow'}
+                  files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-avatar-daniel-1bc26199.webp', alt: ''}]}
+              webcon_facts:
+                - {fields: {value: '31%', label: 'fewer deals lost to silence'}}
+          - key: story-junotwig
+            ctype: webcon_templates_split
+            layout: 10
+            header_layout: 2
+            imageorient: 26
+            fields:
+              eyebrow: 'Junotwig · Operations'
+              header: 'Every new hire ready|*on day one.*'
+              bodytext: '<p>Junotwig doubled its headcount in a year, and its twelve-person operations team became the bottleneck: HR answered the same questions by hand, IT opened accounts through tickets, training was a folder of slides.</p><p>They mapped the process first and cut the steps nobody needed. Then one Parley workflow with three agents took over: one collects what each role needs, one opens the accounts, one answers questions and builds a training plan for the role.</p><ul><li><strong>Day one:</strong> laptop, accounts and plan ready</li><li><strong>No manual steps</strong> on the standard path</li></ul>'
+              cta_label: 'Read how they built it'
+              cta_link: '{{page:post-onboarding}}'
+            files:
+              image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-story-onboarding-3ee5a421.webp', alt: ''}]
+          - key: story-cloudplex
+            ctype: webcon_templates_split
+            layout: 10
+            header_layout: 2
+            fields:
+              eyebrow: 'CloudPlex · Leadership'
+              header: 'A founder’s inbox,|*from 200 to zero.*'
+              bodytext: '<p>James R. runs CloudPlex and used to start every day under two hundred unread e-mails: investors, candidates, customers and endless calendar ping-pong.</p><p>Parley now reads the inbox before he does. It answers what it can in his voice, books the meetings, files the newsletters and leaves him a short brief of the eight or ten messages only he can answer.</p><ul><li><strong>Zero unread</strong> at the end of the day</li><li><strong>45 minutes</strong> a day back from scheduling</li></ul>'
+              cta_label: 'Compare the plans'
+              cta_link: '{{page:pricing}}'
+            files:
+              image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-story-inbox-d5826ea9.webp', alt: ''}]
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+      # -------------------------------------------------------------------------- security (finishing round)
+      - key: security
+        title: Security & privacy
+        navTitle: Security
+        slug: /security
+        navHide: true
+        description: 'How Parley keeps your data yours: approvals before anything leaves, the narrowest permissions, a log of every step, no training on your data, EU or US residency.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            fields:
+              eyebrow: Trust
+              header: 'Security & privacy,|*built in.*'
+              lead: 'Parley works inside your inbox, calendar and CRM. So it asks before it acts, keeps your data yours and writes down every step it takes.'
+            collections:
+              webcon_facts:
+                - {fields: {value: 'AES-256', label: 'at rest'}}
+                - {fields: {value: 'TLS 1.3', label: 'in transit'}}
+                - {fields: {value: 'EU or US', label: 'hosting'}}
+            files:
+              image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-page-security-8168c7b4.webp', alt: ''}]
+          - key: promises
+            ctype: webcon_templates_cards
+            layout: 15
+            header_layout: 2
+            fields:
+              eyebrow: 'How Parley protects you'
+              header: 'Six promises|*we build around.*'
+              lead: 'An agent that can send e-mails on your behalf has to earn that right. These are the rules it works by, on every plan.'
+            collections:
+              webcon_items:
+                - {fields: {category: Control, title: 'Approval before anything leaves', text: 'E-mails, invites and CRM updates wait in your queue until you approve them, one by one or as a batch. You decide which actions may run on their own.'}}
+                - {fields: {category: Access, title: 'Only the scopes a workflow needs', text: 'Each connection asks for the narrowest permission that does the job: read-only where reading is enough, one mailbox instead of the whole domain.'}}
+                - {fields: {category: Records, title: 'A log of every step', text: 'Every run is kept as a readable trace: what Parley saw, which tool it called, what it changed and who approved it. Export it at any time.'}}
+                - {fields: {category: Data, title: 'Your data trains nothing', text: 'What Parley reads is used for your tasks only. It never trains our models or anyone else’s, and the model providers we use are bound to the same.'}}
+                - {fields: {category: Residency, title: 'EU or US, your choice', text: 'Pick the region your workspace lives in when you set it up. Data, backups and logs stay there; nobody outside it sees them without your consent.'}}
+                - {fields: {category: Deletion, title: 'Gone when you say so', text: 'Delete a memory, a connection or the whole workspace: it leaves our live systems at once and the encrypted backups within 30 days.'}}
+          - key: details
+            ctype: webcon_templates_itemlist
+            layout: 14
+            header_layout: 2
+            fields:
+              eyebrow: 'Last reviewed October 2026'
+              header: 'How we handle your data'
+              lead: 'The short version is above. This is the longer one our customers’ security teams ask for.'
+              cta_label: 'Request the security overview'
+              cta_link: '{{page:contact}}'
+            collections:
+              webcon_items:
+                - {fields: {kicker: '01', title: 'What Parley stores', content: '<p>Your workspace settings, the connections you add (as encrypted tokens, never passwords), the memory Parley builds about how you work, and a trace of every run. Message bodies and files are read when a task needs them and kept only as long as that task’s trace.</p>'}}
+                - {fields: {kicker: '02', title: 'Where it lives', content: '<p>In the region you chose for your workspace, encrypted with AES-256 at rest and TLS 1.3 in transit. Encryption keys are rotated every 90 days and kept apart from the data they protect.</p>'}}
+                - {fields: {kicker: '03', title: 'Who can see it', content: '<p>You and the people you invite, with the roles you give them. Parley engineers have no standing access: a support session needs your approval in the workspace, ends after 24 hours and appears in your audit log.</p>'}}
+                - {fields: {kicker: '04', title: 'Who helps us run it', content: '<p>A small number of providers for hosting, model inference and e-mail delivery. Each is bound by a data processing agreement and may neither keep nor train on your data. The current list is part of our security overview.</p>'}}
+                - {fields: {kicker: '05', title: 'How long we keep it', content: '<p>Run traces stay for 90 days on Solo and Pro and as long as you choose on Teams. Deleting your workspace removes everything from live systems at once and from encrypted backups within 30 days.</p>'}}
+                - {fields: {kicker: '06', title: 'Reporting a problem', content: '<p>Found a vulnerability? Write to <a href="mailto:security@example.com">security@example.com</a>. We answer within one business day, keep you posted until it is fixed and never act against good-faith research.</p>'}}
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
+      # -------------------------------------------------------------------------- changelog (finishing round)
+      - key: changelog
+        title: Changelog
+        # Not /changelog: TYPO3's default .htaccess answers 403 for any URL ending in ChangeLog,
+        # Readme, License or ToDo (FilesMatch + REQUEST_URI rule against leaked package files).
+        slug: /release-notes
+        navHide: true
+        description: 'What is new in Parley: the larger changes of every release, newest first, from the approval queue on your phone to the 2.0 agent builder.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            fields:
+              eyebrow: Changelog
+              header: 'What’s new|*in Parley.*'
+              lead: 'The larger changes of every release, newest first, and what they mean for your workflows. Small fixes ship every week and are not listed here.'
+            collections:
+              webcon_facts:
+                - {fields: {value: '2.4', label: 'current version'}}
+                - {fields: {value: 'Weekly', label: 'fixes'}}
+                - {fields: {value: '6', label: 'big releases'}}
+            files:
+              image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-page-changelog-aec90172.webp', alt: ''}]
+          - key: releases
+            ctype: webcon_templates_itemlist
+            layout: 14
+            header_layout: 2
+            fields:
+              eyebrow: 'Updated October 13, 2026'
+              header: 'Release notes'
+              lead: 'Each release lists what changed and who gets it. Everything here is live for every workspace unless a plan is named.'
+              cta_label: 'Get early access to what’s next'
+              cta_link: '{{page:waitlist}}'
+            collections:
+              webcon_items:
+                - {fields: {kicker: '2.4', title: 'Approvals from your phone · October 13, 2026', content: '<p>The approval queue now works on any phone: the full draft, the reason Parley proposes it, and one tap to approve, edit or reject.</p><ul><li>Batch approval for drafts of the same kind</li><li>A notification for anything that waits longer than an hour</li><li>Rejected drafts teach Parley what to change next time</li></ul>'}}
+                - {fields: {kicker: '2.3', title: 'Shared team memory · September 15, 2026', content: '<p>Teams workspaces now share what Parley knows. Accounts, preferences and decisions learned with one person are there for the whole team, and roles decide who may read or edit them.</p><ul><li>A memory editor with history: when a fact was learned and from which run</li><li>Visibility per role for sensitive accounts</li></ul>'}}
+                - {fields: {kicker: '2.2', title: 'Research mode · August 18, 2026', content: '<p>Ask a question that needs more than one source and Parley plans the research, reads what it finds and returns a short brief in which every claim links to its source. On Pro and Teams.</p>'}}
+                - {fields: {kicker: '2.1', title: 'Traces you can read · June 23, 2026', content: '<p>Every run now leaves a readable trace: each step, the tool it called, the model it used, what it changed and how long it took. Export traces for your own audit at any time.</p>'}}
+                - {fields: {kicker: '2.0', title: 'The new agent builder · May 18, 2026', content: '<p>Parley 2.0 replaced prompt chains with a visual workflow engine: branches, parallel steps and several agents in one flow, with memory built into the runtime. <a href="{{page:post-parley2}}">Read the announcement</a>.</p>'}}
+                - {fields: {kicker: '1.9', title: 'A calendar that negotiates · April 6, 2026', content: '<p>Parley now finds a time with people outside your company: it proposes slots within your working hours, follows up when nobody answers and books the meeting once someone picks a slot.</p>'}}
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
       # -------------------------------------------------------------------------- contact
       - key: contact
         uid: 7055
@@ -930,7 +1110,7 @@ pages:
                 - {fields: {title: 'Who reads my message?', content: '<p>A person on the team that builds Parley, not a queue. Sales questions go to the founders, technical ones to the engineer who owns that part of the product.</p>'}}
                 - {fields: {title: 'How fast will you reply?', content: '<p>Most messages get an answer in under four hours on a working day, and never later than one business day.</p>'}}
                 - {fields: {title: 'Can I see a demo first?', content: '<p>Yes. Mention it in your message and we send you two or three times for a thirty-minute call, with a workflow from your own field running on test data.</p>'}}
-                - {fields: {title: 'Do you sign a data processing agreement?', content: '<p>Yes, for every paid plan. Ask for it in your message and we send the current version together with our security overview.</p>'}}
+                - {fields: {title: 'Do you sign a data processing agreement?', content: '<p>Yes, for every paid plan. Ask for it in your message and we send the current version together with our <a href="{{page:security}}">security overview</a>.</p>'}}
           - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
       # -------------------------------------------------------------------------- blog
       - key: blog
@@ -1077,6 +1257,59 @@ pages:
             content:
               - {section: body-post-parley2, key: body}
               - {key: related, ctype: webcon_templates_posts, layout: 16, header_layout: 2, colPos: 1, fields: {header: 'Related posts', pages: '{{pageuid:post-escalation}},{{pageuid:post-minimal}},{{pageuid:post-memory}}'}}
+      # -------------------------------------------------------------------------- about and careers (finishing round)
+      - key: about
+        title: About
+        navTitle: About & careers
+        slug: /about
+        navHide: true
+        description: 'Who builds Parley, what we refuse to compromise on, and the roles we are hiring for.'
+        content:
+          - key: page-hero
+            ctype: webcon_templates_hero
+            layout: 14
+            header_layout: 1
+            fields:
+              eyebrow: About
+              header: 'We build the partner|*we wanted ourselves.*'
+              lead: 'Parley began in 2026 with three people who were tired of being the glue between their own tools. Today twenty-four of us build it, in San Francisco and three other time zones.'
+            collections:
+              webcon_facts:
+                - {fields: {value: '2026', label: 'founded'}}
+                - {fields: {value: '24', label: 'people'}}
+                - {fields: {value: '4', label: 'time zones'}}
+            files:
+              image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Parley/parley-page-about-1a0d60b9.webp', alt: ''}]
+          - key: principles
+            ctype: webcon_templates_cards
+            layout: 15
+            header_layout: 2
+            fields:
+              eyebrow: 'How we work'
+              header: 'Three things|*we don’t compromise on.*'
+              lead: 'They decide what we build, what we leave out and what ships on a Friday.'
+            collections:
+              webcon_items:
+                - {fields: {category: Product, title: 'Ask before acting', text: 'An agent that guesses costs more than it saves. Parley shows its plan and waits for a yes wherever a mistake would be expensive.', link_label: 'Why less is more', link: '{{page:post-minimal}}'}}
+                - {fields: {category: Trust, title: 'Your data stays yours', text: 'We earn access to your inbox one permission at a time, and we give it back the moment you ask for it.', link_label: 'Security & privacy', link: '{{page:security}}'}}
+                - {fields: {category: Pace, title: 'Ship small, every week', text: 'Small releases are easier to trust and easier to undo. The bigger ones get a note in the changelog.', link_label: 'Read the changelog', link: '{{page:changelog}}'}}
+          - key: careers
+            ctype: webcon_templates_faq
+            layout: 10
+            header_layout: 2
+            fields:
+              eyebrow: 'Careers'
+              header: 'Come build it|*with us.*'
+              lead: 'Not your role? Tell us what you would build.'
+              cta_label: 'Write to us'
+              cta_link: '{{page:contact}}'
+            collections:
+              webcon_items:
+                - {fields: {title: 'Senior agent engineer · Remote, US or EU', content: '<p>Design the runtime that plans, calls tools and recovers when a step fails. You have run distributed systems in production and care about traces as much as about features.</p><p><a href="{{page:contact}}">Apply through the contact form</a></p>'}}
+                - {fields: {title: 'Product designer, approvals · San Francisco', content: '<p>Make the moment a person approves an agent’s work fast, clear and calm, on the desktop and on the phone. You sketch in code as happily as in a design tool.</p><p><a href="{{page:contact}}">Apply through the contact form</a></p>'}}
+                - {fields: {title: 'Workflow specialist · Remote, EU', content: '<p>Help new Teams customers map their busywork and turn it into their first three workflows. You have run operations, support or sales yourself and like teaching it.</p><p><a href="{{page:contact}}">Apply through the contact form</a></p>'}}
+                - {fields: {title: 'How we hire', content: '<p>One call to get to know each other, one paid half-day project on a real problem, one conversation with the people you would work with. You hear from us within a week after each step.</p>'}}
+          - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
       # -------------------------------------------------------------------------- waitlist, thanks
       - key: waitlist
         uid: 7057
@@ -1089,7 +1322,9 @@ pages:
         files:
           media: {select: '.wl__right img'}
         content:
-          - waitlist
+          # Upstream's launch date (Oct 25, 2026) has arrived; the waitlist is for the next generation
+          # the release notes point to, so it moves into the coming year.
+          - {section: waitlist, key: waitlist, as: {fields: {eyebrow: 'Launches: Jan 26, 2027'}}}
       # -------------------------------------------------------------------------- terms, credits
       - key: terms
         uid: 7058
@@ -1115,14 +1350,15 @@ pages:
             fields:
               eyebrow: About this site
               header: 'Image *credits*'
-              lead: 'The paintings, product screens and portraits were made for the Parley template by its author and are published with it under the MIT licence. The blog covers were painted for this site; the people and companies are fictional.'
+              lead: 'The paintings, product screens and portraits were made for the Parley template by its author and are published with it under the MIT licence. The blog covers and the landscapes of the customer stories, security, release notes and about pages were painted for this site; the people and companies are fictional.'
           - key: credits
             ctype: textmedia
             header_layout: 100
             generate: imageCredits
             fields:
               header: Image credits
-              imagecols: 4
+              # 65 images: five columns fill every row on wide screens.
+              imagecols: 5
           - {key: cta, ctype: shortcut, header_layout: 100, fields: {header: 'Call to action (shared)', records: '{{record:home/cta}}'}}
   - key: '404'
     uid: 7051

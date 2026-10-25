@@ -123,5 +123,75 @@
             ],
             "chosen": "cover-smaller-b"
         }
+    ],
+    "pagesComment": "Generated additions for the pages added in the finishing round (Security & privacy, Customers, Changelog, About): landscapes in the language of the author's own artworks (the painted desert of the hero, the sunset sea of the call to action, the clouds of the contact page), never close-ups like the blog covers. Band images are cropped to a wide strip (CSS object-fit, about 3.6:1), so their subject runs through the middle third. Command as above with the pages preamble; the chosen attempt is converted to WebP into Build/Templates/parley/derived/ and shipped as an assets.yaml row (source derived/<name>.webp, licence generated, aiGenerated true).",
+    "pagesPreamble": "Loose impressionist oil painting with visible palette-knife strokes and thick canvas texture, in the palette of a set of warm painted desert and sea artworks: apricot, coral, dusty pink, terracotta, golden ochre and cream, with soft slate-blue, mauve and sage in the shadows. Warm, calm, spacious light. Wide landscape frame. No people, no animals, no vehicles, no text, no letters, no numbers, no logos, no signs, no frame, no border.",
+    "pages": [
+        {
+            "name": "page-security",
+            "page": "security",
+            "size": "1536x1024",
+            "prompt": "A massive flat-topped sandstone butte rising like a fortress from a quiet desert plain, sheer terracotta walls glowing in late-afternoon light, a sheltered shadowed canyon at its foot, high soft apricot and pink clouds. The butte and its long base run across the middle of the canvas.",
+            "alt": "Painted sandstone butte standing like a fortress over a quiet desert plain",
+            "attempts": [
+                "page-security-a"
+            ],
+            "chosen": "page-security-a"
+        },
+        {
+            "name": "page-changelog",
+            "page": "changelog",
+            "size": "1536x1024",
+            "prompt": "Rolling sand dunes at first light with long, regular wind ripples running across them, pale gold and coral crests, soft mauve shadows in the troughs, a hazy cream and pink morning sky. The rippled dunes run across the middle of the canvas.",
+            "alt": "Painted sand dunes with long wind ripples at first light",
+            "attempts": [
+                "page-changelog-a"
+            ],
+            "chosen": "page-changelog-a"
+        },
+        {
+            "name": "page-about",
+            "page": "about",
+            "size": "1536x1024",
+            "prompt": "A wide desert valley at dusk seen from a gentle rise, a single small adobe studio with one warmly lit window in the middle distance, distant mesas in dusty violet, a sky of coral, apricot and pale gold clouds. The valley and the little house sit across the middle of the canvas.",
+            "alt": "Painted desert valley at dusk with one small adobe studio and a lit window",
+            "attempts": [
+                "page-about-a"
+            ],
+            "chosen": "page-about-a"
+        },
+        {
+            "name": "story-sales",
+            "page": "customers",
+            "size": "1536x1024",
+            "prompt": "An empty coastal road curving along terracotta sea cliffs at golden hour, the sea below in soft coral and slate-blue, warm haze over the headlands, apricot sky.",
+            "alt": "Painted coastal road curving along sea cliffs at golden hour",
+            "attempts": [
+                "story-sales-a"
+            ],
+            "chosen": "story-sales-a"
+        },
+        {
+            "name": "story-onboarding",
+            "page": "customers",
+            "size": "1536x1024",
+            "prompt": "Young trees planted in neat curving rows on terraced hills in early morning light, ochre earth between the rows, pale pink mist in the valley, soft cream sky.",
+            "alt": "Painted rows of young trees on terraced hills in morning light",
+            "attempts": [
+                "story-onboarding-a"
+            ],
+            "chosen": "story-onboarding-a"
+        },
+        {
+            "name": "story-inbox",
+            "page": "customers",
+            "size": "1536x1024",
+            "prompt": "A perfectly still desert lake mirroring pink and apricot evening clouds, a low line of terracotta mesas on the far shore, the water like glass with one soft horizontal reflection.",
+            "alt": "Painted still lake mirroring pink evening clouds below a line of mesas",
+            "attempts": [
+                "story-inbox-a"
+            ],
+            "chosen": "story-inbox-a"
+        }
     ]
 }

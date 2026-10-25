@@ -3,9 +3,10 @@
 # Images: the fifteen photos were generated for the template by Formgong with ChatGPT image
 # generation (OpenAI); the buildings, places and people are fictional
 # (snapshot/extras/quell-astro/README.md, "Images"); MIT with the repo. Contract §2: keep them.
-# The 44 photos of the pages beyond the one-pager (projects, notes, practice, studio) were generated
-# for this site (Build/Templates/quell/image-prompts.json) and ship as derived/*.webp; giant-fill is
-# a small copy of col-1 for the footer name's photo fill.
+# The 57 photos of the pages beyond the one-pager (projects, notes, practice, services, people,
+# awards and publications, studio) were generated for this site
+# (Build/Templates/quell/image-prompts.json) and ship as derived/*.webp; giant-fill is a small copy
+# of col-1 for the footer name's photo fill.
 defaults:
   author: Formgong
   licence: MIT
@@ -679,6 +680,175 @@ assets:
     generator: GPT Image 2.5 by OpenAI via nr-llm
     modifications: 'converted from PNG to WebP'
     alt: 'A hanging chain model and its reflection in a mirror, in black and white'
+  - source: derived/services-band.webp
+    sha256: 6cc3b8e6c90da8ee3dc554e652324d578e2cfb8b72938ed71e86d5360cd81d1c
+    kind: content
+    role: services-band
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (services-band)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A plaster shell model under a load test, sandbags hanging beneath it and dial gauges at its edge, in black and white'
+  - source: derived/service-architecture.webp
+    sha256: b78fcca9bce2f6971b0190fec35123613d13465abb984dcc4dcf0f0c6e172395
+    kind: content
+    role: service-architecture
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (service-architecture)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A plaster model of a small vaulted house set into a card site model by the studio window, in black and white'
+  - source: derived/service-structure.webp
+    sha256: ada62b5874841aaa8b9958bd511a8d96bb2c27f0f5b7fd8064f5e3c314707a45
+    kind: content
+    role: service-structure
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (service-structure)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A shell sketched in pencil over a roof plan on tracing paper, a card model beside it, in black and white'
+  - source: derived/service-form.webp
+    sha256: 33dbd57fe53c8770e8787f3403cfd731065cd75cd45e00aa7781e5f01646f243
+    kind: content
+    role: service-form
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (service-form)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'A cloth hanging in a timber frame, filled with wet plaster to find the shape of a vault, in black and white'
+  - source: derived/service-tests.webp
+    sha256: 92dde4e62880122b84608cc87fc81f63d2f14367114a0764cc11f718e5b8e768
+    kind: content
+    role: service-tests
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (service-tests)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Concrete test cylinders and rammed-earth cubes on a shelf beside a test press, in black and white'
+  - source: derived/people-band.webp
+    sha256: 5bc863c0866d53fa9ab28dc07cb7fc150ec36c2558b3a172e3834371c4d7f991
+    kind: content
+    role: people-band
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (people-band)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Four coats and four site helmets on pegs by the studio door, muddy boots below, in black and white'
+  - source: derived/portrait-mara.webp
+    sha256: 075abfa783c1313ef49f9692dd57e45d74b09d52eb2f6e62a3ed87645bc2ac09
+    kind: content
+    role: portrait-mara
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (portrait-mara)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Mara Quell by the studio window, looking at a small plaster vault in her hands, in black and white'
+  - source: derived/portrait-ines.webp
+    sha256: 84cbe82d36991fc704d02f15f5921cab27adc78c4ba30b3b0e362971e0418d62
+    kind: content
+    role: portrait-ines
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (portrait-ines)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Inês Morgado leaning on a drawing table with a pencil, in black and white'
+  - source: derived/portrait-tomas.webp
+    sha256: 69f485513ecb4a41e1ac3a08f22b7a29f86610a422b8c495b467558ed1af95f3
+    kind: content
+    role: portrait-tomas
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (portrait-tomas)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Tomás Ferraz at a table of hand calculations, in black and white'
+  - source: derived/portrait-yasmin.webp
+    sha256: 96a3cbee1061da0fdf954117fa27260e0ea815bc13a6621f149ff063c7594028
+    kind: content
+    role: portrait-yasmin
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (portrait-yasmin)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Yasmin Alaoui turning a bolted joint of pine laths in the light, in black and white'
+  - source: derived/awards-band.webp
+    sha256: 9cb2184539d873e1b0203f43ac81b22bf2b5515baff3897a57c12376322925b3
+    kind: content
+    role: awards-band
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (awards-band)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'Plain bound journals, a slim essay and reading glasses beside a plaster shell model on a studio table, in black and white'
+  - source: derived/exhibition.webp
+    sha256: 19307d2778d8a30ec73d4424dd3afcaf474f0b4f53f40b9a5c3948c8aa832ede
+    kind: content
+    role: exhibition
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (exhibition)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'White shell models on plinths and a hanging chain model in a long skylit gallery, in black and white'
+  - source: derived/notes-band.webp
+    sha256: dec786471b6f3b18cfe5d7601df2c040e0237d52ef3185f4b60629a657f402a3
+    kind: content
+    role: notes-band
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/quell/image-prompts.json (notes-band)
+    aiGenerated: true
+    generator: GPT Image 2.5 by OpenAI via nr-llm
+    modifications: 'converted from PNG to WebP'
+    alt: 'An empty lecture room with wooden benches, a chain model and a plaster vault on the lecturer’s table, in black and white'
   # The giant footer name's photo fill (background-clip: text): col-1 at 640 px, quality 60
   # (25 KB instead of 75 KB on every page); the css filter's replace points the CSS at it.
   - source: derived/giant-fill.webp

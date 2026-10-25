@@ -7,7 +7,10 @@
                         open (JS module Parley/cards, as upstream; without JS hover and focus open it
                         with CSS). Below 1201 px every card is open.
       15 tiles          the workflow tiles (upstream section.wfgrid): group tag, title, text and the
-                        "View workflow" link
+                        "View workflow" link (its own wording in link_label); the heading is for
+                        screen readers only, unless the element has an eyebrow or a lead: then badge,
+                        heading and lead stand above the tiles in the product-section style (the
+                        security promises, the principles on About)
       152 feature-tiles the product features of a workflow page (upstream section.wdprod): heading,
                         then the first card wide with its screen, the others small, each marked with
                         as many orange dots as its position
@@ -52,8 +55,20 @@
 </f:section>
 
 <f:section name="Tiles">
-<parley:layout.section class="wfgrid" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
-    <f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="visually-hidden" /></f:if>
+<f:variable name="titled" value="{f:if(condition: '{data.eyebrow} || {data.lead}', then: 1, else: 0)}" />
+<parley:layout.section class="wfgrid{f:if(condition: titled, then: ' wfgrid--titled')}" id="c{data.uid}" tone="{data.frame_class}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <f:if condition="{titled}">
+        <f:then>
+            <header class="wdprod__header wfgrid__header">
+                <div class="wdprod__heading">
+                    <f:if condition="{data.eyebrow}"><parley:atom.badge>{data -> f:render.text(field: 'eyebrow')}</parley:atom.badge></f:if>
+                    <f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="h2" /></f:if>
+                </div>
+                <f:if condition="{data.lead}"><p class="wdprod__lede">{data -> f:render.text(field: 'lead')}</p></f:if>
+            </header>
+        </f:then>
+        <f:else><f:if condition="{data.header} && {data.header_layout} != 100"><parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="visually-hidden" /></f:if></f:else>
+    </f:if>
     <f:if condition="{data.webcon_items}">
         <ul class="wfgrid__list" role="list">
             <f:for each="{data.webcon_items}" as="tile">

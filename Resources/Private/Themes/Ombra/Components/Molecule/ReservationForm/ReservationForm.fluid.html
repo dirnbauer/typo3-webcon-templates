@@ -6,8 +6,11 @@
     the Record API's resolved pi_flexform of a form element cannot be instantiated in the frontend
     (RecordPropertyException #1725892139), so it is never touched here. The wrapper is upstream's
     framed, blurred .reservation-form panel; the markup inside comes from Themes/Ombra/Form/.
+    data-tpl-topic="occasion" (JS module "topic"): a link to "#occasion=Private" or
+    "#occasion=Voucher" (private dining, gift vouchers) preselects the form's occasion; without JS
+    the form keeps its default.
 </f:comment>
 <f:argument name="form" type="object" />
 <f:if condition="{form.recordType} == 'form_formframework'">
-<div class="reservation-form reveal" data-tpl-reveal><f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" /></div>
+<div class="reservation-form reveal" data-tpl-reveal data-tpl-topic="occasion"><f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" /></div>
 </f:if>

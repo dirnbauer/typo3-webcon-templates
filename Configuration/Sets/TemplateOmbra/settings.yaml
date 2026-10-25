@@ -7,9 +7,11 @@ webconTemplates:
     name: Ombra
     slug: ombra
   # boot.js modules (Documentation/Developer/JavaScript.md): reveal on scroll (upstream's .reveal
-  # rise, armed only with motion allowed) and Ombra/header (upstream's is-scrolled bar, closing the
-  # native <details> menu after a link, on a click outside, when the focus leaves it and on Escape).
-  jsModules: 'reveal Ombra/header'
+  # rise, armed only with motion allowed), topic (#occasion= preselects the reservation form's
+  # occasion: private evenings, gift vouchers) and Ombra/header (upstream's is-scrolled bar, closing
+  # the native <details> menu after a link, on a click outside, when the focus leaves it and on
+  # Escape).
+  jsModules: 'reveal topic Ombra/header'
   brand:
     name: Ombra
     tagline: 'Tasting counter'
@@ -26,8 +28,9 @@ webconTemplates:
   navigation:
     # Spare uids of the Ombra block (Resources/Private/Data/Sites/ombra.json):
     # 7013 Reserve, 7014 Menu, 7015 Chef, 7016 Sala, 7017 Image credits.
+    # The footer lists every page of the first level below the root (setup.typoscript), so
+    # footerPages is not used: most pages have ordinary uids.
     ctaPage: 7013
-    footerPages: '7014,7015,7016,7013,7017'
 form:
   templates:
     templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Ombra/Form/Templates/'

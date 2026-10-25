@@ -3,7 +3,8 @@
     Text beside its photo: the photo in an arched frame in the first column (under the label) with
     its caption on a butter tape note, the text under the statement (imageorient 25, "beside,
     right", puts the photo in the last column instead). With 3 or more columns (imagecols) the text comes first and the media become
-    a grid of small captioned thumbnails with muted captions (the image credits page).
+    a grid of small captioned thumbnails with muted captions (the image credits page); 4 or 6 set the
+    columns on wide screens (overrides.css), so the count can fill every row.
 </f:comment>
 <f:layout name="Default" />
 <f:section name="Main">
@@ -11,7 +12,7 @@
         <f:then>
             <div class="txt-body">
                 <f:if condition="{record.bodytext}"><div class="txt-copy txt-copy--plain">{record -> f:render.text(field: 'bodytext')}</div></f:if>
-                <f:if condition="{record.assets}"><ul class="txt-thumbs" role="list"><f:for each="{record.assets}" as="file"><li><fernlow:atom.photo image="{file}" maxWidth="640" sizes="(min-width: 961px) 16vw, (min-width: 641px) 30vw, 45vw" /><f:if condition="{file.description}"><p class="txt-caption">{file.description}</p></f:if></li></f:for></ul></f:if>
+                <f:if condition="{record.assets}"><ul class="txt-thumbs txt-thumbs--c{record.imagecols}" role="list"><f:for each="{record.assets}" as="file"><li><fernlow:atom.photo image="{file}" maxWidth="640" sizes="(min-width: 961px) 16vw, (min-width: 641px) 30vw, 45vw" /><f:if condition="{file.description}"><p class="txt-caption">{file.description}</p></f:if></li></f:for></ul></f:if>
             </div>
         </f:then>
         <f:else>

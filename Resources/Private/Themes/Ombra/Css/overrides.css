@@ -250,13 +250,87 @@ html:not(.tpl-js) .site-header { backdrop-filter: blur(16px); background: #17130
 /* The site's pages and the operator's legal pages sit on a ruled line right above upstream's bottom
    line (one closing unit, no second gap), quiet. */
 .footer-end { grid-column: 1 / -1; margin-top: clamp(1rem, 3vw, 2rem); }
-.footer-pages { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2.5rem; padding-block: 1.5rem; border-top: 1px solid var(--border); font-size: .92rem; }
-.footer-pages nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+/* Twelve pages in six even columns (two rows: the evening, then the house and the visit), the
+   legal pages on the right; four columns on tablets, two on phones, so no link sits alone. */
+.footer-pages { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 1.25rem 2.5rem; padding-block: 1.5rem; border-top: 1px solid var(--border); font-size: .92rem; }
+.footer-pages nav { display: flex; flex-wrap: wrap; gap: .7rem 1.75rem; }
+.footer-pages nav:first-child:not(:last-child) { display: grid; grid-template-columns: repeat(6, max-content); gap: .7rem 2.25rem; }
 .footer-pages a { color: #f0e7d8bf; }
 .footer-pages a:hover, .footer-pages a[aria-current="page"] { color: var(--ember); }
 .footer-end .footer-bottom { margin-top: 0; }
 .footer-bottom p { margin: 0; }
 .footer-note { display: block; margin-top: .55rem; letter-spacing: .14em; }
+
+/* ---------------------------------------------------- the menu page */
+
+/* One section per movement: the photo alternates sides (imageorient 26 = left mirrors upstream's
+   concept row: photo in the first four columns, text in 7–10). */
+@media (width > 900px) {
+  .concept-section--flip .figure-detail { grid-column: 1 / span 4; grid-row: 2; }
+  .concept-section--flip .text-block { grid-column: 7 / span 4; grid-row: 2; }
+}
+/* The full-bleed movement (banner): the ingredients under the headline, over the photo's foot. */
+.interior-lead { max-width: 34rem; margin: 1.1rem 0 0; color: #fbf0dcd9; font-size: 1.08rem; line-height: 1.6; text-wrap: pretty; }
+/* A list without a photo in its notes column starts with the caption. */
+.menu-aside > .menu-caption:first-child { margin-top: 0; }
+
+/* -------------------------------------------------------------- journal */
+
+/* Cards in Ombra's parts: the dark frame, a mono meta line, the Cormorant title as the one link
+   (stretched over the card), the abstract muted. The newest note runs wide, cover beside text. */
+.posts-lead { grid-column: 4 / span 6; }
+.post-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 3vw, 1.5rem); }
+.posts-section--related .post-list:has(> .post-card:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.post-card { position: relative; display: grid; gap: 1.5rem; align-content: start; }
+.post-card--lead { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; padding-bottom: clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--border); }
+.post-card--lead .post-media { grid-column: 1 / span 7; }
+.post-card--lead .post-body { grid-column: 9 / span 4; }
+.post-body { display: grid; gap: .9rem; align-content: start; }
+.post-meta, .post-abstract, .post-read { margin: 0; }
+.post-title { margin: 0; font-size: clamp(1.65rem, 2.7vw, 2.35rem); line-height: 1.05; letter-spacing: -.01em; color: var(--foreground); text-wrap: balance; }
+.post-card--lead .post-title { font-size: clamp(2.1rem, 3.8vw, 3.35rem); line-height: 1; }
+.post-title a::after { content: ""; position: absolute; inset: 0; }
+.post-title a:focus-visible { outline: none; }
+.post-card:has(.post-title a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 8px; }
+.post-card:hover .post-title a { color: var(--ember); }
+.post-abstract { max-width: 36rem; color: #f0e7d8c2; line-height: 1.65; text-wrap: pretty; }
+.post-read { margin-top: .5rem; color: var(--cream); }
+.post-read span { color: var(--ember); }
+.posts-action { grid-column: 4 / span 9; margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .post-media img { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .post-card:hover .post-media img { transform: scale(1.025); }
+}
+
+/* A journal note: the head in the band's shape (eyebrow back to the journal, the title, an italic
+   dek, author and date on a hairline, the cover wide, the abstract as the standfirst), then one
+   reading column: the text elements follow each other as one flow, without seams. */
+.article-back { color: inherit; }
+.article-back:hover { color: var(--ember); }
+.article-head .article-title { grid-column: 4 / span 9; }
+.article-dek { grid-column: 4 / span 7; margin: calc(-1 * clamp(1.25rem, 3.5vw, 3rem)) 0 0; font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1.25; color: #f0e7d8d9; text-wrap: balance; }
+.article-facts { margin-top: calc(-1 * clamp(.75rem, 2vw, 1.5rem)); }
+.article-cover { grid-column: 1 / -1; margin: 0; }
+.article-cover figcaption { margin-top: 1rem; }
+.article-lede { grid-column: 4 / span 6; color: var(--foreground); font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.6; }
+.article .section.core-section--text { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
+.article .section.core-section--text + .section.core-section--text { padding-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+.article .section.core-section--text + .section.core-section--text::before { content: none; }
+.article .core-section--text .section-grid { row-gap: clamp(1.25rem, 2.5vw, 1.75rem); }
+.article .core-section--text .section-heading { grid-column: 4 / span 6; font-size: clamp(1.85rem, 3.2vw, 2.75rem); }
+.article .core-section--text .core-copy { grid-column: 4 / span 6; }
+.article .core-section--text:last-of-type { padding-bottom: clamp(4rem, 8vw, 6rem); }
+/* A quote inside running text: italic Cormorant on an ember rule, like the concept's quote. */
+.core-copy blockquote { margin: 2.5rem 0; padding-left: clamp(1.25rem, 3vw, 2rem); border-left: 1px solid var(--ember); }
+.core-copy blockquote p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.55rem, 2.5vw, 2.05rem); line-height: 1.22; color: var(--cream); text-wrap: balance; }
+
+/* Questions by topic: each group opens with a mono label after an ember dot. */
+.faq-group { margin: 0; padding: clamp(2.75rem, 5vw, 3.75rem) 0 1.1rem; }
+.faq-list > .faq-group:first-child { padding-top: 0; }
+.faq-group::before { content: ""; display: inline-block; width: .4rem; height: .4rem; margin-right: .85rem; border-radius: 50%; background: var(--ember); vertical-align: .12em; }
+.faq-item:has(+ .faq-group) { border-bottom: 1px solid var(--border); }
+.faq-a a { color: var(--cream); text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: .2em; }
+.faq-a a:hover { color: var(--ember); }
 
 /* ------------------------------------------------------------ narrow */
 
@@ -273,12 +347,20 @@ html:not(.tpl-js) .site-header { backdrop-filter: blur(16px); background: #17130
   .core-thumbs:has(> li:last-child:nth-child(odd)) > li:first-child { grid-column: 1 / -1; }
   .core-thumbs:has(> li:last-child:nth-child(odd)) > li:first-child .image-frame { aspect-ratio: 8 / 5; }
   .course-note { grid-column: 2 / -1; }
+  .posts-lead, .posts-action, .post-card--lead .post-media, .post-card--lead .post-body,
+  .article-head .article-title, .article-dek, .article-lede,
+  .article .core-section--text .section-heading, .article .core-section--text .core-copy { grid-column: 1 / -1; }
+  .post-list, .posts-section--related .post-list:has(> .post-card:nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .article-dek { margin-top: calc(-1 * clamp(1rem, 4vw, 2rem)); }
   .error-code { font-size: clamp(6rem, 34vw, 10rem); }
+}
+@media (width <= 1100px) {
+  .footer-pages { grid-template-columns: minmax(0, 1fr); }
+  .footer-pages nav:first-child:not(:last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (width <= 640px) {
   .page-facts { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  /* Footer page links: the site's pages in three even columns (five pages = 3 + 2, no link alone on
-     a row), the legal pages on their own row in the same columns. */
-  .footer-pages { display: grid; gap: 1.25rem; }
-  .footer-pages nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem 1.25rem; }
+  /* Footer page links: the site's pages in two even columns, the legal pages on their own row in
+     the same columns. */
+  .footer-pages nav, .footer-pages nav:first-child:not(:last-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1.25rem; }
 }

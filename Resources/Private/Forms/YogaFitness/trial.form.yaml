@@ -1,0 +1,122 @@
+# Yoga Fitness "Book your free class" form: the real next step of every page (the "Book a Free
+# Class" buttons open the First visit page at #book). Not an upstream form: upstream sends its
+# free-class buttons to the pricing section; this definition follows the same pattern as the two
+# upstream ones (Resources/Private/Forms/_shared/README.md):
+#   - prototype "standard"; markup from the theme set's form.templates.* settings (card layout,
+#     upstream's .field classes), core honeypot on, one Confirmation finisher, nothing mailed,
+#     stored or uploaded
+#   - the class options are keys without spaces, so a link to …/first-visit#class=yin-restore
+#     (class pages, the timetable's Reserve buttons; a fragment, so no cHash) preselects the class
+#     (shared JS module "topic", wrapper data-tpl-topic="class" in the contact skin's booking variant)
+identifier: yogaFitnessTrial
+label: 'Reserve Your Spot'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Book My Free Class'
+  formLayout: card
+  formNote: 'Your first class is free. No card needed.'
+  honeypot:
+    enable: true
+    formElementToUse: Honeypot
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thank you, {name}! This is a demo form and is not connected to a booking system, so nothing was sent or stored. A real studio would confirm your free class by email within one working day.'
+      templateRootPaths:
+        20: 'EXT:webcon_templates/Resources/Private/Themes/YogaFitness/Form/Templates/Finishers/Confirmation/'
+renderables:
+  -
+    identifier: trial-page
+    type: Page
+    label: ''
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: 'Name'
+        properties:
+          containerClassAttribute: field
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+            maxlength: 100
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: StringLength
+            options:
+              minimum: 1
+              maximum: 100
+      -
+        identifier: email
+        type: Email
+        label: 'Email'
+        properties:
+          containerClassAttribute: field
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+            maxlength: 160
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+          -
+            identifier: StringLength
+            options:
+              minimum: 3
+              maximum: 160
+      -
+        identifier: class
+        type: SingleSelect
+        label: 'Class'
+        defaultValue: help
+        properties:
+          containerClassAttribute: field
+          options:
+            help: 'Help me choose'
+            vinyasa-flow: 'Vinyasa Flow'
+            hatha-foundations: 'Hatha Foundations'
+            yin-restore: 'Yin & Restore'
+            prenatal-care: 'Prenatal Care'
+            breathwork-lab: 'Breathwork Lab'
+            power-balance: 'Power & Balance'
+      -
+        identifier: when
+        type: SingleSelect
+        label: 'Best time for you'
+        defaultValue: mornings
+        properties:
+          containerClassAttribute: field
+          options:
+            mornings: 'Weekday mornings'
+            lunchtimes: 'Weekday lunchtimes'
+            evenings: 'Weekday evenings'
+            weekends: 'Weekends'
+      -
+        identifier: notes
+        type: Textarea
+        label: 'Anything your coach should know?'
+        properties:
+          containerClassAttribute: 'field field--full'
+          elementDescription: 'An injury, a pregnancy, a question: it helps us suggest the right class.'
+          fluidAdditionalAttributes:
+            rows: 4
+            maxlength: 2000
+        validators:
+          -
+            identifier: StringLength
+            options:
+              minimum: 0
+              maximum: 2000
+      -
+        identifier: demo-note
+        type: StaticText
+        label: ''
+        properties:
+          containerClassAttribute: 'field field--full form-demo'
+          text: 'This is a demo studio: nothing you send here is stored or passed on.'

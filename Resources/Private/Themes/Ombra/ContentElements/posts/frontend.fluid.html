@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Ombra skin of the "posts" archetype (the one-pager has no journal; built from its own parts:
+    the 12-column section grid, the eyebrow head, the dark image frames and Cormorant titles).
+    The pages come from the element's "pages" field: their subpages ({directory}, the journal's
+    notes in page order) or, when the chosen pages have none, the chosen pages themselves
+    ({data.pages}, e.g. the other two notes under an article). Every entry is a Molecule/PostCard.
+    15 featured: the journal listing, the first note wide (cover beside the text), the others in
+         a row below.
+    16 related (and any other value): a row of cards (two or three columns by count) before an
+         article's closing band.
+</f:comment>
+<f:variable name="featured" value="{f:if(condition: '{data.layout} == 15', then: 1, else: 0)}" />
+<ombra:layout.section class="section posts-section{f:if(condition: '{featured} == 1', then: ' posts-section--featured', else: ' posts-section--related')}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="container section-grid">
+        <ombra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
+        <f:if condition="{data.lead}"><div class="text-block posts-lead reveal" data-tpl-reveal><p>{data -> f:render.text(field: 'lead')}</p></div></f:if>
+        <div class="post-list">
+            <f:if condition="{directory}">
+                <f:then>
+                    <f:for each="{directory}" as="entry" iteration="i"><f:if condition="{entry.record}"><ombra:molecule.postCard page="{entry.record}" href="{entry.link}" id="c{data.uid}-p{i.cycle}" lead="{f:if(condition: '{featured} == 1 && {i.isFirst}', then: 1, else: 0)}" /></f:if></f:for>
+                </f:then>
+                <f:else>
+                    <f:for each="{data.pages}" as="entry" iteration="i"><ombra:molecule.postCard page="{entry}" href="{f:uri.page(pageUid: entry.uid)}" id="c{data.uid}-p{i.cycle}" lead="{f:if(condition: '{featured} == 1 && {i.isFirst}', then: 1, else: 0)}" /></f:for>
+                </f:else>
+            </f:if>
+        </div>
+        <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="posts-action"><ombra:atom.buttonLink href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</ombra:atom.buttonLink></p></f:if>
+    </div>
+</ombra:layout.section>
+</html>

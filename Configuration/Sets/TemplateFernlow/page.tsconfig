@@ -5,10 +5,10 @@
 @import 'EXT:webcon_templates/Configuration/BackendLayouts/Fernlow/*.tsconfig'
 
 TCEFORM.tt_content {
-  # 1. Undo the global leak guard for exactly the nine archetypes Fernlow skins …
-  CType.removeItems := removeFromList(webcon_templates_hero, webcon_templates_statement, webcon_templates_itemlist, webcon_templates_cards, webcon_templates_team, webcon_templates_pricing, webcon_templates_testimonials, webcon_templates_faq, webcon_templates_contact)
+  # 1. Undo the global leak guard for exactly the eleven archetypes Fernlow skins …
+  CType.removeItems := removeFromList(webcon_templates_hero, webcon_templates_statement, webcon_templates_itemlist, webcon_templates_cards, webcon_templates_team, webcon_templates_pricing, webcon_templates_testimonials, webcon_templates_faq, webcon_templates_contact, webcon_templates_posts, webcon_templates_cta)
   # 2. … and offer nothing else but the six core types.
-  CType.keepItems = webcon_templates_hero, webcon_templates_statement, webcon_templates_itemlist, webcon_templates_cards, webcon_templates_team, webcon_templates_pricing, webcon_templates_testimonials, webcon_templates_faq, webcon_templates_contact, text, textmedia, image, header, form_formframework, shortcut
+  CType.keepItems = webcon_templates_hero, webcon_templates_statement, webcon_templates_itemlist, webcon_templates_cards, webcon_templates_team, webcon_templates_pricing, webcon_templates_testimonials, webcon_templates_faq, webcon_templates_contact, webcon_templates_posts, webcon_templates_cta, text, textmedia, image, header, form_formframework, shortcut
 
   # Fernlow's names for them.
   CType.altLabels {
@@ -21,6 +21,8 @@ TCEFORM.tt_content {
     webcon_templates_testimonials = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.testimonials
     webcon_templates_faq = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.faq
     webcon_templates_contact = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.contact
+    webcon_templates_posts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.posts
+    webcon_templates_cta = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.cta
   }
 
   # 3. Variants (core layout): the base set keeps only 0; add exactly the ints Fernlow's skins handle.
@@ -34,6 +36,9 @@ TCEFORM.tt_content {
   layout.types.webcon_templates_testimonials.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:variant.testimonials.11
   layout.types.webcon_templates_faq.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:variant.faq.10
   layout.types.webcon_templates_contact.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:variant.contact.11
+  layout.types.webcon_templates_posts.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:variant.posts.12
+  layout.types.webcon_templates_posts.addItems.16 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:variant.posts.16
+  layout.types.webcon_templates_cta.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:variant.cta.10
 
   # 4. Tones (core frame_class) in Fernlow's colours: each section's own colour, sun, fern, berry.
   #    overrides.css remaps the skins' inks per tone; every tone offered here passed an axe
@@ -90,6 +95,12 @@ TCEFORM.tt_content {
     tone-inverse = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:tone.tone-inverse
     tone-accent = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:tone.tone-accent
   }
+  # Pages as cards and the safety note keep their own colours (paper, mint): the arches and the
+  # card would need their own tone audit, so they offer no other tone.
+  frame_class.types.webcon_templates_posts.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_posts.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:tone.default
+  frame_class.types.webcon_templates_cta.removeItems = tone-muted, tone-inverse, tone-accent
+  frame_class.types.webcon_templates_cta.altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:tone.default
   frame_class.types.text.altLabels {
     default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:tone.default
     tone-muted = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:tone.tone-muted
@@ -152,4 +163,6 @@ mod.wizards.newContentElement.wizardItems.webcon_templates {
   elements.webcon_templates_testimonials.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.testimonials
   elements.webcon_templates_faq.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.faq
   elements.webcon_templates_contact.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.contact
+  elements.webcon_templates_posts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.posts
+  elements.webcon_templates_cta.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/fernlow.xlf:ctype.cta
 }

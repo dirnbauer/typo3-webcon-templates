@@ -335,5 +335,70 @@
         <source>Book a free call</source>
       </segment>
     </unit>
+    <unit id="posts.more">
+      <notes>
+        <note>Quiet cue on a page card (areas of work, resources, read next) and its arrow; aria-hidden, the card title is the link.</note>
+      </notes>
+      <segment>
+        <source>Read more</source>
+      </segment>
+    </unit>
+    <unit id="posts.track">
+      <notes>
+        <note>aria-label of a row of page cards that scrolls sideways on phones; ICU named argument title = the section label.</note>
+      </notes>
+      <segment>
+        <source>{title}, scroll sideways for more</source>
+      </segment>
+    </unit>
+    <unit id="posts.trackPlain">
+      <notes>
+        <note>The same label when the section shows no heading.</note>
+      </notes>
+      <segment>
+        <source>Pages, scroll sideways for more</source>
+      </segment>
+    </unit>
+    <unit id="faq.topics">
+      <notes>
+        <note>Heading of the in-page topic links beside a grouped question list (the FAQ page).</note>
+      </notes>
+      <segment>
+        <source>Topics</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Pages as cards (areas, therapists, resources, read next)</source>
+      </segment>
+    </unit>
+    <unit id="ctype.cta">
+      <segment>
+        <source>Safety note</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.12">
+      <segment>
+        <source>Cards in arches, every second one lower</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Read next: wide cards, photo beside text</source>
+      </segment>
+    </unit>
+    <unit id="variant.cta.10">
+      <segment>
+        <source>Safety note: mint sheet with three steps</source>
+      </segment>
+    </unit>
+    <unit id="posts.by">
+      <notes>
+        <note>Byline of an article card; ICU named argument author = the page author.</note>
+      </notes>
+      <segment>
+        <source>By {author}</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

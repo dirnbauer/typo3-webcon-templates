@@ -5,6 +5,9 @@
     escaped first (tpl:format.accent), so only the squiggle markup is added. squiggle picks one of
     upstream's two strokes ("a" for most statements, "b" for the services line). In the Visual
     Editor the raw field stays editable. Inline output: the caller wraps it (p.statement, h2.h2 …).
+    Punctuation right after the underlined words (". , ? ! : ;") moves into the nowrap .hl box as
+    span.hl-p, positioned just past its edge: Chrome may break a line after an inline-block, which
+    left a lone full stop at the start of the next line. The underline still ends with the words.
 </f:comment>
 <f:argument name="record" type="object" />
 <f:argument name="field" type="string" optional="{true}" default="header" />
@@ -12,4 +15,4 @@
 <f:variable name="text" value="{record.{field}}" />
 <f:variable name="path"><f:switch expression="{squiggle}"><f:case value="b">M3 10C30 18 50 2 80 9s46 10 72 1 52-9 78 0 46 8 67-1</f:case><f:defaultCase>M3 12C28 3 46 18 74 10s48-8 74 1 50 9 76-1 50-8 73 2</f:defaultCase></f:switch></f:variable>
 <f:variable name="close"><svg class="squiggle" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="{path}"/></svg></span></f:variable>
-<f:editMode><f:then>{record -> f:render.text(field: field)}</f:then><f:else>{text -> tpl:format.accent(tag: 'span', class: 'hl') -> tpl:format.lines() -> f:replace(search: '</span>', replace: close) -> f:format.raw()}</f:else></f:editMode>
+<f:editMode><f:then>{record -> f:render.text(field: field)}</f:then><f:else>{text -> tpl:format.accent(tag: 'span', class: 'hl') -> tpl:format.lines() -> f:replace(search: '</span>', replace: close) -> f:replace(search: {0: '</svg></span>.', 1: '</svg></span>,', 2: '</svg></span>?', 3: '</svg></span>!', 4: '</svg></span>:', 5: '</svg></span>;'}, replace: {0: '</svg><span class="hl-p">.</span></span>', 1: '</svg><span class="hl-p">,</span></span>', 2: '</svg><span class="hl-p">?</span></span>', 3: '</svg><span class="hl-p">!</span></span>', 4: '</svg><span class="hl-p">:</span></span>', 5: '</svg><span class="hl-p">;</span></span>'}) -> f:format.raw()}</f:else></f:editMode>

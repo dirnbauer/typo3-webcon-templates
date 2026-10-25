@@ -4,7 +4,8 @@
     16 classes (upstream section#classes): section head with the quiet timetable button, then the
        class cards in rows of three (Molecule/ClassCard).
     11 steps (upstream section#visit): heading, lead and the dark button on the left, the four
-       bordered "Step n" cells (title in Instrument Serif, text) on the right.
+       bordered "Step n" cells (title in Instrument Serif, text) on the right. An item's kicker
+       replaces the "Step n" label (a retreat's "Friday", the parts of a class: "First 10 minutes").
     17 events (upstream section#retreats): section head with the quiet button, then the photo
        cards with the date badge (Molecule/Retreat).
     Section ids are upstream's (#classes, #visit, #retreats); the button is the element's CTA.
@@ -18,7 +19,7 @@
                 <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="btn btn--dark" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')}</a></f:if>
             </div>
             <ol class="steps">
-                <f:for each="{data.webcon_items}" as="item"><li><h3>{item -> f:render.text(field: 'title')}</h3><f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if></li></f:for>
+                <f:for each="{data.webcon_items}" as="item"><li{f:if(condition: item.kicker, then: ' class="steps__named"') -> f:format.raw()}><f:if condition="{item.kicker}"><span class="steps__label">{item -> f:render.text(field: 'kicker')}</span></f:if><h3>{item -> f:render.text(field: 'title')}</h3><f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if></li></f:for>
             </ol>
         </yogafitness:layout.section>
     </f:case>

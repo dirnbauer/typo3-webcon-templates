@@ -6,7 +6,8 @@
        button; a note turns on the studio's contact details from the site settings (note = their
        label, "Get in touch with us"; site processor of setup.typoscript) — without it the band is
        upstream's compact one; then the CSS marquee of the items (title + *accent* in Instrument
-       Serif, repeated, decorative).
+       Serif, repeated, decorative) with its pause switch (a checkbox outside the decorative
+       track, CSS :has() stops the words; WCAG 2.2.2).
     12 newsletter (upstream .newsletter box): the mist box with heading and lead, then the form of
        the Form element in "records" (Forms/YogaFitness/newsletter.form.yaml) or, without a form,
        up to two buttons (upstream's "Ready to Roll Out Your Mat?" box of the articles).
@@ -40,6 +41,7 @@
                         <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6}" as="round"><f:for each="{data.webcon_items}" as="word"><span>{word.title}<f:if condition="{word.accent}"> <em class="serif">{word.accent}</em></f:if><i class="slash"></i></span></f:for></f:for>
                     </div>
                 </div>
+                <label class="marquee__pause"><input class="marquee__switch" type="checkbox" aria-label="{f:translate(key: 'marquee.pause', domain: domain)}" /><span class="marquee__pause-icon" aria-hidden="true"></span></label>
             </f:if>
         </section>
     </f:case>

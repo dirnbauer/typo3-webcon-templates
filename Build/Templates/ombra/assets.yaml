@@ -246,6 +246,255 @@ assets:
     generator: OpenAI GPT Image
     modifications: converted from PNG to WebP
     alt: 'The counter laid as one table for a private evening'
+  # Expansion (2026-10-25): one picture per new page and one per course of the menu page, same
+  # preamble and grade (image-prompts.json), shipped as derived files (cwebp -q 82 -metadata none).
+  - source: derived/first-light.webp
+    sha256: fbd2d88bc7e76778f5cc0e3952b7c0350f65bf1c904c72fb5d5a9de693c44d89
+    kind: content
+    role: first-light
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (first-light)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Half a quince baked amber beside raw cream and shaved almond on a raku plate'
+  - source: derived/tide.webp
+    sha256: 6d43e49be743e9308ce040a7d7adb5c8275b75ff1f07c6fdc6867ba7808402e1
+    kind: content
+    role: tide
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (tide)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Langoustine under its own clear brine with wild fennel in a dark stoneware bowl'
+  - source: derived/animal.webp
+    sha256: 433ce96578dad29eaa3fb21e517fc0a5ef539d7d04d52f4f58cfde3aedbad271
+    kind: content
+    role: animal
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (animal)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A lamb shoulder hanging beside the open hearth, spring onions charring in the embers below'
+  - source: derived/field.webp
+    sha256: a9c1fe7bbc0a9f37a860de5a4e479669418bd7d8f429fb185611f822efc28b4c
+    kind: content
+    role: field
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (field)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Toasted-grain ice with hazelnut praline and a pool of olive oil in a dark bowl'
+  - source: derived/last-word.webp
+    sha256: 8632738d4cd92a1ff790e22ddbc110f0c7dca2b7d536f6edfc543ba44d4eb113
+    kind: content
+    role: last-word
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (last-word)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Bitter chocolate melting beside a dried fig leaf and flakes of sea salt'
+  - source: derived/vegetable.webp
+    sha256: ebe6c3ff7c52d5782258c9105a953d8d7850ecc2d1e305be30017a9077bea25d
+    kind: content
+    role: vegetable
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (vegetable)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A whole leek charred black and split open on a raku plate'
+  - source: derived/garden.webp
+    sha256: 2432a17c479ce614d5c1484cfa3cfe40ef5d18d190ce2f60f6667629fcda60f0
+    kind: content
+    role: garden
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (garden)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Celeriac in a salt crust, wild mushrooms, young leeks and chestnuts on a slate counter'
+  - source: derived/aprons.webp
+    sha256: 73aa4a5771a656201d376988a9866497b0ba825f2e5d9fd6e0c0d30c779e4c52
+    kind: content
+    role: aprons
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (aprons)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Linen aprons on iron hooks beside the hearth in the empty morning kitchen'
+  - source: derived/cellar.webp
+    sha256: e0dd32264d2cfe026386dd6df1e6fcdfb1e64b43514e958e6f75f917f2760104
+    kind: content
+    role: cellar
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (cellar)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Unlabelled bottles in the brick niches of a vaulted cellar, a candle on a barrel'
+  - source: derived/ferments.webp
+    sha256: 954561cf61c4a2ae5ebd1eacbebdd511a3527a94bdb514d6dc85b244f1da6379
+    kind: content
+    role: ferments
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (ferments)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Jars of plums, apple shrub and verjus on a shelf beside the hearth'
+  - source: derived/plates.webp
+    sha256: 2244e84578fcca980521b24b63eb54035a69eae18851a0608d286d11e481e3c5
+    kind: content
+    role: plates
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (plates)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A stack of wood-fired plates, raku bowls and horn-handled knives on the counter'
+  - source: derived/harvest.webp
+    sha256: cf4a31e47449d108d0f5cd0dcffa59ee3769df3c5f72eb7f8aad994ccbea17e3
+    kind: content
+    role: harvest
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (harvest)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'Roasted squash, figs, grapes and wheat laid out for a harvest supper'
+  - source: derived/voucher.webp
+    sha256: 8c70fb4c84428a9ea8d2f12542f08a492dbe251774627a9e7b8df941a816fb5b
+    kind: content
+    role: voucher
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (voucher)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A blank card tied with twine and sealed with ember-red wax on the oak counter'
+  - source: derived/boat.webp
+    sha256: 8782f026bf0d2aceabec666abfff4cb373d79cb088dcdb92f5b0bc283fee2c18
+    kind: content
+    role: boat
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (boat)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A fishing boat at a stone quay before dawn, crates of langoustines and mussels on the stones'
+  - source: derived/orchard.webp
+    sha256: 498595fda7520526c9b7bca585fa1f12343abe0775f79ed80f22e217a123c235
+    kind: content
+    role: orchard
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (orchard)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'An old quince orchard before dawn, a lantern on the crates of fruit under the trees'
+  - source: derived/banked.webp
+    sha256: 852c6bd8166f3c784701309d1ee67d6337dfe81e5a312990a791ed815b9bc146
+    kind: content
+    role: banked
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (banked)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'The hearth after service, the fire banked under grey ash'
+  - source: derived/counter.webp
+    sha256: 74205080a3dd27d6e4d11478c2f513ebfce8b41274dfabffd00fc7aa94c485e1
+    kind: content
+    role: counter
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (counter)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'The empty oak counter in morning light, half of it freshly oiled'
+  - source: derived/lane.webp
+    sha256: e1836079eaee4416ab47e559b59254309ffbf8704a398aea9d2f4dabb1eb4e51
+    kind: content
+    role: lane
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (lane)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'A narrow cobbled lane in the old quarter at dusk, an iron lamp halfway down'
+  - source: derived/setting.webp
+    sha256: 809ff77b9a2451fab986bdca2543a473736236a2ff987e460e9ce2efea760cde
+    kind: content
+    role: setting
+    decision: keep
+    licence: generated
+    licenceUrl: ''
+    author: webconsulting
+    origin: Build/Templates/ombra/image-prompts.json (setting)
+    aiGenerated: true
+    generator: OpenAI GPT Image
+    modifications: converted from PNG to WebP
+    alt: 'One place setting at the counter before service: napkin, raku plate, glass and taper'
   # Fonts: @fontsource packages bundled by the Astro build (self-hosted, OFL-1.1).
   - source: assets/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2
     sha256: 8048ac209bec741e1c29cd0cfac5aac1c0c2ba8c3ddbd4a58fa9bd92ef5c63c2

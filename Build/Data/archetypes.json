@@ -182,7 +182,7 @@
         { "value": 11, "key": "chef", "label": { "en": "Portrait with timeline", "de": "Porträt mit Zeitleiste" }, "templates": ["ombra"] },
         { "value": 12, "key": "practice", "label": { "en": "Practice: bio with facts", "de": "Praxis: Biografie mit Fakten" }, "templates": ["quell"] },
         { "value": 13, "key": "feature-spec", "label": { "en": "Feature with specification", "de": "Merkmal mit Daten" }, "templates": ["atelier-ko"] },
-        { "value": 14, "key": "about", "label": { "en": "About", "de": "Über uns" }, "templates": ["quiet-pages"] },
+        { "value": 14, "key": "about", "label": { "en": "About", "de": "Über uns" }, "templates": ["quiet-pages", "yoga-fitness"] },
         { "value": 15, "key": "before-after", "label": { "en": "Before and after", "de": "Vorher und nachher" }, "templates": ["parley"] }
       ]
     },
@@ -286,7 +286,7 @@
         { "value": 11, "key": "arches", "label": { "en": "Arched portraits", "de": "Porträts im Bogen" }, "templates": ["fernlow"] },
         { "value": 12, "key": "masthead", "label": { "en": "Masthead", "de": "Impressum-Liste" }, "templates": ["halftone"] },
         { "value": 13, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["quiet-pages"] },
-        { "value": 14, "key": "profiles", "label": { "en": "Profiles with bio", "de": "Profile mit Biografie" }, "templates": ["yoga-fitness", "atelier-ko", "halftone"] }
+        { "value": 14, "key": "profiles", "label": { "en": "Profiles with bio", "de": "Profile mit Biografie" }, "templates": ["yoga-fitness", "atelier-ko", "halftone", "quell"] }
       ]
     },
     "testimonials": {
@@ -443,7 +443,7 @@
       "facts": { "label": { "en": "Contact details", "de": "Kontaktdaten" }, "maxitems": 24 },
       "variants": [
         { "value": 10, "key": "reserve", "label": { "en": "Reservation", "de": "Reservierung" }, "templates": ["ombra"] },
-        { "value": 11, "key": "booking", "label": { "en": "Booking", "de": "Buchung" }, "templates": ["odera", "fernlow"] },
+        { "value": 11, "key": "booking", "label": { "en": "Booking", "de": "Buchung" }, "templates": ["odera", "fernlow", "yoga-fitness"] },
         { "value": 12, "key": "enquiry", "label": { "en": "Enquiry", "de": "Anfrage" }, "templates": ["quell", "atelier-ko", "quiet-pages"] },
         { "value": 13, "key": "row", "label": { "en": "Form row", "de": "Formularzeile" }, "templates": ["ocra"] },
         { "value": 14, "key": "visit", "label": { "en": "Visit: hours and address", "de": "Besuch: Zeiten und Adresse" }, "templates": ["ocra"] },
@@ -470,7 +470,7 @@
       "fieldOverrides": { "records": { "label": { "en": "Newsletter form", "de": "Newsletter-Formular" } } },
       "items": { "label": { "en": "Scrolling words", "de": "Laufende Wörter" }, "maxitems": 12, "fields": ["title", "accent"] },
       "variants": [
-        { "value": 10, "key": "band", "label": { "en": "Band", "de": "Band" }, "templates": ["parley", "atelier-ko", "ocra", "quiet-pages"] },
+        { "value": 10, "key": "band", "label": { "en": "Band", "de": "Band" }, "templates": ["parley", "atelier-ko", "ocra", "quiet-pages", "fernlow"] },
         { "value": 11, "key": "image-band", "label": { "en": "Over an image", "de": "Über einem Bild" }, "templates": ["parley", "yoga-fitness"] },
         { "value": 12, "key": "newsletter", "label": { "en": "Newsletter", "de": "Newsletter" }, "templates": ["atelier-ko", "ocra", "yoga-fitness", "parley"] },
         { "value": 13, "key": "subscribe", "label": { "en": "Subscribe box", "de": "Abo-Kasten" }, "templates": ["quiet-pages"] }
@@ -491,11 +491,11 @@
       "variants": [
         { "value": 10, "key": "cover", "label": { "en": "Cover with cover lines", "de": "Cover mit Anrisszeilen" }, "templates": ["halftone"] },
         { "value": 11, "key": "rundown", "label": { "en": "Rundown", "de": "Übersicht" }, "templates": ["halftone", "atelier-ko"] },
-        { "value": 12, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["parley", "quiet-pages", "yoga-fitness", "quell", "atelier-ko", "ocra", "halftone"] },
+        { "value": 12, "key": "grid", "label": { "en": "Grid", "de": "Raster" }, "templates": ["parley", "quiet-pages", "yoga-fitness", "quell", "atelier-ko", "ocra", "halftone", "fernlow"] },
         { "value": 13, "key": "lead", "label": { "en": "Lead story", "de": "Aufmacher" }, "templates": ["quiet-pages", "halftone"] },
         { "value": 14, "key": "tiles", "label": { "en": "Section tiles", "de": "Rubrik-Kacheln" }, "templates": ["quiet-pages"] },
-        { "value": 15, "key": "featured", "label": { "en": "Featured and list", "de": "Hervorgehoben und Liste" }, "templates": ["parley", "odera", "atelier-ko", "ocra", "halftone", "yoga-fitness"] },
-        { "value": 16, "key": "related", "label": { "en": "Related", "de": "Verwandte Beiträge" }, "templates": ["atelier-ko", "parley", "halftone", "quiet-pages", "yoga-fitness", "odera", "quell", "ocra"] },
+        { "value": 15, "key": "featured", "label": { "en": "Featured and list", "de": "Hervorgehoben und Liste" }, "templates": ["parley", "odera", "atelier-ko", "ocra", "halftone", "yoga-fitness", "ombra"] },
+        { "value": 16, "key": "related", "label": { "en": "Related", "de": "Verwandte Beiträge" }, "templates": ["atelier-ko", "parley", "halftone", "quiet-pages", "yoga-fitness", "odera", "quell", "ocra", "fernlow", "ombra"] },
         { "value": 17, "key": "listings", "label": { "en": "Catalogue listings", "de": "Katalog" }, "templates": ["atelier-ko"] },
         { "value": 180, "key": "section-rows", "label": { "en": "Section index: rows with description and count", "de": "Rubrikübersicht: Zeilen mit Beschreibung und Anzahl" }, "templates": ["quiet-pages", "halftone"] },
         { "value": 181, "key": "contributor-cards", "label": { "en": "Contributor cards", "de": "Autorenkarten" }, "templates": ["quiet-pages"] },

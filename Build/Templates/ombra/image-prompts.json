@@ -1,5 +1,5 @@
 {
-  "$comment": "Ombra: the replacements for the two upstream stock photos (contract §2 image rules: the hero matches a Shutterstock photo, the menu photo a Vecteezy photo; both are denylisted in Build/Data/banned.json) and the pictures of the inner pages (Menu, Chef, Sala), so no inner page reuses a photo home shows. One art-direction preamble so the new pictures sit with the author's five C2PA gpt-image photos (chef, concept, detail, interior, wine). Command: ddev typo3 sitepackage:llm:generate-image --size=<size> -o packages/webcon_templates/Build/.cache/ombra/gen/<name>-<attempt>.png '<preamble> <prompt>'; every attempt checked by eye. hero and menu: the chosen attempt is copied to Build/Templates/ombra/images/<name>.png and converted to WebP by the importer (assets.yaml replacement). The inner-page pictures: converted with cwebp -q 82 -metadata none into Build/Templates/ombra/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows, aiGenerated true, licence generated).",
+  "$comment": "Ombra: the replacements for the two upstream stock photos (contract §2 image rules: the hero matches a Shutterstock photo, the menu photo a Vecteezy photo; both are denylisted in Build/Data/banned.json) and the pictures of the inner pages (Menu with a section per course, Vegetarian menu, Wine & pairings, Chef, Join the kitchen, the room, Private dining, Gift vouchers, Growers, Journal, Visit, Questions), so no inner page reuses a photo home shows. One art-direction preamble so the new pictures sit with the author's five C2PA gpt-image photos (chef, concept, detail, interior, wine). Command: ddev typo3 sitepackage:llm:generate-image --size=<size> -o packages/webcon_templates/Build/.cache/ombra/gen/<name>-<attempt>.png '<preamble> <prompt>'; every attempt checked by eye. hero and menu: the chosen attempt is copied to Build/Templates/ombra/images/<name>.png and converted to WebP by the importer (assets.yaml replacement). The inner-page pictures: converted with cwebp -q 82 -metadata none into Build/Templates/ombra/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows, aiGenerated true, licence generated).",
   "generator": "GPT Image 2.5 (OpenAI) via the lab command sitepackage:llm:generate-image (nr-llm configuration image-generation); the first hero and menu attempts (2026-10-24 morning) were gpt-image-2",
   "preamble": "Editorial restaurant photograph for a fictional twelve-seat, fire-led tasting counter. Dark, smoky, low-key image: warm amber light from embers and a single candle against deep brown-black shadows (#17130f), terracotta, aged oak, raw ceramic and cast iron, soft natural texture, fine film grain, shallow depth of field, shot on a medium-format camera at night. Muted, honest colours, no gloss, no studio flash. No visible faces, no text, no logos, no labels, no brand marks.",
   "images": [
@@ -106,6 +106,125 @@
       "use": "Sala: private evenings (dim backdrop of the closing band)",
       "size": "1536x1024",
       "prompt": "Wide landscape frame. The oak counter laid for a private evening for twelve: a long linen runner, a row of tall lit tapers, raku plates, two dark glass carafes of red wine and small sprigs of herbs at each setting, the hearth glowing warm at one end, the rest of the room falling into darkness. No people."
+    },
+    {
+      "name": "first-light",
+      "use": "Menu: I — First Light (course section)",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame seen from slightly above. One course on a pale handmade raku plate on the dark oak counter: half a quince baked whole until deep amber and soft, its cut face glossy, beside a spoon of thick raw cream and a few shavings of bitter almond, a faint wisp of smoke curling up from the fruit; warm candlelight from the left, the rest of the counter in shadow. No people, no hands."
+    },
+    {
+      "name": "tide",
+      "use": "Menu: II — Tide (course section)",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame, close, seen from slightly above. In a shallow dark stoneware bowl on the oak counter, pale sweet langoustine meat lies under a thin, perfectly clear amber layer of set shellfish brine that glints like glass, with a few fronds of wild fennel and a dusting of yellow fennel pollen; one roasted langoustine shell rests on the rim. Warm side light from the hearth, deep shadow behind. No people, no hands."
+    },
+    {
+      "name": "animal",
+      "use": "Menu: IV — An Animal (full-bleed course band)",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame. A lamb shoulder hangs from an iron hook beside an open brick hearth, its skin crackled and glazed deep mahogany by the heat, juices catching the light; on the hearth's ledge below, whole spring onions charred black in the embers and a small iron pot of dark fermented plums. Flames and glowing embers fill the right third of the frame; the lower left falls into deep brown-black shadow. No people, no hands."
+    },
+    {
+      "name": "field",
+      "use": "Menu: V — Field, Burnt (course section)",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame seen from slightly above. A smooth quenelle of pale toasted-grain ice cream in a small matte dark stoneware bowl, a few shards of glossy amber hazelnut praline beside it and a small pool of green-gold olive oil around its foot; a little copper jug, a few ears of dry wheat and toasted grains scattered on the oak counter; warm candlelight from the side. No people, no hands."
+    },
+    {
+      "name": "last-word",
+      "use": "Menu: VI — Last Word (course section)",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. A small dark square of bitter chocolate slumping into a glossy pool on a matte black plate, a dried, dusty-green fig leaf and a few flakes of grey sea salt beside it, and a tiny stone cup of a clear chilled spirit; far behind, out of focus, the last orange embers of a banked fire. No people, no hands."
+    },
+    {
+      "name": "vegetable",
+      "use": "Vegetarian menu: title band",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. One course on a raku plate on the oak counter: a whole young leek charred black on the outside and split open lengthwise to show its soft, pale, steaming layers, a spoon of hazelnut cream, a scatter of toasted buckwheat and a few drops of dark fermented plum; the glow of the hearth behind, candlelight from the side. No people, no hands."
+    },
+    {
+      "name": "garden",
+      "use": "Vegetarian menu: the vegetarian mise",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame seen from slightly above. Mise en place on a dark slate counter: a whole celeriac in a cracked salt-dough crust, wild mushrooms on a small wooden board, young leeks with soil still on their roots, a basket of chestnuts, a bunch of sage and a jug of pale whey, a folded linen cloth; a low warm light from the left, the edges falling into darkness. No people, no hands."
+    },
+    {
+      "name": "aprons",
+      "use": "Join the kitchen: title band",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. Morning in an empty restaurant kitchen: three dark linen aprons hang from iron hooks on a lime-plaster wall beside a brick hearth, below them worn cook's knives on a wooden rack, a stack of folded white side towels and a tin of matches on the ledge; pale morning light from a high window mixes with the faint orange glow of last night's embers. No people, no text."
+    },
+    {
+      "name": "cellar",
+      "use": "Wine & pairings: the cellar",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. A low vaulted stone cellar: dusty unlabelled wine bottles lie in rows in arched brick niches, their glass catching the light of a single candle in an iron holder standing on an old oak barrel in the foreground, an empty stemmed glass beside it; the vault falls away into deep shadow. No labels, no text, no people."
+    },
+    {
+      "name": "ferments",
+      "use": "Wine & pairings: the pairing without alcohol",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. On a dark oak shelf beside the hearth: glass jars and stoneware crocks of ferments, plums in a deep red liquid, a cloudy golden apple shrub with slices of fruit, a bottle of pale green verjus, sprigs of herbs and a bundle of smoked tea leaves tied with string, warmly lit from the side by the fire; a small stemmed glass of an amber drink stands in front. No labels, no text, no people."
+    },
+    {
+      "name": "plates",
+      "use": "The room: made for the room",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. A stack of handmade wood-fired stoneware plates with ash-speckled glazes in grey, rust and black, a few raku bowls nested beside them, two horn-handled knives and a folded undyed linen napkin on the oak counter, a beeswax taper burning behind, out of focus. No people, no hands."
+    },
+    {
+      "name": "harvest",
+      "use": "Private dining: evenings in the calendar",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame, close still life. A harvest supper laid on a rough oak board: whole roasted squash, a cracked-open pumpkin, figs and dark grapes on vine leaves, a hand-tied bundle of wheat, a round loaf and a tall lit candle in an iron holder, warm light against a dark terracotta wall. No people, no hands."
+    },
+    {
+      "name": "voucher",
+      "use": "Gift vouchers: title band",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. A folded card of thick, handmade cream paper, completely blank, tied with natural twine and sealed with a round disc of deep ember-red sealing wax pressed with a simple flame-shaped mark, lying on the dark oak counter beside a sprig of dried thyme and a small brass candle holder with a burning taper; deep shadow around. No writing, no letters, no numbers, no logo, no people, no hands."
+    },
+    {
+      "name": "boat",
+      "use": "Growers: title band",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. Before dawn at a small stone harbour: a weathered wooden fishing boat moored against the quay, a single oil lantern glowing on its deck, wooden crates of langoustines and mussels on wet seaweed stacked on the stones, coiled ropes; the sea and sky deep blue-black with the faintest warm line of dawn on the horizon. No people, no name or number on the boat, no text."
+    },
+    {
+      "name": "orchard",
+      "use": "Journal: A day's drive (cover)",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame. An old quince orchard in the last dark before sunrise: gnarled trees heavy with golden quinces, low mist in the long grass, wooden harvest crates half full of fruit under the nearest tree with a small oil lantern glowing warm on top of them, a wooden ladder leaning against a trunk. Only the lantern and the faintest amber line on the horizon light the scene; the sky is deep brown-grey and most of the frame falls into deep shadow. No people.",
+      "attempts": [
+        "orchard-d",
+        "orchard-e"
+      ],
+      "note": "orchard-d (sunrise behind the trees) was brighter than the rest of the set; orchard-e keeps the hour before dawn, lit by one lantern."
+    },
+    {
+      "name": "banked",
+      "use": "Journal: How the fire is built (cover)",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame. A brick hearth at midnight after service: the fire banked under a mound of soft grey ash with a faint orange glow breathing through it, an iron grill and a long rake hanging on hooks above, a copper pot and a neat pile of split oak for tomorrow beside it; the room nearly dark. No people, no hands."
+    },
+    {
+      "name": "counter",
+      "use": "Journal: Why twelve seats (cover)",
+      "size": "1536x1024",
+      "prompt": "Wide landscape frame. Morning before service: a long, empty, curving oak counter catching a soft shaft of daylight from a high window, a folded linen cloth and a small tin of oil on it, half of its length freshly oiled and glowing warm, twelve wooden stools tucked underneath, the hearth cold and dark at the centre of the curve, dust motes in the light. No people."
+    },
+    {
+      "name": "lane",
+      "use": "Visit: finding the door",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. A narrow cobbled lane in an old Mediterranean town quarter at blue hour: tall plastered walls in ochre and terracotta, a few small windows lit warm, an iron wall lamp glowing halfway down the lane, a low stone archway at its far end, the wet cobbles reflecting the warm light and the deep blue sky. No people, no signs, no lettering, no cars."
+    },
+    {
+      "name": "setting",
+      "use": "Questions: title band",
+      "size": "1024x1536",
+      "prompt": "Tall portrait frame. A single place setting at the oak counter just before service: a folded linen napkin on a raku plate, a thin stemmed glass, a horn-handled knife, an unlit beeswax taper and a small brass dish of grey sea salt; the empty stools and the warm glow of the hearth softly out of focus behind. No people, no hands."
     }
   ]
 }

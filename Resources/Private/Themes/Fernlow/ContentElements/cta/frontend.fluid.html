@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fernlow="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Fernlow/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fernlow skin of the "cta" archetype, variant 10 = the safety note (the one-pager has only the
+    footer's emergency line; built from its parts): a calm mint sheet with the dotted label and,
+    beside it, a cream card with upstream's berry heart, a plain heading, the lead, the steps as
+    ruled notes (item title = the situation, accent = what to do) and a quiet button to the
+    accessibility and safeguarding page. It is not a booking band: the closing band follows it.
+    Any other value renders the same note. The site keeps one note in its data folder and pages
+    show it through a shortcut, so the wording lives in one place.
+</f:comment>
+<fernlow:layout.sheet class="safe sheet" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+    <div class="safe-grid">
+        <f:if condition="{data.eyebrow}"><p class="label">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+        <div class="safe-card">
+            <svg class="safe-heart" viewBox="0 0 40 36" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>
+            <fernlow:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="safe-h"><fernlow:molecule.marked record="{data}" field="header" /></fernlow:atom.heading>
+            <f:if condition="{data.lead}"><p class="safe-lead">{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.webcon_items}">
+                <ul class="safe-steps">
+                    <f:for each="{data.webcon_items}" as="step"><li><strong>{step -> f:render.text(field: 'title')}</strong><f:if condition="{step.accent}"> <span>{step -> f:render.text(field: 'accent')}</span></f:if></li></f:for>
+                </ul>
+            </f:if>
+            <f:if condition="{data.note}"><p class="safe-note">{data -> f:render.text(field: 'note')}</p></f:if>
+            <f:if condition="({data.cta_link.url} && {data.cta_label}) || ({data.secondary_link.url} && {data.secondary_label})">
+                <p class="safe-act">
+                    <f:if condition="{data.cta_link.url} && {data.cta_label}"><fernlow:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" variant="quiet" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</fernlow:atom.button></f:if>
+                    <f:if condition="{data.secondary_link.url} && {data.secondary_label}"><fernlow:atom.button href="{f:uri.typolink(parameter: data.secondary_link)}" variant="quiet">{data -> f:render.text(field: 'secondary_label')}</fernlow:atom.button></f:if>
+                </p>
+            </f:if>
+        </div>
+    </div>
+</fernlow:layout.sheet>
+</html>

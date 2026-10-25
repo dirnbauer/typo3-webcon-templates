@@ -196,7 +196,7 @@
     </unit>
     <unit id="variant.split.10">
       <segment>
-        <source>Concept: text, framed photograph, fire and quote</source>
+        <source>Concept or course: text, framed photograph, fire and quote</source>
       </segment>
     </unit>
     <unit id="variant.split.11">
@@ -252,6 +252,58 @@
     <unit id="backendLayout.main">
       <segment>
         <source>Main content</source>
+      </segment>
+    </unit>
+    <unit id="journal.by">
+      <notes>
+        <note>ICU: author is a named argument (meta line of a journal card).</note>
+      </notes>
+      <segment>
+        <source>By {author}</source>
+      </segment>
+    </unit>
+    <unit id="journal.author">
+      <notes>
+        <note>Fact label in the head of a journal note.</note>
+      </notes>
+      <segment>
+        <source>Written by</source>
+      </segment>
+    </unit>
+    <unit id="journal.published">
+      <notes>
+        <note>Fact label before the date of a journal note.</note>
+      </notes>
+      <segment>
+        <source>Published</source>
+      </segment>
+    </unit>
+    <unit id="journal.read">
+      <notes>
+        <note>Cue under the first note of the journal listing (the title is the link).</note>
+      </notes>
+      <segment>
+        <source>Read the note</source>
+      </segment>
+    </unit>
+    <unit id="ctype.posts">
+      <segment>
+        <source>Journal notes</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.15">
+      <segment>
+        <source>Journal listing: the newest note wide</source>
+      </segment>
+    </unit>
+    <unit id="variant.posts.16">
+      <segment>
+        <source>Related notes</source>
+      </segment>
+    </unit>
+    <unit id="backendLayout.article">
+      <segment>
+        <source>Ombra: journal note</source>
       </segment>
     </unit>
   </file>

@@ -24,20 +24,22 @@ All ten sites share these rules:
   one art direction per template (prompts in `Build/Templates/<slug>/image-prompts.json`), and
   are credited as AI-generated on each site's credits page.
 - Page counts include home and the 404 page; link pages (doktype 3) and the data folder are
-  not counted.
+  not counted (237 pages in all, 2 link pages).
+- Forms have a "this demo sends nothing" note; buttons that book something open a real form and
+  carry the choice in a `#fragment` (`#topic=`, `#occasion=`, `#class=` …), never in a query.
 
 | Template | Vertical | Lab URL (`/templates/…`) | Root | Pages | Locale |
 |---|---|---|---|---|---|
 | [Odera](#odera) | esthetic dental studio | `odera/` | 7000 | 21 | en-US |
-| [Ombra](#ombra) | fine-dining tasting counter | `ombra/` | 7010 | 7 (+1 link page) | en-GB |
-| [Quell](#quell) | architect and engineer portfolio | `quell/` | 7020 | 19 | en-GB |
-| [Fernlow](#fernlow) | therapy practice | `fernlow/` | 7030 | 8 (+1 link page) | en-US |
+| [Ombra](#ombra) | fine-dining tasting counter | `ombra/` | 7010 | 19 (+1 link page) | en-GB |
+| [Quell](#quell) | architect and engineer portfolio | `quell/` | 7020 | 22 | en-GB |
+| [Fernlow](#fernlow) | therapy practice | `fernlow/` | 7030 | 24 | en-US |
 | [Atelier Kō](#atelier-kō) | furniture workshop and catalogue | `atelier-ko/` | 7040 | 22 | en-US |
-| [Parley](#parley) | SaaS / AI agent | `parley/` | 7050 | 22 | en-US |
+| [Parley](#parley) | SaaS / AI agent | `parley/` | 7050 | 26 | en-US |
 | [Ocra](#ocra) | ceramics studio and workshops | `ocra/` | 7060 | 22 | en-GB |
 | [Halftone](#halftone) | photo-led news magazine | `halftone/` | 7070 | 26 (+1 link page) | en-GB |
 | [Quiet Pages](#quiet-pages) | independent journal | `quiet-pages/` | 7080 | 24 | en-GB |
-| [Yoga Fitness](#yoga-fitness) | yoga studio | `yoga-fitness/` | 7090 | 15 (+3 link pages) | en-US |
+| [Yoga Fitness](#yoga-fitness) | yoga studio | `yoga-fitness/` | 7090 | 31 | en-US |
 
 ## Odera
 
@@ -88,23 +90,40 @@ and 12 generated for the treatment, prices, studio and journal pages.
 
 **Concept.** A dark, ember-lit site for a twelve-seat tasting counter: full-bleed hero, an
 ingredient ticker, numbered chapters (Concept, Tasting, Chef, Sala, Reserve) and a framed,
-blurred reservation panel.
+blurred reservation panel. It grew from the one-pager into a restaurant site with the pages a
+guest reads before booking.
 
-**Page tree.** Home · Concept (link page to `#concept`) · The tasting menu · The chef · The sala
-· Reserve · Image credits · 404. The menu adds pairings and "Around the menu"; the chef page "A
-week at the counter"; the sala "Before you come" and private evenings; Reserve the form with six
-questions.
+**Page tree.** 19 pages and one link page.
+- Home (`/`, the one-pager in upstream's order) · Concept (link page to `#concept`)
+- The tasting menu (one section per movement: producer, technique and the glass beside it; "Around
+  the menu"), with The vegetarian menu · Wine & pairings
+- The chef (the five cooks at the pass, learning fire, a week at the counter), with Join the
+  kitchen · The room (`/sala`)
+- Private dining & events · Gift vouchers · Growers
+- Journal, with three notes (A day's drive, How the fire is built, Why twelve seats)
+- Visit · Reserve · Questions · Image credits · 404
+
+The header keeps upstream's five entries; the footer lists every first-level page (the evening,
+then the house and the visit). Inner pages use unnumbered eyebrows: home's 01–05 stay on home.
 
 **Archetypes.** hero 11 full bleed, 14 page · marquee 10 ticker · split 10 editorial, 11 chef ·
-itemlist 10 menu · banner 11 interior · faq 10 list · contact 10 reserve. Core: text, textmedia,
-form. One `sys_redirect` row. Backend layouts `WebconOmbra{Home,Page,Error}`.
+itemlist 10 menu · banner 11 interior · posts 15 featured, 16 related · faq 10 list · contact 10
+reserve. Core: text, textmedia, form; a `sys_redirect` record in the data folder sends `/concept`
+to `#concept` (307). Backend layouts `WebconOmbra{Home,Page,Article,Error}`.
 
-**JavaScript.** `reveal Ombra/header` (2.5 KB; the header gets its blurred background once scrolled).
-The hero entrance and the ticker are CSS.
+**JavaScript.** `reveal topic Ombra/header` (3.5 KB). `Ombra/header` gives the bar its blurred
+background once scrolled and closes the native `<details>` phone menu (link, outside click, focus
+leaving, Escape); `topic` preselects the reservation's occasion from `#occasion=` (private
+evenings, gift vouchers). The hero entrance and the ticker are CSS.
 
-**Images.** 19: the five author photos (AI-made, MIT, kept), two generated replacements for the
-hero and the menu photo (the originals match stock photos; both are denylisted), and 12
-generated pictures for the inner pages in the same grade.
+**Images.** 38: the five author photos (AI-made, MIT, kept), two generated replacements for the
+hero and the menu photo (the originals match stock photos; both are denylisted) and 31 generated
+pictures for the inner pages in the same smoky, ember-lit grade (courses, the pass, the room, the
+lane door, growers' crates; no faces).
+
+**Forms.** `reservation.form.yaml` (`ombraReservation`): name, e-mail, phone, date, guests,
+seating, occasion and a note for the kitchen. Reserve and every inner page's closing band lead to
+it.
 
 **Departures from upstream.**
 - New hero and menu photos (licence rule); the Michelin-star SVG and every real restaurant and
@@ -112,8 +131,9 @@ generated pictures for the inner pages in the same grade.
 - Fictional contact data (+44 20 7946 0140, `house@example.com`, the invented town Valcenere).
 - Headline lines are block spans so `text-wrap: balance` works; with reduced motion the ticker
   wraps into balanced rows; the header is solid without JS.
-- The fix round after the last review was interrupted (spend limit, 2026-10-24); its edits are
-  seeded, but it did not report back. See CHANGELOG.
+- Pages beyond the one-pager (menu by movement, wine, journal, visit, private dining, vouchers,
+  growers, questions) are new; their sections reuse Ombra's own parts (frames, mono meta lines,
+  ember rules).
 
 ## Quell
 
@@ -124,30 +144,40 @@ generated pictures for the inner pages in the same grade.
 **Concept.** A concrete-and-shadow portfolio for an architect-engineer: a giant split name over a
 vault, a hover timeline of eight buildings, practice and notes, a project form.
 
-**Page tree.** Home · Work, with a page per building (Salt Store, House on the Ridge, Covered
-Market, Chapel in the Pines, Bus Station, Water Tower, School Gymnasium, Ferry Terminal) ·
-Practice · Notes, with four notes (on thickness, earth, formwork, budgets) · Contact · Image
-credits · 404.
+**Page tree.** 22 pages.
+- Home (`/`, the one-pager) · Work, with a page per building (Salt Store, House on the Ridge,
+  Covered Market, Chapel in the Pines, Bus Station, Water Tower, School Gymnasium, Ferry Terminal:
+  spec band, the story, a gallery, what it is made of, more work, next step)
+- Practice, with Services, People and Awards and publications
+- Notes, with four notes (on thickness, earth, formwork, budgets)
+- Contact · Image credits · 404
 
 **Archetypes.** hero 12 wordmark, 14 page · statement 13 heading, 14 duo · split 10 editorial,
 12 practice · itemlist 13 timeline, 120 timeline with names · testimonials 13 pull quote · banner
-12 wide caption · facts 11 spec table · gallery 10 grid · posts 12 grid, 16 related · contact 12
-enquiry. Core: text, textmedia, form. Backend layouts `WebconQuell{Home,Page,Error}`.
+12 wide caption · facts 11 spec table · gallery 10 grid · team 14 profiles · posts 12 grid, 16
+related · contact 12 enquiry. Core: text, textmedia, form. Backend layouts
+`WebconQuell{Home,Page,Error}`.
 
-**JavaScript.** `menu topic Quell/header Quell/motion` (3.7 KB). Upstream's scroll script is rebuilt as CSS
-scroll-driven animations (the name splits, the nav rises, the photo settles, the timeline fills);
-`Quell/header` shows the menu pill once the nav is gone, `Quell/motion` loads `Quell/lines`
-(line and word masks) and `reveal` only when motion is allowed. The giant names fit with `cqi`.
+**JavaScript.** `menu topic Quell/header Quell/motion` (3.7 KB). Upstream's scroll script is
+rebuilt as CSS scroll-driven animations (the name splits, the nav rises, the photo settles, the
+timeline fills); `Quell/header` shows the menu pill once the nav is gone, `Quell/motion` loads
+`Quell/lines` (line and word masks) and `reveal` only when motion is allowed. The giant names fit
+with `cqi`.
 
-**Images.** 59: the 15 author photos (AI-made, MIT) and 44 generated (four per project page, one
-per note, four project stages).
+**Images.** 72: the 15 author photos (AI-made, MIT) and 57 generated in their cool, overcast
+look: three or four per project page, one per note, the practice stages and the four services,
+bands for Services, People, Awards and Notes, and four black-and-white portraits of the fictional
+team.
+
+**Forms.** `project.form.yaml` (`quellProject`): name, e-mail, what you are building (chips),
+where, when and the project. Project and service pages preselect the chip through `#project=`.
 
 **Departures from upstream.**
-- Project and note pages are new (upstream is a one-pager).
+- Project, practice and note pages are new (upstream is a one-pager); the timeline items and the
+  Work index rows link to the project pages.
 - Building names on the timeline still appear on hover from 861 px (upstream's design); touch
   screens get static captions, and the Work page lists every building in an index table.
-- The fix round after the last review was interrupted (spend limit); its edits are seeded, but
-  it did not report back.
+- Placeholders keep upstream's look but are darker (upstream's 22 % grey failed AA).
 
 ## Fernlow
 
@@ -158,25 +188,42 @@ per note, four project stages).
 **Concept.** A warm, playful counselling practice: a giant lower-case wordmark over a sunny room,
 a turning badge, tilted sheets in fern, berry and butter, a stack of step cards.
 
-**Page tree.** Home · What we help with · How it works · Team · Fees · FAQ (link page to
-`#faq`) · Book a free intro call · Image credits · 404.
+**Page tree.** 24 pages.
+- Home (`/`, the one-pager in upstream's order)
+- What we help with, with Anxiety and stress, Low mood, Couples therapy, Grief and loss, Burnout
+  and work stress, Online sessions (what it can feel like, how the practice works with it, who you
+  might see, questions, the safety note, a booking band)
+- How it works · Team, with a page per therapist (Nadia Brennan, Tomás Ferreira, Ruth Adeyemi,
+  Ivo Lindqvist) · Fees and insurance · Frequently asked questions (every question, by topic)
+- Resources, with three articles (nights, being there for someone, writing it down)
+- Book a free intro call · Accessibility and safeguarding · Image credits · 404
 
 **Archetypes.** hero 12 wordmark, 14 page · statement 12 bento · itemlist 12 services · cards 11
-steps · team 11 arches · pricing 10 notes · testimonials 11 slider · faq 10 list · contact 11
-booking. Core: text, textmedia, form. Backend layouts `WebconFernlow{Home,Page,Error}`.
+steps · team 11 arches · pricing 10 notes · testimonials 11 slider · faq 10 list · posts 12 grid,
+16 related · cta 10 band (the safety note: one element in the data folder, shown through
+shortcuts) · contact 11 booking. Core: text, textmedia, shortcut, form. Backend layouts
+`WebconFernlow{Home,Page,Error}`.
 
 **JavaScript.** `menu slider topic Fernlow/pick Fernlow/motion` (4.8 KB). `Fernlow/pick` swaps the
 services photo for the row you point at, focus or tap; `Fernlow/motion` loads the card stack
 (`Fernlow/stack`, `stack-scene`) on demand. Letter rise, badge and floating shapes are CSS; the
 curtain and drifting shapes are scroll-driven. The wordmark fits with `27.45cqi`.
 
-**Images.** 17: the 12 author photos (AI-made, MIT) and five generated for the inner pages.
+**Images.** 36: the 12 author photos (AI-made, MIT) and 24 generated in the same golden-hour
+interior look (the four therapists' rooms, one picture per area of work, the resources and the
+practice's rooms; no faces).
+
+**Forms.** `booking.form.yaml` (`fernlowBooking`): the topic as sticky notes and the meeting
+format as chips (radios), name, e-mail, phone, best time and a note. "Book" links on the area and
+therapist pages carry `#topic=`.
 
 **Departures from upstream.**
-- Focus rings turn butter on fern and berry sheets (upstream's berry ring was invisible there).
+- Focus rings turn butter or ink on fern, berry and sun sheets (upstream's berry ring was
+  invisible there). Tones are offered only where the skin draws them (services, posts and the
+  safety note keep the default).
+- The hand-drawn underline spans any phrase: upstream's dash (`stroke-dasharray: 1` on a
+  non-scaling stroke) ended after 300 px, so the line is drawn with a `clip-path` instead.
 - `hello@example.com` instead of upstream's address; the 555-01xx number and street stay.
-- The fix round after the last review was interrupted (spend limit); its edits are seeded, but
-  it did not report back.
 
 ## Atelier Kō
 
@@ -224,31 +271,46 @@ journal, page heads, two portraits of fictional makers).
 **Concept.** A SaaS landing site for an AI agent: painterly desert art behind product screens,
 client wordmarks, tabs, a pricing toggle, a comparison table, a blog.
 
-**Page tree.** Home · Workflows, with Lead enrichment, Inbound triage, Ticket triage · Pricing ·
-Contact · Blog, with ten posts · Waitlist · Terms & Conditions · Image credits · 404.
+**Page tree.** 26 pages.
+- Home (`/`) · Workflows, with Lead enrichment, Inbound triage, Ticket triage · Pricing
+- Customers (three stories with results) · Security & privacy · Changelog (`/release-notes`)
+- Contact · Blog, with ten posts · About
+- Waitlist · Terms & Conditions · Image credits · 404
+
+The header keeps upstream's entries; only Workflows opens a dropdown (an entry with more than five
+subpages, the blog, does not). Customers, Security, Changelog and About are in the footer's
+Company column, which lists every page below the root.
 
 **Archetypes.** hero 14 page, 15 painted, 150 centred · logos 10 strip, 11 integrations · cards
 13 feature, 15 tiles, 152 feature tiles · tabs 10, 151 pills · split 10 editorial, 15
-before/after · statement 154 proof · itemlist 14 numbered · testimonials 12 marquee · team 0 ·
-pricing 12 toggle, 153 comparison · faq 10 list · posts 15 featured, 16 related · cta 10 band, 11
-image band, 12 newsletter · contact 15 methods. Core: text, textmedia, image, shortcut (sections
-reused across pages), form. Backend layouts `WebconParley{Home,Page,Article,Bare,Error}`.
+before/after · statement 154 proof · itemlist 14 numbered · testimonials 12 marquee · team 0
+(data folder) · pricing 12 toggle, 153 comparison · faq 10 list · posts 15 featured, 16 related ·
+cta 10 band, 11 image band, 12 newsletter · contact 15 methods. Core: text, textmedia, image,
+shortcut (logos and the call to action are shared from the data folder), form. Backend layouts
+`WebconParley{Home,Page,Article,Bare,Error}`.
 
-**JavaScript.** `tabs toggle Parley/nav Parley/cards` (3.9 KB). On phones with JS off a twin link with the
-burger's look jumps to the footer, which links every page.
+**JavaScript.** `tabs toggle Parley/nav Parley/cards` (3.9 KB). On phones with JS off a twin link
+with the burger's look jumps to the footer, which links every page.
 
-**Images.** 64: 22 upstream files kept (art, avatars, mockups, the five fictional client
-wordmarks); 24 upstream screens repainted with neutral labels (real product chips, icons and
-e-mail domains removed); 8 integration glyphs drawn for this site (the eight real brand icons
-never ship); 10 blog covers regenerated in the painted style (upstream's were uncredited
-photos). The three Lottie animations are static frames of their closing scene.
+**Images.** 65. From the template: 19 unchanged (art, avatars, mockups), 19 adapted (product
+screens repainted with neutral labels and without real product chips, icons or e-mail domains;
+the five fictional client wordmarks joined into one SVG each; larger avatar files; the 404 mosaic
+scaled) and 3 static end frames of the Lottie animations. Made for this site: 8 neutral
+integration glyphs (the eight real brand icons never ship), 10 blog covers regenerated in the
+painted style (upstream's were uncredited photos) and 6 generated paintings for the new pages
+(Security, Changelog, About and the three customer stories).
+
+**Forms.** `contact.form.yaml` (`parleyContact`: first name, work e-mail, company, message) and
+`waitlist.form.yaml` (`parleyWaitlist`: e-mail), which confirms in place.
 
 **Departures from upstream.**
-- No Lottie runtime; no real brand icons; the waitlist confirms in place (the separate
-  thank-you page stays as a plain page).
+- No Lottie runtime; no real brand icons; the separate waitlist thank-you page stays a plain page.
 - Marquees and tickers have a pause control (WCAG 2.2.2).
-- The fix round after the last review was interrupted (spend limit); its edits are seeded, but
-  it did not report back.
+- The changelog lives at `/release-notes`: TYPO3's `.htaccess` answers 403 for a path ending in
+  `changelog`.
+- The "minimal vs. maximal" comparison is a real table in the post body; section numbers use an
+  AA grey (upstream's was 3.1:1); links without a ring of their own get a burnt-orange focus ring.
+- Phones load 1024/480 px copies of the two painted CSS backgrounds.
 
 ## Ocra
 
@@ -365,26 +427,41 @@ MIT; photos CC0 from pxhere. Demo: <https://yoga-fitness-seven.vercel.app>.
 RISE", classes, a timetable, coaches, memberships with a period switch, retreats, stories and a
 journal.
 
-**Page tree.** Home · Classes · Schedule (link page to the timetable) · Coaches · Memberships ·
-Retreats & Workshops · Journal, with six articles · Contact · About and FAQ (link pages to home's
-sections) · Image credits · 404.
+**Page tree.** 31 pages.
+- Home (`/`, the one-pager in upstream's order)
+- Classes, with Vinyasa Flow, Hatha Foundations, Yin & Restore, Prenatal Care, Breathwork Lab,
+  Power & Balance and Your First Class (what to expect, how the hour unfolds, questions, a free
+  class)
+- Schedule · Coaches, with a page per coach (Maya Collins, Arjun Mehta, Sofia Lindqvist, Walter
+  Greene) · Memberships
+- Retreats & Workshops, with Coastal Reset Weekend and New Year Mountain Retreat
+- Journal, with six articles · Contact · About · FAQ · Image credits · 404
 
-**Archetypes.** hero 14 page, 16 inset · statement 15 pillars · cards 11 steps, 16 classes, 17
-events · tabs 11 hotspots, 12 schedule · team 14 profiles · pricing 12 toggle · testimonials 11
-slider · gallery 12 masonry · faq 10 list · posts 12 grid, 15 featured, 16 related · cta 11 image
-band, 12 newsletter · contact 16 info. Core: text, textmedia, form. Backend layouts
-`WebconYogaFitness{Home,Page,Article,Error}`.
+**Archetypes.** hero 14 page, 16 inset · statement 15 pillars · split 14 about · cards 11 steps,
+16 classes, 17 events · tabs 11 hotspots, 12 schedule · team 14 profiles · pricing 12 toggle ·
+testimonials 11 slider · gallery 12 masonry · faq 10 list · posts 12 grid, 15 featured, 16 related
+· cta 11 image band, 12 newsletter · contact 11 booking, 16 info. Core: text, textmedia, form.
+Backend layouts `WebconYogaFitness{Home,Page,Article,Error}`.
 
 **JavaScript.** `tabs topic YogaFitness/nav YogaFitness/focus YogaFitness/spots
-YogaFitness/stories` (5.9 KB): the phone nav, focus areas as tabs with photo hotspots, and the stories
-slider (fades when motion is allowed). Reading time from a theme-local ViewHelper.
+YogaFitness/stories` (5.9 KB): the phone nav, focus areas as tabs with photo hotspots, the stories
+slider (fades when motion is allowed) and the form preselection (`#class=`, `#topic=`). Reading
+time from a theme-local ViewHelper.
 
-**Images.** 41: 31 CC0 pxhere photos as cropped by the author, five generated replacements for
-the identifiable faces (two coaches, three member avatars; originals denylisted) and five
-generated page-band images.
+**Images.** 64: 31 CC0 pxhere photos as cropped by the author, five generated replacements for
+the identifiable faces (two coaches, three member avatars; originals denylisted) and 28 generated
+in the same warm, faded look (bands for the classes, coaches, retreats, schedule, about and FAQ,
+the studio, private sessions).
+
+**Forms.** Three: `trial.form.yaml` (`yogaFitnessTrial`: a free first class: name, e-mail, class,
+best time, a note for the coach) on Your First Class, which every "Try … free" button opens with
+the class in `#class=`; `contact.form.yaml` (`yogaFitnessContact`, with a topic) and
+`newsletter.form.yaml` (`yogaFitnessNewsletter`).
 
 **Departures from upstream.**
-- The header's one-pager anchors Classes, Coaches, Pricing and Retreats open pages of their own.
-- The build round was cut off by the spend limit just before its final seed; the integrator's
-  seed applied it (the credits page needed `--force` after a killed run left duplicate file
-  references).
+- The header's one-pager anchors (Classes, Schedule, Coaches, Pricing, Retreats, Journal) open
+  pages of their own; About and FAQ are pages too.
+- Focus rings are ink (upstream's sand ring is 1.96:1 on white), form fields get a 3:1 boundary,
+  the active hotspot pings twice instead of forever, the closing band's scrolling words pause
+  under the pointer and with a switch. Toned sections offer only the tones the skin draws.
+- Five journal articles in rows of three would leave an empty cell: the last two share the row.

@@ -222,9 +222,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (coach-maya)'
-    modifications: 'PNG 1024 × 1536 cropped to 900 × 1200 and converted to WebP (cwebp -q 82, metadata stripped)'
+    modifications: 'cropped or resized and converted to WebP'
     alt: 'Maya Collins in a gentle seated twist on a mat on a seaside deck'
     notes: 'Upstream coach-01 (pxhere 1622676) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
   - source: assets/images/coach-03.webp
@@ -237,9 +237,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (coach-sofia)'
-    modifications: 'PNG 1024 × 1536 cropped to 900 × 1200 and converted to WebP (cwebp -q 82, metadata stripped)'
+    modifications: 'cropped or resized and converted to WebP'
     alt: 'Sofia Lindqvist meditating cross-legged with eyes closed in a sunlit studio'
     notes: 'Upstream coach-03 (pxhere 1064613) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
   - source: assets/images/avatar-01.webp
@@ -252,9 +252,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (avatar-1)'
-    modifications: 'PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)'
+    modifications: 'cropped or resized and converted to WebP'
     alt: 'Portrait of a smiling member with curly hair by the sea'
     notes: 'Upstream avatar-01 (pxhere 1338081) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
   - source: assets/images/avatar-02.webp
@@ -267,9 +267,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (avatar-2)'
-    modifications: 'PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)'
+    modifications: 'cropped or resized and converted to WebP'
     alt: 'Portrait of a smiling bearded member in the studio'
     notes: 'Upstream avatar-02 (pxhere 868153) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
   - source: assets/images/avatar-03.webp
@@ -282,9 +282,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (avatar-3)'
-    modifications: 'PNG 1024 × 1024 resized to 240 × 240 and converted to WebP (cwebp -q 85, metadata stripped)'
+    modifications: 'cropped or resized and converted to WebP'
     alt: 'Portrait of a smiling member with a silver bob in the dunes'
     notes: 'Upstream avatar-03 (pxhere 761298) shows an identifiable face without a model release, used as a named fictional person; replaced, original denylisted (banned.json yoga-fitness-faces).'
   - source: derived/focus-seated.webp
@@ -324,9 +324,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-classes)'
-    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    modifications: 'converted to WebP'
     alt: 'Rolled-out mats, cork blocks and folded blankets in a sunlit wooden studio before class'
   - source: derived/band-coaches.webp
     sha256: 03c6979e741725d2fa1f06df7f75c1c13629a415f181558555f12657dc1d1e10
@@ -337,9 +337,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-coaches)'
-    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    modifications: 'converted to WebP'
     alt: 'A coach kneels beside a student in a seated forward fold and steadies her lower back'
   - source: derived/band-memberships.webp
     sha256: 17df81c6e3c3bc8ca44006d350c8e7551544d703a576b39affaf0434e1ae931c
@@ -350,9 +350,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-memberships)'
-    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    modifications: 'converted to WebP'
     alt: 'Rolled mats, cork blocks, straps and bolsters stacked on low wooden shelves in afternoon sun'
   - source: derived/band-retreats.webp
     sha256: 9f426665e819d34c91d9c0bf847c60e0bc7f5854f4c651476cf67de3c900fd4c
@@ -363,9 +363,9 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'GPT Image 2 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-retreats)'
-    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    modifications: 'converted to WebP'
     alt: 'Yoga mats laid out on a timber deck above the sea at sunrise'
   - source: derived/band-credits.webp
     sha256: 6e17cd1cf122690c51d0f166becd0daad1b9ad83ab4f7282380c2f794c086f3d
@@ -376,10 +376,309 @@ assets:
     licenceUrl: ''
     author: 'webconsulting'
     aiGenerated: true
-    generator: 'gpt-image-2.5 by OpenAI via nr-llm'
+    generator: 'GPT Image (OpenAI) via nr-llm'
     origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-credits)'
-    modifications: 'PNG 1536 × 1024 converted to WebP (cwebp -q 82, metadata stripped)'
+    modifications: 'converted to WebP'
     alt: 'Printed photos of yoga by the sea spread on an oak table beside a film camera, a notebook and a cup of tea'
+  - source: derived/band-schedule.webp
+    sha256: 6a906c65ae1fcfe46ff23b6fe990941c9a48c89105b223be1771a1784b554e9c
+    kind: 'content'
+    role: 'band-schedule'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-schedule)'
+    modifications: 'converted to WebP'
+    alt: 'Hands unrolling a sage-green mat on a sunlit wooden floor before an early class'
+  - source: derived/band-first-visit.webp
+    sha256: 5bcc791188d25be6b6c8870e2e6550a00ef179ed6731224d77fee0a9ef5f72ad
+    kind: 'content'
+    role: 'band-first-visit'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-first-visit)'
+    modifications: 'converted to WebP'
+    alt: 'The front desk of the studio with a teapot, folded towels and a rolled mat, the practice room glowing beyond'
+  - source: derived/band-about.webp
+    sha256: 8b9beb8d26b45aa66d6a35a4bca766f0864e1059726974047da0b2bdc66ab248
+    kind: 'content'
+    role: 'band-about'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-about)'
+    modifications: 'converted to WebP'
+    alt: 'The small timber studio with tall windows on a grassy rise above the sea at sunset'
+  - source: derived/band-faq.webp
+    sha256: 2cd468b93e3d724ca7f7afa92b5028befe1dc62397c0b7c226c89cd8ac837649
+    kind: 'content'
+    role: 'band-faq'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-faq)'
+    modifications: 'converted to WebP'
+    alt: 'Two floor cushions around a low table with a teapot, cups and an open notebook in a quiet corner of the studio'
+  - source: derived/band-vinyasa.webp
+    sha256: 36bd484185ad3899373a4fa72fc11490e8ce8814ae57737728e03a8fefa3d6ea
+    kind: 'content'
+    role: 'band-vinyasa'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-vinyasa)'
+    modifications: 'converted to WebP'
+    alt: 'Students holding warrior two side by side in a sunlit studio by the sea'
+  - source: derived/band-hatha.webp
+    sha256: 86bc189f02d6da17a1c8bb1ba62152796097a02e558753cb0b32ee2e12240025
+    kind: 'content'
+    role: 'band-hatha'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-hatha)'
+    modifications: 'converted to WebP'
+    alt: 'A beginners’ class seated tall on folded blankets with cork blocks, facing the teacher by the window'
+  - source: derived/band-yin.webp
+    sha256: c49cb3303965806f2216c7ad8fc4b8f11d10cebafa814e0064cbf7d5efa471d1
+    kind: 'content'
+    role: 'band-yin'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-yin)'
+    modifications: 'converted to WebP'
+    alt: 'Students resting over bolsters under wool blankets in the low evening light of a Yin class'
+  - source: derived/band-prenatal.webp
+    sha256: eeccf1c2d79f0768ea55a9d9be290777b547e8f34954e5e539e11f6d86cbce85
+    kind: 'content'
+    role: 'band-prenatal'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-prenatal)'
+    modifications: 'converted to WebP'
+    alt: 'Three expectant mothers seated on bolsters in a loose circle, hands resting on their bellies'
+  - source: derived/band-breathwork.webp
+    sha256: 4c4e8471c6bae19706f7387f04739228b847c549a206a091aadc78a31cf1afcc
+    kind: 'content'
+    role: 'band-breathwork'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-breathwork)'
+    modifications: 'converted to WebP'
+    alt: 'Students seated on cushions in a semicircle with one hand on the chest, a brass singing bowl in front'
+  - source: derived/band-power.webp
+    sha256: 1c4cffa78351c0d360fa0c044c7a15c4ece858bb859303b67a5233eefb193cfa
+    kind: 'content'
+    role: 'band-power'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-power)'
+    modifications: 'converted to WebP'
+    alt: 'A student holding side plank with the top arm raised, two others balancing in crow pose behind, backlit by the sun'
+  - source: derived/band-coach-maya.webp
+    sha256: 6b6e5f64d0824203a0cf42ba814ba135bc3887c976d45df21ce206b1619bbfc6
+    kind: 'content'
+    role: 'band-coach-maya'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-coach-maya)'
+    modifications: 'converted to WebP'
+    alt: 'Maya Collins, seen from behind, walks between the mats of a beginners’ class seated on blankets'
+  - source: derived/band-coach-arjun.webp
+    sha256: ba444f60bb8e467c09f37da52e11b21ae434b55679a83a5c9c8b4f5eed574850
+    kind: 'content'
+    role: 'band-coach-arjun'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-coach-arjun)'
+    modifications: 'converted to WebP'
+    alt: 'Arjun Mehta leads three students through tree pose on a beach at sunrise'
+  - source: derived/band-coach-sofia.webp
+    sha256: 937daf42b8cfcfe4ba57dc755f9883442b9ff9d42075815e1202b8d2dc8ea3a9
+    kind: 'content'
+    role: 'band-coach-sofia'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-coach-sofia)'
+    modifications: 'converted to WebP'
+    alt: 'Sofia Lindqvist strikes a brass singing bowl before a semicircle of students on cushions'
+  - source: derived/band-coach-walter.webp
+    sha256: 8ace9a57f293790d860a523f25738cf35cf014cbc73217af55602f60713cda49
+    kind: 'content'
+    role: 'band-coach-walter'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-coach-walter)'
+    modifications: 'converted to WebP'
+    alt: 'Walter Greene kneels to slide a bolster under a student’s knees in a restorative pose at dusk'
+  - source: derived/band-retreat-coast.webp
+    sha256: a72df18df250c88106f169f9045fb2a4d4ead4afd1220028e63d070c7a040b1b
+    kind: 'content'
+    role: 'band-retreat-coast'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-retreat-coast)'
+    modifications: 'converted to WebP'
+    alt: 'The veranda of a timber retreat house on a sea cliff, the long table laid for dinner'
+  - source: derived/band-retreat-mountain.webp
+    sha256: 32758f9b65b17cae02335226f7675bdfd31bc068353455c59c3519fb2a85bd4a
+    kind: 'content'
+    role: 'band-retreat-mountain'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (band-retreat-mountain)'
+    modifications: 'converted to WebP'
+    alt: 'A timber mountain lodge above a sea of clouds at sunrise, mats laid out by the wood stove inside'
+  - source: derived/split-bring.webp
+    sha256: e092593538fbd35943eb875a8c134e7718115d8d74935554253479174f216734
+    kind: 'content'
+    role: 'split-bring'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (split-bring)'
+    modifications: 'converted to WebP'
+    alt: 'A water bottle, a rolled towel, folded leggings and a top on a wooden bench, sandals below and a mat against the wall'
+  - source: derived/split-piano.webp
+    sha256: 1190549a5bb083b49a7491bc909130cb4dde387d78b6edffbababfe4b7083975
+    kind: 'content'
+    role: 'split-piano'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (split-piano)'
+    modifications: 'converted to WebP'
+    alt: 'An old upright piano draped in linen, blankets and cork blocks stacked on top, in a sunlit corner of the studio'
+  - source: derived/studio-quiet.webp
+    sha256: 628576f964a2cb245477360a05b8aeb01249a7f3191c23955bd8873703236a47
+    kind: 'content'
+    role: 'studio-quiet'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (studio-quiet)'
+    modifications: 'converted to WebP'
+    alt: 'The quiet room: bolsters, blankets and cushions on the floor under a glowing paper lamp'
+  - source: derived/studio-tea.webp
+    sha256: 13c63893cad8540b64ae5720d09d317f05656b4cf77b5a9d4c6c8469740157a6
+    kind: 'content'
+    role: 'studio-tea'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (studio-tea)'
+    modifications: 'converted to WebP'
+    alt: 'The tea shelf with ceramic cups, a kettle, a jar of loose tea and a bowl of lemons'
+  - source: derived/studio-cubbies.webp
+    sha256: a288c19f29f4c6b879dd5573e00708498db25a3ede7878ad82f742147cf5a552
+    kind: 'content'
+    role: 'studio-cubbies'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (studio-cubbies)'
+    modifications: 'converted to WebP'
+    alt: 'Wooden cubbies with folded towels and rolled mats by the entrance, shoes on the rack below'
+  - source: derived/studio-garden.webp
+    sha256: 644c0815ad4f291537bbc0f4bc7d01018848e8b3b690c9119df59da4304b3df2
+    kind: 'content'
+    role: 'studio-garden'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (studio-garden)'
+    modifications: 'converted to WebP'
+    alt: 'The walled garden behind the studio: a bench with two rolled mats among lavender and olive trees'
+  - source: derived/split-private.webp
+    sha256: 99fa0a16ac61714befd0f86075470a6d2443208d93763c6baaf64093acccccea
+    kind: 'content'
+    role: 'split-private'
+    decision: 'keep'
+    licence: 'generated'
+    licenceUrl: ''
+    author: 'webconsulting'
+    aiGenerated: true
+    generator: 'GPT Image (OpenAI) via nr-llm'
+    origin: 'Build/Templates/yoga-fitness/image-prompts.json (split-private)'
+    modifications: 'converted to WebP'
+    alt: 'A coach sits beside one student resting with her legs up the wall in the quiet back room'
   - source: assets/_astro/fonts/160bc54d9b8fd94c.woff2
     sha256: 77fefe8ca19b9f69b5284832c519e0493127c1f091f0a8936884be7721c4e618
     kind: 'font'

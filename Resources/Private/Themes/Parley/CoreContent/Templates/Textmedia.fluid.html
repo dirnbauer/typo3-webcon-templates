@@ -2,14 +2,15 @@
 <f:comment>
     Text beside its media (media right; imageorient 18/26 = media left). With 3 or more columns
     (imagecols) the text comes first and the media become a grid of small captioned thumbnails in
-    Parley's card style (the image credits page).
+    Parley's card style (the image credits page; imagecols sets the columns on wide screens, so an
+    editor picks a count that divides the images and the last row is full).
 </f:comment>
 <f:layout name="Default" />
 <f:section name="Main">
     <f:if condition="{record.imagecols} >= 3">
         <f:then>
             <f:if condition="{record.bodytext}"><div class="pcore__copy">{record -> f:render.text(field: 'bodytext')}</div></f:if>
-            <f:if condition="{record.assets}"><ul class="pthumbs" role="list"><f:for each="{record.assets}" as="file"><li class="pthumbs__item"><figure><span class="pthumbs__media"><parley:atom.picture image="{file}" maxWidth="640" sizes="(min-width: 1201px) 290px, (min-width: 811px) 30vw, 45vw" /></span><f:if condition="{file.description}"><figcaption class="pthumbs__caption">{file.description}</figcaption></f:if></figure></li></f:for></ul></f:if>
+            <f:if condition="{record.assets}"><ul class="pthumbs pthumbs--cols-{record.imagecols}" role="list"><f:for each="{record.assets}" as="file"><li class="pthumbs__item"><figure><span class="pthumbs__media"><parley:atom.picture image="{file}" maxWidth="640" sizes="(min-width: 1201px) 290px, (min-width: 811px) 30vw, 45vw" /></span><f:if condition="{file.description}"><figcaption class="pthumbs__caption">{file.description}</figcaption></f:if></figure></li></f:for></ul></f:if>
         </f:then>
         <f:else>
             <div class="psplit{f:if(condition: '{record.imageorient} == 26 || {record.imageorient} == 18', then: ' psplit--left')}">

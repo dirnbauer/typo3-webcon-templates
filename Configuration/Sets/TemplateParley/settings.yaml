@@ -22,9 +22,9 @@ webconTemplates:
   navigation:
     # Spare uids of the Parley block (Resources/Private/Data/Sites/parley.json): 7053 Workflows,
     # 7054 Pricing, 7055 Contact, 7056 Blog, 7057 Waitlist, 7058 Terms, 7059 Image credits.
-    # The Legal column (terms, image credits) is set in setup.typoscript.
+    # The footer's Company column lists every page below the root and the Legal column the terms
+    # and image credits (setup.typoscript), so footerPages is not used.
     ctaPage: 7054
-    footerPages: '7054,7056,7055,7057'
 form:
   templates:
     templateRootPath: 'EXT:webcon_templates/Resources/Private/Themes/Parley/Form/Templates/'

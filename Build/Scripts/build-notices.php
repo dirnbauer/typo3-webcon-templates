@@ -184,10 +184,11 @@ final class NoticesBuilder
             return [];
         }
         $licenceFiles = array_diff_key($files, $fonts);
+        $families = $this->fontFamilies($template['theme']);
         /** @var array<string, list<string>> $byLicence licence relative path => font files */
         $byLicence = [];
         foreach (array_keys($fonts) as $font) {
-            $licence = $this->nearestLicence($font, array_keys($licenceFiles));
+            $licence = $this->nearestLicence($font, array_keys($licenceFiles), $families[basename($font)] ?? '');
             if ($licence === null) {
                 $this->errors[] = sprintf('%s: font %s/%s has no licence text next to it', $template['slug'], $base, $font);
                 $licence = '';
@@ -406,26 +407,66 @@ final class NoticesBuilder
     }
 
     /**
+     * font file basename => the font-family of the theme CSS @font-face rule that loads it, so
+     * fonts with hashed names (Next.js builds: 160bc54d9b8fd94c.woff2) still pair by family.
+     *
+     * @return array<string, string>
+     */
+    private function fontFamilies(string $theme): array
+    {
+        $css = '';
+        foreach (['Resources/Public/Themes/' . $theme . '/Css/theme.css', 'Resources/Private/Themes/' . $theme . '/Css/upstream.generated.css'] as $file) {
+            if (is_file($this->root . '/' . $file)) {
+                $css .= $this->read($this->root . '/' . $file);
+            }
+        }
+        $families = [];
+        preg_match_all('/@font-face\s*\{([^}]*)\}/i', $css, $rules);
+        foreach ($rules[1] as $rule) {
+            if (preg_match('/font-family\s*:\s*([\'"]?)([^;\'"]+)\1/i', $rule, $family) !== 1) {
+                continue;
+            }
+            preg_match_all('/url\(\s*[\'"]?([^\'")]+)/i', $rule, $urls);
+            foreach ($urls[1] as $url) {
+                $families[basename((string)strtok($url, '?#'))] ??= trim($family[2]);
+            }
+        }
+        return $families;
+    }
+
+    /**
      * The licence text next to a font (or in a parent folder). When one folder holds a text per
      * family (OFL-Archivo.txt, OFL-IBMPlexMono.txt), the one whose family is in the font's file
-     * name wins (ibm-plex-mono-latin-400-normal.woff2 → OFL-IBMPlexMono.txt); otherwise the first
-     * licence-like file, as before.
+     * name (or in the font-family of its @font-face rule) wins, the longest family first
+     * (inter-tight-latin.woff2 → OFL-InterTight.txt, not OFL-Inter.txt); otherwise the first
+     * licence-like file.
      *
      * @param list<string> $candidates licence files relative to the Fonts folder
      */
-    private function nearestLicence(string $font, array $candidates): ?string
+    private function nearestLicence(string $font, array $candidates, string $cssFamily = ''): ?string
     {
         $squash = static fn(string $name): string => (string)preg_replace('/[^a-z0-9]/', '', strtolower($name));
-        $fontName = $squash(basename($font));
+        $fontNames = array_values(array_filter([$squash(basename($font)), $squash($cssFamily)]));
         $dir = dirname($font);
         while (true) {
             $here = array_values(array_filter($candidates, static fn(string $c): bool => dirname($c) === $dir));
             sort($here);
+            $best = null;
+            $bestLength = 0;
             foreach ($here as $candidate) {
-                $family = $squash((string)preg_replace('/(ofl|licen[cs]e|copying|notice|\.txt|\.md)/i', '', basename($candidate)));
-                if ($family !== '' && str_contains($fontName, $family) && preg_match('/(ofl|licen[cs]e|copying|notice)/i', basename($candidate)) === 1) {
-                    return $candidate;
+                if (preg_match('/(ofl|licen[cs]e|copying|notice)/i', basename($candidate)) !== 1) {
+                    continue;
                 }
+                $family = $squash((string)preg_replace('/(ofl|licen[cs]e|copying|notice|\.txt|\.md)/i', '', basename($candidate)));
+                foreach ($fontNames as $fontName) {
+                    if ($family !== '' && strlen($family) > $bestLength && str_contains($fontName, $family)) {
+                        $best = $candidate;
+                        $bestLength = strlen($family);
+                    }
+                }
+            }
+            if ($best !== null) {
+                return $best;
             }
             foreach ($here as $candidate) {
                 if (preg_match('/(ofl|licen[cs]e|copying|notice)/i', basename($candidate)) === 1) {
@@ -471,7 +512,15 @@ final class NoticesBuilder
         // "This Font Software is licensed …" is not read.
         $text = preg_split('/^\s*This Font Software is licensed/im', $text, 2)[0] ?? $text;
         preg_match_all('/^\s*(copyright\b.*)$/im', $text, $matches);
-        return array_values(array_unique(array_map('trim', $matches[1])));
+        // Fontsource headers repeat the statement per source file on one line
+        // ("Copyright 2017 IBM Corp. … IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. …"): one each.
+        $lines = [];
+        foreach ($matches[1] as $line) {
+            foreach (preg_split('/\s+[\w.\-]+(?:\[[^\]]*\])?\.(?:ttf|otf|woff2?):\s+/i', trim($line)) ?: [] as $part) {
+                $lines[] = trim($part);
+            }
+        }
+        return array_values(array_unique(array_filter($lines)));
     }
 
     private function isAllowedLicence(string $licence): bool

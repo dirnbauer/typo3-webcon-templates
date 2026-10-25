@@ -669,7 +669,13 @@ final class TextFilter implements TemplateFilter
             : $escape($record->licence);
         $parts = [$html ? '<strong>' . $escape($credit) . '</strong>' : $credit, $licence];
         if ($record->aiGenerated) {
-            $parts[] = 'AI-generated' . ($record->generator !== '' ? ' (' . $escape($record->generator) . ')' : '');
+            $aiNote = 'AI-generated' . ($record->generator !== '' ? ' (' . $escape($record->generator) . ')' : '');
+            // Lab-generated images carry licence "generated"; say it once, not "generated, AI-generated".
+            if (stripos($record->licence, 'generated') !== false) {
+                $parts[1] = $aiNote;
+            } else {
+                $parts[] = $aiNote;
+            }
         }
         $modifications = trim($record->modifications);
         if ($modifications !== '') {

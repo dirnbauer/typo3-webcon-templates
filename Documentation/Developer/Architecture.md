@@ -69,8 +69,9 @@ Swissfolio is GPL-3.0-only and lost on beauty).
 - **Decision (integration, 2026-10-24) — generated additions.** Inner pages may get pictures
   of their own beyond the replacements: they ship as assets.yaml rows with a
   `derived/<name>.webp` source (bytes in `Build/Templates/<slug>/derived/`, `licence:
-  generated`, `aiGenerated: true`), referenced from the mapping by fixture path. Result: 170
-  AI-generated content images in nine templates, replacements included (Halftone has none);
+  generated`, `aiGenerated: true`), referenced from the mapping by fixture path. Result: 250
+  AI-generated content images in nine templates after the finishing round (2026-10-25),
+  replacements included (Halftone has none);
   every one is on its site's credits page and in the notices. No pictured person is real;
   portraits show fictional people.
 
@@ -818,9 +819,9 @@ templates use the same pattern with their own keys (`#piece=`, `#slot=`, `#card=
 labels in the form definition.
 
 **Measured (integration, 2026-10-24) — site bundles** (loader + listed modules + their imports,
-gzip -9, what every visitor downloads): Halftone 1.8 KB, Ombra 2.5, Quell 3.7, Parley 3.9,
-Fernlow 4.8, Ocra 5.2, Odera 5.4, Atelier Kō 5.4, Quiet Pages 5.9, Yoga Fitness 5.9 — all within
-6 KB; motion parts and dialogs (Odera's pinned scenes, Fernlow's card stack, Quiet Pages' search)
+gzip -9, what every visitor downloads; re-measured 2026-10-25): Halftone 1.8 KB, Ombra 3.5 (now
+with `topic`), Quell 3.7, Parley 3.9, Fernlow 4.8, Ocra 5.2, Odera 5.4, Atelier Kō 5.4, Quiet Pages
+5.9, Yoga Fitness 5.9 — all within 6 KB; motion parts and dialogs (Odera's pinned scenes, Fernlow's card stack, Quiet Pages' search)
 load on demand on top. Known difference: the shared `reveal` fires on the first visible pixel,
 upstream observers used a negative `rootMargin`, so sections rise slightly earlier than in the
 originals.
@@ -921,8 +922,10 @@ Pages). The verified pattern:
 - A footer that lists pages without fixed uids: `levels = 2` on the base set's footer menu and
   subpages under the footer pages (Atelier Kō); fixed `root+3…+9` uids otherwise.
 - Link pages (doktype 3) to a one-pager's sections render the target page at their own URL
-  (200, canonical to the target); menus print the anchor (Ombra Concept, Fernlow FAQ, Yoga
-  Fitness Schedule/About/FAQ, Halftone Picture credits).
+  (200, canonical to the target); menus print the anchor (Halftone Picture credits; Ombra's
+  Concept answers through a `sys_redirect` row with 307). Fernlow's FAQ and Yoga Fitness'
+  Schedule, About and FAQ became real pages in the finishing round (2026-10-25): a page that
+  replaces a link page on the same slug needs two seed runs (AddingATemplate step 11).
 - The header renders a dropdown for every menu entry with subpages; a theme whose blog has many
   posts limits it (Parley shows workflows, not posts).
 
@@ -997,21 +1000,22 @@ throwaway scripts in `Build/.cache/final/` (git-ignored; copy the method, not th
   fail on a cold render), and refresh XLIFF without the schema rebuild by deleting
   `var/cache/data/l10n/*` (+ `cache:flush -g pages`; `-g l10n` is not a group).
 
-## 14. Footprint (measured 2026-10-24, all ten templates)
+## 14. Footprint (measured 2026-10-25, all ten templates finished, 237 pages)
 
 Lab, TYPO3 14.3, after one full flush; files in `var/cache/code/`:
 
 | Cache | Size | Before the extension | Note |
 |---|---|---|---|
-| `core/TcaSchema_*.php` | 288,275,845 B | 267,011,792 B | +21.3 MB: 18 CTypes + 2 child tables (§5); the ten themes added 0.2 MB (fields, variants) |
+| `core/TcaSchema_*.php` | 288,275,845 B | 267,011,792 B | +21.3 MB: 18 CTypes + 2 child tables (§5); the ten themes added 0.2 MB (fields, variants); the finishing round (51 more pages, no new field or variant int) added nothing |
 | `core/ContentBlocks_Compiled.php` | 12,461,881 B | 11,955,260 B | |
 | `core/tca_base_*.php` | 6,146,421 B | 5,976,274 B | |
-| `typoscript/` per template site | 5.74–5.86 MB | — | include tree `site-template-setup-template-<slug>.php` 4.07–4.12 MB + resolved setup 1.48–1.51 MB + constants 0.05 MB |
+| `typoscript/` per template site | 5.76–5.86 MB | — | 13 files: include tree `site-template-setup-template-<slug>.php` 4.07–4.12 MB + resolved setup 1.48–1.51 MB + constants 0.05 MB (the first site after a flush also writes the shared files: 38 files, 6.39 MB) |
 | `typoscript/` per other site (comparison) | camino 6.48 MB, desiderio 8.69 MB, astryx 8.48 MB | | |
 
 Per page-cache-cold request (after `cache:flush -g pages`, system caches warm; PHP-FPM
-"last request memory" of the worker that served it): every template home **61 MB** peak, 2.0–3.0 s
-under qemu; camino 65 MB, desiderio 73 MB, astryx 72 MB. A template site's TypoScript is the
+"last request memory" of the worker that served it): every template home **61 MB** peak, 2.2–3.7 s
+under qemu; camino 65 MB, desiderio 71 MB, astryx 70 MB. A template site's TypoScript is the
 smallest in the lab because the base set loads no fluid_styled_content and no Content Blocks
-virtual set. Method: `Build/.cache/final/measure.php` (FPM status `?full&json`, the worker whose
-request counter moved).
+virtual set. The numbers did not move between the integration round (2026-10-24, 186 pages) and
+the finishing round: pages and content are data, not configuration. Method:
+`Build/.cache/final/measure.php` (FPM status `?full&json`, the worker whose request counter moved).

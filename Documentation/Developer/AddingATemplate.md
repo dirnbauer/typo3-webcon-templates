@@ -8,7 +8,7 @@ built end to end (2026-10-24), revised after a design and a TYPO3 review the sam
 pages with depth, pinned choreography, form guard, fragment topics) — every file named below
 exists for Odera and is the reference to copy from. All ten templates were built this way the
 same day (per-template notes: [../Templates.md](../Templates.md)); where another template is the
-better example, the step names it. **Read the review lessons (steps 15 and 16) before you start**:
+better example, the step names it. **Read the review lessons (sections 15–17) before you start**:
 what the reviewers found on the pilot and on the nine others, so the next template avoids it.
 
 Names for one template (all derived from the §2 row; `check-consistency.php` enforces them):
@@ -64,7 +64,10 @@ prefix; do not commit (the orchestrator does).
 **Cache flushes.** A full `ddev typo3 cache:flush` takes about a minute because it rebuilds a
 ~288 MB TCA schema cache — do it once after changing TypoScript, TSconfig, a set, a site config,
 XLIFF or a Content Block's `config.yaml`. After Fluid, CSS, JS or content changes,
-`ddev typo3 cache:flush -g pages` is enough. Never flush in a loop.
+`ddev typo3 cache:flush -g pages` is enough. A change to a set or its site settings
+(`config.yaml`, `settings.yaml`) needs no schema rebuild either: delete
+`var/cache/code/core/{Sets_*,SiteSettings_*,sites-configuration.php}` in ddev, then
+`cache:flush -g pages`. Never flush in a loop.
 
 **Reservation.** The ten uid blocks are already reserved in the lab (31 hidden placeholder pages
 7000–7002 … 7090–7092 + sentinel 7099, `sys_registry` `webcon_templates.seed/@reserved`,
@@ -133,6 +136,10 @@ image credits, 404).
 7. **Pages:** keys are seeder identities (stable, `^[a-z0-9][a-z0-9_-]*$`); the slug `/` page is
    the root; `{key: '404', uid: <root+1>, …}`; `generate: imageCredits` builds the credits page.
    Backend layouts per page (`backendLayout`, `backendLayoutNextLevel`) must match step 10.
+   A slug whose last segment is `changelog`, `todo`, `readme` or `license` answers 403 before
+   TYPO3 runs (core `.htaccess`): Parley's changelog lives at `/release-notes`. Renaming a seeded
+   slug makes EXT:redirects add a `sys_redirect` row (old → new); look at `sys_redirect` after a
+   rename and delete what nobody needs.
 8. **Forms:** do not map the upstream `<form>` (Formgong endpoints and `fk_…` keys are banned);
    see step 7. Put the form element into the data folder page (`{key: data, uid: <root+2>,
    doktype: 254, content: [{key: booking-form, ctype: form_formframework, header_layout: 100,
@@ -204,6 +211,8 @@ image credits, 404).
       {images: [{src: <fixture>, alt: …}]}}` (Atelier Kō products).
     - Fragment preselection values are option keys without spaces (`#slot=glaze`, `#card=85`),
       mapped to labels in the form definition.
+    - A fact or field value `0` disappears: the skins test values with `f:if`, which reads `"0"`
+      as false. Write a word ("Free", "None") or the unit with it ("$0").
 
 ## 3. Import (ddev)
 
@@ -219,6 +228,10 @@ ddev typo3 webcon-templates:import odera --filter=text,assets,css,labels   # "ba
 - The import needs an `assets.yaml` row for every file it ships (step 9); start from
   `assets.proposed.yaml`, decide each row, then move it to `assets.yaml`.
 - A second run must report `unchanged …, 0 file(s) written`.
+- After a change to a shared importer class (a filter, the credits wording), run `--dry-run` for
+  every template and diff the planned files before writing (`Build/.cache/final/dry-diff.php`
+  dumps them): the 2026-10-25 credits change was meant to touch only credit lines, and the dry run
+  proved it before ten site JSONs were rewritten.
 - After editing `overrides.css`, re-run `--filter=css` (it writes the same bytes as
   `npm run build:css -- <slug>` and keeps `import.lock.json` in step), then `npm run check:css`.
 - Treat every warning as a bug in the mapping (or a request to the integrator). Exit 2 =
@@ -340,7 +353,8 @@ ship one page template per backend layout id the site JSON uses.
 - **Scrolling rows** (review tracks, portrait strips on phones): `tabindex="0"` + `role="region"` +
   an `aria-label` that differs from the section heading (two regions must not share a name); a
   carousel gets `aria-roledescription` from the theme XLIFF ("carousel", slides "slide") — no
-  literal English in templates.
+  literal English in templates. Put the region on a wrapper, never on the scrolling `ul`: a list
+  with `role="region"` is no longer a list.
 - Page layout must render: skip link → header organism → `<main id="main-content">` with
   `<f:render.contentArea contentArea="{content.main}"/>` → footer organism (brand facts from
   `{site.settings.all.webconTemplates.brand}` + `{legalMenu}`, the cross-site links to the real
@@ -580,8 +594,12 @@ Pattern and example: `Resources/Private/Forms/_shared/README.md`.
   definition, no prototypes. Multi-step progress renders on the server from
   `form.currentPage.index`.
 - Confirmation messages may carry `headline|line|link text` (the theme template splits and
-  escapes). Print the message escaped: `f:format.stripTags` does **not** escape, so a visitor's
-  `{name}` would reach the page raw (three templates had it).
+  escapes). Print the message escaped: neither `f:format.stripTags` nor `f:sanitize.html` escapes
+  visitor markup, so a visitor's `{name}` would reach the page raw (five templates had it). Print
+  the value with normal escaping (`{message}`), never through `f:format.raw`.
+- A button that books something ("Book a free class", "Reserve", "Try … free") opens a real form
+  whose definition has the choice as a field, not a contact page; the link carries the choice
+  as a fragment option key (`#class=vinyasa-flow`, `#occasion=gift`) and `topic` preselects it.
 - A form that comes back after a POST scrolls to `#<formIdentifier>`: give it
   `scroll-margin-top` under a fixed header; a thank-you note that is the fragment target and has
   `tabindex="-1"` needs `outline: none`; a form panel in a grid row needs `align-self: start` or
@@ -613,9 +631,15 @@ Pattern and example: `Resources/Private/Forms/_shared/README.md`.
   `Build/Templates/<slug>/derived/`, add a row `source: derived/<name>.webp` (`kind: content`,
   `licence: generated`, `aiGenerated: true`, `generator`, `alt`), reference the fixture by path
   in the mapping. One art-direction preamble per template ("still life … no people, no hands, no
-  text, no numbers"), a separate one for portraits of fictional people; 1024x1536 suits 4:5
-  tiles, 1536x1024 full-bleed bands; ~30 s per image, three parallel streams are fine. Look at
-  every image before it ships (text, hands, real logos), and never reuse one picture on two pages.
+  text, no numbers"), a separate one for portraits of fictional people; `--size=1024x1536` for
+  portraits and 4:5 tiles (a landscape crop cuts heads), 1536x1024 for full-bleed bands; ~30 s per
+  image, three parallel streams are fine. Look at every image before it ships (text, hands, real
+  logos), and never reuse one picture on two pages.
+- Replacing a generated image leaves the old fixture (`<slug>-<role>-<oldsha8>.webp`) and its
+  `import.lock.json` line behind, because the import never deletes what it wrote: delete both
+  by hand, then check that every fixture is referenced by the site JSON and every lock entry
+  exists. The lab's FAL copy of the old file stays in `fileadmin/webcon-templates/<slug>/`
+  without a live reference.
 - Give all generated rows of a template the same `generator` and `modifications` strings,
   worded true for the whole group: the credits generator states only the largest group of
   identical credits once.
@@ -710,6 +734,10 @@ mod.wizards.newContentElement.wizardItems.webcon_templates {
   form_formframework) only "Standard" and the four tones; rename the tones for them too
   (`frame_class.types.text.altLabels.tone-inverse = …`, Odera's page.tsconfig).
 - After changing page TSconfig, FormEngine shows it only after `ddev typo3 cache:flush -g pages`.
+- Offer a tone only where the skin draws it: simulate every tone on every section (DOM class
+  swap + axe colour contrast) and `removeItems` each tone that leaves text unreadable (Fernlow
+  keeps only the default on services, posts and the safety note; Yoga Fitness drops inverse and
+  accent everywhere).
 - Backend layouts: `Configuration/BackendLayouts/Odera/Home.tsconfig` etc., imported only by the
   theme set, ids `Webcon<Theme><Name>`, column `main` = colPos 0 (+ `rail` colPos 1 if needed):
 
@@ -795,6 +823,9 @@ ddev typo3 webcon-templates:site:seed --template=odera                # must pri
   tt_content, 46 items, 103 facts.
 - Production (later, by the orchestrator only): the seeder refuses unless `--allow-production`;
   confirm `MAX(pages.uid) < 7000` there before the first reservation.
+- Replacing a link page (doktype 3) with a real page on the same slug needs two runs: pages are
+  written before deletes, so the first run gives the new page `<slug>-1` while the link page
+  still holds the slug, and the second run writes the slug. Check the URL after the second run.
 - Queue the idempotence run right after your own run (the lock is roughly FIFO). A run that
   waits for the lock holds nothing: kill it to change the JSON, never the holder. After a run
   was killed mid-write the next one reports records as "changed by an editor": compare them
@@ -861,8 +892,10 @@ Browser checks (throwaway script under `Build/.cache/`, Playwright and axe from
   `aria-current`, nav entries, menu Escape/close/focus, form error + confirmation), `axe.mjs`
   (reduced motion) and `fix/axe-motion.mjs`. With motion on, axe flags the not-yet-inked words of
   the word fill (upstream's own transitional grey; reduced motion shows the sentence fully inked) —
-  accepted, nothing else may appear. Full-page captures without JS
-  show lazy images as empty boxes — that is the capture, not the page.
+  accepted, nothing else may appear. Full-page captures show lazy images below the fold as empty
+  boxes unless the script sets `loading = 'eager'` on every lazy image and awaits each
+  `img.decode()` before the screenshot (`Build/.cache/final/shoot2.mjs`); the empty boxes are the
+  capture, not the page.
 - Never click `mailto:`/`tel:` links in a test (Chromium hands them to the OS mail app); check
   them statically.
 - Backend: the CType select and the wizard of the site show only the kept elements with the
@@ -977,6 +1010,22 @@ Ten-template round (2026-10-24; details in the steps)
 - assets.yaml `denylist` blocks its own replacement; banned.json is the place.
 - Labels filter never prunes; `curlyQuotes` curls code.
 
+Finishing round (2026-10-25; details in the steps)
+- Slugs ending in `changelog`, `todo`, `readme`, `license` answer 403 (core `.htaccess`) (step 2.7).
+- Renaming a seeded slug adds a `sys_redirect`; a link page replaced by a page on the same slug
+  needs two seed runs (steps 2.7, 11).
+- A value `0` vanishes behind `f:if`: write a word (step 2.16).
+- A shared importer change: dry-run every template and diff before writing (step 3).
+- `role="region"` belongs on a wrapper, not on the scrolling `ul` (step 4).
+- `f:sanitize.html` and `f:format.stripTags` do not escape visitor input: print it escaped (step 7).
+- "Book" buttons open a real form; the choice travels in a `#fragment` (step 7).
+- Replaced generated images leave their old fixture and lock entry behind; portraits at
+  `--size=1024x1536` (step 8).
+- Never offer a tone the skin cannot draw (step 9).
+- Set and site-setting changes: delete the `Sets_*`, `SiteSettings_*`, `sites-configuration`
+  cache files + flush pages, no full flush (step 0).
+- Full-page captures: eager images + `img.decode()` first (step 12).
+
 Lab
 - Never `composer install/update` (lab-linked clones get replaced); never two seed runs; flush
   the full cache rarely; `ddev mutagen sync` before testing in ddev; `var/` and every
@@ -1037,3 +1086,19 @@ than one template. Check them before you hand a template over.
 | `?q=` search reloading uncached pages (Quiet Pages) | state in the fragment (`#q=`, `#tag=`) |
 | Duplicate font files, twice the download (Ocra) | dedupe with `derived/fonts.css` (step 8) |
 | Real e-mail domain inside a kept image (Parley) | look at kept images for text |
+
+## 17. Review lessons (finishing round, 2026-10-25)
+
+Ombra, Quell, Fernlow, Parley and Yoga Fitness were reviewed again and finished as sites of 19 to
+31 pages (after the Halftone and Quiet Pages expansions). New findings only (the rest are in §15
+and §16):
+
+| Finding | Do instead |
+|---|---|
+| Home's numbered eyebrows (01–05) reappeared out of order on inner pages (Ombra) | numbers stay on the one-pager; inner pages get plain eyebrows |
+| A hand-drawn underline stopped after 300 px under longer phrases (Fernlow: `stroke-dasharray: 1` on a `non-scaling-stroke` path counts in viewBox units) | draw it with a `clip-path` reveal and check every accent at its widest |
+| A comparison table squeezed into a before/after split (Parley) | keep tables in the RTE body, where upstream's article table rules style them |
+| A redrawn SVG merged two touching squares into one large one (Parley mosaic) | compare traced art with the upstream raster at 2× |
+| "Keep reading" lists showed the same three posts everywhere and repeated Previous/Next (Quiet Pages) | exclude the neighbours, rank by section and tags, fill by rotating from the current post |
+| "Book" and "Try free" buttons led to a contact page (Yoga Fitness) | a real booking form with the choice preselected (step 7) |
+| Sections an editor could turn unreadable with one tone (Fernlow, Yoga Fitness) | simulate every tone, offer only what passes (step 9) |

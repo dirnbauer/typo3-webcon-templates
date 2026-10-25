@@ -255,14 +255,19 @@ h1.big, h2.big, h3.big { font-weight: 400; }
 .ln, .wd { padding-bottom: .2em; margin-bottom: -.2em; }
 
 /* Lists of the parts the one-pager never had are reset like upstream's (ul and ol alike). */
-.ix, .stages, .cards, .thumbs { list-style: none; padding: 0; }
+.ix, .stages, .cards, .thumbs, .persons { list-style: none; padding: 0; }
 
 /* Tones (frame_class): each only redefines upstream's colour tokens, so every rule follows. */
 .tone-slate { --bg: #161c1f; background: var(--bg); }
 .tone-paper { --bg: #e4e6e1; --ink: #0d1113; --dim: rgba(13, 17, 19, .58); --dim-text: rgba(13, 17, 19, .72); --line: rgba(13, 17, 19, .28); --accent: #3f5d4f; --err: #9b2c22; background: var(--bg); color: var(--ink); }
 .tone-sage { --bg: #a9c2b5; --ink: #0d1113; --dim: rgba(13, 17, 19, .62); --dim-text: rgba(13, 17, 19, .74); --line: rgba(13, 17, 19, .3); --accent: #0d1113; --err: #6e1a12; background: var(--bg); color: var(--ink); }
 .tone-paper .ph, .tone-sage .ph { background: rgba(13, 17, 19, .12); }
-.tone-paper .field ::placeholder, .tone-sage .field ::placeholder { color: rgba(13, 17, 19, .4); }
+/* Placeholders: upstream's 22 % grey ("Your name", "The site, the size, the budget, and what worries
+   you") read at 1.9:1, too faint for the guidance they carry; the lightest grey that passes AA on
+   each tone, still well below the typed text. */
+.field ::placeholder { color: rgba(228, 230, 225, .55); }
+.tone-paper .field ::placeholder { color: rgba(13, 17, 19, .62); }
+.tone-sage .field ::placeholder { color: rgba(13, 17, 19, .7); }
 
 /* Upstream's grey (--dim, 40 % ink) is used for small labels and placeholders; for running text
    it fails AA, so small dim text uses --dim-text (per tone). */
@@ -435,11 +440,11 @@ dialog.menu[open] { animation: quell-fade .35s var(--ease); }
 
 /* Rows of the parts the one-pager never had (stages, index rows, cards) rise in like upstream's
    lines, only once the reveal module armed them (motion allowed, JS on). */
-.stages li[data-tpl-reveal-state], .ix-row[data-tpl-reveal-state] { transition: opacity .9s var(--ease), translate 1.1s var(--ease); }
-.stages li[data-tpl-reveal-state="out"], .ix-row[data-tpl-reveal-state="out"] { opacity: 0; translate: 0 1.2rem; }
-.stages li:nth-child(2) { transition-delay: 70ms; }
-.stages li:nth-child(3) { transition-delay: 140ms; }
-.stages li:nth-child(4) { transition-delay: 210ms; }
+.stages li[data-tpl-reveal-state], .ix-row[data-tpl-reveal-state], .person[data-tpl-reveal-state] { transition: opacity .9s var(--ease), translate 1.1s var(--ease); }
+.stages li[data-tpl-reveal-state="out"], .ix-row[data-tpl-reveal-state="out"], .person[data-tpl-reveal-state="out"] { opacity: 0; translate: 0 1.2rem; }
+.stages li:nth-child(2), .person:nth-child(2) { transition-delay: 70ms; }
+.stages li:nth-child(3), .person:nth-child(3) { transition-delay: 140ms; }
+.stages li:nth-child(4), .person:nth-child(4) { transition-delay: 210ms; }
 
 /* --------------------------------------------------------------- quote */
 
@@ -503,7 +508,7 @@ a.send:hover .arr { transform: translateX(.3em); }
 .pg + .work { padding-top: 2vh; }
 /* The sections only inner pages have keep one gap between them (all share the night tone; each
    opens with its own hairline). */
-.pg-main > .gal, .pg-main > .posts, .pg-main > .index, .pg-main > .essay, .pg-main > .project { padding-top: 9vh; padding-bottom: 9vh; }
+.pg-main > .gal, .pg-main > .posts, .pg-main > .index, .pg-main > .essay, .pg-main > .project, .pg-main > .people { padding-top: 9vh; padding-bottom: 9vh; }
 
 /* ------------------------------------------------- index, specification */
 
@@ -560,6 +565,23 @@ a.send:hover .arr { transform: translateX(.3em); }
 .card-abs { max-width: 34ch; }
 .posts-act { margin-top: 6vh; }
 
+/* --------------------------------------------------------------- people */
+
+/* The People page (team archetype): one ruled column per person, like the practice stages; the
+   portrait 4:5 in the studio photos' black and white, the name as the column's heading, the role as
+   the label, the training in the small dim type of the facts, then the bio. */
+.people { padding: 12vh var(--pad); }
+.persons { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 4.4rem var(--gap); margin-top: 6vh; }
+.people--n2 .persons { --cols: 2; }
+.people--n3 .persons { --cols: 3; }
+.person { display: flex; flex-direction: column; gap: .5rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.person-ph { aspect-ratio: 4 / 5; margin-bottom: .7rem; }
+.person-h { font-size: 1.9rem; font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
+.person-cred { font-size: .8125rem; line-height: 1.35; color: var(--dim-text); }
+.person-bio { max-width: 34ch; margin-top: .5rem; }
+.person-link a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.person-link a:hover { text-decoration-color: currentColor; }
+
 /* ------------------------------------------------------- core elements */
 
 /* Core text, text & media, image, header: on upstream's practice grid. Rich text with h3s becomes
@@ -582,11 +604,12 @@ a.send:hover .arr { transform: translateX(.3em); }
 .essay-figs .ph { aspect-ratio: 3 / 2; }
 .essay-main { display: flex; flex-direction: column; gap: 6vh; }
 
-/* Image credits: every photo as a captioned thumbnail, five across; the shared credit line starts at
-   the grid's left edge, under the band. */
+/* Image credits: every photo as a captioned thumbnail, six across (four on tablets, three on
+   phones: the 72 photos fill every row); the shared credit line starts at the grid's left edge,
+   under the band. */
 .essay--textmedia:not(:has(> .essay-head)) > .essay-main { grid-column: 1 / -1; }
 .essay--textmedia:not(:has(> .essay-head)) .essay-body--plain { max-width: 60ch; }
-.thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.2rem var(--gap); }
+.thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.2rem var(--gap); }
 .thumbs .ph { aspect-ratio: 3 / 2; }
 .thumbs figcaption { margin-top: .5rem; font-size: .75rem; line-height: 1.35; }
 .pg + .essay--textmedia { padding-top: 4vh; }
@@ -651,6 +674,8 @@ a.send:hover .arr { transform: translateX(.3em); }
   .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 10px; }
   .thumbs figcaption { font-size: .6875rem; }
   .stages { grid-template-columns: 1fr; margin-top: 6vh; row-gap: 2rem; }
+  .persons, .people--n2 .persons, .people--n3 .persons { --cols: 1; margin-top: 4vh; row-gap: 3rem; }
+  .person-h { font-size: 1.5rem; }
   .stages h3 { font-size: 1.5rem; max-width: none; }
   .project .meta { position: static; grid-row: auto; margin-bottom: 1.4rem; }
   .project .p-h, .project .p-stand, .project figure, .project .p-body { grid-column: 1; }
@@ -660,7 +685,7 @@ a.send:hover .arr { transform: translateX(.3em); }
   .duo--pair > figure:last-of-type { grid-row: auto; }
   .gal-grid { grid-template-columns: 1fr; }
   .gal--three .gal-ph:first-child, .gal--three .gal-ph:not(:first-child), .gal--pairs .gal-ph, .gal--rows .gal-ph { grid-column: 1; grid-row: auto; aspect-ratio: 3 / 2; }
-  .pg-main > .gal, .pg-main > .posts, .pg-main > .index, .pg-main > .essay, .pg-main > .project { padding-top: 7vh; padding-bottom: 7vh; }
+  .pg-main > .gal, .pg-main > .posts, .pg-main > .index, .pg-main > .essay, .pg-main > .project, .pg-main > .people { padding-top: 7vh; padding-bottom: 7vh; }
   .ix, .gal-grid, .cards { margin-top: 4vh; }
   .cards { --cols: 1; row-gap: 2.6rem; }
   .posts--n2 .cards, .posts--n4 .cards { --cols: 1; }
@@ -674,12 +699,14 @@ a.send:hover .arr { transform: translateX(.3em); }
   .credits nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem var(--gap); }
 }
 @media (min-width: 861px) and (max-width: 1099px) {
-  .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .persons { --cols: 2; }
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
   .posts--n4 .cards { --cols: 2; }
 }
 @media (min-width: 561px) and (max-width: 860px) {
-  /* Tablets in portrait: the four stages and the cards two by two, not one long column. */
+  /* Tablets in portrait: the four stages, the people and the cards two by two, not one long column. */
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  .persons, .people--n3 .persons { --cols: 2; }
   .posts--n2 .cards, .posts--n4 .cards { --cols: 2; }
 }

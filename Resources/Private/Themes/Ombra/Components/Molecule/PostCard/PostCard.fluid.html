@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    A journal note as a card, in Ombra's parts: the cover (the page's media) in the dark image
+    frame, the mono meta line (author and date, else the page's subtitle), the title in Cormorant
+    as the card's one link (stretched over the card, so the whole card is one target with one
+    name) and the abstract in the muted body text. lead = the first note of the journal listing,
+    wide: the cover beside the text, with a "Read the note" cue. page is a pages record (Record API).
+</f:comment>
+<f:argument name="page" type="object" />
+<f:argument name="href" type="string" />
+<f:argument name="id" type="string" />
+<f:argument name="lead" type="bool" optional="{true}" default="{false}" />
+<f:argument name="level" type="int" optional="{true}" default="3" />
+<f:variable name="cover" value="" />
+<f:for each="{page.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<article class="post-card{f:if(condition: lead, then: ' post-card--lead')} reveal" data-tpl-reveal aria-labelledby="{id}">
+    <f:if condition="{cover}"><ombra:atom.frame image="{cover}" class="post-media" aspect="aspect-16-10" maxWidth="{f:if(condition: lead, then: 1600, else: 1200)}" sizes="{f:if(condition: lead, then: '(min-width: 900px) 56vw, 92vw', else: '(min-width: 900px) 42vw, 92vw')}" decorative="{true}" /></f:if>
+    <div class="post-body">
+        <p class="label-eyebrow post-meta"><f:if condition="{page.author}"><f:then>{f:translate(key: 'journal.by', domain: 'webcon_templates.themes.ombra', arguments: {author: page.author})}<f:if condition="{page.lastUpdated}"> · <f:format.date format="j F Y">{page.lastUpdated}</f:format.date></f:if></f:then><f:else>{page.subtitle}</f:else></f:if></p>
+        <ombra:atom.heading level="{level}" id="{id}" class="post-title display"><a href="{href}">{page.title}</a></ombra:atom.heading>
+        <f:if condition="{page.abstract}"><p class="post-abstract">{page.abstract}</p></f:if>
+        <f:if condition="{lead}"><p class="label-eyebrow post-read" aria-hidden="true">{f:translate(key: 'journal.read', domain: 'webcon_templates.themes.ombra')} <span>→</span></p></f:if>
+    </div>
+</article>
+</html>

@@ -57,4 +57,5 @@ TCEFORM.tt_content.pi_flexform.form_formframework.sDEF {
   settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/Parley/waitlist.form.yaml)
   settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/YogaFitness/contact.form.yaml)
   settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/YogaFitness/newsletter.form.yaml)
+  settings\.persistenceIdentifier.removeItems := addToList(EXT:webcon_templates/Resources/Private/Forms/YogaFitness/trial.form.yaml)
 }

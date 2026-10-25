@@ -17,8 +17,19 @@ lib.contentElement {
   layoutRootPaths.30 = EXT:webcon_templates/Resources/Private/Themes/Parley/CoreContent/Layouts/
 }
 
-# Footer "Company" column: the waitlist is hidden from the header menu, the footer lists it.
-page.10.dataProcessing.20.includeNotInMenu = 1
+# Footer "Company" column: every page below the root in page-tree order, including those hidden
+# from the header menu (Customers, Security, Changelog, About, Waitlist), instead of the base set's
+# fixed uid list (navigation.footerPages): the pages beyond the block's spare uids get ordinary
+# uids, which differ between installations. Workflows has its own column, Terms and Image credits
+# are the Legal column (7050 below); the 404 page and the data folder stay out.
+page.10.dataProcessing.20 {
+  if >
+  special = directory
+  special.value >
+  special.value.data = site:rootPageId
+  includeNotInMenu = 1
+  excludeUidList = 7051,7052,7053,7058,7059
+}
 
 page.10.dataProcessing {
   # Footer "Legal" column and the terms link of the footer and the sign-up pages: the site's

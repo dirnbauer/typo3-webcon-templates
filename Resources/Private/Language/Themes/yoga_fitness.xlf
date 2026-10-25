@@ -422,7 +422,7 @@
     </unit>
     <unit id="variant.cards.11">
       <segment>
-        <source>First visit: four steps beside the heading</source>
+        <source>Steps beside the heading (an item&apos;s Kicker replaces &quot;Step n&quot;: a time, a day, a year)</source>
       </segment>
     </unit>
     <unit id="variant.cards.17">
@@ -432,7 +432,7 @@
     </unit>
     <unit id="variant.tabs.11">
       <segment>
-        <source>Focus areas: tabs beside a photo with hotspots (Kicker = short name, Group = hotspot position &quot;58% 37%&quot;)</source>
+        <source>Focus areas on the ink band: tabs beside a photo with hotspots (Kicker = short name, Group = hotspot position &quot;58% 37%&quot;)</source>
       </segment>
     </unit>
     <unit id="variant.tabs.12">
@@ -482,7 +482,7 @@
     </unit>
     <unit id="variant.cta.11">
       <segment>
-        <source>Closing photo band with scrolling words (a Note shows the studio&apos;s contact details)</source>
+        <source>Closing photo band with scrolling words (a Note shows the studio&apos;s contact details; the photo band has no tone)</source>
       </segment>
     </unit>
     <unit id="variant.cta.12">
@@ -543,6 +543,29 @@
     <unit id="backendLayout.below">
       <segment>
         <source>Below the article</source>
+      </segment>
+    </unit>
+    <unit id="marquee.pause">
+      <notes>
+        <note>Accessible name of the switch that stops the closing band&apos;s scrolling words (WCAG 2.2.2).</note>
+      </notes>
+      <segment>
+        <source>Pause the moving words</source>
+      </segment>
+    </unit>
+    <unit id="ctype.split">
+      <segment>
+        <source>Photo beside text</source>
+      </segment>
+    </unit>
+    <unit id="variant.split.14">
+      <segment>
+        <source>Photo beside text: heading, text, an optional quote, facts as rows and a quiet link (Media position: beside left or right; a portrait photo keeps the 3:4 coach format)</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.11">
+      <segment>
+        <source>Free class booking: what happens next (facts), opening hours and the booking form (#book; links with #class= preselect a class)</source>
       </segment>
     </unit>
   </file>

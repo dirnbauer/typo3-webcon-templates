@@ -1,5 +1,5 @@
 {
-  "$comment": "Fernlow: images generated for the inner pages, so no inner page repeats a photo home already shows (fix round 3). The twelve upstream WebP stay as they are (contract §2: keep the MIT images). One art-direction preamble so the five read as one shoot with upstream's photos: low golden-hour sun, apricot plaster, old brick, ferns in terracotta pots, marigolds, teal velvet, berry pink and mustard. Still lifes and rooms only: no people (the therapists' faces are the upstream portraits). Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/fernlow/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none; credited as \"converted from PNG to WebP\") into Build/Templates/fernlow/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true, listed on the credits page).",
+  "$comment": "Fernlow: images generated for the inner pages, so no inner page repeats a photo home already shows (fix round 3), and nineteen more for the pages added in the finishing round (the six areas of work, the team band and the four therapists' rooms, FAQ, resources and its three articles, accessibility). The twelve upstream WebP stay as they are (contract §2: keep the MIT images). One art-direction preamble so all of them read as one shoot with upstream's photos: low golden-hour sun, apricot plaster, old brick, ferns in terracotta pots, marigolds, teal velvet, berry pink and mustard. Still lifes and rooms only: no people (the therapists' faces are the upstream portraits). Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/fernlow/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none; credited as \"converted from PNG to WebP\") into Build/Templates/fernlow/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true, listed on the credits page).",
   "generator": "GPT Image 2.5 (OpenAI) via nr-llm, configuration image-generation",
   "size": "1536x1024",
   "preamble": "Photorealistic editorial interior photograph for Fernlow, a small and warm counselling practice in a converted brick print shop with a walled garden. Low golden-hour sunlight streams in at a steep angle with long soft shadows and dappled leaf shadows; warm apricot and peach plaster walls, pale oak, old red brick, lush Boston ferns in terracotta pots and marigold flowers; accent colours deep teal velvet, berry pink and mustard yellow. Saturated warm palette, cosy and calm, shallow depth of field. The main subject sits in the centre third of the frame so the picture also crops to a tall arch. Nobody in the picture: no people, no hands, no faces. No text, no lettering, no numbers, no logos, no screens.",
@@ -28,6 +28,101 @@
       "name": "desk",
       "use": "Fees: page band (arched photo, tape caption)",
       "prompt": "A small oak writing desk under a sunny window: a plain kraft paper envelope, a fountain pen, a berry pink ceramic cup holding pencils, a teal mug of tea and a fern in a terracotta pot; the paper is blank. Still life, no people."
+    },
+    {
+      "name": "anxiety",
+      "use": "Anxiety and stress: page band (arched photo, tape caption)",
+      "prompt": "A quiet corner of a therapy room at first light: a mustard velvet armchair with a folded teal blanket, a cup of tea on a small oak stool, a fern in a terracotta pot, sheer linen curtains lifting in a breeze from an open window. Calm and unhurried. Still life, no people."
+    },
+    {
+      "name": "low-mood",
+      "use": "Low mood: page band (arched photo, tape caption)",
+      "prompt": "A small sunny kitchen table by an open window in the morning: a ceramic bowl of clementines, a teal mug, a jar of fresh marigolds, a folded linen napkin and a slice of toast on a plate, ferns on the windowsill and the walled garden outside. Gentle, ordinary comfort. Still life, no people."
+    },
+    {
+      "name": "couples",
+      "use": "Couples therapy: page band (arched photo, tape caption)",
+      "prompt": "A practice room arranged for couples: a deep berry pink velvet two-seat sofa with two mustard cushions and two folded blankets, a low round oak table in front with two cups of tea, a big Boston fern beside it and apricot plaster walls. Still life, no people."
+    },
+    {
+      "name": "grief",
+      "use": "Grief and loss: page band (arched photo, tape caption)",
+      "prompt": "An old wooden windowsill in the evening: a glass jar of freshly cut marigolds, a small lit candle inside a glass lantern, a smooth grey pebble and a trailing fern in a terracotta pot; the window looks onto the walled garden in soft late sun. Quiet and tender. Still life, no people."
+    },
+    {
+      "name": "burnout",
+      "use": "Burnout and work stress: page band (arched photo, tape caption)",
+      "prompt": "A striped mustard and cream canvas deckchair in the walled garden behind the practice, a folded teal blanket on its seat and a glass of water on the brick path beside it, ferns and marigolds in terracotta pots, ivy on the old brick wall, warm afternoon sun. Rest. Empty garden, no people."
+    },
+    {
+      "name": "online",
+      "use": "Online sessions: page band (arched photo, tape caption)",
+      "prompt": "A cosy attic room at home under a sloping ceiling with a skylight: a laptop on a small oak desk seen from behind with its lid half open and the screen facing away from the camera, wired earphones, a teal mug of tea, a notebook, a mustard cushion on the chair and a fern on the floor. Still life, no people."
+    },
+    {
+      "name": "room-nadia",
+      "use": "Nadia Brennan: her room (textmedia arch)",
+      "prompt": "A calm consulting room in the converted print shop: a glazed deep teal garden door standing open onto the walled garden, an oak armchair with a sheepskin and a mustard armchair angled towards each other, an old cast iron column, a bookcase of plain cloth-bound books and ferns. Still life, no people."
+    },
+    {
+      "name": "room-tomas",
+      "use": "Tomás Ferreira: his room (textmedia arch)",
+      "prompt": "A larger therapy room with a tall factory window: two matching teal velvet armchairs side by side facing a single oak armchair, a round marigold rug between them, a big fiddle-leaf fig and ferns in terracotta pots, old iron beams under a white ceiling. Still life, no people."
+    },
+    {
+      "name": "room-ruth",
+      "use": "Ruth Adeyemi: her room (textmedia arch)",
+      "prompt": "A small bright therapy room in the early evening: a warm table lamp glowing beside a mustard armchair, a woven basket of folded blankets, a berry pink cushion, a fern on the windowsill and the last golden light on apricot walls. Still life, no people."
+    },
+    {
+      "name": "room-ivo",
+      "use": "Ivo Lindqvist: his study (textmedia arch)",
+      "prompt": "A small study lined with shelves of plain cloth-bound books in early morning light: a wooden desk with a brass desk lamp, a closed notebook, a pair of round glasses folded on top and a cup of coffee, a trailing fern on the top shelf. Still life, no people."
+    },
+    {
+      "name": "kitchen",
+      "use": "FAQ: page band (arched photo, tape caption)",
+      "prompt": "The little kitchen of the practice: a copper kettle on the counter, mismatched ceramic mugs in teal, berry pink and mustard on an oak shelf, a plain tin of tea, a jar of marigolds, a fern on the windowsill and morning sun across the tiles. Still life, no people."
+    },
+    {
+      "name": "cabinet",
+      "use": "Resources: page band (arched photo, tape caption)",
+      "prompt": "An old wooden letterpress type cabinet kept from the print shop, its many shallow drawers closed, ferns and a trailing pothos on top, a small stack of plain cream booklets tied with string and a teal mug beside it, golden afternoon light on apricot plaster. Still life, no people."
+    },
+    {
+      "name": "bedside",
+      "use": "Resources article 'When your mind won't switch off at night': band and card",
+      "prompt": "A bedside table at dawn: a glass of water, a closed paperback with a plain cover, a small ceramic lamp switched off, a sprig of lavender in a little jar, crumpled white linen sheets and a teal blanket, first golden light through the curtains. Still life, no people."
+    },
+    {
+      "name": "garden-table",
+      "use": "Resources article 'Being there for someone': band and card",
+      "prompt": "A small round table in the walled garden at dusk with two cups of tea and a plate of biscuits, two empty wooden chairs side by side with a shared teal blanket over one of them, ferns and marigolds in terracotta pots, a string of warm lights on the brick wall. Still life, no people."
+    },
+    {
+      "name": "notebook",
+      "use": "Resources article 'Writing it down': band and card",
+      "prompt": "An open notebook with blank cream pages and a pencil on a pale oak table, a cup of tea, a small jar of marigolds and a fern, the low sun casting long leaf shadows across the paper. The pages are empty. Still life, no people."
+    },
+    {
+      "name": "entrance",
+      "use": "Accessibility and safeguarding: page band (arched photo, tape caption)",
+      "prompt": "The step-free garden entrance of the practice: a wide deep teal door standing open, level with a smooth brick path, a simple oak handrail along the wall, a bench with a mustard cushion beside the door, ferns and marigolds in terracotta pots, warm low sun. Empty, no people."
+    },
+    {
+      "name": "team-table",
+      "use": "Team: page band (arched photo, tape caption)",
+      "prompt": "A long weathered oak table in the sunny brick courtyard of the practice before the day begins: four mismatched ceramic mugs in teal, berry pink, mustard and cream, a teapot, a jar of marigolds, four different wooden chairs pushed in, ferns in terracotta pots along the wall. Still life, no people."
+    },
+    {
+      "name": "phone",
+      "use": "Online sessions: 'What you need' (textmedia arch)",
+      "prompt": "A small round oak table on a sunny balcony crowded with ferns and marigolds in terracotta pots: a smartphone lying face down, a pair of wired earphones coiled beside it, a cup of tea, a closed notebook with a pencil and a teal cushion on a wooden folding chair. Still life, no people."
+    },
+    {
+      "name": "quiet-room",
+      "use": "Accessibility and safeguarding: 'Getting here and the rooms' (textmedia arch)",
+      "prompt": "A calm, uncluttered room on the ground floor of the practice for anyone who would rather not wait in the garden: one wide armchair with armrests in teal velvet, a dimmable floor lamp, a jug of water and a glass on a low oak table, wide floorboards, a fern, soft indirect daylight through a linen blind. Still life, no people."
     }
   ]
 }

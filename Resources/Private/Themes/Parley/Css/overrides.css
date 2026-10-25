@@ -23,12 +23,17 @@ section[id], header[id], article[id] { scroll-margin-top: 96px; }
     .nav-bar .nav__dropitem { white-space: normal; }
 }
 
-/* Footer links on phones: two columns for the site's pages, the legal links on their own row. */
+/* The Company column lists every page below the root (eight today): it runs in two columns under
+   one title, balanced by the browser, so it is as tall as the Legal column. */
+.footer .footer__col--wide { display: block; columns: 2; column-gap: 40px; width: calc(2 * 133px + 40px); }
+.footer__col--wide .footer__col-title { column-span: all; margin-bottom: 13px; }
+.footer__col--wide a { display: block; break-inside: avoid; margin-bottom: 9px; }
+/* Footer links on phones: Workflows and Legal side by side, Company below them across the width (its
+   two columns line up with the two above). */
 @media (width <= 810px) {
     .footer .footer__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; width: 100%; }
     .footer .footer__col { width: auto; }
-    .footer .footer__col:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
-    .footer .footer__col:nth-child(3) .footer__col-title { grid-column: 1 / -1; }
+    .footer .footer__col--wide { grid-column: 1 / -1; order: 1; width: auto; column-gap: 20px; }
     /* The copyright carries the demo note (two lines): the mark grows so the mosaic stays above it. */
     .footer .footer__mark { height: 248px; }
     .footer .footer__bottom { bottom: 24px; }
@@ -72,6 +77,14 @@ main.container { flex: 1 0 auto; }
 .skip-link:focus-visible, .tcard__source:focus-visible { outline-color: var(--x-brand-ink); }
 .wcard:focus-visible { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--x-brand-ink); }
 .cform__input:focus-visible { border-color: var(--x-brand-ink); box-shadow: 0 0 0 1px var(--x-brand-ink); }
+/* Links and controls without a ring of their own take the burnt orange instead of the browser's blue.
+   Buttons sit on paper, white cards and the painted panels alike: a dark ring with a white gap reads
+   on all of them (15:1 on paper, the white against the dark button and the paintings), and keyboard
+   focus plays the hover motion (arrow slides in, label rolls). */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--x-brand-ink); outline-offset: 2px; }
+.fbtn:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 2px; box-shadow: 0 0 0 4px var(--white); }
+.fbtn:focus-visible .fbtn__arrows svg { transform: translate(0); }
+.fbtn:focus-visible .fbtn__label span { transform: translateY(-18px); }
 .badge, .ts-badge, .wl__launch, .ctable__group, .ctable__grouprow th, .fcol--parley .fcol__title,
 .bfeat__title a:hover, .bside__title a:hover, a.bcard__link:hover .bcard__title { color: var(--x-brand-ink); }
 .delegation .feature:not(:has(.feature__radio:checked)) .feature__label { color: var(--x-grey-500); }
@@ -258,6 +271,13 @@ body { overflow-x: clip; }
     .marquee__track .tcard[aria-hidden="true"] { display: none; }
 }
 
+/* Phones load 1024 / 480 px copies of the two painted CSS backgrounds instead of the 2048 / 746 px
+   originals (assets.yaml derived/*-phone.webp). */
+@media (width <= 810px) {
+    .hiw__panel { background-image: url("../Images/canyon-phone.webp"); }
+    .plan::before { background-image: url("../Images/pro-cloud-phone.webp"); }
+}
+
 /* ------------------------------------------------------------------ pricing */
 
 .toggle { border: 0; margin: 0; min-inline-size: 0; }
@@ -312,7 +332,29 @@ svg.nf__mosaic rect { fill: #251f19; fill-opacity: .018; }
 
 .byo__lede p { margin: 0; }
 .byo__lede p + p { margin-top: 12px; }
+/* A story's results (Customers): the plan list's orange squares, the figure in ink. */
+.byo__lede ul { display: flex; flex-direction: column; gap: 8px; margin: 20px 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid var(--x-card-line); }
+.byo__lede li { position: relative; padding-left: 20px; }
+.byo__lede li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 1px; background: var(--brand-500); }
+.byo__lede strong { color: var(--grey-900); font-weight: 500; }
+/* A page title's painting (Security, Changelog, About): a wide strip, the way upstream crops its
+   screens under a page title on tablets (.page .wfhero img), at every width. */
+.page .phero + .wfhero img { height: auto; aspect-ratio: 1240 / 440; object-fit: cover; }
+@media (width <= 810px) { .page .phero + .wfhero img { aspect-ratio: 16 / 10; } }
+/* A numbered list that is not the page's title (Security's data handling, the release notes): the
+   section heading size instead of the page title's, links in ink. */
+h2.legal__title { font-weight: var(--h2-weight); font-size: var(--h2-size); line-height: var(--h2-line); letter-spacing: -.01em; text-wrap: balance; }
+.legal__body a, .faq__answer a, .byo__lede a { color: var(--grey-900); text-underline-offset: 2px; }
+/* The section numbers (01 …, release versions) in the AA grey: upstream's grey-600 is 3.1:1. */
+.legal__num { color: var(--x-grey-500); }
+.phero__lede { text-wrap: pretty; }
+/* Tiles with a visible title (Security, About): the product-section head above them. */
+.page .wfgrid--titled { padding-top: 40px; }
+.wfgrid--titled .wfgrid__header { margin-bottom: 32px; }
 .byo--left .byo__media { order: -1; }
+/* Phones stack every split the same way, text first (upstream's single "build your own" does), so
+   alternating stories (Customers) do not put two pictures next to each other. */
+@media (width <= 810px) { .byo--left .byo__media { order: 0; } }
 .fcomp:not(:has(.fcomp__mosaic)) { padding-bottom: 80px; }
 /* The cover keeps upstream's 16:10 crop: the img's height attribute would win over aspect-ratio. */
 .article__cover { height: auto; }
@@ -435,11 +477,16 @@ a.bcard__link:hover .bcard__media img { transform: scale(1.03); }
 /* Wordmarks and glyphs sit whole on the sand tile instead of being cropped. */
 .pthumbs__media img[src$=".svg"] { object-fit: contain; padding: 14% 16%; }
 .pthumbs__caption { margin-top: 10px; font-size: var(--s-size); line-height: var(--body-line); color: var(--x-grey-500); }
-@media (width <= 1200px) { .pthumbs { --cols: 3; } }
+.pthumbs--cols-3 { --cols: 3; }
+.pthumbs--cols-5 { --cols: 5; gap: 28px 16px; }
+.pthumbs--cols-5 > li { flex-basis: calc((100% - 4 * 16px) / 5); }
+.pthumbs--cols-6 { --cols: 6; gap: 28px 16px; }
+.pthumbs--cols-6 > li { flex-basis: calc((100% - 5 * 16px) / 6); }
+@media (width <= 1200px) { .pthumbs, .pthumbs[class*="--cols-"] { --cols: 3; gap: 32px 20px; } .pthumbs[class*="--cols-"] > li { flex-basis: calc((100% - (var(--cols) - 1) * 20px) / var(--cols)); } }
 @media (width <= 810px) {
     .pcore__head { flex-direction: column; align-items: flex-start; gap: 16px; }
     .psplit { grid-template-columns: 1fr; }
-    .pthumbs { --cols: 2; }
+    .pthumbs, .pthumbs[class*="--cols-"] { --cols: 2; }
     .pcore--image { padding-bottom: 40px; }
     .tpl-tone-muted { padding-inline: 20px; }
 }

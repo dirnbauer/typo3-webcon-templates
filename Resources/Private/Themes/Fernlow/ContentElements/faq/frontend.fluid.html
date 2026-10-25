@@ -3,11 +3,34 @@
     Fernlow skin of the "faq" archetype, variant 10 list (upstream section.faq#faq, "Questions"):
     label and statement, then native details elements under them with the round blush plus that
     turns into a butter cross when open. Answers read without JS.
+    Questions with a group (item "category", in order) get a topic heading (h3) wherever the group
+    changes, and under the label a list of the topics as in-page links stays in view while the
+    list scrolls (the full FAQ page). Without groups it is upstream's plain list.
 </f:comment>
-<fernlow:layout.sheet class="faq sheet" tone="{data.frame_class}" id="c{data.uid}" anchor="faq" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+<f:variable name="grouped" value="0" />
+<f:for each="{data.webcon_items}" as="question"><f:if condition="{question.category}"><f:variable name="grouped" value="1" /></f:if></f:for>
+<fernlow:layout.sheet class="faq sheet{f:if(condition: '{grouped} == 1', then: ' faq--groups')}" tone="{data.frame_class}" id="c{data.uid}" anchor="faq" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
     <fernlow:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}">
+        <f:if condition="{grouped} == 1">
+            <nav class="faq-idx" aria-labelledby="c{data.uid}-idx">
+                <p class="faq-idx-h" id="c{data.uid}-idx">{f:translate(key: 'faq.topics', domain: 'webcon_templates.themes.fernlow')}</p>
+                <ul>
+                    <f:variable name="previous" value="" />
+                    <f:variable name="group" value="0" />
+                    <f:for each="{data.webcon_items}" as="question"><f:if condition="{question.category} && {question.category} != {previous}"><f:variable name="group" value="{group + 1}" /><li><a href="#c{data.uid}-g{group}">{question.category}</a></li></f:if><f:variable name="previous" value="{question.category}" /></f:for>
+                </ul>
+            </nav>
+        </f:if>
         <f:if condition="{data.webcon_items}">
-            <div class="faq-list rv" data-tpl-reveal><f:for each="{data.webcon_items}" as="question"><details><summary>{question -> f:render.text(field: 'title')} <span class="pm" aria-hidden="true"></span></summary>{question -> f:render.text(field: 'content')}</details></f:for></div>
+            <div class="faq-list rv" data-tpl-reveal>
+                <f:variable name="previous" value="" />
+                <f:variable name="group" value="0" />
+                <f:for each="{data.webcon_items}" as="question">
+                    <f:if condition="{question.category} && {question.category} != {previous}"><f:variable name="group" value="{group + 1}" /><h3 class="faq-grp" id="c{data.uid}-g{group}">{question -> f:render.text(field: 'category')}</h3></f:if>
+                    <f:variable name="previous" value="{question.category}" />
+                    <details><summary>{question -> f:render.text(field: 'title')} <span class="pm" aria-hidden="true"></span></summary>{question -> f:render.text(field: 'content')}</details>
+                </f:for>
+            </div>
         </f:if>
         <f:if condition="{data.cta_link.url} && {data.cta_label}"><p class="faq-act"><fernlow:atom.button href="{f:uri.typolink(parameter: data.cta_link)}" arrow="{true}">{data -> f:render.text(field: 'cta_label')}</fernlow:atom.button></p></f:if>
     </fernlow:molecule.sectionHead>

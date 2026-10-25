@@ -2,10 +2,12 @@
 <f:comment>
     Ombra skin of the "split" archetype. Variants (layout):
       10 editorial (upstream section#concept): numbered eyebrow and headline, the text in the
-         offset column (facts below it), the framed photo (image) with its "Fig." caption on the
-         right, then the wide fire photo (images) beside the italic quote with its author and role.
+         offset column (subheader as its lead, facts below it), the framed photo (image) with its
+         "Fig." caption on the right, then the wide fire photo (images) beside the italic quote with
+         its author and role. Media side (imageorient) 26 = "beside, left" mirrors the row: the
+         photo on the left, the text on the right (the menu page alternates its courses this way).
          The element takes upstream's anchor #concept only when it carries the quote (its upstream
-         role); a pairing note without one stays anchorless.
+         role); a course or a cellar note without one stays anchorless.
       11 chef (upstream section#chef): the black-and-white portrait (image) beside the quote, a
          hairline and the year timeline (items: title = year, text). A longer story (bodytext, the
          chef's page) follows the quote after its own hairline.
@@ -16,7 +18,7 @@
 </f:switch>
 
 <f:section name="Editorial">
-<ombra:layout.section class="section concept-section" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: data.quote_text, then: 'concept')}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
+<ombra:layout.section class="section concept-section{f:if(condition: '{data.imageorient} == 26', then: ' concept-section--flip')}" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: data.quote_text, then: 'concept')}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
     <div class="container section-grid">
         <ombra:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
         <f:if condition="{data.bodytext} || {data.webcon_facts} || {data.cta_link.url}">

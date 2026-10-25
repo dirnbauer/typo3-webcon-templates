@@ -4,19 +4,31 @@
     you'll talk to"): label and statement, then the therapists in arched frames on blush, butter,
     mint and peach, every second one set lower; name, role (accent) in berry, bio (text) and, on
     the team page, the credentials (kicker) behind a hairline. A berry leaf floats in the corner.
+    A therapist with a link (their own page) gets the name as the card's one link, stretched over
+    the card, and a quiet cue (link_label, aria-hidden). One or two therapists (an area page's "Who
+    you might see") sit side by side as wide cards, the arch beside the text, so no row is half
+    empty.
 </f:comment>
+<f:variable name="count" value="{data.webcon_items -> f:count()}" />
+<f:variable name="few" value="{f:if(condition: '{count} < 3', then: ' people--few people--n{count}', else: '')}" />
 <fernlow:layout.sheet class="team sheet" tone="{data.frame_class}" id="c{data.uid}" anchor="team" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
     <fernlow:atom.shape name="s-leaf" symbol="leaf" />
     <fernlow:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
     <f:if condition="{data.webcon_items}">
-        <ul class="people">
-            <f:for each="{data.webcon_items}" as="person">
-                <li class="person rv" data-tpl-reveal>
+        <ul class="people{few}">
+            <f:for each="{data.webcon_items}" as="person" iteration="i">
+                <li class="person rv{f:if(condition: person.link.url, then: ' person--link')}" data-tpl-reveal>
                     <f:for each="{person.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.photo image="{file}" maxWidth="800" sizes="(min-width: 961px) 23vw, 46vw" /></f:if></f:for>
-                    <h3>{person -> f:render.text(field: 'title')}</h3>
-                    <f:if condition="{person.accent}"><p class="role">{person -> f:render.text(field: 'accent')}</p></f:if>
-                    <f:if condition="{person.text}"><p>{person -> f:render.text(field: 'text')}</p></f:if>
-                    <f:if condition="{person.kicker}"><p class="cred">{person -> f:render.text(field: 'kicker')}</p></f:if>
+                    <div class="person-text">
+                        <f:if condition="{person.link.url}">
+                            <f:then><h3><a href="{f:uri.typolink(parameter: person.link)}">{person -> f:render.text(field: 'title')}</a></h3></f:then>
+                            <f:else><h3>{person -> f:render.text(field: 'title')}</h3></f:else>
+                        </f:if>
+                        <f:if condition="{person.accent}"><p class="role">{person -> f:render.text(field: 'accent')}</p></f:if>
+                        <f:if condition="{person.text}"><p>{person -> f:render.text(field: 'text')}</p></f:if>
+                        <f:if condition="{person.kicker}"><p class="cred">{person -> f:render.text(field: 'kicker')}</p></f:if>
+                        <f:if condition="{person.link.url} && {person.link_label}"><span class="person-cue" aria-hidden="true">{person -> f:render.text(field: 'link_label')} <fernlow:atom.icon name="arrow" size="18" /></span></f:if>
+                    </div>
                 </li>
             </f:for>
         </ul>

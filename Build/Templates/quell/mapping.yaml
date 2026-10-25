@@ -88,6 +88,7 @@ labels:
   ctype.contact: {source: 'Start a project'}
   ctype.gallery: {source: 'Photos'}
   ctype.posts: {source: 'Pages as cards (notes, projects)'}
+  ctype.team: {source: 'People (portrait, name, role and bio)'}
   variant.hero.12: {source: 'The name split over a full-bleed photo, with the intro and three photos'}
   variant.hero.14: {source: 'Page title band with facts'}
   variant.statement.13: {source: 'One large heading'}
@@ -103,6 +104,7 @@ labels:
   variant.gallery.10: {source: 'Photos: three as a collage, more in rows'}
   variant.posts.12: {source: 'Cards: the subpages of a page (the notes)'}
   variant.posts.16: {source: 'Cards: more work or read next'}
+  variant.team.14: {source: 'People: one ruled column each, portrait, name, role, training and bio'}
   tone.default: {source: 'Night'}
   tone.tone-muted: {source: 'Slate'}
   tone.tone-inverse: {source: 'Paper'}
@@ -263,8 +265,9 @@ sections:
 # with a title band (hero "page", the page's h1) whose facts and photo are new, keeps at most one
 # home section, adds what home does not have and ends with a next step (the project form or a closing
 # band with one large link). Work has the eight project pages (story, photos, specification, the
-# neighbours on the timeline); Notes has the four notes of the essay. Work, Practice, Notes, Contact
-# and Image credits keep the block's spare uids (root+3 … root+7) for the footer list
+# neighbours on the timeline); Notes has the four notes of the essay; Practice has Services, People
+# and Awards and publications. Work, Practice, Notes, Contact, Image credits, Services and People keep
+# the block's spare uids (root+3 … root+9) for the footer list
 # (navigation.footerPages). One label per intent: "Start a project" opens the form; "Ask about a
 # lecture" opens it with the lecture chosen (#project=…); the closing bands' labels name the step
 # ("[Next step]", "[Bring a site]"), never the link text below them. Every photo beyond upstream's
@@ -1199,6 +1202,16 @@ pages:
                   files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-drawing-963c1a6e.webp', alt: 'A pencil drawing of a shell section on a drawing table by the window, in black and white', description: 'A shell section, by hand first.'}]}
                 - fields: {kicker: '04', title: On site, text: 'We visit every week while the structure goes up, check the formwork before each pour and stay until the last bolt is tightened.'}
                   files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-stage-pour-a1ca97a5.webp', alt: 'Builders pouring concrete onto curved shell formwork', description: 'A pour, with the formwork checked the day before.'}]}
+          # The three pages below Practice as cards (their subpages, in page order).
+          - key: more
+            ctype: webcon_templates_posts
+            layout: 12
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: '[The studio in detail]'
+              lead: 'What we do and how the fees work, the four people at the table, and what others have made of the work.'
+              pages: '{{pageuid:practice}}'
           - key: teaching
             ctype: webcon_templates_testimonials
             layout: 13
@@ -1222,6 +1235,269 @@ pages:
             collections:
               webcon_facts:
                 - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+        # Practice in more depth (round two of the review): what the studio does and what it costs,
+        # the four people and the builders they bring in, and the prizes and writing. Services and
+        # People keep the block's last spare uids (root+8, root+9) for the footer list.
+        children:
+          - key: services
+            uid: 7028
+            title: Services
+            slug: /practice/services
+            description: 'What the Quell studio does: architecture with its structure, structure for other architects, form-finding models, material tests and second opinions, and how each fee is set.'
+            subtitle: 'Four kinds of work'
+            abstract: 'From a whole building to a single test cube: what the studio does, how long each takes and how the fee is set.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-services-band-6cc3b8e6.webp', alt: 'A plaster shell model under a load test, sandbags hanging beneath it and dial gauges at its edge, in black and white'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[What we do]'
+                  header: Services
+                  lead: 'Four kinds of work, from a whole building to a single test cube. Each one starts with the structure, and each is done by the people who would also see it built.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-services-band-6cc3b8e6.webp', alt: 'A plaster shell model under a load test, sandbags hanging beneath it and dial gauges at its edge, in black and white', description: 'A shell model under load: sandbags below, gauges at the edge.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Commissions, value: 'Six to eight a year'}}
+                    - {fields: {label: Fees, value: 'Fixed, per stage'}}
+                    - {fields: {label: Working in, value: 'Portugal, Spain, Morocco'}}
+                    - {fields: {label: Smallest job, value: 'One test cube'}}
+              - key: kinds
+                ctype: webcon_templates_statement
+                layout: 14
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Four services]'
+                  lead: 'Architecture with its structure, structure for other architects, the models that find a shape, and the tests that tell you whether a material will hold.'
+                  bodytext: '<p>Most commissions combine two of them. A house usually needs the first and the last; a roof for another practice the second and the third.</p>'
+                collections:
+                  webcon_items:
+                    - fields: {kicker: '01', title: Architecture and structure, text: 'Whole buildings, drawn and calculated at one table: houses, chapels, markets, schools, from the first walk across the site to the last bolt.'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-service-architecture-b78fcca9.webp', alt: 'A plaster model of a small vaulted house set into a card site model by the studio window, in black and white', description: 'A house and its hill, in card and plaster.'}]}
+                    - fields: {kicker: '02', title: Structure for architects, text: 'When another practice has a roof or a span it cannot make work, we join at the second stage, calculate it, draw it into their set and visit the site while it goes up.'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-service-structure-ada62b58.webp', alt: 'A shell sketched in pencil over a roof plan on tracing paper, a card model beside it, in black and white', description: 'Another practice’s plan, our shell over it.'}]}
+                    - fields: {kicker: '03', title: Form-finding and models, text: 'Hanging chains, plaster on cloth and card until a shape carries its load with the least material: two to six weeks that end with a model and a structural idea.'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-service-form-33dbd57f.webp', alt: 'A cloth hanging in a timber frame, filled with wet plaster to find the shape of a vault, in black and white', description: 'Plaster on cloth, hardening into a vault.'}]}
+                    - fields: {kicker: '04', title: Tests and second opinions, text: 'Soil for earth walls, timber for laths, concrete for thin shells, tested in our workshop with a short written report. We also check other engineers’ shells.'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-service-tests-92dde4e6.webp', alt: 'Concrete test cylinders and rammed-earth cubes on a shelf beside a test press, in black and white', description: 'Test cylinders and earth cubes, one split open.'}]}
+              - key: scope
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Scope and fees]'
+                  header: 'What each one includes'
+                  lead: 'What you receive from each service, how long it usually takes, and how its fee is set before it starts.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Architecture and structure', detail: 'All four stages, from the site to the last bolt|One to three years; a fixed fee per stage'}}
+                    - {fields: {label: 'Structure for architects', detail: 'Calculation, drawings, a site visit every week|From the second stage; a fixed fee per stage'}}
+                    - {fields: {label: 'Form-finding and models', detail: 'Models, a structural idea and a short report|Two to six weeks; one fixed fee'}}
+                    - {fields: {label: 'Material tests', detail: 'Soil, timber or concrete samples and a written report|One to three weeks; a fee per test'}}
+                    - {fields: {label: 'Second opinions', detail: 'A review of another engineer’s shell or lattice|About two weeks; one fixed fee'}}
+                    - {fields: {label: 'Lectures and visits', detail: 'A lecture, or the model shelf for a group|By arrangement; see the notes', link: '{{page:notes}}'}}
+              - key: client
+                ctype: webcon_templates_testimonials
+                layout: 13
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: From an architect we worked for
+                collections:
+                  webcon_items:
+                    - {fields: {text: '“We brought them a library roof that our own engineer had called impossible. A week later a plaster model of it was standing on their table on four points, and it cost less than the flat roof we had priced.”', title: Rui Campos, accent: 'Architect, for a library roof in Braga, 2018'}}
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Next step]'
+                  lead: 'Tell us which of the four you need, or describe the problem and we will tell you. The first conversation costs nothing.'
+                  cta_label: Start a project
+                  cta_link: '{{page:contact}}'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
+          - key: people
+            uid: 7029
+            title: People
+            slug: /practice/people
+            description: 'The four people of the Quell studio in Porto, two architects and two engineers: their training, what each does at the table, and the builders they work with.'
+            subtitle: 'Four at one table'
+            abstract: 'Two architects and two engineers, what each trained in and does, and the builders they bring in.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-people-band-5bc863c0.webp', alt: 'Four coats and four site helmets on pegs by the studio door, muddy boots below, in black and white'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[Four at one table]'
+                  header: People
+                  lead: 'Whoever starts a project with you stays with it to the last bolt. These are the four who will: what they trained in, what each does at the table, and the builders they bring in.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-people-band-5bc863c0.webp', alt: 'Four coats and four site helmets on pegs by the studio door, muddy boots below, in black and white', description: 'Four coats, four helmets, four pairs of site boots.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Architects, value: Two}}
+                    - {fields: {label: Engineers, value: Two}}
+                    - {fields: {label: On site, value: Every week}}
+                    - {fields: {label: Students, value: One a year}}
+              - key: team
+                ctype: webcon_templates_team
+                layout: 14
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Who you will meet]'
+                  header: The four
+                  lead: 'All four come to the first visit. Nobody here only draws, and nobody only calculates.'
+                collections:
+                  webcon_items:
+                    - fields: {title: Mara Quell, accent: 'Architect and engineer, founder', kicker: 'Civil engineering, Porto · Architecture, Lisbon', text: 'Trained as a civil engineer before she studied architecture, and has built shells, earth walls and timber lattices since 2009. She teaches structures two days a week and wrote Notes on Thin Shells.'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-portrait-mara-075abfa7.webp', alt: 'Mara Quell by the studio window, looking at a small plaster vault in her hands, in black and white'}]}
+                    - fields: {title: Inês Morgado, accent: Architect, kicker: 'Architecture, Porto', text: 'Joined in 2014 after six years of designing schools. She leads the drawings of every building and the talks with planners and clients, draws each plan by hand first and checks every span she draws.'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-portrait-ines-84cbe82d.webp', alt: 'Inês Morgado leaning on a drawing table with a pencil, in black and white'}]}
+                    - fields: {title: Tomás Ferraz, accent: Structural engineer, kicker: 'Civil engineering, Coimbra', text: 'Came from a bridge office in 2016. He calculates the shells and the walls, checks the formwork before every pour and is on site more than anyone, usually with a level and a camera.'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-portrait-tomas-69f48551.webp', alt: 'Tomás Ferraz at a table of hand calculations, in black and white'}]}
+                    - fields: {title: Yasmin Alaoui, accent: Structural engineer, kicker: 'Civil engineering, Rabat · Timber structures, Lisbon', text: 'Joined in 2018 for the Water Tower and stayed. She runs the material tests in the workshop and the gridshell and lattice work, from the first sample of a lath to the last bolt.'}
+                      files: {image: [{src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-portrait-yasmin-96a3cbee.webp', alt: 'Yasmin Alaoui turning a bolted joint of pine laths in the light, in black and white'}]}
+              - key: builders
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Who we build with]'
+                  header: 'The builders'
+                  lead: 'The same small firms have built most of the work. We bring them in at the second stage, while a shape can still change.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Formwork carpenters', detail: 'A family workshop near Aveiro|Salt Store, Covered Market'}}
+                    - {fields: {label: 'Earth builders', detail: 'A cooperative from the Arrábida hills|House on the Ridge'}}
+                    - {fields: {label: 'Timber joiners', detail: 'A lath and glulam workshop in Leiria|Chapel in the Pines, School Gymnasium'}}
+                    - {fields: {label: 'Precast yard', detail: 'A steel-mould maker in Andalusia|Bus Station'}}
+                    - {fields: {label: 'Shell contractors', detail: 'A concrete crew from Lisbon, one from Agadir|Ferry Terminal, Water Tower'}}
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Work with us]'
+                  lead: 'We take one student a year for six months, and we are glad to hear from engineers who like to draw and architects who like to calculate. Write with a few pages of your work.'
+                  cta_label: Write to the studio
+                  cta_link: 'mailto:studio@example.com'
+          - key: awards
+            title: Awards and publications
+            slug: /practice/awards-and-publications
+            description: 'The prizes Mara Quell’s buildings have won, the essay Notes on Thin Shells and the articles on how each structure was built, and the exhibition Thin.'
+            subtitle: 'Six prizes, nine publications'
+            abstract: 'The prizes the buildings have won, the essay and the articles on how they were built, and the exhibition Thin.'
+            files:
+              media:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-awards-band-9cb21845.webp', alt: 'Plain bound journals, a slim essay and reading glasses beside a plaster shell model on a studio table, in black and white'}
+            content:
+              - key: page-hero
+                ctype: webcon_templates_hero
+                layout: 14
+                header_layout: 1
+                frame_class: default
+                fields:
+                  eyebrow: '[Recognition and writing]'
+                  header: 'Awards and publications'
+                  lead: 'Prizes for buildings after a year of use, an essay, and articles that show how each structure was calculated and built, for anyone who wants to build that way too.'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-awards-band-9cb21845.webp', alt: 'Plain bound journals, a slim essay and reading glasses beside a plaster shell model on a studio table, in black and white', description: 'The essay and the journals on the studio table.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Awards, value: Six}}
+                    - {fields: {label: Publications, value: Nine}}
+                    - {fields: {label: Essay, value: 'Notes on Thin Shells'}}
+                    - {fields: {label: Exhibition, value: 'Thin, 2023'}}
+              - key: awards-list
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Awards]'
+                  header: 'Six prizes'
+                  lead: 'For buildings, never for drawings: each one was given after the building had been in use for at least a year.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Prize for a first building', value: '2010', detail: 'Salt Store|A national association of architects'}}
+                    - {fields: {label: 'Prize for building with earth', value: '2012', detail: 'House on the Ridge|A foundation for earth architecture'}}
+                    - {fields: {label: 'Public building of the year', value: '2014', detail: 'Covered Market|A regional architecture prize'}}
+                    - {fields: {label: 'Award for small timber buildings', value: '2016', detail: 'Chapel in the Pines|A European timber association'}}
+                    - {fields: {label: 'Medal for structural design', value: '2018', detail: 'Bus Station|A society of structural engineers'}}
+                    - {fields: {label: 'Prize for school buildings', value: '2022', detail: 'School Gymnasium|A national school building programme'}}
+              - key: writing
+                ctype: webcon_templates_facts
+                layout: 11
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Publications]'
+                  header: 'Nine pieces of writing'
+                  lead: 'The essay, and articles in building journals on how each structure was calculated and built, written so that a builder can follow them.'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: 'Notes on Thin Shells', value: '2022', detail: 'Essay, 96 pages|A small press in Porto', link: '{{page:notes}}'}}
+                    - {fields: {label: 'A lattice for a gymnasium', value: '2021', detail: 'Article, a timber journal|School Gymnasium'}}
+                    - {fields: {label: 'Ribs, not thickness', value: '2020', detail: 'Article, an engineering review|Water Tower'}}
+                    - {fields: {label: 'Earth walls on a dry ridge', value: '2019', detail: 'Chapter, a book on earth building|House on the Ridge'}}
+                    - {fields: {label: 'One mould, six umbrellas', value: '2018', detail: 'Article, a precast concrete journal|Bus Station'}}
+                    - {fields: {label: 'Bending pine', value: '2017', detail: 'Article, a timber journal|Chapel in the Pines'}}
+                    - {fields: {label: 'Folding a market roof', value: '2015', detail: 'Paper, a shell structures congress|Covered Market'}}
+                    - {fields: {label: 'The case for thin', value: '2013', detail: 'Interview, an architecture magazine|The studio'}}
+                    - {fields: {label: 'Four centimetres', value: '2010', detail: 'Article, a concrete journal|Salt Store'}}
+              - key: exhibition
+                ctype: webcon_templates_split
+                layout: 10
+                header_layout: 2
+                frame_class: default
+                fields:
+                  eyebrow: '[Exhibition]'
+                  header: 'Thin, 2023'
+                  subheader: 'Forty models from the studio’s shelf, from the first chain net to the ferry terminal’s shell, shown for three months in a gallery by the river.'
+                  bodytext: '<p>The models stood at the height of a table, and visitors were asked to press on them. A plaster vault four millimetres thick carried a schoolbag without a crack; a flat plate of the same plaster beside it broke under a hand.</p><p>The exhibition then travelled to two schools of architecture. Most of the models are back on the studio shelf, where schools and practices can see them by appointment.</p>'
+                files:
+                  image:
+                    - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-exhibition-19307d27.webp', alt: 'White shell models on plinths and a hanging chain model in a long skylit gallery, in black and white', description: 'Forty models in a long white room.'}
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Models, value: Forty}}
+                    - {fields: {label: Shown for, value: Three months}}
+                    - {fields: {label: Travelled to, value: Two schools}}
+                    - {fields: {label: Now, value: On the shelf}}
+              - key: closing
+                ctype: webcon_templates_contact
+                layout: 12
+                header_layout: 2
+                frame_class: default
+                fields:
+                  header: '[Lectures and visits]'
+                  lead: 'Mara Quell lectures about ten times a year, and schools can visit the model shelf. Write with a date and the size of the group.'
+                  cta_label: Ask about a lecture
+                  cta_link: '{{page:contact}}#project=Lecture%20or%20visit'
+                collections:
+                  webcon_facts:
+                    - {fields: {label: Email, value: studio@example.com, link: 'mailto:studio@example.com'}}
       - key: notes
         uid: 7025
         title: Notes
@@ -1237,6 +1513,9 @@ pages:
               eyebrow: '[Writing and teaching]'
               header: Notes
               lead: 'Short pieces from the studio table and the lecture room: what the models teach us, what goes wrong on site, and why the cheapest roof is often the thinnest one.'
+            files:
+              image:
+                - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Quell/quell-notes-band-dec78647.webp', alt: 'An empty lecture room with wooden benches, a chain model and a plaster vault on the lecturer’s table, in black and white', description: 'The lecture room, before the students arrive.'}
             collections:
               webcon_facts:
                 - {fields: {label: Essay, value: 'Notes on Thin Shells, 2022'}}
@@ -1252,8 +1531,34 @@ pages:
               header: '[Four notes]'
               lead: From the margins of Notes on Thin Shells, 2022, each written out for this site.
               pages: '{{pageuid:notes}}'
-          # Home's quote from the essay, named apart from the page (the region is not "Notes" twice).
-          - {section: notes, key: quote, as: {fields: {header: From the essay}}}
+          # Round two: no home section repeated here. Where to hear the notes as lectures, and a line of
+          # the essay that home does not quote.
+          - key: lectures
+            ctype: webcon_templates_facts
+            layout: 11
+            header_layout: 2
+            frame_class: default
+            fields:
+              eyebrow: '[Lectures]'
+              header: 'Where the notes were heard first'
+              lead: 'Most of the notes began as lectures. The recent ones, where they were given and for whom.'
+            collections:
+              webcon_facts:
+                - {fields: {label: 'Why a floor slab is thick', value: '2026', detail: 'A school of engineering, Lisbon|First-year students'}}
+                - {fields: {label: 'Building with the ground', value: '2025', detail: 'An earth building festival, Alentejo|Open to all'}}
+                - {fields: {label: 'One mould, many roofs', value: '2025', detail: 'A precast concrete congress, Seville|Engineers'}}
+                - {fields: {label: 'Shells for a warmer world', value: '2024', detail: 'A school of architecture, Porto|Open to all'}}
+                - {fields: {label: 'Forty models', value: '2023', detail: 'The exhibition Thin, Porto|Open to all', link: '{{page:awards}}'}}
+          - key: essay-line
+            ctype: webcon_templates_testimonials
+            layout: 13
+            header_layout: 2
+            frame_class: default
+            fields:
+              header: From the essay
+            collections:
+              webcon_items:
+                - {fields: {text: '“The cheapest material in any building is the one you leave out. The second cheapest is the one you bend.”', title: Mara Quell, accent: 'Notes on Thin Shells, 2022'}}
           - key: closing
             ctype: webcon_templates_contact
             layout: 12
@@ -1547,14 +1852,14 @@ pages:
             fields:
               eyebrow: '[About this site]'
               header: Image credits
-              lead: 'The fifteen photos of the one-pager were generated for the Quell template by Formgong and are published with it under the MIT licence. The photos of the project pages, the notes, the practice and the studio were generated for this site. Every building, place and person is fictional.'
+              lead: 'The fifteen photos of the one-pager were generated for the Quell template by Formgong and are published with it under the MIT licence. The photos of the project pages, the notes, the practice, its services and people, and the studio were generated for this site. Every building, place and person is fictional.'
           - key: credits
             ctype: textmedia
             header_layout: 100
             generate: imageCredits
             fields:
               header: Photo credits
-              imagecols: 5
+              imagecols: 6
           - key: closing
             ctype: webcon_templates_contact
             layout: 12

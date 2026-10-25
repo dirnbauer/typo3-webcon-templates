@@ -2,7 +2,8 @@
 <f:comment>
     Parley's footer (upstream footer.footer): wordmark and social buttons over a hairline, the
     tagline (brand description) beside three link columns with orange squares — Workflows (the
-    subpages of the menu entry that has them), Company (navigation.footerPages) and Legal (the
+    subpages of the menu entry that has them), Company (every other page below the root, hidden
+    ones included, in page-tree order: setup.typoscript; it runs in two columns) and Legal (the
     site's terms and image credits, then the lab operator's real imprint and privacy pages,
     cross-site, contract §2) — and the giant "Parley" watermark with its pixel mosaic, the
     copyright and the terms link at the foot.
@@ -38,7 +39,7 @@
                     </div>
                 </f:if>
                 <f:if condition="{footerMenu}">
-                    <div class="footer__col">
+                    <div class="footer__col footer__col--wide">
                         <p class="footer__col-title"><span class="footer__square"></span>{f:translate(key: 'footer.company', domain: domain)}</p>
                         <f:for each="{footerMenu}" as="item"><a href="{item.link}"{f:if(condition: item.current, then: ' aria-current="page"') -> f:format.raw()}>{item.title}</a></f:for>
                     </div>

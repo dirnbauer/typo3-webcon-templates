@@ -7,6 +7,11 @@
     card (address + the CTA link to OpenStreetMap); on the right the white form card with the
     form of the Form element in "records" (Forms/YogaFitness/contact.form.yaml; its label is the
     card's title). Only a form_formframework record counts; without one the details fill the row.
+    11 booking (the free class, not an upstream section): the same two columns with the anchor
+    #book, the facts as numbered "what happens next" rows instead of the contact rows, the opening
+    hours, and the form card of the Form element (Forms/YogaFitness/trial.form.yaml), whose class
+    option a link's #class= fragment preselects (shared JS module "topic"). Every "Book a Free
+    Class" button of the site opens it.
 </f:comment>
 <f:variable name="domain" value="webcon_templates.themes.yoga_fitness" />
 <f:variable name="nl">
@@ -14,11 +19,17 @@
 <f:variable name="form" value="" />
 <f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
 <f:variable name="brand" value="{site.settings.all.webconTemplates.brand}" />
-<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="contact" labelledby="c{data.uid}-h" container="contact-page{f:if(condition: form, else: ' contact-page--info')}">
+<f:variable name="booking" value="{f:if(condition: '{data.layout} == 11', then: 1, else: 0)}" />
+<yogafitness:layout.section class="section{f:if(condition: booking, then: ' booking')}" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: booking, then: 'book', else: 'contact')}" labelledby="c{data.uid}-h" container="contact-page{f:if(condition: form, else: ' contact-page--info')}">
     <div>
         <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></yogafitness:atom.heading>
         <f:if condition="{data.lead}"><p class="contact-page__intro">{data -> f:render.text(field: 'lead')}</p></f:if>
-        <f:if condition="{data.webcon_facts}">
+        <f:if condition="{booking} && {data.webcon_facts}">
+            <ol class="booking-steps">
+                <f:for each="{data.webcon_facts}" as="fact"><li><span class="booking-steps__title">{fact.label}</span><f:if condition="{fact.value}"><span class="booking-steps__text">{fact.value}</span></f:if></li></f:for>
+            </ol>
+        </f:if>
+        <f:if condition="!{booking} && {data.webcon_facts}">
             <ul class="contact-list">
                 <f:for each="{data.webcon_facts}" as="fact">
                     <f:variable name="href"><f:if condition="{fact.link.url}"><f:uri.typolink parameter="{fact.link}" /></f:if></f:variable>
@@ -43,7 +54,7 @@
             </div>
         </f:if>
         <f:variable name="social" value="{site.settings.all.webconTemplates.social}" />
-        <f:if condition="{social.instagram} || {social.youtube} || {social.whatsapp} || {social.website}">
+        <f:if condition="!{booking} && ({social.instagram} || {social.youtube} || {social.whatsapp} || {social.website})">
             <div class="contact-block">
                 <h3 class="contact-block__title">{f:translate(key: 'contact.follow', domain: domain)}</h3>
                 <yogafitness:molecule.social social="{social}" />
@@ -58,7 +69,7 @@
         </f:if>
     </div>
     <f:if condition="{form}">
-        <div class="form-card" data-tpl-topic="topic">
+        <div class="form-card" data-tpl-topic="{f:if(condition: booking, then: 'class', else: 'topic')}">
             <f:cObject typoscriptObjectPath="lib.webconTemplatesForm" data="{form}" table="tt_content" />
         </div>
     </f:if>

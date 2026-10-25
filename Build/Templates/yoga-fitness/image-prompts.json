@@ -1,5 +1,5 @@
 {
-  "$comment": "Yoga Fitness: replacements for the five identifiable-face photos of the upstream (coach-01, coach-03, avatar-01..03; contract §2: no model releases, used as named fictional coaches and member social proof) and band photos for the pages beyond upstream (classes, coaches, memberships, retreats). The other pxhere photos stay (CC0). One art-direction preamble so the set reads as one shoot with upstream's photos: warm, slightly faded natural light, sand, cream and soft sea greens, real places by the coast and in bright wooden studios. Command: ddev typo3 sitepackage:llm:generate-image --size=<size> -o packages/webcon_templates/Build/.cache/yoga-fitness/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none, coach portraits cropped to 3:4, avatars resized to 240 px) into Build/Templates/yoga-fitness/images/ (replacements) or derived/ (new photos) and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true).",
+  "$comment": "Yoga Fitness: replacements for the five identifiable-face photos of the upstream (coach-01, coach-03, avatar-01..03; contract §2: no model releases, used as named fictional coaches and member social proof) and band photos for the pages beyond upstream (classes, coaches, memberships, retreats). The other pxhere photos stay (CC0). One art-direction preamble so the set reads as one shoot with upstream's photos: warm, slightly faded natural light, sand, cream and soft sea greens, real places by the coast and in bright wooden studios. Command: ddev typo3 sitepackage:llm:generate-image --size=<size> -o packages/webcon_templates/Build/.cache/yoga-fitness/gen/<name>.png \"<preamble> <prompt>\"; checked by eye, converted to WebP (cwebp -q 82 -metadata none, coach portraits cropped to 3:4, avatars resized to 240 px) into Build/Templates/yoga-fitness/images/ (replacements) or derived/ (new photos) and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true). Expansion round (2026-10-25): page bands for the six class pages, the four coach profiles, the two retreat pages, Schedule, First visit, About and FAQ, three photos beside text (what to bring, the studio piano, a private session) and four photos of the studio's rooms for the About page, all in the template's warm golden-hour grade (the 'Golden-hour grade' sentence ends every prompt of this round).",
   "generator": "GPT Image 2 (OpenAI) via nr-llm, configuration image-generation",
   "preamble": "Photorealistic candid documentary photograph for a small neighborhood yoga studio by the coast. Warm, slightly faded natural light, soft morning or late-afternoon sun, gentle film grain, muted warm palette of sand, cream, warm grey, terracotta and soft sea green, like a CC0 stock photo from a real class rather than an advertisement. Unposed, calm, honest; shallow depth of field. Any people are fictional adults, ordinary and natural, no celebrities. No text, no logos, no brand marks, no watermarks.",
   "images": {
@@ -53,6 +53,121 @@
       "target": "derived/band-credits.webp",
       "model": "gpt-image-2.5",
       "prompt": "Wide still life on a pale oak table by a sunny studio window: a loose fan of printed photographs of yoga by the sea and in a wooden studio (silhouettes and distant figures only, no faces), a small film camera, a linen notebook and a cup of tea, soft late-afternoon sun and long shadows, the sea blurred far behind the window. No people in the room."
+    },
+    "band-schedule": {
+      "size": "1536x1024",
+      "target": "derived/band-schedule.webp",
+      "prompt": "Close, low wide view of a pair of hands (no face, only forearms in a cream long-sleeve top) unrolling a sage-green yoga mat on a warm wooden studio floor at sunrise, long golden shadows from tall windows, the edges of other mats and a cork block in soft focus behind. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-first-visit": {
+      "size": "1536x1024",
+      "target": "derived/band-first-visit.webp",
+      "prompt": "Wide shot of the welcoming front desk corner of a small wooden yoga studio in late-afternoon light: a pale oak counter with a ceramic teapot and two handleless cups, a stack of folded white towels, a bowl of oranges, eucalyptus in a glass jar, a rolled mat leaning on the counter, the practice room glowing through an open sliding door; no people, no text, no screens. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-about": {
+      "size": "1536x1024",
+      "target": "derived/band-about.webp",
+      "prompt": "Wide exterior at golden hour of a small single-storey timber yoga studio with tall glass windows on a grassy rise above the sea, warm lamplight inside, a gravel path lined with lavender and dune grass, two bicycles by the wooden door, the ocean soft in the distance; no people, no signage, no lettering. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-faq": {
+      "size": "1536x1024",
+      "target": "derived/band-faq.webp",
+      "prompt": "Wide shot of a quiet corner of a wooden yoga studio in late-afternoon light: two floor cushions around a low wooden table with a teapot, two handleless ceramic cups and an open linen notebook with a pencil, a bolster and a folded wool blanket, sheer curtains glowing; no people, no writing visible. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-vinyasa": {
+      "size": "1536x1024",
+      "target": "derived/band-vinyasa.webp",
+      "prompt": "Wide shot of a small Vinyasa class in a sunlit wooden studio: four students mid-flow in warrior two on muted sage and sand mats, seen from behind and slightly to the side, arms extended, long warm shadows across the floor, tall windows; faces turned away and not recognisable. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-hatha": {
+      "size": "1536x1024",
+      "target": "derived/band-hatha.webp",
+      "prompt": "Wide calm shot of a beginners' Hatha class in a bright wooden studio in soft morning light: students seated tall on folded blankets with cork blocks beside them, a teacher seen from behind kneeling at the front of the room; unhurried and gentle; faces turned away or out of focus. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-yin": {
+      "size": "1536x1024",
+      "target": "derived/band-yin.webp",
+      "prompt": "Wide shot of a Yin class at dusk in a wooden studio: students resting in supported child's pose and reclined poses over round bolsters under wool blankets, low evening light through sheer curtains, a few unlit candles on a ledge, deep calm; faces hidden. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-prenatal": {
+      "size": "1536x1024",
+      "target": "derived/band-prenatal.webp",
+      "prompt": "Wide gentle shot of a prenatal yoga class in a warm wooden studio in afternoon light: three pregnant women seated on bolsters in a loose circle, hands resting on their bellies, photographed from behind and the side, soft blankets and blocks around them; faces turned away, calm and natural. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-breathwork": {
+      "size": "1536x1024",
+      "target": "derived/band-breathwork.webp",
+      "prompt": "Wide shot of a breathwork session in a sunlit wooden studio: students seated cross-legged on round cushions in a semicircle, one hand on the chest and one on the belly, a small brass singing bowl on the floor in front of them, morning light; seen from behind and the side, faces soft and not recognisable. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-power": {
+      "size": "1536x1024",
+      "target": "derived/band-power.webp",
+      "prompt": "Wide dynamic shot of a strong yoga class in a wooden studio: a student holding a side plank with the top arm reaching up, two others behind balancing in crow pose, backlit by low sun through tall windows so the figures read as warm silhouettes; faces not visible. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-coach-maya": {
+      "size": "1536x1024",
+      "target": "derived/band-coach-maya.webp",
+      "prompt": "Wide shot in a sunlit wooden studio: a yoga teacher with long wavy auburn hair tied loosely back, seen from behind, walks between mats guiding a small beginners' class seated on folded blankets, calm morning light; her face is not visible. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-coach-arjun": {
+      "size": "1536x1024",
+      "target": "derived/band-coach-arjun.webp",
+      "prompt": "Wide shot on a broad sandy beach at sunrise: a slim man with short dark hair in a white tank top and black shorts, seen from the side at a distance, leads three students through a standing balance pose on mats, light on wet sand, gentle waves; faces small and not recognisable. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-coach-sofia": {
+      "size": "1536x1024",
+      "target": "derived/band-coach-sofia.webp",
+      "prompt": "Wide shot in a warm wooden studio in morning light: a teacher with straight dark shoulder-length hair in a black knitted top, seen from behind, sits facing a semicircle of students on cushions and gently strikes a small brass singing bowl; the students' faces soft and not recognisable. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-coach-walter": {
+      "size": "1536x1024",
+      "target": "derived/band-coach-walter.webp",
+      "prompt": "Wide shot in a wooden studio at dusk: a grey-haired teacher in his sixties with a short grey beard, seen from the side at a distance, kneels to slide a round bolster under a student's knees in a reclined restorative pose, low lamplight and wool blankets; faces not in focus. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-retreat-coast": {
+      "size": "1536x1024",
+      "target": "derived/band-retreat-coast.webp",
+      "prompt": "Wide shot of a weathered timber retreat house on a sea cliff with a covered veranda, a long wooden table laid with linen and ceramic plates, yoga mats rolled in a basket, dune grass and wildflowers, the ocean glowing beyond; no people. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "band-retreat-mountain": {
+      "size": "1536x1024",
+      "target": "derived/band-retreat-mountain.webp",
+      "prompt": "Wide shot at sunrise of a timber mountain lodge with large windows above a sea of clouds, snow on the surrounding peaks, inside the glass a few yoga mats and blankets laid out by a wood stove, warm light on the snow; no people. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "split-bring": {
+      "size": "1536x1024",
+      "target": "derived/split-bring.webp",
+      "prompt": "Still life on a pale oak bench: a plain unmarked stainless water bottle, a small rolled sage towel, neatly folded soft grey leggings and a cream top, a hair tie, flat sandals beneath the bench, a rolled yoga mat leaning on the wall; no people, no text, no logos. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "split-piano": {
+      "size": "1536x1024",
+      "target": "derived/split-piano.webp",
+      "prompt": "Corner of a sunlit wooden yoga studio: an old upright piano draped with a linen cloth, folded wool blankets and two cork blocks stacked on top, a potted olive tree beside it, light across a worn wooden floor; no people, no text, no sheet music. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "studio-quiet": {
+      "size": "1024x1536",
+      "target": "derived/studio-quiet.webp",
+      "prompt": "Tall view of the small quiet room of a yoga studio: round bolsters, folded blankets and floor cushions, a low paper lamp glowing, a trailing plant on a shelf, dusk light through a narrow window; no people. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "studio-tea": {
+      "size": "1536x1024",
+      "target": "derived/studio-tea.webp",
+      "prompt": "A tea corner in a yoga studio: a wooden shelf with handleless ceramic cups, a kettle, a glass jar of loose tea, a bowl of lemons and a folded linen cloth, morning light; no people, no text, no labels. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "studio-cubbies": {
+      "size": "1536x1024",
+      "target": "derived/studio-cubbies.webp",
+      "prompt": "Wooden cubbies by a yoga studio entrance with folded white towels and rolled mats, a few pairs of shoes on a low rack beneath, a woven basket and a plant, afternoon light; no people, no text. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "studio-garden": {
+      "size": "1536x1024",
+      "target": "derived/studio-garden.webp",
+      "prompt": "A small walled courtyard garden behind a yoga studio: a weathered wooden bench, potted lavender and olive trees, two rolled mats on the bench, dune grass beyond the low wall, evening light; no people. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
+    },
+    "split-private": {
+      "size": "1536x1024",
+      "target": "derived/split-private.webp",
+      "prompt": "Wide shot of a one-to-one yoga session in a small, quiet back room of the studio: a teacher seen from behind sits on the floor beside a single student who rests with legs up the wall on a folded blanket, a notebook and a cup of tea on the floor nearby, a bolster and a strap; faces not visible. Golden-hour grade: warm low sun, honey and amber highlights, soft long shadows."
     }
   }
 }

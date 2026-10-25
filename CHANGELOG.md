@@ -84,6 +84,39 @@
   `fluid:analyze` 0 errors in 529 files, `content-blocks:lint` no finding in this package, axe 0
   serious/critical on all ten homes at 1440 and 390 with reduced motion. Footprint measured
   (Architecture.md §14).
-- Known open: the review-fix rounds of Ombra, Quell, Fernlow and Parley and the expansion rounds
-  of Halftone and Quiet Pages were cut off by a spend limit on 2026-10-24 21:32–21:38; their
-  edits up to that point are seeded and pass the gates, but nobody re-reviewed them.
+- The review-fix rounds of Ombra, Quell, Fernlow and Parley and the expansion rounds of Halftone
+  and Quiet Pages, cut off by a spend limit on 2026-10-24, were completed in the finishing round
+  below.
+- Finishing round (2026-10-25): Ombra (19 pages: menu by movement, vegetarian menu, wine, chef and
+  kitchen, the room, private dining, gift vouchers, growers, a journal with three notes, visit,
+  questions), Quell (22: Services, People, Awards and publications under Practice), Fernlow (24:
+  six areas of work, a page per therapist, the full FAQ, resources with three articles,
+  accessibility and safeguarding), Parley (26: Customers, Security & privacy, Changelog at
+  `/release-notes`, About) and Yoga Fitness (31: a page per class, coach and retreat, Schedule,
+  About and FAQ as pages, a free-class form) finished as complete sites; 237 pages in all. New
+  skins: Ombra posts + article layout, Fernlow posts + cta, Quell team, Yoga Fitness split; new
+  form `Forms/YogaFitness/trial.form.yaml`; 80 more generated pictures (`derived/` rows,
+  credited; 250 AI-generated content images in all); focus, tone and contrast fixes from the
+  reviews (Templates.md).
+- Importer: credits say "AI-generated (…)" once for lab-generated images instead of "generated,
+  AI-generated"; the nine site JSONs with generated images re-imported with `--filter=text`
+  (dry-run diff: credit lines only; Halftone has none and was unchanged).
+- Seeder: `FalImporter` finds a sanitised SVG by its content-addressed name, so reseeding no longer
+  adds `_NN.svg` copies; the 56 unreferenced copies in Parley's FAL folder were deleted through
+  `ResourceStorage::deleteFile` (the four referenced ones stay), and a third seed imports no file.
+- Notices: a font pairs with its licence by the longest family match, also through the
+  `font-family` of its `@font-face` rule for hashed file names (Ocra's Inter Tight and Yoga
+  Fitness' Next.js fonts cited the wrong OFL file), and per-file repeats of a copyright statement
+  are listed once.
+- `archetypes.json` `templates` lists name every site that uses a variant (yoga-fitness: split 14,
+  contact 11; quell: team 14; ombra: posts 15, 16; fernlow: posts 12, 16, cta 10).
+- Integration (2026-10-25): one full flush, `site:seed --all` twice (second run 0 changes on all
+  ten), a third run after the SVG cleanup imports nothing; 249 URLs (237 pages, 2 link pages, ten
+  not-found probes) answer as expected with one h1, `noindex, follow` and the theme's 404 page,
+  the other ten lab sites still 200; camino, blog, desiderio and astryx offer no template element
+  or form, each template site only its own; phpunit 152, PHPStan level 8, consistency, denylist,
+  notices (0 licence gaps), `test:js` 105, `check:css` ten themes, `fluid:analyze` 0 errors in 538
+  files of this package, `content-blocks:lint` no finding in this package, axe 0 serious/critical
+  on all ten homes at 1440 and 390 with reduced motion (with motion only Odera's known word
+  fill and its hero address, which axe measures against the clipped photo; both unchanged since
+  the pilot); no new log entries. Footprint unchanged (Architecture.md §14).

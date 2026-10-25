@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:ombra="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Ombra/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Head of a journal note, built from the page properties (record = the page as a record; the slot
+    "title" is the page title, inline-editable), in the shape of Ombra's page bands: the parent page
+    as the mono eyebrow (a link back to the journal), the title as the page's h1 in the band's
+    display size, the subtitle as an italic dek, the author and date on a hairline like the
+    reservation's service hours, the cover (media) wide in the dark image frame with its
+    description as a mono caption, and the abstract as the standfirst that opens the text.
+</f:comment>
+<f:argument name="record" type="object" />
+<f:argument name="parentTitle" type="string" optional="{true}" default="" />
+<f:argument name="parentLink" type="string" optional="{true}" default="" />
+<f:variable name="titleContent"><f:slot name="title" /></f:variable>
+<f:variable name="cover" value="" />
+<f:for each="{record.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
+<header class="section page-band article-head">
+    <div class="container section-grid">
+        <div class="section-kicker"><f:if condition="{parentTitle}"><p class="label-eyebrow"><f:if condition="{parentLink}"><f:then><a class="article-back" href="{parentLink}">{parentTitle}</a></f:then><f:else>{parentTitle}</f:else></f:if></p></f:if></div>
+        <h1 class="section-heading display page-title article-title" id="page-title">{titleContent -> f:format.raw()}</h1>
+        <f:if condition="{record.subtitle}"><p class="article-dek display-italic">{record.subtitle}</p></f:if>
+        <div class="reservation-facts page-facts article-facts">
+            <f:if condition="{record.author}"><div><p class="label-eyebrow">{f:translate(key: 'journal.author', domain: 'webcon_templates.themes.ombra')}</p><p>{record.author}</p></div></f:if>
+            <f:if condition="{record.lastUpdated}"><div><p class="label-eyebrow">{f:translate(key: 'journal.published', domain: 'webcon_templates.themes.ombra')}</p><p><f:format.date format="j F Y">{record.lastUpdated}</f:format.date></p></div></f:if>
+        </div>
+        <f:if condition="{cover}">
+            <figure class="article-cover">
+                <ombra:atom.frame image="{cover}" class="article-media" aspect="aspect-16-10" maxWidth="2400" sizes="(min-width: 1280px) 1200px, 92vw" priority="{true}" />
+                <f:if condition="{cover.description}"><figcaption class="label-eyebrow">{cover.description}</figcaption></f:if>
+            </figure>
+        </f:if>
+        <f:if condition="{record.abstract}"><div class="text-block article-lede"><p>{record.abstract}</p></div></f:if>
+    </div>
+</header>
+</html>

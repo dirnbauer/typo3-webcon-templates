@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:yogafitness="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/YogaFitness/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Yoga Fitness skin of the "split" archetype, variant 14 (photo beside text). Not an upstream
+    section: it is built from upstream's parts for the pages beyond upstream (a class, a coach, a
+    retreat, the studio). The rounded photo (image; a portrait keeps upstream's 3:4 coach format,
+    a landscape the class cards' 4:3.2) sits left, or right with the media position "beside, right"
+    (imageorient 25), the muted caption under it. Beside it: the small eyebrow, the heading (*accent*
+    in Instrument Serif, | = line break), the subheader as lead, the text (RTE), an optional quote
+    (quote, author, role) as upstream's article blockquote, the facts as upstream's dashed
+    opening-hours rows (label, value; a fact link makes the value a link) and the quiet arrow link.
+</f:comment>
+<f:variable name="image" value="" />
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="image" value="{file}" /></f:if></f:for>
+<f:variable name="portrait" value="{f:if(condition: '{image} && {image.properties.height} > {image.properties.width}', then: 1, else: 0)}" />
+<yogafitness:layout.section class="section split" tone="{data.frame_class}" id="c{data.uid}" labelledby="c{data.uid}-h" container="split__grid{f:if(condition: '{data.imageorient} == 25', then: ' split__grid--right')}{f:if(condition: portrait, then: ' split__grid--portrait')}">
+    <f:if condition="{image}">
+        <figure class="split__media">
+            <div class="split__photo"><yogafitness:atom.picture image="{image}" maxWidth="1200" sizes="{f:if(condition: portrait, then: '(min-width: 980px) 34vw, 92vw', else: '(min-width: 980px) 48vw, 92vw')}" /></div>
+            <f:if condition="{data.caption}"><figcaption>{data -> f:render.text(field: 'caption')}</figcaption></f:if>
+        </figure>
+    </f:if>
+    <div class="split__body">
+        <f:if condition="{data.eyebrow}"><p class="split__eyebrow">{data -> f:render.text(field: 'eyebrow')}</p></f:if>
+        <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: 'serif') -> tpl:format.lines()}</f:else></f:editMode></yogafitness:atom.heading>
+        <f:if condition="{data.subheader}"><p class="split__lead">{data -> f:render.text(field: 'subheader')}</p></f:if>
+        <f:if condition="{data.bodytext}"><div class="split__text">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+        <f:if condition="{data.quote_text}">
+            <blockquote class="split__quote">
+                <p>{data -> f:render.text(field: 'quote_text')}</p>
+                <f:if condition="{data.author}"><footer>{data -> f:render.text(field: 'author')}<f:if condition="{data.role}"> <span>{data -> f:render.text(field: 'role')}</span></f:if></footer></f:if>
+            </blockquote>
+        </f:if>
+        <f:if condition="{data.webcon_facts}">
+            <dl class="split__facts">
+                <f:for each="{data.webcon_facts}" as="fact">
+                    <div><dt>{fact.label}</dt><dd><f:if condition="{fact.link.url}"><f:then><a href="{f:uri.typolink(parameter: fact.link)}">{fact.value}</a></f:then><f:else>{fact.value}</f:else></f:if></dd></div>
+                </f:for>
+            </dl>
+        </f:if>
+        <f:if condition="{data.cta_link.url} && {data.cta_label}"><a class="link-arrow split__link" href="{f:uri.typolink(parameter: data.cta_link)}">{data -> f:render.text(field: 'cta_label')} <yogafitness:atom.icon name="arrow-up" size="14" /></a></f:if>
+    </div>
+</yogafitness:layout.section>
+</html>

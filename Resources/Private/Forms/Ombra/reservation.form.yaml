@@ -134,6 +134,10 @@ renderables:
             Birthday: Birthday
             Engagement: Engagement
             'Just because': 'Just because'
+            # Option keys without spaces: links preselect them through the fragment
+            # (#occasion=Private on the private dining page, #occasion=Voucher on gift vouchers).
+            Private: 'A private evening (7 to 12 guests)'
+            Voucher: 'Booking with a gift voucher'
       -
         identifier: note
         type: Textarea

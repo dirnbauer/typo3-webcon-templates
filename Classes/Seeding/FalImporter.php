@@ -62,7 +62,7 @@ final class FalImporter
     public function import(string $src, string $slug, ?string $alternative, ?string $title): array
     {
         $sha1 = $this->sha1($src);
-        $existing = $this->findBySha1($slug, $sha1);
+        $existing = $this->findBySha1($slug, $sha1) ?? $this->findSanitizedSvg($src, $slug);
         if ($existing !== null) {
             return ['file' => $existing, 'imported' => false];
         }
@@ -154,6 +154,24 @@ final class FalImporter
             ->fetchOne();
 
         return is_numeric($uid) ? $this->resourceFactory->getFileObject((int)$uid) : null;
+    }
+
+    /**
+     * TYPO3 sanitizes an SVG while adding it, so the stored file's sha1 never
+     * matches the fixture and findBySha1() misses it; every reseed then added
+     * another _NN copy. Fixture names are content-addressed
+     * (<slug>-<role>-<sha8>.svg), so the file of the same name is the same source.
+     */
+    private function findSanitizedSvg(string $src, string $slug): ?File
+    {
+        if (strtolower(pathinfo($src, PATHINFO_EXTENSION)) !== 'svg') {
+            return null;
+        }
+        $identifier = '/' . self::FOLDER . '/' . $slug . '/' . basename($src);
+        $storage = $this->storage();
+        $file = $storage->hasFile($identifier) ? $storage->getFile($identifier) : null;
+
+        return $file instanceof File ? $file : null;
     }
 
     private function referenceCount(int $fileUid): int
