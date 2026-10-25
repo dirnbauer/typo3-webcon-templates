@@ -1,0 +1,51 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    The picture (banner, variant 12): one photograph across the page, the way the magazine runs a
+    picture between its desks. Above it the rubric in the spot-red label box (eyebrow) and the
+    headline in the plate head's upper-case grotesque; under it upstream's mono figcaption: the
+    caption (the element's caption, else the file reference's description) and the credit (the
+    reference's title), as an article's photograph has them. Then the standfirst (lead), the
+    picture's notes on hairlines (items: kicker = the mono label, title = what, text = the detail,
+    like the rail figures' value, label and source) and one mono link on (cta). No type is laid on
+    the photograph, so it needs no scrim and the credit stays legible on any picture.
+    header_layout 1 makes the headline the page's h1, 100 hides it.
+</f:comment>
+<f:variable name="photo" value="" />
+<f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="photo" value="{file}" /></f:if></f:for>
+<f:variable name="titled" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<section id="c{data.uid}" class="ht-picture mt-16 sm:mt-24"{f:if(condition: titled, then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <f:if condition="{data.eyebrow} || {titled}">
+        <div class="max-w-wide mx-auto px-4">
+            <halftone:atom.kicker text="{data.eyebrow}" spot="{true}"><f:if condition="{data.eyebrow}"><f:editMode>{data -> f:render.text(field: 'eyebrow')}</f:editMode></f:if></halftone:atom.kicker>
+            <f:if condition="{titled}"><halftone:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="font-ui max-w-[36rem] text-[clamp(1.75rem,4.6vw,3rem)] leading-[0.95] font-extrabold tracking-[-0.025em] uppercase{f:if(condition: data.eyebrow, then: ' mt-3')}">{data -> f:render.text(field: 'header')}</halftone:atom.heading></f:if>
+        </div>
+    </f:if>
+    <f:if condition="{photo}">
+        <figure class="mt-7">
+            <halftone:atom.picture image="{photo}" focus="1" maxWidth="2400" sizes="100vw" class="aspect-[3/2] max-h-[80vh] w-full object-cover sm:aspect-[2/1]" />
+            <f:if condition="{data.caption} || {photo.description} || {photo.title}">
+                <figcaption class="max-w-wide text-muted mx-auto mt-2 px-4 font-mono text-[0.6875rem] leading-snug">
+                    <f:if condition="{data.caption}"><f:then><span>{data -> f:render.text(field: 'caption')} </span></f:then><f:else if="{photo.description}"><span>{photo.description} </span></f:else></f:if><f:if condition="{photo.title}"><span class="opacity-80">{photo.title}</span></f:if>
+                </figcaption>
+            </f:if>
+        </figure>
+    </f:if>
+    <f:if condition="{data.lead} || {data.webcon_items} || {data.cta_link.url}">
+        <div class="max-w-wide mx-auto px-4">
+            <f:if condition="{data.lead}"><p class="max-w-content mt-6 text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.webcon_items}">
+                <ul class="ht-picture__notes mt-8 grid gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+                    <f:for each="{data.webcon_items}" as="note">
+                        <li class="border-border border-t pt-3">
+                            <f:if condition="{note.kicker}"><p class="font-mono text-[0.6875rem] font-semibold uppercase">{note -> f:render.text(field: 'kicker')}</p></f:if>
+                            <p class="font-ui mt-1.5 text-[0.9375rem] leading-snug font-bold">{note -> f:render.text(field: 'title')}</p>
+                            <f:if condition="{note.text}"><p class="text-muted mt-1 font-mono text-[0.625rem] leading-snug">{note -> f:render.text(field: 'text')}</p></f:if>
+                        </li>
+                    </f:for>
+                </ul>
+            </f:if>
+            <f:if condition="{data.cta_link.url}"><p class="mt-6 font-mono text-xs uppercase"><f:link.typolink parameter="{data.cta_link}" class="hover:text-primary inline-block py-1.5">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></p></f:if>
+        </div>
+    </f:if>
+</section>
+</html>

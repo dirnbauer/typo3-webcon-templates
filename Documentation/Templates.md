@@ -35,9 +35,11 @@ All ten sites share these rules:
   (`#topic=`, `#occasion=`, `#class=` …), never in a query.
 - The page tree names each root "Template: <Name> (<vertical>)"; menus, breadcrumbs and the
   browser title keep the template's own home title (`nav_title`, `seo_title`).
+- Every variant reads in every tone its theme set offers, and editable headlines wrap at spaces in
+  the Visual Editor: checked for all ten on 2026-10-25 (Developer/Architecture.md §4, §9).
 - Each site has an "Element library" folder (7900 + rank − 1) for the Visual Editor's "+" panel
   and a "Form data" folder (7920 + rank − 1); a "Templates" divider (7910) sits above the ten roots
-  in the page tree. All ten libraries are written: 98 demo records, one per archetype a theme set
+  in the page tree. All ten libraries are written: 102 demo records, one per archetype a theme set
   keeps, each a new example in the template's voice (counts and groups per template below).
 - Each home page ends with a quiet thank-you to the template's author above the footer (core text,
   variant "Note", layout 90, in the theme's small print): the template's name and author, a link to
@@ -127,8 +129,13 @@ in the Form data folder 7920. 21 pages.
 - Booking is EXT:form. "Book" links carry `#topic=…` (a fragment, so no cHash and one cache
   entry), and the header button scrolls in-page on pages that have the form.
 - The pinned choreography is rebuilt as on-demand modules; phones and reduced motion get
-  upstream's static layout. With motion on, the not-yet-inked words of the statement are grey by
-  design (axe reports them mid-scroll).
+  upstream's static layout. The statement's word fill starts from the theme's muted grey instead
+  of upstream's 20 % ink (1.5:1), so every word reads at AA before, while and after it inks, in
+  every tone. The hero address is wiped at the opening photo's edge like the headline (a clip from
+  the seam `Odera/pin-hero` sets), never faded: it reads in full ink or is not drawn (upstream let
+  it linger at a third of its strength over the photo).
+- Every section reads in all four tones the backend offers (ivory, sand, charcoal, ultramarine),
+  the booking form and the visit cards on ivory included (QA round, 2026-10-25).
 
 ## Ombra
 
@@ -172,7 +179,8 @@ lane door, growers' crates; no faces).
 truffle shaved at the counter (hero 14), the winter larder ticker (marquee 10), six chairs by the
 bread oven (split 10), five pours for the cold months (itemlist 10), the longest night (banner 11),
 December at the counter with the reservation form (contact 10), cooking around allergies (faq 10)
-and three notes before you come (posts 16). Picker groups: Concept, Tasting, Sala, Reserve, Journal.
+and three notes before you come (posts 16); the banner's photo is cropped on its file reference
+(a lit candle sat behind the caption). Picker groups: Concept, Tasting, Sala, Reserve, Journal.
 Forms: `reservation`; definitions and submissions in the Form data folder 7921. 19 pages.
 
 **Forms.** `reservation.form.yaml` (`ombraReservation`): name, e-mail, phone, date, guests,
@@ -459,21 +467,31 @@ Colophon · Picture credits (link page to the colophon's credits) · 404.
 
 **Archetypes.** hero 14 page · posts 10 cover plate, 11 rail list, 12 desk block, 13 photo-essay
 strip, 15 desk front, 16 related reading, 180 section rows · facts 12 rail · team 12 masthead,
-14 byline card. Core: text, shortcut (each article shows its author's byline card from the data
-folder). No form element: the site has no forms. Backend layouts
+14 byline card · banner 12 the picture · gallery 11 photo essay · statement 10 editor's note ·
+contact 15 tip line (the last four are offered to editors and shown in the element library; no
+page uses them). Core: text, shortcut (each article shows its author's byline card from the data
+folder). No form element: the site has no forms, and the tip line's form relation is disabled. Backend layouts
 `WebconHalftone{Cover,Desk,Report,Brief,Essay,Page}`.
 
 **JavaScript.** `Halftone/theme` (1.8 KB with the loader; a System → Light → Dark switch) with the shared
 `theme-boot.js` so the stored choice applies before first paint. Reading time and desk names come
 from theme-local ViewHelpers (`Classes/Components/Halftone/ViewHelpers/`).
 
-**Images.** 26: 19 Wikimedia Commons photos (CC BY 2.0/3.0/4.0, CC0, public domain), each with a
+**Images.** 31: 19 Wikimedia Commons photos (CC BY 2.0/3.0/4.0, CC0, public domain), each with a
 visible credit on its plate and a full table in the colophon, the theme's six MIT portrait
-drawings and, for the element library, one of them mirrored and recoloured. No generated images.
+drawings and, for the element library, one of them mirrored and recoloured. The pages carry no
+generated image; the element library's special issue shows Ennerholm, an island that does not
+exist, so its picture and its photo essay use 5 generated images, each marked "Generated image
+(GPT Image 2.5), not a photograph" beside it and listed last in the colophon's credits.
 
-**Library, forms, pages.** 4 element library records in folder 7907, each new to the site: one night
-on Ennerholm (hero 14), island crossings (posts 13), the island line in figures (facts 12) and a new
-desk editor (team 14). Picker groups: Copy desk, Picture desk, Masthead. Forms: none; definitions
+**Library, forms, pages.** 8 element library records in folder 7907, each new to the site and all
+from one special issue: one night on Ennerholm (hero 14), island crossings (posts 13), the island
+line in figures (facts 12), a new stringer (team 14), the surge watch on the dike as the picture
+(banner 12), the last ferry, "The 23:40", in four pictures (gallery 11), the editor's note on why
+one island (statement 10) and the news desk's tip line (contact 15). Picker groups: Copy desk,
+Picture desk, Masthead, News desk. The four added on 2026-10-25 use only the free edition's own
+parts (label box, plate-head type, mono figcaption, rules, `.article-body`, the byline card),
+nothing of Halftone Pro. Forms: none; definitions
 and submissions in the Form data folder 7927 (empty). 26 pages.
 
 **Departures from upstream.**

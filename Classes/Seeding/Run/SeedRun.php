@@ -824,7 +824,7 @@ final class SeedRun
                     'pid' => $pid,
                     'sys_language_uid' => 0,
                 ];
-                foreach (['alternative' => $file->alternative, 'title' => $file->title, 'description' => $file->description, 'link' => $item['link']] as $column => $value) {
+                foreach (['alternative' => $file->alternative, 'title' => $file->title, 'description' => $file->description, 'link' => $item['link'], 'crop' => $file->crop] as $column => $value) {
                     if ($value !== null) {
                         $reference[$column] = $value;
                     }
@@ -856,12 +856,23 @@ final class SeedRun
                 || $reference['description'] !== $item['file']->description
                 || $reference['link'] !== ($item['link'] ?? '')
                 || $reference['hidden'] !== 0
+                || ($item['file']->crop !== null && !self::sameCrop($reference['crop'], $item['file']->crop))
             ) {
                 return false;
             }
         }
 
         return true;
+    }
+
+    /** Crop variants compared as data (the stored JSON may differ in whitespace and number format). */
+    private static function sameCrop(string $stored, string $wanted): bool
+    {
+        try {
+            return json_decode($stored, true, 32, JSON_THROW_ON_ERROR) == json_decode($wanted, true, 32, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            return false;
+        }
     }
 
     /**
@@ -1163,6 +1174,8 @@ final class SeedRun
                 $file->title,
                 $file->description,
                 $file->link,
+                // Only a set crop takes part, so records without one keep their hash.
+                ...($file->crop !== null ? [$file->crop] : []),
             ], $list);
         }
 

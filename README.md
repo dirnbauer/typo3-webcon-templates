@@ -29,8 +29,13 @@ a site JSON into a complete demo site.
   element the theme keeps (98 in all), previews rendered in the template's own look, and the
   template's own names, groups, card blurbs and search keywords (`Language/Library/<snake>.xlf` +
   `de.`). After editing those labels run `webcon-templates:library:refresh` (Architecture.md §7).
-- **Real forms** (EXT:form database storage): stored, mailed and confirmed; privacy and retention
-  below.
+  To prerender the previews where the public URL is behind basic auth (production), run
+  `typo3 webcon-templates:library:warm-internal [--site=template-<slug>]` inside the web container as
+  the web server's user: it renders them through PHP's built-in server on 127.0.0.1 into the same
+  page cache entries Apache serves.
+- **Real forms** (EXT:form database storage): stored, confirmed, and mailed once a site names a
+  receiver; privacy and retention below. Forms save from any workspace, and the create wizard offers
+  each template's Form data folder as location.
 - **Layouts that follow the content:** team rows with one or two people centre or widen instead of
   leaving empty columns; a core text variant "Note" (layout 90) gives every theme a quiet small-print
   line, used for the thank-you to each template's author at the end of every home page.
@@ -110,6 +115,8 @@ ddev typo3 webcon-templates:site:seed --template=<slug> [--dry-run] [-v]
 ddev typo3 webcon-templates:site:seed --all                     # a second run must report 0 changes
 ddev typo3 webcon-templates:site:seed --template=<slug> --force # overwrite records changed since seeding
 ddev typo3 webcon-templates:site:seed --template=<slug> --remove [--purge]
+ddev typo3 webcon-templates:files:purge --all --dry-run          # unused files in fileadmin/webcon-templates/<slug>/
+ddev typo3 webcon-templates:files:purge --all                    # delete them (Production: --allow-production)
 ```
 
 DataHandler only, live workspace; files are FAL-imported into `fileadmin/webcon-templates/<slug>/`.
@@ -129,10 +136,24 @@ seeded from `Resources/Private/Forms/<Theme>/*.form.yaml`. Each submission:
 - is **stored** as a read-only `webcon_templates_submission` record in that folder (finisher
   `StoreSubmission`; labelled values as JSON, name and e-mail for the list; never when the honeypot
   was filled);
-- is **mailed** by `EmailToReceiver` to a placeholder (`forms@example.com`); set a real inbox per site
-  with the settings `webconTemplates.forms.receiverAddress`/`-Name` (and `senderAddress`/`-Name`),
-  e.g. `'%env(TEMPLATE_FORMS_RECEIVER)%'` in `config/sites/template-<slug>/settings.yaml`, never a
-  personal address in the repository;
+- is **mailed** by `EmailToReceiver` only when the site names a real inbox. The definitions carry a
+  placeholder (`forms@example.com`); without a receiver setting the finisher is skipped, nothing is
+  sent, and the stored record is the copy that counts. To enable mails on one site, set the receiver
+  in `config/sites/template-<slug>/settings.yaml` (never a personal address in the repository):
+
+  ```yaml
+  webconTemplates:
+    forms:
+      receiverAddress: '%env(TEMPLATE_FORMS_RECEIVER)%'   # empty or unset: no mail
+      receiverName: 'Odera studio'
+      senderAddress: ''                                   # empty: MAIL defaultMailFromAddress
+      senderName: 'Odera website'
+  ```
+
+  then `typo3 cache:flush` (the site configuration is cached in the system caches; a deploy flushes
+  them). The finisher decides on every submission, so no page cache is involved. An address an editor
+  types into the finisher in the Forms module counts as real too; `example.com`, `example.net`,
+  `example.org` and the `.example`, `.test`, `.invalid`, `.localhost` names never receive mail;
 - holds only what the form asks for (no IP address, no user agent, no uploads): form identifier and
   label, site, page, the labelled values, name and e-mail for the list view, creation time;
 - is visible only in the backend, to editors whose page mounts include the template's Form data

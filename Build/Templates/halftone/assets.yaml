@@ -409,6 +409,84 @@ assets:
   alt: ''
   title: ''
   description: ''
+# Element library, second round (2026-10-25): the picture (banner) and the photo essay (gallery) of the
+# special issue show Ennerholm, an island that does not exist, so they are generated, not photographed
+# (image-prompts.json), credited as generated on the picture and listed in the colophon's picture credits.
+- source: derived/library-dike-watch.webp
+  sha256: dc35f07817449b4a4f6bd498910b621e7cef0d16c2c3f0c2882227a4a41663ea
+  kind: content
+  role: library-dike-watch
+  decision: keep
+  author: webconsulting
+  licence: generated
+  licenceUrl: ''
+  origin: Build/Templates/halftone/image-prompts.json (library-dike-watch)
+  aiGenerated: true
+  generator: GPT Image 2.5 by OpenAI via nr-llm
+  modifications: converted from PNG to WebP
+  alt: 'Two figures with head torches walk along the crest of a grass sea dike at night while waves break white over the stone revetment'
+  title: 'Generated image (GPT Image 2.5), not a photograph'
+  description: 'The surge watch on the Nord dike, Ennerholm, November 14, 2026, 01:20.'
+- source: derived/library-ferry-ramp.webp
+  sha256: 4dfb420cb799efb04b7afcac5452c98060c7a146f40160194f16fb2c2f1a08d3
+  kind: content
+  role: library-ferry-ramp
+  decision: keep
+  author: webconsulting
+  licence: generated
+  licenceUrl: ''
+  origin: Build/Templates/halftone/image-prompts.json (library-ferry-ramp)
+  aiGenerated: true
+  generator: GPT Image 2.5 by OpenAI via nr-llm
+  modifications: converted from PNG to WebP
+  alt: 'Three cars with their rear lights on wait in the rain at a floodlit ferry ramp; the small ferry’s bow door is open and lit'
+  title: 'Generated image (GPT Image 2.5), not a photograph'
+  description: 'Waiting for the 23:40 at the mainland ramp: the cars board last, the tractor is already on.'
+- source: derived/library-ferry-deck.webp
+  sha256: 346ef3bd6f3fd15ad28ec0297e3898908a38b766ab10de7c32282e7008c83376
+  kind: content
+  role: library-ferry-deck
+  decision: keep
+  author: webconsulting
+  licence: generated
+  licenceUrl: ''
+  origin: Build/Templates/halftone/image-prompts.json (library-ferry-deck)
+  aiGenerated: true
+  generator: GPT Image 2.5 by OpenAI via nr-llm
+  modifications: converted from PNG to WebP
+  alt: 'A deckhand in a high-visibility jacket bends over a wheel chock on the wet car deck while spray rises over the closed bow'
+  title: 'Generated image (GPT Image 2.5), not a photograph'
+  description: 'Halfway across the sound the deckhand checks every chock again; the bow door takes the spray.'
+- source: derived/library-ferry-wheelhouse.webp
+  sha256: 791645f7ed462e80bdd973114b2b07b9c330b9573e27163bfe7192bb7e0a46bd
+  kind: content
+  role: library-ferry-wheelhouse
+  decision: keep
+  author: webconsulting
+  licence: generated
+  licenceUrl: ''
+  origin: Build/Templates/halftone/image-prompts.json (library-ferry-wheelhouse)
+  aiGenerated: true
+  generator: GPT Image 2.5 by OpenAI via nr-llm
+  modifications: converted from PNG to WebP
+  alt: 'A dark wheelhouse seen from behind the helm, rain on the windows, a wiper mid-sweep and one harbour light ahead'
+  title: 'Generated image (GPT Image 2.5), not a photograph'
+  description: 'In the wheelhouse the skipper steers on the harbour light; twice the rain takes it out of view.'
+- source: derived/library-ferry-slipway.webp
+  sha256: ea6327170bef1740c52424edb5c23141d90768933b1420ccc64a0578fa523fb9
+  kind: content
+  role: library-ferry-slipway
+  decision: keep
+  author: webconsulting
+  licence: generated
+  licenceUrl: ''
+  origin: Build/Templates/halftone/image-prompts.json (library-ferry-slipway)
+  aiGenerated: true
+  generator: GPT Image 2.5 by OpenAI via nr-llm
+  modifications: converted from PNG to WebP
+  alt: 'A tractor with a trailer drives off the ferry’s lowered ramp onto a wet slipway beside a small lit harbour hut'
+  title: 'Generated image (GPT Image 2.5), not a photograph'
+  description: '00:25 on Ennerholm: the ramp comes down on the slipway and the tractor leaves first.'
 - source: assets/_astro/fonts/1320f1282db19898.woff2
   sha256: cf8daee3b83c1e662196c6e34e444bc41344d54bfeb4fb5351e197de6ce94539
   kind: font

@@ -107,6 +107,16 @@ main.container { flex: 1 0 auto; }
 
 /* Sand band (frame_class tone-muted): upstream's footer colour behind a section. */
 .tpl-tone-muted { background: var(--footer); border-radius: var(--radius-xl); padding-inline: 40px; }
+/* The grey italic second line of a heading (grey-600) reads 3.2:1 on the page and 2.9:1 on the
+   sand band, which no live page uses (QA round, every variant in every tone): a shade darker
+   there (3.4:1), the same light italic. */
+.tpl-tone-muted :is(.h2, .phero__title) em { color: #877e74; }
+/* An editor's own Form element has no info column beside it: the form and its heading stand as one
+   centred column of the form's width instead of leaving the right half of the grid empty. */
+.contact--form { grid-template-columns: minmax(0, 610px); justify-content: center; }
+/* The product screens of "How it works" sit on the painted stage, where the brand-ink ring read
+   2.7:1 against the paint: their focus ring is ink (5:1 and more on every part of the painting). */
+.hiw__stage :focus-visible { outline-color: var(--grey-900); }
 
 /* ------------------------------------------------------------------ hero: the panel opens to full width */
 
@@ -515,11 +525,22 @@ a.bcard__link:hover .bcard__media img { transform: scale(1.03); }
 .marquee:has(ve-editable-text) { -webkit-mask-image: none; mask-image: none; }
 .marquee__track:has(ve-editable-text) { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 10px; animation: none; }
 .marquee__track:has(ve-editable-text) > .tcard[aria-hidden="true"] { display: none; }
+/* A heading only screen readers get (the workflows grid's "All workflows") stands above its
+   section while editing, so it can be edited in place (it was a 1 px box). */
+.visually-hidden:has(ve-editable-text) { position: static; width: auto; height: auto; margin: 0 0 16px; clip: auto; clip-path: none; overflow: visible; white-space: normal; grid-column: 1 / -1; font-size: 1.1rem; }
 .pricing__fields { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--grey-600); }
 /* The Visual Editor stores what an editable shows (its innerText), and innerText carries CSS
    text-transform: an uppercase label edited in place would be saved in capitals. Editables show
    the field as typed. */
 ve-editable-text { text-transform: none !important; }
+/* Headlines are edited raw: "Porcelain|*veneers*" is one word with its markers, and the editor's
+   contenteditable breaks a word that does not fit anywhere (overflow-wrap: break-word inside the
+   component's shadow root, out of reach of page CSS). Other templates set such headlines, while
+   editing, no larger than their column can hold the template's widest raw word, sizing them
+   against the heading as a size container. Not here: every display heading of this template sizes
+   to its content (a flex or grid item), and a size container would collapse it to nothing. The
+   widest raw word ("Questions|answered.", 8.9 em in DM Sans) fits every heading column, so no word
+   breaks (edit frames of 1040 and 1440 px checked, QA round 2026-10-25). */
 /* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
    edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
    the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on

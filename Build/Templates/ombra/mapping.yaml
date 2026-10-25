@@ -1627,6 +1627,10 @@ library:
         - {fields: {kicker: V, title: Amontillado, accent: twelve years old, category: From, text: 'Dry, nutty and long, poured with the grain ice and the chestnuts roasted at the edge of the hearth.', value: 'Montilla — solera'}}
         - {fields: {kicker: VI, title: Pear eau-de-vie, accent: from the orchard, category: From, text: 'Distilled from the orchard’s own pears and served cold in a small glass, as the fire is banked.', value: 'The house — 2024'}}
   # Room photograph with notes: the longest night, the counter as one table, three notes below.
+  # The photo's left edge holds a lit candle exactly where the caption sits (bottom left), behind
+  # the italic line at every width from 1024 px. The reference crops that strip and the woodpile
+  # below away (crop = sys_file_reference.crop, the image editor's own field): the caption lies on
+  # the dark room and the fire stays in view at every width.
   - key: banner
     ctype: webcon_templates_banner
     layout: 11
@@ -1640,7 +1644,7 @@ library:
       cta_link: '{{page:reserve}}'
     files:
       image:
-        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-fire-e7830194.webp', alt: 'Oak and vine cuttings burning high in the brick hearth behind the laid counter'}
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-fire-e7830194.webp', alt: 'Oak and vine cuttings burning high in the brick hearth behind the laid counter', crop: {default: {cropArea: {x: 0.12, y: 0, width: 0.88, height: 0.84}, selectedRatio: 'NaN', focusArea: null}}}
     collections:
       webcon_items:
         - {fields: {title: One seating, text: 'Everyone sits down at seven and nobody hurries: the second seating is not served that night, so the evening can run as long as it likes.'}}

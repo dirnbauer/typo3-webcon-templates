@@ -652,11 +652,14 @@ assets:
   - source: licences/npm/@fontsource/source-sans-3/LICENSE
     sha256: 18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3
     kind: licence
+    decision: replace
+    replacement: licences/OFL-SourceSans3.txt
     licence: OFL-1.1
     licenceUrl: https://openfontlicense.org
-    author: Adobe (Paul D. Hunt), Source Sans 3 Project Authors
-    origin: '@fontsource/source-sans-3 (npm) LICENSE'
+    author: Adobe
+    origin: 'github.com/adobe-fonts/source-sans LICENSE.md @ca29c267aed34e82052d7ca5e027cf0e714c0f11 (2024-02-26, unchanged on branch release at 87b37a2, checked 2026-10-25)'
     aiGenerated: false
     generator: ''
     modifications: none
     target: Resources/Public/Themes/Ombra/Fonts/OFL-SourceSans3.txt
+    notes: 'The @fontsource LICENSE starts with "Google Inc." and names no copyright holder; the shipped text is Adobe''s own OFL file for Source Sans (sha256 56af9b9c…a6328), whose first line is the copyright statement: "Copyright 2010-2024 Adobe (http://www.adobe.com/), with Reserved Font Name ''Source''." The font files are unchanged (@fontsource builds of the same family).'

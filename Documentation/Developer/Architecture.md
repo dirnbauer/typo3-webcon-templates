@@ -81,7 +81,8 @@ Swissfolio is GPL-3.0-only and lost on beauty).
   `derived/<name>.webp` source (bytes in `Build/Templates/<slug>/derived/`, `licence:
   generated`, `aiGenerated: true`), referenced from the mapping by fixture path. Result: 250
   AI-generated content images in nine templates after the finishing round (2026-10-25),
-  replacements included (Halftone has none);
+  replacements included (Halftone has none on its pages: its five, added the same day, illustrate
+  only the element library's special issue about a fictional island, which no photograph can show);
   every one is on its site's credits page and in the notices. No pictured person is real;
   portraits show fictional people.
 
@@ -106,9 +107,13 @@ Classes/
   Command/ScheduleCleanupTaskCommand.php      webcon-templates:forms:schedule-cleanup (provisions the scheduler task)
   Command/RefreshLibraryLabelsCommand.php     webcon-templates:library:refresh (flushes l10n + desiderio_library, §7)
   Command/SeedOverviewCommand.php, Overview/  webcon-templates:overview:seed (lab overview page on the Desiderio site, §7)
+  Command/PurgeFilesCommand.php, Seeding/UnusedFilePurger.php   webcon-templates:files:purge (unused files of the FAL folders, §7)
+  Command/WarmLibraryInternalCommand.php, Frontend/LibraryPreviewUrl.php   webcon-templates:library:warm-internal (§7)
   Form/Finisher/StoreSubmissionFinisher.php   form finisher StoreSubmission → webcon_templates_submission
+  Form/Finisher/ReceiverEmailFinisher.php     EmailToReceiver: skipped on a template site without a real recipient (§3 forms, E-mail)
+  Form/Storage/FormDataFolderStorageAdapter.php   decorates core's database storage: the Form data folders as wizard locations
   Form/EventListener/                 TemplateFormGuard (Form element select), ConfigureTemplateFormEmail (placeholders → site settings)
-  Form/Retention/SubmissionCleanupService.php, Form/Model/ (RetentionPeriod, StoragePidList, …), Form/SubmissionSerializer.php
+  Form/Retention/SubmissionCleanupService.php, Form/Model/ (RetentionPeriod, StoragePidList, ReceiverAddress, …), Form/SubmissionSerializer.php
   Task/DeleteOldFormSubmissionsTask.php       native TCA scheduler task (only with EXT:scheduler; not a DI service)
   Seeding/FormDefinitionSeeder.php    Forms/<Theme>/*.form.yaml → form_definition records in the Form data folder
   Frontend/PreviewHeaderData.php     USER: the theme's page.headerData on the element library preview page (§7)
@@ -126,7 +131,8 @@ Configuration/
   page.tsconfig                      global leak guard (hide our CTypes and form definitions on non-template sites)
   TCA/Overrides/tt_content.php       wizard group 'webcon_templates'
   TCA/webcon_templates_submission.php stored form submissions (read-only; ext_tables.sql adds the retention index)
-  TCA/Overrides/form_definition.php  rootLevel -1: form definitions may live in the Form data folders
+  TCA/Overrides/form_definition.php  rootLevel -1: form definitions may live in the Form data folders;
+                                     versioningWS_alwaysAllowLiveEdit: saved from a workspace, live at once
   TCA/Overrides/tx_scheduler_task_webcon_templates.php   task type "Delete old form submissions" + its columns
   Form/WebconTemplates/config.yaml   EXT:form set: StoreSubmission finisher + its form editor config, registers no folder (+ renderer.typoscript → lib.webconTemplatesForm)
   Form/Template<Theme>/config.yaml   EXT:form set per theme: registers no folder since the definitions are records (room for theme-only form config)
@@ -268,8 +274,37 @@ mailed and confirmed. Where things live:
   element already has always stays. The site travels in the flexform data structure identifier
   (`webcon-templates-form-folder`). TSconfig cannot list record uids (they differ per installation),
   and a `keepItems` with file paths would hide the records; `check-consistency.php` fails on either.
-  To offer an editor's new form (Forms module, pid 0) on a template site, move its record into the
-  template's Form data folder (List module: cut, paste).
+  A new form lands in a template's folder when the editor picks it in the create wizard (*New
+  forms*, below); one created at the root level is moved there with the List module (cut, paste).
+- *New forms (2026-10-25):* core's `DatabaseStorageAdapter` (14.3) offers one storage location, the
+  root level, and writes every new record to pid 0, although the create and duplicate wizards render
+  a "Location" select for every location an adapter lists and `FormPersistenceManager::save()` hands
+  the chosen one to the adapter (`StorageContext::$pid`). `BeforeFormIsCreatedEvent` cannot place a
+  record (it fires before the record exists and carries no pid), and guessing "the template the editor
+  last worked on" would silently hide a form meant for another site (a non-template site's Form element
+  offers no template record). So `Classes/Form/Storage/FormDataFolderStorageAdapter.php` decorates
+  core's adapter (Symfony `#[AsDecorator]`: same type `database`, same priority, it takes core's place
+  in the adapter chain, the adapter chain being EXT:form's extension point for storages, Feature
+  #108653) and delegates every call, except: `getFormManagerOptions()` lists core's location first
+  (the wizard's default stays the root level) and then each Form data folder that exists and that
+  the editor may write to (core's `DatabasePermissionChecker`: table access, web mount, page),
+  labelled "<root page title> › Form data", e.g. "Template: Odera (dental studio) › Form data";
+  `isAllowedStorageLocation()` accepts those folders; `write()` of a NEW form with a folder as
+  location lets core create the record (persistence guard included) and then moves it with a
+  DataHandler `move` command, as the seeder does. If the move fails, the form stays at the root level
+  (logged). The interface and the adapter are `@internal` in 14.3: re-check this class on every core
+  update, and drop it when core honours `StorageContext::$pid`. Verified: the wizard (owner's session,
+  read-only, not finished) shows the eleven locations; a create through the persistence manager with
+  location 7923 wrote the record into 7923, from workspace 4.
+- *Workspaces (2026-10-25):* `form_definition` is not workspace-versioned, and DataHandler refused
+  every save of it from a workspace ("Editing live record is not allowed"; sys_log 466336, the
+  owner's session in "AI Review Test", 12:14). `Configuration/TCA/Overrides/form_definition.php`
+  sets `versioningWS_alwaysAllowLiveEdit`, the flag core gives `be_users`, `sys_filemounts` or
+  `sys_webhook`: a workspace member edits the live record, so a form saved from a workspace is live
+  at once (forms are configuration, as before). Verified with the CLI admin in a temporary
+  workspace 4 (`setTemporaryWorkspace`, nothing written to `be_users`), through the persistence
+  manager the Forms module uses: create (location 7923), update (form editor save path) and delete
+  (form manager path) succeeded, no sys_log error; the throwaway record was removed.
 - *Submissions:* table `webcon_templates_submission` (plain TCA, `Configuration/TCA/`; no Content
   Blocks: one flat, read-only table needs none of its features): form identifier and label, site
   identifier, page uid, the submitted values as labelled JSON (`[{identifier, label, type, value,
@@ -291,8 +326,29 @@ mailed and confirmed. Where things live:
   `webconTemplates.forms.receiverAddress/-Name`, `senderAddress/-Name` (base set), applied by
   `ConfigureTemplateFormEmail` on template sites, replacing only the placeholders (an address an
   editor typed in the Forms module stays). Empty sender setting → `MAIL defaultMailFromAddress`.
-  Nothing set in the lab: DDEV mail ends in Mailpit, the deployed lab writes the mbox sink
-  (`TYPO3_MAIL_TRANSPORT` unset).
+- **Decision (2026-10-25) — mail only with a real recipient.** A template site without a receiver
+  sends nothing; the stored submission is the copy that counts. `EmailToReceiver`'s implementation
+  is `Classes/Form/Finisher/ReceiverEmailFinisher.php` (core's `EmailFinisher`, registered in
+  `Configuration/Form/WebconTemplates/config.yaml`), whose `isEnabled()` — core's own switch,
+  asked by `AbstractFinisher::execute()` before anything runs — applies the site settings exactly as
+  `ConfigureTemplateFormEmail` will, resolves the recipients as core does (`{field}` placeholders,
+  invalid entries dropped) and answers false when none reaches a person (`Form/Model/ReceiverAddress`:
+  example.com/.net/.org and sub-domains, `.example`, `.test`, `.invalid`, `.localhost` never do).
+  StoreSubmission before it has stored the record, Confirmation after it still runs; the forms log
+  says "EmailToReceiver skipped" (counts only). Every other site gets core's finisher unchanged; an
+  address an editor typed counts as real; when a mail goes out, the listener also drops reserved
+  recipients next to the real ones. Why not an event: `BeforeEmailFinisherInitializedEvent` fires
+  inside the finisher, after the enable check, and cannot skip it; `AfterFormIsBuiltEvent` has no
+  request (no site); and finisher objects expose no options to a listener. Unit test:
+  `Tests/Unit/Form/ReceiverDecisionTest.php`. **To enable mails on a site:** set
+  `webconTemplates.forms.receiverAddress` (and `-Name`, best also `senderAddress`, else
+  `MAIL defaultMailFromAddress`, else the `no-reply@example.com` placeholder stays the From) in
+  `config/sites/template-<slug>/settings.yaml`, e.g. `'%env(TEMPLATE_FORMS_RECEIVER)%'`, then flush the
+  system caches (site settings are cached in `cache.core` under a key that does not change with
+  `settings.yaml`) or deploy. Verified in the lab (Fernlow /book, Mailpit API): without the setting,
+  record stored, confirmation shown, no mail; with a temporary `settings.yaml`
+  (`forms-check@webconsulting-typo3-lab.ddev.site`), one mail to it, Reply-To the visitor; after
+  removing it, no mail again. The four test records and the test mail were deleted.
 - *Friendly Captcha: not added.* The keys are a Free plan (1,000 requests a month, one domain,
   non-commercial) shared with the live Desiderio and camp forms; the widget brings its own look into
   ten designs; every template site config would need the `%env()%` keys. The honeypot, the
@@ -305,11 +361,8 @@ mailed and confirmed. Where things live:
   as core's partial since 14.2). Confirmations stay honest: fictional business, stored for 3
   months, nobody answers.
 
-*Workspaces:* the Forms module saves a database definition only in the Live workspace. Core's
-`form_definition` is not workspace-aware and has no `versioningWS_alwaysAllowLiveEdit`, so a save
-from any other workspace fails ("Editing live record is not allowed" in sys_log; seen with the
-lab's backend session in the "AI Review Test" workspace). Switch to Live to edit a form; allowing
-live edits from workspaces would be a separate owner decision (one TCA flag).
+*Workspaces (superseded 2026-10-25, see "Workspaces" above):* until the TCA flag, the Forms module
+saved a database definition only in the Live workspace.
 
 *Verified 2026-10-25 (lab, TYPO3 14.3.10):* 21 records seeded into 7920–7926/7928/7929 (Halftone
 has no forms), every Form element points at its record, the Forms module lists each form once
@@ -318,7 +371,7 @@ eight, a Desiderio element only the Desiderio YAML forms. Edit through core's st
 module's save path): the frontend showed the new submit label, the seeder's dry run skipped
 `form:booking` as "changed in the Forms module"; after the revert it reported it unchanged.
 Playwright submitted 14 forms (one or more per template) with "Test Person / test@example.com":
-14 records in the right folders (labelled JSON, name, e-mail, site, page), 14 mails in Mailpit
+14 records in the right folders (labelled JSON, name, e-mail, site, page), 14 mails in Mailpit (before the "mail only with a real recipient" decision)
 (to the placeholder, Reply-To the visitor), every theme's confirmation; a filled honeypot (Odera,
 Parley waitlist) stored and mailed nothing. Cleanup: dry run counted 14 expired + 1 editor-deleted,
 the scheduler task (`scheduler:execute --task=11`) deleted all 15, a second run deleted 0.
@@ -434,6 +487,21 @@ mapped to `text`, which the FAQ form does not show; they are `content` now).
   - `ve-editable-text { text-transform: none !important; }` in every theme: the editor stores the
     editable's `innerText`, which carries CSS `text-transform`, so an uppercase label edited in
     place was saved in capitals (found on Halftone's desk heading).
+  - (QA round, 2026-10-25) Headlines are edited raw, so a line marker joins two words into one
+    ("Porcelain|*veneers*"), and the editor's contenteditable breaks a word that does not fit
+    anywhere: `overflow-wrap: break-word` sits on the span inside `ve-editable-text`'s shadow root,
+    which page CSS cannot reach (Odera's page bands and FAQ heads broke mid-word at 1280 and 1680
+    px). Each theme's "Visual Editor" section therefore sizes an editable headline with markers
+    (`:is(h1, h2, h3) > ve-editable-text:is([value*="|"], [value*="*"])`) to `min(1em, N cqi)` of
+    its heading (`container-type: inline-size` on the heading, while editing only), N = 100 / (the
+    widest raw headline word in em × 1.04): Odera per kind of heading (page bands 10.2, booking heads
+    11.8, section heads 12, opening 14.2, team 15.2, banner 16.7), Yoga Fitness 11, Ombra 11.8,
+    Fernlow 14.2, Ocra 15.1, Quell 16, Atelier Kō 17.6, Halftone 18.2 (canvas `measureText` of every
+    header word, markers kept, in the heading's font). A heading that sizes to its content (a flex
+    or grid item without a definite width) is left out by class: as a size container it collapses
+    to nothing (probed on every live page at 1440, 1024 and 768 px). Parley and Quiet Pages have only
+    such display headings and no rule; their widest raw words fit every heading column. Only the
+    editing view changes; a headline whose raw word is wider than its kind's widest needs a smaller N.
   - Not editable inline by design: menus and listing cards of other pages (titles, abstracts,
     authors of the pages they link), values that only feed attributes or links (`alt`, `#topic=`
     keys), and site settings (brand, footer description).
@@ -801,7 +869,11 @@ other, so no new Composer dependency). Where reality forced a choice:
 - **JSON additions** (all optional): pages `doktype`, `hidden`, `fields`, `files`; content
   `table` (records other than tt_content, e.g. sys_category in the data folder),
   `imageorient`, `hidden`, `flexform` (`{sheet: {field: value}}` → pi_flexform, e.g. the form
-  CE's `settings.persistenceIdentifier`); collection items `key`, `hidden`. The one page with
+  CE's `settings.persistenceIdentifier`); collection items `key`, `hidden`; file references
+  `crop` (QA round, 2026-10-25: `sys_file_reference.crop` in the image editor's format, e.g.
+  `{default: {cropArea: {x: 0.12, y: 0, width: 0.88, height: 0.84}}}`, the image's focus for that
+  reference only; compared as data, and a file without `crop` keeps its fixture hash and leaves
+  the crop alone; first use: Ombra's library banner, whose candle sat behind the caption). The one page with
   slug `/` is the root; other top-level pages become its children (after its own). A missing
   404 page (root+1) or data folder (root+2) is added with defaults. New placeholder
   `{{record:<pageKey>/<recordKey>}}` → bare uid (relation fields, e.g. a shortcut's `records`).
@@ -830,6 +902,22 @@ other, so no new Composer dependency). Where reality forced a choice:
   `var/transient` and `addFile(…, removeOriginal: false)`; metadata alternative/title only
   when the file is first added (editors may change it). A JSON `alt` that is absent leaves the
   reference's alternative NULL (inherits the metadata); `""` writes an empty one (decorative).
+- **Unused files (2026-10-25): `webcon-templates:files:purge --template=<slug>|--all [--dry-run]
+  [--allow-production]`** (`Classes/Command/PurgeFilesCommand.php`, `Classes/Seeding/UnusedFilePurger.php`).
+  A reseed never deletes the file a changed fixture replaced (the new one gets a new content-addressed
+  name), so superseded files pile up in `fileadmin/webcon-templates/<slug>/`. The command deletes,
+  through FAL (`ResourceStorage::deleteFile`: file, `sys_file`, metadata, processed files), every file
+  of those folders that nothing uses: no `sys_file_reference` with `deleted = 0` in any workspace (a
+  draft keeps its files; an orphan reference is kept rather than guessed about; deleted references do
+  not count) and no soft reference in `sys_refindex` from another table (`t3://file` links). It
+  re-checks each file just before deleting it, reports files, size, unused, unused size and deleted
+  per template (`-v` lists the files), takes the seeder's lock (`SeedSiteCommand::LOCK_ID`) so it never
+  runs while a seed imports files it has not referenced yet, and deletes nothing in the Production
+  context without `--allow-production` (a dry run needs no flag). `overview/` (the overview seeder's)
+  and other folders are never scanned. Same logic as the lab's hand purge (`Build/.cache/final/fal-purge.php`,
+  which it replaces). Verified in the lab: `--all --dry-run` 465 files, 49.6 MB, 0 unused (purged by
+  hand earlier); a copied probe in quiet-pages/ was reported (1, 190 KB), the hand script agreed, the
+  command deleted it (row and file gone); the Production guard refused the delete and allowed the dry run.
 - **Dropped values (review round):** a column or file field the previous run seeded and the site
   definition no longer sets goes back to its TCA default / loses its references (the fixture is the
   truth: Odera's Team band kept the lounge photo and frame label after they left the JSON). Columns
@@ -950,12 +1038,63 @@ This extension stays standalone: it plugs in without depending on Desiderio.
   equal to `Library/de.<snake>.xlf`, every element with a preview URL that answers 200 with the
   site's `data-tpl-template`; `shoot-library.mjs` 98 of 98 ok; `desiderio:library:warm` 98 warmed,
   0 failed. Contact sheet: `Build/.cache/final/libraries.jpg` (lab, git-ignored).
+- **Decision (2026-10-25, later) — Halftone's library grows from 4 to 8, from the free edition only.**
+  A news magazine's editors need more than a page head, stories, figures and bylines, so Halftone
+  skins four more archetypes, each built only from parts the FREE repo (v1.1.2) already has: the
+  label box (`.kicker`, `--spot`), the plate head's upper-case grotesque, upstream's mono
+  figcaption (caption + credit), 2px rules and hairlines, `.article-body`, the byline card
+  (`Molecule/Author`). Nothing from Halftone Pro (no series, tag or contributor pages, search,
+  pull quotes, callouts). Shared ints with Halftone's words, no new int: **banner 12** "The
+  picture" (one photograph across the page, caption and credit under it, notes; no type on the
+  photo, so no scrim), **gallery 11** "Photo essay" (numbered pictures, one across the measure then
+  two side by side, `.ht-essay__plates`), **statement 10** "Editor's note" (label box, standfirst,
+  the letter in `.article-body`, signed by its first note as a byline card) and **contact 15** "Tip
+  line" (ways to reach the desk as masthead rows, the post address; Halftone has no forms, so the
+  theme set disables `records` for this type and the skin never renders one). The theme set lists
+  their Content Blocks sets (layer 2), keeps them, names variants and tones; `archetypes.json`
+  names Halftone in the variants' `templates`. Library records 102 (Halftone 8, in the same special
+  issue about the fictional island of Ennerholm). The picture and the photo essay need pictures of
+  a place that does not exist, so they are generated (5, `image-prompts.json`, `derived/library-*`),
+  credited as "Generated image (GPT Image 2.5), not a photograph" beside each and listed in the
+  colophon's picture credits; Halftone's pages keep only the real Wikimedia photographs. No page
+  uses the new elements (upstream parity). Verified: seed twice (24 changes, then 0), the list
+  endpoint from the colophon's edit frame lists 8 with Halftone's German labels and four groups
+  (Bildredaktion, Impressum, Newsdesk, Schlussredaktion), `shoot-library.mjs` 8 of 8, axe 0
+  serious/critical on all 8 previews in light and dark at 1280 and 390, FormEngine and wizard on
+  7070/7073: 8 archetypes + 5 core types, no form.
 - **Labels and caches.** Edited picker labels need `webcon-templates:library:refresh`
   (`Classes/Command/RefreshLibraryLabelsCommand.php`): it flushes exactly TYPO3's `l10n` cache
   (keyed by file, language and domain, not by mtime) and then Desiderio's `desiderio_library`
   index (keyed by the labels file's mtime, but built from the l10n texts, so it would keep the
   stale texts under the new key); both are in the group "system". Then `desiderio:library:warm`.
   Trap index: AddingATemplate.md §14.
+- **Decision (2026-10-25) — warming in production: `webcon-templates:library:warm-internal`.**
+  `desiderio:library:warm` requests the public preview URLs, and in production basic auth answers
+  401, also from inside the container through Apache. `Classes/Command/WarmLibraryInternalCommand.php`
+  starts PHP's built-in server on 127.0.0.1 (default port 8099; document root `public/`; a router it
+  writes to `var/transient/` for the run marks every request HTTPS and requires `public/index.php`),
+  requests each live record of each template site's library folder at the URL the "+" panel loads
+  (`Classes/Frontend/LibraryPreviewUrl.php`, a copy of Desiderio's `PreviewUrlBuilder`: type,
+  elPreview, cHash) with the site's own Host header, stops the server and prints per site the records,
+  warmed, failed, time and the page cache entries tagged `pageId_<folder>`. Options: `--site`,
+  `--port`, `--php`, `--memory-limit` (1G), `--timeout` (300 s per preview). The child server gets
+  the command's `TYPO3_CONTEXT`.
+  *Shared cache entries, checked before choosing it:* TYPO3 14.3 keys the page cache by project path,
+  page id, page type, frontend groups, mount point, site identifier, the **configured** language base
+  (`siteBase`, so the base variant, not the request's scheme or host), static and cHash-relevant
+  dynamic arguments, sys_template rows and the TypoScript condition results
+  (`PrepareTypoScriptFrontendRendering::createPageCacheIdentifier()`). A built-in-server request
+  with the same host, HTTPS and query, in the same context, computes the same identifier as Apache,
+  so the in-process alternative (a frontend sub-request from CLI) was not needed. Verified in the lab
+  (2026-10-25, Fernlow, folder 7903): the two URL builders agree for all 11 records; entries tagged
+  `pageId_7903` flushed, `warm-internal` wrote 11 (28.5 s, the first 7.3 s), 11 requests through
+  ddev-router and Apache afterwards left the identifier/expiry list byte-identical (no new entry, no
+  re-render; 1.4–1.7 s each under qemu against 3.1 s cold); the HTML Apache served from those entries
+  equals a cold Apache render byte for byte (no `127.0.0.1`, no port, https base). The same check on
+  Yoga Fitness (13): identical. All ten: 102 of 102 warmed. Run it as the web server's user (files the
+  first render writes to `var/cache/` must stay writable for Apache) and with the container's
+  environment; a run that overlaps someone's cache flush loses the entries written before the flush
+  (seen once on a busy lab: 3 of 13 left).
 
 **Decision (2026-10-25) — self-explaining root page titles.** The page tree shows each root as
 "Template: <Name> (<vertical>)" (`pages.title`); the frontend does not change: the visible root name
@@ -1080,6 +1219,25 @@ Display headings get `text-wrap: balance` (no orphan word).
 - (2026-10-25) Punctuation glued to an inline-block phrase (Fernlow's underlined words) stays in
   the flow inside a `nowrap` wrapper; the line can only break after an inline-block when their
   common parent allows it.
+- (QA round, 2026-10-25) **Every variant in every tone the backend offers is drawn.** The ten
+  sites were rendered with a copy of a seeded record for each layout int × frame_class × media
+  side the theme set's TSconfig offers (1,054 combinations, "Standard" 0 included; throwaway pages
+  in a scratch folder, removed afterwards) at 1440, 1024, 768 and 390 px, and checked for hidden
+  or zero images, content beyond the viewport, text on text, empty grid tracks, text below 3:1
+  (pixels behind the text, the text hidden) and focus rings against their ground. The breaks were
+  all in combinations no page uses: a section drawn for one ground and offered on another (Odera:
+  booking form, visit cards, treatments and reviews on ivory or sand, team, prices, posts and
+  notes on ultramarine and charcoal; Quell's opening and note on paper and sage; Ocra's
+  floating-label form on the sand card; Parley's grey heading italics on the sand band), a row
+  that does not follow its count (Quell's single person on tablets, Parley's lone Form element,
+  Halftone's desk index in a narrow column) and focus rings in the ground's colour (Odera posts,
+  Fernlow's sun sheet, Ocra's ink card, Yoga Fitness' featured plan and event photos, Parley's
+  painted stage). Each fix sits in the theme's `overrides.css` and is scoped to the combination
+  (a tone class, `:not(.dark, .blue)`, a count), so the live pages look the same at rest (home
+  captures at 1440 and 390 compared pixel by pixel before and after); only focus rings that were
+  invisible on a live section changed (Ocra, Yoga Fitness, Parley). A section that keeps its own ground on
+  every tone (Odera's visit cards, Quell's opening photo) sets its own text colour instead of
+  inheriting the tone's.
 
 ## 10. JavaScript
 
@@ -1136,6 +1294,34 @@ with `topic`), Quell 3.7, Parley 3.9, Fernlow 4.8, Ocra 5.2, Odera 5.4, Atelier 
 load on demand on top. Known difference: the shared `reveal` fires on the first visible pixel,
 upstream observers used a negative `rootMargin`, so sections rise slightly earlier than in the
 originals.
+
+**Decision (2026-10-25, contrast round) — motion states meet AA too; Odera's two axe items.**
+A scroll-linked state is a reading state: a visitor can stop scrolling anywhere, and the words of
+a sentence that inks as it scrolls are read before they are inked.
+- *Word fill (Odera statement 10, `Odera/fill`): a real failure, fixed.* Upstream greys the words
+  still to come at 20 % ink (1.5:1 on ivory), so with motion allowed the sentence failed axe until
+  it was fully inked; reduced motion showed it inked. The words now fill from the theme's muted
+  grey to the text colour (`overrides.css`, "Word fill"), every state 4.5:1 or more although WCAG
+  asks 3:1 at 34 px and up (ivory 5.2 → 15.6, sand 4.6 → 13.6, charcoal 6.6 → 15.6, ultramarine
+  4.6 → 7.4; the em words 5.2 → 6.4 on ivory, 5.5 → 8.8 on charcoal), and the fill still reads as a
+  fill. Each pair interpolates without a lighter midpoint (channels move one way, or the lightest
+  end is an end point), so no transition step drops below its start. Verified with axe on the
+  section at three scroll states (to come, half, inked) in all four tones, motion allowed and
+  reduced, 1440 and 390: 0 findings (the "+4" disc of the faces, sand in every tone, keeps an ink
+  number now).
+- *Hero address (pinned hero from 1024 px): a false positive at rest, plus a small real overlap,
+  fixed.* axe ignores `clip-path`, so it measured the address against the photo's `#2e2924` box,
+  which the clip keeps on the right half: at rest the address sits on ivory (5.2:1 label, 15.6:1
+  lines). The static state already painted that ivory under the address; the pinned scene now does
+  too. Real: while the seam opened, upstream's fade (over the first 20 % of the pin) still showed
+  the address at up to 35 % while the photo slid under it (about 100 px of scroll at 1440 × 900).
+  (QA round, 2026-10-25) The address is now wiped at the seam as the ink headline is, never
+  faded: `Odera/pin-hero` sets `--seam-x` (the photo's edge in px) and `.hero-where` clips its
+  right side there (`clip-path: inset(… calc(100% + var(--pad) - var(--seam-x)) …)`, the address
+  starts at the hero's `--pad`), at full opacity. So at every scroll position each letter is drawn
+  in full ink on its painted ivory or not at all, and the painted ivory never lies on the photo.
+  Verified with motion allowed at 1440 × 900: axe colour contrast in the hero at scroll 0, 60, 120
+  and 200 px, 0 findings each, and the stills (whole address, whole, whole, wiped at the seam).
 
 ## 11. Page templates
 
@@ -1289,15 +1475,18 @@ throwaway scripts in `Build/.cache/final/` (git-ignored; copy the method, not th
 8. Element library on all ten (`library-check.mjs`, from each root's edit frame with the stored
    backend session; read-only, no workspace or language switch): the list lists exactly the theme
    set's CTypes with the site's labels and a working preview each; `shoot-library.mjs` per site;
-   `desiderio:library:warm` per site; a contact sheet of 3–4 previews per template
-   (`libraries.jpg`).
+   `desiderio:library:warm` per site (`webcon-templates:library:warm-internal` where the public URL
+   is behind basic auth); a contact sheet of 3–4 previews per template (`libraries.jpg`).
 9. Forms: one submission on two templates (`form-submit.mjs`, "Test Person", test@example.com)
-   lands in the right Form data folder with its mail in Mailpit; delete the records as an editor
-   would, then `webcon-templates:forms:cleanup` removes them; the scheduler task "Delete old form
-   submissions" lists the ten folders and 3 months.
-10. Files: `fal-purge.php` (dry run, then `--apply`) deletes superseded fixtures in
-    `fileadmin/webcon-templates/<slug>/` that no live reference uses; a seed dry run afterwards
-    still plans 0 changes. The overview folder belongs to the overview seeder.
+   lands in the right Form data folder, with no mail in Mailpit while the site sets no
+   `webconTemplates.forms.receiverAddress` (one mail to it with a temporary `settings.yaml`, flush the
+   system caches before and after); delete the records as an editor would, then
+   `webcon-templates:forms:cleanup` removes them; the scheduler task "Delete old form submissions"
+   lists the ten folders and 3 months.
+10. Files: `webcon-templates:files:purge --all --dry-run`, then without `--dry-run` (§7, unused
+    files), deletes superseded fixtures in `fileadmin/webcon-templates/<slug>/` that no live
+    reference uses; a seed dry run afterwards still plans 0 changes. The overview folder belongs to
+    the overview seeder.
 
 **Integration, 2026-10-25 (second round).** Steps 1–2, 4–5 and 8–10 passed: `site:seed --all` twice
 (0 changes on all ten, a dry run after the purge too); 249 template URLs (237 pages, 2 link pages,
@@ -1331,7 +1520,47 @@ files (2.6 MB) purged.
   fail on a cold render), and refresh XLIFF without the schema rebuild by deleting
   `var/cache/data/l10n/*` (+ `cache:flush -g pages`; `-g l10n` is not a group).
 
-## 14. Footprint (measured 2026-10-25, all ten templates finished, 237 pages)
+## 14. Footprint
+
+### Re-measured 2026-10-25, 21:46–22:10 (after the second round)
+
+Lab, TYPO3 14.3.10, PHP 8.5, after a full flush (system caches rebuilt by the first request at
+21:46); files in `var/cache/code/`:
+
+| Cache | 2026-10-25, 21:46 | 2026-10-25, before the second round | Note |
+|---|---|---|---|
+| `core/TcaSchema_*.php` | 289,806,839 B | 288,275,845 B | **this extension's share: 13,859,506 B (13.2 MiB)** — the schema built in memory from the loaded TCA is 289,806,837 B with the extension and 275,947,331 B without its 3 tables (item, fact, submission), 19 types (18 CTypes + the scheduler task type), its CType items and the 6 columns only it uses (`webcon_items`, `webcon_facts`, 4 `tx_scheduler_task` columns) |
+| `core/ContentBlocks_Compiled.php` | 12,467,598 B | 12,461,881 B | |
+| `core/tca_base_*.php` | 6,165,165 B | 6,146,421 B | |
+| `typoscript/` per template site | 5.82–5.91 MB | 5.76–5.86 MB | 13 files: include tree `site-template-setup-template-<slug>.php` 4,302,073 B (quell) – 4,355,636 B (quiet-pages), resolved setup 1.49–1.52 MB, constants 0.07 MB (was 0.05: the element library and forms settings); the first site after a flush also writes the shared files |
+| `typoscript/` other sites | desiderio 8.70 MB, camino 6.48 MB, astryx 8.49 MB | 8.69, 6.48, 8.48 MB | `/templates/` is a Desiderio page, so it writes Desiderio's 22 files |
+
+The earlier "+21.3 MB" compared two lab states taken at different times (other packages changed
+in between); the in-place share above is the number to quote. Method:
+`Build/.cache/final/schema-share.php` (two `TcaSchemaBuilder::buildFromStructure()` runs, `var_export`
+as `TcaSchemaFactory::load()` writes it; peak 610 MB, 11–13 s each).
+
+Per page-cache-cold request (after `cache:flush -g pages`, system caches warm; PHP-FPM "last request
+memory"; median of three runs):
+
+| Page | Memory | Time (median) |
+|---|---|---|
+| template homes (odera, ombra, quell, fernlow, atelier-ko, ocra, halftone, quiet-pages, yoga-fitness) | 61–62 MB | 5.7–10.5 s |
+| parley home | 50 MB | 4.5 s |
+| `/templates/` (overview, Desiderio site) | 71 MB | 11.7 s |
+| camino / desiderio home / astryx | 65 / 63 / 70 MB | 4.3 / 5.2 / 5.0 s |
+
+Memory is unchanged for nine homes (61 MB before; Parley went from 61 to 50 MB in all three
+runs and in an isolated `php -S` run). The times are not comparable with the earlier 2.2–3.7 s: two
+other sessions drove Playwright and Visual Editor traffic in the same qemu container during the runs
+(single requests varied by 2–5×); compare times only within one run. Method:
+`Build/.cache/final/measure.php`, now with `/templates/`, and — the FPM pool is shared — the worker
+is the one whose request counter moved and whose request duration is closest to curl's total time;
+a run where another site's files landed in the window (odera +27 files once) or a value of 0/32 MB
+was attributed to the wrong worker, hence the median. Raw runs: `measure3.txt`, `measure-run1.txt`,
+`measure-run2.txt` (lab, git-ignored).
+
+### Measured 2026-10-25, before the second round (all ten templates finished, 237 pages)
 
 Lab, TYPO3 14.3, after one full flush; files in `var/cache/code/`:
 
@@ -1350,6 +1579,5 @@ smallest in the lab because the base set loads no fluid_styled_content and no Co
 virtual set. The numbers did not move between the integration round (2026-10-24, 186 pages) and
 the finishing round: pages and content are data, not configuration. Method:
 `Build/.cache/final/measure.php` (FPM status `?full&json`, the worker whose request counter moved).
-Not re-measured after the second round of 2026-10-25, which added the table
-`webcon_templates_submission`, four `tx_scheduler_task` columns, the preview page type and the
-core text variant "Note" (no new tt_content column, no new CType).
+The second round of 2026-10-25 (the table `webcon_templates_submission`, four `tx_scheduler_task`
+columns, the preview page type, the core text variant "Note") is in the 21:46 numbers above.

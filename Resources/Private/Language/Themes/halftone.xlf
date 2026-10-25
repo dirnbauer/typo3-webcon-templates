@@ -308,5 +308,61 @@
         <source>Desk index: one row per chosen page with its line and story count (pick the desks, then the colophon)</source>
       </segment>
     </unit>
+    <unit id="gallery.position">
+      <notes>
+        <note>Number of a picture in a photo essay (gallery); position and total are named arguments.</note>
+      </notes>
+      <segment>
+        <source>{position} of {total}</source>
+      </segment>
+    </unit>
+    <unit id="contact.post">
+      <notes>
+        <note>Label of the post address in a tip line (contact).</note>
+      </notes>
+      <segment>
+        <source>By post</source>
+      </segment>
+    </unit>
+    <unit id="ctype.banner">
+      <segment>
+        <source>The picture</source>
+      </segment>
+    </unit>
+    <unit id="ctype.gallery">
+      <segment>
+        <source>Photo essay</source>
+      </segment>
+    </unit>
+    <unit id="ctype.statement">
+      <segment>
+        <source>Editor’s note</source>
+      </segment>
+    </unit>
+    <unit id="ctype.contact">
+      <segment>
+        <source>Tip line</source>
+      </segment>
+    </unit>
+    <unit id="variant.banner.12">
+      <segment>
+        <source>The picture: one photograph across the page, caption and credit under it, notes</source>
+      </segment>
+    </unit>
+    <unit id="variant.gallery.11">
+      <segment>
+        <source>Photo essay: numbered pictures with captions and credits</source>
+      </segment>
+    </unit>
+    <unit id="variant.statement.10">
+      <segment>
+        <source>Editor’s note: label box, standfirst, letter, signed by the first note</source>
+      </segment>
+    </unit>
+    <unit id="variant.contact.15">
+      <segment>
+        <source>Tip line: ways to reach the desk and the post address (no form)</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

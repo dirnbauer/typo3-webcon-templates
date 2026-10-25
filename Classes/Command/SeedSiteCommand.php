@@ -45,7 +45,8 @@ use Webconsulting\WebconTemplates\Seeding\SiteSeeder;
 )]
 final class SeedSiteCommand extends Command
 {
-    private const string LOCK_ID = 'webcon_templates_site_seed';
+    /** Also taken by webcon-templates:files:purge, so a purge never runs while a seed imports files. */
+    public const string LOCK_ID = 'webcon_templates_site_seed';
 
     public function __construct(
         private readonly SiteSeeder $seeder,

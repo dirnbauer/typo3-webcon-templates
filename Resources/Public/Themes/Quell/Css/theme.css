@@ -262,6 +262,10 @@ h1.big, h2.big, h3.big { font-weight: 400; }
 .tone-paper { --bg: #e4e6e1; --ink: #0d1113; --dim: rgba(13, 17, 19, .58); --dim-text: rgba(13, 17, 19, .72); --line: rgba(13, 17, 19, .28); --accent: #3f5d4f; --err: #9b2c22; background: var(--bg); color: var(--ink); }
 .tone-sage { --bg: #a9c2b5; --ink: #0d1113; --dim: rgba(13, 17, 19, .62); --dim-text: rgba(13, 17, 19, .74); --line: rgba(13, 17, 19, .3); --accent: #0d1113; --err: #6e1a12; background: var(--bg); color: var(--ink); }
 .tone-paper .ph, .tone-sage .ph { background: rgba(13, 17, 19, .12); }
+/* The opening's stage (the name over the vault) is a photograph whatever the tone: it keeps the
+   night tokens, or the paper and sage tones drew the name and the copyright line in ink on the dark
+   photo (1:1; QA round, every variant in every tone, 2026-10-25). The intro below is on the tone. */
+.hero:is(.tone-paper, .tone-sage) .stage { --ink: #e4e6e1; --dim: rgba(228, 230, 225, .4); --dim-text: rgba(228, 230, 225, .72); --line: rgba(228, 230, 225, .3); --accent: #a9c2b5; color: var(--ink); }
 /* Placeholders: upstream's 22 % grey ("Your name", "The site, the size, the budget, and what worries
    you") read at 1.9:1, too faint for the guidance they carry; the lightest grey that passes AA on
    each tone, still well below the typed text. */
@@ -578,9 +582,10 @@ a.send:hover .arr { transform: translateX(.3em); }
 .people--n3 .persons { --cols: 3; }
 .person { display: flex; flex-direction: column; gap: .5rem; padding-top: .8rem; border-top: 1px solid var(--line); }
 .person-ph { aspect-ratio: 4 / 5; margin-bottom: .7rem; }
-/* One person ("this year's student") would stand alone in a row of four: the portrait takes the
-   head's first third and the name, role, training and bio stand beside it in the heading's column. */
-@media (min-width: 861px) {
+/* One person ("this year's student") would stand alone in a row of four (or of two on tablets,
+   561–860 px): the portrait takes the head's first third and the name, role, training and bio stand
+   beside it in the heading's column. */
+@media (min-width: 561px) {
   .people--n1 .persons { --cols: 1; }
   .people--n1 .person { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: repeat(5, auto) 1fr; column-gap: var(--gap); row-gap: .5rem; }
   .people--n1 .person > * { grid-column: 2; }
@@ -742,6 +747,16 @@ a.send:hover .arr { transform: translateX(.3em); }
    text-transform: an uppercase label edited in place would be saved in capitals. Editables show
    the field as typed. */
 ve-editable-text { text-transform: none !important; }
+/* Headlines are edited raw: "Porcelain|*veneers*" is one word with its markers, and the editor's
+   contenteditable breaks a word that does not fit anywhere (overflow-wrap: break-word inside the
+   component's shadow root, out of reach of page CSS). While editing, a headline with markers is
+   set no larger than its column can hold this template's widest raw word ("centimetres,", 6 em in
+   Archivo bold), so it wraps at spaces only. ve-editable-text exists only in the editing view:
+   live pages and the element library's previews do not change. Headings that size to their content
+   (.pg-h and those without a class: flex or grid items) are left out: a size container would
+   collapse them to nothing. */
+:is(h1, h2, h3):not(.pg-h, :not([class])):has(> ve-editable-text:is([value*="|"], [value*="*"])) { container-type: inline-size; }
+:is(h1, h2, h3):not(.pg-h, :not([class])) > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 16.0cqi); }
 /* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
    edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
    the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
@@ -756,6 +771,8 @@ html.tpl-edit:not(.tpl-preview) .menu-btn { right: 72px; }
 .qnote-in p + p { font-size: .75rem; }
 .qnote-in a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .qnote-in a:hover { text-decoration-color: currentColor; }
+/* The note in the paper or sage tone (no live page uses them) reads in the tone's own grey. */
+.qnote:is(.tone-paper, .tone-sage) .qnote-in { color: var(--dim-text); }
 @media (max-width: 760px) {
   .qnote { grid-template-columns: 1fr; }
   .qnote-in { grid-column: 1; }

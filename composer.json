@@ -27,6 +27,7 @@
         "typo3/testing-framework": "^9.5"
     },
     "suggest": {
+        "webconsulting/desiderio": "^4.25.1 provides the Visual Editor element library; each template site then lists only its own elements, in its own words (elementLibrary.onlySeeded, elementLibrary.labels)",
         "typo3/cms-scheduler": "Runs the \"Delete old form submissions\" task (stored form submissions are deleted after 3 months); without it use webcon-templates:forms:cleanup"
     },
     "autoload": {

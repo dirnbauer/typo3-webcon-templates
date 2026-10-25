@@ -25,10 +25,17 @@
 .sand { background: var(--sand); }
 
 /* Over the split hero the transparent header shows ivory on the left half anyway (the photo is
-   clipped to the right half in the static state); painting it keeps contrast checkers right. */
+   clipped to the right half in the static state); painting it keeps contrast checkers right.
+   The address too, also in the pinned scene: axe ignores clip-path and measures it against the
+   photo's dark box, which the clip keeps on the right half. While the seam opens, the address is
+   wiped at the photo's edge like the headline, never faded (upstream's opacity fade dropped the
+   ink below AA mid-scroll, axe at 60 and 120 px): the clip follows the seam (--seam-x from Odera/pin-hero; the address starts at the
+   hero's --pad), so at every scroll position each letter is drawn in full ink or not at all, and
+   the painted ivory only ever lies on ivory. */
 @media (min-width: 1024px) {
   html.tpl-js .hdr.top { background: linear-gradient(90deg, var(--ivory) 50%, transparent 50%); }
-  html:not(.pin) .hero-where { background: var(--ivory); }
+  .hero-where { background: var(--ivory); }
+  html.pin .hero-where { opacity: 1; clip-path: inset(-12px max(0px, calc(100% + var(--pad) - var(--seam-x, 100vw))) -12px -12px); }
 }
 
 /* The current page in the header menu keeps its underline. */
@@ -456,6 +463,34 @@ html.tpl-js .lines:not([data-tpl-reveal-state="out"]) .ln { padding-bottom: .26e
 @keyframes odera-from-left { from { transform: translate3d(-7vw, 0, 0); } to { transform: none; } }
 @keyframes odera-from-right { from { transform: translate3d(7vw, 0, 0); } to { transform: none; } }
 
+/* Word fill (statement variant 10, Odera/fill; motion allowed only): the sentence inks word by word
+   while it scrolls through. Upstream greys the words still to come at 20 % ink (1.5:1 on ivory),
+   unreadable and an AA failure in every state but the end. Here they start at the theme's muted
+   grey and ink to the section's text colour, so a word to come, a word in transition and an inked
+   word all read at 4.5:1 or more (WCAG asks 3:1 at this size), and the fill still shows (5.2:1 →
+   15.6:1 on ivory). The em words fill from a greyed ultramarine (5.2:1) to the accent. Each tone
+   has its pair, checked on its own ground: ivory, sand (4.6 → 13.6), charcoal (muted grey 6.6 →
+   ivory 15.6, em 5.5 → 8.8) and ultramarine (4.6 → white 7.4; em fills like the text, where
+   upstream's ultramarine em would be invisible on ultramarine). Every from/to pair moves its
+   channels one way or keeps its lightest end at an end point, so no transition step drops below
+   its from colour. */
+.wfill { --fill-from: var(--muted); --fill-to: var(--ink); --fill-em-from: #565da8; --fill-em-to: var(--blue); }
+.dark .wfill { --fill-from: var(--muted-dk); --fill-to: var(--ivory); --fill-em-from: #8a8db0; --fill-em-to: var(--blue-lt); }
+.blue .wfill { --fill-from: #c6c9ee; --fill-to: #fff; --fill-em-from: #c6c9ee; --fill-em-to: #fff; }
+.dark .wfill em { color: var(--blue-lt); }
+.blue .wfill em { color: inherit; }
+html.tpl-js .wfill .w { color: var(--fill-from); }
+html.tpl-js .wfill .w.on, html.tpl-js .wfill .lead .w { color: var(--fill-to); }
+html.tpl-js .wfill em .w { color: var(--fill-em-from); }
+html.tpl-js .wfill em .w.on { color: var(--fill-em-to); }
+/* Reduced motion after the words were split (the setting changed on an open page): fully inked. */
+@media (prefers-reduced-motion: reduce) {
+  html.tpl-js .wfill .w, html.tpl-js .wfill em .w { color: inherit; }
+}
+/* The statement's "+4" disc beside the faces is sand in every tone, so its number stays ink (on
+   the charcoal and ultramarine tones it inherited ivory or white: 1.1–1.3:1 on sand). */
+.faces .more { color: var(--ink); }
+
 /* ---------------------------------------------------------------- Visual Editor
    The editor never starts the pinned scenes, so every field they show stands still and stays
    reachable. Scoped with :has(ve-editable-text), so only the editing view changes (not the
@@ -481,6 +516,26 @@ p.dot:has(ve-editable-text) { position: relative; z-index: 4; }
    text-transform: an uppercase label edited in place would be saved in capitals. Editables show
    the field as typed. */
 ve-editable-text { text-transform: none !important; }
+/* Headlines are edited raw: "Porcelain|*veneers*" is one word with its markers, and the editor's
+   contenteditable breaks a word that does not fit anywhere (overflow-wrap: break-word inside the
+   component's shadow root, out of reach of page CSS). While editing, a headline with markers is
+   set no larger than its column can hold the widest raw word its kind of heading carries in this
+   template (em of Bodoni Moda, × 1.04): page bands "Questions,|*answered" 9.4, booking heads
+   "about|*whitening*" 8.2, section heads "After|*whitening*" 8, the opening "Smiles,|planned" 6.8,
+   the team name 6.3, the banner 5.8. So it wraps at spaces only. ve-editable-text exists only in
+   the editing view: live pages and the element library's previews do not change. The journal's
+   small eyebrow heading (.dot) sizes to its content and is left out: a size container would
+   collapse it to nothing. */
+:is(h1, h2, h3):not(.dot):has(> ve-editable-text:is([value*="|"], [value*="*"])) { container-type: inline-size; }
+:is(h1, h2, h3):not(.dot) > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 12cqi); }
+:is(h1, h2, h3).pg-h > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 10.2cqi); }
+:is(h1, h2, h3).ct-h > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 11.8cqi); }
+:is(h1, h2, h3).hero-h > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 14.2cqi); }
+:is(h1, h2, h3).tm-h > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 15.2cqi); }
+:is(h1, h2, h3).ban-h > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 16.7cqi); }
+/* The team's giant name stays on one line on the page (nowrap, upstream); its raw text is longer
+   and ran out of the editing frame ("*Who* you'll me…"): while editing it wraps at spaces. */
+.tm-h:has(> ve-editable-text) { white-space: normal; }
 /* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
    edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
    the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
@@ -500,3 +555,49 @@ section.dark + section.nt.dark, section:not(.dark, .blue, .sand, .hero) + sectio
 .nt-in a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
 .nt-in a:hover { color: var(--blue); }
 .nt.dark .nt-in a:hover { color: var(--blue-lt); }
+
+/* ---------------------------------------------------------------- Tones beyond the live pages
+   Every archetype offers the four tones (ivory, sand, charcoal, ultramarine), but upstream drew each
+   section for one ground: reviews on ultramarine, booking, treatments and visit cards on charcoal,
+   the rest on ivory. Rendering every variant in every tone (QA round, 2026-10-25) found accents in
+   the ground's own colour (ultramarine italics on ultramarine, 1:1), grey and white text on the
+   wrong ground (1.1–2.8:1), form lines and selects that vanished on ivory and a focus outline in
+   the ground's colour. Here each section gets the colours of the grounds the live pages do not
+   use; the combinations the pages use keep theirs. Accents on ultramarine use the lavender of the
+   word fill (#c6c9ee, 4.4:1, display sizes only); small text there is white at 80 % (5.4:1). */
+.blue .muted, .blue .pg-caption, .blue .pg-copy li, .blue .post-abs, .blue .fee-u, .blue .fee-rows dt small, .blue .say, .blue .tm-card p, .blue .faq details p { color: rgba(255, 255, 255, .8); }
+.blue .pg-facts dt, .blue .spec dt, .blue .st-step dt, .blue .vs-txt dt, .blue .ct-info dt, .blue .fld label, .blue .chips legend, .blue .fld .hint, .blue .credit { color: rgba(255, 255, 255, .8); }
+.blue .pg-copy li strong, .blue .pg-copy a, .blue .st-step p, .blue .tm-card .tm-cred { color: #fff; }
+.dark .pg-copy li strong, .dark .pg-copy a { color: var(--ivory); }
+.dark .pg-copy li, .dark .pg-caption, .dark .post-abs, .dark .say, .dark .tm-card p, .dark .tm-card .tm-cred, .dark .faq details p { color: var(--muted-dk); }
+.dark .pg-copy ul, .dark .pg-copy ol, .dark .pg-copy li, .dark .tm-card .tm-cred, .dark .faq-list, .dark .faq details { border-color: var(--line-dk); }
+.blue .pg-copy ul, .blue .pg-copy ol, .blue .pg-copy li, .blue .tm-card .tm-cred, .blue .faq-list, .blue .faq details, .blue .fee-groups, .blue .fee-grp, .blue .fee-rows > div, .blue .st-step { border-color: rgba(255, 255, 255, .3); }
+.blue .ban-h em, .blue .st-step h3 em, .blue .posts-head em, .blue .fee-head em, .blue .fee-title em, .blue .tm-h em, .blue .tm-card .lbl { color: #c6c9ee; }
+.dark .ban-h em, .dark .posts-head em, .dark .tm-h, .dark .tm-card .lbl { color: var(--blue-lt); }
+.blue .tm-h { color: #fff; }
+.blue .pg-copy a:hover, .blue .faq summary:hover, .blue .post:hover .post-h a { color: #c6c9ee; }
+.dark .faq summary:hover, .dark .post:hover .post-h a { color: var(--blue-lt); }
+.dark .post:has(.post-h a:focus-visible), .blue .post:has(.post-h a:focus-visible) { outline-color: var(--blue-lt); }
+/* Visit cards stay charcoal (or ultramarine) cards on every ground; their text is theirs. */
+.vs-card { color: var(--ivory); }
+/* Booking, treatments, visit cards and reviews on a light ground (ivory, sand). */
+.vs:not(.dark, .blue) .vs-head em, .ct:not(.dark, .blue) .ct-h em { color: var(--blue); }
+.tx:not(.dark, .blue) .spec dt, .ct:not(.dark, .blue) .ct-info dt, .ct:not(.dark, .blue) .fld label, .ct:not(.dark, .blue) .chips legend, .ct:not(.dark, .blue) .fld .hint, .ct:not(.dark, .blue) .credit { color: var(--muted); }
+.tx:not(.dark, .blue) .tx-list, .tx:not(.dark, .blue) .tx-list a, .ct:not(.dark, .blue) .ct-info dd a { border-color: var(--line); }
+.tx:not(.dark, .blue) .tx-list a:hover, .ct:not(.dark, .blue) .ct-info dd a:hover, .ct:not(.dark, .blue) .credit a:hover { color: var(--blue); border-color: var(--blue); }
+.ct:not(.dark, .blue) .form { border-color: rgba(26, 23, 20, .3); }
+.ct:not(.dark, .blue) .form .tab { background: var(--ink); color: var(--ivory); }
+.ct:not(.dark, .blue) .fld input, .ct:not(.dark, .blue) .fld select, .ct:not(.dark, .blue) .fld textarea { color: var(--ink); border-bottom-color: rgba(26, 23, 20, .45); }
+.ct:not(.dark, .blue) .fld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a1714' stroke-width='1.4'/%3E%3C/svg%3E"); }
+.ct:not(.dark, .blue) .fld input:focus, .ct:not(.dark, .blue) .fld select:focus, .ct:not(.dark, .blue) .fld textarea:focus { border-bottom-color: var(--blue); box-shadow: 0 1px 0 var(--blue); }
+.ct:not(.dark, .blue) .chips input:focus-visible + span { outline-color: var(--blue); }
+.rv:not(.dark, .blue) .rv-side p { color: var(--muted); }
+.rv:not(.dark, .blue) .rv-side p.dot, .rv:not(.dark, .blue) .rv-slide .lbl { color: var(--ink); }
+.rv:not(.dark, .blue) .rv-box { border-color: rgba(26, 23, 20, .3); }
+.rv:not(.dark, .blue) .rv-ctl .sq::before { border-color: var(--ink); }
+.rv:not(.dark, .blue) .rv-ctl .sq[aria-current="true"]::before { background: var(--ink); }
+.rv:not(.dark, .blue) .rv-ctl .arr { border-color: rgba(26, 23, 20, .4); }
+.rv:not(.dark, .blue) .rv-ctl .arr:hover { background: var(--ink); color: var(--ivory); }
+.rv:not(.dark, .blue) .tab { background: var(--ink); color: var(--ivory); }
+.nt.blue .nt-in { color: rgba(255, 255, 255, .8); }
+.nt.blue .nt-in a:hover { color: #fff; }

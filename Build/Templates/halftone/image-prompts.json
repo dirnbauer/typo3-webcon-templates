@@ -1,0 +1,33 @@
+{
+  "$comment": "Halftone: images generated for the element library only (mapping.yaml library:, folder 7907). The library's demo records are a special issue about Ennerholm, a fictional North Sea island, so its pictures cannot be real photographs: they are generated and credited as such on the picture and in the colophon's picture credits. Every page of the magazine keeps the 19 real Wikimedia Commons photographs (contract §2). One documentary preamble so the set reads as one night's assignment. Command: ddev typo3 sitepackage:llm:generate-image --size=1536x1024 -o packages/webcon_templates/Build/.cache/halftone/gen/<name>.png \"<preamble> <prompt>\"; checked by eye (no text, no logos, no faces close up), converted to WebP (cwebp -q 82 -metadata none) into Build/Templates/halftone/derived/<name>.webp and shipped by the importer's assets filter (assets.yaml rows with aiGenerated true).",
+  "generator": "GPT Image 2.5 (OpenAI) via nr-llm, configuration image-generation",
+  "size": "1536x1024",
+  "preamble": "Documentary news photograph for a photo-led newsmagazine, made on assignment on a small, remote North Sea island off a flat marsh coast during one stormy November night. Available light only: sodium-orange and cold white LED floodlights, wet reflections, rain and spray, deep blue-black sky, visible high-ISO film grain, slightly imperfect handheld framing, the honest look of press photography rather than advertising. Muted palette of slate, rust, wet concrete and grass green with one warm light source. People appear only small in the frame, from behind or in silhouette, in oilskins or high-visibility jackets; no recognisable faces. No text, no letters, no numbers, no signs, no logos, no watermarks anywhere in the picture.",
+  "images": [
+    {
+      "name": "library-dike-watch",
+      "use": "banner (The picture): the surge watch on the sea dike",
+      "prompt": "Wide view along the crest of a grass sea dike at one in the morning: two small figures in oilskins with head torches walk away from the camera along the crest path, waves breaking white over the stone revetment on the seaward side, spray hanging in the floodlight, the harbour lights of the island far off on the right, a low storm sky."
+    },
+    {
+      "name": "library-ferry-ramp",
+      "use": "gallery (photo essay The 23:40), plate 1: waiting at the ramp",
+      "prompt": "A small roll-on roll-off island ferry moored at a concrete ramp on the mainland at night under tall floodlights, rain falling through the light, three cars waiting in a line on the wet asphalt with their rear lights on, long reflections, the open bow door of the ferry lit from inside."
+    },
+    {
+      "name": "library-ferry-deck",
+      "use": "gallery, plate 2: the car deck",
+      "prompt": "On the open car deck of the small ferry at sea at night: lashing chains across the wet deck, the back of one deckhand in a high-visibility jacket checking a wheel chock, spray coming over the closed bow, sodium light, the dark sea beyond the rail."
+    },
+    {
+      "name": "library-ferry-wheelhouse",
+      "use": "gallery, plate 3: the wheelhouse",
+      "prompt": "Inside the dark wheelhouse of the small ferry at night, seen from behind the helm: rain-streaked front windows with a wiper mid-sweep, the faint green glow of instruments without any readable screens, the single white harbour light of the island ahead in the rain, the silhouette of the skipper's shoulder at the edge of the frame."
+    },
+    {
+      "name": "library-ferry-slipway",
+      "use": "gallery, plate 4: arrival on the island",
+      "prompt": "Arrival on the island after midnight: the ferry's ramp lowered onto a stone slipway, one farm tractor with a trailer driving off into the rain, a small lit harbour office hut beside the slipway, wet cobbles shining, a tall floodlight mast, the black water of the harbour basin."
+    }
+  ]
+}

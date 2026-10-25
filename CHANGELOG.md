@@ -2,6 +2,54 @@
 
 ## Unreleased
 
+## 1.0.0 — 2026-10-25
+
+First release: ten MIT site templates as TYPO3 v14 sites (237 pages), 18 shared archetypes,
+per-site element libraries, database forms with stored submissions and a retention task, the
+mini importer and the seeder. Requires webconsulting/desiderio ^4.25.1 for the per-site element
+library (optional otherwise).
+
+### Theme QA: hidden variant breaks, editor headlines (2026-10-25, last)
+
+- 31 breaks fixed in combinations the theme sets offer but no live page used (1,054 combinations
+  at 1440/1024/768/390): Odera tones, Quell opening and single-person team, Parley sand headings
+  and lone forms, Ocra sand form card, Halftone desk index, focus rings on several tones.
+- Visual Editor: headlines with raw `*`/`|` markers wrap at spaces, never mid-word, while editing.
+- Odera's pinned hero clips the address at the photo seam instead of fading it (AA at every scroll).
+- Seeder: optional `crop` on file references (Ombra's library banner).
+
+### Forms, files and previews in production (2026-10-25, extension fixes)
+
+- Form mail only with a real recipient: `EmailToReceiver` is `Form/Finisher/ReceiverEmailFinisher`
+  (core's EmailFinisher); on a template site without `webconTemplates.forms.receiverAddress` (and
+  without a real address typed in the Forms module) it is skipped, nothing goes to example.com, and
+  the stored submission is the copy (README, Architecture.md §3).
+- Forms module and workspaces: `form_definition` gets `versioningWS_alwaysAllowLiveEdit`, so forms
+  save from any workspace (live at once); the create and duplicate wizards offer each template's
+  Form data folder (7920–7929) as location (`Form/Storage/FormDataFolderStorageAdapter`, a decorator
+  of core's database storage).
+- `webcon-templates:files:purge --template=<slug>|--all [--dry-run] [--allow-production]` deletes the
+  files of `fileadmin/webcon-templates/<slug>/` that no live reference uses, through FAL.
+- `webcon-templates:library:warm-internal` prerenders the element library previews through PHP's
+  built-in server inside the container, past the basic auth of the public URL; the page cache
+  entries are the ones Apache serves (Architecture.md §7).
+- Ombra: Source Sans 3 ships Adobe's own OFL text (copyright Adobe, Reserved Font Name "Source")
+  instead of the @fontsource copy that named only "Google Inc."; notices regenerated.
+- Footprint re-measured (Architecture.md §14): the extension's own TcaSchema share is 13.2 MiB.
+
+### Odera motion contrast, Halftone library of eight (2026-10-25, later)
+
+- Odera's word fill (statement 10) starts every word at the theme's muted grey instead of
+  upstream's 20 % ink, so the sentence reads at 4.5:1 or more before, while and after it inks, in
+  all four tones; the "+4" faces disc keeps an ink number on every tone. The pinned hero's address
+  fades out before the opening photo reaches it and is painted on its ivory, so axe no longer
+  measures it against the clipped photo (Architecture.md §10, contrast round).
+- Halftone skins four more archetypes from its free edition's own parts: the picture (banner 12),
+  photo essay (gallery 11), editor's note (statement 10) and tip line (contact 15, no form). Theme
+  set, Content Blocks sets, labels (`Library/halftone.xlf` + de, group "News desk") and four new
+  library records of the Ennerholm special issue (102 records in all) with five generated pictures,
+  credited beside each and in the colophon (Architecture.md §7).
+
 ### Element library, real forms, thank-you notes (round of 2026-10-25)
 
 - Element library for the Visual Editor's "+" panel (Architecture.md §7): the extension registers

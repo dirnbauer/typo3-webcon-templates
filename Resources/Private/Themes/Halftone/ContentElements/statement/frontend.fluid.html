@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Editor's note (statement, variant 10): a short letter at the text measure, set like the head and
+    body of an article. The label box (eyebrow, e.g. "From the editor"), the headline in the
+    article head's grotesque, the standfirst in Spectral (lead), the letter in upstream's
+    .article-body (bodytext), then the signature on the 2px rule that closes an article: the first
+    note as a byline card (title = name, kicker = role, text = one line about her, image = the
+    portrait plate) and the mono dateline (note), then one mono link on (cta).
+    header_layout 1 makes the headline the page's h1, 100 hides it.
+</f:comment>
+<f:variable name="titled" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<section id="c{data.uid}" class="ht-letter max-w-content mx-auto mt-16 px-4 sm:mt-24"{f:if(condition: titled, then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <halftone:atom.kicker text="{data.eyebrow}"><f:if condition="{data.eyebrow}"><f:editMode>{data -> f:render.text(field: 'eyebrow')}</f:editMode></f:if></halftone:atom.kicker>
+    <f:if condition="{titled}"><halftone:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="font-ui text-[clamp(2rem,5.2vw,3.25rem)] leading-[0.95] font-extrabold tracking-[-0.03em]{f:if(condition: data.eyebrow, then: ' mt-3')}">{data -> f:render.text(field: 'header')}</halftone:atom.heading></f:if>
+    <f:if condition="{data.lead}"><p class="mt-5 text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{data -> f:render.text(field: 'lead')}</p></f:if>
+    <f:if condition="{data.bodytext}"><div class="article-body mt-7">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+    <f:if condition="{data.webcon_items} || {data.note} || {data.cta_link.url}">
+        <div class="border-foreground mt-10 border-t-2 pt-5">
+            <f:for each="{data.webcon_items}" as="signer" iteration="i"><f:if condition="{i.isFirst}"><halftone:molecule.author item="{signer}" role="{signer.kicker}" links="{false}"><f:if condition="{signer.kicker}"><f:editMode>{signer -> f:render.text(field: 'kicker')}</f:editMode></f:if></halftone:molecule.author></f:if></f:for>
+            <f:if condition="{data.note}"><p class="text-muted mt-4 font-mono text-[0.6875rem] uppercase">{data -> f:render.text(field: 'note')}</p></f:if>
+            <f:if condition="{data.cta_link.url}"><p class="mt-4 font-mono text-xs uppercase"><f:link.typolink parameter="{data.cta_link}" class="hover:text-primary inline-block py-1.5">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></p></f:if>
+        </div>
+    </f:if>
+</section>
+</html>

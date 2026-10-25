@@ -334,7 +334,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 | Files | Licence | Copyright |
 |---|---|---|
 | cormorant-garamond-latin-400-italic.woff, cormorant-garamond-latin-400-italic.woff2, cormorant-garamond-latin-400-normal.woff, cormorant-garamond-latin-400-normal.woff2, cormorant-garamond-latin-600-normal.woff, cormorant-garamond-latin-600-normal.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/Ombra/Fonts/OFL-CormorantGaramond.txt` | Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) |
-| source-sans-3-latin-400-normal.woff, source-sans-3-latin-400-normal.woff2, source-sans-3-latin-600-normal.woff, source-sans-3-latin-600-normal.woff2 | [SIL Open Font License 1.1](#licence-f25ec76f), `Resources/Public/Themes/Ombra/Fonts/OFL-SourceSans3.txt` |  |
+| source-sans-3-latin-400-normal.woff, source-sans-3-latin-400-normal.woff2, source-sans-3-latin-600-normal.woff, source-sans-3-latin-600-normal.woff2 | [SIL Open Font License 1.1](#licence-b6b934ac), `Resources/Public/Themes/Ombra/Fonts/OFL-SourceSans3.txt` | Copyright 2010-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries. |
 
 ### Images and media
 
@@ -1266,6 +1266,11 @@ under an invented byline.
 | `flinders-street-1927.3twNvh--_Z1pOqAW.avif` | content flinders-street-1927 | Victoria State Transport Authority, restored by Adam Cuerden | [PDM-1.0](https://creativecommons.org/publicdomain/mark/1.0/) | <https://commons.wikimedia.org/wiki/File:Flinders_Street_Station,_Melbourne,_at_the_intersection_of_Swanston_Street_and_Flinders_Street,_1927_-_Glass_plate.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
 | `kreiensen-1963.3fdzIFn2_YrOHx.avif` | content kreiensen-1963 | Michael Gäbler | [CC-BY-3.0](https://creativecommons.org/licenses/by/3.0/) | <https://commons.wikimedia.org/wiki/File:Railway_station_Kreiensen_1963.JPG> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
 | `library-byline.webp` | content library-byline | ondelva | [MIT](https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE) | ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs, portrait-linnea-holm) | mirrored and the background recoloured by webconsulting, converted to WebP |
+| `library-dike-watch.webp` | content library-dike-watch | webconsulting (AI-generated) | generated | Build/Templates/halftone/image-prompts.json (library-dike-watch) | converted from PNG to WebP |
+| `library-ferry-deck.webp` | content library-ferry-deck | webconsulting (AI-generated) | generated | Build/Templates/halftone/image-prompts.json (library-ferry-deck) | converted from PNG to WebP |
+| `library-ferry-ramp.webp` | content library-ferry-ramp | webconsulting (AI-generated) | generated | Build/Templates/halftone/image-prompts.json (library-ferry-ramp) | converted from PNG to WebP |
+| `library-ferry-slipway.webp` | content library-ferry-slipway | webconsulting (AI-generated) | generated | Build/Templates/halftone/image-prompts.json (library-ferry-slipway) | converted from PNG to WebP |
+| `library-ferry-wheelhouse.webp` | content library-ferry-wheelhouse | webconsulting (AI-generated) | generated | Build/Templates/halftone/image-prompts.json (library-ferry-wheelhouse) | converted from PNG to WebP |
 | `lightning-over-the-mole.DJH9n5a1_ZBgwkX.avif` | content lightning-over-the-mole | Maxime Raynal from France | [CC-BY-2.0](https://creativecommons.org/licenses/by/2.0/) | <https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
 | `one-island-two-directions.246eQL0p_Z1tGW4l.avif` | content one-island-two-directions | Diliff | [CC-BY-3.0](https://creativecommons.org/licenses/by/3.0/) | <https://commons.wikimedia.org/wiki/File:Clapham_Common_Tube_Station_Platforms_-_Oct_2007.jpg> | cropped to 3:2 and converted to AVIF by the Halftone theme; converted to WebP |
 | `portrait-arun-pelletier.BxNa0O_I_Z22rkFy.avif` | content portrait-arun-pelletier | ondelva | [MIT](https://github.com/ondelva/astro-theme-halftone/blob/d389a3d049b1754c42b0ba103bc644a8b3b4683a/LICENSE) | ondelva/astro-theme-halftone@d389a3d (scripts/make-sample-plates.mjs) | none (drawn by the theme, converted to WebP) |
@@ -2333,100 +2338,6 @@ with others.
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
 fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-```
-
-### SIL Open Font License 1.1 <a id="licence-f25ec76f"></a>
-
-```text
-Google Inc.
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The

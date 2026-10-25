@@ -534,6 +534,14 @@ button.facet {
    text-transform: an uppercase label edited in place would be saved in capitals. Editables show
    the field as typed. */
 ve-editable-text { text-transform: none !important; }
+/* Headlines are edited raw: "Porcelain|*veneers*" is one word with its markers, and the editor's
+   contenteditable breaks a word that does not fit anywhere (overflow-wrap: break-word inside the
+   component's shadow root, out of reach of page CSS). Other templates set such headlines, while
+   editing, no larger than their column can hold the template's widest raw word, sizing them
+   against the heading as a size container. Not here: every display heading of this template sizes
+   to its content (a flex or grid item), and a size container would collapse it to nothing. The
+   widest raw word ("Contributors", 5.6 em in Newsreader) fits every heading column, so no word
+   breaks (edit frames of 1040 and 1440 px checked, QA round 2026-10-25). */
 /* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
    edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
    the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on

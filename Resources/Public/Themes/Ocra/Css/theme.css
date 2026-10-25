@@ -827,6 +827,20 @@ figure.pgs-media img { position: absolute; inset: 0; width: 100%; height: 100%; 
 .card.orange :is(.fgk-chip:has(input:checked), .fgk-face input:checked + svg) { color: var(--paper); }
 .card.orange .fgk :where(input, select, textarea):focus-visible { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
 .card.orange .fgk-float button[type=submit]:hover { background: var(--paper); }
+/* The floating-label form ("Write to us") on the sand card (a contact row in the default tone; the
+   live rows put it on the ink card): its white labels, lines and note vanished on sand (1.1:1, QA
+   round 2026-10-25). On sand it is ink like upstream's other forms there: labels in the muted ink,
+   ink text and lines, the orange underline on focus. */
+.card:not(.dark, .orange) .fgk-float { --fgk-ink: var(--ink); color: var(--ink); }
+.card:not(.dark, .orange) .fgk-fl :is(input, textarea) { color: var(--ink) !important; border-bottom-color: rgba(30, 26, 22, .4) !important; }
+.card:not(.dark, .orange) .fgk-fl span, .card:not(.dark, .orange) .fgk-fl :is(input, textarea):is(:focus, :not(:placeholder-shown)) + span { color: var(--fgk-muted); }
+.card:not(.dark, .orange) .fgk-float :is(.fgk-note, .fgk-status, .fgk-sent .fgk-small) { color: var(--fgk-muted); }
+.card:not(.dark, .orange) .fgk-float .fgk-ghost { color: var(--ink); border-color: rgba(30, 26, 22, .4); }
+.card:not(.dark, .orange) .fgk-float button[type=submit] { color: var(--paper); background: var(--ink); }
+.card:not(.dark, .orange) .fgk-float button[type=submit]:hover { color: var(--ink); background: var(--orange-soft); }
+/* Links on the ink card and the ink opening hours (the privacy link under "Write to us", the phone
+   and address of a visit row) took upstream's ink focus ring, invisible on ink (1:1): white there. */
+:is(.card.dark, .visit.is-ink .hours) :focus-visible { outline-color: #fff; }
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1000px) {
@@ -885,6 +899,16 @@ figure.pgs-media img { position: absolute; inset: 0; width: 100%; height: 100%; 
    text-transform: an uppercase label edited in place would be saved in capitals. Editables show
    the field as typed. */
 ve-editable-text { text-transform: none !important; }
+/* Headlines are edited raw: "Porcelain|*veneers*" is one word with its markers, and the editor's
+   contenteditable breaks a word that does not fit anywhere (overflow-wrap: break-word inside the
+   component's shadow root, out of reach of page CSS). While editing, a headline with markers is
+   set no larger than its column can hold this template's widest raw word ("commissions", 6.4 em in
+   Inter bold), so it wraps at spaces only. ve-editable-text exists only in the editing view: live
+   pages and the element library's previews do not change. Headings that size to their content
+   (.pg-h, .pgs-h, .next-h, .tile-h and those without a class: flex or grid items) are left out: a
+   size container would collapse them to nothing. */
+:is(h1, h2, h3):not(.pg-h, .pgs-h, .next-h, .tile-h, :not([class])):has(> ve-editable-text:is([value*="|"], [value*="*"])) { container-type: inline-size; }
+:is(h1, h2, h3):not(.pg-h, .pgs-h, .next-h, .tile-h, :not([class])) > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 15.1cqi); }
 /* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
    edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
    the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on
