@@ -1,0 +1,46 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Tip line (contact, variant 15): how to reach a desk, in the wide measure. The heading on the 2px
+    rule of a desk bar with a mono folio beside it (eyebrow, e.g. "Read by two editors"); then, from
+    64rem in two columns, the standfirst (lead) and the text in upstream's .article-body (bodytext:
+    what to send, how sources are protected) with one mono link on (cta), and the ways in as the
+    masthead's rows: label in mono capitals, the address in bold grotesque (linked when the
+    contact detail has a link), a mono line under it (detail); the post address last.
+    Halftone has no forms: the element's form relation is never rendered (the theme set disables it).
+    header_layout 1 makes the heading the page's h1, 100 hides it.
+</f:comment>
+<f:variable name="titled" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<section id="c{data.uid}" class="ht-tips max-w-wide mx-auto mt-16 px-4 sm:mt-24"{f:if(condition: titled, then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <f:if condition="{titled} || {data.eyebrow}">
+        <f:comment>Molecule/DeskBar's markup, with the folio editable in place (the molecule takes it as a string).</f:comment>
+        <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b-2 border-current pb-2">
+            <f:if condition="{titled}"><halftone:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="font-ui text-base font-extrabold uppercase">{data -> f:render.text(field: 'header')}</halftone:atom.heading></f:if>
+            <f:if condition="{data.eyebrow}"><span class="text-muted font-mono text-xs">{data -> f:render.text(field: 'eyebrow')}</span></f:if>
+        </div>
+    </f:if>
+    <div class="mt-7 grid gap-x-10 gap-y-10 lg:grid-cols-[minmax(0,var(--content-width))_minmax(0,1fr)]">
+        <div class="min-w-0">
+            <f:if condition="{data.lead}"><p class="text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{data -> f:render.text(field: 'lead')}</p></f:if>
+            <f:if condition="{data.bodytext}"><div class="article-body mt-5">{data -> f:render.text(field: 'bodytext')}</div></f:if>
+            <f:if condition="{data.cta_link.url}"><p class="mt-6 font-mono text-xs uppercase"><f:link.typolink parameter="{data.cta_link}" class="hover:text-primary inline-block py-1.5">{data -> f:render.text(field: 'cta_label')}</f:link.typolink></p></f:if>
+        </div>
+        <f:if condition="{data.webcon_facts} || {data.address}">
+            <dl class="min-w-0">
+                <f:for each="{data.webcon_facts}" as="way">
+                    <div class="border-border border-b py-4 first:pt-0">
+                        <dt class="font-mono text-xs font-semibold uppercase">{way -> f:render.text(field: 'label')}</dt>
+                        <dd class="font-ui mt-1.5 text-[1.0625rem] leading-snug font-bold"><f:if condition="{way.link.url}"><f:then><f:link.typolink parameter="{way.link}" class="hover:text-primary underline underline-offset-[0.15em]">{way -> f:render.text(field: 'value')}</f:link.typolink></f:then><f:else>{way -> f:render.text(field: 'value')}</f:else></f:if></dd>
+                        <f:if condition="{way.detail}"><dd class="text-muted mt-1 font-mono text-[0.625rem] leading-snug">{way -> f:render.text(field: 'detail')}</dd></f:if>
+                    </div>
+                </f:for>
+                <f:if condition="{data.address}">
+                    <div class="py-4">
+                        <dt class="font-mono text-xs font-semibold uppercase">{f:translate(key: 'contact.post', domain: 'webcon_templates.themes.halftone')}</dt>
+                        <dd class="font-ui mt-1.5 text-[0.9375rem] leading-snug">{data -> f:render.text(field: 'address')}</dd>
+                    </div>
+                </f:if>
+            </dl>
+        </f:if>
+    </div>
+</section>
+</html>

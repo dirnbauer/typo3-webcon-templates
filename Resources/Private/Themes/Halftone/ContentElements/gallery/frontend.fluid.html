@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:halftone="http://typo3.org/ns/Webconsulting/WebconTemplates/Components/Halftone/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:comment>
+    Photo essay (gallery, variant 11): a sequence of pictures read in order, in the wide measure.
+    The head is the photo essay strip's (posts 13) without the plate: the spot-red label box
+    (eyebrow, else "Photo essay"), the upper-case headline, a standfirst (lead) and the mono folio
+    (caption: who made the pictures, where, when). Then the pictures as a numbered list: one across
+    the measure, then two side by side (overrides.css .ht-essay__plates; a last picture alone
+    takes the row), each with upstream's mono figcaption: its number ("2 of 5"), the caption (the
+    file reference's description) and the credit (its title).
+    header_layout 1 makes the headline the page's h1, 100 hides it.
+</f:comment>
+<f:variable name="titled" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
+<f:variable name="total" value="{data.images -> f:count()}" />
+<section id="c{data.uid}" class="ht-essay max-w-wide mx-auto mt-16 px-4 sm:mt-24"{f:if(condition: titled, then: ' aria-labelledby="c{data.uid}-h"') -> f:format.raw()}>
+    <div class="max-w-content">
+        <f:if condition="{data.eyebrow}">
+            <f:then><halftone:atom.kicker text="{data.eyebrow}" spot="{true}"><f:editMode>{data -> f:render.text(field: 'eyebrow')}</f:editMode></halftone:atom.kicker></f:then>
+            <f:else><halftone:atom.kicker text="{f:translate(key: 'posts.photoEssay', domain: 'webcon_templates.themes.halftone')}" spot="{true}" /></f:else>
+        </f:if>
+        <f:if condition="{titled}"><halftone:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="font-ui mt-3 max-w-[36rem] text-[clamp(1.75rem,4.6vw,3rem)] leading-[0.95] font-extrabold tracking-[-0.025em] uppercase">{data -> f:render.text(field: 'header')}</halftone:atom.heading></f:if>
+        <f:if condition="{data.lead}"><p class="mt-5 text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{data -> f:render.text(field: 'lead')}</p></f:if>
+        <f:if condition="{data.caption}"><p class="text-muted mt-6 font-mono text-[0.6875rem] uppercase">{data -> f:render.text(field: 'caption')}</p></f:if>
+    </div>
+    <f:if condition="{total}">
+        <ol class="ht-essay__plates mt-10" role="list">
+            <f:for each="{data.images}" as="file" iteration="i">
+                <f:comment>Across the measure: the first of every three, and a last picture left alone in its row.</f:comment>
+                <f:variable name="slot" value="{i.index % 3}" />
+                <f:variable name="wide" value="{f:if(condition: '{slot} == 0 || ({i.isLast} && {slot} == 1)', then: 1, else: 0)}" />
+                <li>
+                    <figure>
+                        <f:if condition="{wide}">
+                            <f:then><halftone:atom.picture image="{file}" focus="1" maxWidth="2400" sizes="(min-width: 72rem) 70rem, 100vw" class="aspect-[3/2] w-full object-cover" /></f:then>
+                            <f:else><halftone:atom.picture image="{file}" focus="1" maxWidth="1600" sizes="(min-width: 72rem) 34rem, (min-width: 40rem) 48vw, 100vw" class="aspect-[3/2] w-full object-cover" /></f:else>
+                        </f:if>
+                        <figcaption class="text-muted mt-2 font-mono text-[0.6875rem] leading-snug"><span class="text-foreground font-semibold uppercase">{f:translate(key: 'gallery.position', domain: 'webcon_templates.themes.halftone', arguments: {position: i.cycle, total: total})}</span><f:if condition="{file.description}"><span> · {file.description}</span></f:if><f:if condition="{file.title}"><span class="opacity-80"> {file.title}</span></f:if></figcaption>
+                    </figure>
+                </li>
+            </f:for>
+        </ol>
+    </f:if>
+</section>
+</html>

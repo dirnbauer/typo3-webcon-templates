@@ -129,9 +129,12 @@ settings:
   # E-mail of the template forms (Architecture.md §3, forms). The definitions
   # carry safe placeholders (forms@example.com, no-reply@example.com); a value
   # here replaces the placeholder on this site (ConfigureTemplateFormEmail),
-  # an address an editor typed in the Forms module stays. Empty sender: the
-  # installation's MAIL defaultMailFromAddress. Never commit a real personal
-  # address; '%env(NAME)%' works in a site's settings.yaml.
+  # an address an editor typed in the Forms module stays. Empty receiver (and
+  # no real address typed in the Forms module): no mail at all, the
+  # EmailToReceiver finisher is skipped (ReceiverEmailFinisher) and the stored
+  # submission is the copy. Empty sender: the installation's MAIL
+  # defaultMailFromAddress. Never commit a real personal address;
+  # '%env(NAME)%' works in a site's settings.yaml.
   webconTemplates.forms.receiverAddress:
     type: string
     default: ''

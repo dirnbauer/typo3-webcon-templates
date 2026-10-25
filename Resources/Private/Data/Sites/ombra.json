@@ -3330,7 +3330,19 @@
         "image": [
           {
             "src": "EXT:webcon_templates/Resources/Private/Fixtures/Ombra/ombra-fire-e7830194.webp",
-            "alt": "Oak and vine cuttings burning high in the brick hearth behind the laid counter"
+            "alt": "Oak and vine cuttings burning high in the brick hearth behind the laid counter",
+            "crop": {
+              "default": {
+                "cropArea": {
+                  "x": 0.12,
+                  "y": 0,
+                  "width": 0.88,
+                  "height": 0.84
+                },
+                "selectedRatio": "NaN",
+                "focusArea": null
+              }
+            }
           }
         ]
       },

@@ -726,6 +726,8 @@ dialog.fl-menu::backdrop { background: rgba(43, 24, 48, .22); }
 .arrows button:disabled { cursor: default; color: rgba(184, 30, 82, .38); }
 .arrows button:disabled:hover { transform: none; background: var(--card); color: rgba(184, 30, 82, .38); }
 .quotes:focus-visible { outline-color: var(--butter); }
+/* On the sun sheet (the reviews' sunny tone, no live page uses it) a butter ring read 1.4:1. */
+.sheet.t-sun .quotes:focus-visible { outline-color: var(--ink); }
 /* The context after a reviewer's name: upstream's 90 % white on berry is 4.3:1; full white, still
    set apart by its regular weight. */
 .q figcaption span { opacity: 1; }
@@ -1061,6 +1063,15 @@ dialog.fl-menu::backdrop { background: rgba(43, 24, 48, .22); }
    text-transform: an uppercase label edited in place would be saved in capitals. Editables show
    the field as typed. */
 ve-editable-text { text-transform: none !important; }
+/* Headlines are edited raw: "Porcelain|*veneers*" is one word with its markers, and the editor's
+   contenteditable breaks a word that does not fit anywhere (overflow-wrap: break-word inside the
+   component's shadow root, out of reach of page CSS). While editing, a headline with markers is
+   set no larger than its column can hold this template's widest raw word ("*something*?", 6.8 em
+   in Lexend), so it wraps at spaces only. ve-editable-text exists only in the editing view: live
+   pages and the element library's previews do not change. Headings that size to their content
+   (.h2: flex or grid items) are left out: a size container would collapse them to nothing. */
+:is(h1, h2, h3):not(.h2):has(> ve-editable-text:is([value*="|"], [value*="*"])) { container-type: inline-size; }
+:is(h1, h2, h3):not(.h2) > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 14.2cqi); }
 /* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
    edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
    the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on

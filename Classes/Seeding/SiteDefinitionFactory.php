@@ -480,6 +480,7 @@ final class SiteDefinitionFactory
                 is_string($file['title'] ?? null) ? $file['title'] : null,
                 is_string($file['description'] ?? null) ? $file['description'] : null,
                 is_string($file['link'] ?? null) ? $file['link'] : null,
+                is_array($file['crop'] ?? null) ? (json_encode($file['crop'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) ?: null) : null,
             );
         }
 

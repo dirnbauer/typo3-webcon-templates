@@ -101,5 +101,105 @@
         <source>Masthead</source>
       </segment>
     </unit>
+    <unit id="webcon_templates_banner.title">
+      <segment>
+        <source>The picture</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.description">
+      <segment>
+        <source>Renders one photograph across the page, the way the magazine runs a picture between its desks: the rubric in the spot-red label box and an upper-case headline above it, the caption and the credit in mono under it, then a standfirst in Spectral, up to four notes on hairlines (a mono label, what, the detail) and one mono link on. No type sits on the photograph. Use it for: the picture of the week, a picture between two desk blocks, the one photograph a story is remembered by.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.short">
+      <segment>
+        <source>One **photograph across the page** with its rubric and headline above, the **caption and credit** in mono below and a few notes. Ideal for *the picture of the week*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.keywords">
+      <segment>
+        <source>the picture | photograph | full-bleed photo | caption | credit | picture of the week | wide image | banner | photo band | picture desk || image | photo | picture | full width | edge to edge | figcaption | photo credit | photographer | rubric | label box | headline | standfirst | notes | where and when | surge | dike | storm | night photo | between desks | single image</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.group">
+      <segment>
+        <source>Picture desk</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.title">
+      <segment>
+        <source>Photo essay</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.description">
+      <segment>
+        <source>Renders a photo essay in the wide measure: the spot-red label box, an upper-case headline, a standfirst in Spectral and a mono folio, then the pictures as a numbered sequence, one across the measure and two side by side, each with its number, caption and credit in mono. A last picture alone takes the whole row. Use it for: a night, a journey or a place told in four to nine pictures, the pictures of a report, an assignment of the picture desk.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.short">
+      <segment>
+        <source>A **numbered sequence of pictures**, one across the measure and two side by side, each with its **caption and credit**. Ideal for *a night or a journey* in pictures.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.keywords">
+      <segment>
+        <source>photo essay | gallery | pictures | picture sequence | captions | credits | numbered pictures | photo story | reportage | picture desk || photos | images | photographs | sequence | series | slideshow | picture grid | two up | wide picture | caption line | photographer | photo credits | folio | standfirst | label box | ferry | crossing | night | journey | assignment</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.group">
+      <segment>
+        <source>Picture desk</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment>
+        <source>Editor’s note</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment>
+        <source>Renders a short letter from the editor at the text measure: the label box, a headline in the article head’s grotesque, a standfirst in Spectral and the letter in the article body’s type, signed on the black rule that closes an article: the byline card with portrait plate, name and role, a mono dateline and one link on. Use it for: the editor’s note that opens a special issue, a word to readers, the explanation of a correction or a change.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment>
+        <source>A **short letter from the editor** with a standfirst, set like an article and **signed with the byline card** and a dateline. Ideal for *opening a special issue*.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment>
+        <source>editor’s note | from the editor | letter | standfirst | editorial | signature | special issue | intro | note to readers | dateline || letter from the editor | editor | foreword | preface | introduction | word to readers | why we did this | correction note | explanation | announcement | byline card | portrait | signed | article body | spectral | label box | issue opener | message | column | leader</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment>
+        <source>Copy desk</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment>
+        <source>Tip line</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment>
+        <source>Renders how to reach a desk: the heading on a black rule with a mono folio beside it, then a standfirst in Spectral and a short text in the article body’s type with one mono link on, and beside them the ways in as the masthead’s rows: the label in mono capitals, the address or number in bold grotesque, a mono line under it, the post address last. No form: Halftone has none. Use it for: the tip line, corrections, letters, the contact of a desk in a special issue.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment>
+        <source>The **ways to reach the desk**, e-mail, phone and post, in the masthead’s rows beside a short text on **how tips are handled**. Ideal for *the tip line* or corrections.</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment>
+        <source>tip line | tips | contact | news desk | send a tip | corrections | email | phone | post address | sources || tip-off | whistleblower | confidential | contact the desk | get in touch | write to us | letters | reader mail | duty editor | reporting | story idea | news tip | contact details | address | telephone | e-mail address | protect sources | anonymous | newsroom | hotline</source>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment>
+        <source>News desk</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

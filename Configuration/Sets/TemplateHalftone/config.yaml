@@ -8,10 +8,14 @@ label: 'Template: Halftone'
 dependencies:
   - webconsulting/webcon-templates
   # Layer 2 of the CType restriction (Architecture.md §5): the Content Blocks virtual sets of the
-  # four archetypes Halftone skins, plus the child records.
+  # eight archetypes Halftone skins, plus the child records.
   - webcon-templates/hero
   - webcon-templates/posts
   - webcon-templates/facts
   - webcon-templates/team
+  - webcon-templates/banner
+  - webcon-templates/gallery
+  - webcon-templates/statement
+  - webcon-templates/contact
   - webcon-templates/item
   - webcon-templates/fact

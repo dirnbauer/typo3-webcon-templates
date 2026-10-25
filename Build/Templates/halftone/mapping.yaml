@@ -61,6 +61,8 @@ labels:
   posts.related: {source: 'Related reading', note: 'Related list heading when the element has no header of its own.'}
   posts.fromDesk: {source: 'From the {desk} desk', note: 'Line above a photo essay strip that closes a desk front with a story from another desk.'}
   posts.allStories: {source: '{count, plural, one {The one {desk} story} other {All # {desk} stories}}', note: 'Headline of the desk tile that closes a desk block on the cover.'}
+  gallery.position: {source: '{position} of {total}', note: 'Number of a picture in a photo essay (gallery); position and total are named arguments.'}
+  contact.post: {source: 'By post', note: 'Label of the post address in a tip line (contact).'}
   article.filedTo: {source: 'Filed to', note: 'Line above the byline cards: Filed to <desk>.'}
   footer.more: {select: 'footer nav', attr: aria-label}
   footer.legal: {source: 'Legal'}
@@ -75,6 +77,10 @@ labels:
   ctype.posts: {source: 'Stories (cover, desk, rail, related)'}
   ctype.facts: {source: 'By the numbers'}
   ctype.team: {source: 'Contributors'}
+  ctype.banner: {source: 'The picture'}
+  ctype.gallery: {source: 'Photo essay'}
+  ctype.statement: {source: 'Editor’s note'}
+  ctype.contact: {source: 'Tip line'}
   variant.hero.14: {source: 'Page head: label box, title, standfirst and folio'}
   variant.posts.10: {source: 'Cover plate: wordmark, lead story and cover lines'}
   variant.posts.11: {source: 'Rail list: more from a desk (pick the desk)'}
@@ -86,6 +92,10 @@ labels:
   variant.facts.12: {source: 'Rail figures: value, label and source'}
   variant.team.12: {source: 'Masthead, grouped by title (Role: "Title, qualifier")'}
   variant.team.14: {source: 'Byline card (for the data folder)'}
+  variant.banner.12: {source: 'The picture: one photograph across the page, caption and credit under it, notes'}
+  variant.gallery.11: {source: 'Photo essay: numbered pictures with captions and credits'}
+  variant.statement.10: {source: 'Editor’s note: label box, standfirst, letter, signed by the first note'}
+  variant.contact.15: {source: 'Tip line: ways to reach the desk and the post address (no form)'}
   tone.default: {source: 'Paper'}
   focus.label: {source: 'Picture focus'}
   focus.right: {source: 'Right (default)'}
@@ -1626,7 +1636,7 @@ pages:
         header: Pictures
         bodytext: '<p>Every photograph on this site is credited beside it. Nothing is staged and nothing is composited; adjustments are limited to exposure, contrast and cropping.</p><p>The
           photographs are real, freely licensed pictures from Wikimedia Commons, credited on the plate and in full below: cropped to 3:2 and converted for the web, otherwise unaltered.
-          The contributor portraits are drawings that come with the Halftone theme by ondelva, under the MIT licence.</p><table><thead><tr><th scope="col">Picture</th><th scope="col">Photographer</th><th scope="col">Licence</th><th scope="col">Source</th></tr></thead><tbody><tr><td><a
+          The contributor portraits are drawings that come with the Halftone theme by ondelva, under the MIT licence.</p><p>The element library’s demo pictures are the one exception: they show Ennerholm, an island that does not exist, so they were generated, not photographed. Each says so beside it, and they are listed last below.</p><table><thead><tr><th scope="col">Picture</th><th scope="col">Photographer</th><th scope="col">Licence</th><th scope="col">Source</th></tr></thead><tbody><tr><td><a
           href="{{page:a-ship-that-unloads-itself}}">A ship that unloads itself</a></td><td>Gordon Leggett</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a
           href="https://commons.wikimedia.org/wiki/File:2024-09-11_HAPPINESS_BULKER_-_IMO_9919515_%E2%80%93_Port_Angeles_WA_USA.jpg">Commons</a></td></tr><tr><td><a href="{{page:bois-raquet-in-december}}">Bois
           Raquet in December</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Bois_Raquet,_in_the_High_Fens_%E2%80%93_Eifel_Nature_Park_(DSCF6655).jpg">Commons</a></td></tr><tr><td><a
@@ -1656,7 +1666,7 @@ pages:
           BY 3.0 DE</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Turbinenhaus,_Laufwasserkraftwerk_Kachlet.jpg">Commons</a></td></tr><tr><td><a href="{{page:the-water-that-cools-it}}">The
           water that cools it</a></td><td>Vasily Iakovlev</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Reftinsky_reservoir_of_Sverdlovsk_region.jpg">Commons</a></td></tr><tr><td><a
           href="{{page:the-windmill-and-the-tower}}">The windmill and the tower</a></td><td>Trougnouf (Benoit Brummer)</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td><a
-          href="https://commons.wikimedia.org/wiki/File:De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3859).jpg">Commons</a></td></tr></tbody></table>'
+          href="https://commons.wikimedia.org/wiki/File:De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3859).jpg">Commons</a></td></tr><tr><td>The surge watch on the Nord dike (The picture, element library)</td><td>none: generated by webconsulting with GPT Image 2.5 by OpenAI via nr-llm</td><td>generated, not a photograph</td><td>Halftone element library</td></tr><tr><td>Waiting for the 23:40 (Photo essay, 1 of 4, element library)</td><td>none: generated by webconsulting with GPT Image 2.5 by OpenAI via nr-llm</td><td>generated, not a photograph</td><td>Halftone element library</td></tr><tr><td>On the car deck (Photo essay, 2 of 4, element library)</td><td>none: generated by webconsulting with GPT Image 2.5 by OpenAI via nr-llm</td><td>generated, not a photograph</td><td>Halftone element library</td></tr><tr><td>In the wheelhouse (Photo essay, 3 of 4, element library)</td><td>none: generated by webconsulting with GPT Image 2.5 by OpenAI via nr-llm</td><td>generated, not a photograph</td><td>Halftone element library</td></tr><tr><td>The slipway on Ennerholm (Photo essay, 4 of 4, element library)</td><td>none: generated by webconsulting with GPT Image 2.5 by OpenAI via nr-llm</td><td>generated, not a photograph</td><td>Halftone element library</td></tr></tbody></table>'
     - key: contact
       ctype: text
       header_layout: 2
@@ -1721,7 +1731,10 @@ pages:
 # Element library (Architecture.md §7, AddingATemplate.md step 11a): one demo record per kept
 # archetype, seeded into the folder 7907 and offered in the Visual Editor's "+" panel. Content no page
 # shows: a one-night special issue about a fictional North Sea island (Ennerholm), its power line,
-# its stringer, and a photo essay strip that pairs a Transit story with a new label.
+# its stringer, and a photo essay strip that pairs a Transit story with a new label; since
+# 2026-10-25 also its picture, its photo essay, the editor's note and the news desk's tip line,
+# built only from the free edition's own parts (label box, plate head type, mono figcaption, 2px
+# rules, .article-body, the byline card). Never anything from Halftone Pro.
 library:
   # Page head (variant 14): the h1 of a new page outside the desks (here a special issue).
   - key: hero
@@ -1780,3 +1793,83 @@ library:
             links:
               - {fields: {label: Email, link: 'mailto:stringers@example.com'}}
               - {fields: {label: More from Transit, link: '{{page:transit}}'}}
+  # The picture (banner, variant 12): the surge watch across the page, caption and credit under it,
+  # the picture's notes. Ennerholm does not exist, so its pictures are generated (assets.yaml, colophon).
+  - key: banner
+    ctype: webcon_templates_banner
+    layout: 12
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: The picture
+      header: Two metres above the tide
+      caption: 'The surge watch on the Nord dike at 01:20: two wardens walk the crest while the sea breaks over the stone revetment.'
+      lead: 'At 23:10 the island council called the surge watch: a warden on every kilometre of the Nord dike until the tide turned. Wiebke Ottsen walked kilometre 3 with them. The water stopped forty centimetres below the crest.'
+      cta_label: More from Land
+      cta_link: '{{page:land}}'
+    files:
+      image:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-library-dike-watch-dc35f078.webp', alt: 'Two figures with head torches walk along the crest of a grass sea dike at night while waves break white over the stone revetment', title: 'Generated image (GPT Image 2.5), not a photograph', description: 'The surge watch on the Nord dike, Ennerholm, November 14, 2026, 01:20.'}
+    collections:
+      webcon_items:
+        - {fields: {kicker: Where, title: 'Nord dike, kilometre 3.4', text: 'The seaward crest path above Ennerholm harbour'}}
+        - {fields: {kicker: When, title: 'November 14, 2026, 01:20', text: 'High water was due at 01:52'}}
+        - {fields: {kicker: Water, title: '2.04 m above mean high tide', text: 'Harbour gauge, island council log'}}
+        - {fields: {kicker: Watch, title: '14 wardens, four hours', text: 'Volunteers on the council’s surge roster'}}
+  # Photo essay (gallery, variant 11): the last ferry in four numbered pictures with captions and credits.
+  - key: gallery
+    ctype: webcon_templates_gallery
+    layout: 11
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Photo essay
+      header: The 23:40
+      lead: 'The last boat to Ennerholm carries whoever missed the afternoon one: three cars, a vet on call, a tractor with feed for the north farms. Forty-five minutes across the sound, in four pictures.'
+      caption: 'Four pictures · from the mainland ramp to the Ennerholm slipway · November 14, 2026'
+    files:
+      images:
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-library-ferry-ramp-4dfb420c.webp', alt: 'Three cars with their rear lights on wait in the rain at a floodlit ferry ramp; the small ferry’s bow door is open and lit', title: 'Generated image (GPT Image 2.5), not a photograph', description: 'Waiting for the 23:40 at the mainland ramp: the cars board last, the tractor is already on.'}
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-library-ferry-deck-346ef3bd.webp', alt: 'A deckhand in a high-visibility jacket bends over a wheel chock on the wet car deck while spray rises over the closed bow', title: 'Generated image (GPT Image 2.5), not a photograph', description: 'Halfway across the sound the deckhand checks every chock again; the bow door takes the spray.'}
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-library-ferry-wheelhouse-791645f7.webp', alt: 'A dark wheelhouse seen from behind the helm, rain on the windows, a wiper mid-sweep and one harbour light ahead', title: 'Generated image (GPT Image 2.5), not a photograph', description: 'In the wheelhouse the skipper steers on the harbour light; twice the rain takes it out of view.'}
+        - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-library-ferry-slipway-ea632717.webp', alt: 'A tractor with a trailer drives off the ferry’s lowered ramp onto a wet slipway beside a small lit harbour hut', title: 'Generated image (GPT Image 2.5), not a photograph', description: '00:25 on Ennerholm: the ramp comes down on the slipway and the tractor leaves first.'}
+  # Editor's note (statement, variant 10): why the issue stays on one island, signed by the editor
+  # (the first note is the byline card: her name, role, a line and the masthead's portrait).
+  - key: statement
+    ctype: webcon_templates_statement
+    layout: 10
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: From the editor
+      header: Why one island, for one night
+      lead: 'Most weeks Halftone files from four desks and a dozen places. This issue stays on six square kilometres of marsh and dune, because one night there touches three of them.'
+      bodytext: '<p>Ennerholm has one ferry, one power line and one dike, and on a surge night each of them is the only one there is. We sent the stringer who lives on the island, a correspondent from the Transit desk and our picture editor, and asked them to stay up until the tide turned.</p><p>What they brought back is in four reports: the crossing, the watch on the dike, the line that keeps the harbour lit, and the people who did the work. None of it is dramatic by the standards of a storm. That is the point: this is what an ordinary bad night costs a place that is run by a few dozen people.</p>'
+      note: 'Filed from the newsroom · November 14, 2026'
+      cta_label: Letters and corrections
+      cta_link: 'mailto:editor@example.com'
+    collections:
+      webcon_items:
+        - fields: {title: Linnea Holm, kicker: Editor, text: 'She chose the pictures for this issue with Arun Pelletier, and rode the 23:40 once herself.'}
+          files:
+            image:
+              - {src: 'EXT:webcon_templates/Resources/Private/Fixtures/Halftone/halftone-portrait-linnea-holm-c2e75239.webp', alt: ''}
+  # Tip line (contact, variant 15): how to reach the news desk; Halftone has no forms, so no form.
+  - key: contact
+    ctype: webcon_templates_contact
+    layout: 15
+    header_layout: 2
+    frame_class: default
+    fields:
+      eyebrow: Read by two editors, never passed on
+      header: Tip line
+      lead: 'Seen something on the water, the rails or the grid that nobody has written down? Tell the desk. Most of our reporting starts with a tip.'
+      bodytext: '<p>Send what you saw, where and when, and a picture if you took one; say whether we may name you. Two editors read every tip, we never pass on who sent it, and we check everything before it is printed.</p><p>We cannot answer every message, and we do not pay for tips.</p>'
+      address: "Halftone, news desk\n9 Platemakers Yard\nLondon"
+      cta_label: How Halftone reports
+      cta_link: '{{page:colophon}}'
+    collections:
+      webcon_facts:
+        - {fields: {label: Email, value: tips@example.com, detail: 'Read by the duty editor, Monday to Saturday', link: 'mailto:tips@example.com'}}
+        - {fields: {label: Phone, value: '020 7946 0958', detail: 'The news desk, 09:00 to 19:00 UK time', link: 'tel:+442079460958'}}
+        - {fields: {label: Corrections, value: corrections@example.com, detail: 'Name the piece and the sentence', link: 'mailto:corrections@example.com'}}

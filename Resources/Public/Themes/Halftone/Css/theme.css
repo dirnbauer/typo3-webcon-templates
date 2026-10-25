@@ -169,6 +169,9 @@
     width: calc(var(--spacing) * 14);
     height: calc(var(--spacing) * 14);
   }
+  .max-h-\[80vh\] {
+    max-height: 80vh;
+  }
   .min-h-\[26rem\] {
     min-height: 26rem;
   }
@@ -192,6 +195,9 @@
   }
   .max-w-\[32rem\] {
     max-width: 32rem;
+  }
+  .max-w-\[36rem\] {
+    max-width: 36rem;
   }
   .max-w-\[52ch\] {
     max-width: 52ch;
@@ -298,8 +304,14 @@
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
   }
+  .gap-y-5 {
+    row-gap: calc(var(--spacing) * 5);
+  }
   .gap-y-8 {
     row-gap: calc(var(--spacing) * 8);
+  }
+  .gap-y-10 {
+    row-gap: calc(var(--spacing) * 10);
   }
   .border-t {
     border-top-style: var(--tw-border-style);
@@ -366,6 +378,9 @@
   .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
   }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
   }
@@ -383,6 +398,9 @@
   }
   .pt-4 {
     padding-top: calc(var(--spacing) * 4);
+  }
+  .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
   }
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
@@ -559,6 +577,9 @@
   .text-background {
     color: var(--background);
   }
+  .text-foreground {
+    color: var(--foreground);
+  }
   .text-muted {
     color: var(--muted);
   }
@@ -574,6 +595,12 @@
   }
   .no-underline {
     text-decoration-line: none;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .underline-offset-\[0\.15em\] {
+    text-underline-offset: 0.15em;
   }
   .opacity-80 {
     opacity: 80%;
@@ -647,6 +674,9 @@
     .sm\:mt-24 {
       margin-top: calc(var(--spacing) * 24);
     }
+    .sm\:aspect-\[2\/1\] {
+      aspect-ratio: 2/1;
+    }
     .sm\:size-16 {
       width: calc(var(--spacing) * 16);
       height: calc(var(--spacing) * 16);
@@ -665,6 +695,9 @@
     }
     .sm\:w-auto {
       width: auto;
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .sm\:grid-cols-\[7rem_1fr\] {
       grid-template-columns: 7rem 1fr;
@@ -703,6 +736,12 @@
     }
     .lg\:mt-0 {
       margin-top: 0px;
+    }
+    .lg\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-\[minmax\(0\,var\(--content-width\)\)_minmax\(0\,1fr\)\] {
+      grid-template-columns: minmax(0,var(--content-width)) minmax(0,1fr);
     }
     .lg\:grid-cols-\[minmax\(0\,var\(--content-width\)\)_var\(--rail-width\)\] {
       grid-template-columns: minmax(0,var(--content-width)) var(--rail-width);
@@ -1157,6 +1196,23 @@ body[data-tpl-template='halftone'] {
     text-align: end;
   }
 }
+/* In a column narrower than the cover's (the index on a back-of-book page) the three columns left
+   the standing line 72 px between the fixed name and folio (one word a line; QA round 2026-10-25):
+   it keeps the two-column rows until its list has room for three. */
+ol:has(> .ht-index) {
+  container-type: inline-size;
+}
+@media (min-width: 64rem) {
+  @container (max-width: 50rem) {
+    .ht-index {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+    .ht-index > :nth-child(3) {
+      grid-column: 2;
+      text-align: start;
+    }
+  }
+}
 
 /* The plate credit sits on the photograph wherever it falls: a soft shadow keeps it legible over
    pale stone or sky. */
@@ -1170,6 +1226,34 @@ body[data-tpl-template='halftone'] {
    under AA on the paper (3.9:1); 0.9 keeps the step and reads 4.8:1. */
 figcaption .opacity-80 {
   opacity: 0.9;
+}
+
+/* Photo essay (gallery 11): the pictures in reading order, one across the measure, then two side
+   by side; a last picture alone in its row takes the row, so no half stays empty. One column on
+   phones. The skin sizes the files the same way (the first of every three, a lone last one). */
+.ht-essay__plates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 1.75rem;
+}
+@media (min-width: 40rem) {
+  .ht-essay__plates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ht-essay__plates > :nth-child(3n + 1),
+  .ht-essay__plates > :nth-child(3n + 2):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The picture, the photo essay, the editor's note and the tip line bring their own measure (the
+   wide one, or the text measure for the note) for the cover and the desk fronts; inside a column
+   that already has it (a back-of-book page, an article's body) they take the column instead. */
+.ht-page > :is(.ht-essay, .ht-tips, .ht-letter),
+.ht-body > :is(.ht-essay, .ht-tips, .ht-letter),
+.ht-page > .ht-picture > div,
+.ht-page > .ht-picture figcaption {
+  padding-inline: 0;
 }
 
 /* ---------------------------------------------------------------- Element library previews */
@@ -1206,6 +1290,15 @@ html.tpl-preview body[data-tpl-template='halftone'] {
    text-transform: an uppercase label edited in place would be saved in capitals. Editables show
    the field as typed. */
 ve-editable-text { text-transform: none !important; }
+/* Headlines are edited raw: "Porcelain|*veneers*" is one word with its markers, and the editor's
+   contenteditable breaks a word that does not fit anywhere (overflow-wrap: break-word inside the
+   component's shadow root, out of reach of page CSS). While editing, a headline with markers is
+   set no larger than its column can hold this template's widest raw word ("Panormitis:", 5.3 em in
+   the system sans), so it wraps at spaces only. ve-editable-text exists only in the editing view:
+   live pages and the element library's previews do not change. Headings that size to their content
+   (.font-ui: flex or grid items) are left out: a size container would collapse them to nothing. */
+:is(h1, h2, h3):not(.font-ui):has(> ve-editable-text:is([value*="|"], [value*="*"])) { container-type: inline-size; }
+:is(h1, h2, h3):not(.font-ui) > ve-editable-text:is([value*="|"], [value*="*"]) { font-size: min(1em, 18.2cqi); }
 /* The element library's floating "+" (fixed in the editing frame, 44 px wide, 18 px from the right
    edge, 14 px from the top) sat on the header's right-hand button. While editing, the header keeps
    the top-right corner clear. Edit mode only: boot.js sets html.tpl-edit in the Visual Editor and on

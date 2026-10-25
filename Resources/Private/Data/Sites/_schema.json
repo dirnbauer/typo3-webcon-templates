@@ -60,7 +60,8 @@
         "alt": { "description": "Omit to inherit the file's metadata; \"\" marks a decorative image.", "type": "string" },
         "title": { "type": "string" },
         "description": { "description": "Rendered as a visible caption by most templates.", "type": "string" },
-        "link": { "type": "string" }
+        "link": { "type": "string" },
+        "crop": { "description": "The reference's crop variants (sys_file_reference.crop, as the image editor stores them), e.g. {\"default\": {\"cropArea\": {\"x\": 0.12, \"y\": 0, \"width\": 0.88, \"height\": 1}}} in relative values: the image's focus for this reference only. Omit to leave the crop alone.", "type": "object" }
       }
     },
     "fileList": {

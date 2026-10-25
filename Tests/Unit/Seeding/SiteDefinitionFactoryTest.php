@@ -78,6 +78,15 @@ final class SiteDefinitionFactoryTest extends TestCase
     }
 
     #[Test]
+    public function aFileCropIsKeptAsJsonAndOtherwiseLeftAlone(): void
+    {
+        $data = self::site();
+        $data['pages'][0]['media'][0]['crop'] = ['default' => ['cropArea' => ['x' => 0.12, 'y' => 0, 'width' => 0.88, 'height' => 1]]];
+        self::assertSame('{"default":{"cropArea":{"x":0.12,"y":0,"width":0.88,"height":1}}}', self::create($data)->root->files['media'][0]->crop);
+        self::assertNull(self::create(self::site())->root->files['media'][0]->crop);
+    }
+
+    #[Test]
     public function aValidDefinitionIsMappedToColumns(): void
     {
         $site = self::create(self::site());

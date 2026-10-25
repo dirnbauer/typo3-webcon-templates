@@ -571,8 +571,9 @@ Pattern and example: `Resources/Private/Forms/_shared/README.md`.
   `prototypeName: standard`, honeypot on, no uploads, and the three finishers in this order:
   `StoreSubmission` (`storagePid:` the Form data folder, the seeder checks it), `EmailToReceiver`
   (`forms@example.com` / `no-reply@example.com` placeholders only, `replyToRecipients: {'{email}':
-  '{name}'}`, a subject in the template's words; the site settings `webconTemplates.forms.*` set a
-  real inbox), `Confirmation` (honest: fictional business, stored for 3 months, nobody answers).
+  '{name}'}`, a subject in the template's words; without a `webconTemplates.forms.receiverAddress`
+  setting the finisher is skipped and nothing is mailed, the site settings `webconTemplates.forms.*`
+  set a real inbox), `Confirmation` (honest: fictional business, stored for 3 months, nobody answers).
   End with a `StaticText` privacy note (`privacy-note`): what is stored, "for 3 months, then
   deleted", `<a href="t3://page?uid=101">Privacy policy</a>`; the theme `StaticText` partial must
   render inline HTML (`-> f:sanitize.html() -> f:transform.html() -> f:format.stripTags(allowedTags:
@@ -602,8 +603,12 @@ Pattern and example: `Resources/Private/Forms/_shared/README.md`.
   records). Never add `settings\.persistenceIdentifier.keepItems`/`removeItems` to a theme set: the
   values are record uids, and file paths in `keepItems` would hide the records
   (`check-consistency.php` fails on it).
-- Check after seeding: one submission per form lands in the folder (List module, read-only),
-  Mailpit (`ddev launch -m`) shows the mail and the honeypot stops spam. Then remove your test
+- Check after seeding: one submission per form lands in the folder (List module, read-only), the
+  honeypot stops spam, and Mailpit (`ddev launch -m`) shows **no** mail while the site sets no
+  receiver (the forms log says "EmailToReceiver skipped"). To see the mail, put a temporary
+  `config/sites/template-<slug>/settings.yaml` with `webconTemplates.forms.receiverAddress`, flush the
+  system caches (site settings are cached under a key `settings.yaml` does not change), submit, then
+  remove the file and flush again. Then remove your test
   record the way an editor would (delete it in the List module, or a DataHandler `delete` command)
   and run `ddev typo3 webcon-templates:forms:cleanup --pids=<folder>`: deleted rows go at once, a
   fresh row that is not deleted waits for the period (the shortest is 1 day).
@@ -926,7 +931,8 @@ records); Odera is the worked example and `Build/Data/library-brief.md` the chec
    counts); each preview URL answers 200 in the template's look (`ddev typo3 desiderio:library:urls
    --site=template-<slug> --json` prints them, signed by Desiderio's `PreviewUrlBuilder`); a 1280 px
    Playwright capture of every preview, looked at (`node Build/Scripts/shoot-library.mjs
-   Build/.cache/<slug>/library-urls.json Build/.cache/<slug>/library`); `ddev typo3 desiderio:library:warm --site=template-<slug>`; in
+   Build/.cache/<slug>/library-urls.json Build/.cache/<slug>/library`); `ddev typo3 desiderio:library:warm --site=template-<slug>`
+   (behind basic auth, e.g. production: `typo3 webcon-templates:library:warm-internal --site=template-<slug>`); in
    the Visual Editor's "+" panel (backend session from `Build/Scripts/backend-login.mjs`) the
    template's names, groups and previews, and a search for one of the template's keywords (Desiderio
    ≥ 4.25.0 reads `onlySeeded` and `labels`). Never drop a demo record into a page during the check.
@@ -989,9 +995,11 @@ Browser checks (throwaway script under `Build/.cache/`, Playwright and axe from
   tiles side by side), `fix/behave.mjs` (JS off text check + topic links without cHash, reveal,
   header, slider + dots, in-page `#topic=` link, `/book#topic=`, `html.pin`, header CTA target and
   `aria-current`, nav entries, menu Escape/close/focus, form error + confirmation), `axe.mjs`
-  (reduced motion) and `fix/axe-motion.mjs`. With motion on, axe flags the not-yet-inked words of
-  the word fill (upstream's own transitional grey; reduced motion shows the sentence fully inked) —
-  accepted, nothing else may appear. Full-page captures show lazy images below the fold as empty
+  (reduced motion) and `fix/axe-motion.mjs`. Scroll-linked states are reading states: a visitor
+  can stop anywhere, so check them mid-scroll too, in every tone. Odera's word fill once greyed
+  the words to come at 1.5:1 (upstream's grey); they now fill from the muted grey, AA in every
+  state (Architecture.md §10, contrast round). Text that only leaves the screen (Odera's hero
+  address fading as the photo opens) may dim, but never over a picture. Full-page captures show lazy images below the fold as empty
   boxes unless the script sets `loading = 'eager'` on every lazy image and awaits each
   `img.decode()` before the screenshot (`Build/.cache/final/shoot2.mjs`); the empty boxes are the
   capture, not the page.
@@ -1143,9 +1151,11 @@ Element library, forms, Visual Editor (2026-10-25, second round; details in step
   `main.tpl-element-preview` (step 11a.5).
 - `desiderio:library:seed` without `--hosts` seeds every registered host, ours included: always pass
   `--hosts` on Desiderio sites.
-- Form definitions are records: a save in the Forms module works only in the Live workspace;
-  core creates a new form at pid 0, move it into the Form data folder to offer it on the site; a
-  folder registered as an extension path shows each form twice in the Forms module.
+- Form definitions are records: they save from any workspace and are live at once
+  (`versioningWS_alwaysAllowLiveEdit`); in the create wizard pick "<root> › Form data" as location to
+  offer the new form on that template site (the default, the root level, offers it on every other
+  site; move it later with the List module); a folder registered as an extension path shows each
+  form twice in the Forms module.
 - Forms on toned cards: test every tone the CType offers with every definition (Ocra's white
   floating-label form on the orange card).
 - Accents (`*word*`) must be styled in every title band container (Ocra's split band `.pgs-box`
@@ -1165,10 +1175,31 @@ Element library, forms, Visual Editor (2026-10-25, second round; details in step
 - The importer's `deny` list matches case-insensitively inside every field: Parley's `startfrom`
   blocked the credit to the author's studio; deny the domain (`startfrom.co`) instead.
 - Superseded fixtures stay in `fileadmin/webcon-templates/<slug>/` with only deleted references;
-  purge them through FAL by live references (lab helper `Build/.cache/final/fal-purge.php`), never
-  the overview folder, which the overview seeder owns.
+  purge them through FAL by live references with `webcon-templates:files:purge --template=<slug>
+  --dry-run`, then without `--dry-run` (it never touches the overview folder, which the overview
+  seeder owns).
 - "File …/desiderio/…/library_core.xlf not found" in the log while Desiderio is being reinstalled
   is Desiderio's dist being replaced (transient), not a missing label file of ours.
+
+QA round (every variant in every tone, 2026-10-25; details in §18)
+- The live pages show one tone per section; the backend offers four (and "Standard", layout 0).
+  Render a copy of a seeded record for every offered layout × frame_class × imageorient (TSconfig
+  `addItems`/`removeItems` as FormEngine resolves them) before calling a theme done.
+- A section drawn for a dark ground (forms, cards) hard-codes white or light-grey text and lines;
+  on a light tone they vanish. A section drawn for a light ground puts its accent in the tone's
+  own colour on that tone (ultramarine on ultramarine). Scope each fix to the combination.
+- A component with its own ground (a charcoal card on any tone, a photograph) sets its own text
+  colour; inheriting the section's ink drew ink on charcoal.
+- Focus rings: `outline-color` per ground, also for rings drawn on a card (`:has(:focus-visible)`)
+  and for labels on photographs or painted art.
+- Full-page captures stretch the viewport: every vh-sized section grows and everything below it
+  moves. Capture in the viewport, scrolled, and hide fixed chrome; sticky columns still misalign
+  (check those with axe).
+- Edit mode: raw marker headlines break mid-word (the contenteditable's `overflow-wrap:
+  break-word` is inside a shadow root); size them with `cqi` of the heading, but never make a
+  shrink-to-fit heading (flex or grid item) a size container: it collapses to zero width.
+- A file reference's focus is `crop` in the site JSON / mapping (sys_file_reference.crop), e.g. to
+  keep a bright detail of a photo out from under a caption.
 
 Lab
 - Never `composer install/update` (lab-linked clones get replaced); never two seed runs; flush
@@ -1246,3 +1277,20 @@ and §16):
 | "Keep reading" lists showed the same three posts everywhere and repeated Previous/Next (Quiet Pages) | exclude the neighbours, rank by section and tags, fill by rotating from the current post |
 | "Book" and "Try free" buttons led to a contact page (Yoga Fitness) | a real booking form with the choice preselected (step 7) |
 | Sections an editor could turn unreadable with one tone (Fernlow, Yoga Fitness) | simulate every tone, offer only what passes (step 9) |
+
+## 18. Review lessons (QA round: every variant in every tone, 2026-10-25)
+
+All ten themes were rendered in every layout × tone × media side their theme sets offer (1,054
+combinations at 1440, 1024, 768 and 390 px) and checked programmatically, then by eye. What broke
+was never on a live page:
+
+| Finding | Do instead |
+|---|---|
+| Odera: the booking form, visit cards, treatments and reviews (drawn for charcoal or ultramarine) lost their lines, selects, labels and card text on ivory and sand; team, prices, posts, FAQ, notes and core text drew grey or ultramarine on ultramarine and charcoal (1:1 to 2.8:1) | a "Tones beyond the live pages" block per theme: colours per ground for every section the tone can reach, scoped away from the live combinations |
+| Quell: the opening's name and copyright line in ink on the vault photo (paper and sage tones); the note invisible on paper | photographic parts keep their own tokens; small print takes the tone's `--dim-text` |
+| Ocra: the floating-label form ("Write to us") white on the sand card | give a form every card it can land on (sand, ink, orange) |
+| Parley: the grey heading italics at 2.9:1 on the sand band; a lone Form element left half the grid empty | a shade darker on the band; one centred column without the info column |
+| Quell (one person, tablets), Halftone (desk index in a narrow column) | rows follow their count and their container, not only the viewport (`:has()`, container queries) |
+| Focus rings in the ground's colour: Odera posts on ultramarine, Fernlow's reviews on the sun sheet, Ocra's links on the ink card, Yoga Fitness' featured plan and event photos, Parley's product screens on the painted stage | `--focus` / `outline-color` per ground, also on live sections |
+| Ombra: a lit candle in the library banner's photo sat behind the caption from 1024 px up | `crop` on the file reference in the mapping (the seeder writes `sys_file_reference.crop`) |
+| Odera (edit mode): "Porcelain\|*vene / ers*" broke mid-word | per-theme `cqi` cap on marker headlines while editing, never on shrink-to-fit headings (Architecture §4) |

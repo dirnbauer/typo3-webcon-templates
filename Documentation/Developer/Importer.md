@@ -220,7 +220,9 @@ Page properties: `uid` (reserved uids only), `title`, `slug`, `doktype`, `hidden
 `backendLayout`, `backendLayoutNextLevel`, `navTitle`, `navHide`, `description`, `subtitle`,
 `abstract`, `author`, `fields` (column names, core's camelCase ones such as `lastUpdated`
 included), `files` (a file rule read from the page's own route, or a literal list
-`[{src: 'EXT:…/Fixtures/…', alt, title, description}]`, e.g. an article's `media`). A literal
+`[{src: 'EXT:…/Fixtures/…', alt, title, description, crop}]`, e.g. an article's `media`; `crop`
+is the reference's crop variants as the image editor stores them, passed through to the site JSON
+and written by the seeder). A literal
 content entry may be a record of another table (`table: sys_category`, no CType). Content keys must be unique on a page. `as:` / literal keys override
 the extracted entry (`fields`, `files`, `collections`, `flexform` merge per key; `null`
 removes one). `generate: imageCredits` fills `bodytext` with a credit list of every content

@@ -35,6 +35,11 @@ prototypes:
       translationFiles:
         1792100: 'EXT:webcon_templates/Resources/Private/Language/forms.xlf'
     finishersDefinition:
+      # Core's EmailFinisher, except on a template site without a real recipient: there it is
+      # skipped (empty webconTemplates.forms.receiverAddress → no mail to the example.com
+      # placeholder; the StoreSubmission record is the copy). Every other site: core unchanged.
+      EmailToReceiver:
+        implementationClassName: Webconsulting\WebconTemplates\Form\Finisher\ReceiverEmailFinisher
       StoreSubmission:
         implementationClassName: Webconsulting\WebconTemplates\Form\Finisher\StoreSubmissionFinisher
         formEditor:

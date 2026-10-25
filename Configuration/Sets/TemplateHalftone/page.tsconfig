@@ -5,12 +5,12 @@
 @import 'EXT:webcon_templates/Configuration/BackendLayouts/Halftone/*.tsconfig'
 
 TCEFORM.tt_content {
-  # 1. Undo the global leak guard for exactly the four archetypes Halftone skins …
-  CType.removeItems := removeFromList(webcon_templates_hero, webcon_templates_posts, webcon_templates_facts, webcon_templates_team)
+  # 1. Undo the global leak guard for exactly the eight archetypes Halftone skins …
+  CType.removeItems := removeFromList(webcon_templates_hero, webcon_templates_posts, webcon_templates_facts, webcon_templates_team, webcon_templates_banner, webcon_templates_gallery, webcon_templates_statement, webcon_templates_contact)
   # 2. … and offer nothing else but the core types it renders. Halftone has no forms: without
   #    form_formframework no other extension's form definition (with real mail recipients) can be
   #    placed on this fictional magazine.
-  CType.keepItems = webcon_templates_hero, webcon_templates_posts, webcon_templates_facts, webcon_templates_team, text, textmedia, image, header, shortcut
+  CType.keepItems = webcon_templates_hero, webcon_templates_posts, webcon_templates_facts, webcon_templates_team, webcon_templates_banner, webcon_templates_gallery, webcon_templates_statement, webcon_templates_contact, text, textmedia, image, header, shortcut
 
   # Halftone's names for them.
   CType.altLabels {
@@ -18,6 +18,10 @@ TCEFORM.tt_content {
     webcon_templates_posts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.posts
     webcon_templates_facts = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.facts
     webcon_templates_team = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.team
+    webcon_templates_banner = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.banner
+    webcon_templates_gallery = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.gallery
+    webcon_templates_statement = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.statement
+    webcon_templates_contact = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.contact
   }
 
   # 3. Variants (core layout): the base set keeps only 0; add exactly the ints Halftone's skins handle.
@@ -32,6 +36,11 @@ TCEFORM.tt_content {
   layout.types.webcon_templates_facts.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.facts.12
   layout.types.webcon_templates_team.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.team.12
   layout.types.webcon_templates_team.addItems.14 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.team.14
+  # The four built from the free edition's own parts (2026-10-25): shared ints, Halftone's words.
+  layout.types.webcon_templates_banner.addItems.12 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.banner.12
+  layout.types.webcon_templates_gallery.addItems.11 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.gallery.11
+  layout.types.webcon_templates_statement.addItems.10 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.statement.10
+  layout.types.webcon_templates_contact.addItems.15 = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:variant.contact.15
 
   # 4. Tones: Halftone has one paper (light or dark by the reader's choice) and its plates are
   #    drawn by the elements themselves, so the three tones are dropped and Standard reads "Paper".
@@ -48,6 +57,22 @@ TCEFORM.tt_content {
     altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
   }
   frame_class.types.webcon_templates_team {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.webcon_templates_banner {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.webcon_templates_gallery {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.webcon_templates_statement {
+    removeItems = tone-muted, tone-inverse, tone-accent
+    altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
+  }
+  frame_class.types.webcon_templates_contact {
     removeItems = tone-muted, tone-inverse, tone-accent
     altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
   }
@@ -72,6 +97,10 @@ TCEFORM.tt_content {
     altLabels.default = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:tone.default
   }
 
+  # The tip line (contact) is the one archetype with a form relation; Halftone has no forms, so the
+  # field is not offered (the skin never renders it either).
+  records.types.webcon_templates_contact.disabled = 1
+
   # The byline cards live in the data folder: a shortcut's record browser opens there.
   records.types.shortcut.config.elementBrowserEntryPoints._default = 7072
 }
@@ -92,4 +121,8 @@ mod.wizards.newContentElement.wizardItems.webcon_templates {
   elements.webcon_templates_posts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.posts
   elements.webcon_templates_facts.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.facts
   elements.webcon_templates_team.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.team
+  elements.webcon_templates_banner.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.banner
+  elements.webcon_templates_gallery.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.gallery
+  elements.webcon_templates_statement.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.statement
+  elements.webcon_templates_contact.title = LLL:EXT:webcon_templates/Resources/Private/Language/Themes/halftone.xlf:ctype.contact
 }

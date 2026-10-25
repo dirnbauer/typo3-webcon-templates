@@ -7,6 +7,7 @@ namespace Webconsulting\WebconTemplates\Form\EventListener;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Form\Event\BeforeEmailFinisherInitializedEvent;
+use Webconsulting\WebconTemplates\Form\Model\ReceiverAddress;
 
 /**
  * Setting-driven e-mail for the template forms (the lab's pattern: Desiderio's
@@ -20,8 +21,12 @@ use TYPO3\CMS\Form\Event\BeforeEmailFinisherInitializedEvent;
  *   senderName                      → webconTemplates.forms.senderName
  *
  * Only placeholders are replaced: an address an editor typed in the Forms
- * module stays as it is. With nothing configured the placeholder stays; in
- * DDEV every mail ends in Mailpit, in the deployed lab in the mbox sink.
+ * module stays as it is. Without a real recipient no mail goes out at all:
+ * the EmailToReceiver finisher (ReceiverEmailFinisher) is skipped when no
+ * recipient is left that reaches a person (ReceiverAddress), so with an empty
+ * receiverAddress setting the StoreSubmission record is the only copy. When a
+ * mail does go out, this listener also drops reserved-domain recipients
+ * (example.com …) next to the real ones.
  */
 final class ConfigureTemplateFormEmail
 {
@@ -31,18 +36,41 @@ final class ConfigureTemplateFormEmail
     #[AsEventListener('webcon-templates/configure-form-email')]
     public function __invoke(BeforeEmailFinisherInitializedEvent $event): void
     {
-        $site = $event->getFinisherContext()->getRequest()->getAttribute('site');
-        if (!$site instanceof Site || self::setting($site, 'webconTemplates.theme.slug') === '') {
+        $settings = self::settingsFor($event->getFinisherContext()->getRequest()->getAttribute('site'));
+        if ($settings === null) {
             return;
         }
-        $options = self::configure($event->getOptions(), [
+        $options = self::configure($event->getOptions(), $settings);
+        $recipients = $options['recipients'] ?? null;
+        if (is_array($recipients)) {
+            $deliverable = ReceiverAddress::filter($recipients);
+            if ($deliverable !== []) {
+                $options['recipients'] = $deliverable;
+            }
+        }
+        $event->setOptions($options);
+    }
+
+    /**
+     * The webconTemplates.forms.* settings of a template site (one whose set
+     * defines webconTemplates.theme.slug), or null for every other site, where
+     * core's mail behaviour stays untouched.
+     *
+     * @return array{receiverAddress: string, receiverName: string, senderAddress: string, senderName: string, systemSender: string}|null
+     */
+    public static function settingsFor(mixed $site): ?array
+    {
+        if (!$site instanceof Site || self::setting($site, 'webconTemplates.theme.slug') === '') {
+            return null;
+        }
+
+        return [
             'receiverAddress' => self::setting($site, 'webconTemplates.forms.receiverAddress'),
             'receiverName' => self::setting($site, 'webconTemplates.forms.receiverName'),
             'senderAddress' => self::setting($site, 'webconTemplates.forms.senderAddress'),
             'senderName' => self::setting($site, 'webconTemplates.forms.senderName'),
             'systemSender' => self::systemSender(),
-        ]);
-        $event->setOptions($options);
+        ];
     }
 
     /**

@@ -121,5 +121,125 @@
         <target>Impressum</target>
       </segment>
     </unit>
+    <unit id="webcon_templates_banner.title">
+      <segment state="final">
+        <source>The picture</source>
+        <target>Das Bild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.description">
+      <segment state="final">
+        <source>Renders one photograph across the page, the way the magazine runs a picture between its desks: the rubric in the spot-red label box and an upper-case headline above it, the caption and the credit in mono under it, then a standfirst in Spectral, up to four notes on hairlines (a mono label, what, the detail) and one mono link on. No type sits on the photograph. Use it for: the picture of the week, a picture between two desk blocks, the one photograph a story is remembered by.</source>
+        <target>Rendert ein Foto über die ganze Seitenbreite, so wie das Magazin ein Bild zwischen seine Ressorts setzt: darüber die Rubrik im roten Kasten und eine Überschrift in Versalien, darunter Bildunterschrift und Bildnachweis in Mono, dann einen Vorspann in Spectral, bis zu vier Notizen auf Haarlinien (Bezeichnung in Mono, was, die Einzelheit) und einen Link in Mono als Weg weiter. Auf dem Foto steht keine Schrift. Verwenden Sie es für: das Bild der Woche, ein Bild zwischen zwei Ressortblöcken, das eine Foto, an das man sich bei einer Geschichte erinnert.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.short">
+      <segment state="final">
+        <source>One **photograph across the page** with its rubric and headline above, the **caption and credit** in mono below and a few notes. Ideal for *the picture of the week*.</source>
+        <target>Ein **Foto über die ganze Breite** mit Rubrik und Überschrift darüber, **Bildunterschrift und Nachweis** in Mono darunter und einigen Notizen. Ideal für *das Bild der Woche*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.keywords">
+      <segment state="final">
+        <source>the picture | photograph | full-bleed photo | caption | credit | picture of the week | wide image | banner | photo band | picture desk || image | photo | picture | full width | edge to edge | figcaption | photo credit | photographer | rubric | label box | headline | standfirst | notes | where and when | surge | dike | storm | night photo | between desks | single image</source>
+        <target>das bild | foto | randabfallendes foto | bildunterschrift | bildnachweis | bild der woche | breites bild | banner | fotoband | bildredaktion || bild | aufnahme | fotografie | ganze breite | von rand zu rand | bildzeile | fotonachweis | fotograf | rubrik | rubrikkasten | überschrift | vorspann | notizen | wo und wann | sturmflut | deich | sturm | nachtaufnahme | zwischen ressorts | einzelbild</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_banner.group">
+      <segment state="final">
+        <source>Picture desk</source>
+        <target>Bildredaktion</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.title">
+      <segment state="final">
+        <source>Photo essay</source>
+        <target>Fotoessay</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.description">
+      <segment state="final">
+        <source>Renders a photo essay in the wide measure: the spot-red label box, an upper-case headline, a standfirst in Spectral and a mono folio, then the pictures as a numbered sequence, one across the measure and two side by side, each with its number, caption and credit in mono. A last picture alone takes the whole row. Use it for: a night, a journey or a place told in four to nine pictures, the pictures of a report, an assignment of the picture desk.</source>
+        <target>Rendert einen Fotoessay in der breiten Spalte: den roten Rubrikkasten, eine Überschrift in Versalien, einen Vorspann in Spectral und eine Folio-Zeile in Mono, darunter die Bilder als nummerierte Folge, eines über die ganze Breite und zwei nebeneinander, jedes mit Nummer, Bildunterschrift und Nachweis in Mono. Ein letztes Bild allein nimmt die ganze Reihe ein. Verwenden Sie es für: eine Nacht, eine Reise oder einen Ort in vier bis neun Bildern, die Bilder einer Reportage, einen Auftrag der Bildredaktion.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.short">
+      <segment state="final">
+        <source>A **numbered sequence of pictures**, one across the measure and two side by side, each with its **caption and credit**. Ideal for *a night or a journey* in pictures.</source>
+        <target>Eine **nummerierte Bildfolge**, ein Bild über die ganze Breite und zwei nebeneinander, jedes mit **Bildunterschrift und Nachweis**. Ideal für *eine Nacht oder eine Reise* in Bildern.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.keywords">
+      <segment state="final">
+        <source>photo essay | gallery | pictures | picture sequence | captions | credits | numbered pictures | photo story | reportage | picture desk || photos | images | photographs | sequence | series | slideshow | picture grid | two up | wide picture | caption line | photographer | photo credits | folio | standfirst | label box | ferry | crossing | night | journey | assignment</source>
+        <target>fotoessay | galerie | bilder | bildfolge | bildunterschriften | bildnachweise | nummerierte bilder | fotogeschichte | reportage | bildredaktion || fotos | aufnahmen | fotografien | folge | serie | diashow | bildraster | zwei nebeneinander | breites bild | bildzeile | fotograf | fotonachweise | folio | vorspann | rubrikkasten | fähre | überfahrt | nacht | reise | auftrag</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_gallery.group">
+      <segment state="final">
+        <source>Picture desk</source>
+        <target>Bildredaktion</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.title">
+      <segment state="final">
+        <source>Editor’s note</source>
+        <target>Editorial</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.description">
+      <segment state="final">
+        <source>Renders a short letter from the editor at the text measure: the label box, a headline in the article head’s grotesque, a standfirst in Spectral and the letter in the article body’s type, signed on the black rule that closes an article: the byline card with portrait plate, name and role, a mono dateline and one link on. Use it for: the editor’s note that opens a special issue, a word to readers, the explanation of a correction or a change.</source>
+        <target>Rendert einen kurzen Brief der Chefredaktion in der Textspalte: den Rubrikkasten, eine Überschrift in der Grotesk der Artikelköpfe, einen Vorspann in Spectral und den Brief in der Schrift des Artikeltexts, unterschrieben auf der schwarzen Linie, die einen Artikel abschließt: die Autorenkarte mit Porträt, Name und Rolle, eine Datumszeile in Mono und einen Link als Weg weiter. Verwenden Sie es für: das Editorial einer Sonderausgabe, ein Wort an die Leserschaft, die Erklärung einer Korrektur oder einer Änderung.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.short">
+      <segment state="final">
+        <source>A **short letter from the editor** with a standfirst, set like an article and **signed with the byline card** and a dateline. Ideal for *opening a special issue*.</source>
+        <target>Ein **kurzer Brief der Chefredaktion** mit Vorspann, gesetzt wie ein Artikel und **mit der Autorenkarte unterschrieben**, dazu eine Datumszeile. Ideal für *den Auftakt einer Sonderausgabe*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.keywords">
+      <segment state="final">
+        <source>editor’s note | from the editor | letter | standfirst | editorial | signature | special issue | intro | note to readers | dateline || letter from the editor | editor | foreword | preface | introduction | word to readers | why we did this | correction note | explanation | announcement | byline card | portrait | signed | article body | spectral | label box | issue opener | message | column | leader</source>
+        <target>editorial | von der chefredaktion | brief | vorspann | leitartikel | unterschrift | sonderausgabe | einleitung | an die leserschaft | datumszeile || brief der chefredaktion | chefredakteurin | vorwort | geleitwort | einführung | wort an die leser | warum wir das tun | korrekturhinweis | erklärung | ankündigung | autorenkarte | porträt | unterschrieben | artikeltext | spectral | rubrikkasten | heftauftakt | botschaft | kolumne | kommentar</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_statement.group">
+      <segment state="final">
+        <source>Copy desk</source>
+        <target>Schlussredaktion</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.title">
+      <segment state="final">
+        <source>Tip line</source>
+        <target>Hinweise an die Redaktion</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.description">
+      <segment state="final">
+        <source>Renders how to reach a desk: the heading on a black rule with a mono folio beside it, then a standfirst in Spectral and a short text in the article body’s type with one mono link on, and beside them the ways in as the masthead’s rows: the label in mono capitals, the address or number in bold grotesque, a mono line under it, the post address last. No form: Halftone has none. Use it for: the tip line, corrections, letters, the contact of a desk in a special issue.</source>
+        <target>Rendert die Wege zu einer Redaktion: die Überschrift auf einer schwarzen Linie mit einer Folio-Zeile in Mono daneben, dann einen Vorspann in Spectral und einen kurzen Text in der Schrift des Artikeltexts mit einem Link in Mono, daneben die Kontaktwege als Zeilen wie im Impressum: die Bezeichnung in Mono-Versalien, Adresse oder Nummer in fetter Grotesk, darunter eine Zeile in Mono, zuletzt die Postanschrift. Kein Formular: Halftone hat keines. Verwenden Sie es für: Hinweise an die Redaktion, Korrekturen, Leserbriefe, den Kontakt eines Ressorts in einer Sonderausgabe.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.short">
+      <segment state="final">
+        <source>The **ways to reach the desk**, e-mail, phone and post, in the masthead’s rows beside a short text on **how tips are handled**. Ideal for *the tip line* or corrections.</source>
+        <target>Die **Wege zur Redaktion**, E-Mail, Telefon und Post, in Zeilen wie im Impressum neben einem kurzen Text dazu, **wie Hinweise behandelt werden**. Ideal für *Hinweise und Korrekturen*.</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.keywords">
+      <segment state="final">
+        <source>tip line | tips | contact | news desk | send a tip | corrections | email | phone | post address | sources || tip-off | whistleblower | confidential | contact the desk | get in touch | write to us | letters | reader mail | duty editor | reporting | story idea | news tip | contact details | address | telephone | e-mail address | protect sources | anonymous | newsroom | hotline</source>
+        <target>hinweise | tipps | kontakt | newsdesk | hinweis senden | korrekturen | e-mail | telefon | postanschrift | quellen || hinweisgeber | whistleblower | vertraulich | redaktion kontaktieren | kontakt aufnehmen | schreiben sie uns | leserbriefe | leserpost | diensthabende redaktion | recherche | themenidee | nachrichtenhinweis | kontaktdaten | adresse | telefonnummer | e-mail-adresse | quellenschutz | anonym | redaktionsraum | hotline</target>
+      </segment>
+    </unit>
+    <unit id="webcon_templates_contact.group">
+      <segment state="final">
+        <source>News desk</source>
+        <target>Newsdesk</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
