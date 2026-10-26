@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 1.0.1 — 2026-10-26
+
+### Contrast over photos (Parley, Yoga Fitness, Halftone)
+
+- Every text over a photo or painting meets WCAG 2.2 AA at 1440/1024/768/390, measured against
+  the rendered pixels (5th percentile under each line box): soft local radial/linear shades
+  behind the type, halo text-shadows and small white-alpha shifts, so the designs stay as they are.
+- Parley: painted hero, closing call-to-action panel, footer note.
+- Yoga Fitness: home hero (title, members count, glass buttons), event cards, practice-focus
+  label, inner-page photo heroes (header, breadcrumb, title, lead), closing photo band.
+- Halftone: focus rings on photo plates are white with a dark halo (13:1 and more).
+
 ## 1.0.0 — 2026-10-25
 
 First release: ten MIT site templates as TYPO3 v14 sites (237 pages), 18 shared archetypes,

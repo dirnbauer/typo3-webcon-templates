@@ -1312,3 +1312,13 @@ html.tpl-edit:not(.tpl-preview) :has(> .ht-bar) { padding-right: 72px; }
 .ht-note p + p { margin-top: .5rem; font-family: var(--font-mono); font-size: .6875rem; }
 .ht-note a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
 .ht-note a:hover { color: var(--primary); }
+
+/* ---------- Focus on the photo plates (WCAG 2.2 AA, measured on the pixels, 2026-10-26) ---------- */
+/* Upstream's red ring (--focus-ring) read 2.6–2.9:1 against the plate's scrim and the photograph.
+   On a plate the ring is two-tone: white (the plate's type colour) with a halo of the plate's ink on
+   both sides, so one of the two reaches 3:1 against whatever part of the photograph lies next to it
+   (1.4.11, 2.4.13; still 3:1 with the scrim taken away). On the dark scrim the halo disappears and
+   the ring reads as a white line. The halo is a drop-shadow, which follows the outline: a
+   box-shadow would be painted per line, and on a two-line headline link the second line's shadow
+   covered the foot of the first line's letters. */
+.plate :focus-visible { outline: 2px solid var(--on-plate); outline-offset: 2px; filter: drop-shadow(0 0 1px var(--plate)) drop-shadow(0 0 1px var(--plate)); }

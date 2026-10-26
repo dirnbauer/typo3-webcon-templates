@@ -116,9 +116,11 @@
 
 /* White header text over the photo bands: the colour under the photo is what axe (and a visitor
    whose image has not loaded yet) reads against, so it is the photo's dark tone, not a mid grey;
-   the home hero's top shade is a touch deeper where the nav sits over the bright water. */
+   the home hero's top shade is a touch deeper where the nav sits over the bright water, and its
+   foot shade starts a little higher, so the display title keeps 3:1 against the water behind its
+   tops (2.3:1 at 1440 px before; measured on the pixels, 2026-10-26). */
 .hero, .page-hero { background: #3a362f; }
-.hero:before { background: linear-gradient(#14120f80 0%, #14120f00 30%, #14120f0d 55%, #14120f8c 100%); }
+.hero:before { background: linear-gradient(#14120f80 0%, #14120f00 30%, #14120f0d 50%, #14120f66 70%, #14120fa6 100%); }
 
 /* Tablets (upstream drops these grids to two columns at 1100 px): three retreats or three articles
    stay one row of three, five articles stay three and two as on desktop — no lone card. */
@@ -308,3 +310,108 @@ html.tpl-edit:not(.tpl-preview) .site-header > .container { padding-right: 72px;
 .note__copy a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line); }
 .note__copy a:hover { text-decoration-color: currentColor; }
 main:has(> .section-note:last-child) + .site-footer { padding-top: 48px; }
+
+/* ---------- Text over photographs (WCAG 2.2 AA, measured on the pixels, 2026-10-26) ---------- */
+/* Measured against the photograph actually rendered under each line (5th percentile of the pixels
+   under the line box, at 1440/1024/768/390 px), not against a CSS colour. Each spot keeps its look:
+   the shade sits only where the type is, and is a few per cent deep. */
+/* The hero's member count sat on the bright water (2.3–2.6:1): a soft round shade behind the two
+   lines and a slightly firmer text shadow. */
+.hero__proof p { position: relative; isolation: isolate; text-shadow: 0 0 3px rgb(20 18 15 / .3), 0 1px 14px rgb(20 18 15 / .55); }
+.hero__proof p::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -48px -96px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(20 18 15 / .38) 20%, rgb(20 18 15 / .3) 45%, rgb(20 18 15 / .13) 72%, rgb(20 18 15 / 0));
+}
+/* Glass on a photo (the hero's buttons, the practice-focus label): the frosted panel keeps its blur
+   and its edge, with a little less milk and a slightly dimmed backdrop, so white type on it reaches
+   4.5:1 over sand and water alike (the label read 2.4–2.7:1, the hero button 3.1–3.4:1). */
+.btn--glass { background: #ffffff33; -webkit-backdrop-filter: blur(12px) brightness(.8); backdrop-filter: blur(12px) brightness(.8); }
+.focus__label { background: #ffffff14; -webkit-backdrop-filter: blur(14px) brightness(.74); backdrop-filter: blur(14px) brightness(.74); }
+.focus__label span { color: #ffffffeb; }
+/* Event cards: upstream's shade is fixed to the card, so where the text block is tall (three narrow
+   cards on tablets) the location and the title rise into the bright part of the photo (location
+   1.5–3.6:1, title 1.6:1 over the sun). The text block brings its own shade, which starts a little
+   above it and follows its height; deeper on tablets. The location is full white with a halo. */
+.retreat > div::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -96px -22px -22px;
+  pointer-events: none;
+  background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .24) 96px, rgb(0 0 0 / .2));
+}
+@media (721px <= width <= 1100px) {
+  .retreat > div::before { background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .36) 96px, rgb(0 0 0 / .24)); }
+}
+.retreat__location { color: #fff; text-shadow: 0 0 3px rgb(0 0 0 / .35), 0 0 12px rgb(0 0 0 / .55); }
+.retreat h3 { text-shadow: 0 0 22px rgb(0 0 0 / .32); }
+.retreat p { color: #ffffffeb; text-shadow: 0 0 12px rgb(0 0 0 / .35); }
+/* Inner pages' photo heroes (same measurement; nav 2.7–4.5:1, breadcrumb 1.4:1, title 1.7:1, lead
+   2.3:1 at their worst before). The hero keeps upstream's gradient. The header row gets a soft band
+   of shade behind the nav, logo and buttons (pages with a photo hero only; the home hero's water is
+   already shaded there), and the text block a shade of its own that starts a little above the
+   breadcrumb, follows the block down and fades out towards the right (on the full-height 404 hero,
+   whose text sits mid-photo, it is centred and fades out below the buttons too). Small type gets
+   a halo and a little more white. */
+body:has(.page-hero) .site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgb(20 18 15 / .12), rgb(20 18 15 / .3) 40%, rgb(20 18 15 / .3) 60%, rgb(20 18 15 / 0));
+}
+body:has(.page-hero) .site-header .btn--glass { -webkit-backdrop-filter: blur(12px) brightness(.7); backdrop-filter: blur(12px) brightness(.7); }
+.site-header .nav a, .site-header .logo { text-shadow: 0 0 3px rgb(20 18 15 / .35), 0 0 12px rgb(20 18 15 / .5); }
+.nav a { color: #fff; }
+.page-hero__inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 70px 0 0;
+  pointer-events: none;
+  background: linear-gradient(rgb(20 18 15 / 0), rgb(20 18 15 / .46) 80px, rgb(20 18 15 / .32) 180px);
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 92%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 92%);
+}
+@media (width<=720px) {
+  .page-hero__inner::before {
+    inset: 50px 0 0;
+    background: linear-gradient(rgb(20 18 15 / 0), rgb(20 18 15 / .54) 80px, rgb(20 18 15 / .4) 200px, rgb(20 18 15 / .36));
+    -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
+    mask-image: linear-gradient(90deg, #000 60%, transparent);
+  }
+}
+.page-hero--full .page-hero__inner::before {
+  bottom: -140px;
+  background: linear-gradient(rgb(20 18 15 / 0), rgb(20 18 15 / .44) 80px, rgb(20 18 15 / .32) 180px, rgb(20 18 15 / .32) calc(100% - 160px), rgb(20 18 15 / 0));
+  -webkit-mask-image: radial-gradient(ellipse 55% 100% at 50% 50%, #000 40%, transparent);
+  mask-image: radial-gradient(ellipse 55% 100% at 50% 50%, #000 40%, transparent);
+}
+.page-hero__title, .page-hero__eyebrow { text-shadow: 0 0 2px rgb(20 18 15 / .25), 0 1px 14px rgb(20 18 15 / .45); }
+.page-hero__lead, .page-hero__meta > span:not(.tag) { text-shadow: 0 0 3px rgb(20 18 15 / .35), 0 0 12px rgb(20 18 15 / .55); }
+.breadcrumbs { text-shadow: 0 0 3px rgb(20 18 15 / .4), 0 0 14px rgb(20 18 15 / .65); }
+.breadcrumbs ol { color: #fffffff5; }
+.page-hero__lead { color: #fff; }
+.page-hero__meta { color: #ffffffeb; }
+/* The closing photo band: its white veil reaches a little further down behind the lede (dark type,
+   3.7:1 on the mist, 2.6:1 on the contact page's shorter band), the lede is a shade darker, and the
+   contact row at its foot sits on a soft shade of its own with haloed type (address 2.5:1 over the
+   river at 768 px). */
+.cta:before { background: linear-gradient(#fff 0%, #ffffffeb 22%, #fff0 54%, #14100c26 70%, #14100c99 100%); }
+.cta--compact:before { background: linear-gradient(#fff 0%, #ffffffeb 26%, #fff0 58%, #14100c26 72%, #14100c99 100%); }
+.cta__head p { color: #5a5752; }
+.cta .contact { position: relative; isolation: isolate; text-shadow: 0 0 2px rgb(20 16 12 / .25), 0 1px 14px rgb(20 16 12 / .5); }
+.cta .contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -56px 0 -12px;
+  pointer-events: none;
+  background: linear-gradient(rgb(20 16 12 / 0), rgb(20 16 12 / .3) 56px, rgb(20 16 12 / .3));
+}
+.contact__label { color: #ffffffeb; }
