@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 1.0.2 — 2026-10-26
+
+### Templates overview (/templates/)
+
+- Menu entry "10 Website Templates", page title "10 website templates: finished sites for TYPO3 v14"
+  and hero badge "10 website templates": only six of the ten originals are Astro themes, so the
+  name does not say Astro.
+- New section "Six Astro themes, four plain HTML pages" after the sources table: which templates
+  are which, how the importer treats each kind (Astro: install and build offline in a throwaway
+  container; HTML: copy the pinned files, fonts from Formgong's Astro download) and why the result
+  in TYPO3 is the same. Linked from the jump box as "Astro or HTML".
+- FAQ "Are these Astro templates?"; the film glossary's Astro entry and the importer's harvest
+  step name both kinds.
+- FAQ "What happens to form submissions?" replaces "Do the forms send anything?", whose answer
+  ("stores nothing") was wrong since the forms store submissions for 3 months.
+
 ## 1.0.1 — 2026-10-26
 
 ### Contrast over photos (Parley, Yoga Fitness, Halftone)
