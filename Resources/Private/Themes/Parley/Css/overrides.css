@@ -43,7 +43,9 @@ section[id], header[id], article[id] { scroll-margin-top: 96px; }
 main.container { flex: 1 0 auto; }
 /* The skip link's target takes focus (tabindex -1) without drawing a ring around the whole page. */
 #main-content:focus { outline: none; }
-.footer__note { color: var(--x-grey-500); }
+/* The demo note sits on the watermark's darker strokes (4.1:1 at 1440/1024 in the muted grey): it
+   takes the copyright's grey, with a faint paper-coloured halo (measured on the pixels, 2026-10-26). */
+.footer__note { color: var(--grey-800); text-shadow: 0 0 2px rgb(255 255 255 / .5), 0 0 10px rgb(255 255 255 / .7); }
 .footer__col a[aria-current="page"] { color: var(--grey-900); }
 .footer__col a { white-space: nowrap; }
 /* "Terms & Conditions" (upstream wrote "Terms&Conditions") is wider than upstream's 133 px column. */
@@ -560,3 +562,41 @@ main.tpl-element-preview { box-sizing: border-box; display: flex; flex-direction
 .pnote__in p + p { font-size: 12px; }
 .pnote__in a { color: var(--grey-900); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--grey-400); }
 .pnote__in a:hover { text-decoration-color: currentColor; }
+
+/* ---------- Text over the painting (WCAG 2.2 AA, measured on the pixels, 2026-10-26) ---------- */
+/* The painted hero's white type read 1.8–2.5:1 against the painting behind it (5th percentile of
+   the pixels under each line, 1440/1024/768/390 px). Upstream's flat 12 % overlay gets a soft, wide
+   shade in the middle where the type sits; the lede a faint shade of its own and full white; both
+   text shadows a little more weight. The painting keeps its colours: headline ≥ 3:1, lede ≥ 4.5:1. */
+.hero__overlay { background: radial-gradient(ellipse 46% 44% at 50% 48%, rgb(26 23 20 / .36), rgb(26 23 20 / .26) 45%, rgb(26 23 20 / .08) 80%, rgb(26 23 20 / 0)), #0000001f; }
+.hero__headline { text-shadow: 0 0 2px rgb(26 23 20 / .2), 0 2px 28px rgb(26 23 20 / .38); }
+.hero__lede { position: relative; isolation: isolate; color: #fff; text-shadow: 0 0 3px rgb(26 23 20 / .35), 0 1px 14px rgb(26 23 20 / .5); }
+.hero__lede::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -32px -72px;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgb(26 23 20 / .24) 30%, rgb(26 23 20 / .16) 60%, rgb(26 23 20 / 0));
+}
+/* The closing call to action sits on the same kind of painting (title 2.2:1, lede 2.7–4.0:1 before):
+   the same soft shade in the middle of the panel, the same faint shade behind the lede and the same
+   text shadows. Upstream's 25 % ink overlay stays as it is. */
+.cta__panel::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 46% 48% at 50% 50%, rgb(37 31 25 / .3), rgb(37 31 25 / .2) 45%, rgb(37 31 25 / .06) 80%, rgb(37 31 25 / 0));
+}
+.cta__title { text-shadow: 0 0 2px rgb(26 23 20 / .2), 0 2px 28px rgb(26 23 20 / .38); }
+.cta__lede { position: relative; isolation: isolate; text-shadow: 0 0 3px rgb(26 23 20 / .35), 0 1px 14px rgb(26 23 20 / .5); }
+.cta__lede::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -28px -64px;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgb(26 23 20 / .24) 30%, rgb(26 23 20 / .16) 60%, rgb(26 23 20 / 0));
+}
