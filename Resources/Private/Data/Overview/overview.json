@@ -6,8 +6,8 @@
         "parent": "/features",
         "after": "/features/astryx",
         "fields": {
-            "title": "Site templates: ten finished sites for TYPO3 v14",
-            "nav_title": "Site templates",
+            "title": "10 website templates: finished sites for TYPO3 v14",
+            "nav_title": "10 Website Templates",
             "seo_title": "",
             "abstract": "Ten MIT site templates, rebuilt for TYPO3 v14 with Fluid 5.3 components and 18 shared content elements. Each one runs as a demo site in this lab.",
             "description": "Ten site templates for TYPO3 v14, each a live demo site. Fluid 5.3 components, 18 shared content elements, inline editing and little JavaScript.",
@@ -20,7 +20,7 @@
             "ctype": "desiderio_hero",
             "fields": {
                 "variant": "split",
-                "badge_text": "10 site templates",
+                "badge_text": "10 website templates",
                 "header": "Ten finished websites, rebuilt for TYPO3 v14",
                 "subheadline": "Each template is a demo site with 19 to 31 pages, its own look and content you can edit. One extension holds all ten.",
                 "primary_button_text": "See the templates",
@@ -96,7 +96,7 @@
                         "fields": {
                             "title": "Words from the film, explained",
                             "open_by_default": 0,
-                            "content": "<p><strong>MIT-licensed:</strong> published under the MIT licence. Anyone may use, copy, change and share the work, commercially too. The copyright notice and licence text must stay with every copy.</p><p><strong>Astro:</strong> a static site builder. What it builds is plain HTML and CSS.</p><p><strong>Fluid 5.3 components:</strong> Fluid is TYPO3's template engine. Its components are reusable building blocks, such as a button or a card.</p><p><strong>Site set:</strong> TYPO3's packaged configuration for a site. Each template is one site set.</p><p><strong>Seeder:</strong> the command that builds each demo site's pages and content.</p>"
+                            "content": "<p><strong>MIT-licensed:</strong> published under the MIT licence. Anyone may use, copy, change and share the work, commercially too. The copyright notice and licence text must stay with every copy.</p><p><strong>Astro:</strong> a static site builder. What it builds is plain HTML and CSS. Six of the ten originals are Astro themes; the other four are plain HTML pages.</p><p><strong>Fluid 5.3 components:</strong> Fluid is TYPO3's template engine. Its components are reusable building blocks, such as a button or a card.</p><p><strong>Site set:</strong> TYPO3's packaged configuration for a site. Each template is one site set.</p><p><strong>Seeder:</strong> the command that builds each demo site's pages and content.</p>"
                         }
                     }
                 ]
@@ -107,7 +107,7 @@
             "ctype": "desiderio_contenthighlight",
             "fields": {
                 "header": "Sources, licences and how it is built",
-                "content": "<p><a href=\"{{anchor:choice-intro}}\">Sources and licences</a> · <a href=\"{{anchor:tech-architecture}}\">Architecture</a> · <a href=\"{{anchor:tech-components}}\">Fluid components</a> · <a href=\"{{anchor:tech-labels}}\">Labels</a> · <a href=\"{{anchor:tech-importer}}\">Importer</a> · <a href=\"{{anchor:tech-seeder}}\">Seeder</a> · <a href=\"{{anchor:tech-images}}\">Images and licences</a> · <a href=\"{{anchor:tech-js}}\">JavaScript</a> · <a href=\"{{anchor:tech-gates}}\">Quality gates</a> · <a href=\"{{anchor:tech-new}}\">Template 11</a> · <a href=\"{{anchor:tech-footprint}}\">Footprint</a> · <a href=\"{{anchor:thanks}}\">Thanks</a></p>",
+                "content": "<p><a href=\"{{anchor:choice-intro}}\">Sources and licences</a> · <a href=\"{{anchor:choice-formats}}\">Astro or HTML</a> · <a href=\"{{anchor:tech-architecture}}\">Architecture</a> · <a href=\"{{anchor:tech-components}}\">Fluid components</a> · <a href=\"{{anchor:tech-labels}}\">Labels</a> · <a href=\"{{anchor:tech-importer}}\">Importer</a> · <a href=\"{{anchor:tech-seeder}}\">Seeder</a> · <a href=\"{{anchor:tech-images}}\">Images and licences</a> · <a href=\"{{anchor:tech-js}}\">JavaScript</a> · <a href=\"{{anchor:tech-gates}}\">Quality gates</a> · <a href=\"{{anchor:tech-new}}\">Template 11</a> · <a href=\"{{anchor:tech-footprint}}\">Footprint</a> · <a href=\"{{anchor:thanks}}\">Thanks</a></p>",
                 "variant": "bordered",
                 "alignment": "center",
                 "link": "{{anchor:technical}}",
@@ -330,6 +330,21 @@
                     { "fields": { "row_label": "Halftone" }, "collections": { "cells": [{ "fields": { "value": "News magazine" } }, { "fields": { "value": "Astro 7.3.3, Tailwind 4.3.3" } }, { "fields": { "value": "Copyright (c) 2026 ondelva" } }, { "fields": { "value": "19 Wikimedia photos, credited" } }] } },
                     { "fields": { "row_label": "Quiet Pages" }, "collections": { "cells": [{ "fields": { "value": "Online journal" } }, { "fields": { "value": "Astro 7.4.1, Tailwind 4.3.3" } }, { "fields": { "value": "Copyright (c) 2026 Andrei Alba" } }, { "fields": { "value": "Unsplash photos, credited; new hero and portraits" } }] } },
                     { "fields": { "row_label": "Yoga Fitness" }, "collections": { "cells": [{ "fields": { "value": "Yoga studio" } }, { "fields": { "value": "Astro 7.3.5" } }, { "fields": { "value": "Copyright (c) 2026 Scintillaweb" } }, { "fields": { "value": "CC0 photos from pxhere, new portraits" } }] } }
+                ]
+            }
+        },
+        {
+            "key": "choice-formats",
+            "ctype": "desiderio_contentcolumns",
+            "fields": {
+                "header": "Six Astro themes, four plain HTML pages",
+                "columns": "3"
+            },
+            "collections": {
+                "desiderio_contentcolumns_items": [
+                    { "fields": { "content": "<p><strong>Six Astro themes.</strong> Ombra, Atelier Kō, Parley, Halftone, Quiet Pages and Yoga Fitness are Astro projects, three of them with Tailwind CSS. The importer installs each pinned commit in a throwaway container, builds it without network access and reads the finished pages. Astro's scoped style hashes become stable <code>data-tpl-*</code> names.</p>" } },
+                    { "fields": { "content": "<p><strong>Four plain HTML pages.</strong> Odera, Quell, Fernlow and Ocra are one-page sites by Formgong, written in HTML with the CSS inline. There is nothing to build: the importer copies the pinned files. Formgong also offers an Astro download of each; we used it for the self-hosted fonts and kept the HTML as the source of the markup.</p>" } },
+                    { "fields": { "content": "<p><strong>One result in TYPO3.</strong> Both kinds arrive as static HTML and CSS. From there every template takes the same path: the same 18 content elements, Fluid 5.3 components and seeder. No Astro, Node or framework code runs on the site, and editors cannot tell which kind a template started as.</p>" } }
                 ]
             }
         },
@@ -589,7 +604,7 @@
             },
             "collections": {
                 "desiderio_featuretimeline_items": [
-                    { "fields": { "step": "1", "title": "Harvest", "description": "<p><code>harvest.mjs</code> builds the pinned upstream in a throwaway container and copies its pages, CSS, fonts and images into a snapshot.</p>" } },
+                    { "fields": { "step": "1", "title": "Harvest", "description": "<p><code>harvest.mjs</code> builds a pinned Astro upstream in a throwaway container, or takes a plain HTML one as it is, and copies its pages, CSS, fonts and images into a snapshot.</p>" } },
                     { "fields": { "step": "2", "title": "Strip and scope", "description": "<p>Framework runtime, analytics and third-party form endpoints are removed. Astro's scope hashes become <code>data-tpl-*</code> names.</p>" } },
                     { "fields": { "step": "3", "title": "Assets and links", "description": "<p>Images become WebP files of at most 350 KB, each checked against a licence row. Internal links become page placeholders.</p>" } },
                     { "fields": { "step": "4", "title": "Text and labels", "description": "<p>Section text becomes the site JSON. Interface strings become XLIFF units with ICU placeholders.</p>" } },
@@ -760,9 +775,10 @@
             "collections": {
                 "desiderio_faq_items": [
                     { "fields": { "question": "Do the templates need Desiderio?", "answer": "<p>No. The extension builds on TYPO3 v14, Content Blocks, the Visual Editor and EXT:form. It loads no Desiderio or Astryx CSS, components or TypoScript.</p>" } },
+                    { "fields": { "question": "Are these Astro templates?", "answer": "<p>Six of the ten started as Astro themes: Ombra, Atelier Kō, Parley, Halftone, Quiet Pages and Yoga Fitness. Odera, Quell, Fernlow and Ocra started as plain HTML pages. In TYPO3 all ten are Fluid templates, and none needs Astro or Node to run. So we call them website templates.</p>" } },
                     { "fields": { "question": "Which TYPO3 and PHP versions do they need?", "answer": "<p>TYPO3 v14.3 and PHP 8.4 or newer, with Content Blocks 2.4 and Visual Editor 1.8. This lab runs them on PHP 8.5.</p>" } },
                     { "fields": { "question": "Can I use a template for client work?", "answer": "<p>The upstream templates are MIT-licensed, and the extension is GPL-2.0-or-later. Images keep their own licences, listed on each site's credits page. Replace the demo copy before you launch.</p>" } },
-                    { "fields": { "question": "Do the forms send anything?", "answer": "<p>No. Each form has a honeypot and one confirmation step. It sends, stores and uploads nothing and says so. Add your own finishers for a real site.</p>" } },
+                    { "fields": { "question": "What happens to form submissions?", "answer": "<p>Each form stores what it receives as a record in its template's Form data folder, where editors find it in the Records module. A scheduler task deletes submissions after 3 months, and the forms say so. Mail goes out only when the site setting <code>webconTemplates.forms.receiverAddress</code> names a real address. Each form also has a honeypot and one confirmation step.</p>" } },
                     { "fields": { "question": "Why are the demo sites not indexed?", "answer": "<p>They reproduce demo copy from the upstream templates. Every page prints noindex, follow, so search engines skip the pages but follow their links.</p>" } },
                     { "fields": { "question": "Does a template change my other sites?", "answer": "<p>No. A global page TSconfig hides the template elements and forms on every site without a template set. A template site offers only its own elements.</p>" } },
                     { "fields": { "question": "How many database columns does it add?", "answer": "<p>Two on tt_content, webcon_items and webcon_facts, plus two tables for child items. The 18 shared content elements reuse existing columns.</p>" } },
