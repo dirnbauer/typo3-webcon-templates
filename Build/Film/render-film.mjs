@@ -25,6 +25,11 @@
  * in the pauses, faded in and out, then one measured gain to -16 LUFS and a
  * peak limiter. The captions (burned in, and the WebVTT file) come from the
  * same narration.json.
+ *
+ * The film opens on a start card and ends on its closing card held still
+ * (film.html, window.CLOCK): narration.json keeps scene times; the soundtrack
+ * and the WebVTT cues follow the scenes, LEAD ms into the film, and the
+ * soundtrack is silent under the start card and after the last scene.
  */
 
 import { spawn, spawnSync } from 'node:child_process';
@@ -61,7 +66,7 @@ const SIZE = { width: 1920, height: 1080 };
  */
 const CRF = 29;
 const NAME = 'templates-film';
-const ALT = 'Product film, 89 seconds: ten modern site templates rebuilt as complete TYPO3 v14 sites. '
+const ALT = 'Product film, {duration} seconds: ten modern site templates rebuilt as complete TYPO3 v14 sites. '
     + 'A montage of the ten home pages (Odera, Ombra, Quell, Fernlow, Atelier Kō, Parley, Ocra, Halftone, Quiet Pages, Yoga Fitness), '
     + 'signature details of five of them, a wall of all 237 pages, inline editing in the TYPO3 Visual Editor, '
     + 'and how the extension works: one extension with a site set per template, 18 shared element types in Fluid 5.3 components, '
@@ -132,9 +137,13 @@ function captions(lines, duration) {
  * Scores the film (when Build/Film/audio/ is there), names it, its poster and
  * captions by the film's hash and writes film.json.
  */
-async function finish(mp4, posterPng, duration) {
+async function finish(mp4, posterPng, duration, clock) {
     const narrationFile = join(AUDIO, 'narration.json');
-    const narration = existsSync(narrationFile) ? JSON.parse(readFileSync(narrationFile, 'utf8')) : { lines: [] };
+    const scenes = existsSync(narrationFile) ? JSON.parse(readFileSync(narrationFile, 'utf8')) : { lines: [] };
+    // Scene times to film times: the scenes start LEAD ms into the film and
+    // the music fades out where they end.
+    const narration = { ...scenes, lines: scenes.lines.map((line) => ({ ...line, at: line.at + clock.lead })), musicAt: (scenes.musicAt ?? 0) + clock.lead };
+    const until = (clock.lead + clock.content) / 1000;
     const end = duration / 1000;
     if (narration.lines.length && existsSync(join(AUDIO, 'music.mp3'))) {
         const { lines, musicAt = 0 } = narration;
@@ -151,7 +160,7 @@ async function finish(mp4, posterPng, duration) {
         const graph = [
             ...voices,
             `${lines.map((_, i) => `[v${i}]`).join('')}amix=inputs=${lines.length}:normalize=0[voice]`,
-            `[0:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${musicAt}|${musicAt},volume='${musicVolume}':eval=frame,afade=t=in:st=${musicAt / 1000}:d=1.2,afade=t=out:st=${end - 2.2}:d=2.2[music]`,
+            `[0:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${musicAt}|${musicAt},volume='${musicVolume}':eval=frame,afade=t=in:st=${musicAt / 1000}:d=1.2,afade=t=out:st=${until - 2.2}:d=2.2,apad=whole_dur=${end}[music]`,
             `[music][voice]amix=inputs=2:normalize=0,atrim=0:${end}[mix]`,
         ].join(';');
         // Mix, measure, then one static gain to -16 LUFS and a peak limiter.
@@ -183,7 +192,7 @@ async function finish(mp4, posterPng, duration) {
         width: SIZE.width,
         height: SIZE.height,
         fps: FPS,
-        alt: ALT,
+        alt: ALT.replace('{duration}', String(Math.round(duration / 1000))),
         captions: { language: 'en', label: 'English', burnedIn: true, note: 'The captions are also in the picture (the film autoplays muted); do not mark the track default.' },
         bytes: { mp4: size(names.mp4), poster: size(names.poster), vtt: size(names.vtt) },
         generator: 'Build/Film/render-film.mjs',
@@ -198,12 +207,13 @@ async function open(browser) {
     page.on('pageerror', (error) => console.error(`film.html: ${error.message}`));
     await page.goto(`${base}/Build/Film/film.html${query}`, { waitUntil: 'load' });
     const duration = await page.evaluate(() => window.ready);
-    return { page, duration };
+    const clock = await page.evaluate(() => window.CLOCK ?? null) ?? { lead: 0, content: duration };
+    return { page, duration, clock };
 }
 
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
-const { page, duration } = await open(browser);
+const { page, duration, clock } = await open(browser);
 
 if (remix) {
     // The picture of the current film, with a new soundtrack.
@@ -213,7 +223,7 @@ if (remix) {
     const poster = join(OUT, 'poster.png');
     await page.evaluate((time) => window.seek(time), await page.evaluate(() => window.POSTER_AT ?? 0));
     await page.screenshot({ path: poster, type: 'png' });
-    await finish(join(OUT, 'film.mp4'), poster, duration);
+    await finish(join(OUT, 'film.mp4'), poster, duration, clock);
 } else if (range) {
     const [from, to] = range;
     const file = join(OUT, `range${query.replace(/[^a-z0-9]+/gi, '-')}.mp4`);
@@ -272,7 +282,7 @@ if (remix) {
     // The poster is the frame film.html names as its most telling one.
     await page.evaluate((time) => window.seek(time), await page.evaluate(() => window.POSTER_AT ?? 0));
     await page.screenshot({ path: poster, type: 'png' });
-    await finish(mp4, poster, duration);
+    await finish(mp4, poster, duration, clock);
 }
 
 await browser.close();

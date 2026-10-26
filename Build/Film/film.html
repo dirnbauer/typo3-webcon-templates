@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <title>Templates film</title>
 <!--
-  The film for the ten template sites of webcon_templates: 89 seconds at
-  1920 × 1080. A problem opener, the title, a montage of the ten home pages
+  The film for the ten template sites of webcon_templates: 91 seconds at
+  1920 × 1080, 89 of them scenes between the start card and the held end
+  card. A problem opener, the title, a montage of the ten home pages
   named as the narrator says them, five signature moments, a wall of all 237
   pages, the Visual Editor at work on three of the sites, how the extension
   works in three quick beats, and the call to the lab.
@@ -25,6 +26,14 @@
   its timing, word by word, in audio/narration.json (generate-film-audio.mjs).
   Every number is one of the extension's documented facts (README.md,
   Documentation/Templates.md, Documentation/Developer/Architecture.md).
+
+  The film opens on its start card (FILM.card), complete in the very first
+  frame, because muted autoplay and a paused player show that frame. The
+  scenes keep their own clock, which starts LEAD ms later: `seek(t)` shows
+  scene time t - LEAD, so every scene, line and caption keeps its timing.
+  At the end the closing card stays on screen TAIL ms longer instead of
+  fading to black: the last frame is the card. Times in FILM, AURA and
+  narration.json are scene times.
 -->
 <style>
 @font-face { font-family: "Geist"; font-weight: 100 900; font-display: block; src: url(../../Resources/Public/Themes/QuietPages/Fonts/Geist-Variable.woff2) format("woff2"); }
@@ -54,7 +63,6 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 #aura { position: absolute; inset: 0; }
 .grain { position: absolute; inset: 0; opacity: 0.5; pointer-events: none; z-index: 40; }
 .vignette { position: absolute; inset: 0; z-index: 41; pointer-events: none; background: radial-gradient(120% 95% at 50% 45%, transparent 58%, rgb(0 0 0 / 0.5) 100%); }
-.blackout { position: absolute; inset: 0; z-index: 60; background: #000; opacity: 0; }
 
 /* Type */
 .eyebrow { font-family: var(--mono); font-size: 17px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
@@ -86,6 +94,14 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 .frame-tag { margin-left: auto; font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
 .frame-view { position: absolute; left: 0; top: 40px; right: 0; bottom: 0; overflow: hidden; background: #fff; }
 .frame-view img, .tile img, .shot img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* Start card, before the scenes' clock starts */
+.start { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; text-align: center; padding-bottom: 40px; }
+.start .eyebrow { font-size: 19px; }
+.start-head { font-family: var(--serif); font-size: 124px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.04; }
+.start-head > span { display: inline-block; white-space: nowrap; }
+.start-head em { font-style: italic; color: var(--accent); }
+.start-mark { position: absolute; inset-inline: 0; bottom: 96px; display: flex; align-items: center; justify-content: center; gap: 16px; font-family: var(--mono); font-size: 20px; letter-spacing: 0.04em; color: #d6d3d1; }
 
 /* 0 · Opener */
 .gallery { position: absolute; inset: 0; perspective: 1900px; perspective-origin: 50% 46%; }
@@ -221,10 +237,15 @@ const TEMPLATES = [
   { slug: 'quiet-pages', name: 'Quiet Pages', vertical: 'Independent journal', color: '#8aa0c4' },
   { slug: 'yoga-fitness', name: 'Yoga Fitness', vertical: 'Yoga studio', color: '#adb88c' },
 ];
+// The start card before the scenes and the closing card's hold after them (ms).
+const LEAD = 1500;
+const TAIL = 700;
+
 const FILM = {
   duration: 89000,
   poster: 29600,
   url: 'typo3-lab.webconsulting.at/templates/',
+  card: { eyebrow: 'Templates for TYPO3 v14', head: ['The ten templates', 'in one film'], host: 'typo3-lab.webconsulting.at' },
   scenes: {
     open: [0, 8300], title: [8300, 13300], montage: [13300, 30300], signature: [30300, 44700],
     edit: [44700, 62300], how: [62300, 80000], end: [80000, 89000],
@@ -274,7 +295,8 @@ const check = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 
 // The aura behind everything: three soft lights whose colours follow the story.
 const AURA = [
-  [0, ['#2b2f3d', '#1c1f29', '#2c2632'], 0],
+  [-LEAD, ['#c7863f', '#4a57ff', '#ef3138'], 0.85],
+  [-400, ['#c7863f', '#4a57ff', '#ef3138'], 0.85],
   [1600, ['#3a3346', '#22263a', '#3a2c2a'], 0.6],
   [4200, ['#3a3346', '#22263a', '#3a2c2a'], 0.55],
   [6400, ['#2a2a2e', '#1d1d21', '#232327'], 0.35],
@@ -288,7 +310,6 @@ const AURA = [
   [73900, ['#2c5a52', '#5a4630', '#3a2f6a'], 0.6],
   [80000, ['#c7863f', '#4a57ff', '#ef3138'], 0.9],
   [87600, ['#c7863f', '#4a57ff', '#ef3138'], 0.8],
-  [89000, ['#c7863f', '#4a57ff', '#ef3138'], 0],
 ];
 
 // ---------------------------------------------------------------------------
@@ -989,8 +1010,31 @@ function buildEnd() {
   track(cta.querySelector('i'), [[start + 3100, { transform: 'scaleX(0)' }, OUT], [start + 4100, { transform: 'scaleX(1)' }]]);
   const note = node('div', 'end-note', copy, FILM.end.note);
   life(note, start + 3300, null, { from: { y: 10 }, blur: 4 });
-  const fade = node('div', 'blackout');
-  track(fade, [[end - 1300, { opacity: 0 }, SOFT], [end, { opacity: 1 }]]);
+  // No fade to black: the card stays to the last frame (TAIL).
+}
+
+// ---------------------------------------------------------------------------
+// Start card (scene time -LEAD to 0): complete in the first frame, then it
+// leaves the way the scenes hand over, while the opener comes in.
+// ---------------------------------------------------------------------------
+function buildStart() {
+  const C = FILM.card;
+  const layer = node('section', 'layer start');
+  const eyebrow = node('div', 'eyebrow', layer, C.eyebrow);
+  const head = node('h1', 'start-head', layer);
+  const words = splitInto(node('span', '', head), C.head[0], 'word');
+  head.append(' ');
+  words.push(...splitInto(node('span', '', head), `<em>${C.head[1]}</em>`, 'word'));
+  const host = node('div', 'start-mark', layer);
+  host.append(mark(host, 10, 3), document.createTextNode(C.host));
+  const leave = (element, t, y, blur) => track(element, [
+    [-LEAD, { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }],
+    [t, { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }, INOUT],
+    [t + 460, { opacity: 0, transform: `translateY(${y}px)`, filter: `blur(${blur}px)` }],
+  ]);
+  leave(eyebrow, -300, -10, 4);
+  words.forEach((word, i) => leave(word, -280 + i * 30, -18, 8));
+  leave(host, -300, 8, 4);
 }
 
 // One caption per narration line, while it is spoken.
@@ -1003,12 +1047,16 @@ function subtitles() {
   }
 }
 
-window.POSTER_AT = FILM.poster;
+// Film time: the start card, the scenes LEAD ms later, the closing card's hold.
+const DURATION = LEAD + FILM.duration + TAIL;
+window.CLOCK = { lead: LEAD, content: FILM.duration, duration: DURATION };
+window.POSTER_AT = LEAD + FILM.poster;
 window.FILM = FILM;
 window.seek = async (t) => {
-  for (const animation of document.getAnimations()) animation.currentTime = t;
-  for (const update of custom) update(t);
-  await Promise.all(clips.map((clip) => clip.update(t)).filter(Boolean));
+  const scene = t - LEAD;
+  for (const animation of document.getAnimations()) animation.currentTime = scene;
+  for (const update of custom) update(scene);
+  await Promise.all(clips.map((clip) => clip.update(scene)).filter(Boolean));
 };
 window.ready = (async () => {
   try { NARRATION = await (await fetch('audio/narration.json')).json(); } catch { NARRATION = { lines: [] }; }
@@ -1021,13 +1069,14 @@ window.ready = (async () => {
   buildEdit();
   buildHow();
   buildEnd();
+  buildStart();
   buildHud();
   node('div', 'vignette');
   subtitles();
   await document.fonts.ready;
   await Promise.all([...document.images].filter((img) => img.src).map((img) => img.decode().catch(() => {})));
   await window.seek(0);
-  return FILM.duration;
+  return DURATION;
 })();
 const hold = location.hash.match(/^#t=(\d+)/);
 if (hold) window.ready.then(() => window.seek(Number(hold[1])));
