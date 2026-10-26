@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 1.0.3 — 2026-10-26
+
+### Templates film
+
+- The film opens on a start card ("The ten templates in one film") instead of black and ends on its
+  closing card held still. Scenes, narration and music are unchanged, 1.5 s later; 91.2 s in all.
+  The overview's film text ("A 91-second tour"), alt text and transcript timecodes follow; the
+  film pipeline keeps the cards on a re-render.
+
 ## 1.0.2 — 2026-10-26
 
 ### Templates overview (/templates/)
