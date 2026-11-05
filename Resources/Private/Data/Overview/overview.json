@@ -604,7 +604,7 @@
             },
             "collections": {
                 "desiderio_featuretimeline_items": [
-                    { "fields": { "step": "1", "title": "Harvest", "description": "<p><code>harvest.mjs</code> builds a pinned Astro upstream in a throwaway container, or takes a plain HTML one as it is, and copies its pages, CSS, fonts and images into a snapshot.</p>" } },
+                    { "fields": { "step": "1", "title": "Harvest", "description": "<p><code>harvest.mjs</code> builds a pinned Astro upstream in a throwaway container, or takes a plain HTML one as it is. Then it copies its pages, CSS, fonts and images into a snapshot.</p>" } },
                     { "fields": { "step": "2", "title": "Strip and scope", "description": "<p>Framework runtime, analytics and third-party form endpoints are removed. Astro's scope hashes become <code>data-tpl-*</code> names.</p>" } },
                     { "fields": { "step": "3", "title": "Assets and links", "description": "<p>Images become WebP files of at most 350 KB, each checked against a licence row. Internal links become page placeholders.</p>" } },
                     { "fields": { "step": "4", "title": "Text and labels", "description": "<p>Section text becomes the site JSON. Interface strings become XLIFF units with ICU placeholders.</p>" } },
