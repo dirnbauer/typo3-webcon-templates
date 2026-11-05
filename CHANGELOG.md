@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.0.4 — 2026-11-05
+
+### Overview copy
+
+- The templates film's alt text is three sentences instead of one 66-word sentence, and the
+  "Harvest" step of the timeline is two sentences, so the content audit of the overview page
+  finds no sentence over 25 words. The film itself is unchanged.
+
 ## 1.0.3 — 2026-10-26
 
 ### Templates film
