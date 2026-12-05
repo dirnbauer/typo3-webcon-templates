@@ -101,6 +101,13 @@ final class NoticesBuilder
         foreach ($templates as $template) {
             array_push($out, ...$this->templateSection($template));
         }
+        // Material that is not part of a template (the overview film) is described by hand in
+        // Build/Data/notices-extra.md and appended unchanged.
+        $extra = dirname(__DIR__) . '/Data/notices-extra.md';
+        if (is_file($extra)) {
+            $out[] = '';
+            array_push($out, ...explode("\n", rtrim((string)file_get_contents($extra), "\n")));
+        }
         if ($this->licenceTexts !== []) {
             $out[] = '';
             $out[] = '## Licence texts';
