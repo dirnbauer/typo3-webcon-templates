@@ -211,3 +211,5 @@ check, and axe on every home page (Architecture.md §12).
 Copyright (C) 2026 webconsulting GmbH
 
 Third-party material in this package keeps its own licence; each item, its source and its licence text are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The documentation in `Documentation/` is published under [Creative Commons BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the documentation of all webconsulting packages.
