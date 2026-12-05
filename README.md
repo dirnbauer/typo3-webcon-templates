@@ -203,3 +203,11 @@ npm run check:css       # every theme.css is current
 In the lab the same run through ddev, plus `fluid:analyze`, `content-blocks:lint`, the seeder's
 idempotence run, a crawl of every page (200, one h1, `noindex`), the cross-site CType and form
 check, and axe on every home page (Architecture.md §12).
+
+## Licence
+
+[GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
+
+Copyright (C) 2026 webconsulting GmbH
+
+Third-party material in this package keeps its own licence; each item, its source and its licence text are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
