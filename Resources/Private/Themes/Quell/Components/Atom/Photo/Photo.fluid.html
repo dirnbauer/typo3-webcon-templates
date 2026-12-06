@@ -17,11 +17,16 @@
 <f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
 <f:argument name="priority" type="bool" optional="{true}" default="{false}" />
 <f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
+<f:argument name="aspect" type="string" optional="{true}" default="" />
+<f:argument name="viewport" type="string" optional="{true}" default="" />
+<f:argument name="box" type="string" optional="{true}" default="" />
+<f:argument name="offsetX" type="int" optional="{true}" default="0" />
+<f:argument name="offsetY" type="int" optional="{true}" default="0" />
 <f:variable name="text" value="{f:if(condition: caption, then: caption, else: image.description)}" />
 <f:variable name="captionContent"><f:slot name="caption" /></f:variable>
 <f:variable name="classes" value="{class}{f:if(condition: reveal, then: ' bl')}" />
 <f:if condition="{tag} == 'div'">
-    <f:then><div class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><quell:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" /><f:slot /></div></f:then>
-    <f:else><figure class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><quell:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" /><f:if condition="{captionContent -> f:format.trim()}"><f:then><figcaption class="cap">{captionContent -> f:format.raw()}</figcaption></f:then><f:else if="{text}"><figcaption class="cap">{text}</figcaption></f:else></f:if><f:slot /></figure></f:else>
+    <f:then><div class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><quell:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" aspect="{aspect}" viewport="{viewport}" box="{box}" offsetX="{offsetX}" offsetY="{offsetY}" /><f:slot /></div></f:then>
+    <f:else><figure class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}><quell:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" aspect="{aspect}" viewport="{viewport}" box="{box}" offsetX="{offsetX}" offsetY="{offsetY}" /><f:if condition="{captionContent -> f:format.trim()}"><f:then><figcaption class="cap">{captionContent -> f:format.raw()}</figcaption></f:then><f:else if="{text}"><figcaption class="cap">{text}</figcaption></f:else></f:if><f:slot /></figure></f:else>
 </f:if>
 </html>

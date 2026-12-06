@@ -18,7 +18,7 @@
 <f:variable name="cover" value="" />
 <f:for each="{page.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
 <article class="item tile{f:if(condition: lead, then: ' tile--lead')}" aria-labelledby="{id}" data-tpl-reveal>
-    <f:if condition="{cover}"><figure><ocra:atom.picture image="{cover}" maxWidth="{f:if(condition: lead, then: 1600, else: 1200)}" sizes="{f:if(condition: lead, then: '(min-width: 1001px) 56vw, 92vw', else: sizes)}" decorative="{true}" /><f:if condition="{page.subtitle}"><span class="price">{page.subtitle}</span></f:if></figure></f:if>
+    <f:if condition="{cover}"><figure><ocra:atom.picture image="{cover}" maxWidth="{f:if(condition: lead, then: 1600, else: 1200)}" sizes="{f:if(condition: lead, then: '(min-width: 1001px) 56vw, 92vw', else: sizes)}" decorative="{true}" box="{f:if(condition: lead, then: '4/3', else: '4/5')}" /><f:if condition="{page.subtitle}"><span class="price">{page.subtitle}</span></f:if></figure></f:if>
     <div class="tile-text">
         <f:if condition="{page.author}"><p class="tile-meta">{page.author}<f:if condition="{page.lastUpdated}">, <f:format.date format="j F Y">{page.lastUpdated}</f:format.date></f:if></p></f:if>
         <ocra:atom.heading level="{level}" id="{id}" class="tile-h"><a href="{href}">{page.title}</a></ocra:atom.heading>

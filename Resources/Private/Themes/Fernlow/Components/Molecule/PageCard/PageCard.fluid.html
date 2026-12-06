@@ -18,7 +18,7 @@
 <f:variable name="cover" value="" />
 <f:for each="{page.media}" as="file" iteration="f"><f:if condition="{f.isFirst}"><f:variable name="cover" value="{file}" /></f:if></f:for>
 <article class="page-card rv{f:if(condition: wide, then: ' page-card--wide')}" aria-labelledby="{id}" data-tpl-reveal>
-    <f:if condition="{cover}"><figure class="ph page-card-ph"><fernlow:atom.picture image="{cover}" maxWidth="1200" sizes="{f:if(condition: wide, then: '(min-width: 961px) 20vw, 40vw', else: '(min-width: 961px) 30vw, (min-width: 641px) 46vw, 80vw')}" decorative="{true}" /><f:if condition="{page.subtitle} && !{wide}"><span class="pic-note">{page.subtitle}</span></f:if></figure></f:if>
+    <f:if condition="{cover}"><figure class="ph page-card-ph"><fernlow:atom.picture image="{cover}" maxWidth="1200" aspect="4/5" sizes="{f:if(condition: wide, then: '(min-width: 961px) 20vw, 40vw', else: '(min-width: 961px) 30vw, (min-width: 641px) 46vw, 80vw')}" decorative="{true}" /><f:if condition="{page.subtitle} && !{wide}"><span class="pic-note">{page.subtitle}</span></f:if></figure></f:if>
     <div class="page-card-text">
         <f:if condition="{page.subtitle} && {wide}"><p class="page-card-kicker">{page.subtitle}</p></f:if>
         <fernlow:atom.heading level="{level}" id="{id}" class="page-card-h"><a href="{href}">{page.title}</a></fernlow:atom.heading>

@@ -33,7 +33,7 @@
     </f:then>
     <f:else>
         <a class="post" href="{href}">
-            <f:if condition="{cover}"><div class="post__media"><yogafitness:atom.picture image="{cover}" maxWidth="900" sizes="(min-width: 1100px) 30vw, (min-width: 720px) 46vw, 92vw" /></div></f:if>
+            <f:if condition="{cover}"><div class="post__media"><yogafitness:atom.picture image="{cover}" maxWidth="900" sizes="(min-width: 720px) 46vw, 92vw" box="16/11" /></div></f:if>
             <div class="post__meta"><f:render section="Meta" arguments="{_all}" /></div>
             <yogafitness:atom.heading level="{level}">{page.title}</yogafitness:atom.heading>
             <f:if condition="{excerpt} && {page.abstract}"><p class="post__excerpt">{page.abstract}</p></f:if>

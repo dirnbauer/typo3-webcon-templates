@@ -4,7 +4,7 @@
     <f:render partial="Header" arguments="{record: record}" />
     <f:if condition="{record.image}">
         <div class="images">
-            <f:for each="{record.image}" as="file"><figure><yogafitness:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 980px) 30vw, 92vw" /><f:if condition="{file.description}"><figcaption class="tag tag--glass">{file.description}</figcaption></f:if></figure></f:for>
+            <f:for each="{record.image}" as="file"><figure><yogafitness:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 980px) 30vw, 92vw" box="6/5" /><f:if condition="{file.description}"><figcaption class="tag tag--glass">{file.description}</figcaption></f:if></figure></f:for>
         </div>
     </f:if>
 </yogafitness:layout.section>

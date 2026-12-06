@@ -15,7 +15,7 @@
                     <f:if condition="{record.bodytext}"><div class="pg-copy pg-copy--plain">{record -> f:render.text(field: 'bodytext')}</div></f:if>
                 </div>
             </div>
-            <f:if condition="{record.assets}"><ul class="pg-thumbs{f:if(condition: '{record.imagecols} == 3', then: ' pg-thumbs--3')}" role="list"><f:for each="{record.assets}" as="file"><li><figure><div class="pg-thumb"><ocra:atom.picture image="{file}" maxWidth="640" sizes="(min-width: 1001px) 23vw, 46vw" decorative="{true}" /></div><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></li></f:for></ul></f:if>
+            <f:if condition="{record.assets}"><ul class="pg-thumbs{f:if(condition: '{record.imagecols} == 3', then: ' pg-thumbs--3')}" role="list"><f:for each="{record.assets}" as="file" iteration="it"><li><figure><div class="pg-thumb"><f:comment>From 1001px the first thumbnail spans two columns and two rows unless the count is a multiple of four (overrides.css).</f:comment><ocra:atom.picture image="{file}" maxWidth="{f:if(condition: '{it.isFirst} && {it.total % 4} != 0', then: 1200, else: 640)}" sizes="{f:if(condition: '{it.isFirst} && {it.total % 4} != 0', then: '(min-width: 1001px) 48vw, (min-width: 761px) 46vw, 92vw', else: '(min-width: 1001px) 23vw, 46vw')}" decorative="{true}" box="4/3" /></div><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></li></f:for></ul></f:if>
         </f:then>
         <f:else>
             <div class="pg-split{f:if(condition: record.assets, else: ' pg-split--solo')}{f:if(condition: '{record.imageorient} == 26 || {record.imageorient} == 18', then: ' pg-split--left')}">
@@ -23,7 +23,7 @@
                     <f:render partial="Header" arguments="{record: record}" />
                     <f:if condition="{record.bodytext}"><div class="pg-copy">{record -> f:render.text(field: 'bodytext')}</div></f:if>
                 </div>
-                <f:for each="{record.assets}" as="file" iteration="i"><f:if condition="{i.isFirst}"><figure class="pg-fig" data-tpl-reveal><ocra:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 1001px) 48vw, 96vw" /><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></f:if></f:for>
+                <f:for each="{record.assets}" as="file" iteration="i"><f:if condition="{i.isFirst}"><figure class="pg-fig" data-tpl-reveal><ocra:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 1001px) 48vw, 96vw" box="4/5" /><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></f:if></f:for>
             </div>
         </f:else>
     </f:if>

@@ -33,7 +33,7 @@
             <f:if condition="{actionsContent -> f:format.trim()}"><div class="hero-btns">{actionsContent -> f:format.raw()}</div></f:if>
         </div>
         <f:if condition="{image}">
-            <f:then><fernlow:atom.photo image="{image}" class="ph pg-arch" priority="{true}" maxWidth="1200" sizes="(min-width: 961px) 32vw, 80vw"><f:if condition="{captionContent -> f:format.trim()}"><f:then><figcaption class="pic-note">{captionContent -> f:format.raw()}</figcaption></f:then><f:else if="{caption}"><figcaption class="pic-note">{caption}</figcaption></f:else></f:if></fernlow:atom.photo></f:then>
+            <f:then><fernlow:atom.photo image="{image}" class="ph pg-arch" priority="{true}" maxWidth="1200" sizes="(min-width: 961px) 32vw, 80vw" aspect="4/5"><f:if condition="{captionContent -> f:format.trim()}"><f:then><figcaption class="pic-note">{captionContent -> f:format.raw()}</figcaption></f:then><f:else if="{caption}"><figcaption class="pic-note">{caption}</figcaption></f:else></f:if></fernlow:atom.photo></f:then>
             <f:else><div class="pg-art card c{art}" aria-hidden="true"><fernlow:atom.art name="step{art}" /></div></f:else>
         </f:if>
     </div>

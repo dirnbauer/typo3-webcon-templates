@@ -24,6 +24,6 @@
         <f:if condition="{leadContent -> f:format.trim()}"><p class="type-lead hero-in mt-8 {f:if(condition: image, then: 'max-w-[58ch]', else: 'max-w-[52ch]')}">{leadContent -> f:format.raw()}</p></f:if>
         <f:if condition="{actionsContent -> f:format.trim()}"><div class="hero-in mt-10 flex flex-wrap gap-3">{actionsContent -> f:format.raw()}</div></f:if>
     </div>
-    <f:if condition="{image}"><figure class="hero-in overflow-hidden bg-surface"><atelierko:atom.picture image="{image}" class="parallax h-[50vh] w-full object-cover md:h-[72vh]" maxWidth="2400" sizes="100vw" priority="{true}" /></figure></f:if>
+    <f:if condition="{image}"><figure class="hero-in overflow-hidden bg-surface"><atelierko:atom.picture image="{image}" class="parallax h-[50vh] w-full object-cover md:h-[72vh]" viewport="100vw 50vh; (min-width: 768px) 100vw 72vh" maxWidth="2400" sizes="100vw" priority="{true}" /></figure></f:if>
 </atelierko:layout.section>
 </html>

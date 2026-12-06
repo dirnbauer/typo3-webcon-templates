@@ -12,8 +12,13 @@
 <f:argument name="sizes" type="string" optional="{true}" default="100vw" />
 <f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
 <f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:argument name="aspect" type="string" optional="{true}" default="" />
+<f:argument name="viewport" type="string" optional="{true}" default="" />
+<f:argument name="box" type="string" optional="{true}" default="" />
+<f:argument name="offsetX" type="int" optional="{true}" default="0" />
+<f:argument name="offsetY" type="int" optional="{true}" default="0" />
 <div class="{class}">
-    <odera:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" />
+    <odera:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" aspect="{aspect}" viewport="{viewport}" box="{box}" offsetX="{offsetX}" offsetY="{offsetY}" />
     <f:slot />
 </div>
 </html>

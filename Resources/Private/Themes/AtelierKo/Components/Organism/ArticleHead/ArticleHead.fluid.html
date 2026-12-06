@@ -30,7 +30,7 @@
     </div>
     <f:if condition="{cover}">
         <figure class="hero-in">
-            <div class="overflow-hidden bg-surface"><atelierko:atom.picture image="{cover}" class="parallax h-[46vh] w-full object-cover md:h-[68vh]" maxWidth="2400" sizes="100vw" priority="{true}" /></div>
+            <div class="overflow-hidden bg-surface"><atelierko:atom.picture image="{cover}" class="parallax h-[46vh] w-full object-cover md:h-[68vh]" viewport="100vw 46vh; (min-width: 768px) 100vw 68vh" maxWidth="2400" sizes="100vw" priority="{true}" /></div>
             <f:if condition="{cover.description}"><figcaption class="shell ak-caption mono mt-3 text-[0.625rem] uppercase tracking-[0.05em] text-muted">{cover.description}</figcaption></f:if>
         </figure>
     </f:if>

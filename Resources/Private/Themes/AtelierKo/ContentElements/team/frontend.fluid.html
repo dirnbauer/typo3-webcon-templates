@@ -21,7 +21,7 @@
         <article class="ak-maker grid items-center gap-10 md:grid-cols-12 md:gap-12{f:if(condition: i.isFirst, then: firstGap, else: ' mt-24 md:mt-36')}">
             <f:if condition="{item.image}">
                 <div class="md:col-span-5{f:if(condition: i.isEven, then: ' md:order-last md:col-start-8')}">
-                    <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 38vw, 92vw" priority="{i.isFirst}" /></f:if></f:for></div></div>
+                    <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 38vw, 92vw" priority="{i.isFirst}" aspect="4/5" /></f:if></f:for></div></div>
                 </div>
             </f:if>
             <div class="{f:if(condition: i.isEven, then: 'md:col-span-6', else: 'md:col-span-6 md:col-start-7')}" data-tpl-reveal>

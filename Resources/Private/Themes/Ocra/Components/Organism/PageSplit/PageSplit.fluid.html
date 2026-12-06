@@ -30,7 +30,7 @@
         <f:if condition="{factsContent -> f:format.trim()}">{factsContent -> f:format.raw()}</f:if>
     </div>
     <f:if condition="{image}">
-        <f:then><figure class="pgs-media"><ocra:atom.picture image="{image}" maxWidth="1600" sizes="(min-width: 1001px) 50vw, 96vw" priority="{true}" /><f:if condition="{captionContent -> f:format.trim()}"><f:then><figcaption>{captionContent -> f:format.raw()}</figcaption></f:then><f:else if="{caption}"><figcaption>{caption}</figcaption></f:else></f:if></figure></f:then>
+        <f:then><figure class="pgs-media"><ocra:atom.picture image="{image}" maxWidth="1600" sizes="(min-width: 1001px) 50vw, 96vw" priority="{true}" box="4/5" /><f:if condition="{captionContent -> f:format.trim()}"><f:then><figcaption>{captionContent -> f:format.raw()}</figcaption></f:then><f:else if="{caption}"><figcaption>{caption}</figcaption></f:else></f:if></figure></f:then>
         <f:else><div class="orange-art pgs-media" aria-hidden="true"><ocra:atom.slice class="s1" /><ocra:atom.slice class="s2" /><ocra:atom.slice class="s3" /></div></f:else>
     </f:if>
 </ocra:layout.section>

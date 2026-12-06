@@ -6,7 +6,7 @@
     <f:if condition="{record.image}">
         <f:variable name="count" value="{record.image -> f:count()}" />
         <f:variable name="regionAttributes"><f:if condition="{count} > 2"> tabindex="0" aria-label="{f:translate(key: 'shop.track', domain: 'webcon_templates.themes.ocra', arguments: {title: '{record.header -> tpl:format.plain()}'}) -> f:format.htmlspecialchars()}"</f:if></f:variable>
-        <ul class="pg-thumbs pg-thumbs--large pg-thumbs--n{f:if(condition: '{count} > 4', then: 3, else: count)}{f:if(condition: '{count} > 2', then: ' pg-thumbs--track')}" role="list"{regionAttributes -> f:format.raw()}><f:for each="{record.image}" as="file"><li><figure data-tpl-reveal><div class="pg-thumb"><ocra:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 1001px) 32vw, (min-width: 761px) 46vw, 72vw" /></div><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></li></f:for></ul>
+        <ul class="pg-thumbs pg-thumbs--large pg-thumbs--n{f:if(condition: '{count} > 4', then: 3, else: count)}{f:if(condition: '{count} > 2', then: ' pg-thumbs--track')}" role="list"{regionAttributes -> f:format.raw()}><f:for each="{record.image}" as="file"><li><figure data-tpl-reveal><div class="pg-thumb"><ocra:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 1001px) 32vw, (min-width: 761px) 46vw, 72vw" aspect="1/1" /></div><f:if condition="{file.description}"><figcaption>{file.description}</figcaption></f:if></figure></li></f:for></ul>
     </f:if>
 </f:section>
 </html>

@@ -20,7 +20,7 @@
         <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:variable name="image" value="{file}" /></f:if></f:for>
         <section class="cta{f:if(condition: data.note, else: ' cta--compact')}" id="get-started" aria-labelledby="c{data.uid}-h">
             <span class="tpl-anchor" id="c{data.uid}"></span>
-            <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2000" sizes="100vw" decorative="{true}" class="cta__bg" /></f:if>
+            <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2000" sizes="{f:if(condition: data.note, then: '(max-width: 1028px) 1080px, 105vw', else: '(max-width: 1076px) 840px, 100vw')}" decorative="{true}" class="cta__bg" /></f:if>
             <div class="container cta__head">
                 <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(tag: 'span', class: 'cta__word') -> tpl:format.lines() -> f:replace(search: '</span>', replace: '</span> <span class="lotus-chip" aria-hidden="true"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-lotus"></use></svg></span>') -> f:format.raw()}</f:else></f:editMode></yogafitness:atom.heading>
                 <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>

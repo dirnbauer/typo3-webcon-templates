@@ -25,7 +25,7 @@
             <f:for each="{data.webcon_items}" as="item" iteration="i">
                 <f:variable name="solid"><f:switch expression="{item.tone}"><f:case value="accent">1</f:case><f:defaultCase>0</f:defaultCase></f:switch></f:variable>
                 <article class="vs-card{f:if(condition: '{solid} == 1', then: ' solid')}">
-                    <f:if condition="{solid} == 0"><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><odera:atom.photo image="{file}" maxWidth="1600" sizes="(min-width: 768px) 46vw, 92vw" /></f:if></f:for></f:if>
+                    <f:if condition="{solid} == 0"><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><odera:atom.photo image="{file}" maxWidth="1600" sizes="(min-width: 768px) 46vw, 92vw" viewport="92vw 4/3; (min-width: 768px) 46vw 74vh" /></f:if></f:for></f:if>
                     <div class="vs-txt">
                         <f:if condition="{item.kicker}"><span class="vs-num">{item -> f:render.text(field: 'kicker')}</span></f:if>
                         <odera:molecule.headline record="{item}" field="title" id="c{data.uid}-s{i.cycle}" level="3" />

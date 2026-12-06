@@ -22,7 +22,7 @@
 <f:variable name="actions"><f:slot name="actions" /></f:variable>
 <div class="page-hero-wrap"{f:if(condition: id, then: ' id="{id -> f:format.htmlspecialchars()}"') -> f:format.raw()}>
     <header class="page-hero{f:if(condition: full, then: ' page-hero--full')}">
-        <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2200" sizes="100vw" decorative="{true}" priority="{true}" class="page-hero__bg" /></f:if>
+        <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2200" sizes="100vw" decorative="{true}" priority="{true}" class="page-hero__bg" viewport="{f:if(condition: full, then: '100vw 100vh', else: '100vw 62vh')}" /></f:if>
         <div class="container page-hero__inner">
             <f:if condition="{full}"><f:else><yogafitness:molecule.breadcrumbs items="{breadcrumb}" /></f:else></f:if>
             <f:if condition="{eyebrow}"><p class="page-hero__eyebrow">{eyebrow}</p></f:if>

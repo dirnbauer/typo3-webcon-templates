@@ -7,7 +7,7 @@
 </f:comment>
 <ombra:layout.section class="interior-section" tone="{data.frame_class}" id="c{data.uid}" anchor="interior" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
     <div class="interior-hero">
-        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.picture image="{file}" maxWidth="2400" sizes="100vw" /></f:if></f:for>
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.picture image="{file}" maxWidth="2400" sizes="100vw" viewport="100vw 70vh" /></f:if></f:for>
         <div class="overlay overlay--veil"></div>
         <div class="interior-caption">
             <f:if condition="{data.eyebrow}"><p class="label-eyebrow">{data -> f:render.text(field: 'eyebrow')}</p></f:if>

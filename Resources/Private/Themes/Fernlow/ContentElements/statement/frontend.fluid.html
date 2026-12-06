@@ -14,8 +14,8 @@
     <fernlow:molecule.sectionHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" />
     <f:if condition="{data.images} || {data.image} || {data.bodytext}">
         <div class="about-media">
-            <f:for each="{data.images}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.photo image="{file}" class="ph door rv" reveal="{true}" maxWidth="800" sizes="(min-width: 641px) 23vw, 46vw" /></f:if></f:for>
-            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.photo image="{file}" class="ph nook rv" reveal="{true}" maxWidth="1600" sizes="(min-width: 641px) 48vw, 92vw" /></f:if></f:for>
+            <f:for each="{data.images}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.photo image="{file}" class="ph door rv" reveal="{true}" maxWidth="800" sizes="(min-width: 641px) 23vw, 46vw" aspect="4/5" /></f:if></f:for>
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.photo image="{file}" class="ph nook rv" reveal="{true}" maxWidth="1600" sizes="(min-width: 641px) 48vw, 92vw" aspect="3/2" /></f:if></f:for>
             <f:if condition="{data.bodytext}"><div class="about-text rv" data-tpl-reveal>{data -> f:render.text(field: 'bodytext')}</div></f:if>
         </div>
     </f:if>

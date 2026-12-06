@@ -28,7 +28,7 @@
         </f:if>
     </div>
     <f:if condition="{factsContent -> f:format.trim()}">{factsContent -> f:format.raw()}</f:if>
-    <f:if condition="{image}"><quell:atom.photo image="{image}" class="ph pg-media" reveal="{true}" priority="{true}" maxWidth="2400" sizes="100vw" /></f:if>
+    <f:if condition="{image}"><quell:atom.photo image="{image}" class="ph pg-media{f:if(condition: '{image.properties.width} < 1200 || {image.properties.height} > {image.properties.width}', then: ' pg-media--small')}" reveal="{true}" priority="{true}" maxWidth="2400" sizes="100vw" /></f:if>
     <f:if condition="{actionContent -> f:format.trim()}">{actionContent -> f:format.raw()}</f:if>
 </quell:layout.section>
 </html>

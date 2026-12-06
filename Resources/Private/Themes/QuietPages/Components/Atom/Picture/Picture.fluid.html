@@ -13,11 +13,22 @@
 <f:argument name="priority" type="bool" optional="{true}" default="{false}" />
 <f:argument name="class" type="string" optional="{true}" default="" />
 <f:argument name="data" type="array" optional="{true}" default="{}" />
+<f:argument name="aspect" type="string" optional="{true}" default="" />
+<f:argument name="viewport" type="string" optional="{true}" default="" />
+<f:argument name="box" type="string" optional="{true}" default="" />
+<f:argument name="offsetX" type="int" optional="{true}" default="0" />
+<f:argument name="offsetY" type="int" optional="{true}" default="0" />
 <f:variable name="original" value="{image.properties.width}" />
 <f:variable name="largest" value="{f:if(condition: '{original} > 0 && {original} < {maxWidth}', then: original, else: maxWidth)}" />
 <f:variable name="srcset"><f:for each="{0: 480, 1: 800, 2: 1200, 3: 1600}" as="candidate"><f:if condition="{candidate} < {largest}">{f:uri.image(image: image, maxWidth: candidate)} {candidate}w, </f:if></f:for>{f:uri.image(image: image, maxWidth: largest)} {largest}w</f:variable>
+<f:comment>object-fit: cover in a box of another shape (tpl:image.cover, Classes/Imaging/CoverGeometry.php): aspect crops every candidate to the box's fixed shape (offsetX/offsetY keep the CSS object-position), viewport ("100vw 100vh") asks sizes for the width cover draws; box (the tallest of the shapes a box takes at its breakpoints) scales sizes without a crop.</f:comment>
+<f:variable name="width" value="" />
+<f:variable name="height" value="" />
+<f:if condition="{aspect}"><f:variable name="cover" value="{tpl:image.cover(image: image, aspect: aspect, maxWidth: maxWidth, offsetX: offsetX, offsetY: offsetY)}" /><f:if condition="{cover.srcset}"><f:variable name="srcset" value="{cover.srcset}" /><f:variable name="width" value="{cover.width}" /><f:variable name="height" value="{cover.height}" /></f:if></f:if>
+<f:if condition="{viewport}"><f:variable name="coverSizes" value="{tpl:image.cover(image: image, viewport: viewport)}" /><f:if condition="{coverSizes.sizes}"><f:variable name="sizes" value="{coverSizes.sizes}" /></f:if></f:if>
+<f:if condition="{box}"><f:variable name="coverSizes" value="{tpl:image.cover(image: image, box: box, sizes: sizes)}" /><f:if condition="{coverSizes.sizes}"><f:variable name="sizes" value="{coverSizes.sizes}" /></f:if></f:if>
 <f:if condition="{decorative}">
-    <f:then><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" alt="" class="{class}" data="{data}" loading="{f:if(condition: priority, then: 'eager', else: 'lazy')}" decoding="async" fetchpriority="{f:if(condition: priority, then: 'high', else: 'auto')}" /></f:then>
-    <f:else if="{priority}"><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" class="{class}" data="{data}" fetchpriority="high" /></f:else>
-    <f:else><f:image image="{image}" maxWidth="{largest}" srcset="{srcset}" sizes="{sizes}" class="{class}" data="{data}" loading="lazy" decoding="async" /></f:else>
+    <f:then><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" srcset="{srcset}" sizes="{sizes}" alt="" class="{class}" data="{data}" loading="{f:if(condition: priority, then: 'eager', else: 'lazy')}" decoding="async" fetchpriority="{f:if(condition: priority, then: 'high', else: 'auto')}" /></f:then>
+    <f:else if="{priority}"><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" srcset="{srcset}" sizes="{sizes}" class="{class}" data="{data}" fetchpriority="high" /></f:else>
+    <f:else><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" srcset="{srcset}" sizes="{sizes}" class="{class}" data="{data}" loading="lazy" decoding="async" /></f:else>
 </f:if>

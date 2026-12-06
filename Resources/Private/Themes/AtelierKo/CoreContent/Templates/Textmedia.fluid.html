@@ -22,7 +22,7 @@
                 <ul class="ak-thumbs mt-12 grid grid-cols-2 gap-x-8 gap-y-10 {columns}" role="list">
                     <f:for each="{record.assets}" as="file">
                         <li><figure>
-                            <div class="overflow-hidden bg-surface"><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover{f:if(condition: '{file.properties.width} > {file.properties.height}', then: ' object-[72%_50%]')}" maxWidth="640" sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 45vw" /></div>
+                            <div class="overflow-hidden bg-surface"><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover{f:if(condition: '{file.properties.width} > {file.properties.height}', then: ' object-[72%_50%]')}" maxWidth="640" sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 45vw" aspect="4/5" offsetX="{f:if(condition: '{file.properties.width} > {file.properties.height}', then: 44, else: 0)}" /></div>
                             <f:if condition="{file.description}"><f:variable name="caption" value="{file.description -> f:split(separator: ' — ', limit: 2)}" /><figcaption class="ak-caption mt-3 border-t border-line pt-3 text-[0.8125rem] leading-snug text-muted">{caption.0}<f:if condition="{caption.1}"><span class="mono mt-2 block text-[0.625rem] uppercase leading-relaxed tracking-[0.05em]">{caption.1}</span></f:if></figcaption></f:if>
                         </figure></li>
                     </f:for>
@@ -40,7 +40,7 @@
                                 <div class="grid grid-cols-2 gap-3 md:gap-4">
                                     <f:for each="{record.assets}" as="file">
                                         <figure>
-                                            <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 28vw, 46vw" /></div></div>
+                                            <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><atelierko:atom.picture image="{file}" class="aspect-[4/5] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 28vw, 46vw" aspect="4/5" /></div></div>
                                             <f:if condition="{file.description}"><figcaption class="ak-caption mono mt-3 text-[0.625rem] uppercase tracking-[0.05em] text-muted">{file.description}</figcaption></f:if>
                                         </figure>
                                     </f:for>

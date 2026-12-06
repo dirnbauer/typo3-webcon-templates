@@ -606,3 +606,12 @@ main.tpl-element-preview { box-sizing: border-box; display: flex; flex-direction
     pointer-events: none;
     background: radial-gradient(closest-side, rgb(26 23 20 / .24) 30%, rgb(26 23 20 / .16) 60%, rgb(26 23 20 / 0));
 }
+
+/* QA4 (2026-12-06): upstream draws the closing call to action's painting and the hero painting with
+   object-fit: fill into boxes of another shape (the 2048 x 778 sunset into 1729 x 500, 1.31 times
+   wider than it is; the hero 2326 x 1200 into a phone-high panel). Both keep their proportions here
+   and fill the panel by cropping; the templates' sizes ask for the width that takes. */
+.cta__bg, .hero__img { object-fit: cover; }
+/* A credits thumbnail whose source is smaller than the tile (the 208 px avatars) is shown no larger
+   than it is. */
+.pthumbs__media img.pthumbs__img--small { object-fit: scale-down; }

@@ -3,7 +3,9 @@
     A cover plate (upstream Plate.astro): a photograph with type laid on it. The scrim and the type
     colours come from upstream's .plate block (.plate--bottom for an essay head); this component
     only handles the photograph — its crop (focus), its credit, and whether it loads first
-    (priority). Whatever sits on the plate is the slot: the cover, a desk front, the essay strip
+    (priority). The plate is as tall as its type, taller than the photo on a phone (about 4:5) and
+    about 13:10 from 640 px; sizes asks for the width object-fit: cover draws there (viewport).
+    Whatever sits on the plate is the slot: the cover, a desk front, the essay strip
     and an essay's own head all use the same plate.
 </f:comment>
 <f:argument name="image" type="object" optional="{true}" />
@@ -12,7 +14,7 @@
 <f:argument name="priority" type="bool" optional="{true}" default="{false}" />
 <f:argument name="id" type="string" optional="{true}" default="" />
 <div class="plate{f:if(condition: class, then: ' {class}')}"{f:if(condition: id, then: ' id="{id -> f:format.htmlspecialchars()}"') -> f:format.raw()}>
-    <f:if condition="{image}"><halftone:atom.picture image="{image}" focus="{focus}" maxWidth="1800" sizes="100vw" priority="{priority}" /></f:if>
+    <f:if condition="{image}"><halftone:atom.picture image="{image}" focus="{focus}" maxWidth="1800" sizes="100vw" priority="{priority}" viewport="100vw 4/5; (min-width: 640px) 100vw 13/10" /></f:if>
     <f:slot />
     <f:if condition="{image}"><halftone:atom.credit image="{image}" /></f:if>
 </div>

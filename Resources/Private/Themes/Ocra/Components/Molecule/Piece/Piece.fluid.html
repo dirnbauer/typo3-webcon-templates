@@ -14,7 +14,7 @@
 <f:argument name="label" type="string" optional="{true}" default="" />
 <f:argument name="sizes" type="string" optional="{true}" default="(min-width: 1001px) 24vw, 46vw" />
 <article class="item" data-tpl-reveal>
-    <figure><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><ocra:atom.picture image="{file}" maxWidth="1200" sizes="{sizes}" /></f:if></f:for><f:if condition="{item.price}"><span class="price">{item -> f:render.text(field: 'price')}</span></f:if></figure>
+    <figure><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><ocra:atom.picture image="{file}" maxWidth="1200" sizes="{sizes}" box="4/5" /></f:if></f:for><f:if condition="{item.price}"><span class="price">{item -> f:render.text(field: 'price')}</span></f:if></figure>
     <h3>{item -> f:render.text(field: 'title')}</h3>
     <f:if condition="{item.text}"><p>{item -> f:render.text(field: 'text')}</p></f:if>
     <f:if condition="{item.facts}"><dl class="item-facts"><f:for each="{item.facts}" as="fact"><div><dt>{fact -> f:render.text(field: 'label')}</dt><dd>{fact -> f:render.text(field: 'value')}</dd></div></f:for></dl></f:if>

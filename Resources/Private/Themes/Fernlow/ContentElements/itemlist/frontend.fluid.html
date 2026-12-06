@@ -17,7 +17,7 @@
         <div class="help-body" data-fernlow-pick>
             <div class="help-pic">
                 <figure class="ph">
-                    <f:for each="{data.webcon_items}" as="item" iteration="i"><f:variable name="aria" value="{}" /><f:if condition="!{i.isFirst}"><f:variable name="aria" value="{hidden: 'true'}" /></f:if><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 961px) 40vw, 92vw" class="{f:if(condition: i.isFirst, then: 'on')}" data="{pic: i.index}" aria="{aria}" /></f:if></f:for></f:for>
+                    <f:for each="{data.webcon_items}" as="item" iteration="i"><f:variable name="aria" value="{}" /><f:if condition="!{i.isFirst}"><f:variable name="aria" value="{hidden: 'true'}" /></f:if><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.picture image="{file}" maxWidth="1200" sizes="(min-width: 961px) 40vw, 92vw" class="{f:if(condition: i.isFirst, then: 'on')}" data="{pic: i.index}" aria="{aria}" box="4/5" /></f:if></f:for></f:for>
                     <f:for each="{data.webcon_items}" as="item" iteration="i"><f:if condition="{i.isFirst}"><span class="pic-note" aria-hidden="true" data-pic-note>{item.title}</span></f:if></f:for>
                 </figure>
             </div>

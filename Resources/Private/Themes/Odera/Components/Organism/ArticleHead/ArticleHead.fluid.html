@@ -26,7 +26,7 @@
     </div>
     <f:if condition="{cover}">
         <figure class="ar-cover">
-            <odera:atom.photo image="{cover}" class="ar-media ph" maxWidth="2400" sizes="100vw" priority="{true}" />
+            <odera:atom.photo image="{cover}" class="ar-media ph" maxWidth="2400" sizes="100vw" priority="{true}" viewport="92vw 4/3; (min-width: 768px) 92vw 72vh" />
             <f:if condition="{cover.description}"><figcaption class="pg-caption">{cover.description}</figcaption></f:if>
         </figure>
     </f:if>

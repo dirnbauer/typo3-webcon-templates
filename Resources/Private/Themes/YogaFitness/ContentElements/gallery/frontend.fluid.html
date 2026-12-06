@@ -13,7 +13,7 @@
     <div class="gallery">
         <f:for each="{data.images}" as="file" iteration="i">
             <figure>
-                <yogafitness:atom.picture image="{file}" maxWidth="{f:if(condition: i.isFirst, then: 1200, else: 1000)}" sizes="{f:if(condition: i.isFirst, then: '(min-width: 980px) 38vw, (min-width: 720px) 50vw, 92vw', else: '(min-width: 980px) 30vw, (min-width: 720px) 50vw, 92vw')}" />
+                <yogafitness:atom.picture image="{file}" maxWidth="{f:if(condition: i.isFirst, then: 1200, else: 1000)}" sizes="{f:if(condition: i.isFirst, then: '(min-width: 980px) 38vw, (min-width: 720px) 50vw, 92vw', else: '(min-width: 980px) 30vw, (min-width: 720px) 50vw, 92vw')}" box="{f:if(condition: i.isFirst, else: '6/5')}" />
                 <f:if condition="{file.title}"><figcaption class="tag tag--glass">{file.title}</figcaption></f:if>
             </figure>
         </f:for>

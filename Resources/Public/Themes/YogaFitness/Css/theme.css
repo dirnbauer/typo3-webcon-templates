@@ -425,3 +425,7 @@ body:has(.page-hero) .site-header .btn--glass { -webkit-backdrop-filter: blur(12
   background: linear-gradient(rgb(20 16 12 / 0), rgb(20 16 12 / .3) 56px, rgb(20 16 12 / .3));
 }
 .contact__label { color: #ffffffeb; }
+
+/* QA4 (2026-12-06): a credits thumbnail whose source is smaller than the tile (the 240 px
+   avatars) is shown no larger than it is. */
+.credits__media img.credits__img--small { object-fit: scale-down; }

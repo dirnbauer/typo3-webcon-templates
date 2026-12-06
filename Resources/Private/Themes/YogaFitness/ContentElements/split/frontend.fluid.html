@@ -15,7 +15,7 @@
 <yogafitness:layout.section class="section split" tone="{data.frame_class}" id="c{data.uid}" labelledby="c{data.uid}-h" container="split__grid{f:if(condition: '{data.imageorient} == 25', then: ' split__grid--right')}{f:if(condition: portrait, then: ' split__grid--portrait')}">
     <f:if condition="{image}">
         <figure class="split__media">
-            <div class="split__photo"><yogafitness:atom.picture image="{image}" maxWidth="1200" sizes="{f:if(condition: portrait, then: '(min-width: 980px) 34vw, 92vw', else: '(min-width: 980px) 48vw, 92vw')}" /></div>
+            <div class="split__photo"><yogafitness:atom.picture image="{image}" maxWidth="1200" sizes="{f:if(condition: portrait, then: '(min-width: 980px) 38vw, 92vw', else: '(min-width: 980px) 48vw, 92vw')}" aspect="{f:if(condition: portrait, then: '3/4', else: '5/4')}" /></div>
             <f:if condition="{data.caption}"><figcaption>{data -> f:render.text(field: 'caption')}</figcaption></f:if>
         </figure>
     </f:if>

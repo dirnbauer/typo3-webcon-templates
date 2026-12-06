@@ -12,7 +12,7 @@
     </f:if>
     <div class="shell grid grid-cols-[minmax(0,1fr)] gap-12 {f:if(condition: '{right} == 1', then: 'lg:grid-cols-[minmax(0,42rem)_1fr]', else: 'lg:grid-cols-[1fr_minmax(0,42rem)]')} lg:gap-20">
         <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}">
-            <div class="relative{f:if(condition: '{right} == 1', then: ' lg:order-2')}"><div class="media aspect-[16/10] shadow-[var(--shadow-card)] lg:absolute lg:inset-0 lg:aspect-auto"><quietpages:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 64rem) 30rem, 92vw" class="object-[70%_50%]" /></div></div>
+            <div class="relative{f:if(condition: '{right} == 1', then: ' lg:order-2')}"><div class="media aspect-[16/10] shadow-[var(--shadow-card)] lg:absolute lg:inset-0 lg:aspect-auto"><quietpages:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 64rem) 30rem, 92vw" class="object-[70%_50%]" box="1/1" /></div></div>
         </f:if></f:for>
         <f:if condition="{data.bodytext}"><div class="prose-article">{data -> f:render.text(field: 'bodytext')}</div></f:if>
     </div>

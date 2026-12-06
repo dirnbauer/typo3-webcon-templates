@@ -412,3 +412,8 @@ html.tpl-edit:not(.tpl-preview) .site-header .nav-grid { padding-right: 72px; }
 .note-copy p + p { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; }
 .note-copy a { color: var(--foreground); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; transition: text-decoration-color .2s, color .2s; }
 .note-copy a:hover { color: var(--ember); text-decoration-color: currentColor; }
+
+/* QA4 (2026-12-06): the reservation photo keeps its proportions. Its img carries width and height
+   attributes (Atom/Picture), and without an explicit height: auto the height attribute (1200)
+   stretched the 3:4 photo into a 589 x 1200 box. */
+.reservation-bg { height: auto; }

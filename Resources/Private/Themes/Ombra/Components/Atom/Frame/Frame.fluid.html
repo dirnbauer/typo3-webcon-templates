@@ -14,8 +14,10 @@
 <f:argument name="reveal" type="bool" optional="{true}" default="{false}" />
 <f:argument name="decorative" type="bool" optional="{true}" default="{false}" />
 <f:argument name="priority" type="bool" optional="{true}" default="{false}" />
+<f:comment>The photo covers the box: sizes is scaled for the box's shape (Atom/Picture, box), so a 3:2 photo in a 4:5 frame is fetched as wide as cover draws it.</f:comment>
+<f:variable name="box"><f:switch expression="{aspect}"><f:case value="aspect-3-4">3/4</f:case><f:case value="aspect-4-5">4/5</f:case><f:case value="aspect-16-10">16/10</f:case><f:defaultCase></f:defaultCase></f:switch></f:variable>
 <f:variable name="classes">{f:if(condition: class, then: '{class} ')}image-frame{f:if(condition: aspect, then: ' {aspect}')}{f:if(condition: reveal, then: ' reveal')}</f:variable>
 <div class="{classes}"{f:if(condition: reveal, then: ' data-tpl-reveal') -> f:format.raw()}>
-    <ombra:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" />
+    <ombra:atom.picture image="{image}" maxWidth="{maxWidth}" sizes="{sizes}" decorative="{decorative}" priority="{priority}" box="{box}" />
 </div>
 </html>

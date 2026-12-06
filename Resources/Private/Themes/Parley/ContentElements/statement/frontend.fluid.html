@@ -19,7 +19,7 @@
                 <f:if condition="{data.lead}"><blockquote class="wdquote__text">{data -> f:render.text(field: 'lead')}</blockquote></f:if>
                 <f:if condition="{person}">
                     <div class="wdquote__author">
-                        <f:for each="{person.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:image image="{file}" maxWidth="72" alt="" width="36" height="36" /></f:if></f:for>
+                        <f:for each="{person.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><f:image image="{file}" alt="" width="104c" height="104c" /></f:if></f:for>
                         <span><span class="wdquote__name">{person -> f:render.text(field: 'title')}</span><f:if condition="{person.text}"><span class="wdquote__role">{person -> f:render.text(field: 'text')}</span></f:if></span>
                     </div>
                 </f:if>

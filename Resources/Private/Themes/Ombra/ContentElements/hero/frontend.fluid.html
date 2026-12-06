@@ -14,7 +14,7 @@
 
 <f:section name="Fullbleed">
 <ombra:layout.section class="hero" id="c{data.uid}" anchor="top" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
-    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.picture image="{file}" class="media-fill" maxWidth="2400" sizes="100vw" priority="{true}" /></f:if></f:for>
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.picture image="{file}" class="media-fill" maxWidth="2400" sizes="100vw" viewport="100vw 100vh" priority="{true}" /></f:if></f:for>
     <div class="overlay overlay--vignette"></div>
     <div class="overlay overlay--veil"></div>
     <div class="hero-content">

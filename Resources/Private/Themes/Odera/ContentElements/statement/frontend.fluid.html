@@ -13,7 +13,7 @@
             <div class="appr-side" data-tpl-reveal>
                 <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>
                 <f:if condition="{data.images}">
-                    <div class="faces" aria-hidden="true"><f:for each="{data.images}" as="file"><odera:atom.photo image="{file}" class="ph bw" decorative="{true}" maxWidth="200" sizes="48px" /></f:for><f:if condition="{data.note}"><span class="more">{data -> f:render.text(field: 'note')}</span></f:if></div>
+                    <div class="faces" aria-hidden="true"><f:for each="{data.images}" as="file"><odera:atom.photo image="{file}" class="ph bw" decorative="{true}" maxWidth="200" sizes="64px" aspect="1/1" /></f:for><f:if condition="{data.note}"><span class="more">{data -> f:render.text(field: 'note')}</span></f:if></div>
                 </f:if>
             </div>
         </f:if>

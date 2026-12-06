@@ -17,7 +17,7 @@
 <odera:layout.section class="hero" id="c{data.uid}" anchor="top" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
     <div class="hero-stick">
         <div class="hero-media">
-            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><odera:atom.picture image="{file}" maxWidth="2400" sizes="(min-width: 1024px) 100vw, 92vw" priority="{true}" /></f:if></f:for>
+            <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><odera:atom.picture image="{file}" maxWidth="2400" sizes="(min-width: 1024px) 100vw, 92vw" priority="{true}" viewport="92vw 4/5; (min-width: 1024px) 100vw 100vh" /></f:if></f:for>
             <f:if condition="{data.badge_text}"><odera:molecule.frame text="{data.badge_text}"><f:editMode>{data -> f:render.text(field: 'badge_text')}</f:editMode></odera:molecule.frame></f:if>
         </div>
         <odera:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" mode="spans" class="hero-h ink" />

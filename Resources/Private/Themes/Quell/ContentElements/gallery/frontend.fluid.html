@@ -15,7 +15,7 @@
     <f:if condition="{data.images}">
         <div class="gal-grid">
             <f:for each="{data.images}" as="file" iteration="i">
-                <quell:atom.photo image="{file}" class="ph gal-ph" reveal="{true}" maxWidth="1600" sizes="{f:if(condition: '{count} == 3 && {i.isFirst}', then: '(min-width: 861px) 58vw, 92vw', else: '(min-width: 861px) 40vw, 92vw')}" />
+                <quell:atom.photo image="{file}" class="ph gal-ph" reveal="{true}" maxWidth="1600" sizes="{f:if(condition: '{count} == 3 && {i.isFirst}', then: '(min-width: 861px) 58vw, 92vw', else: '(min-width: 861px) 40vw, 92vw')}" box="{f:if(condition: '{count} == 3 && {i.isFirst}', then: '1/1', else: '3/2')}" />
             </f:for>
         </div>
     </f:if>

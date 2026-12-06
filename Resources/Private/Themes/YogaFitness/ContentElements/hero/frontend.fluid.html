@@ -17,7 +17,7 @@
     <f:case value="16">
         <div class="hero-wrap" id="c{data.uid}">
             <section class="hero" aria-labelledby="c{data.uid}-h">
-                <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2200" sizes="100vw" priority="{true}" class="hero__bg" /></f:if>
+                <f:if condition="{image}"><yogafitness:atom.picture image="{image}" maxWidth="2200" sizes="100vw" priority="{true}" class="hero__bg" viewport="100vw 100vh" /></f:if>
                 <div class="container hero__inner">
                     <f:if condition="{data.images} || {data.webcon_facts}">
                         <div class="hero__proof">

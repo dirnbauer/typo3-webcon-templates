@@ -777,3 +777,8 @@ html.tpl-edit:not(.tpl-preview) .menu-btn { right: 72px; }
   .qnote { grid-template-columns: 1fr; }
   .qnote-in { grid-column: 1; }
 }
+
+/* A page photo narrower than the banner it fills (a portrait, or a source under
+   1200 px) is shown no larger than it is: cover would enlarge it 1.5 times and
+   more on a desktop. (QA4, 2026-12-06) */
+.pg-media--small img { object-fit: scale-down; }

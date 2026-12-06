@@ -12,12 +12,12 @@
         <f:then>
             <div class="txt-body">
                 <f:if condition="{record.bodytext}"><div class="txt-copy txt-copy--plain">{record -> f:render.text(field: 'bodytext')}</div></f:if>
-                <f:if condition="{record.assets}"><ul class="txt-thumbs txt-thumbs--c{record.imagecols}" role="list"><f:for each="{record.assets}" as="file"><li><fernlow:atom.photo image="{file}" maxWidth="640" sizes="(min-width: 961px) 16vw, (min-width: 641px) 30vw, 45vw" /><f:if condition="{file.description}"><p class="txt-caption">{file.description}</p></f:if></li></f:for></ul></f:if>
+                <f:if condition="{record.assets}"><ul class="txt-thumbs txt-thumbs--c{record.imagecols}" role="list"><f:for each="{record.assets}" as="file"><li><fernlow:atom.photo image="{file}" maxWidth="640" sizes="(min-width: 961px) 16vw, (min-width: 641px) 30vw, 45vw" aspect="4/5" /><f:if condition="{file.description}"><p class="txt-caption">{file.description}</p></f:if></li></f:for></ul></f:if>
             </div>
         </f:then>
         <f:else>
             <div class="txt-media{f:if(condition: '{record.imageorient} == 25', then: ' txt-media--right')}">
-                <f:if condition="{record.assets}"><div class="txt-figures"><f:for each="{record.assets}" as="file"><fernlow:atom.photo image="{file}" class="ph txt-arch rv" reveal="{true}" maxWidth="1200" sizes="(min-width: 961px) 24vw, 92vw"><f:if condition="{file.description}"><figcaption class="pic-note">{file.description}</figcaption></f:if></fernlow:atom.photo></f:for></div></f:if>
+                <f:if condition="{record.assets}"><div class="txt-figures"><f:for each="{record.assets}" as="file"><fernlow:atom.photo image="{file}" class="ph txt-arch rv" reveal="{true}" maxWidth="1200" sizes="(min-width: 961px) 24vw, 92vw" aspect="4/5"><f:if condition="{file.description}"><figcaption class="pic-note">{file.description}</figcaption></f:if></fernlow:atom.photo></f:for></div></f:if>
                 <f:if condition="{record.bodytext}"><div class="txt-copy">{record -> f:render.text(field: 'bodytext')}</div></f:if>
             </div>
         </f:else>

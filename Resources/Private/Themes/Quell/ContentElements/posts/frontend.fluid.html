@@ -11,15 +11,17 @@
 </f:comment>
 <f:variable name="visible" value="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 1, else: 0)}" />
 <f:variable name="count"><f:if condition="{directory}"><f:then>{directory -> f:count()}</f:then><f:else>{data.pages -> f:count()}</f:else></f:if></f:variable>
+<f:comment>The cards' widths follow .cards --cols (overrides.css): 2 or 4 columns for two or four posts, 3 otherwise.</f:comment>
+<f:variable name="cardSizes"><f:switch expression="{count}"><f:case value="2">(min-width: 561px) 46vw, 92vw</f:case><f:case value="4">(min-width: 1100px) 24vw, (min-width: 561px) 46vw, 92vw</f:case><f:defaultCase>(min-width: 1100px) 32vw, (min-width: 561px) 46vw, 92vw</f:defaultCase></f:switch></f:variable>
 <quell:layout.section class="posts posts--n{count}" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: visible, then: 'c{data.uid}-h')}" label="{data.header}">
     <f:if condition="{visible} || {data.eyebrow} || {data.lead}"><quell:molecule.subHead record="{data}" id="c{data.uid}-h" level="{data.header_layout}" /></f:if>
     <ul class="cards" role="list">
         <f:if condition="{directory}">
             <f:then>
-                <f:for each="{directory}" as="entry" iteration="i"><f:if condition="{entry.record}"><li><quell:molecule.postCard page="{entry.record}" href="{entry.link}" id="c{data.uid}-p{i.cycle}" /></li></f:if></f:for>
+                <f:for each="{directory}" as="entry" iteration="i"><f:if condition="{entry.record}"><li><quell:molecule.postCard page="{entry.record}" href="{entry.link}" id="c{data.uid}-p{i.cycle}" sizes="{cardSizes}" /></li></f:if></f:for>
             </f:then>
             <f:else>
-                <f:for each="{data.pages}" as="page" iteration="i"><li><quell:molecule.postCard page="{page}" href="{f:uri.page(pageUid: page.uid)}" id="c{data.uid}-p{i.cycle}" /></li></f:for>
+                <f:for each="{data.pages}" as="page" iteration="i"><li><quell:molecule.postCard page="{page}" href="{f:uri.page(pageUid: page.uid)}" id="c{data.uid}-p{i.cycle}" sizes="{cardSizes}" /></li></f:for>
             </f:else>
         </f:if>
     </ul>

@@ -12,7 +12,7 @@
 <f:variable name="form" value="" />
 <f:for each="{data.records}" as="record"><f:if condition="!{form} && {record.recordType} == 'form_formframework'"><f:variable name="form" value="{record}" /></f:if></f:for>
 <ombra:layout.section class="section reservation{f:if(condition: form, else: ' reservation--band')}" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: form, then: 'reserve')}" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
-    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.picture image="{file}" class="reservation-bg" maxWidth="900" sizes="42vw" decorative="{true}" /></f:if></f:for>
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><ombra:atom.picture image="{file}" class="reservation-bg" maxWidth="900" sizes="(min-width: 1392px) 40rem, 46vw" decorative="{true}" /></f:if></f:for>
     <f:if condition="{data.image}"><div class="overlay overlay--vignette"></div></f:if>
     <div class="container section-grid">
         <div class="reservation-copy">

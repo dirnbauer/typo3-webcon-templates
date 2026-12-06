@@ -7,7 +7,7 @@
     overlaps the photo's lower edge as upstream; on phones it starts below the photo.
 </f:comment>
 <odera:layout.section class="ban" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
-    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><odera:atom.photo image="{file}" class="ban-img ph" maxWidth="2400" sizes="100vw" /></f:if></f:for>
+    <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><odera:atom.photo image="{file}" class="ban-img ph" maxWidth="2400" sizes="100vw" viewport="100vw 86.4vh; (min-width: 768px) 100vw 129.6vh" /></f:if></f:for>
     <f:if condition="{data.header}">
         <odera:atom.heading level="{data.header_layout}" id="c{data.uid}-h" class="ban-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent(class: '') -> tpl:format.lines(wrap: 'span', classes: 'c,l,r,c')}</f:else></f:editMode></odera:atom.heading>
     </f:if>

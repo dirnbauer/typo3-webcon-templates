@@ -20,7 +20,7 @@
             </footer>
         </div>
         <div class="wl__right">
-            <f:for each="{pageRecords.0.record.media}" as="screen" iteration="m"><f:if condition="{m.isFirst}"><parley:atom.picture image="{screen}" maxWidth="2400" sizes="50vw" priority="{true}" /></f:if></f:for>
+            <f:for each="{pageRecords.0.record.media}" as="screen" iteration="m"><f:if condition="{m.isFirst}"><parley:atom.picture image="{screen}" maxWidth="2400" sizes="50vw" viewport="50vw 100vh" priority="{true}" /></f:if></f:for>
         </div>
     </div>
 </f:section>

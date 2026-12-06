@@ -57,7 +57,7 @@
 <f:variable name="record" value="{entry.record}" />
 <section class="shell mt-20 sm:mt-28" id="c{data.uid}" aria-label="{headerText}">
     <article class="group relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-        <f:for each="{record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><div class="media aspect-[4/3] shadow-[var(--shadow-card)]"><quietpages:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 64rem) 40rem, 92vw" decorative="{true}" /></div></f:if></f:for>
+        <f:for each="{record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><div class="media aspect-[4/3] shadow-[var(--shadow-card)]"><quietpages:atom.picture image="{file}" maxWidth="1600" sizes="(min-width: 64rem) 40rem, 92vw" decorative="{true}" aspect="4/3" /></div></f:if></f:for>
         <div>
             <div class="meta"><quietpages:molecule.sectionLink record="{record}" sections="{sections}" /><quietpages:atom.date date="{record.lastUpdated}" long="{true}" /></div>
             <h2 class="serif mt-4 text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.06] font-normal tracking-[-0.02em]"><a href="{entry.link}" class="card-title after:absolute after:inset-0 after:content-['']">{entry.title}</a></h2>
@@ -141,7 +141,7 @@
         <f:for each="{directory}" as="entry"><li data-tpl-sections>
             <a href="{entry.link}" class="group block" data-tpl-sections>
                 <div class="media relative aspect-[3/4]" data-tpl-sections>
-                    <f:for each="{entry.record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><quietpages:atom.picture image="{file}" maxWidth="800" sizes="(min-width: 64rem) 15rem, 70vw" decorative="{true}" /></f:if></f:for>
+                    <f:for each="{entry.record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><quietpages:atom.picture image="{file}" maxWidth="800" sizes="(min-width: 64rem) 15rem, 70vw" decorative="{true}" aspect="3/4" /></f:if></f:for>
                     <div class="tile-shade absolute inset-0" aria-hidden="true" data-tpl-sections></div>
                     <div class="absolute inset-x-0 bottom-0 p-5 text-white" data-tpl-sections>
                         <span class="serif block text-[1.625rem] leading-tight" data-tpl-sections>{entry.title}</span>
@@ -163,7 +163,7 @@
     <ul class="border-b border-line">
         <f:for each="{directory}" as="entry"><f:if condition="{entry.data.uid} != {data.pid}"><li class="border-t border-line">
             <a href="{entry.link}" class="group flex items-center gap-5 py-6 sm:gap-6 sm:py-7">
-                <f:for each="{entry.record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><span class="media size-16 shrink-0 rounded-[0.875rem] sm:size-20"><quietpages:atom.picture image="{file}" maxWidth="320" sizes="5rem" decorative="{true}" /></span></f:if></f:for>
+                <f:for each="{entry.record.media}" as="file" iteration="m"><f:if condition="{m.isFirst}"><span class="media size-16 shrink-0 rounded-[0.875rem] sm:size-20"><quietpages:atom.picture image="{file}" maxWidth="320" sizes="5rem" aspect="1/1" decorative="{true}" /></span></f:if></f:for>
                 <span class="min-w-0 flex-1">
                     <span class="serif block text-[1.75rem] leading-tight tracking-[-0.012em] transition-colors group-hover:text-accent">{entry.title}</span>
                     <f:if condition="{entry.record.abstract}"><span class="mt-1.5 block text-muted">{entry.record.abstract}</span></f:if>

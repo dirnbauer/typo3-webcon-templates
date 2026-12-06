@@ -10,7 +10,7 @@
 <atelierko:layout.section class="ak-quote shell mt-24 grid items-center gap-10 md:mt-36 md:grid-cols-12 md:gap-12" tone="{data.frame_class}" id="c{data.uid}" labelledby="{f:if(condition: hasHeader, then: 'c{data.uid}-h')}" label="{f:if(condition: hasHeader, else: data.header)}">
     <f:if condition="{data.image}">
         <div class="md:col-span-5">
-            <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[3/4] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 38vw, 92vw" /></f:if></f:for></div></div>
+            <div class="overflow-hidden bg-surface" data-tpl-reveal="mask"><div><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[3/4] w-full object-cover" maxWidth="1200" sizes="(min-width: 768px) 38vw, 92vw" aspect="3/4" /></f:if></f:for></div></div>
         </div>
     </f:if>
     <div class="md:col-span-6 md:col-start-7" data-tpl-reveal>

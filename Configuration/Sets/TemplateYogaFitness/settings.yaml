@@ -24,7 +24,9 @@ webconTemplates:
     instagram: 'https://www.instagram.com/'
     youtube: 'https://www.youtube.com/'
     whatsapp: 'https://www.whatsapp.com/'
-    website: 'https://example.com/'
+    # The studio is fictional and this site is its website: no link to a placeholder domain
+    # (QA4, 2026-12-06; the Website icon is left out while this is empty).
+    website: ''
   navigation:
     # Spare uids of the Yoga Fitness block (Resources/Private/Data/Sites/yoga-fitness.json):
     # the footer's Studio column = About (7097, link to home's approach), Coaches (7093),

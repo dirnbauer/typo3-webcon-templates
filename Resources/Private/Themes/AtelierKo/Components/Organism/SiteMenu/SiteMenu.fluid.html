@@ -36,7 +36,7 @@
         <f:if condition="{product}">
             <a href="{piece.link}" class="menu-item group mt-auto block pt-8" data-tpl-header>
                 <div class="overflow-hidden bg-surface" data-tpl-header>
-                    <f:for each="{product.images}" as="file" iteration="f"><f:if condition="{f.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[16/10] max-h-[28dvh] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]" maxWidth="800" sizes="92vw" decorative="{true}" /></f:if></f:for>
+                    <f:for each="{product.images}" as="file" iteration="f"><f:if condition="{f.isFirst}"><atelierko:atom.picture image="{file}" class="aspect-[16/10] max-h-[28dvh] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]" maxWidth="800" sizes="92vw" decorative="{true}" aspect="16/10" /></f:if></f:for>
                 </div>
                 <div class="mt-3 flex items-baseline justify-between gap-4" data-tpl-header>
                     <p class="label" data-tpl-header>{f:translate(key: 'menu.piece', domain: 'webcon_templates.themes.atelier_ko', arguments: {name: product.header})}</p>

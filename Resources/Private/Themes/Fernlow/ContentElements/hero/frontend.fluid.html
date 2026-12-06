@@ -18,7 +18,7 @@
 
 <f:section name="Wordmark">
 <fernlow:layout.sheet class="hero" id="c{data.uid}" anchor="top" labelledby="{f:if(condition: '{data.header} && {data.header_layout} != 100', then: 'c{data.uid}-h')}">
-    <div class="hero-media"><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.picture image="{file}" maxWidth="2400" sizes="100vw" priority="{true}" /></f:if></f:for></div>
+    <div class="hero-media"><f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><fernlow:atom.picture image="{file}" maxWidth="2400" sizes="100vw" priority="{true}" viewport="100vw 100vh" /></f:if></f:for></div>
     <div class="hero-dim"></div>
     <div class="hero-in">
         <div class="hero-row">

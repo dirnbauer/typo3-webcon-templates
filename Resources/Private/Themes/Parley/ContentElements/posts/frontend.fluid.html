@@ -24,7 +24,7 @@
             <f:for each="{directory}" as="entry" iteration="i">
                 <f:if condition="{i.isFirst}">
                     <article class="bfeat">
-                        <a class="bfeat__media" href="{entry.link}" tabindex="-1" aria-hidden="true"><f:render section="Cover" arguments="{post: entry.record, sizes: '(min-width: 1201px) 760px, 92vw', priority: 1}" /></a>
+                        <a class="bfeat__media" href="{entry.link}" tabindex="-1" aria-hidden="true"><f:render section="Cover" arguments="{post: entry.record, sizes: '(min-width: 1201px) 760px, (min-width: 741px) 92vw, 681px', priority: 1}" /></a>
                         <div class="bfeat__foot">
                             <parley:atom.heading level="{level}" class="bfeat__title"><a href="{entry.link}">{entry.title}</a></parley:atom.heading>
                             <div class="bfeat__meta">

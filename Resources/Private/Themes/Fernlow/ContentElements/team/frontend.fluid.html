@@ -18,7 +18,7 @@
         <ul class="people{few}">
             <f:for each="{data.webcon_items}" as="person" iteration="i">
                 <li class="person rv{f:if(condition: person.link.url, then: ' person--link')}" data-tpl-reveal>
-                    <f:for each="{person.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.photo image="{file}" maxWidth="800" sizes="(min-width: 961px) 23vw, 46vw" /></f:if></f:for>
+                    <f:for each="{person.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.photo image="{file}" maxWidth="800" sizes="(min-width: 961px) 23vw, 46vw" aspect="4/5" /></f:if></f:for>
                     <div class="person-text">
                         <f:if condition="{person.link.url}">
                             <f:then><h3><a href="{f:uri.typolink(parameter: person.link)}">{person -> f:render.text(field: 'title')}</a></h3></f:then>

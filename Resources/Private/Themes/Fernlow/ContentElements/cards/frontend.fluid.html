@@ -23,7 +23,7 @@
                     <li class="card {colour}">
                         <f:if condition="{item.badge}"><span class="tab">{item -> f:render.text(field: 'badge')}</span></f:if>
                         <f:if condition="{item.image}">
-                            <f:then><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.photo image="{file}" class="ph card-ph" maxWidth="800" sizes="(min-width: 961px) 24vw, 84vw" /></f:if></f:for></f:then>
+                            <f:then><f:for each="{item.image}" as="file" iteration="f"><f:if condition="{f.isFirst}"><fernlow:atom.photo image="{file}" class="ph card-ph" maxWidth="800" sizes="(min-width: 961px) 24vw, 84vw" aspect="16/10" /></f:if></f:for></f:then>
                             <f:else><f:switch expression="{i.index % 4}"><f:case value="1"><fernlow:atom.art name="step2" /></f:case><f:case value="2"><fernlow:atom.art name="step3" /></f:case><f:case value="3"><fernlow:atom.art name="step4" /></f:case><f:defaultCase><fernlow:atom.art name="step1" /></f:defaultCase></f:switch></f:else>
                         </f:if>
                         <h3>{item -> f:render.text(field: 'title')}</h3>

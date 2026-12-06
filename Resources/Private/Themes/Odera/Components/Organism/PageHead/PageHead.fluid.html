@@ -32,7 +32,7 @@
             </div>
         </f:if>
     </div>
-    <f:if condition="{image}"><odera:atom.photo image="{image}" class="pg-media ph" priority="{true}" maxWidth="2400" sizes="100vw"><f:if condition="{badge}"><odera:molecule.frame text="{badge}">{badgeContent -> f:format.raw()}</odera:molecule.frame></f:if></odera:atom.photo></f:if>
+    <f:if condition="{image}"><odera:atom.photo image="{image}" class="pg-media ph" priority="{true}" maxWidth="2400" sizes="100vw" viewport="92vw 4/5; (min-width: 1024px) 92vw 78vh"><f:if condition="{badge}"><odera:molecule.frame text="{badge}">{badgeContent -> f:format.raw()}</odera:molecule.frame></f:if></odera:atom.photo></f:if>
     <f:if condition="{factsContent -> f:format.trim()}">{factsContent -> f:format.raw()}</f:if>
 </odera:layout.section>
 </html>
