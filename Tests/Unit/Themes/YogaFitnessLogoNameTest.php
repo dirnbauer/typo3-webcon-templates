@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * The logo link shows the word mark "yogafitness". Named by an aria-label
  * "Yoga Fitness home", its name did not contain the shown text (WCAG 2.5.3,
- * axe label-content-name-mismatch on 33 pages, QA crawl of 2026-12-05).
+ * axe label-content-name-mismatch on 33 pages, found by a crawl of the lab's sites on 2026-12-05).
  */
 final class YogaFitnessLogoNameTest extends TestCase
 {

@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every slot the QA crawl of 2026-12-05 found blurry or stretched states the
+ * Every slot a crawl of the lab's sites on 2026-12-05 found blurry or stretched states the
  * shape its photo is drawn in (aspect, box or viewport on the Picture/Photo
  * atom), so the file is fetched as wide as object-fit: cover draws it; and
  * Parley's and Ombra's stretched pictures keep their proportions.
