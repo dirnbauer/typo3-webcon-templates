@@ -66,4 +66,13 @@ final class CoverGeometryTest extends TestCase
         // A box wider than the photo needs nothing more: width decides.
         self::assertSame('100vw', CoverGeometry::scaledSizes('100vw', '16/9', 1536, 1024));
     }
+
+    #[Test]
+    public function aPhotoIsDrawnNoLargerThanItsFileExceptAFullBleedBackground(): void
+    {
+        self::assertSame('max-inline-size:1200px;max-block-size:800px;margin-inline:auto', CoverGeometry::drawLimitStyle(1200, 800));
+        self::assertSame('max-inline-size:1996px;max-block-size:1331px;margin-inline:auto', CoverGeometry::drawLimitStyle(1536, 1024, 1.3));
+        self::assertSame('max-inline-size:1883px;max-block-size:1255px;margin-inline:auto', CoverGeometry::drawLimitStyle(1536, 1024, 1.3 / 1.06));
+        self::assertSame('', CoverGeometry::drawLimitStyle(0, 0));
+    }
 }

@@ -21,7 +21,7 @@
 <f:section name="Painted">
 <parley:layout.section class="hero" id="c{data.uid}" anchor="hero" labelledby="{f:if(condition: data.header, then: 'c{data.uid}-h')}">
     <div class="hero__panel" id="hero-media">
-        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><parley:atom.picture image="{file}" maxWidth="2400" sizes="(max-width: 1200px) 2035px, 123vw" priority="{true}" decorative="{true}" class="hero__img" /></f:if></f:for>
+        <f:for each="{data.image}" as="file" iteration="i"><f:if condition="{i.isFirst}"><parley:atom.picture image="{file}" maxWidth="2400" sizes="(max-width: 1200px) 2035px, 123vw" priority="{true}" decorative="{true}" class="hero__img" bleed="{true}" /></f:if></f:for>
         <div class="hero__overlay"></div>
         <div class="hero__content">
             <parley:molecule.headline record="{data}" id="c{data.uid}-h" level="{data.header_layout}" class="hero__headline" />

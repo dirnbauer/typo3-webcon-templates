@@ -41,6 +41,9 @@ final class CoverSlotsTest extends TestCase
             'Quell hero' => ['Quell/ContentElements/hero/frontend.fluid.html', 'viewport="100vw 100vh"'],
             'Quiet Pages hero' => ['QuietPages/ContentElements/hero/frontend.fluid.html', 'viewport="100vw 100vh"'],
             'Yoga Fitness hero' => ['YogaFitness/ContentElements/hero/frontend.fluid.html', 'viewport="100vw 100vh"'],
+            'Quell hero, zoomed by upstream CSS' => ['Quell/ContentElements/hero/frontend.fluid.html', 'viewport="100vw 100vh" zoom="1.06"'],
+            'Yoga Fitness call to action, a background' => ['YogaFitness/ContentElements/cta/frontend.fluid.html', 'class="cta__bg" bleed="{true}"'],
+            'Parley call to action, a background' => ['Parley/ContentElements/cta/frontend.fluid.html', 'class="cta__bg" bleed="{true}"'],
             'Yoga Fitness page hero' => ['YogaFitness/Components/Organism/PageHero/PageHero.fluid.html', "viewport=\"{f:if(condition: full, then: '100vw 100vh', else: '100vw 62vh')}\""],
         ];
     }
@@ -52,7 +55,7 @@ final class CoverSlotsTest extends TestCase
         self::assertCount(10, $atoms);
         foreach ($atoms as $atom) {
             $source = (string)file_get_contents($atom);
-            foreach (['name="aspect"', 'name="viewport"', 'name="box"', 'tpl:image.cover(image: image, aspect: aspect', 'tpl:image.cover(image: image, viewport: viewport)', 'tpl:image.cover(image: image, box: box, sizes: sizes)', 'width="{width}" height="{height}"'] as $needle) {
+            foreach (['name="aspect"', 'name="viewport"', 'name="box"', 'tpl:image.cover(image: image, aspect: aspect', 'tpl:image.cover(image: image, viewport: viewport)', 'tpl:image.cover(image: image, box: box, sizes: sizes)', 'width="{width}" height="{height}" style="{drawLimit}"', 'tpl:image.drawLimit(image: image, aspect: aspect, bleed: isBleed, maxWidth: largest'] as $needle) {
                 self::assertStringContainsString($needle, $source, basename(dirname($atom, 4)) . ' Picture atom');
             }
         }

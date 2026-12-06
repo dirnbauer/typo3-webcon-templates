@@ -173,6 +173,27 @@ final class CoverGeometry
         return array_values(array_filter($parts, static fn(string $p): bool => $p !== ''));
     }
 
+    /**
+     * The most a photo may be drawn: its file's width (and the height that
+     * goes with it), times $factor. A full-bleed background may go to 1.3
+     * times its file on screens wider than the file (the upstream templates
+     * ship no larger sources, Documentation/Images.md); anything else to 1.
+     * The img is centred within that limit (margin: auto), so a wider box
+     * shows its own background beside the photo instead of a blurred one.
+     */
+    public static function drawLimitStyle(int $fileWidth, int $fileHeight, float $factor = 1.0): string
+    {
+        if ($fileWidth <= 0 || $fileHeight <= 0) {
+            return '';
+        }
+
+        return sprintf(
+            'max-inline-size:%dpx;max-block-size:%dpx;margin-inline:auto',
+            (int)floor($fileWidth * $factor),
+            (int)floor($fileHeight * $factor),
+        );
+    }
+
     public static function ratio(string $aspect): float
     {
         $aspect = trim($aspect);

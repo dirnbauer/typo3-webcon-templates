@@ -15,10 +15,14 @@
 <f:argument name="aspect" type="string" optional="{true}" default="" />
 <f:argument name="viewport" type="string" optional="{true}" default="" />
 <f:argument name="box" type="string" optional="{true}" default="" />
+<f:argument name="bleed" type="bool" optional="{true}" default="{false}" />
 <f:argument name="offsetX" type="int" optional="{true}" default="0" />
 <f:argument name="offsetY" type="int" optional="{true}" default="0" />
 <f:variable name="original" value="{image.properties.width}" />
 <f:variable name="largest" value="{f:if(condition: '{original} > 0 && {original} < {maxWidth}', then: original, else: maxWidth)}" />
+<f:comment>Never drawn noticeably larger than its file (tpl:image.drawLimit): a full-bleed background (viewport, bleed) may go to 1.3 times and offers its whole source; everything else stops at its file, centred in a wider box.</f:comment>
+<f:variable name="isBleed" value="{f:if(condition: '{viewport} || {bleed}', then: 1, else: 0)}" />
+<f:if condition="{isBleed} && {original} > {largest}"><f:variable name="largest" value="{original}" /><f:variable name="maxWidth" value="{original}" /></f:if>
 <f:variable name="srcset"><f:for each="{0: 480, 1: 800, 2: 1200, 3: 1600, 4: 2200}" as="candidate"><f:if condition="{candidate} < {largest}">{f:uri.image(image: image, maxWidth: candidate)} {candidate}w, </f:if></f:for>{f:uri.image(image: image, maxWidth: largest)} {largest}w</f:variable>
 <f:comment>object-fit: cover in a box of another shape (tpl:image.cover, Classes/Imaging/CoverGeometry.php): aspect crops every candidate to the box's fixed shape (offsetX/offsetY keep the CSS object-position), viewport ("100vw 100vh") asks sizes for the width cover draws; box (the tallest of the shapes a box takes at its breakpoints) scales sizes without a crop.</f:comment>
 <f:variable name="width" value="" />
@@ -26,8 +30,9 @@
 <f:if condition="{aspect}"><f:variable name="cover" value="{tpl:image.cover(image: image, aspect: aspect, maxWidth: maxWidth, offsetX: offsetX, offsetY: offsetY)}" /><f:if condition="{cover.srcset}"><f:variable name="srcset" value="{cover.srcset}" /><f:variable name="width" value="{cover.width}" /><f:variable name="height" value="{cover.height}" /></f:if></f:if>
 <f:if condition="{viewport}"><f:variable name="coverSizes" value="{tpl:image.cover(image: image, viewport: viewport)}" /><f:if condition="{coverSizes.sizes}"><f:variable name="sizes" value="{coverSizes.sizes}" /></f:if></f:if>
 <f:if condition="{box}"><f:variable name="coverSizes" value="{tpl:image.cover(image: image, box: box, sizes: sizes)}" /><f:if condition="{coverSizes.sizes}"><f:variable name="sizes" value="{coverSizes.sizes}" /></f:if></f:if>
+<f:variable name="drawLimit" value="{tpl:image.drawLimit(image: image, aspect: aspect, bleed: isBleed, maxWidth: largest)}" />
 <f:if condition="{decorative}">
-    <f:then><f:if condition="{priority}"><f:then><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" srcset="{srcset}" sizes="{sizes}" alt="" class="{class}" fetchpriority="high" /></f:then><f:else><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" srcset="{srcset}" sizes="{sizes}" alt="" class="{class}" loading="lazy" decoding="async" /></f:else></f:if></f:then>
-    <f:else if="{priority}"><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" srcset="{srcset}" sizes="{sizes}" class="{class}" fetchpriority="high" /></f:else>
-    <f:else><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" srcset="{srcset}" sizes="{sizes}" class="{class}" loading="lazy" decoding="async" /></f:else>
+    <f:then><f:if condition="{priority}"><f:then><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" style="{drawLimit}" srcset="{srcset}" sizes="{sizes}" alt="" class="{class}" fetchpriority="high" /></f:then><f:else><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" style="{drawLimit}" srcset="{srcset}" sizes="{sizes}" alt="" class="{class}" loading="lazy" decoding="async" /></f:else></f:if></f:then>
+    <f:else if="{priority}"><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" style="{drawLimit}" srcset="{srcset}" sizes="{sizes}" class="{class}" fetchpriority="high" /></f:else>
+    <f:else><f:image image="{image}" maxWidth="{largest}" width="{width}" height="{height}" style="{drawLimit}" srcset="{srcset}" sizes="{sizes}" class="{class}" loading="lazy" decoding="async" /></f:else>
 </f:if>

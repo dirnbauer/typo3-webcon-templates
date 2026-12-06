@@ -366,6 +366,28 @@ ship one page template per backend layout id the site JSON uses.
   pass the width the layout gives the image (`sizes="(min-width: 768px) 50vw, 92vw"`); phones then
   load 480/800 px files instead of the 1600 px original. `Atom/Photo` wraps it in upstream's `.ph`
   box.
+
+  **Photos are fetched as large as they are drawn, and never drawn noticeably larger than their file**
+  (QA4, 2026-12-06). Upstream CSS draws most photos with `object-fit: cover` in boxes of another shape;
+  `sizes` alone describes the box width, and cover then enlarges the file to the box height. So the
+  atom takes the box's shape:
+  - `aspect="4/5"`: the box has one fixed shape (CSS `aspect-ratio`); every candidate is cropped to it
+    by TYPO3 (`offsetX`/`offsetY` keep the CSS `object-position`).
+  - `viewport="100vw 46vh; (min-width: 768px) 100vw 68vh"` (or `"92vw 4/5"` per breakpoint): the box
+    is sized by the viewport; no crop, `sizes` asks for the width cover draws.
+  - `box="8/7"`: the box changes shape at a breakpoint; no crop (it would change the composition),
+    `sizes` is scaled for the tallest shape.
+
+  Every photo carries a draw limit (`tpl:image.drawLimit`, an inline `max-inline-size` /
+  `max-block-size`, centred): **its file's width**, so a box wider than the file shows its own
+  background beside the photo instead of a blurred one. **The one exception: a full-bleed
+  background photo** (a hero, band or page head behind the type: every `viewport` slot, or `bleed`)
+  may be drawn up to **1.3 times** its file on screens wider than the file, and offers its whole
+  source as the largest candidate. The reason: the upstream templates ship no larger sources (the
+  generated replacements are 1,536–2,400 px wide), and a background that stops short of the screen
+  edge breaks the design more than a 1.3× enlargement under a scrim. Above 1.3 the limit applies
+  as well (`zoom` leaves room for a CSS scale the template adds, Quell's hero 1.06). Checked at
+  390 (2×), 1,280, 1,920 and 2,560 px.
 - **Scrolling rows** (review tracks, portrait strips on phones): `tabindex="0"` + `role="region"` +
   an `aria-label` that differs from the section heading (two regions must not share a name); a
   carousel gets `aria-roledescription` from the theme XLIFF ("carousel", slides "slide") — no
