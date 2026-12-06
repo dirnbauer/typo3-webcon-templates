@@ -20,7 +20,7 @@
     <div class="container">
         <div class="footer__grid">
             <div class="footer__brand">
-                <a class="logo" href="{homeLink}" aria-label="{f:translate(key: 'header.home', domain: domain)}"><yogafitness:atom.icon name="logo" size="30" /><span class="logo__word">{word}</span></a>
+                <f:comment>The name is the shown word mark plus "home" (WCAG 2.5.3, label in name): an aria-label "Yoga Fitness home" did not contain "yogafitness".</f:comment><a class="logo" href="{homeLink}"><yogafitness:atom.icon name="logo" size="30" /><span class="logo__word">{word}</span><span class="sr-only"> – {f:translate(key: 'header.home', domain: domain)}</span></a>
                 <f:if condition="{brand.description}"><p>{brand.description}</p></f:if>
                 <yogafitness:molecule.social social="{social}" />
             </div>
