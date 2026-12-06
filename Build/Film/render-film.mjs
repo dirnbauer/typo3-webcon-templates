@@ -21,7 +21,9 @@
  * Needs ffmpeg with libx264, cwebp, the footage from capture-film-footage.mjs
  * (in the film cache, served to film.html at /cache/)
  * and, for the soundtrack, Build/Film/audio/ from generate-film-audio.mjs: each
- * narration line at its time, the music 15 LU below the voice and 10 % louder
+ * narration line at its time, the music (the film's own, synthesised by
+ * Build/Film/music/synthesiser.mjs to the length it plays, from narration.json
+ * `musicAt` to the end of the scenes) 15 LU below the voice and 10 % louder
  * in the pauses, faded in and out, then one measured gain to -16 LUFS and a
  * peak limiter. The captions (burned in, and the WebVTT file) come from the
  * same narration.json.
@@ -34,12 +36,16 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { bedFile } from './music/synthesiser.mjs';
+
+/** The music bed (Build/Film/music/synthesiser.mjs): light, design-led. */
+const BED = 'bright';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const LAB = resolve(ROOT, '../..');
@@ -145,17 +151,19 @@ async function finish(mp4, posterPng, duration, clock) {
     const narration = { ...scenes, lines: scenes.lines.map((line) => ({ ...line, at: line.at + clock.lead })), musicAt: (scenes.musicAt ?? 0) + clock.lead };
     const until = (clock.lead + clock.content) / 1000;
     const end = duration / 1000;
-    if (narration.lines.length && existsSync(join(AUDIO, 'music.mp3'))) {
+    if (narration.lines.length) {
         const { lines, musicAt = 0 } = narration;
+        // The film's own bed, exactly as long as it plays: its last chord rings out where the scenes end.
+        const music = bedFile(OUT, BED, until * 1000 - musicAt);
         // The music sits MUSIC_DB below the voice while it speaks and rises by
         // exactly BREAK_LIFT in the pauses: a volume automation, not a
         // compressor, so nothing pumps. Both levels follow from the measured
         // loudness of the stems, whatever the generator produced.
         const voiceLufs = lines.reduce((sum, line) => sum + lufs(join(AUDIO, line.file)), 0) / lines.length;
-        const musicGain = 10 ** ((voiceLufs - MUSIC_DB - lufs(join(AUDIO, 'music.mp3'))) / 20);
+        const musicGain = 10 ** ((voiceLufs - MUSIC_DB - lufs(music)) / 20);
         const speaking = lines.map((line) => `between(t,${(line.at - 100) / 1000},${(line.at + line.duration + 150) / 1000})`).join('+');
         const musicVolume = `${(musicGain * BREAK_LIFT).toFixed(5)}-${(musicGain * (BREAK_LIFT - 1)).toFixed(5)}*(${speaking})`;
-        const inputs = ['-i', join(AUDIO, 'music.mp3'), ...lines.flatMap((line) => ['-i', join(AUDIO, line.file)])];
+        const inputs = ['-i', music, ...lines.flatMap((line) => ['-i', join(AUDIO, line.file)])];
         const voices = lines.map((line, i) => `[${i + 1}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${line.at}|${line.at}[v${i}]`);
         const graph = [
             ...voices,
@@ -179,8 +187,11 @@ async function finish(mp4, posterPng, duration, clock) {
     for (const old of readdirSync(TARGET).filter((name) => name.startsWith(`${NAME}-`))) unlinkSync(join(TARGET, old));
     const names = { mp4: `${NAME}-${hash}.mp4`, poster: `${NAME}-poster-${hash}.webp`, vtt: `${NAME}-${hash}.en.vtt` };
     renameSync(mp4, join(TARGET, names.mp4));
-    const webp = spawnSync('cwebp', ['-quiet', '-q', '84', '-m', '6', posterPng, '-o', join(TARGET, names.poster)]);
-    if (webp.status !== 0) throw new Error(`cwebp failed: ${webp.stderr}`);
+    if (posterPng.endsWith('.webp')) renameSync(posterPng, join(TARGET, names.poster));
+    else {
+        const webp = spawnSync('cwebp', ['-quiet', '-q', '84', '-m', '6', posterPng, '-o', join(TARGET, names.poster)]);
+        if (webp.status !== 0) throw new Error(`cwebp failed: ${webp.stderr}`);
+    }
     writeFileSync(join(TARGET, names.vtt), captions(narration.lines, duration));
     const size = (name) => statSync(join(TARGET, name)).size;
     const manifest = {
@@ -220,9 +231,9 @@ if (remix) {
     const current = existsSync(TARGET) ? readdirSync(TARGET).find((name) => new RegExp(`^${NAME}-[0-9a-f]{8}\\.mp4$`).test(name)) : null;
     if (!current) throw new Error('No rendered film to remix.');
     await ffmpeg(['-i', join(TARGET, current), '-map', '0:v', '-c:v', 'copy', '-an', join(OUT, 'film.mp4')]);
-    const poster = join(OUT, 'poster.png');
-    await page.evaluate((time) => window.seek(time), await page.evaluate(() => window.POSTER_AT ?? 0));
-    await page.screenshot({ path: poster, type: 'png' });
+    // The picture does not change, so the poster is kept (no footage needed).
+    const poster = join(OUT, 'poster.webp');
+    copyFileSync(join(TARGET, current.replace(`${NAME}-`, `${NAME}-poster-`).replace('.mp4', '.webp')), poster);
     await finish(join(OUT, 'film.mp4'), poster, duration, clock);
 } else if (range) {
     const [from, to] = range;
