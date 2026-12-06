@@ -33,7 +33,8 @@ composer.lock
 /Build/Templates/*/snapshot/**/*.pdf
 /Build/Templates/*/snapshot/**/*.svg
 
-# The overview film's music bed (ElevenLabs Music) and voice takes (ElevenLabs text to speech) are
-# mixed into the finished film and not distributed on their own: the ElevenLabs Music Terms prohibit
-# making music output available for others to reuse. Build/Film/generate-film-audio.mjs writes them.
+# The overview film's voice takes (ElevenLabs text to speech, written by
+# Build/Film/generate-film-audio.mjs) are mixed into the finished film and not distributed on their
+# own: generated audio ships only inside a finished film. The music bed is not a file here:
+# render-film.mjs synthesises it (Build/Film/music/synthesiser.mjs) into Build/Film/out/.
 /Build/Film/audio/*.mp3
