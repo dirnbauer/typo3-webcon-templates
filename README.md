@@ -66,9 +66,19 @@ are self-hosted with their OFL texts. Everything is listed in
 [`Documentation/Templates.md`](Documentation/Templates.md) (concept, page tree, archetypes, JS,
 image provenance, departures from upstream).
 
+## Install
+
+The package is not on Packagist; Composer installs it from its GitHub repository:
+
+```bash
+composer config repositories.webcon-templates vcs https://github.com/dirnbauer/typo3-webcon-templates.git
+composer require webconsulting/webcon-templates:^1.0
+vendor/bin/typo3 extension:setup
+```
+
 ## Using a template set
 
-1. Install the extension (Composer) and run `vendor/bin/typo3 extension:setup`. The two
+1. Install the extension (see above) and run `vendor/bin/typo3 extension:setup`. The two
    collection columns on tt_content (`webcon_items`, `webcon_facts`) come from the Content Blocks;
    on a database with very wide tt_content rows apply them with `php Build/Scripts/apply-schema.php
    --apply` (it touches only this extension's statements).
