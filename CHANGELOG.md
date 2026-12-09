@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.5 — 2026-12-09
+
+### Fixed
+
+- Images are requested at the size and aspect ratio they are rendered, and link accessible names match their visible text (including the Yoga Fitness logo).
+- Overview film music bed is synthesised directly in `Build/Film/music` instead of external audio assets, with updated third-party and CC-BY-4.0 documentation licence notices and non-Packagist installation instructions.
 
 ## 1.0.4 — 2026-11-05
 
