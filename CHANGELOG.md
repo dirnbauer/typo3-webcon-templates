@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Underline inline links in Ombra's editorial text and retain Parley's selected column header for screen readers on phones.
+
 - Keep the Yoga Fitness FAQ introduction at `#faq` and give the following three question groups their own TYPO3 anchors.
 - The Parley waitlist keeps its privacy link in the form grid. The note can wrap at small viewport widths without pushing the page sideways.
 

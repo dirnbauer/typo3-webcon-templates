@@ -417,3 +417,9 @@ html.tpl-edit:not(.tpl-preview) .site-header .nav-grid { padding-right: 72px; }
    attributes (Atom/Picture), and without an explicit height: auto the height attribute (1200)
    stretched the 3:4 photo into a 589 x 1200 box. */
 .reservation-bg { height: auto; }
+
+/* Inline links must remain identifiable over both the photograph and the gradient. */
+:is(.text-block, .reservation-text) p a:not([class]) {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}

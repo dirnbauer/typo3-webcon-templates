@@ -322,10 +322,23 @@ span.plan__amount[data-tpl-toggle-show] { display: inline; }
 .ctable__option { display: block; }
 .ctable__option:has(.ctable__radio:focus-visible) { outline: 2px solid var(--x-brand-ink); outline-offset: -2px; }
 @media (width <= 810px) {
-    .ctable:has(.ctable__radio[value="0"]:checked) tbody td:nth-of-type(1),
-    .ctable:has(.ctable__radio[value="1"]:checked) tbody td:nth-of-type(2),
-    .ctable:has(.ctable__radio[value="2"]:checked) tbody td:nth-of-type(3),
-    .ctable:has(.ctable__radio[value="3"]:checked) tbody td:nth-of-type(4) { display: table-cell; }
+    /* The picker shows the selected plan. Retain the same column header
+       for assistive technology while the other columns are hidden. */
+    .ctable__table thead { display: table-header-group; }
+    .ctable__table thead th { height: 0; padding: 0; border: 0; }
+    .ctable__table thead th:not(:first-child), .ctable__table .ctable__blurb { display: none; }
+    .ctable__table thead .ctable__plan {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .ctable:has(.ctable__radio[value="0"]:checked) :is(tbody td:nth-of-type(1), thead th:nth-child(2)),
+    .ctable:has(.ctable__radio[value="1"]:checked) :is(tbody td:nth-of-type(2), thead th:nth-child(3)),
+    .ctable:has(.ctable__radio[value="2"]:checked) :is(tbody td:nth-of-type(3), thead th:nth-child(4)),
+    .ctable:has(.ctable__radio[value="3"]:checked) :is(tbody td:nth-of-type(4), thead th:nth-child(5)) { display: table-cell; }
 }
 
 /* ------------------------------------------------------------------ mosaics (inline SVG) */
