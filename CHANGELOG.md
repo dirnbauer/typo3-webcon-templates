@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.7 — 2026-12-13
+
+### Fixed
+
+- The Parley waitlist keeps its privacy link in the form grid. The note can wrap at small viewport widths without pushing the page sideways.
+
 ## 1.0.6 — 2026-12-13
 
 ### Fixed

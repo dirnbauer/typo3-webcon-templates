@@ -431,8 +431,7 @@ p.plan__price { margin: 0; font-size: 1.17em; font-weight: var(--h3-weight); lin
 .wl__field { grid-area: 1 / 1; padding: 4px 0 4px 4px; position: relative; }
 .wl__form .wl__submit { grid-area: 1 / 2; margin: 4px 4px 4px 0; position: relative; }
 .wl__form .wl__note, .wl__form .cform__error { grid-column: 1 / -1; }
-.wl__form .wl__note { margin: 0; position: absolute; top: calc(100% + 6px); left: 0; white-space: nowrap; font-size: var(--s-size); color: var(--x-grey-500); }
-.wl__main:has(.wl__note) .wl__social { margin-top: 20px; }
+.wl__form .wl__note { margin: 2px 0 0; overflow-wrap: anywhere; font-size: var(--s-size); color: var(--x-grey-500); }
 .wl__input { width: 100%; }
 .wl__input:focus-visible { outline: 2px solid var(--x-brand-ink); outline-offset: 2px; border-radius: 6px; }
 .wl__main .wl__form { width: min(100%, 420px); }
