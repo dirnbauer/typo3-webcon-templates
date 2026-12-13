@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 — 2026-12-13
+
+### Fixed
+
+- Match the pronunciation of TYPO3 in the templates overview to the lab films. The picture, timing and captions are unchanged.
+
 ## 1.0.5 — 2026-12-09
 
 ### Fixed
