@@ -4,8 +4,10 @@
     lead and the dark button on the left, the questions on the right as native details with the
     round plus that turns into a dark cross (the first one open, as upstream). Answers read
     without JavaScript; browsers with interpolate-size animate the opening.
+    Only the introduction with its contact button owns the upstream #faq link.
+    Additional question groups keep just their TYPO3 content anchors.
 </f:comment>
-<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="faq" labelledby="c{data.uid}-h" container="faq">
+<yogafitness:layout.section class="section" tone="{data.frame_class}" id="c{data.uid}" anchor="{f:if(condition: '{data.cta_link.url} && {data.cta_label}', then: 'faq', else: '')}" labelledby="c{data.uid}-h" container="faq">
     <div class="faq__intro">
         <yogafitness:atom.heading level="{f:if(condition: data.header_layout, then: data.header_layout, else: 2)}" id="c{data.uid}-h"><f:editMode><f:then>{data -> f:render.text(field: 'header')}</f:then><f:else>{data.header -> tpl:format.accent() -> tpl:format.lines()}</f:else></f:editMode></yogafitness:atom.heading>
         <f:if condition="{data.lead}"><p>{data -> f:render.text(field: 'lead')}</p></f:if>

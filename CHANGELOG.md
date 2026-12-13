@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Keep the Yoga Fitness FAQ introduction at `#faq` and give the following three question groups their own TYPO3 anchors.
 - The Parley waitlist keeps its privacy link in the form grid. The note can wrap at small viewport widths without pushing the page sideways.
 
 ## 1.0.6 — 2026-12-13
