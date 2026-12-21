@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.8 — 2026-12-21
+
+### Changed
+
+- Place the website templates overview in the Desiderio menu and update
+  its link to the design system.
+
 ## 1.0.7 — 2026-12-13
 
 ### Fixed
