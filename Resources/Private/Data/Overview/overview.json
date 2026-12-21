@@ -3,11 +3,11 @@
     "site": "desiderio",
     "page": {
         "slug": "/templates",
-        "parent": "/features",
-        "after": "/features/astryx",
+        "parent": "/desiderio",
+        "after": "/themes",
         "fields": {
             "title": "10 website templates: finished sites for TYPO3 v14",
-            "nav_title": "10 Website Templates",
+            "nav_title": "Website templates",
             "seo_title": "",
             "abstract": "Ten MIT site templates, rebuilt for TYPO3 v14 with Fluid 5.3 components and 18 shared content elements. Each one runs as a demo site in this lab.",
             "description": "Ten site templates for TYPO3 v14, each a live demo site. Fluid 5.3 components, 18 shared content elements, inline editing and little JavaScript.",
@@ -798,7 +798,7 @@
             "collections": {
                 "desiderio_categorycards_items": [
                     { "fields": { "title": "Open Odera", "count": "Template", "description": "<p>The pilot template. Its header takes you through 21 pages, from treatments to booking.</p>", "link": "{{template:odera}}" } },
-                    { "fields": { "title": "Desiderio", "count": "Design system", "description": "<p>244 content elements and 15 theme presets, for sites that need more than one look.</p>", "link": "{{page:/features/desiderio}}" } },
+                    { "fields": { "title": "Desiderio", "count": "Design system", "description": "<p>244 content elements and 15 theme presets, for sites that need more than one look.</p>", "link": "{{page:/desiderio/design-system}}" } },
                     { "fields": { "title": "Astryx for TYPO3", "count": "Design system", "description": "<p>Meta's design system as 250 content elements and 25 themes, rendered by Fluid.</p>", "link": "{{page:/features/astryx}}" } }
                 ]
             }

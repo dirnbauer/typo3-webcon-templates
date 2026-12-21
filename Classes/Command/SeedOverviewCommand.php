@@ -32,7 +32,7 @@ use Webconsulting\WebconTemplates\Overview\OverviewSeeder;
  *     ddev typo3 webcon-templates:overview:seed --parent=1068   # first run: below another page
  *     ddev typo3 webcon-templates:overview:seed --remove
  *
- * Runs after desiderio:styleguide:seed (the parent page /features comes from
+ * Runs after desiderio:styleguide:seed (the parent page /desiderio comes from
  * it) and before sitepackage:content:translate (docs/content/seeding.md in the
  * lab). DataHandler only, live workspace; refuses the Production context
  * unless --allow-production. Once the film pipeline has written
@@ -56,7 +56,7 @@ final class SeedOverviewCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addOption('parent', 'p', InputOption::VALUE_REQUIRED, 'Page uid to create the page below (default: the definition\'s parent slug, /features); an existing page is not moved')
+            ->addOption('parent', 'p', InputOption::VALUE_REQUIRED, 'Page uid to create the page below (default: the definition\'s parent slug, /desiderio); an existing page is not moved')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what would change; write nothing')
             ->addOption('remove', null, InputOption::VALUE_NONE, 'Delete the page with its content and translations')
             ->addOption('allow-production', null, InputOption::VALUE_NONE, 'Run even in the Production application context');
