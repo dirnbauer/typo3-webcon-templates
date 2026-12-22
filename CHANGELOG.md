@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.9 — 2026-12-22
+
+### Fixed
+
+- Respect read-only forms when WS Commerce provides the extended form storage
+  interface. The standard TYPO3 14.3 form storage continues to work.
+
 ## 1.0.8 — 2026-12-21
 
 ### Changed

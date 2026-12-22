@@ -110,6 +110,20 @@ final readonly class FormDataFolderStorageAdapter implements StorageAdapterInter
         return $this->inner->isAccessible();
     }
 
+    public function isReadOnly(string $persistenceIdentifier): bool
+    {
+        return self::readOnlyFor($this->inner, $persistenceIdentifier);
+    }
+
+    // The interface itself differs between Core and WapplerSystems.
+    // Check the concrete adapter for the optional read-only decision.
+    private static function readOnlyFor(object $adapter, string $identifier): bool
+    {
+        $check = [$adapter, 'isReadOnly'];
+
+        return is_callable($check) && $check($identifier);
+    }
+
     public function getPriority(): int
     {
         return $this->inner->getPriority();
