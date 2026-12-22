@@ -160,7 +160,7 @@
     <unit id="webcon_templates_contact.description">
       <segment state="final">
         <source>Renders the reservation section: a dim photograph behind, the eyebrow, a Cormorant headline, a lead, a short text and the service facts on the left, and the table request form from the site’s data folder in a framed panel on the right; a link ending in #occasion= preselects the occasion. Without a form it is a closing band with facts and a Reserve a seat button. Use it for: booking a table, winter or holiday dates, the end of every page.</source>
-        <target>Rendert den Reservierungsabschnitt: ein gedämpftes Foto im Hintergrund, links Eyebrow, Überschrift in Cormorant, Einleitung, ein kurzer Text und die Servicezeiten als Fakten, rechts das Tischanfrageformular aus dem Datenordner der Site in einem gerahmten Feld; ein Link mit #occasion= wählt den Anlass vor. Ohne Formular ist er ein Abschlussband mit Fakten und dem Button „Platz reservieren“. Verwenden Sie es für: einen Tisch reservieren, Termine im Winter oder an Feiertagen, das Ende jeder Seite.</target>
+        <target>Rendert den Reservierungsabschnitt: ein gedämpftes Foto im Hintergrund, links Eyebrow, Überschrift in Cormorant, Einleitung, ein kurzer Text und die Servicezeiten als Fakten, rechts das Tischanfrageformular aus dem Datenordner der Site in einem gerahmten Feld; ein Link mit #occasion= wählt den Anlass vor. Ohne Formular ist er ein Abschlussbereich mit Fakten und dem Button „Platz reservieren“. Verwenden Sie es für: einen Tisch reservieren, Termine im Winter oder an Feiertagen, das Ende jeder Seite.</target>
       </segment>
     </unit>
     <unit id="webcon_templates_contact.short">
@@ -172,7 +172,7 @@
     <unit id="webcon_templates_contact.keywords">
       <segment state="final">
         <source>reservation | reserve a seat | booking | table request | form | seatings | service hours | contact | occasion | deposit || book a table | enquiry | booking form | request form | reservation form | dates | opening hours | availability | waiting list | phone | email | next step | call to action | closing band | winter bookings | holidays | group booking | private evening | gift voucher | get in touch</source>
-        <target>reservierung | platz reservieren | buchung | tischanfrage | formular | durchgänge | servicezeiten | kontakt | anlass | anzahlung || tisch reservieren | anfrage | buchungsformular | anfrageformular | reservierungsformular | termine | öffnungszeiten | verfügbarkeit | warteliste | telefon | e-mail | nächster schritt | handlungsaufruf | abschlussband | winterreservierungen | feiertage | gruppenbuchung | privater abend | geschenkgutschein | kontakt aufnehmen</target>
+        <target>reservierung | platz reservieren | buchung | tischanfrage | formular | durchgänge | servicezeiten | kontakt | anlass | anzahlung || tisch reservieren | anfrage | buchungsformular | anfrageformular | reservierungsformular | termine | öffnungszeiten | verfügbarkeit | warteliste | telefon | e-mail | nächster schritt | handlungsaufruf | abschlussbereich | winterreservierungen | feiertage | gruppenbuchung | privater abend | geschenkgutschein | kontakt aufnehmen</target>
       </segment>
     </unit>
     <unit id="webcon_templates_contact.group">

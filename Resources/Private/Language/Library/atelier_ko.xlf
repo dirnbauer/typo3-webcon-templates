@@ -43,7 +43,7 @@
     </unit>
     <unit id="webcon_templates_posts.keywords">
       <segment>
-        <source>pieces | catalogue | product cards | chosen pieces | furniture | prices | oak | walnut | ash | collection || products | shop | catalog | product grid | teasers | numbered cards | picks | featured pieces | related pieces | listing | filters | category | material | journal notes | page cards | more pieces | furniture range | browse | selection | cards row</source>
+        <source>pieces | catalogue | product cards | chosen pieces | furniture | prices | oak | walnut | ash | collection || products | shop | furniture list | product grid | teasers | numbered cards | picks | featured pieces | related pieces | listing | filters | category | material | journal notes | page cards | more pieces | furniture range | browse | selection | cards row</source>
       </segment>
     </unit>
     <unit id="webcon_templates_posts.group">
@@ -208,12 +208,12 @@
     </unit>
     <unit id="webcon_templates_contact.description">
       <segment>
-        <source>Renders the enquiry section after a self-drawing rule: the headline, a lead and the workshop’s details as mono rows (e-mail, run size, lead time, samples) in five columns, and from column seven the enquiry form from the site’s data folder in underlined fields; a link ending in #topic= preselects the subject. Without a form a button closes the text column. Use it for: trade orders, commissions, visits, any page that should end in a message to the bench.</source>
+        <source>Renders the enquiry section after a self-drawing rule: the headline, a lead and the workshop’s details as mono rows (email, run size, lead time, samples) in five columns, and from column seven the enquiry form from the site’s data folder in underlined fields; a link ending in #topic= preselects the subject. Without a form a button closes the text column. Use it for: trade orders, commissions, visits, any page that should end in a message to the bench.</source>
       </segment>
     </unit>
     <unit id="webcon_templates_contact.short">
       <segment>
-        <source>The **enquiry form** beside the workshop’s details: e-mail, **lead time** and samples in mono rows. Ideal for *trade orders and commissions*.</source>
+        <source>The **enquiry form** beside the workshop’s details: email, **lead time** and samples in mono rows. Ideal for *trade orders and commissions*.</source>
       </segment>
     </unit>
     <unit id="webcon_templates_contact.keywords">

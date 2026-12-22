@@ -75,7 +75,7 @@
     </unit>
     <unit id="webcon_templates_itemlist.short">
       <segment state="final">
-        <source>Numbered **rows of services** on fern green, each with length and an **Ask about this** link, beside a photo that follows the row you point at. Ideal for *groups and short courses*.</source>
+        <source>Numbered **rows of services** on fern green, each with length and an **Ask about this** link, beside a photo that follows your cursor. Ideal for *groups and short courses*.</source>
         <target>Nummerierte **Angebotszeilen** auf Farngrün, jede mit Dauer und dem Link **Danach fragen**, neben einem Foto, das der gewählten Zeile folgt. Ideal für *Gruppen und kurze Kurse*.</target>
       </segment>
     </unit>
@@ -111,7 +111,7 @@
     </unit>
     <unit id="webcon_templates_cards.keywords">
       <segment state="final">
-        <source>steps | how it works | first session | step cards | couples | process | what to expect | three steps | before and after | tilted cards || stages | journey | sequence | timeline | getting started | first appointment | couples session | intake | procedure | walkthrough | card stack | drawings | tabs | coloured cards | plan | guide | phases | path | onboarding | what happens</source>
+        <source>steps | how it works | first session | step cards | couples | process | what to expect | three steps | before and after | tilted cards || stages | route | sequence | timeline | getting started | first appointment | couples session | intake | procedure | walkthrough | card stack | drawings | tabs | coloured cards | plan | guide | phases | path | onboarding | what happens</source>
         <target>schritte | so läuft es ab | erste sitzung | schrittkarten | paare | ablauf | was sie erwartet | drei schritte | vorher und nachher | schräge karten || etappen | weg | reihenfolge | zeitleiste | der anfang | erster termin | paarsitzung | aufnahme | vorgehen | rundgang | kartenstapel | zeichnungen | reiter | farbige karten | plan | leitfaden | phasen | pfad | einstieg in die therapie | was passiert</target>
       </segment>
     </unit>
@@ -250,19 +250,19 @@
     <unit id="webcon_templates_contact.description">
       <segment state="final">
         <source>Renders the peach booking sheet ruled like writing paper: a label, a heavy headline with an underline, a lead, a few lines, how to reach us and the garden drawing beside the request form in its envelope; a link ending in #topic= preselects the topic. Without a form it is the closing band with the berry button. Use it for: the booking form, asking about a group place, the end of every page.</source>
-        <target>Rendert das pfirsichfarbene Buchungsblatt, liniert wie Briefpapier: Label, eine kräftige Überschrift mit Unterstreichung, Einleitung, einige Zeilen, „So erreichen Sie uns“ und die Gartenzeichnung neben dem Anfrageformular im Umschlag; ein Link mit #topic= wählt das Thema vor. Ohne Formular ist es das Abschlussband mit dem beerenfarbenen Button. Verwenden Sie es für: das Anfrageformular, die Frage nach einem Gruppenplatz, das Ende jeder Seite.</target>
+        <target>Rendert das pfirsichfarbene Buchungsblatt, liniert wie Briefpapier: Label, eine kräftige Überschrift mit Unterstreichung, Einleitung, einige Zeilen, „So erreichen Sie uns“ und die Gartenzeichnung neben dem Anfrageformular im Umschlag; ein Link mit #topic= wählt das Thema vor. Ohne Formular ist es der Abschlussbereich mit dem beerenfarbenen Button. Verwenden Sie es für: das Anfrageformular, die Frage nach einem Gruppenplatz, das Ende jeder Seite.</target>
       </segment>
     </unit>
     <unit id="webcon_templates_contact.short">
       <segment state="final">
         <source>The **request form** in its envelope on peach writing paper, with a lead and **how to reach us**; without a form, the closing band. Ideal for *the end of every page*.</source>
-        <target>Das **Anfrageformular** im Umschlag auf pfirsichfarbenem Briefpapier, mit Einleitung und **so erreichen Sie uns**; ohne Formular das Abschlussband. Ideal für *das Ende jeder Seite*.</target>
+        <target>Das **Anfrageformular** im Umschlag auf pfirsichfarbenem Briefpapier, mit Einleitung und **so erreichen Sie uns**; ohne Formular der Abschlussbereich. Ideal für *das Ende jeder Seite*.</target>
       </segment>
     </unit>
     <unit id="webcon_templates_contact.keywords">
       <segment state="final">
         <source>booking | intro call | request form | contact | book a free intro call | group place | how to reach us | phone | email | form || appointment | enquiry | get in touch | call us | write to us | sign up | waiting list | reply time | envelope | closing band | next step | free call | topic | preselect | availability | arrange a time | contact form | reach out | message | register interest</source>
-        <target>buchung | erstgespräch | anfrageformular | kontakt | kostenloses erstgespräch | gruppenplatz | so erreichen sie uns | telefon | e-mail | formular || termin | anfrage | kontakt aufnehmen | anrufen | schreiben | anmelden | warteliste | antwortzeit | umschlag | abschlussband | nächster schritt | kostenloser anruf | thema | vorauswahl | verfügbarkeit | zeit vereinbaren | kontaktformular | melden | nachricht | interesse anmelden</target>
+        <target>buchung | erstgespräch | anfrageformular | kontakt | kostenloses erstgespräch | gruppenplatz | so erreichen sie uns | telefon | e-mail | formular || termin | anfrage | kontakt aufnehmen | anrufen | schreiben | anmelden | warteliste | antwortzeit | umschlag | abschlussbereich | nächster schritt | kostenloser anruf | thema | vorauswahl | verfügbarkeit | zeit vereinbaren | kontaktformular | melden | nachricht | interesse anmelden</target>
       </segment>
     </unit>
     <unit id="webcon_templates_contact.group">

@@ -51,7 +51,7 @@
     </unit>
     <unit id="webcon_templates_posts.keywords">
       <segment state="final">
-        <source>pieces | catalogue | product cards | chosen pieces | furniture | prices | oak | walnut | ash | collection || products | shop | catalog | product grid | teasers | numbered cards | picks | featured pieces | related pieces | listing | filters | category | material | journal notes | page cards | more pieces | furniture range | browse | selection | cards row</source>
+        <source>pieces | catalogue | product cards | chosen pieces | furniture | prices | oak | walnut | ash | collection || products | shop | furniture list | product grid | teasers | numbered cards | picks | featured pieces | related pieces | listing | filters | category | material | journal notes | page cards | more pieces | furniture range | browse | selection | cards row</source>
         <target>stücke | katalog | produktkarten | ausgewählte stücke | möbel | preise | eiche | nussbaum | esche | kollektion || produkte | shop | sortiment | produktraster | teaser | nummerierte karten | auswahl | empfohlene stücke | verwandte stücke | auflistung | filter | kategorie | material | journal-notizen | seitenkarten | weitere stücke | möbelprogramm | stöbern | zusammenstellung | kartenreihe</target>
       </segment>
     </unit>
@@ -214,7 +214,7 @@
     <unit id="webcon_templates_cta.title">
       <segment state="final">
         <source>Closing band or newsletter</source>
-        <target>Abschlussband oder Newsletter</target>
+        <target>Abschlussbereich oder Newsletter</target>
       </segment>
     </unit>
     <unit id="webcon_templates_cta.description">
@@ -226,13 +226,13 @@
     <unit id="webcon_templates_cta.short">
       <segment state="final">
         <source>The **closing band** of a page: headline and lead beside **two buttons**. Ideal for *the next step*, such as a matching table.</source>
-        <target>Das **Abschlussband** einer Seite: Überschrift und Einleitung neben **zwei Buttons**. Ideal für *den nächsten Schritt*, etwa die Anfrage nach einem passenden Tisch.</target>
+        <target>Der **Abschlussbereich** einer Seite: Überschrift und Einleitung neben **zwei Buttons**. Ideal für *den nächsten Schritt*, etwa die Anfrage nach einem passenden Tisch.</target>
       </segment>
     </unit>
     <unit id="webcon_templates_cta.keywords">
       <segment state="final">
         <source>closing band | call to action | next step | buttons | enquire | ending | newsletter | matching table | dining set | commission || cta | final section | page end | action band | contact prompt | sign up | email list | primary button | outline button | invitation | offer | visit | repair | see the catalogue | write to us | closing words | prompt | footer band | conversion | ask about</source>
-        <target>abschlussband | handlungsaufruf | nächster schritt | buttons | anfragen | seitenende | newsletter | passender tisch | essgruppe | auftrag || cta | schlussabschnitt | seitenabschluss | aktionsband | kontaktaufforderung | anmelden | e-mail-liste | gefüllter button | umrandeter button | einladung | angebot | besuch | reparatur | zum katalog | schreiben sie uns | schlussworte | aufforderung | footer-band | konversion | nachfragen</target>
+        <target>abschlussbereich | handlungsaufruf | nächster schritt | buttons | anfragen | seitenende | newsletter | passender tisch | essgruppe | auftrag || cta | schlussabschnitt | seitenabschluss | aktionsband | kontaktaufforderung | anmelden | e-mail-liste | gefüllter button | umrandeter button | einladung | angebot | besuch | reparatur | zum katalog | schreiben sie uns | schlussworte | aufforderung | footer-band | konversion | nachfragen</target>
       </segment>
     </unit>
     <unit id="webcon_templates_cta.group">
@@ -249,13 +249,13 @@
     </unit>
     <unit id="webcon_templates_contact.description">
       <segment state="final">
-        <source>Renders the enquiry section after a self-drawing rule: the headline, a lead and the workshop’s details as mono rows (e-mail, run size, lead time, samples) in five columns, and from column seven the enquiry form from the site’s data folder in underlined fields; a link ending in #topic= preselects the subject. Without a form a button closes the text column. Use it for: trade orders, commissions, visits, any page that should end in a message to the bench.</source>
+        <source>Renders the enquiry section after a self-drawing rule: the headline, a lead and the workshop’s details as mono rows (email, run size, lead time, samples) in five columns, and from column seven the enquiry form from the site’s data folder in underlined fields; a link ending in #topic= preselects the subject. Without a form a button closes the text column. Use it for: trade orders, commissions, visits, any page that should end in a message to the bench.</source>
         <target>Rendert den Anfrageabschnitt nach einer sich zeichnenden Linie: Überschrift, Einleitung und die Angaben der Werkstatt als Mono-Zeilen (E-Mail, Stückzahl, Lieferzeit, Muster) in fünf Spalten und ab Spalte sieben das Anfrageformular aus dem Datenordner der Site mit unterstrichenen Feldern; ein Link mit #topic= wählt das Thema vor. Ohne Formular schließt ein Button die Textspalte ab. Verwenden Sie es für: Objektaufträge, Auftragsarbeiten, Besuche, jede Seite, die in einer Nachricht an die Werkbank enden soll.</target>
       </segment>
     </unit>
     <unit id="webcon_templates_contact.short">
       <segment state="final">
-        <source>The **enquiry form** beside the workshop’s details: e-mail, **lead time** and samples in mono rows. Ideal for *trade orders and commissions*.</source>
+        <source>The **enquiry form** beside the workshop’s details: email, **lead time** and samples in mono rows. Ideal for *trade orders and commissions*.</source>
         <target>Das **Anfrageformular** neben den Angaben der Werkstatt: E-Mail, **Lieferzeit** und Muster in Mono-Zeilen. Ideal für *Objektaufträge und Auftragsarbeiten* am Ende einer Seite.</target>
       </segment>
     </unit>

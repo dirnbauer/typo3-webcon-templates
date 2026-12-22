@@ -106,7 +106,7 @@
     <unit id="task.description">
       <segment state="final">
         <source>Deletes stored form submissions of the template sites for good once they are older than the retention period, and purges submissions an editor deleted. Idempotent: a second run deletes nothing.</source>
-        <target>Löscht gespeicherte Formulareingänge der Template-Sites endgültig, sobald sie älter als die Aufbewahrungsfrist sind, und entfernt Eingänge, die Redakteure gelöscht haben. Wiederholbar: ein zweiter Lauf löscht nichts.</target>
+        <target>Löscht gespeicherte Formulareingänge der Template-Sites endgültig, sobald sie älter als die Aufbewahrungsfrist sind, und entfernt Eingänge, die im Backend gelöscht wurden. Wiederholbar: ein zweiter Lauf löscht nichts.</target>
       </segment>
     </unit>
     <unit id="task.storagePids">
