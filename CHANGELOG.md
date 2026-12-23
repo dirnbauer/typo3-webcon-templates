@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.10 — 2026-12-23
+
+### Changed
+
+- Clarify German and English labels in the template library and theme settings.
+
 ## 1.0.9 — 2026-12-22
 
 ### Fixed
