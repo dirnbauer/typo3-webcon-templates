@@ -1,5 +1,5 @@
-/* tailwind.css (compiled by tailwindcss 4.3.3) */
-/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+/* tailwind.css (compiled by tailwindcss 4.3.5) */
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
@@ -634,10 +634,10 @@
     transition-timing-function: var(--ease-out);
   }
   @media (hover: hover) {
-    .group-hover\:scale-\[1\.04\]:is(:where(.group):hover *) {
+    :is(:where(.group):hover .group-hover\:scale-\[1\.04\]) {
       scale: 1.04;
     }
-    .group-hover\:border-accent:is(:where(.group):hover *) {
+    :is(:where(.group):hover .group-hover\:border-accent) {
       border-color: var(--accent);
     }
     .hover\:text-accent:hover {
@@ -977,7 +977,7 @@
   inherits: false;
 }
 @layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-space-y-reverse: 0;
       --tw-border-style: solid;

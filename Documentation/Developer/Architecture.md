@@ -1164,7 +1164,7 @@ part under a `/* <name> */` line; for plain themes the importer writes the same 
 only `@layer utilities`; the generated entry `tailwind.css` imports `tailwindcss/theme.css` +
 `tailwindcss/utilities.css … source(none)`, `@source "../**/*.html"` + the site JSON, and the
 upstream `@theme`/`@custom-variant`/`@utility`/`@plugin` rules, so utilities come only from
-what the TYPO3 templates and seeded content use. Tailwind CLI 4.3.3, host only.
+what the TYPO3 templates and seeded content use. Tailwind CLI 4.3.5, host only.
 
 **Decision (Odera pilot) — upstream runtime hooks.** Upstream CSS often styles states its own
 script sets (`html.js`, `.menu-open`, `[data-rv].in`). The importer's `css.replace` renames them to
