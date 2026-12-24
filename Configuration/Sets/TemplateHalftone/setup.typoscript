@@ -33,6 +33,7 @@ tt_content.webcon_templates_posts.dataProcessing.30 {
     isTrue.field = cta_link
   }
   special = directory
+  special.value.postUserFunc = Webconsulting\WebconTemplates\Frontend\PageDependencies->collect
   special.value.cObject = TEXT
   special.value.cObject {
     field = cta_link
@@ -78,6 +79,7 @@ tt_content.webcon_templates_posts.dataProcessing.33 {
   }
   special = list
   special.value.field = pages
+  special.value.postUserFunc = Webconsulting\WebconTemplates\Frontend\PageDependencies->collect
   levels = 2
   expandAll = 1
   alternativeSortingField = starttime DESC

@@ -27,6 +27,7 @@ page.10.dataProcessing.20 {
   special = directory
   special.value >
   special.value.data = site:rootPageId
+  special.value.postUserFunc = Webconsulting\WebconTemplates\Frontend\PageDependencies->collect
   includeNotInMenu = 1
   excludeUidList = 7051,7052,7053,7058,7059
 }
@@ -64,6 +65,7 @@ page.10.dataProcessing {
     if.isTrue.field = author
     table = webcon_templates_item
     pidInList = 7052
+    pidInList.addPageCacheTags = pageId_7052
     where = title = ###author### AND fieldname = 'webcon_items'
     markers.author.field = author
     max = 1

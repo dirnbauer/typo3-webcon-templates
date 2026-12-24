@@ -58,6 +58,7 @@ lib.atelierkoProduct = database-query
 lib.atelierkoProduct {
   table = tt_content
   pidInList.field = uid
+  pidInList.postUserFunc = Webconsulting\WebconTemplates\Frontend\PageDependencies->collect
   where = {#CType} = 'webcon_templates_hero' AND {#layout} = 13
   orderBy = sorting
   max = 1
@@ -89,6 +90,7 @@ page.10.dataProcessing.70 = menu
 page.10.dataProcessing.70 {
   special = directory
   special.value = 7043
+  special.value.addPageCacheTags = pageId_7043
   maxItems = 1
   as = menuPiece
   titleField = nav_title // title
@@ -104,6 +106,7 @@ lib.atelierkoNewsletter {
   table = tt_content
   select {
     pidInList = 7042
+    pidInList.addPageCacheTags = pageId_7042
     where = {#CType} = 'webcon_templates_cta' AND {#layout} = 12
     orderBy = sorting
     max = 1

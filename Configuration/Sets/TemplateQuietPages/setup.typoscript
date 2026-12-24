@@ -42,6 +42,7 @@ lib.quietpages.menus {
   articles {
     special = directory
     special.value = 7083
+    special.value.postUserFunc = Webconsulting\WebconTemplates\Frontend\PageDependencies->collect
     includeNotInMenu = 1
     titleField = nav_title // title
     as = articles
@@ -100,6 +101,7 @@ tt_content.webcon_templates_posts.dataProcessing {
     if.equals.field = layout
     table = sys_category
     pidInList = 7082
+    pidInList.addPageCacheTags = pageId_7082
     orderBy = sorting
     as = categories
   }
@@ -116,6 +118,7 @@ lib.quietpagesText {
   table = tt_content
   select {
     pidInList.field = uid
+    pidInList.postUserFunc = Webconsulting\WebconTemplates\Frontend\PageDependencies->collect
     where = {#colPos} = 0
     orderBy = sorting
   }

@@ -205,6 +205,7 @@ tt_content.webcon_templates_posts.dataProcessing.20 {
   if.isTrue.field = pages
   special = directory
   special.value.field = pages
+  special.value.postUserFunc = Webconsulting\WebconTemplates\Frontend\PageDependencies->collect
   as = directory
   titleField = nav_title // title
   dataProcessing.10 = record-transformation

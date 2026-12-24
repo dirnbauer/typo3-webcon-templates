@@ -43,6 +43,7 @@ page.10.dataProcessing.20 {
   special = directory
   special.value >
   special.value.data = site:rootPageId
+  special.value.postUserFunc = Webconsulting\WebconTemplates\Frontend\PageDependencies->collect
   includeNotInMenu = 1
   excludeUidList = 7001,7002,7900
 }

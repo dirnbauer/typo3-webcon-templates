@@ -8,7 +8,7 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
+use Webconsulting\WebconTemplates\Components\AbstractReadingTimeViewHelper;
 
 /**
  * Halftone's reading time of an article page, in whole minutes (at least 1): the words of the
@@ -25,26 +25,9 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * counts: workspace drafts keep the live pid, so without the workspace restriction an unpublished
  * edit would change the minutes on the live site. (A workspace preview counts the live text too.)
  */
-final class ReadingTimeViewHelper extends AbstractViewHelper
+final class ReadingTimeViewHelper extends AbstractReadingTimeViewHelper
 {
     private const int WORDS_PER_MINUTE = 200;
-
-    /** @var array<int, int> page uid => minutes, per request */
-    private static array $minutes = [];
-
-    public function initializeArguments(): void
-    {
-        $this->registerArgument('page', 'int', 'Uid of the article page', true);
-    }
-
-    public function render(): int
-    {
-        $page = (int)$this->arguments['page'];
-        if ($page <= 0) {
-            return 1;
-        }
-        return self::$minutes[$page] ??= self::fromWords($this->countWords($page));
-    }
 
     public static function fromWords(int $words): int
     {
@@ -59,7 +42,7 @@ final class ReadingTimeViewHelper extends AbstractViewHelper
         return is_array($words) ? count($words) : 0;
     }
 
-    private function countWords(int $page): int
+    protected function countWords(int $page): int
     {
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('tt_content');
         $queryBuilder->getRestrictions()->add(GeneralUtility::makeInstance(WorkspaceRestriction::class, 0));
