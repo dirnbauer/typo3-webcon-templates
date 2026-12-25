@@ -38,25 +38,6 @@ final class ImportDocument
         return new self(static fn(string $route): \Dom\HTMLDocument => $snapshot->document($route));
     }
 
-    /**
-     * @param array<string, string> $pages route → HTML
-     */
-    public static function fromHtml(array $pages): self
-    {
-        $document = new self(static function (string $route) use ($pages): \Dom\HTMLDocument {
-            if (!isset($pages[$route])) {
-                throw new \InvalidArgumentException('No page for route ' . $route, 1792101001);
-            }
-
-            return \Dom\HTMLDocument::createFromString($pages[$route], LIBXML_NOERROR);
-        });
-        foreach (array_keys($pages) as $route) {
-            $document->document($route);
-        }
-
-        return $document;
-    }
-
     public function document(string $route): \Dom\HTMLDocument
     {
         return $this->documents[$route] ??= ($this->loader)($route);

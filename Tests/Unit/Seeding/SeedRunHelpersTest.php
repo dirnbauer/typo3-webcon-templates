@@ -17,7 +17,6 @@ final class SeedRunHelpersTest extends TestCase
         // inline children and file references named NEW_… were never attached (seen in the lab).
         $id = SeedRun::newId('_scratch|rec:home/hero/webcon_items/0');
         self::assertMatchesRegularExpression('/^NEW[0-9a-f]{24}$/', $id);
-        self::assertStringNotContainsString('_', $id);
         self::assertSame($id, SeedRun::newId('_scratch|rec:home/hero/webcon_items/0'));
         self::assertNotSame($id, SeedRun::newId('_scratch|rec:home/hero/webcon_items/1'));
     }

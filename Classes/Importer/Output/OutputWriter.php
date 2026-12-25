@@ -118,12 +118,7 @@ final class OutputWriter
             }
             if (in_array($entry['action'], ['create', 'update'], true)) {
                 $file = $this->root . '/' . $path;
-                if (!is_dir(dirname($file)) && !mkdir(dirname($file), 0775, true) && !is_dir(dirname($file))) {
-                    throw new \RuntimeException(sprintf('Cannot create %s', dirname($file)), 1792100901);
-                }
-                if (file_put_contents($file, $entry['content']) === false) {
-                    throw new \RuntimeException(sprintf('Cannot write %s', $file), 1792100902);
-                }
+                $this->writeAtomically($file, $entry['content'], 1792100902);
                 $written++;
             }
             if ($entry['policy'] !== self::CREATE && in_array($entry['action'], ['create', 'update', 'unchanged'], true)) {
@@ -133,9 +128,73 @@ final class OutputWriter
         ksort($this->lock);
         $json = json_encode(['note' => 'sha256 of every file webcon-templates:import last wrote; a file whose current sha differs was edited by hand and is not overwritten without --force.', 'outputs' => $this->lock], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
         if (!is_file($this->lockFile) || (string)file_get_contents($this->lockFile) !== $json) {
-            file_put_contents($this->lockFile, $json);
+            $this->writeAtomically($this->lockFile, $json, 1792100903);
         }
 
         return $written;
+    }
+
+    private function writeAtomically(string $file, string $content, int $errorCode): void
+    {
+        $directory = dirname($file);
+        if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+            throw new \RuntimeException(sprintf('Cannot create %s', $directory), 1792100901);
+        }
+
+        $existingMode = null;
+        if (is_file($file)) {
+            $permissions = @fileperms($file);
+            if ($permissions === false) {
+                throw new \RuntimeException(sprintf('Cannot read permissions of %s', $file), $errorCode);
+            }
+            $existingMode = $permissions & 0o777;
+        }
+
+        // Create the empty sibling exclusively at 0600 (mkstemp) before writing any bytes so
+        // replacing a restrictive file never exposes its contents under broader permissions.
+        $temporaryFile = @tempnam($directory, '.' . substr(basename($file), 0, 32) . '.tmp.');
+        if ($temporaryFile === false) {
+            throw new \RuntimeException(sprintf('Cannot write %s', $file), $errorCode);
+        }
+        try {
+            $realDirectory = realpath($directory);
+            $realTempDirectory = realpath(dirname($temporaryFile));
+            if ($realDirectory === false || $realTempDirectory !== $realDirectory) {
+                throw new \RuntimeException(sprintf('Cannot write %s', $file), $errorCode);
+            }
+            if (!@chmod($temporaryFile, 0o600)) {
+                throw new \RuntimeException(sprintf('Cannot set permissions on %s', $file), $errorCode);
+            }
+
+            $handle = @fopen($temporaryFile, 'wb');
+            if ($handle === false) {
+                throw new \RuntimeException(sprintf('Cannot write %s', $file), $errorCode);
+            }
+            try {
+                $expected = strlen($content);
+                $written = 0;
+                while ($written < $expected) {
+                    $chunk = @fwrite($handle, substr($content, $written));
+                    if ($chunk === false || $chunk === 0) {
+                        throw new \RuntimeException(sprintf('Cannot write %s', $file), $errorCode);
+                    }
+                    $written += $chunk;
+                }
+            } finally {
+                fclose($handle);
+            }
+
+            $targetMode = $existingMode ?? (0o666 & ~umask());
+            if ($targetMode !== 0o600 && !@chmod($temporaryFile, $targetMode)) {
+                throw new \RuntimeException(sprintf('Cannot set permissions on %s', $file), $errorCode);
+            }
+            if (!@rename($temporaryFile, $file)) {
+                throw new \RuntimeException(sprintf('Cannot replace %s', $file), $errorCode);
+            }
+        } finally {
+            if (is_file($temporaryFile)) {
+                @unlink($temporaryFile);
+            }
+        }
     }
 }

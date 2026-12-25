@@ -43,19 +43,6 @@ final class FluidSerializer
         return $this->fill($this->node($node));
     }
 
-    /**
-     * @param iterable<\Dom\Node> $nodes
-     */
-    public function serializeChildren(iterable $nodes): string
-    {
-        $out = '';
-        foreach ($nodes as $node) {
-            $out .= $this->node($node);
-        }
-
-        return $this->fill($out);
-    }
-
     /** Brace-safe text (a DOM text value) for Fluid source. */
     public static function escapeText(string $text): string
     {
